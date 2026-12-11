@@ -1,0 +1,692 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1987}{III}{https://step.maths.org/sites/default/files/stepdbquestions/87/87-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/87/87-S3.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1987}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+\quad PDF: \url{\steppaperurl}\\
+\quad \LaTeX{} source: \url{\steptexurl}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads both into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1987 has been published. Every scheme in this document is
+\textbf{self-generated}: the solutions were worked from first principles and every final answer and
+key intermediate result was checked by computer algebra or numerical experiment
+(\texttt{1987/verify/verify\_1987\_S3.py}, all checks pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{Transcription notes on the database version of the paper}
+The database paper is a retyped version of the 1987 original. Three slips matter when reading it:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q2: the reduction formula is printed as ``$-\cos^m\cos nx$''; it should read $-\cos^mx\cos nx$.
+\item Q4: ``The tap is closed \ldots\ The tap is then closed'': the second ``closed'' must be ``opened''.
+\item Q16(ii): ``chance'' is misprinted as ``change'' (twice).
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Divisibility of factorials & $n\nmid(n-1)!$ exactly when $n$ is prime or $n=4$.\\
+2 & Reduction formula & (ii) $\int_0^{\pi/2}\sin^2x\sin3x\,\dd x=-\tfrac2{15}$ (via $\int_0^{\pi/2}\cos^2x\sin3x\,\dd x=\tfrac7{15}$).\\
+3 & Inequality; Machin-type formulae & $(5-\ii)^4(1+\ii)=956-4\ii$; $(4+\ii)^3(20+\ii)(1985+\ii)=1970113(1+\ii)$.\\
+4 & Connected funnels & Volume conservation $\tfrac\pi2(h-1)^2+\tfrac\pi2(\sinh h-h)=8\pi$; root $h\approx3.327$.\\
+5 & Decoding a message & $n_0\equiv39$, $n_1\equiv12$; message $23,37,39,45,1,43,43,47,24,43,7,3$.\\
+6 & Coupled linear ODEs & $x=5(t-1)\sin t$, $y=(2t-1)\sin t+(t-1)\cos t$; for $a>1$ no resonance, bounded solutions.\\
+7 & Series for $\tan^{-1}$ & $|\pi-4S_n|\ge2/(2n+3)\ge2/199>10^{-2}$ for $n\le98$.\\
+8 & Parallelograms & Area of the set $=4\delta^2/|a_1b_2-a_2b_1|$; area $\le\tfrac12(\text{longer diagonal})^2$.\\
+9 & Direct products & (i) true (ii) true (iii) false (iv) false.\\
+10 & Bernoulli polynomials & $P_4=x^4-2x^3+x^2-\tfrac1{30}$; $\sum_{m=0}^{1000}m^3=500500^2$.\\
+11 & Shortest time to the child & Flowing river: swim time $(x^2+c^2)/(2vx)$; $x$ lies between $b$ and $c$.\\
+12 & Rotating firework & $I=\tfrac43[Ma^2+2\alpha l(3a^2+l^2)]$, torque $2a\alpha\beta u$.\\
+13 & Particle on a falling rod & Friction $\tfrac{13}5mg\sin\theta$, reaction $\tfrac15mg\cos\theta$; slips at $\tan\theta=\tfrac1{26}$.\\
+14 & Collapsing cloud & $v^2=2kM(1/r-1/R)$; $r=R\cos^2\alpha$ at $t=\sqrt{R^3/2kM}\,(\alpha+\frac12\sin2\alpha)$.\\
+15 & Repeated medical tests & $n=3$ for $p=10^{-4}$, $q=10^{-2}$; $q_0=\tfrac9{10}$.\\
+16 & Extremes; lottery & $p_n=1-2(1-k)^n+(1-2k)^n\to1$; best chance $\ee^{-\sqrt2}(1+\sqrt2)\approx0.587<0.6$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{When $n$ does not divide $(n-1)!$}
+\provenance{self}{Written for this project.}
+\qsummary{Find, with proof, all positive integers $n$ such that $n$ does not divide $(n-1)!$.}
+
+\begin{marktable}
+\textbf{Answer:} $n$ is prime, or $n=4$.
+& \mk{B}{2} & \\
+Small cases: $n=1$: $0!=1$ and $1\mid1$, so $1$ is excluded; $n=2,3$: $1!=1$, $2!=2$ (not divisible); $n=4$: $3!=6$, $4\nmid6$.
+& \mk{B}{1}\mk{B}{1} & B1 for $n=1$; B1 for $n=2,3,4$. \\
+$n=p$ prime: $p$ divides none of $1,\ldots,p-1$, so (Euclid's lemma / uniqueness of factorisation) $p\nmid(p-1)!$.
+& \mk{M}{1}\mk{E}{3} & E marks for a genuine reason, not ``obviously''. \\
+Composite $n$, not the square of a prime: $n=ab$ with $1<a<b<n$.
+& \mk{E}{2} & Take $a=p$, the least prime factor, and $b=n/p$: every prime factor of $b$ is $\ge p$, so $b\ge p$, and $b\ne p$ as $n\ne p^2$. \\
+Then $a$ and $b$ are distinct factors among $1,\ldots,n-1$, so $ab=n$ divides $(n-1)!$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{2} & \\
+$n=p^2$ with $p>2$: $p<2p<p^2$, so $p$ and $2p$ are distinct factors of $(n-1)!$; hence $2p^2\mid(n-1)!$, so $n\mid(n-1)!$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{2} & \\
+$n=p^2$ with $p=2$ is $n=4$, which fails (shown above).
+& \mk{B}{2} & \\
+\end{marktable}
+\qtotal
+\verified{direct computation for all $n<2000$ (Q1).}
+
+%% =====================================================================
+\question{2}{A reduction formula}
+\provenance{self}{Written for this project.}
+\qsummary{For $I_{m,n}=\int\cos^mx\sin nx\,\dd x$ prove $(m+n)I_{m,n}=-\cos^mx\cos nx+mI_{m-1,n-1}$; show
+$\int_0^\pi\cos^mx\sin nx\,\dd x=0$ when $m,n$ have the same parity; evaluate $\int_0^{\pi/2}\sin^2x\sin3x\,\dd x$.}
+
+\begin{marktable}
+By parts ($u=\cos^mx$): $I_{m,n}=-\tfrac1n\cos^mx\cos nx-\tfrac mn\displaystyle\int\cos^{m-1}x\sin x\cos nx\,\dd x$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\sin(n-1)x=\sin nx\cos x-\cos nx\sin x$, so $\sin x\cos nx=\sin nx\cos x-\sin(n-1)x$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\int\cos^{m-1}x\sin x\cos nx\,\dd x=I_{m,n}-I_{m-1,n-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$nI_{m,n}=-\cos^mx\cos nx-mI_{m,n}+mI_{m-1,n-1}$, giving the result.
+& \mk{A}{1} & AG. (Differentiating $\cos^mx\cos nx$ is an equally good route.) \\
+\mpart{(i)}
+$J_{m,n}=\int_0^\pi$: $(m+n)J_{m,n}=\bigl[-\cos^mx\cos nx\bigr]_0^\pi+mJ_{m-1,n-1}=1-(-1)^{m+n}+mJ_{m-1,n-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$m+n$ even: $(m+n)J_{m,n}=mJ_{m-1,n-1}$ (and $m-1$, $n-1$ again have equal parity).
+& \mk{A}{1} & \\
+Repeat until one index is $0$: $J_{m,n}$ is a multiple of $J_{0,n-m}$ (if $m\le n$) or of $J_{m-n,0}$.
+& \mk{M}{1}\mk{A}{1} & Or induction on $\min(m,n)$. \\
+$J_{k,0}=0$ (integrand $0$); $J_{0,k}=\int_0^\pi\sin kx\,\dd x=\frac{1-\cos k\pi}{k}=0$ for even $k\ge2$, and $J_{0,0}=0$. So $J_{m,n}=0$.
+& \mk{B}{1}\mk{E}{1} & \\
+\mpart{(ii)}
+$\sin^2x=1-\cos^2x$, so the integral is $\int_0^{\pi/2}\sin3x\,\dd x-K_{2,3}$, where $K_{m,n}=\int_0^{\pi/2}\cos^mx\sin nx\,\dd x$.
+& \mk{M}{1} & \\
+$5K_{2,3}=\bigl[-\cos^2x\cos3x\bigr]_0^{\pi/2}+2K_{1,2}=1+2K_{1,2}$
+& \mk{M}{1}\mk{A}{1} & \\
+$3K_{1,2}=\bigl[-\cos x\cos2x\bigr]_0^{\pi/2}+K_{0,1}=1+1=2$, so $K_{1,2}=\tfrac23$ and $K_{2,3}=\tfrac7{15}$.
+& \mk{A}{1} & \\
+$\int_0^{\pi/2}\sin3x\,\dd x=\bigl[-\tfrac13\cos3x\bigr]_0^{\pi/2}=\tfrac13$.
+& \mk{A}{1} & \\
+Answer: $\tfrac13-\tfrac7{15}=-\tfrac2{15}$.
+& \mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (i) can also be done by $x\mapsto\pi-x$: the integrand becomes $(-1)^{m+n+1}\cos^mx\sin nx$, so the integral is
+its own negative when $m+n$ is even. Full credit.
+\item (ii) by product-to-sum formulae ($\sin^2x\sin3x=\tfrac12\sin3x-\tfrac14\sin5x-\tfrac14\sin x$) is equally valid.
+The answer is negative, which candidates may find surprising: $\sin3x<0$ on $(\frac\pi3,\frac\pi2)$, where $\sin^2x$ is largest.
+\end{examnotes}
+\verified{the derivative of the reduction formula for $1\le m,n\le5$; part (i) for $0\le m,n\le7$; (ii) $=-\frac2{15}$ and $K_{2,3}=\frac7{15}$ by direct integration (Q2).}
+
+%% =====================================================================
+\question{3}{An inequality, and Machin-type formulae}
+\provenance{self}{Written for this project.}
+\qsummary{(i) For $z=x+\ii y$ show $|x|\cos\alpha+|y|\sin\alpha\le|z|\le|x|+|y|$. (ii) Using $(5-\ii)^4(1+\ii)$, prove
+$\frac\pi4=4\tan^{-1}\frac15-\tan^{-1}\frac1{239}$; similarly prove $\frac\pi4=3\tan^{-1}\frac14+\tan^{-1}\frac1{20}+\tan^{-1}\frac1{1985}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$|z|^2-(|x|\cos\alpha+|y|\sin\alpha)^2=(x^2+y^2)(\cos^2\alpha+\sin^2\alpha)-(\ldots)^2=(|x|\sin\alpha-|y|\cos\alpha)^2\ge0$.
+& \mk{M}{1}\mk{A}{1} & Or Cauchy--Schwarz. \\
+So $|x|\cos\alpha+|y|\sin\alpha\le|z|$ (trivially if the left side is negative).
+& \mk{E}{1} & \\
+$(|x|+|y|)^2-|z|^2=2|x||y|\ge0$, so $|z|\le|x|+|y|$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+\mpart{(ii)}
+$(5-\ii)^2=24-10\ii$, $(5-\ii)^4=476-480\ii$
+& \mk{M}{1}\mk{A}{1} & \\
+$(476-480\ii)(1+\ii)=956-4\ii$.
+& \mk{A}{1} & \\
+Arguments: $\arg(5-\ii)=-\tan^{-1}\tfrac15$, $\arg(1+\ii)=\tfrac\pi4$, $\arg(956-4\ii)=-\tan^{-1}\tfrac1{239}$; so
+$\tfrac\pi4-4\tan^{-1}\tfrac15=-\tan^{-1}\tfrac1{239}+2k\pi$.
+& \mk{M}{1}\mk{A}{1} & \\
+$0<4\tan^{-1}\tfrac15<\tfrac45$, so the left side lies in $(-\tfrac\pi2,\tfrac\pi2)$, as does the right side with $k=0$: $k=0$.
+& \mk{E}{2} & \\
+Consider $(4+\ii)^3(20+\ii)(1985+\ii)$: $(4+\ii)^3=52+47\ii$
+& \mk{M}{1}\mk{A}{1} & \\
+$(52+47\ii)(20+\ii)=993+992\ii$
+& \mk{A}{1} & \\
+$(993+992\ii)(1985+\ii)=1970113+1970113\ii$.
+& \mk{A}{1} & \\
+Argument $\tfrac\pi4$, so $3\tan^{-1}\tfrac14+\tan^{-1}\tfrac1{20}+\tan^{-1}\tfrac1{1985}=\tfrac\pi4+2k\pi$
+& \mk{M}{1} & \\
+and the left side lies in $(0,\tfrac\pi2)$, so $k=0$.
+& \mk{E}{2} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The arithmetic $993\times1985-992=1970113=992\times1985+993$ must be shown or convincingly organised.
+\item Omitting the $2k\pi$ argument costs the E marks only.
+\end{examnotes}
+\verified{both complex products exactly; both formulae to $10^{-15}$; part (i) at 2000 random points (Q3).}
+
+%% =====================================================================
+\question{4}{Connected funnels}
+\provenance{self}{Written for this project.}
+\qsummary{Funnel $A$ is the surface of revolution of $y=x^2$ about the $y$-axis, funnel $B$ that of $y=2\sinh^{-1}x$; $B$'s
+bottom is one unit below $A$'s and they are joined by a thin tube with a tap. $A$ holds water to depth 4; when the tap is
+opened the water settles at a common height $h$ above the bottom of $B$. Show $h^2-3h+\sinh h=15$.}
+
+\begin{marktable}
+Reading the set-up: after the tap is opened (the database text says ``closed'' twice) water flows until both surfaces are
+at the same level; the depth in $A$ is then $h-1$, in $B$ it is $h$.
+& \mk{B}{2} & \\
+Volume of revolution about the $y$-axis up to height $Y$: $V=\displaystyle\int_0^Y\pi x^2\,\dd y$.
+& \mk{M}{1} & \\
+$A$: $x^2=y$, $V_A(Y)=\tfrac12\pi Y^2$; initially $V_A(4)=8\pi$.
+& \mk{A}{1}\mk{A}{1} & \\
+$B$: $x=\sinh\tfrac y2$, $\;x^2=\tfrac12(\cosh y-1)$
+& \mk{M}{1}\mk{A}{1}\mk{M}{1}\mk{A}{1} & M1 inverting; M1 double-angle identity. \\
+$V_B(h)=\tfrac\pi2\displaystyle\int_0^h(\cosh y-1)\,\dd y=\tfrac\pi2(\sinh h-h)$.
+& \mk{A}{1} & \\
+Depth in $A$ is $h-1$: $V_A=\tfrac12\pi(h-1)^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Volume is conserved (tube negligible): $\tfrac12\pi(h-1)^2+\tfrac12\pi(\sinh h-h)=8\pi$.
+& \mk{M}{1}\mk{A}{2} & A1 for each volume correct in the equation. \\
+$(h-1)^2+\sinh h-h=16\iff h^2-3h+\sinh h=15$.
+& \mk{A}{1} & AG. \\
+Justification that $A$ is not emptied ($h>1$): if it were, $B$ would hold $8\pi$, needing $\sinh h-h=16$, $h\approx3.6>1$, a contradiction.
+& \mk{E}{2} & \\
+Water level equalises because the vessels are connected (equal pressure at the tube); tube volume neglected.
+& \mk{E}{2} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The root is $h\approx3.327$ (not required). It lies between $1$ and $5$, the initial level of $A$'s surface above $B$'s bottom.
+\end{examnotes}
+\verified{$V_B$ symbolically; the reduction to the given equation; root $h=3.32715$ (Q4).}
+
+%% =====================================================================
+\question{5}{Decoding a message}
+\provenance{self}{Written for this project.}
+\qsummary{Twelve given numbers (one of them, $43$, appearing three times) are arranged as $a_1,\ldots,a_{12}$ and encoded by
+$b_{2j}\equiv a_{2j}+n_0+j$, $b_{2j+1}\equiv a_{2j+1}+n_1+j\pmod{50}$. Recover the message from the given code.}
+
+\begin{marktable}
+Within each parity class the shift is $j+$constant, so subtract $j$ first: $a_{2j}\equiv(b_{2j}-j)-n_0$, $a_{2j+1}\equiv(b_{2j+1}-j)-n_1$.
+& \mk{B}{2} & \\
+Even places ($j=1,\ldots,6$): $b_{2j}=27,36,35,40,37,48$, so $b_{2j}-j=26,34,32,36,32,42$.
+& \mk{M}{1}\mk{A}{2} & \\
+Odd places ($j=0,\ldots,5$): $b_{2j+1}=35,2,15,8,40,24$, so $b_{2j+1}-j=35,1,13,5,36,19$.
+& \mk{M}{1}\mk{A}{2} & \\
+The even list has a repeat ($32$ twice). Equal residues give equal message numbers, and the only repeated number is $43$:
+$32-n_0\equiv43$, so $n_0\equiv39$.
+& \mk{E}{2}\mk{A}{1} & \\
+Even places: $a_2,a_4,\ldots,a_{12}=37,45,43,47,43,3$.
+& \mk{A}{2} & \\
+Left for the odd places: $\{1,7,23,24,39,43\}$.
+& \mk{M}{1} & \\
+Differences are preserved mod 50. The only pair of residues differing by $1$ is $35,36$, and the only such pair of numbers
+is $23,24$; so $35-n_1\equiv23$, $n_1\equiv12$.
+& \mk{E}{2}\mk{A}{1} & Systematic trial of $n_1$ is acceptable. \\
+Odd places: $a_1,a_3,\ldots,a_{11}=23,39,1,43,24,7$, exactly the remaining numbers.
+& \mk{A}{1}\mk{B}{1} & B1 for the check. \\
+Message: $23,37,39,45,1,43,43,47,24,43,7,3$.
+& \mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\verified{exhaustive search over all $50^2$ pairs $(n_0,n_1)$: the decoding above is the only one consistent with the given numbers (Q5).}
+
+%% =====================================================================
+\question{6}{Coupled linear differential equations}
+\provenance{self}{Written for this project.}
+\qsummary{Solve $\dot x+2x-5y=0$, $\dot y+ax-2y=2\cos t$ with $x=0$, $\dot y=0$ at $t=0$, for $a=1$; describe how the
+form of the solution differs when $a>1$.}
+
+\begin{marktable}
+First equation: $y=\tfrac15(\dot x+2x)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Substitute: $\tfrac15(\ddot x+2\dot x)+ax-\tfrac25(\dot x+2x)=2\cos t\iff\ddot x+(5a-4)x=10\cos t$.
+& \mk{M}{1}\mk{A}{1} & \\
+$a=1$: $\ddot x+x=10\cos t$.
+& \mk{A}{1} & \\
+Complementary function $A\cos t+B\sin t$.
+& \mk{M}{1}\mk{A}{1} & \\
+Resonance: try $t(C\cos t+D\sin t)$; particular integral $5t\sin t$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x(0)=0\Rightarrow A=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $t=0$ the second equation gives $0+0-2y(0)=2$, so $y(0)=-1$; then $\dot x(0)=5y(0)-2x(0)=-5$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dot x(0)=B=-5$, so $x=5(t-1)\sin t$.
+& \mk{A}{1} & \\
+$y=\tfrac15(\dot x+2x)=(2t-1)\sin t+(t-1)\cos t$.
+& \mk{M}{1}\mk{A}{1} & \\
+$a>1$: $\omega^2=5a-4>1$, so the natural frequency $\sqrt{5a-4}\ne1$ and there is no resonance.
+& \mk{B}{1} & \\
+Particular integral $\dfrac{10\cos t}{5(a-1)}$: $x,y$ are sums of oscillations of frequencies $1$ and $\sqrt{5a-4}$.
+& \mk{B}{1} & \\
+So the solutions stay bounded (amplitudes do not grow like $t$); they are periodic only when $\sqrt{5a-4}$ is rational.
+& \mk{E}{2} & \\
+\end{marktable}
+\qtotal
+\verified{the solution satisfies both equations and both initial conditions; the elimination step symbolically (Q6).}
+
+%% =====================================================================
+\question{7}{The series for $\tan^{-1}t$ and the error in $\pi$}
+\provenance{self}{Written for this project.}
+\qsummary{Prove the finite series for $\tan^{-1}t$ with integral remainder $(-1)^{n+1}\int_0^tx^{2n+2}/(1+x^2)\,\dd x$; bound
+the error between $\frac{t^{2n+3}}{2(2n+3)}$ and $\frac{t^{2n+3}}{2n+3}$ for $0\le t\le1$; deduce $4\sum_0^n\frac{(-1)^r}{2r+1}\to\pi$
+with error at least $10^{-2}$ for $n\le98$.}
+
+\begin{marktable}
+$\displaystyle\sum_{r=0}^n(-x^2)^r=\frac{1-(-x^2)^{n+1}}{1+x^2}$, so $\dfrac1{1+x^2}=\displaystyle\sum_{r=0}^n(-1)^rx^{2r}+(-1)^{n+1}\frac{x^{2n+2}}{1+x^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Integrate from $0$ to $t$ (using $\tan^{-1}0=0$) to obtain the stated identity.
+& \mk{M}{1}\mk{A}{2} & AG; sign of remainder must be right. \\
+For $0\le x\le t\le1$: $1\le1+x^2\le2$, so $\tfrac12x^{2n+2}\le\dfrac{x^{2n+2}}{1+x^2}\le x^{2n+2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Integrating over $[0,t]$ (all terms non-negative):
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{t^{2n+3}}{2(2n+3)}\le\Bigl|\tan^{-1}t-\displaystyle\sum_{r=0}^n\frac{(-1)^rt^{2r+1}}{2r+1}\Bigr|\le\dfrac{t^{2n+3}}{2n+3}$,
+& \mk{A}{1} & AG. \\
+the modulus being the remainder integral, which is non-negative.
+& \mk{E}{1} & \\
+$t=1$: $\bigl|\tfrac\pi4-S_n\bigr|\le\dfrac1{2n+3}\to0$
+& \mk{M}{1}\mk{A}{1} & \\
+so $4S_n\to\pi$.
+& \mk{E}{1} & \\
+Lower bound: $|\pi-4S_n|\ge\dfrac4{2(2n+3)}=\dfrac2{2n+3}$.
+& \mk{M}{1}\mk{A}{2} & \\
+For $n\le98$: $2n+3\le199$, so $|\pi-4S_n|\ge\dfrac2{199}>\dfrac2{200}=10^{-2}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for the strict comparison. \\
+\end{marktable}
+\qtotal
+\verified{the two-sided bound in 60-digit arithmetic for $n\le11$, $t\in\{0.1,0.5,0.9,1\}$; $|\pi-4S_{98}|=0.010101$ (Q7).}
+
+%% =====================================================================
+\question{8}{Parallelograms and a pair of strips}
+\provenance{self}{Written for this project.}
+\qsummary{Show that a parallelogram with given diagonals has greatest area when they are perpendicular, and that its area is
+at most half the square of the longer diagonal. For the set $A$ given by $|a_1x+b_1y-c_1|\le\delta$, $|a_2x+b_2y-c_2|\le\delta$
+($a_1b_2\ne a_2b_1$), sketch it and show it contains two points at squared distance at least $8\delta^2/|a_1b_2-a_2b_1|$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[blue!12] (-0.33,-1.33)--(1.67,-0.33)--(0.33,1.33)--(-1.67,0.33)--cycle;
+\draw[thick,blue] (-0.33,-1.33)--(1.67,-0.33)--(0.33,1.33)--(-1.67,0.33)--cycle;
+\foreach \s in {-1,1}{\draw (-3,{\s+1.5})--(3,{\s-1.5});}
+\foreach \s in {-1,1}{\draw ({-1.5+\s*0.5},-2.2)--({1.5+\s*0.5},2.2);}
+\draw[dashed] (-1.67,0.33)--(1.67,-0.33); \draw[dashed] (-0.33,-1.33)--(0.33,1.33);
+\node[font=\small] at (2.9,-0.95) {strip 1}; \node[font=\small] at (2.2,2.0) {strip 2};
+\end{tikzpicture}\\
+{\small $A$ is the parallelogram where two non-parallel strips (each of width $2\delta/\sqrt{a_i^2+b_i^2}$) overlap.}
+\end{center}
+
+\begin{marktable}
+The diagonals (lengths $p,q$, angle $\phi$) bisect each other, cutting the parallelogram into four triangles with sides $\tfrac p2,\tfrac q2$ and included angle $\phi$ or $\pi-\phi$.
+& \mk{M}{1} & \\
+Area $=4\cdot\tfrac12\cdot\tfrac p2\cdot\tfrac q2\sin\phi=\tfrac12pq\sin\phi$.
+& \mk{A}{2} & \\
+For fixed $p,q$ this is greatest when $\sin\phi=1$: perpendicular diagonals.
+& \mk{E}{2} & Must note $\sin\phi\le1$ with equality only at $\phi=\frac\pi2$. \\
+Area $\le\tfrac12pq\le\tfrac12\max(p,q)^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Sketch: each inequality is a closed strip; $a_1b_2\ne a_2b_1$ means the strips are not parallel, so $A$ is a parallelogram centred where the centre lines meet.
+& \mk{B}{2} & \\
+Area: the map $(x,y)\mapsto(u,v)=(a_1x+b_1y-c_1,\;a_2x+b_2y-c_2)$ is affine with Jacobian $a_1b_2-a_2b_1$, and sends $A$ onto the square $[-\delta,\delta]^2$ of area $4\delta^2$.
+& \mk{M}{1}\mk{A}{2} & Or: vertices from the four pairs of equations, then base $\times$ height. \\
+Area of $A=\dfrac{4\delta^2}{|a_1b_2-a_2b_1|}$.
+& \mk{A}{2} & \\
+If $D$ is the longer diagonal, $\tfrac12D^2\ge$ area, so $D^2\ge\dfrac{8\delta^2}{|a_1b_2-a_2b_1|}$.
+& \mk{M}{1}\mk{A}{2} & \\
+The ends of this diagonal are vertices of $A$, which belong to $A$ (the inequalities are not strict): take them as $(x_1,y_1)$, $(x_2,y_2)$.
+& \mk{E}{2} & \\
+$A$ is closed and bounded, so the required points exist; the bound is attained when the strips are perpendicular and of equal width (a square).
+& \mk{B}{1} & Any valid supplementary remark. \\
+\end{marktable}
+\qtotal
+\verified{for 200 random pairs of strips the longer diagonal satisfies the bound (Q8).}
+
+%% =====================================================================
+\question{9}{Direct products of groups}
+\provenance{self}{Written for this project.}
+\qsummary{Show $G\times H$ with componentwise multiplication is a group, and decide (with proof) whether (i) it is abelian iff
+$G,H$ are; (ii) it has a subgroup isomorphic to $G$; (iii) $\mathbb Z_2\times\mathbb Z_2\cong\mathbb Z_4$; (iv) $S_2\times S_3\cong S_6$.}
+
+\begin{marktable}
+Closure: $(g_1*g_2,h_1\circ h_2)\in G\times H$.
+& \mk{B}{1} & \\
+Associativity: componentwise, from associativity in $G$ and in $H$.
+& \mk{B}{2} & Must be shown, not asserted. \\
+Identity $(e_G,e_H)$.
+& \mk{B}{1} & \\
+Inverse of $(g,h)$ is $(g^{-1},h^{-1})$ (check both products).
+& \mk{B}{2} & \\
+\mpart{(i) True}
+If $G,H$ are abelian, the components commute, so $G\times H$ is abelian.
+& \mk{M}{1}\mk{A}{1} & \\
+Conversely $(g_1,e_H)(g_2,e_H)=(g_2,e_H)(g_1,e_H)\Rightarrow g_1*g_2=g_2*g_1$; similarly for $H$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii) True}
+$G'=\{(g,e_H):g\in G\}$ is a subgroup (closed, contains the identity and inverses)
+& \mk{M}{1}\mk{A}{1} & \\
+and $g\mapsto(g,e_H)$ is a bijective homomorphism $G\to G'$.
+& \mk{A}{1} & \\
+\mpart{(iii) False}
+Every element of $\mathbb Z_2\times\mathbb Z_2$ satisfies $x^2=e$ (order $\le2$), but $\mathbb Z_4$ has an element of order $4$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{2} & B1 for ``false''. \\
+\mpart{(iv) False}
+$|S_2\times S_3|=2\cdot6=12\ne720=|S_6|$, so no bijection exists.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 for ``false''. \\
+\end{marktable}
+\qtotal
+\verified{orders of elements in $\mathbb Z_2\times\mathbb Z_2$ and group orders (Q9).}
+
+%% =====================================================================
+\question{10}{Bernoulli polynomials}
+\provenance{self}{Written for this project. This question is discussed in S.~Siklos,
+\emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC~BY~4.0), problem 46; this scheme was written
+independently.}
+\qsummary{With $P_0=1$, $P_n'=nP_{n-1}$ and $\int_0^1P_n=0$ ($n\ge1$), prove $P_n(x+1)-P_n(x)=nx^{n-1}$, deduce
+$n\sum_{m=0}^km^{n-1}=P_n(k+1)-P_n(0)$, and hence $\sum_{m=0}^{1000}m^3=500500^2$.}
+
+\begin{marktable}
+$P_1'=1\Rightarrow P_1=x+c$; $\int_0^1P_1=\tfrac12+c=0$, so $P_1=x-\tfrac12$.
+& \mk{M}{1}\mk{A}{1} & \\
+$n=1$: $P_1(x+1)-P_1(x)=1=1\cdot x^0$.
+& \mk{B}{1} & \\
+Assume true for $n$ ($\ge1$). Let $D(x)=P_{n+1}(x+1)-P_{n+1}(x)$; then $D'(x)=(n+1)[P_n(x+1)-P_n(x)]=(n+1)nx^{n-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $D(x)=(n+1)x^n+C$.
+& \mk{M}{1}\mk{A}{1} & \\
+$C=D(0)=P_{n+1}(1)-P_{n+1}(0)=\displaystyle\int_0^1P_{n+1}'\,\dd x=(n+1)\int_0^1P_n\,\dd x=0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for noting $n\ge1$ is needed. \\
+Hence true for $n+1$, and for all $n\ge1$ by induction.
+& \mk{E}{1} & \\
+Put $x=0,1,\ldots,k$ and add: the left side telescopes to $P_n(k+1)-P_n(0)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$P_2=x^2-x+\tfrac16$, $P_3=x^3-\tfrac32x^2+\tfrac12x$, $P_4=x^4-2x^3+x^2-\tfrac1{30}=x^2(x-1)^2-\tfrac1{30}$.
+& \mk{M}{1}\mk{A}{3} & A1 each. \\
+$n=4$, $k=1000$: $4\displaystyle\sum_{m=0}^{1000}m^3=P_4(1001)-P_4(0)=1001^2\cdot1000^2$
+& \mk{M}{1}\mk{A}{1} & \\
+so $\displaystyle\sum_{m=0}^{1000}m^3=\Bigl(\frac{1000\cdot1001}2\Bigr)^2=(500500)^2$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The constant in $P_4$ cancels, so candidates who only find $P_4$ up to a constant lose one A mark but not the final mark.
+\end{examnotes}
+\verified{$P_1,\ldots,P_4$ from the definition; the difference identity for $n\le5$; the sum of cubes exactly (Q10).}
+
+%% =====================================================================
+\question{11}{The quickest way to reach the child}
+\provenance{self}{Written for this project.}
+\qsummary{A woman $a$\,m from a straight bank runs at $u$ and swims at $v$ to a stump $b$\,m downstream and $c$\,m out in the
+river. Find the equation for $x$ (entry point $x$\,m upstream of the stump) in still water; show that if the river flows at
+speed $v$ then $2vx^2(b-x)=u(x^2-c^2)[a^2+(b-x)^2]^{1/2}$; sketch the path for $b>c$, $b=c$, $b<c$.}
+
+\begin{marktable}
+\mpart{Still water}
+Run $\sqrt{a^2+(b-x)^2}$, swim $\sqrt{x^2+c^2}$: $\;T(x)=\dfrac{\sqrt{a^2+(b-x)^2}}u+\dfrac{\sqrt{x^2+c^2}}v$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & \\
+$T'(x)=-\dfrac{b-x}{u\sqrt{a^2+(b-x)^2}}+\dfrac{x}{v\sqrt{x^2+c^2}}=0$:
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{x}{v\sqrt{x^2+c^2}}=\dfrac{b-x}{u\sqrt{a^2+(b-x)^2}}$ (Snell's law).
+& \mk{A}{1} & \\
+$T$ is convex (sum of convex functions), so this stationary point is the minimum.
+& \mk{E}{1} & \\
+\mpart{River flowing at speed $v$}
+Ground velocity $=$ swimming velocity relative to the water $+$ current $v$ downstream.
+& \mk{B}{1} & \\
+To swim straight to the stump the ground velocity is $V\vect e$, $\vect e=(x,c)/\sqrt{x^2+c^2}$; $|V\vect e-v\,\vect i|=v$ gives $V=2v\,\vect e\cdot\vect i$
+& \mk{M}{1} & \\
+$=\dfrac{2vx}{\sqrt{x^2+c^2}}$, so the swim takes $\dfrac{x^2+c^2}{2vx}$.
+& \mk{A}{1}\mk{A}{1} & \\
+$T(x)=\dfrac{\sqrt{a^2+(b-x)^2}}u+\dfrac{x^2+c^2}{2vx}$, $\;T'(x)=-\dfrac{b-x}{u\sqrt{a^2+(b-x)^2}}+\dfrac{x^2-c^2}{2vx^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$T'=0\iff2vx^2(b-x)=u(x^2-c^2)[a^2+(b-x)^2]^{1/2}$.
+& \mk{A}{1} & AG. \\
+Again $T$ is convex for $x>0$, so this gives the minimum.
+& \mk{E}{1} & \\
+\mpart{Sketches}
+The two sides have the signs of $b-x$ and $x-c$, so $x$ lies between $c$ and $b$.
+& \mk{B}{2} & \\
+$b>c$: $c<x<b$, she runs obliquely downstream and swims in at a shallow angle ($<45^\circ$ to the bank).
+& \mk{B}{1} & \\
+$b=c$: $x=b=c$, she runs straight to the bank and swims along a line at $45^\circ$.
+& \mk{B}{1} & \\
+$b<c$: $b<x<c$, she runs obliquely \emph{upstream} and swims at more than $45^\circ$ to the bank.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\foreach \bb/\cc/\xx/\lab/\off in {4/2/3/{$b>c$}/0, 2/2/2/{$b=c$}/9, 2/4/3/{$b<c$}/18}{
+ \begin{scope}[xshift=\off cm]
+ \fill[blue!8] (-2.5,0) rectangle (5.5,-4.6);
+ \draw[thick] (-2.5,0)--(5.5,0);
+ \node[font=\footnotesize] at (4.3,-4.2) {current $\to$};
+ \fill (0,2) circle (2pt) node[above]{$W$};
+ \fill (\bb,-\cc) circle (2pt) node[right]{$S$};
+ \draw[red,thick,-{Latex[length=1.6mm]}] (0,2)--({\bb-\xx},0);
+ \draw[red,thick,dashed,-{Latex[length=1.6mm]}] ({\bb-\xx},0)--(\bb,-\cc);
+ \draw[gray] (0,2)--(0,0);
+ \node[font=\small] at (1.5,3) {\lab};
+ \end{scope}}
+\end{tikzpicture}\\
+{\small Paths for the flowing river ($W$ woman, $S$ stump; solid run, dashed swim). Drawn with $a=2$ and $(b,c,x)=(4,2,3)$, $(2,2,2)$, $(2,4,3)$.}
+\end{center}
+\begin{examnotes}
+\item Relative to the water she heads at angle $2\phi$ to the bank, where $\phi$ is the angle of her track: the swim
+velocity is $v(\cos2\phi,\sin2\phi)$.
+\item With the current equal to her swimming speed she cannot make progress upstream in the water, which is why $x>0$.
+\end{examnotes}
+\verified{numerical minimisation reproduces both stationarity equations and $x$ between $b$ and $c$ in four cases; swim speed formula by vectors (Q11).}
+
+%% =====================================================================
+\question{12}{A rotating firework}
+\provenance{self}{Written for this project.}
+\qsummary{A rod (mass $M$, length $2a$) rotates in a horizontal plane about a smooth pivot at one end; at its other end, at
+right angles, is a rocket: a uniform rod of mass $m=2\alpha l$ and length $2l$, attached by its front end. Fuel burns at
+rate $\alpha\beta$ and is ejected backwards at speed $u$ relative to the rocket. Show
+$\dot\omega=\frac{3\alpha\beta au}{2[Ma^2+2\alpha l(3a^2+l^2)]}$.}
+
+Take the pivot as origin, the rod along $\vect i$ (rotating), so the rocket occupies the points $2a\vect i-s\vect j$, $0\le s\le2l$,
+and points forward along $\vect j$, the direction of motion of the rod's end.
+
+\begin{marktable}
+Rod: $I=\tfrac13M(2a)^2=\tfrac43Ma^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Rocket: $\displaystyle\frac m{2l}\int_0^{2l}(4a^2+s^2)\,\dd s=4m\bigl(a^2+\tfrac13l^2\bigr)$
+& \mk{M}{1}\mk{A}{1} & \\
+so with $m=2\alpha l$: $I=\tfrac43\bigl[Ma^2+2\alpha l(3a^2+l^2)\bigr]$.
+& \mk{A}{1} & \\
+The pivot is smooth and gravity is vertical, so the angular momentum of the whole system about the vertical axis through the pivot is conserved.
+& \mk{B}{1} & \\
+In time $\delta t$ mass $\delta\mu=\alpha\beta\,\delta t$ leaves the rear point $2a\vect i-2l\vect j$.
+& \mk{M}{1} & \\
+Rear point velocity $\omega(2l\vect i+2a\vect j)$; ejected fuel velocity $2l\omega\vect i+(2a\omega-u)\vect j$.
+& \mk{M}{1}\mk{A}{1} & \\
+Its angular momentum about $O$: $\delta\mu\bigl[(4a^2+4l^2)\omega-2au\bigr]$.
+& \mk{M}{1}\mk{A}{1} & \\
+The rocket shortens from the rear (front end fixed, $m\propto l$), so $\delta I=-(4a^2+4l^2)\delta\mu$.
+& \mk{M}{1}\mk{A}{1} & Check: $\dd I/\dd m=4a^2+4l^2$. \\
+$I\omega=(I+\delta I)(\omega+\delta\omega)+\delta\mu[(4a^2+4l^2)\omega-2au]\Rightarrow I\,\delta\omega=2au\,\delta\mu$.
+& \mk{M}{1}\mk{A}{1} & \\
+$I\dfrac{\dd\omega}{\dd t}=2a\alpha\beta u$
+& \mk{M}{1}\mk{A}{1} & \\
+$\Rightarrow\dfrac{\dd\omega}{\dd t}=\dfrac{3\alpha\beta au}{2[Ma^2+2\alpha l(3a^2+l^2)]}$.
+& \mk{A}{1} & AG. \\
+Interpretation: the thrust $\alpha\beta u$ acts along the rocket's axis, at perpendicular distance $2a$ from the pivot.
+& \mk{E}{2} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A direct ``torque $=$ thrust $\times\,2a$'' argument with $I\dot\omega=2a\alpha\beta u$ is acceptable for full marks
+only if the candidate justifies that the mass loss itself contributes no extra torque (the fuel leaves with the local
+velocity of the rear point, apart from the relative velocity $u$).
+\end{examnotes}
+\verified{$I$ by symbolic integration; $\dd I/\dd m=4a^2+4l^2$ (Q12).}
+
+%% =====================================================================
+\question{13}{A particle on a falling rod}
+\provenance{self}{Written for this project.}
+\qsummary{A uniform rod (mass $3m$, length $2a$) hinged at one end is released from horizontal with a rough particle of mass $m$
+at its midpoint. Show $5a\dot\theta^2=8g\sin\theta$ until the particle slips, and with $\mu=\tfrac12$ that it slips when
+$\tan\theta=\tfrac1{26}$.}
+
+\begin{marktable}
+Moment of inertia about the hinge: $\tfrac13(3m)(2a)^2+ma^2=5ma^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Loss of potential energy when the rod has turned through $\theta$: $3mg\,a\sin\theta+mg\,a\sin\theta=4mga\sin\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\tfrac12\cdot5ma^2\dot\theta^2=4mga\sin\theta\Rightarrow5a\dot\theta^2=8g\sin\theta$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+Valid while there is no slipping: friction then does no net work.
+& \mk{E}{1} & \\
+Differentiating: $10a\dot\theta\ddot\theta=8g\cos\theta\,\dot\theta$, so $\ddot\theta=\dfrac{4g\cos\theta}{5a}$.
+& \mk{M}{1}\mk{A}{1} & \\
+The particle moves on a circle of radius $a$: acceleration $a\dot\theta^2$ towards the hinge and $a\ddot\theta$ perpendicular to the rod.
+& \mk{B}{1} & \\
+Perpendicular to the rod: $mg\cos\theta-N=ma\ddot\theta\Rightarrow N=\tfrac15mg\cos\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Along the rod, friction $F$ towards the hinge: $F-mg\sin\theta=ma\dot\theta^2$, so $F=mg\sin\theta+\tfrac85mg\sin\theta=\tfrac{13}5mg\sin\theta$.
+& \mk{M}{1}\mk{A}{2} & \\
+Slipping when $F=\mu N$: $\tfrac{13}5\sin\theta=\tfrac12\cdot\tfrac15\cos\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\tan\theta=\tfrac1{26}$.
+& \mk{A}{1} & AG. \\
+Friction acts towards the hinge (the particle tends to slide outwards), and $N>0$ throughout, so contact is maintained.
+& \mk{E}{2} & \\
+\end{marktable}
+\qtotal
+\verified{$\ddot\theta$, $N$ and $F$ symbolically; solution of $F=\frac12N$ (Q13).}
+
+%% =====================================================================
+\question{14}{Gravitational collapse of a uniform cloud}
+\provenance{self}{Written for this project.}
+\qsummary{From the given axial attraction of a thin disc, show a uniform sphere attracts a particle on its surface with force
+$kmM/r^2$; deduce $v\frac{\dd v}{\dd r}=-\frac{kM}{r^2}$ for the surface of a collapsing uniform cloud, and that starting from
+rest at radius $R$ it reaches $r=R\cos^2\alpha$ after time $\bigl(\frac{R^3}{2kM}\bigr)^{1/2}(\alpha+\frac12\sin2\alpha)$.}
+
+\begin{marktable}
+Slice the sphere into discs perpendicular to the diameter through the particle $P$. The disc at distance $b$ from $P$ has radius $\rho$ with $\rho^2=r^2-(r-b)^2=2rb-b^2$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & \\
+$\sqrt{\rho^2+b^2}=\sqrt{2rb}$.
+& \mk{A}{1} & \\
+Total force (all along the axis, so they add): $\displaystyle F=\int_0^{2r}2\pi mk\rho_0\Bigl(1-\sqrt{\frac b{2r}}\Bigr)\dd b$ \quad($\rho_0$ the density)
+& \mk{M}{1}\mk{A}{1} & \\
+$=2\pi mk\rho_0\bigl(2r-\tfrac43r\bigr)=\tfrac43\pi mk\rho_0r$.
+& \mk{A}{1} & \\
+With $M=\tfrac43\pi r^3\rho_0$: $F=\dfrac{kmM}{r^2}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+Symmetry: forces from the discs all lie along $PO$.
+& \mk{E}{1} & \\
+The cloud stays uniform, so a surface particle feels the attraction of the whole mass $M$ (constant):
+$\ddot r=-\dfrac{kM}{r^2}$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & \\
+With $v=-\dot r$: $\ddot r=-\dfrac{\dd v}{\dd t}=-\dfrac{\dd v}{\dd r}\dot r=v\dfrac{\dd v}{\dd r}$, giving the stated equation.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+Integrating with $v=0$ at $r=R$: $v^2=2kM\Bigl(\dfrac1r-\dfrac1R\Bigr)=\dfrac{2kM(R-r)}{rR}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$t=\displaystyle\int_r^R\frac{\dd r'}{v}=\sqrt{\frac R{2kM}}\int_r^R\sqrt{\frac{r'}{R-r'}}\,\dd r'$; put $r'=R\cos^2\phi$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\sqrt{\dfrac R{2kM}}\displaystyle\int_0^\alpha2R\cos^2\phi\,\dd\phi=\Bigl(\dfrac{R^3}{2kM}\Bigr)^{1/2}(\alpha+\tfrac12\sin2\alpha)$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\verified{the slice integral symbolically; numerical integration of $\ddot r=-kM/r^2$ reaches $R\cos^2\alpha$ at the stated time for three values of $\alpha$ (Q14).}
+
+%% =====================================================================
+\question{15}{How many tests should the doctor give?}
+\provenance{self}{Written for this project.}
+\qsummary{A patient has Fenland fever with probability $p$ (treatment \pounds100). A \pounds10 test is always positive for the
+fever and positive with probability $q$ otherwise. Testing stops at the first negative (dismiss) or after $n$ positives (treat).
+Show $E_{n+1}-E_n=10p-10(1-p)q^n(9-10q)$, that $n=3$ is optimal for $p=10^{-4}$, $q=10^{-2}$, and that $n=0$ is optimal for
+every $p$ when $q$ exceeds an explicit $q_0$.}
+
+\begin{marktable}
+Fever (prob.\ $p$): all $n$ tests positive, then treatment: cost $10n+100$.
+& \mk{M}{1}\mk{A}{1} & \\
+No fever: the $k$th test is given iff the first $k-1$ are positive, probability $q^{k-1}$
+& \mk{M}{1}\mk{A}{1} & \\
+and treatment follows iff all $n$ are positive, probability $q^n$.
+& \mk{A}{1} & \\
+$E_n=p(10n+100)+(1-p)\Bigl[10\displaystyle\sum_{k=1}^nq^{k-1}+100q^n\Bigr]$.
+& \mk{A}{1} & \\
+$E_{n+1}-E_n=10p+(1-p)\bigl[10q^n+100q^{n+1}-100q^n\bigr]=10p-10(1-p)q^n(9-10q)$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$p=10^{-4}$, $q=10^{-2}$: $E_{n+1}-E_n=10^{-3}-89(1-10^{-4})\,10^{-2n}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$q^n$ decreases and $9-10q>0$, so the differences increase with $n$.
+& \mk{M}{1}\mk{A}{1} & \\
+$n=0,1,2$: negative ($-89$, $-0.89$, $-0.0079$ to 2\,s.f.); $n=3$: $10^{-3}-8.9\times10^{-5}>0$.
+& \mk{A}{1} & \\
+So $E_0>E_1>E_2>E_3<E_4<\cdots$: choose $n=3$.
+& \mk{E}{1} & \\
+\mpart{(ii)}
+If $q\ge\tfrac9{10}$ then $9-10q\le0$ and $E_{n+1}-E_n\ge10p\ge0$ for all $n$;
+& \mk{M}{1}\mk{A}{1} & \\
+$q_0=\tfrac9{10}$.
+& \mk{A}{1} & \\
+Then $E_n$ is non-decreasing, so $n=0$ is optimal whatever $p$ (strictly better for $q>\frac9{10}$).
+& \mk{E}{1} & \\
+$q_0$ cannot be smaller: if $q<\tfrac9{10}$, small enough $p$ makes $E_1-E_0=10p-10(1-p)(9-10q)<0$.
+& \mk{E}{2} & \\
+\end{marktable}
+\qtotal
+\verified{the difference formula for 72 parameter sets; $\arg\min E_n=3$ for $p=10^{-4}$, $q=10^{-2}$; $n=0$ optimal for all $p$ when $q>0.9$ and not for $q=0.89$ (Q15).}
+
+%% =====================================================================
+\question{16}{Sample extremes; a newspaper lottery}
+\provenance{self}{Written for this project.}
+\qsummary{(i) For $n$ independent $U[0,1]$ variables with minimum $A$ and maximum $B$, find the limit of
+$p_n=\Prob(A\le k\text{ and }B\ge1-k)$ ($0<k<\frac12$) and comment. (ii) Each of $4\,000\,000$ readers independently wins
+with probability $p$; you keep your job only if one or two win. Show that your chance of keeping it is under $60\%$ for every $p$.}
+
+\begin{marktable}
+\mpart{(i)}
+Complement: $A>k$ or $B<1-k$. $\Prob(A>k)=(1-k)^n$, $\Prob(B<1-k)=(1-k)^n$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\Prob(A>k\text{ and }B<1-k)=\Prob(\text{all in }(k,1-k))=(1-2k)^n$.
+& \mk{A}{1} & \\
+$p_n=1-2(1-k)^n+(1-2k)^n$.
+& \mk{A}{1} & \\
+$0<1-2k<1-k<1$, so $p_n\to1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Comment: however small $k$, a large sample almost surely has points within $k$ of both ends; the sample range tends to $1$.
+& \mk{E}{2} & \\
+\mpart{(ii)}
+$X$, the number of winners, is $\mathrm{B}(N,p)$ with $N=4\times10^6$; keep the job iff $X\in\{1,2\}$.
+& \mk{B}{1} & \\
+For a non-negligible chance $p$ must be small ($Np$ moderate), so $X\approx\mathrm{Po}(\lambda)$, $\lambda=Np$.
+& \mk{B}{1}\mk{M}{1} & \\
+$\Prob(\text{keep})\approx\f(\lambda)=\ee^{-\lambda}\bigl(\lambda+\tfrac12\lambda^2\bigr)$.
+& \mk{A}{1} & \\
+$\f'(\lambda)=\ee^{-\lambda}(1-\tfrac12\lambda^2)$, zero at $\lambda=\sqrt2$, a maximum (sign change $+\to-$).
+& \mk{M}{1}\mk{A}{1} & \\
+$\f(\sqrt2)=\ee^{-\sqrt2}(1+\sqrt2)\approx0.587<0.6$.
+& \mk{A}{2} & \\
+The approximation is very good here: exactly, $\Prob(\text{keep})\le\ee^{-(N-2)p}\bigl(Np+\tfrac12(Np)^2\bigr)\le(1+\varepsilon)^2\f\bigl((N-2)p\bigr)$ with $\varepsilon=\frac2{N-2}$, so it is below $0.6$ for every $p$.
+& \mk{E}{2} & E1 for an informal justification of the Poisson approximation. \\
+Conclusion: whatever $p$ is chosen, the chance of keeping the job is less than $60\%$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The bound uses $(1-p)^{N-2}\le\ee^{-(N-2)p}$ and $\binom N2p^2\le\frac12(Np)^2$; the exact maximum is $0.58694$ at $Np=1.4142$.
+\end{examnotes}
+\verified{$p_5$ by Monte Carlo; exact binomial maximum $0.586936$ at $Np=\sqrt2$ (Q16).}
+
+\end{document}

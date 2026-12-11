@@ -1,0 +1,149 @@
+%% stepms.sty -- shared style for the STEP-MS mark schemes.
+%% Every year/paper file does \usepackage{../tex/stepms} and uses only the
+%% commands documented in CONVENTIONS.md, so all papers look the same.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{stepms}[2026/12/11 STEP mark scheme style v1.0]
+
+\RequirePackage[a4paper,margin=2cm,headheight=14pt]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{microtype}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{array,longtable,booktabs}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.markings}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\RequirePackage{enumitem}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{fancyhdr}
+\RequirePackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+%% ---------------------------------------------------------------- maths macros
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\f}{\mathrm{f}}
+\newcommand{\g}{\mathrm{g}}
+\newcommand{\Prob}{\mathrm{P}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\DeclareMathOperator{\cosec}{cosec}
+\DeclareMathOperator{\arsinh}{arsinh}
+\renewcommand{\le}{\leqslant}
+\renewcommand{\ge}{\geqslant}
+
+%% ---------------------------------------------------------------- paper metadata
+\newcommand{\stepyear}{}
+\newcommand{\steppaper}{}
+\newcommand{\steppaperurl}{}
+\newcommand{\steptexurl}{}
+\newcommand{\setpaper}[4]{%
+  \renewcommand{\stepyear}{#1}\renewcommand{\steppaper}{#2}%
+  \renewcommand{\steppaperurl}{#3}\renewcommand{\steptexurl}{#4}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small STEP \steppaper\ \stepyear\ --- Mark scheme}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\fancyfoot[R]{\scriptsize STEP-MS project}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%% ---------------------------------------------------------------- provenance labels
+%% \provenance{self}{note}       self-generated (no official scheme exists)
+%% \provenance{adapted}{source}  adapted from a named published solution
+%% \provenance{official}{source} official Cambridge Assessment / OCR scheme
+\definecolor{provself}{RGB}{0,90,160}
+\definecolor{provadapted}{RGB}{150,90,0}
+\definecolor{provofficial}{RGB}{0,120,60}
+\newcommand{\provenance}[2]{%
+  \def\@provtype{#1}%
+  \def\@self{self}\def\@adapted{adapted}\def\@official{official}%
+  \ifx\@provtype\@self\def\@provcol{provself}\def\@provtxt{Self-generated mark scheme}\fi
+  \ifx\@provtype\@adapted\def\@provcol{provadapted}\def\@provtxt{Adapted from a published solution}\fi
+  \ifx\@provtype\@official\def\@provcol{provofficial}\def\@provtxt{Official mark scheme}\fi
+  \begin{tcolorbox}[enhanced,colback=\@provcol!5,colframe=\@provcol!70,boxrule=0.5pt,
+      left=4pt,right=4pt,top=2pt,bottom=2pt,arc=2pt]
+  \small\textbf{\textcolor{\@provcol}{\@provtxt.}}\ #2
+  \end{tcolorbox}}
+
+%% ---------------------------------------------------------------- questions
+\newcounter{qmarks}
+\newcounter{qnum}
+\newcommand{\qtarget}{20}
+\newcommand{\@qtitle}{}
+%% \question{number}{short topic title}
+\newcommand{\question}[2]{%
+  \clearpage
+  \setcounter{qmarks}{0}\setcounter{qnum}{#1}%
+  \renewcommand{\@qtitle}{#2}%
+  \markboth{Question #1: #2}{}%
+  \phantomsection\addcontentsline{toc}{section}{Question #1: #2}%
+  {\Large\bfseries Question #1\hfill\normalsize\mdseries\itshape #2}\par
+  \vspace{-2pt}\rule{\linewidth}{0.8pt}\par}
+%% \qsummary{paraphrase of what the question asks -- never the verbatim text}
+\newcommand{\qsummary}[1]{%
+  \begin{tcolorbox}[colback=black!3,colframe=black!25,boxrule=0.4pt,arc=2pt,
+      left=4pt,right=4pt,top=2pt,bottom=2pt]
+  \small\textbf{What the question asks (paraphrase).} #1
+  \end{tcolorbox}}
+%% \verified{script and what was checked}
+\newcommand{\verified}[1]{{\footnotesize\textcolor{black!60}{\textbf{Checked:} #1}}\par}
+
+%% ---------------------------------------------------------------- the mark table
+%% Rows:  working & \mk{M}{1}\mk{A}{1} & guidance \\
+\newcolumntype{W}{>{\raggedright\arraybackslash}p{0.60\linewidth}}
+\newcolumntype{K}{>{\centering\arraybackslash}p{0.085\linewidth}}
+\newcolumntype{G}{>{\raggedright\arraybackslash\footnotesize}p{0.25\linewidth}}
+\newenvironment{marktable}[1][]{%
+  \par\smallskip
+  \ifx\relax#1\relax\else{\bfseries #1}\par\fi
+  \setlength{\LTpre}{2pt}\setlength{\LTpost}{2pt}%
+  \renewcommand{\arraystretch}{1.25}%
+  \begin{longtable}{@{}W@{\hspace{0.02\linewidth}}K@{\hspace{0.02\linewidth}}G@{}}
+  \toprule \textbf{Working} & \textbf{Marks} & \textbf{Guidance}\\ \midrule\endfirsthead
+  \multicolumn{3}{@{}l}{\footnotesize\itshape (continued)}\\
+  \toprule \textbf{Working} & \textbf{Marks} & \textbf{Guidance}\\ \midrule\endhead
+  \midrule\multicolumn{3}{r@{}}{\footnotesize\itshape continued overleaf}\\\endfoot
+  \bottomrule\endlastfoot}
+  {\end{longtable}}
+%% part heading inside a table
+\newcommand{\mpart}[1]{\multicolumn{3}{@{}l}{\textbf{#1}}\\*[1pt]}
+%% \mk{type}{value}: prints e.g. M1 and adds the value to the running total
+\newcommand{\mk}[2]{\addtocounter{qmarks}{#2}\mbox{\textbf{#1#2}}\ }
+%% \qtotal: closes a question and checks the marks add to 20
+\newcommand{\qtotal}{%
+  \ifnum\value{qmarks}=\qtarget\relax
+  \else
+    \PackageError{stepms}{Question \theqnum\space totals \theqmarks\space marks, not \qtarget}{Fix the mark allocation.}%
+  \fi
+  \par\smallskip
+  {\hfill\fbox{\textbf{Total for Question \theqnum: \theqmarks\ marks}}}\par}
+
+%% ---------------------------------------------------------------- notes after the table
+\newenvironment{examnotes}{%
+  \par\smallskip\textbf{Notes for markers}\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]\small}
+  {\end{itemize}}
+
+%% ---------------------------------------------------------------- legend for front matter
+\newcommand{\marklegend}{%
+\begin{tabular}{@{}l p{0.82\linewidth}@{}}
+\toprule
+\textbf{M} & Method mark: a correct, relevant method applied to the right quantities. Not lost for arithmetic slips.\\
+\textbf{dM} & Method mark that depends on the preceding M mark being earned.\\
+\textbf{A} & Accuracy mark: a correct result or statement; depends on the M mark(s) before it.\\
+\textbf{B} & Independent mark for a correct result, statement or sketch.\\
+\textbf{E} & Explanation mark: a required justification, deduction or proof step stated clearly and correctly.\\
+\textbf{AG} & Answer given in the question: full working is needed for the A/E mark.\\
+\textbf{ft} & Follow-through: allow the mark on the candidate's earlier (wrong) value.\\
+\textbf{oe / cao} & Or equivalent / correct answer only.\\
+\bottomrule
+\end{tabular}}
+
+\endinput
