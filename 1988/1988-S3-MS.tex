@@ -1,0 +1,777 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1988}{III}{https://step.maths.org/sites/default/files/stepdbquestions/88/88-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/88/88-S3.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1988}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/88/88-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1988 has been published, and no published solution of any 1988
+Paper III question was found. Every scheme in this document is \textbf{self-generated}: the solutions were worked from
+first principles and every final answer and key intermediate result was checked by computer algebra or numerical
+experiment (\texttt{1988/verify/verify\_1988\_S3.py}, 54 checks, all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and transcription notes}
+The database files on \texttt{step.maths.org} could not be downloaded from the build environment, so the questions were
+read from a text extraction of the database PDF on the \texttt{maths.org/step} mirror. Fractions and superscripts are
+flattened in that extraction; the readings below are the only ones consistent with the rest of each question, but none
+has been checked character by character against the PDF. Please report any difference.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q4: the hill is given as ``$x=\frac1{2a}(a^2-x^2)$''; the left side must be the height $z$. The formula is written
+in terms of $x$ only, but the road's ``horizontal semicircular'' section only lies on the hill if the hill is a surface
+of revolution, $z=(a^2-r^2)/(2a)$ for $r=\sqrt{x^2+y^2}\le a$, with the printed formula as its cross-section. The scheme
+uses that reading.
+\item Q6: the approximation to $\epsilon$ extracts as ``$3^{-1988}\,\sqrt3\,2$'', which could be $3^{-1988}\sqrt3/2$ or
+$3^{-1988}/(2\sqrt3)$. The correct value is $\epsilon\approx3^{-1988}/(2\sqrt3)=\tfrac12\sqrt3\cdot3^{-1989}$; the
+other reading is three times too large.
+\item Q8: ``show that $A_3=(t_1+t_2+t_3)^2A_1$'': $A_3$ is not defined; it should be $A_2$.
+\item Q10: ``$(n>3)$'' is probably $n\ge3$ (the extraction turns $\geqslant$ into $>$); the result holds for all $n\ge3$.
+\item Q14(ii): the displayed equation is read as $\dfrac{4a^2\dot\theta^2}{\cos^6\theta}+2ga(1-\tan^2\theta)=V^2$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Curve sketch and integral bound & $y'=x(2-x^2)\ee^{-x}/(1+x)^2$; turning points $x=0,\pm\sqrt2$; asymptote $x=-1$; $0<I<1$ ($I=\ee E_1(1)\approx0.596$).\\
+2 & Second-order difference equations & $v_n=\tfrac23(n+1)\bigl[(\tfrac12)^n-(-\tfrac14)^n\bigr]$.\\
+3 & A M\"obius map & (i) circle $|w-1|=1$; (ii) unit circle without $w=1$; (iii) real axis without $w=1$.\\
+4 & The king's road & $L'(b)=\pi-2\sqrt{1+b^2/a^2}>0$: take $b=0$, straight over the summit.\\
+5 & Financing a tunnel & $S_{T+m}=\{c[(1+k)^T-1](1+k)^m-d[(1+k)^m-1]\}/k$.\\
+6 & The 1988th derivative & $\f^{(1988)}=\tfrac12(3^{1988}\sin3x+\sin x)$; first zero $\tfrac\pi3+\epsilon$, $\epsilon\approx3^{-1988}/(2\sqrt3)$.\\
+7 & Orthogonal functions & $\lambda=\tfrac12\omega$; $(y_my_n'-y_ny_m')'=2(m-n)\omega y_my_n$; $\int y_my_n=0$.\\
+8 & Tangent and normal triangles & $A_2=(t_1+t_2+t_3)^2A_1$; normals concurrent iff $t_1+t_2+t_3=0$.\\
+9 & Element orders & $\operatorname{o}(h)=31$.\\
+10 & Four greyhounds & $r=\lambda\ee^{-\theta}$; $n$ dogs: $r=\lambda\ee^{-\theta\tan(\pi/n)}$.\\
+11 & Ladder against a smooth ramp & (i) $\mu=1/\sqrt3$; (ii) $\mu_{\min}=3\sqrt3/5$.\\
+12 & Oblique impact of equal balls & Maximum deflection $\sin^{-1}\frac{1+e}{3-e}$, at $\tan\beta=\sqrt{(1-e)/2}$.\\
+13 & Goal kick into the wind & $\vect r=(\vect g/k+\vect w)t+(\vect v_0-\vect g/k-\vect w)(1-\ee^{-kt})/k$; straight-line return when $\tan\alpha=g/(kw)$.\\
+14 & Bead on a parabolic wire & (i) $V=2\sqrt{ag}$; (ii) energy with $x=2a(1-\tan\theta)$.\\
+15 & Shelf and trolley & $M(n)=\dfrac n{1+p}+\dfrac{p^2\bigl((-p)^n-1\bigr)}{(1+p)^2}$.\\
+16 & Drawing without replacement & $\E X=nm/M$, $\Var X=nm(M-m)(M-n)/\bigl(M^2(M-1)\bigr)$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Curve sketch and an integral bound}
+\provenance{self}{Written for this project.}
+\qsummary{Sketch $y=x^2\ee^{-x}/(1+x)$ for all real $x$; show $\int_0^\infty x^2\ee^{-x}/(1+x)\,\dd x$ lies between $0$ and $1$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=L,width=6.4cm,height=5cm,axis lines=left,xmin=-3.6,xmax=-1,ymin=-70,ymax=0,
+  xlabel={$x$},ylabel={$y$},tick label style={font=\small},xtick={-3,-2,-1.414,-1},xticklabels={$-3$,$-2$,$-\sqrt2$,$-1$},
+  title={\small $x<-1$}]
+\addplot[blue,thick,domain=-3.6:-1.03,samples=150] {x^2*exp(-x)/(1+x)};
+\addplot[gray,dashed] coordinates {(-1.414,-70) (-1.414,-19.86)};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-1.414,-19.86)};
+\node[font=\small,anchor=south] at (axis cs:-1.414,-18.5) {$-19.9$};
+\end{axis}
+\begin{axis}[at={(L.east)},anchor=west,xshift=1.9cm,width=7.6cm,height=5cm,axis lines=left,xmin=-1,xmax=6,ymin=0,ymax=1,
+  xlabel={$x$},ylabel={$y$},tick label style={font=\small},xtick={-1,0,1.414,3,5},xticklabels={$-1$,$0$,$\sqrt2$,$3$,$5$},
+  ytick={0,0.201,1},yticklabels={$0$,$0.201$,$1$},title={\small $x>-1$}]
+\addplot[blue,thick,domain=-0.75:6,samples=200] {x^2*exp(-x)/(1+x)};
+\addplot[gray,dashed] coordinates {(1.414,0) (1.414,0.2014)};
+\end{axis}
+\end{tikzpicture}\\
+{\small The two branches on different scales; $x=-1$ is a vertical asymptote of both.}
+\end{center}
+
+\begin{marktable}
+Defined for $x\ne-1$; $y=0$ only at $x=0$, where the graph touches the axis (double zero).
+& \mk{B}{1} & \\
+Sign: $y>0$ for $x>-1$, $x\ne0$; $y<0$ for $x<-1$.
+& \mk{B}{1} & \\
+$\ln|y|=2\ln|x|-x-\ln|1+x|$: $\dfrac{y'}y=\dfrac2x-1-\dfrac1{1+x}=\dfrac{2-x^2}{x(1+x)}$, so $y'=\dfrac{x(2-x^2)\ee^{-x}}{(1+x)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Stationary points: $x=0$ (minimum, $y=0$);
+& \mk{A}{1} & \\
+$x=\sqrt2$: maximum $y=\dfrac{2\ee^{-\sqrt2}}{1+\sqrt2}\approx0.201$;
+& \mk{A}{1} & \\
+$x=-\sqrt2$: maximum of the left branch, $y=\dfrac{2\ee^{\sqrt2}}{1-\sqrt2}\approx-19.9$.
+& \mk{A}{1} & \\
+Vertical asymptote $x=-1$: $y\to+\infty$ as $x\to-1^+$, $y\to-\infty$ as $x\to-1^-$.
+& \mk{B}{1} & \\
+$y\to0^+$ as $x\to\infty$ (the $x$-axis is an asymptote).
+& \mk{B}{1} & \\
+$y\sim x\ee^{-x}\to-\infty$ (very fast) as $x\to-\infty$.
+& \mk{B}{1} & \\
+Sketch showing all of these features.
+& \mk{B}{2} & B1 right branch; B1 left branch. \\
+\mpart{The integral}
+The integrand is continuous, non-negative on $[0,\infty)$ and positive except at $0$, so $I>0$;
+& \mk{E}{1} & \\
+it converges because $0\le x^2\ee^{-x}/(1+x)\le x\ee^{-x}$.
+& \mk{B}{1} & \\
+For $x>0$: $\dfrac{x^2}{1+x}<x$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\int_0^\infty x\ee^{-x}\,\dd x=\bigl[-x\ee^{-x}\bigr]_0^\infty+\int_0^\infty\ee^{-x}\,\dd x=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Hence $0<I<1$.
+& \mk{A}{1} & \\
+Sharper: $\dfrac{x^2}{1+x}=x-1+\dfrac1{1+x}$ gives $I=\int_0^\infty\dfrac{\ee^{-x}}{1+x}\dd x\in(\tfrac12,1)$; in fact $I\approx0.596$.
+& \mk{B}{1} & Any correct sharper statement. \\
+\end{marktable}
+\qtotal
+\verified{$y'$ symbolically; the turning values; the four limits; $I=\ee E_1(1)=0.5963$ by quadrature
+(\texttt{verify\_1988\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Second-order difference equations}
+\provenance{self}{Written for this project.}
+\qsummary{For $au_{n+2}+bu_{n+1}+cu_n=0$, where $ax^2+bx+c=0$ has distinct real roots $\alpha,\beta$: show $u_n=A\alpha^n+B\beta^n$
+with given $A,B$ satisfies it, and by induction is the only solution; solve
+$8(n+2)(n+1)v_{n+2}-2(n+3)(n+1)v_{n+1}-(n+3)(n+2)v_n=0$ with $v_0=0$, $v_1=1$.}
+
+\begin{marktable}
+$a\alpha^2+b\alpha+c=0$ and $a\beta^2+b\beta+c=0$.
+& \mk{M}{1} & \\
+$au_{n+2}+bu_{n+1}+cu_n=A\alpha^n(a\alpha^2+b\alpha+c)+B\beta^n(a\beta^2+b\beta+c)=0$.
+& \mk{A}{1} & \\
+$A+B=u_0$, $A\alpha+B\beta=u_1$ give $A=\dfrac{u_1-\beta u_0}{\alpha-\beta}$, $B=\dfrac{u_1-\alpha u_0}{\beta-\alpha}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Induction: if a solution agrees with the formula at $n$ and $n+1$, the recurrence fixes the next term ($a\ne0$),
+which the formula also satisfies, so they agree at $n+2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$a\ne0$ because the quadratic has two roots.
+& \mk{E}{1} & \\
+Base: agreement at $n=0,1$ by the choice of $A,B$.
+& \mk{B}{1} & \\
+Hence the formula gives the only solution with the given $u_0,u_1$.
+& \mk{E}{1} & \\
+\mpart{The $v$ equation}
+Divide by $(n+1)(n+2)(n+3)$: $\dfrac{8v_{n+2}}{n+3}-\dfrac{2v_{n+1}}{n+2}-\dfrac{v_n}{n+1}=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+With $u_n=v_n/(n+1)$: $8u_{n+2}-2u_{n+1}-u_n=0$.
+& \mk{A}{1} & \\
+$8x^2-2x-1=0$: roots $\tfrac12$, $-\tfrac14$.
+& \mk{B}{1} & \\
+$u_0=0$, $u_1=\tfrac12$.
+& \mk{B}{1} & \\
+$A=\dfrac{1/2}{3/4}=\tfrac23$, $B=-\tfrac23$.
+& \mk{M}{1}\mk{A}{1} & \\
+$v_n=\tfrac23(n+1)\Bigl[\bigl(\tfrac12\bigr)^n-\bigl(-\tfrac14\bigr)^n\Bigr]$.
+& \mk{A}{2} & A1 for $u_n$ only. \\
+Unique, by the first part.
+& \mk{E}{1} & \\
+Check: the recurrence at $n=0$ gives $16v_2=6$, $v_2=\tfrac38$, as the formula does.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\verified{the general solution symbolically; $v_n$ against the recurrence exactly for $n\le41$
+(\texttt{verify\_1988\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{A M\"obius map}
+\provenance{self}{Written for this project.}
+\qsummary{Parametrise $|z-\ii|=2$. For $w=(z+\ii)/(z-\ii)$, find and sketch the locus of $w$ when (i) $|z-\ii|=2$,
+(ii) $z$ is real, (iii) $z$ is imaginary.}
+
+\begin{marktable}
+$z=\ii+2\ee^{\ii\theta}=2\cos\theta+\ii(1+2\sin\theta)$, $0\le\theta<2\pi$.
+& \mk{B}{2} & B1 centre and radius; B1 parametric form. \\
+$w=1+\dfrac{2\ii}{z-\ii}$; equivalently $z=\ii\,\dfrac{w+1}{w-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(i)}
+$w=1+\dfrac{2\ii}{2\ee^{\ii\theta}}=1+\ii\ee^{-\ii\theta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Locus: the circle $|w-1|=1$ (centre $1$, radius $1$),
+& \mk{A}{1} & \\
+all of it, as $\theta$ runs over $[0,2\pi)$.
+& \mk{B}{1} & \\
+Sketch.
+& \mk{B}{1} & \\
+\mpart{(ii)}
+$z=x$ real: $|x+\ii|=|x-\ii|$, so $|w|=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$w=1$ is never attained ($2\ii/(z-\ii)\ne0$); every other point of the unit circle is ($x=\ii(w+1)/(w-1)$ is real when $|w|=1$, $w\ne1$).
+& \mk{A}{1}\mk{E}{1} & \\
+Sketch: unit circle with $w=1$ excluded.
+& \mk{B}{1} & \\
+\mpart{(iii)}
+$z=\ii y$ ($y$ real, $y\ne1$): $w=\dfrac{y+1}{y-1}$, real.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{y+1}{y-1}=1+\dfrac2{y-1}$ takes every real value except $1$.
+& \mk{A}{1}\mk{E}{1} & \\
+Sketch: the real axis with $w=1$ excluded.
+& \mk{B}{1} & \\
+$z=\ii$ itself ($y=1$) is excluded: $w$ is undefined there, and $|w|\to\infty$ as $z\to\ii$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[->] (-2.5,0)--(3.3,0) node[right]{\small Re $w$}; \draw[->] (0,-1.5)--(0,1.6) node[above]{\small Im $w$};
+\draw[thick,blue] (1,0) circle (1); \node[blue] at (2.4,0.9) {\small (i)};
+\draw[thick,red] (0,0) circle (1); \node[red] at (-1.2,0.95) {\small (ii)};
+\draw[thick,green!50!black] (-2.5,0.03)--(3.2,0.03); \node[green!50!black,below] at (-2,0) {\small (iii)};
+\draw[fill=white] (1,0) circle (2.5pt); \node[below right] at (1,0) {\small $1$};
+\end{tikzpicture}\\
+{\small The point $w=1$ (open circle) is excluded in (ii) and (iii); it is the centre of the circle in (i).}
+\end{center}
+\verified{all three loci at 400 random points each, and the exclusion of $w=1$ (\texttt{verify\_1988\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{The king's road}
+\provenance{self}{Written for this project. Uses the surface-of-revolution reading of the hill (see the transcription notes).}
+\qsummary{A plain with a central parabolic hill $z=(a^2-x^2)/(2a)$ ($|x|\le a$; $0$ outside). A road from $(-R,0)$ to $(R,0)$
+goes up the hill in the $(x,z)$ plane to height $(a^2-b^2)/(2a)$, round a horizontal semicircle, and down the other side.
+Advise on $b$ to make the road shortest.}
+
+\begin{marktable}
+The hill is the paraboloid $z=(a^2-r^2)/(2a)$, $r\le a$; at height $(a^2-b^2)/(2a)$ its contour is the circle $r=b$.
+& \mk{B}{2} & B1 interpretation; B1 radius of the semicircle. \\
+Level ground: $R-a$ on each side.
+& \mk{B}{1} & \\
+Each climb: $\int_b^a\sqrt{1+z'(x)^2}\,\dd x$ with $z'=-x/a$.
+& \mk{M}{1}\mk{A}{1} & \\
+Semicircle: $\pi b$.
+& \mk{B}{1} & \\
+$L(b)=2(R-a)+2\int_b^a\sqrt{1+x^2/a^2}\,\dd x+\pi b$.
+& \mk{A}{1} & \\
+$L'(b)=\pi-2\sqrt{1+b^2/a^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+For $0\le b\le a$: $2\sqrt{1+b^2/a^2}\le2\sqrt2<\pi$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $L'(b)>0$ throughout: $L$ is increasing.
+& \mk{E}{1} & \\
+Minimum at $b=0$ (no semicircle): the road should go straight over the summit.
+& \mk{A}{1}\mk{E}{1} & \\
+Advice: choose $b=0$.
+& \mk{A}{1} & \\
+$L(0)=2(R-a)+a\bigl[\sqrt2+\ln(1+\sqrt2)\bigr]\approx2R+0.296a$.
+& \mk{M}{1}\mk{A}{1} & $\int_0^a\sqrt{1+x^2/a^2}\,\dd x=\tfrac a2\bigl[\sqrt2+\operatorname{arsinh}1\bigr]$. \\
+Going round at ground level ($b=a$) costs $2(R-a)+\pi a\approx2R+1.14a$.
+& \mk{B}{1} & \\
+The stationary point $b=\tfrac12a\sqrt{\pi^2-4}\approx1.21a$ lies outside $[0,a]$.
+& \mk{B}{1} & \\
+The conclusion depends on the hill's slope at its foot ($45^\circ$ here): only a much steeper hill would make an interior $b$ optimal.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{$L(b)$ by quadrature on a grid of $b$, its derivative, and $L(0)$ in closed form (\texttt{verify\_1988\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Financing a tunnel}
+\provenance{self}{Written for this project.}
+\qsummary{Each day a firm borrows $c$ for digging plus the daily interest ($100k\%$) on its debt; after $T$ days the tunnel
+earns $d$ a day, all used to pay interest and repay debt. Show $S_n=c[(1+k)^n-1]/k$ for $n\le T$; find $S_{T+m}$ while it is
+positive; show the debt is paid off if $d/c>(1+k)^T-1$.}
+
+\begin{marktable}
+$S_n=S_{n-1}+kS_{n-1}+c=(1+k)S_{n-1}+c$, $S_0=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $S_n=c\bigl[1+(1+k)+\cdots+(1+k)^{n-1}\bigr]=\dfrac{c[(1+k)^n-1]}k$.
+& \mk{M}{1}\mk{A}{1} & AG. Induction equally good. \\
+After completion: $S_{T+j}=(1+k)S_{T+j-1}-d$ while the debt is positive.
+& \mk{M}{1}\mk{A}{1} & \\
+$S_{T+m}=(1+k)^mS_T-d\dfrac{(1+k)^m-1}k$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{c[(1+k)^T-1](1+k)^m-d[(1+k)^m-1]}k$.
+& \mk{A}{1} & \\
+Rewrite: $S_{T+m}=\dfrac dk-\dfrac{(1+k)^m}k\bigl\{d-c[(1+k)^T-1]\bigr\}$.
+& \mk{M}{1}\mk{A}{1} & \\
+If $d>c[(1+k)^T-1]$ the bracket is positive and $(1+k)^m\to\infty$, so the expression eventually becomes $\le0$:
+& \mk{M}{1}\mk{A}{1} & \\
+the debt is paid off.
+& \mk{E}{1} & \\
+Explicitly, at the first $m$ with $(1+k)^m\ge\dfrac d{d-c[(1+k)^T-1]}$.
+& \mk{B}{1} & \\
+If $d\le c[(1+k)^T-1]$ the debt never falls: it stays at $S_T$ (equality) or grows.
+& \mk{B}{1}\mk{E}{1} & \\
+Interpretation: $c[(1+k)^T-1]=kS_T$ is the interest on the final debt; earnings must exceed it.
+& \mk{E}{1}\mk{B}{1} & \\
+The formula for $S_{T+m}$ is valid only while the debt is positive (hence ``given $S_{T+m}>0$'').
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{both formulas against a day-by-day simulation, and the pay-off criterion in 300 random cases
+(\texttt{verify\_1988\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{The 1988th derivative}
+\provenance{self}{Written for this project. See the transcription note on the printed value of $\epsilon$.}
+\qsummary{For $\f(x)=\sin2x\cos x$, find the 1988th derivative; show its smallest positive zero is $\frac13\pi+\epsilon$
+with $\epsilon$ approximately a given tiny number.}
+
+\begin{marktable}
+$\f(x)=\tfrac12(\sin3x+\sin x)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd^n}{\dd x^n}\sin px=p^n\sin\bigl(px+\tfrac12n\pi\bigr)$.
+& \mk{M}{1}\mk{A}{1} & Or the derivatives repeat with period 4. \\
+$1988=4\times497$, so $\sin(px+994\pi)=\sin px$:
+& \mk{A}{1} & \\
+$\f^{(1988)}(x)=\tfrac12\bigl(3^{1988}\sin3x+\sin x\bigr)$.
+& \mk{A}{1} & \\
+For $0<x\le\frac\pi3$: $\sin3x\ge0$ and $\sin x>0$, so $\f^{(1988)}(x)>0$;
+& \mk{M}{1}\mk{A}{1} & \\
+in particular $\f^{(1988)}(\frac\pi3)=\tfrac14\sqrt3>0$, and there is no zero in $(0,\tfrac\pi3]$.
+& \mk{E}{1} & \\
+Just beyond $\frac\pi3$, $\sin3x<0$ and the huge factor $3^{1988}$ makes the derivative negative (e.g.\ at $x=\frac\pi3+3^{-1987}$),
+so there is a zero in between.
+& \mk{M}{1}\mk{A}{1} & \\
+Put $x=\frac\pi3+\epsilon$: $\sin3x=\sin(\pi+3\epsilon)=-\sin3\epsilon$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $3^{1988}\sin3\epsilon=\sin(\tfrac\pi3+\epsilon)$.
+& \mk{M}{1} & \\
+$\epsilon$ tiny: $3^{1988}\cdot3\epsilon\approx\tfrac12\sqrt3$,
+& \mk{A}{1} & \\
+$\epsilon\approx\tfrac12\sqrt3\cdot3^{-1989}=\dfrac{3^{-1988}}{2\sqrt3}$.
+& \mk{A}{2} & Not $3^{-1988}\sqrt3/2$: A1 only for that. \\
+Justification: $\sin3\epsilon=3\epsilon(1+O(\epsilon^2))$ and $\sin(\frac\pi3+\epsilon)=\frac12\sqrt3(1+O(\epsilon))$, so the relative error is $O(\epsilon)$.
+& \mk{E}{1} & \\
+This is the first sign change of $\f^{(1988)}$, so it is the smallest positive zero.
+& \mk{E}{1} & \\
+$\epsilon\approx10^{-949}$: the derivative's first zero is indistinguishable from $\frac\pi3$ in any practical sense.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Candidates who obtain $\epsilon\approx3^{-1988}/(2\sqrt3)$ and note that it differs from a printed $3^{-1988}\sqrt3/2$
+by a factor of 3 earn full marks.
+\end{examnotes}
+\verified{the 12th derivative pattern symbolically; the zero found by Newton's method with 1100-digit arithmetic agrees
+with $\tfrac12\sqrt3\cdot3^{-1989}$ to 900 significant figures; positivity on $(0,\frac\pi3]$ (\texttt{verify\_1988\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Orthogonal functions}
+\provenance{self}{Written for this project.}
+\qsummary{$y_n''-\omega^2x^2y_n=-(2n+1)\omega y_n$ with $y_n,y_n'\to0$ as $x\to\pm\infty$. Verify $y_0=\ee^{-\lambda x^2}$ and
+$y_1=x\ee^{-\lambda x^2}$ for suitable $\lambda$; show $(y_my_n'-y_ny_m')'=2(m-n)\omega y_my_n$; deduce $\int_{-\infty}^\infty y_my_n\,\dd x=0$ for $m\ne n$.}
+
+\begin{marktable}
+$y_0'=-2\lambda xy_0$, $y_0''=(4\lambda^2x^2-2\lambda)y_0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Substituting: $(4\lambda^2-\omega^2)x^2-2\lambda=-\omega$ for all $x$, so $\lambda=\tfrac12\omega$ ($\lambda>0$).
+& \mk{M}{1}\mk{A}{1} & \\
+$y_1''=(4\lambda^2x^3-6\lambda x)\ee^{-\lambda x^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(4\lambda^2-\omega^2)x^3-6\lambda x=-3\omega x$: again $\lambda=\tfrac12\omega$.
+& \mk{A}{1} & \\
+Both functions and their derivatives are polynomials times $\ee^{-\omega x^2/2}$, so tend to $0$ as $x\to\pm\infty$.
+& \mk{B}{2} & \\
+\mpart{(b)}
+$\dfrac{\dd}{\dd x}(y_my_n'-y_ny_m')=y_my_n''-y_ny_m''$
+& \mk{M}{1}\mk{A}{1} & The $y_m'y_n'$ terms cancel. \\
+$=y_m\bigl(\omega^2x^2-(2n+1)\omega\bigr)y_n-y_n\bigl(\omega^2x^2-(2m+1)\omega\bigr)y_m$
+& \mk{M}{1}\mk{A}{1} & \\
+$=2(m-n)\omega\,y_my_n$.
+& \mk{A}{1} & AG. \\
+\mpart{(c)}
+Integrate over $(-\infty,\infty)$: $\bigl[y_my_n'-y_ny_m'\bigr]_{-\infty}^{\infty}=2(m-n)\omega\int y_my_n\,\dd x$.
+& \mk{M}{1}\mk{A}{1} & \\
+The left side is $0$ by the boundary conditions.
+& \mk{E}{1} & \\
+$m\ne n$ and $\omega>0$, so $\int_{-\infty}^\infty y_my_n\,\dd x=0$.
+& \mk{A}{1}\mk{E}{1} & \\
+Check: $\int y_0y_1\,\dd x=0$ directly, as $y_0y_1$ is odd.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\verified{both residuals symbolically (forcing $\lambda=\omega/2$); the derivative identity; numerical orthogonality of
+$y_0,y_1,y_2$ for $\omega=1.3$ (\texttt{verify\_1988\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Tangent and normal triangles}
+\provenance{self}{Written for this project. Uses $A_2$ for the printed ``$A_3$'' (see the transcription notes).}
+\qsummary{Find the tangent and normal to $y^2=4ax$ at $(at^2,2at)$. For three points with distinct $t_1,t_2,t_3$, let $A_1$,
+$A_2$ be the areas of the triangles formed by the three tangents and by the three normals; show $A_2=(t_1+t_2+t_3)^2A_1$;
+deduce a necessary and sufficient condition for the normals to be concurrent.}
+
+\begin{marktable}
+Gradient $\dfrac{\dd y}{\dd x}=\dfrac1t$: tangent $ty=x+at^2$;
+& \mk{M}{1}\mk{A}{1} & \\
+normal $y+tx=2at+at^3$.
+& \mk{A}{1} & \\
+Tangents at $t_i,t_j$ meet at $T_{ij}=\bigl(at_it_j,\;a(t_i+t_j)\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Normals at $t_i,t_j$ meet at $N_{ij}=\bigl(a(t_i^2+t_it_j+t_j^2+2),\;-at_it_j(t_i+t_j)\bigr)$.
+& \mk{M}{1}\mk{A}{2} & A1 each coordinate. \\
+$T_{12}-T_{13}=a(t_2-t_3)(t_1,1)$, $T_{12}-T_{23}=a(t_1-t_3)(t_2,1)$, so
+$A_1=\tfrac12a^2\bigl|(t_1-t_2)(t_2-t_3)(t_3-t_1)\bigr|$.
+& \mk{M}{1}\mk{A}{1} & Determinant formula equally good. \\
+$N_{12}-N_{13}=a(t_2-t_3)\sigma(1,-t_1)$, $N_{12}-N_{23}=a(t_1-t_3)\sigma(1,-t_2)$, where $\sigma=t_1+t_2+t_3$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $A_2=\tfrac12a^2\sigma^2\bigl|(t_1-t_2)(t_2-t_3)(t_3-t_1)\bigr|$.
+& \mk{A}{1} & \\
+Hence $A_2=(t_1+t_2+t_3)^2A_1$.
+& \mk{A}{1} & AG (for ``$A_3$''). \\
+Concurrent normals give a degenerate triangle, so $A_2=0$; $A_1\ne0$ (distinct $t_i$), hence $t_1+t_2+t_3=0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+Conversely, if $t_1+t_2+t_3=0$ then $N_{12}=N_{13}=N_{23}$ (the differences above vanish),
+& \mk{M}{1}\mk{A}{1} & \\
+the common point being $\bigl(a(2-t_1t_2-t_2t_3-t_3t_1),\,at_1t_2t_3\bigr)$. So the condition is $t_1+t_2+t_3=0$.
+& \mk{E}{1} & Zero area alone shows collinear, not concurrent: the converse must be shown. \\
+\end{marktable}
+\qtotal
+\verified{intersection points, both signed areas and the identity $A_2=(t_1+t_2+t_3)^2A_1$ symbolically; coincidence of the
+normal intersections when $t_3=-t_1-t_2$ (\texttt{verify\_1988\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Element orders}
+\provenance{self}{Written for this project.}
+\qsummary{In a finite group: show $o(g)=n$ and $g^N=e$ imply $n\mid N$; prove $gh^mg^{-1}=(ghg^{-1})^m$ for every integer $m$;
+if $g^5=e$, $h\ne e$, $ghg^{-1}=h^2$, prove $g^2hg^{-2}=h^4$ and find $o(h)$.}
+
+\begin{marktable}
+\mpart{(i)}
+Write $N=qn+r$, $0\le r<n$.
+& \mk{M}{1} & \\
+$g^r=g^N(g^n)^{-q}=e$.
+& \mk{A}{1} & \\
+$r>0$ would contradict the minimality of $n$, so $r=0$
+& \mk{E}{1} & \\
+and $n\mid N$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+For $m\ge1$: $(ghg^{-1})^m=gh(g^{-1}g)h(g^{-1}g)\cdots hg^{-1}=gh^mg^{-1}$ (or induction).
+& \mk{M}{1}\mk{A}{1} & \\
+$m=0$: both sides are $e$.
+& \mk{B}{1} & \\
+$m<0$: $(ghg^{-1})^{-1}=gh^{-1}g^{-1}$; apply the positive case to $h^{-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(iii)}
+$g^2hg^{-2}=g(ghg^{-1})g^{-1}=gh^2g^{-1}=(ghg^{-1})^2=h^4$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+By induction $g^khg^{-k}=h^{2^k}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$k=5$: $h=g^5hg^{-5}=h^{32}$, so $h^{31}=e$.
+& \mk{M}{1}\mk{A}{1} & \\
+By (i), $o(h)\mid31$; $31$ is prime and $h\ne e$,
+& \mk{M}{1}\mk{E}{1} & \\
+so $o(h)=31$.
+& \mk{A}{1} & \\
+Such a group exists: on $\mathbb Z_{31}$ take $h(x)=x+1$, $g(x)=2x$; then $g^5=e$ ($2^5\equiv1$) and $ghg^{-1}=h^2$.
+& \mk{B}{2} & Not required; rewards checking the answer is attainable. \\
+\end{marktable}
+\qtotal
+\verified{the example in the affine group of $\mathbb Z_{31}$, including $o(h)=31$ and $g^2hg^{-2}=h^4$
+(\texttt{verify\_1988\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Four greyhounds}
+\provenance{self}{Written for this project.}
+\qsummary{Four dogs start at the corners of a large square; each runs at speed $v$ straight towards the next. Show that
+$A$'s path is $r=\lambda\ee^{-\theta}$ (origin at the centre); generalise to $n$ dogs at the corners of a regular $n$-gon.}
+
+\begin{marktable}
+By symmetry the dogs always form a square centred at the centre $O$ of the field (rotating and shrinking).
+& \mk{B}{1}\mk{E}{1} & E1: the symmetry argument stated. \\
+$A$ runs along $AB$, which makes angle $\tfrac\pi4$ with $AO$.
+& \mk{M}{1}\mk{A}{1} & \\
+Polar components (with $\theta$ increasing in the sense $A\to B$): $\dot r=-v\cos\tfrac\pi4$, $r\dot\theta=v\sin\tfrac\pi4$.
+& \mk{M}{1}\mk{A}{2} & \\
+$\dot\theta=v\sin\tfrac\pi4/r>0$, so $\theta$ increases steadily and $r$ may be treated as a function of $\theta$:
+& \mk{E}{1} & \\
+$\dfrac{\dd r}{\dd\theta}=\dfrac{\dot r}{\dot\theta}=-r$,
+& \mk{M}{1}\mk{A}{1} & \\
+$r=\lambda\ee^{-\theta}$ ($\lambda$ = initial distance from $O$, initial line through $A$'s start).
+& \mk{A}{1} & AG. \\
+\mpart{$n$ dogs}
+Same symmetry: a regular $n$-gon centred at $O$.
+& \mk{B}{1} & \\
+Angle $OAB=\tfrac12\bigl(\pi-\tfrac{2\pi}n\bigr)=\tfrac\pi2-\tfrac\pi n$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dot r=-v\sin\tfrac\pi n$, $r\dot\theta=v\cos\tfrac\pi n$.
+& \mk{A}{2} & \\
+$\dfrac{\dd r}{\dd\theta}=-r\tan\tfrac\pi n$,
+& \mk{M}{1}\mk{A}{1} & \\
+$r=\lambda\ee^{-\theta\tan(\pi/n)}$.
+& \mk{A}{1} & $n=4$ recovers the first result. \\
+They meet at $O$ after time $\lambda/(v\sin\frac\pi n)$, each having run $\lambda/\sin\frac\pi n$ (for the square, the side length) while circling $O$ infinitely often.
+& \mk{B}{1} & Any correct further comment. \\
+\end{marktable}
+\qtotal
+\verified{direct simulation of 3, 4 and 6 dogs: $r\ee^{\theta\tan(\pi/n)}$ stays constant to $0.2\%$ along $A$'s path
+(\texttt{verify\_1988\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{Ladder against a smooth ramp}
+\provenance{self}{Written for this project.}
+\qsummary{A uniform ladder (length $l$, mass $m$) has its foot on rough ground ($\mu$) at distance $l/\sqrt3$ from the foot of a
+smooth ramp inclined at $\frac\pi6$ to the vertical, and its top against the ramp; the ladder makes $\frac\pi6$ with the horizontal.
+A labourer of mass $m$ climbs. (i) Find $\mu$ if slipping starts as he reaches the midpoint. (ii) Find the least $\mu$ that
+lets him reach the top.}
+
+\begin{center}
+\begin{tikzpicture}[scale=3.4]
+\coordinate (A) at (0,0); \coordinate (F) at ({1/sqrt(3)},0); \coordinate (B) at ({sqrt(3)/2},0.5);
+\coordinate (T) at ({1/sqrt(3)+0.8/sqrt(3)},0.8);
+\fill[gray!20] (F)--(T)--++(0.35,0)--({1/sqrt(3)+0.8/sqrt(3)+0.35},0)--cycle;
+\draw[thick] (-0.45,0)--(1.75,0); \draw[thick] (F)--(T) node[above]{\small smooth ramp};
+\draw[very thick,brown] (A)--(B);
+\fill (A) circle (0.5pt); \node[below left] at (A) {$A$};
+\fill (F) circle (0.5pt); \node[below right] at (F) {\small foot of ramp};
+\fill (B) circle (0.5pt); \node[right=2pt] at (B) {$B$};
+\draw[->,blue,thick] (B)--++(150:0.3) node[above left=-1pt]{$N$};
+\draw[->,blue,thick] (A)--++(0,0.28) node[above]{$R$};
+\draw[->,blue,thick] (-0.3,0.0)--(A); \node[blue,above] at (-0.22,0) {$F$};
+\draw (0.22,0) arc (0:30:0.22); \node at (0.33,0.075) {\scriptsize$\pi/6$};
+\draw (F)++(0.15,0) arc (0:60:0.15); \node at ({1/sqrt(3)+0.23},0.11) {\scriptsize$\pi/3$};
+\draw[decorate,decoration={brace,mirror,amplitude=3pt}] (0,-0.13)--({1/sqrt(3)},-0.13) node[midway,below=3pt]{\small $l/\sqrt3$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+$B=(\tfrac{\sqrt3}2l,\tfrac12l)$ from $A$; the ramp rises at $\tfrac\pi3$ from $(\tfrac l{\sqrt3},0)$ and passes through $B$
+(triangle $A\,F\,B$ is isosceles, $FB=l/\sqrt3$).
+& \mk{B}{2} & B1 position of $B$; B1 consistency with the ramp. \\
+Smooth ramp: the reaction $N$ at $B$ is normal to it, along $(-\tfrac{\sqrt3}2,\tfrac12)$: $30^\circ$ above the horizontal,
+towards the ground side, and $60^\circ$ to the ladder.
+& \mk{M}{1}\mk{A}{1} & \\
+At $A$: normal reaction $R$ up, friction $F$ towards the ramp; weights $mg$ at $\tfrac12l$ and $mg$ at distance $s$ along the ladder.
+& \mk{B}{1} & \\
+Horizontally: $F=\tfrac{\sqrt3}2N$.
+& \mk{M}{1}\mk{A}{1} & \\
+Vertically: $R+\tfrac12N=2mg$.
+& \mk{A}{1} & \\
+Moments about $A$: $N\cdot l\sin60^\circ=mg\cdot\tfrac{l}2\cos30^\circ+mg\cdot s\cos30^\circ$,
+& \mk{M}{1}\mk{A}{1} & \\
+i.e.\ $\tfrac{\sqrt3}2Nl=\tfrac{\sqrt3}4mgl+\tfrac{\sqrt3}2mgs$,
+& \mk{A}{1} & \\
+$N=mg\bigl(\tfrac12+\tfrac sl\bigr)$.
+& \mk{A}{1} & \\
+(i) $s=\tfrac12l$: $N=mg$, $F=\tfrac{\sqrt3}2mg$, $R=\tfrac32mg$;
+& \mk{M}{1}\mk{A}{1} & \\
+limiting friction: $\mu=F/R=\dfrac1{\sqrt3}$.
+& \mk{A}{1} & \\
+(ii) $s=l$: $N=\tfrac32mg$, $F=\tfrac{3\sqrt3}4mg$, $R=\tfrac54mg$;
+& \mk{M}{1}\mk{A}{1} & \\
+$\mu_{\min}=\dfrac{3\sqrt3}5\approx1.04$.
+& \mk{A}{1} & \\
+$F/R=\sqrt3N/(4mg-N)$ increases with $N$, hence with $s$: the top is the critical position.
+& \mk{E}{1} & \\
+$R>0$ and $N>0$ throughout, so contact is never lost.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Taking the reaction at $B$ horizontal (as for a vertical wall) is a serious error: M0 for the resolving and moment steps.
+\item The ramp's reaction has an upward component, which is why $R<2mg$.
+\end{examnotes}
+\verified{the geometry; the three equilibrium equations solved numerically for every position $s$; both values of $\mu$
+(\texttt{verify\_1988\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Oblique impact of equal balls}
+\provenance{self}{Written for this project.}
+\qsummary{A smooth ball strikes an identical stationary ball obliquely, coefficient of restitution $e<1$. Show the final
+velocities make an angle less than $\frac12\pi$, and that the greatest deflection of the first ball is $\sin^{-1}\frac{1+e}{3-e}$.}
+
+\begin{marktable}
+Line of centres at angle $\beta$ to the initial velocity $u$. Smooth balls: the impulse is along the line of centres, so
+components perpendicular to it are unchanged.
+& \mk{B}{1}\mk{E}{1} & \\
+Momentum along the line: $v_1+v_2=u\cos\beta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Restitution: $v_2-v_1=eu\cos\beta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$v_1=\tfrac12(1-e)u\cos\beta$, $v_2=\tfrac12(1+e)u\cos\beta$.
+& \mk{A}{1}\mk{A}{1} & \\
+First ball: $\bigl(\tfrac12(1-e)u\cos\beta,\;u\sin\beta\bigr)$; second: $\bigl(\tfrac12(1+e)u\cos\beta,\;0\bigr)$.
+& \mk{B}{1} & \\
+Scalar product $=\tfrac14(1-e^2)u^2\cos^2\beta>0$
+& \mk{M}{1}\mk{A}{1} & \\
+so the angle between the velocities is acute (less than $\tfrac12\pi$).
+& \mk{E}{1} & \\
+Deflection $\delta$: with $t=\tan\beta$ and $K=\dfrac2{1-e}$, the new direction has $\tan\psi=Kt$, so
+$\tan\delta=\tan(\psi-\beta)=\dfrac{(K-1)t}{1+Kt^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Maximum where $1+Kt^2-2Kt^2=0$: $t=1/\sqrt K$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\tan\delta_{\max}=\dfrac{K-1}{2\sqrt K}$, so $\sin\delta_{\max}=\dfrac{K-1}{K+1}$.
+& \mk{M}{1}\mk{A}{1} & Hypotenuse $\sqrt{(K-1)^2+4K}=K+1$. \\
+$=\dfrac{1+e}{3-e}$.
+& \mk{A}{1} & AG. \\
+Checks: $e=0$ gives $\sin^{-1}\tfrac13$; as $e\to1$ the deflection tends to $\tfrac12\pi$ (at glancing incidence).
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\verified{momentum and restitution in 500 random impacts; the acute angle; the maximum deflection by numerical
+optimisation for four values of $e$ (\texttt{verify\_1988\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Goal kick into the wind}
+\provenance{self}{Written for this project.}
+\qsummary{A ball (mass $m$) is kicked from the goal-line at speed $v_0$, angle $\alpha$, into a wind of constant velocity $\vect w$;
+air resistance is $mk$ times the velocity relative to the wind. Show $\dot{\vect v}+k\vect v=\vect g+k\vect w$; find the
+position at time $t$; show that if $\tan\alpha=|\vect g|/(k|\vect w|)$ the goalkeeper scores an own goal.}
+
+\begin{marktable}
+Forces: weight $m\vect g$; resistance $-mk(\vect v-\vect w)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$m\dot{\vect v}=m\vect g-mk(\vect v-\vect w)$, i.e.\ $\dot{\vect v}+k\vect v=\vect g+k\vect w$.
+& \mk{A}{1} & AG. \\
+Integrating factor $\ee^{kt}$: $\vect v=\vect c+(\vect v_0-\vect c)\ee^{-kt}$, where $\vect c=\vect g/k+\vect w$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\vect r=\vect c\,t+(\vect v_0-\vect c)\dfrac{1-\ee^{-kt}}k$.
+& \mk{M}{1}\mk{A}{1} & \\
+Components ($x$ into the wind, $\vect w=-w\,\vect i$, $\vect g=-g\,\vect j$, speed $V$):\;
+$x=-wt+(V\cos\alpha+w)\dfrac{1-\ee^{-kt}}k$,
+& \mk{A}{1} & \\
+$y=-\dfrac gkt+\Bigl(V\sin\alpha+\dfrac gk\Bigr)\dfrac{1-\ee^{-kt}}k$.
+& \mk{A}{1} & \\
+If $\tan\alpha=\dfrac g{kw}$ then $\dfrac gk=w\tan\alpha$,
+& \mk{M}{1} & \\
+and $y=\tan\alpha\Bigl[-wt+(V\cos\alpha+w)\dfrac{1-\ee^{-kt}}k\Bigr]=x\tan\alpha$ for all $t$.
+& \mk{M}{1}\mk{A}{1} & \\
+So the ball moves along the straight line of its kick, through the kicking point.
+& \mk{E}{1} & \\
+$\dot x(0)=V\cos\alpha>0$ but $x\to-\infty$; by continuity $x$ returns to $0$ at some $t_1>0$, when also $y=0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+The ball comes back down the same line to the kicking point on the goal-line, moving backwards and downwards,
+so (with the goalkeeper out of the way) it ends in his own goal.
+& \mk{A}{1}\mk{E}{1} & \\
+Insight: the condition says $\vect v_0$ is parallel to $\vect c=\vect g/k+\vect w$, so $\vect r$ is always a multiple of $\vect v_0$:
+the motion is one-dimensional.
+& \mk{B}{2} & \\
+\end{marktable}
+\qtotal
+\verified{numerical integration of the equations of motion for 50 random $(k,w,V)$: the ball stays on $y=x\tan\alpha$ and lands
+back on the goal-line; the closed-form position agrees (\texttt{verify\_1988\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Bead on a parabolic wire}
+\provenance{self}{Written for this project.}
+\qsummary{A bead slides on the smooth wire $y=x-x^2/(4a)$ ($y$ up), projected from $O$ along the wire with speed $V$.
+(i) Find $V$ for which the bead exerts no force on the wire. (ii) Show that the angle $\theta$ of the velocity to the
+$x$-axis satisfies $4a^2\dot\theta^2/\cos^6\theta+2ga(1-\tan^2\theta)=V^2$.}
+
+\begin{marktable}
+\mpart{(i)}
+No reaction: the bead moves as a free projectile, so its trajectory must be the wire.
+& \mk{M}{1} & \\
+Projectile from $O$, speed $V$, angle $\beta$: $y=x\tan\beta-\dfrac{gx^2}{2V^2\cos^2\beta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Initial direction along the wire: $\tan\beta=1$.
+& \mk{A}{1} & \\
+$\dfrac g{2V^2\cos^2\beta}=\dfrac g{V^2}=\dfrac1{4a}$, so $V=2\sqrt{ag}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Then the projectile path coincides with the wire for all time, so the reaction is zero throughout.
+& \mk{E}{1} & \\
+\mpart{(ii)}
+$\tan\theta=\dfrac{\dd y}{\dd x}=1-\dfrac x{2a}$.
+& \mk{B}{1} & \\
+So $x=2a(1-\tan\theta)$ and $y=a(1-\tan\theta)(1+\tan\theta)=a(1-\tan^2\theta)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Energy (smooth wire, reaction does no work): $s^2=V^2-2gy$.
+& \mk{M}{1}\mk{A}{1} & \\
+The velocity is along the tangent: $|\dot x|=s\cos\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dot x=-2a\sec^2\theta\,\dot\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$s^2=\dot x^2\sec^2\theta=4a^2\dot\theta^2\sec^6\theta$.
+& \mk{A}{1} & \\
+$\dfrac{4a^2\dot\theta^2}{\cos^6\theta}+2ga(1-\tan^2\theta)=V^2$.
+& \mk{A}{1} & AG. \\
+Check with (i): for the projectile $\dot x=\sqrt{2ag}$, so the first term is $2ag\sec^2\theta$ and the sum is $4ag=V^2$.
+& \mk{B}{1} & \\
+$\theta$ decreases as the bead moves on ($\tan\theta$ falls from $1$), so $\dot\theta<0$; only $\dot\theta^2$ appears.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{the projectile with $V=2\sqrt{ag}$ lies on the wire; the identity in (ii) along numerically integrated motions for
+four values of $V$ (\texttt{verify\_1988\_S3.py}, Q14).}
+
+%% =====================================================================
+\question{15}{Shelf and trolley}
+\provenance{self}{Written for this project.}
+\qsummary{Books arrive in random order, each thick (width 2) with probability $p$ or thin (width 1) with probability $q=1-p$,
+and are shelved in order until one does not fit. $M(n)$ is the expected number shelved for a shelf of length $n$. Show
+$M(0)=0$, $M(1)=q$, $M(n)-qM(n-1)-pM(n-2)=1$ ($n\ge2$); verify a solution $A(-p)^n+B+Cn$ and find $A,B,C$.}
+
+\begin{marktable}
+$M(0)=0$: no book fits.
+& \mk{B}{1} & \\
+$n=1$: the first book is shelved iff thin (then the shelf is full): $M(1)=1\cdot q+0\cdot p=q$.
+& \mk{M}{1}\mk{A}{1} & \\
+$n\ge2$: the first book always fits. Thin (probability $q$): $1$ book plus a shelf of length $n-1$; thick ($p$): $1$ plus
+length $n-2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$M(n)=q\bigl(1+M(n-1)\bigr)+p\bigl(1+M(n-2)\bigr)$, i.e.\ $M(n)-qM(n-1)-pM(n-2)=1$.
+& \mk{A}{1} & AG. \\
+Reasoning: book types are independent, and there are always more books than space, so the process restarts
+identically on the remaining shelf.
+& \mk{E}{2} & \\
+Auxiliary equation $\lambda^2-q\lambda-p=(\lambda-1)(\lambda+p)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$1$ is a root, so try $Cn$: $C\bigl[n-q(n-1)-p(n-2)\bigr]=C(q+2p)=C(1+p)=1$, $C=\dfrac1{1+p}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $A(-p)^n+B+Cn$ satisfies the recurrence for any $A,B$.
+& \mk{A}{1} & \\
+$M(0)=0$: $A+B=0$. $M(1)=q$: $-Ap+B+C=1-p$.
+& \mk{M}{1}\mk{A}{1} & \\
+$A=\dfrac{p^2}{(1+p)^2}$, $B=-\dfrac{p^2}{(1+p)^2}$, $C=\dfrac1{1+p}$.
+& \mk{A}{3} & A1 each. \\
+For large $n$, $M(n)\approx n/(1+p)$: shelf length divided by the mean width $1+p$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{the formula against the recurrence and against exact enumeration of book sequences for $n\le14$, four values of $p$;
+symbolic check of $A,B,C$ (\texttt{verify\_1988\_S3.py}, Q15).}
+
+%% =====================================================================
+\question{16}{Drawing without replacement}
+\provenance{self}{Written for this project.}
+\qsummary{An urn holds $m$ red and $M-m$ green balls; $n$ are drawn without replacement. Find the probability of exactly
+$k$ red; with $X_i$ the indicator that the $i$th ball is red, show $\Prob(X_i=1)=m/M$ and
+$\Prob(X_i=1,X_j=1)=\frac{m(m-1)}{M(M-1)}$; find the mean and variance of $X=\sum X_i$.}
+
+\begin{marktable}
+$\Prob(X=k)=\dbinom mk\dbinom{M-m}{n-k}\Big/\dbinom Mn$
+& \mk{M}{1}\mk{A}{2} & M1 counting subsets; A1 numerator, A1 denominator. \\
+(zero when $k>m$ or $n-k>M-m$, with the usual convention).
+& \mk{B}{1} & \\
+$\Prob(X_i=1)=m/M$: every ball is equally likely to be the $i$th drawn.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for the symmetry argument (or a full count). \\
+$\Prob(X_i=1,X_j=1)=\dfrac mM\cdot\dfrac{m-1}{M-1}$, by symmetry the same as for the first two draws.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+$\E X=\sum\E X_i=\dfrac{nm}M$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Var X=\sum\Var X_i+\sum_{i\ne j}\operatorname{Cov}(X_i,X_j)$.
+& \mk{M}{1} & \\
+$\Var X_i=\dfrac mM\Bigl(1-\dfrac mM\Bigr)$.
+& \mk{A}{1} & \\
+$\operatorname{Cov}(X_i,X_j)=\dfrac{m(m-1)}{M(M-1)}-\dfrac{m^2}{M^2}=-\dfrac{m(M-m)}{M^2(M-1)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Var X=\dfrac{nm(M-m)}{M^2}-\dfrac{n(n-1)m(M-m)}{M^2(M-1)}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{nm(M-m)(M-n)}{M^2(M-1)}$.
+& \mk{A}{1} & \\
+Check: $n=M$ gives $\Var X=0$ (every ball is drawn, so $X=m$).
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{every probability, the mean and the variance by exhaustive enumeration of ordered draws for all $M\le8$
+(\texttt{verify\_1988\_S3.py}, Q16).}
+
+\end{document}

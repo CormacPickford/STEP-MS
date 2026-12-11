@@ -1,0 +1,861 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1988}{II}{https://step.maths.org/sites/default/files/stepdbquestions/88/88-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/88/88-S2.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1988}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/88/88-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1988 has been published. Every scheme in this document is
+\textbf{self-generated}: the solutions were worked from first principles and every final answer and
+key intermediate result was checked by computer algebra or numerical experiment
+(\texttt{1988/verify/verify\_1988\_S2.py}, 74 checks, all pass). Question 16 also appears, with a solution, as
+Problem 75 of S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, CC BY); our answers agree with it.
+Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and transcription notes}
+The database files on \texttt{step.maths.org} could not be downloaded from the build environment, so the questions were
+read from a text extraction of the database PDF on the \texttt{maths.org/step} mirror. Fractions and superscripts are
+flattened in that extraction; each reading below was chosen because it is the only one consistent with the rest of
+the question, but none has been checked character by character against the PDF. Please report any difference.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q4: the condition on $w$ reads ``$w^2-2x$ is real''. It should almost certainly read $w^2-2w$ (as the
+companion condition on $t$ is ``$t^2-2t$ is imaginary'', and $x$ is only defined later, in part (ii)). The scheme
+uses $w^2-2w$; a note covers the literal reading.
+\item Q6: the function is read as $\f(x)=x(\cosh x)^{1/3}/\sinh x$; this is the reading for which the third
+inequality in the question is exactly what is needed.
+\item Q15: the three-paper probability for $m<n\le2m$ is extracted as $\dfrac{6mn-4m^2-2n^2+3m+2}{2(m+1)^2}$. This
+cannot be right (it gives $\tfrac58$ instead of $\tfrac38$ for $m=1$, $n=2$; the denominator must be a cube). The
+correct result, proved below and checked exhaustively, is $\dfrac{6mn-3m^2-2n^2+3m+2}{2(m+1)^3}$. Candidates who
+prove the correct formula and point out the misprint earn full marks.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Partial fractions and series & $|x|>2$: $\f(x)=\sum_{n\ge2}(2^{n-1}-1)x^{-n}$.\\
+2 & A system of equations & $x+y+z=a$, $2a-3x=(y-z)^2/x$. When $y=z$ the last equation holds iff $x=y$ or $x=4y$: so it can hold with $y=z$, but is not implied.\\
+3 & Reciprocal and complementary roots & Property 1: $c=1$ ($b$ any) or $b=0,c=-1$. Both: $b=-1$, $c=1$. Cubic: roots $-1,\tfrac12,2$ only.\\
+4 & Loci in the Argand diagram & $w$: real axis and $\operatorname{Re}w=1$; $(x,y)$: half-line $y=0,x\ge0$ and parabola $y^2=4(1-x)$; $(p,q)$: $4q^2=p^3(p-4)$, $p\le0$ or $p\ge4$.\\
+5 & Products of tangents & Roots $\tan\frac{k\pi}7$, $k=1,\dots,6$; product $=\sqrt7$; $n=9$: $3$; $n=11$: $-\sqrt{11}$.\\
+6 & Hyperbolic inequalities & $\f'/\f=-\bigl(2x\cosh2x-3\sinh2x+4x\bigr)/(6x\sinh x\cosh x)<0$; $\f$ falls from $1$ to $0$.\\
+7 & Equal integrals & $I=\int_0^1\frac{(1+x^2)^k}{(1+x)^{k+1}}\dd x=2\int_0^{\sqrt2-1}\cdots$; both final integrals equal $\tfrac12I$.\\
+8 & Aardvarks and buffaloes & Ratios $1$ and $\tfrac32$; $(A_t,B_t)=(3b-2a)(1,1)+2(a-b)(\tfrac34)^t(\tfrac32,1)$; regions split by $3b=2a$.\\
+9 & Covering a group by subgroups & Two proper subgroups never cover $G$; the Klein four-group is covered by three.\\
+10 & A paraboloid & $\vect q=-a^2\vect p/(2ap-a^2)$; $|OT|=a$; area $ap^2/(2p-a)$.\\
+11 & String winding round a post & Speed $(L-a\theta)\dot\theta=v$ constant; contact at $t=L^2/(2av)$.\\
+12 & String through a hole & $t=\sqrt{l/g}\,\operatorname{arcosh}\dfrac{l}{l-d}=\sqrt{l/g}\,\ln\dfrac{l+\sqrt{2ld-d^2}}{l-d}$.\\
+13 & Lifting a row of books & $n_{\max}=\bigl\lfloor 2\min(P,\mu Q)/W\bigr\rfloor$.\\
+14 & Rod on a rotating axle & $\omega^2=\frac{M-m}{M+m}\frac{g}{l\cos\alpha}$; reaction at $\tan^{-1}\bigl[(\frac{M-m}{M+m})^2\tan\alpha\bigr]$.\\
+15 & Totals of uniform marks & Two papers: $(n+1)/(m+1)^2$, $(2m-n+1)/(m+1)^2$. Three: $\frac{(n+1)(n+2)}{2(m+1)^3}$, $\frac{6mn-3m^2-2n^2+3m+2}{2(m+1)^3}$, $\frac{(3m-n+1)(3m-n+2)}{2(m+1)^3}$.\\
+16 & A random quadratic & $\Prob(\text{real})=0.317$; (i) $0.485$; (ii) $3.05$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Partial fractions and series}
+\provenance{self}{Written for this project.}
+\qsummary{For $\f(x)=1/\bigl((x-1)(x-2)\bigr)$, show that it equals $\sum_{n\ge0}x^n-\tfrac12\sum_{n\ge0}(x/2)^n$ for
+$|x|<1$ and $-\sum_{n\ge1}x^{-n}-\tfrac12\sum_{n\ge0}(x/2)^n$ for $1<|x|<2$; find an expansion valid for $|x|>2$.}
+
+\begin{marktable}
+$\f(x)=\dfrac{1}{x-2}-\dfrac{1}{x-1}$.
+& \mk{M}{1}\mk{A}{1} & M1 any valid method for partial fractions. \\
+\mpart{$|x|<1$}
+$-\dfrac{1}{x-1}=\dfrac1{1-x}=\sum_{n\ge0}x^n$, a geometric series convergent for $|x|<1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac1{x-2}=-\dfrac12\cdot\dfrac1{1-x/2}=-\dfrac12\sum_{n\ge0}\Bigl(\dfrac x2\Bigr)^n$, convergent for $|x|<2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Both expansions are valid when $|x|<1$, giving the stated result.
+& \mk{A}{1}\mk{E}{1} & AG. E1: the interval of validity of each series is stated. \\
+Equivalently $\f(x)=\sum_{n\ge0}\bigl(1-2^{-n-1}\bigr)x^n=\tfrac12+\tfrac34x+\tfrac78x^2+\cdots$, which agrees with $\f(0)=\tfrac12$.
+& \mk{B}{1} & Any correct combined form or check. \\
+\mpart{$1<|x|<2$}
+Now $\sum x^n$ diverges, so expand in powers of $1/x$: $-\dfrac1{x-1}=-\dfrac1x\cdot\dfrac1{1-1/x}=-\sum_{n\ge1}x^{-n}$, valid for $|x|>1$.
+& \mk{M}{1}\mk{A}{1} & M1 for recognising that a series in $1/x$ is needed. \\
+The expansion of $1/(x-2)$ above still holds ($|x|<2$), giving the stated result.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{$|x|>2$}
+$\dfrac1{x-2}=\dfrac1x\cdot\dfrac1{1-2/x}=\sum_{n\ge1}2^{n-1}x^{-n}$, valid for $|x|>2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\f(x)=\sum_{n\ge1}2^{n-1}x^{-n}-\sum_{n\ge1}x^{-n}=\sum_{n\ge1}(2^{n-1}-1)x^{-n}$
+& \mk{M}{1}\mk{A}{1} & \\
+$\phantom{\f(x)}=\sum_{n\ge2}(2^{n-1}-1)x^{-n}=\dfrac1{x^2}+\dfrac3{x^3}+\dfrac7{x^4}+\cdots$
+& \mk{A}{1} & Accept either form. \\
+Valid for $|x|>2$, where both series converge.
+& \mk{E}{1} & \\
+Check: the leading term $x^{-2}$ agrees with $\f(x)\sim x^{-2}$ as $|x|\to\infty$.
+& \mk{B}{1} & Any sensible check. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Writing the series without any statement of where each converges loses the two E marks in the first two parts
+and the final E mark.
+\item A closed form such as $\f(x)=\dfrac1{x-2}-\dfrac1{x-1}$ is not an answer to the last part: an expansion is required.
+\end{examnotes}
+\verified{partial fractions; all three expansions summed numerically at sample points; the $|x|>2$ coefficients against
+a sympy Laurent expansion (\texttt{verify\_1988\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{A system of equations}
+\provenance{self}{Written for this project.}
+\qsummary{Given non-zero $x,y,z$ with $2a-3y=(z-x)^2/y$ and $2a-3z=(x-y)^2/z$, and $y\ne z$, prove $x+y+z=a$ and
+$2a-3x=(y-z)^2/x$; decide whether the last equation holds only if $y\ne z$.}
+
+\begin{marktable}
+Clear denominators: $2ay-3y^2=(z-x)^2$ and $2az-3z^2=(x-y)^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Subtract: $2a(y-z)-3(y^2-z^2)=(z-x)^2-(x-y)^2$.
+& \mk{M}{1} & \\
+Difference of squares on the right: $(z-x-x+y)(z-x+x-y)=(y+z-2x)(z-y)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Divide by $y-z\ne0$: $2a-3(y+z)=-(y+z-2x)$.
+& \mk{E}{1} & E1: division justified by $y\ne z$. \\
+So $2a=2x+2y+2z$, i.e.\ $x+y+z=a$.
+& \mk{A}{1} & AG. \\
+Substitute $a=x+y+z$ in the first equation: $2xy+2y^2+2yz-3y^2=z^2-2zx+x^2$,
+& \mk{M}{1} & \\
+i.e.\ $S\equiv2(xy+yz+zx)-(x^2+y^2+z^2)=0$,
+& \mk{A}{1} & \\
+an expression symmetric in $x,y,z$.
+& \mk{B}{1} & \\
+$x(2a-3x)-(y-z)^2=x(2y+2z-x)-(y-z)^2=S=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Divide by $x\ne0$: $2a-3x=(y-z)^2/x$.
+& \mk{A}{1} & AG. \\
+\mpart{Does the last equation hold only if $y\ne z$?}
+If $y=z$ the two hypotheses coincide: $2ay-3y^2=(y-x)^2$, so $2a=\bigl(3y^2+(y-x)^2\bigr)/y$.
+& \mk{B}{1} & \\
+Then $y(2a-3x)=4y^2-5xy+x^2=(x-y)(x-4y)$.
+& \mk{M}{1}\mk{A}{1} & \\
+So with $y=z$ the last equation (whose right side is $0$) holds exactly when $x=y$ or $x=4y$.
+& \mk{A}{1} & \\
+Example: $x=y=z=1$, $a=\tfrac32$ satisfies both hypotheses and the last equation, although $y=z$.
+& \mk{B}{1} & Or $x=4$, $y=z=1$, $a=6$. \\
+But $y=z=1$, $x=2$, $a=2$ satisfies both hypotheses while $2a-3x=-2\ne0$.
+& \mk{B}{1} & \\
+Conclusion: \emph{no}; the last equation can hold when $y=z$, but when $y=z$ it no longer follows from the hypotheses.
+& \mk{E}{1} & Both halves needed. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A bare ``no'' with one example earns B1 B1 at most in the last part; the full answer explains what happens when $y=z$.
+\item Candidates may verify the second result by substituting $a=x+y+z$ directly; the symmetric form $S=0$ is the
+cleanest route and earns the same marks.
+\end{examnotes}
+\verified{the subtraction identity, the symmetric form, the factorisation $(x-y)(x-4y)$ when $y=z$, the examples, and 200
+random points with $S=0$ (\texttt{verify\_1988\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Reciprocal and complementary roots}
+\provenance{self}{Written for this project.}
+\qsummary{For $x^2+bx+c=0$ ($b,c$ real): find exactly when ``$k$ a root $\Rightarrow$ $k^{-1}$ a root''; find $b,c$
+if also ``$k$ a root $\Rightarrow$ $1-k$ a root''; show $x^3-\frac32x^2-\frac32x+1=0$ is the only real monic cubic with
+both properties.}
+
+Write $\f(k)=1/k$ and $\g(k)=1-k$. Both are their own inverses.
+
+\begin{marktable}
+\mpart{Property 1 for the quadratic}
+$0$ cannot be a root (it has no reciprocal), so $c\ne0$.
+& \mk{B}{1} & \\
+Distinct roots $k_1\ne k_2$: either $\f$ swaps them, so $k_1k_2=1$, i.e.\ $c=1$; or $\f$ fixes both, so
+$k_1,k_2\in\{1,-1\}$, giving $x^2-1$: $b=0$, $c=-1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Repeated root $k$: $1/k=k$ so $k=\pm1$: $(x\mp1)^2$, which has $c=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Restriction: $c=1$ (any real $b$), or $b=0$, $c=-1$.
+& \mk{A}{1} & \\
+Conversely each of these has the property ($c=1$: product of roots $1$).
+& \mk{E}{1} & ``Carefully'': both directions and the repeated-root case. \\
+\mpart{Both properties}
+$c=1$: roots $k,1/k$. If $1-k=k$ then $k=\tfrac12$ and $1/k=2$, but $1-2=-1$ is not a root. So $1-k=1/k$:
+$k^2-k+1=0$, i.e.\ $b=-1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$b=0$, $c=-1$: $1-1=0$ is not a root, so this fails.
+& \mk{B}{1} & \\
+Hence $b=-1$, $c=1$ (roots $\ee^{\pm\ii\pi/3}$).
+& \mk{A}{1} & \\
+\mpart{The cubic}
+$-1,\tfrac12,2$ form a set closed under $\f$ and $\g$, and $(x+1)(x-\tfrac12)(x-2)=x^3-\tfrac32x^2-\tfrac32x+1$.
+& \mk{B}{1} & \\
+Let $R$ be the set of distinct roots of a cubic with both properties. $0\notin R$, and $1\notin R$ (as $\g(1)=0$).
+$\f,\g$ map $R$ into $R$ and are injective, so they permute $R$.
+& \mk{M}{1} & \\
+$|R|=1$ is impossible: $k=1/k=1-k$ has no solution.
+& \mk{B}{1} & \\
+$|R|=2$, $R=\{u,v\}$: $\g$ cannot fix both (its only fixed point is $\tfrac12$), so $u+v=1$; $\f$ fixing both would need
+$\{u,v\}=\{1,-1\}$, sum $0$; so $uv=1$. Then $u,v=\ee^{\pm\ii\pi/3}$.
+& \mk{M}{1}\mk{A}{1} & \\
+A cubic with only these two roots has one of them repeated; but non-real roots of a real polynomial occur in conjugate
+pairs with equal multiplicity. Contradiction.
+& \mk{E}{1} & \\
+$|R|=3$: an involution of a 3-element set fixes one or three points. $\g$ fixes only $\tfrac12$, so $\tfrac12\in R$;
+$\f$ fixes only $\pm1$ and $1\notin R$, so $-1\in R$; then $\f(\tfrac12)=2\in R$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $R=\{-1,\tfrac12,2\}$ and the monic cubic is $x^3-\tfrac32x^2-\tfrac32x+1$: it is the only one.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An alternative for the cubic: one real root $k$ exists; its images $1/k$, $1-k$, $1/(1-k)$, $(k-1)/k$, $k/(k-1)$ are
+all real roots, and at most three distinct values are allowed; this forces $k\in\{-1,\tfrac12,2\}$. Equivalent credit.
+\item Using only ``product of roots $=\pm1$'' from the reciprocal property, without handling repeated or self-reciprocal
+roots, loses the E marks.
+\end{examnotes}
+\verified{property 1 against a grid of $(b,c)$ including both families; the $b=-1$ uniqueness; the expansion of the
+cubic; and the fixed points of the six maps generated by $\f,\g$ (\texttt{verify\_1988\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Loci in the Argand diagram}
+\provenance{self}{Written for this project. Uses the reading ``$w^2-2w$ is real'' (see the transcription notes).}
+\qsummary{Given $w^2-2w$ real: sketch the locus of $w$; with $w^2=x+\ii y$, describe and sketch the locus of $(x,y)$.
+Given $t^2-2t$ purely imaginary and $t^2=p+\ii q$, sketch the locus of $(p,q)$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}
+\draw[->] (-2.5,0)--(2.6,0) node[right]{\small Re}; \draw[->] (0,-2.3)--(0,2.4) node[above]{\small Im};
+\draw[very thick,blue] (-2.5,0)--(2.5,0); \draw[very thick,blue] (1,-2.3)--(1,2.3);
+\node[below left] at (1,0) {\small 1}; \node at (0,-3) {\small locus of $w$};
+\end{scope}
+\begin{scope}[xshift=7cm]
+\draw[->] (-3,0)--(3,0) node[right]{\small $x$}; \draw[->] (0,-2.6)--(0,2.6) node[above]{\small $y$};
+\draw[very thick,blue] (0,0)--(3,0);
+\draw[very thick,red,domain=-2.3:2.3,samples=50] plot ({1-\x*\x/4},\x);
+\fill (0,0) circle (1.5pt); \node[above right] at (1,0) {\small 1};
+\node[left] at (0,2) {\small 2}; \node at (0,-3.2) {\small locus of $(x,y)$};
+\end{scope}
+\begin{scope}[xshift=14.5cm]
+\draw[->] (-2.6,0)--(6,0) node[right]{\small $p$}; \draw[->] (0,-2.6)--(0,2.6) node[above]{\small $q$};
+\draw[very thick,blue,domain=0:2.3,samples=60] plot ({-\x},{sqrt(\x*\x*\x*(\x+4))/2/3});
+\draw[very thick,blue,domain=0:2.3,samples=60] plot ({-\x},{-sqrt(\x*\x*\x*(\x+4))/2/3});
+\draw[very thick,blue,domain=4:5.6,samples=60] plot (\x,{sqrt(\x*\x*\x*(\x-4))/2/3});
+\draw[very thick,blue,domain=4:5.6,samples=60] plot (\x,{-sqrt(\x*\x*\x*(\x-4))/2/3});
+\node[below] at (4,0) {\small 4}; \node at (1.5,-3.2) {\small locus of $(p,q)$ ($q$ scaled by $\tfrac13$)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+$w=u+\ii v$: $w^2-2w=(u^2-v^2-2u)+2\ii v(u-1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Real $\iff v=0$ or $u=1$.
+& \mk{A}{1} & \\
+Locus: the real axis together with the line $\operatorname{Re}w=1$ (sketch).
+& \mk{B}{1} & \\
+\mpart{(ii)}
+$w$ real: $w^2=u^2\ge0$, so $y=0$, $x\ge0$: every point of the non-negative $x$-axis.
+& \mk{M}{1}\mk{A}{1} & \\
+$w=1+\ii v$: $w^2=1-v^2+2\ii v$, so $x=1-v^2$, $y=2v$.
+& \mk{M}{1}\mk{A}{1} & \\
+Eliminating $v$: $y^2=4(1-x)$.
+& \mk{A}{1} & \\
+Full description: a parabola with vertex $(1,0)$, axis the $x$-axis, opening towards negative $x$, focus at the
+origin, crossing the $y$-axis at $(0,\pm2)$; together with the half-line $y=0$, $x\ge0$.
+& \mk{B}{2} & B1 for parabola with vertex; B1 for the half-line and the remaining detail. \\
+Sketch.
+& \mk{B}{1} & \\
+\mpart{The locus of $(p,q)$}
+$t=u+\ii v$: $\operatorname{Re}(t^2-2t)=u^2-v^2-2u=0$.
+& \mk{M}{1}\mk{A}{1} & ``Imaginary'' = real part zero. \\
+$p=u^2-v^2=2u$ and $q=2uv$.
+& \mk{M}{1}\mk{A}{1} & \\
+$v^2=u^2-2u=\tfrac14p^2-p$, so $q^2=4u^2v^2=p^2(\tfrac14p^2-p)$: $\;4q^2=p^3(p-4)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$v^2\ge0$ forces $p\le0$ or $p\ge4$. Sketch: a cusp at the origin (pointing right), vertical tangent at $(4,0)$,
+$|q|\sim\tfrac12p^2$ for large $|p|$, symmetric in the $p$-axis.
+& \mk{B}{2} & B1 the two branches and gap $0<p<4$; B1 cusp and vertical tangent. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item With the literal reading ``$w^2-2x$ real'' (where $w^2=x+\ii y$) the condition is just $y=0$: the locus of $w$
+is the two axes and that of $(x,y)$ the whole $x$-axis. A candidate who follows that reading consistently and says so
+should be marked on its merits (at most 8 marks for the first two parts, as they become trivial).
+\item The points $t=0,2$ (where $t^2-2t=0$) give $(0,0)$ and $(4,0)$, both on the curve.
+\end{examnotes}
+\verified{the real and imaginary parts symbolically; the parabola; $4q^2=p^3(p-4)$ and the range of $p$ at 100 random
+points of the $t$-locus (\texttt{verify\_1988\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Products of tangents}
+\provenance{self}{Written for this project.}
+\qsummary{By considering the imaginary part of $z^7=1$ (or otherwise), find all roots of $t^6-21t^4+35t^2-7=0$; prove
+$\tan\frac{2\pi}7\tan\frac{4\pi}7\tan\frac{6\pi}7=\sqrt7$; find $\tan\frac{2\pi}n\tan\frac{4\pi}n\cdots\tan\frac{(n-1)\pi}n$
+for $n=9$ and $n=11$.}
+
+\begin{marktable}
+$z=\cos\theta+\ii\sin\theta=\cos\theta\,(1+\ii t)$ with $t=\tan\theta$. The roots of $z^7=1$ have $\theta=\tfrac{2k\pi}7$,
+and for them $\operatorname{Im}z^7=\sin7\theta=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\operatorname{Im}(1+\ii t)^7=7t-35t^3+21t^5-t^7$.
+& \mk{M}{1}\mk{A}{1} & Binomial expansion. \\
+$\sin7\theta=\cos^7\theta\,\operatorname{Im}(1+\ii t)^7=0$ gives $t(t^6-21t^4+35t^2-7)=0$ for $t=\tan\frac{2k\pi}7$.
+& \mk{M}{1}\mk{A}{1} & \\
+For $k=1,\dots,6$ these are $\pm\tan\frac\pi7,\pm\tan\frac{2\pi}7,\pm\tan\frac{3\pi}7$: six distinct non-zero values, so they are all
+six roots of the sextic, i.e.\ the roots are $\tan\frac{k\pi}7$, $k=1,\dots,6$.
+& \mk{A}{1}\mk{E}{1} & E1: distinctness and the degree count (``justify each step''). \\
+Product of the roots $=-7$ (constant term of a monic sextic).
+& \mk{M}{1}\mk{A}{1} & \\
+$\tan\frac{(7-k)\pi}7=-\tan\frac{k\pi}7$, so $-7=-\bigl(\tan\frac\pi7\tan\frac{2\pi}7\tan\frac{3\pi}7\bigr)^2$; all three are
+positive, so the product is $\sqrt7$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\tan\frac{4\pi}7=-\tan\frac{3\pi}7$, $\tan\frac{6\pi}7=-\tan\frac\pi7$: hence $\tan\frac{2\pi}7\tan\frac{4\pi}7\tan\frac{6\pi}7=\sqrt7$.
+& \mk{A}{1} & AG. \\
+\mpart{$n=9$}
+Same method with $z^9=1$: the roots of $\operatorname{Im}(1+\ii t)^9/t$ are $\tan\frac{k\pi}9$, $k=1,\dots,8$, with product
+$(-1)^4\cdot9$; pairing gives $\prod_{k=1}^{4}\tan\frac{k\pi}9=3$.
+& \mk{M}{1}\mk{A}{1} & In general $\prod_{k=1}^{(n-1)/2}\tan\frac{k\pi}n=\sqrt n$ for odd $n$. \\
+$\tan\frac{2\pi}9\tan\frac{4\pi}9\tan\frac{6\pi}9\tan\frac{8\pi}9$: two factors are negative ($\frac{6\pi}9,\frac{8\pi}9>\frac\pi2$)
+and $\{2,4,9-6,9-8\}=\{1,2,3,4\}$, so the product is $+3$.
+& \mk{M}{1}\mk{A}{1} & Or: $\tan\frac{2\pi}3=-\sqrt3$ with $\tan20^\circ\tan40^\circ\tan80^\circ=\sqrt3$. \\
+\mpart{$n=11$}
+$\prod_{k=1}^5\tan\frac{k\pi}{11}=\sqrt{11}$ by the same argument.
+& \mk{B}{1} & \\
+Negative factors: $\frac{6\pi}{11},\frac{8\pi}{11},\frac{10\pi}{11}$: three.
+& \mk{M}{1} & \\
+$\tan\frac{2\pi}{11}\tan\frac{4\pi}{11}\cdots\tan\frac{10\pi}{11}=-\sqrt{11}$.
+& \mk{A}{1} & Sign must be right. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item For $n=9$ the constant term of $\operatorname{Im}(1+\ii t)^9/t$ is $9$ and the sextic analogue has degree $8$; candidates
+need not write it out if the general argument is clear.
+\item ``$\sqrt9$'' left unsimplified: condone. Wrong sign for $n=11$: lose the final A1 only.
+\end{examnotes}
+\verified{the expansion of $(1+\ii t)^7$; the six roots numerically; all three products to 30 digits; the general
+$\sqrt n$ product and sign rule for odd $n\le25$ (\texttt{verify\_1988\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Hyperbolic inequalities}
+\provenance{self}{Written for this project.}
+\qsummary{Show $x-\tanh x$, $x\sinh x-2\cosh x+2$ and $2x\cosh2x-3\sinh2x+4x$ are positive for $x>0$; show
+$\f(x)=x(\cosh x)^{1/3}/\sinh x$ has no turning points for $x>0$, and sketch it.}
+
+\begin{marktable}
+$g_1=x-\tanh x$: $g_1(0)=0$, $g_1'=1-\operatorname{sech}^2x=\tanh^2x>0$ for $x>0$, so $g_1>0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: ``zero at $0$ and increasing'' stated. \\
+$g_2=x\sinh x-2\cosh x+2$: $g_2(0)=0$, $g_2'=x\cosh x-\sinh x=\cosh x\,g_1(x)>0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+$g_3=2x\cosh2x-3\sinh2x+4x$: $g_3(0)=0$, $g_3'=4x\sinh2x-4\cosh2x+4=2g_2(2x)>0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+$\ln\f=\ln x+\tfrac13\ln\cosh x-\ln\sinh x$, so $\dfrac{\f'}{\f}=\dfrac1x+\dfrac13\tanh x-\coth x$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{3\sinh x\cosh x+x\sinh^2x-3x\cosh^2x}{3x\sinh x\cosh x}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Numerator $=\tfrac32\sinh2x-x(2\cosh^2x+1)=\tfrac32\sinh2x-x\cosh2x-2x=-\tfrac12g_3(x)$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\f'(x)<0$ for all $x>0$: no turning points.
+& \mk{E}{1} & \\
+$\f(x)\to1$ as $x\to0^+$ (indeed $\f=1-\tfrac1{45}x^4+\cdots$); $\f(x)\sim2^{2/3}x\ee^{-2x/3}\to0$ as $x\to\infty$.
+& \mk{B}{1}\mk{B}{1} & \\
+Sketch: positive, strictly decreasing from (but not attaining) $1$, very flat near $x=0$, tending to $0$.
+& \mk{B}{2} & B1 shape and limits; B1 flat start or exponential decay shown. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=4.2cm,axis lines=left,xmin=0,xmax=10,ymin=0,ymax=1.15,xlabel={$x$},ylabel={$\f(x)$},
+  ytick={0,1},xtick={0,2,4,6,8,10},tick label style={font=\small}]
+\addplot[blue,thick,domain=0.02:10,samples=150] {x*(cosh(x))^(1/3)/sinh(x)};
+\addplot[only marks,mark=o,mark size=1.8pt] coordinates {(0,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item The three inequalities are designed as a chain; a candidate who differentiates $\f$ directly and reaches $g_3$ by
+a different grouping gets the same marks.
+\end{examnotes}
+\verified{each derivative symbolically; $\f'/\f=-g_3/(6x\sinh x\cosh x)$; the series $1-x^4/45$; monotonicity on a grid
+(\texttt{verify\_1988\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Equal integrals}
+\provenance{self}{Written for this project.}
+\qsummary{For $I=\int_1^2(2-2x+x^2)^k x^{-k-1}\dd x$, show $I=\int_0^1\frac{(1+x^2)^k}{(1+x)^{k+1}}\dd x
+=\int_0^{\pi/4}\frac{\dd\theta}{[\sqrt2\cos\theta\cos(\frac\pi4-\theta)]^{k+1}}=2\int_0^{\pi/8}(\text{same})$, hence
+$I=2\int_0^{\sqrt2-1}\frac{(1+x^2)^k}{(1+x)^{k+1}}\dd x$; deduce that two integrals over $[1,\sqrt2]$ are equal.}
+
+\begin{marktable}
+$x=1+u$: $2-2x+x^2=1+u^2$, $x^{k+1}=(1+u)^{k+1}$, limits $0,1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+$u=\tan\theta$: $1+u^2=\sec^2\theta$, $\dd u=\sec^2\theta\,\dd\theta$, limits $0,\tfrac\pi4$.
+& \mk{M}{1} & \\
+$1+\tan\theta=\dfrac{\cos\theta+\sin\theta}{\cos\theta}=\dfrac{\sqrt2\cos(\frac\pi4-\theta)}{\cos\theta}$.
+& \mk{B}{1} & \\
+Integrand $=\dfrac{\sec^{2k+2}\theta\cos^{k+1}\theta}{[\sqrt2\cos(\frac\pi4-\theta)]^{k+1}}=\dfrac1{[\sqrt2\cos\theta\cos(\frac\pi4-\theta)]^{k+1}}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+The substitution $\theta\mapsto\frac\pi4-\theta$ leaves the integrand unchanged and swaps $[0,\frac\pi8]$ with $[\frac\pi8,\frac\pi4]$,
+& \mk{M}{1}\mk{A}{1} & \\
+so the integral is twice that over $[0,\frac\pi8]$.
+& \mk{A}{1} & AG. \\
+Reverse the substitution on $[0,\frac\pi8]$: upper limit $\tan\frac\pi8$;
+& \mk{M}{1} & \\
+$\tan\frac\pi4=\dfrac{2T}{1-T^2}=1$ gives $T^2+2T-1=0$, $T=\sqrt2-1$ (positive root).
+& \mk{B}{1} & \\
+Hence $I=2\int_0^{\sqrt2-1}\frac{(1+x^2)^k}{(1+x)^{k+1}}\dd x$.
+& \mk{A}{1} & AG. \\
+\mpart{Deduction}
+Left integral: $y=x^2$, $\dfrac{\dd x}x=\dfrac{\dd y}{2y}$, limits $1,2$:
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\int_1^{\sqrt2}\Bigl(\frac{2-2x^2+x^4}{x^2}\Bigr)^k\frac{\dd x}x=\frac12\int_1^2\frac{(2-2y+y^2)^k}{y^{k+1}}\dd y=\tfrac12I$.
+& \mk{A}{1} & \\
+Right integral: $x=1+u$, limits $0,\sqrt2-1$: it equals $\int_0^{\sqrt2-1}\frac{(1+u^2)^k}{(1+u)^{k+1}}\dd u=\tfrac12I$.
+& \mk{M}{1}\mk{A}{1} & \\
+So the two integrals are equal (both $\tfrac12I$).
+& \mk{A}{1} & \\
+The argument holds for every real $k$ (all integrands are positive and continuous on the ranges used).
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{every form of $I$ and both final integrals by quadrature for $k=0,\tfrac12,1,2,3,5$; the two trigonometric
+facts symbolically (\texttt{verify\_1988\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Aardvarks and buffaloes}
+\provenance{self}{Written for this project.}
+\qsummary{Next year's populations are $\frac14A+\frac34B$ aardvarks and $\frac32B-\frac12A$ buffaloes; a non-positive
+number means extinction. Show that the ratio of the populations stays fixed only for two values $x,y$; express the
+initial $(a,b)$ in terms of $(x,1)$ and $(y,1)$ and find later populations; sketch the regions of the $a$-$b$ plane where
+(i) an equilibrium is reached, (ii) buffaloes die out in finite time, (iii) buffaloes approach extinction.}
+
+\begin{marktable}
+$\begin{pmatrix}A'\\B'\end{pmatrix}=\vect M\begin{pmatrix}A\\B\end{pmatrix}$, $\vect M=\begin{pmatrix}\frac14&\frac34\\-\frac12&\frac32\end{pmatrix}$.
+& \mk{B}{1} & \\
+Constant ratio $\iff(A,B)$ is an eigenvector: $\lambda^2-\tfrac74\lambda+\tfrac34=0$,
+& \mk{M}{1}\mk{A}{1} & Or: $r=A/B$ with $r=\frac{r/4+3/4}{3/2-r/2}$, i.e.\ $2r^2-5r+3=0$. \\
+$\lambda=1$ or $\tfrac34$.
+& \mk{A}{1} & \\
+Eigenvectors $(1,1)$ and $(\tfrac32,1)$: the ratios are $x=1$, $y=\tfrac32$.
+& \mk{A}{1}\mk{A}{1} & \\
+$(a,b)=\alpha(1,1)+\beta(\tfrac32,1)$ with $\alpha=3b-2a$, $\beta=2(a-b)$.
+& \mk{M}{1}\mk{A}{1} & \\
+After $t$ years: $(A_t,B_t)=(3b-2a)(1,1)+2(a-b)(\tfrac34)^t(\tfrac32,1)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $B_t=(3b-2a)+2(a-b)(\tfrac34)^t$ (while both remain positive).
+& \mk{B}{1} & \\
+(i) $3b>2a$: $B_t$ moves monotonically from $b>0$ to $3b-2a>0$, so stays positive; $A_t$ likewise. Equilibrium
+$(3b-2a,\,3b-2a)$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for showing positivity throughout, not just in the limit. \\
+(ii) $3b<2a$: $B_t\to3b-2a<0$, so $B_t\le0$ after finitely many years.
+& \mk{A}{1}\mk{E}{1} & \\
+(iii) $3b=2a$: $B_t=\tfrac23a(\tfrac34)^t>0$, $B_t\to0$.
+& \mk{A}{1} & \\
+Sketch: positive quadrant cut by the line $b=\tfrac23a$; above it (i), below it (ii), on it (iii).
+& \mk{B}{2} & \\
+In case (ii) $A_t-B_t=(a-b)(\tfrac34)^t>0$, so the buffaloes die out while aardvarks remain.
+& \mk{E}{1} & Any correct interpretive remark. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\fill[green!12] (0,0)--(4.5,3)--(4.5,4.2)--(0,4.2)--cycle;
+\fill[red!10] (0,0)--(4.5,3)--(4.5,0)--cycle;
+\draw[->] (0,0)--(4.9,0) node[right]{$a$}; \draw[->] (0,0)--(0,4.5) node[above]{$b$};
+\draw[very thick,blue] (0,0)--(4.5,3) node[right]{\small $b=\frac23a$ (iii)};
+\node at (1.5,3) {\small (i) equilibrium}; \node at (3.3,0.9) {\small (ii) extinct};
+\end{tikzpicture}
+\end{center}
+\verified{eigenvalues and eigenvectors; $\vect M^t(a,b)$ against the formula for $t\le11$; 2000 random starts simulated
+for 400 years; the boundary case (\texttt{verify\_1988\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Covering a group by subgroups}
+\provenance{self}{Written for this project.}
+\qsummary{If every element of a finite group $G$ lies in $G_1$ or $G_2$ (subgroups), prove $G_1=G$ or $G_2=G$. Give a
+group $H$ that is the union of three proper subgroups.}
+
+\begin{marktable}
+Suppose neither $G_1$ nor $G_2$ is $G$.
+& \mk{M}{1} & \\
+$G=G_1\cup G_2$ with both proper.
+& \mk{B}{1} & \\
+Take $x\notin G_1$ (so $x\in G_2$) and $y\notin G_2$ (so $y\in G_1$).
+& \mk{A}{1}\mk{A}{1} & \\
+Consider $xy$, which lies in $G_1$ or in $G_2$.
+& \mk{M}{1} & \\
+If $xy\in G_1$: $x=(xy)y^{-1}\in G_1$ (inverse and closure in $G_1$): contradiction.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+If $xy\in G_2$: $y=x^{-1}(xy)\in G_2$: contradiction.
+& \mk{A}{1}\mk{E}{1} & \\
+Hence $G_1=G$ or $G_2=G$.
+& \mk{A}{1} & \\
+The subgroup properties used (closure, inverses) are named; finiteness is not needed.
+& \mk{E}{1} & \\
+\mpart{Example}
+$H=\{e,a,b,c\}$, the Klein four-group: $a^2=b^2=c^2=e$, $ab=ba=c$ (e.g.\ $\mathbb Z_2\times\mathbb Z_2$).
+& \mk{B}{2} & B1 group named; B1 table or identification showing it is a group. \\
+$H_1=\{e,a\}$, $H_2=\{e,b\}$, $H_3=\{e,c\}$.
+& \mk{B}{1} & \\
+Each is a subgroup (closed, contains $e$, self-inverse elements).
+& \mk{B}{1} & \\
+Each is proper, and $H_1\cup H_2\cup H_3=H$.
+& \mk{B}{1}\mk{B}{1} & \\
+Three is the fewest possible, by the first part.
+& \mk{E}{1} & \\
+A cyclic group never works: a generator lies in no proper subgroup.
+& \mk{E}{1} & Any further correct insight. \\
+\end{marktable}
+\qtotal
+\verified{exhaustively for cyclic groups up to order 24; the Klein-group cover directly (\texttt{verify\_1988\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{A paraboloid}
+\provenance{self}{Written for this project.}
+\qsummary{$S$ is the surface $\vect a\cdot\vect r+ar=a^2$. Show (with a diagram) it is the locus of points equidistant
+from $O$ and the plane $\vect r\cdot\vect a=a^2$. For $P$ on $S$, find where $OP$ meets $S$ again ($Q$); show the line
+through $O$ perpendicular to $\vect p$ and $\vect a$ meets $S$ at $\pm(2ap-a^2)^{-1/2}\,\vect a\times\vect p$; show the
+area of $PQT$ is $ap^2/(2p-a)$.}
+
+\begin{marktable}
+Distance from $\vect r$ to the plane $\vect r\cdot\vect a=a^2$ is $|\vect a\cdot\vect r-a^2|/a$.
+& \mk{M}{1}\mk{A}{1} & \\
+Equidistant $\iff ar=|a^2-\vect a\cdot\vect r|$.
+& \mk{M}{1} & \\
+On $S$: $a^2-\vect a\cdot\vect r=ar\ge0$, so the condition holds.
+& \mk{A}{1} & \\
+Conversely $ar=\vect a\cdot\vect r-a^2$ would need $\vect a\cdot\vect r-ar=a^2>0$, impossible as $\vect a\cdot\vect r\le ar$.
+& \mk{E}{1} & \\
+So the locus is exactly $S$: a paraboloid of revolution with focus $O$, axis along $\vect a$, vertex $\tfrac12\vect a$.
+& \mk{A}{1} & \\
+Diagram showing focus, directrix plane and axis.
+& \mk{B}{1} & \\
+$Q=\lambda\vect p$ with $\lambda<0$ ($O$ is inside, between $P$ and $Q$): $\lambda\,\vect a\cdot\vect p-\lambda ap=a^2$.
+& \mk{M}{1} & \\
+With $\vect a\cdot\vect p=a^2-ap$: $\lambda(a^2-2ap)=a^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\vect q=-\dfrac{a^2}{2ap-a^2}\,\vect p$ (requires $2p>a$, i.e.\ $P$ is not the vertex).
+& \mk{A}{1} & \\
+$\vect r=\mu\,\vect a\times\vect p$: $\vect a\cdot\vect r=0$, so $a|\mu|\,|\vect a\times\vect p|=a^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$|\vect a\times\vect p|^2=a^2p^2-(\vect a\cdot\vect p)^2=a^2p^2-(a^2-ap)^2=a^3(2p-a)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\mu=\pm1/\sqrt{2ap-a^2}$.
+& \mk{A}{1} & AG. \\
+$OT\perp PQ$ (as $\vect a\times\vect p\perp\vect p$) and $|OT|=\dfrac{|\vect a\times\vect p|}{\sqrt{2ap-a^2}}=\dfrac{a^{3/2}\sqrt{2p-a}}{\sqrt a\sqrt{2p-a}}=a$.
+& \mk{M}{1}\mk{A}{1} & \\
+$|PQ|=p+\dfrac{a^2p}{2ap-a^2}=p+\dfrac{ap}{2p-a}=\dfrac{2p^2}{2p-a}$.
+& \mk{A}{1} & \\
+Area $=\tfrac12|PQ|\,|OT|=\dfrac{ap^2}{2p-a}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $|OT|=a$ for every $P$ is the semi-latus rectum: the focus-to-directrix distance is $a$.
+\end{examnotes}
+\verified{the focus-directrix property, $\vect q$, both points $T$, $|OT|=a$ and the area at 300 random points of random
+paraboloids; $|\vect a\times\vect p|^2$ symbolically (\texttt{verify\_1988\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{String winding round a post}
+\provenance{self}{Written for this project.}
+\qsummary{A particle on a smooth table is tied by a string of length $L$ to a point $P$ on a post of radius $a$; the string
+starts taut and perpendicular to $OP$, and winds onto the post. Find position and velocity in terms of $\theta$ (wound
+length $a\theta$); show the speed is $(L-a\theta)\dot\theta$; with initial speed $v$, show contact at $t=L^2/(2av)$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,0) circle (1); \fill (0,0) circle (1.2pt) node[below left]{$O$};
+\fill (1,0) circle (1.2pt) node[right]{$P$};
+\draw[blue,very thick] (1,0) arc (0:50:1);
+\coordinate (T) at ({cos(50)},{sin(50)});
+\draw[blue,thick] (T)--++({-3.2*sin(50)},{3.2*cos(50)}) coordinate (X);
+\fill (X) circle (2pt) node[above left]{particle};
+\draw[dashed] (0,0)--(T); \draw (0.35,0) arc (0:50:0.35); \node at (0.55,0.25) {\small$\theta$};
+\draw[->] (0,0)--(3.2,0) node[right]{$x$}; \draw[->] (0,0)--(0,3.4) node[above]{$y$};
+\draw[gray,dashed] (1,0)--(1,3.2); \node[gray,right] at (1,3) {\small start};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+Axes: $P=(a,0)$, particle initially at $(a,L)$. Contact point $(a\cos\theta,a\sin\theta)$; free string, length $L-a\theta$,
+along the tangent $(-\sin\theta,\cos\theta)$.
+& \mk{M}{1}\mk{B}{1} & \\
+$\vect r=\bigl(a\cos\theta-(L-a\theta)\sin\theta,\;a\sin\theta+(L-a\theta)\cos\theta\bigr)$.
+& \mk{A}{2} & A1 each component. \\
+$\dot{\vect r}=a\dot\theta(-\sin\theta,\cos\theta)-a\dot\theta(-\sin\theta,\cos\theta)-(L-a\theta)\dot\theta(\cos\theta,\sin\theta)$
+& \mk{M}{1}\mk{A}{1} & \\
+$\phantom{\dot{\vect r}}=-(L-a\theta)\dot\theta\,(\cos\theta,\sin\theta)$.
+& \mk{A}{1} & \\
+Speed $=(L-a\theta)\dot\theta$.
+& \mk{A}{1} & AG. \\
+The tension acts along $(-\sin\theta,\cos\theta)$, perpendicular to $\dot{\vect r}$, so does no work;
+& \mk{M}{1}\mk{E}{1} & \\
+weight and normal reaction are vertical and the table is smooth: kinetic energy is constant.
+& \mk{E}{1} & \\
+So $(L-a\theta)\dot\theta=v$ throughout.
+& \mk{A}{1} & \\
+Integrate: $L\theta-\tfrac12a\theta^2=vt$,
+& \mk{M}{1}\mk{A}{1} & \\
+with $\theta=0$ at $t=0$.
+& \mk{B}{1} & \\
+The particle reaches the post when $a\theta=L$:
+& \mk{M}{1} & \\
+$\dfrac{L^2}a-\dfrac{L^2}{2a}=vt$,
+& \mk{A}{1} & \\
+$t=\dfrac{L^2}{2av}$.
+& \mk{A}{1} & AG. \\
+Angular momentum about $O$ is \emph{not} conserved: the tension does not pass through $O$.
+& \mk{E}{1} & Using it is a serious error (M0 for the energy step). \\
+$\dot\theta=v/(L-a\theta)$ grows without bound as the string runs out.
+& \mk{B}{1} & Any correct comment on the motion. \\
+\end{marktable}
+\qtotal
+\verified{the velocity formula and its orthogonality to the string symbolically; the contact time as path length$/v$ by
+numerical differentiation and quadrature (\texttt{verify\_1988\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{String through a hole}
+\provenance{self}{Written for this project.}
+\qsummary{A uniform flexible string of length $l$ lies on a smooth table with one end held at distance $d$ from a small
+hole; the rest ($l-d$) hangs through the hole. It is released from rest; find the time until the end reaches the hole.}
+
+\begin{marktable}
+Inextensible string, smooth table and hole: every element moves with the same speed $\dot x$, where $x$ is the hanging length.
+& \mk{B}{1} & \\
+Only the weight of the hanging part, $\rho gx$, drives the motion.
+& \mk{M}{1} & \\
+Table part: $\rho(l-x)\ddot x=T$; hanging part: $\rho x\ddot x=\rho gx-T$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Or energy, or whole-string equation directly. \\
+Adding: $\rho l\ddot x=\rho gx$, so $\ddot x=\dfrac glx$.
+& \mk{A}{1} & \\
+$x=A\cosh nt+B\sinh nt$, $n=\sqrt{g/l}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x(0)=l-d$, $\dot x(0)=0$: $x=(l-d)\cosh nt$.
+& \mk{A}{1}\mk{A}{1} & \\
+The end reaches the hole when $x=l$:
+& \mk{M}{1} & \\
+$\cosh nt=\dfrac l{l-d}$,
+& \mk{A}{1} & \\
+$t=\sqrt{\dfrac lg}\operatorname{arcosh}\dfrac l{l-d}$
+& \mk{A}{1} & \\
+$=\sqrt{\dfrac lg}\ln\dfrac{l+\sqrt{2ld-d^2}}{l-d}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Energy check: $\tfrac12\rho l\dot x^2=\tfrac12\rho g\bigl(x^2-(l-d)^2\bigr)$ gives the same equation.
+& \mk{B}{1} & \\
+Assumptions: the string does not reach the floor (table higher than $l$), the hole is smooth, and the string keeps
+contact with the table.
+& \mk{E}{1} & \\
+Small $d$: $t\approx\sqrt{2d/g}$, free fall through $d$ (almost all the string hangs).
+& \mk{B}{1} & \\
+$d\to l$: $t\to\infty$ (nothing hangs; equilibrium).
+& \mk{E}{1} & \\
+Tension at the hole: $T=\rho(l-x)\ddot x=\rho g x(l-x)/l$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\verified{the closed form against a numerical solution of $\ddot x=gx/l$ with an event at $x=l$; the logarithmic form
+(\texttt{verify\_1988\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Lifting a row of books}
+\provenance{self}{Written for this project.}
+\qsummary{A row of $n$ identical books (weight $W$ each) is lifted by pressing the outer covers; each arm can exert at most
+$P$ vertically and, independently, $Q$ horizontally; $\mu$ is the coefficient of friction at every contact. Find the maximum
+number of books that can be lifted this way.}
+
+\begin{marktable}
+Each hand presses with horizontal force $H\le Q$ and supplies a vertical (friction) force $F$.
+& \mk{M}{1} & \\
+Horizontal equilibrium of each book: the normal force at every book-book contact is $H$.
+& \mk{M}{1}\mk{A}{1} & \\
+Whole row, vertically: $2F=nW$ (by symmetry each hand carries half).
+& \mk{M}{1}\mk{A}{1} & \\
+Equal sharing is optimal: if one hand carried more than $\tfrac12nW$, its limits would be reached sooner.
+& \mk{E}{1} & \\
+Hand-book contact: $F\le\mu H\le\mu Q$.
+& \mk{M}{1}\mk{A}{1} & \\
+Arm: $F\le P$.
+& \mk{B}{1} & \\
+Left-hand block of $k$ books: $F+F_k=kW$, so the friction needed at the $k$th book-book contact is
+$|F_k|=\bigl|\tfrac n2-k\bigr|W$,
+& \mk{M}{1}\mk{A}{1} & \\
+which is at most $(\tfrac n2-1)W<F$ for $1\le k\le n-1$,
+& \mk{A}{1} & \\
+so no interior contact slips before the hands do (all contacts have the same normal force and $\mu$).
+& \mk{E}{1} & \\
+Condition: $\tfrac12nW\le\min(P,\mu Q)$.
+& \mk{A}{1} & \\
+$n_{\max}=\Bigl\lfloor\dfrac{2\min(P,\mu Q)}W\Bigr\rfloor$.
+& \mk{A}{2} & A1 without the integer part. \\
+i.e.\ $\lfloor2\mu Q/W\rfloor$ if $\mu Q\le P$ (friction-limited), $\lfloor2P/W\rfloor$ otherwise (strength-limited).
+& \mk{B}{1} & \\
+Pressing with the full $Q$ is best, since it maximises the friction available.
+& \mk{E}{1} & \\
+The neglected couple: each book's two friction forces act on different faces, so they form a couple; thin books make it negligible.
+& \mk{E}{1} & \\
+For even $n$ the middle contact carries no friction; for odd $n$ the middle book hangs from two contacts carrying $\tfrac12W$ each.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The answer $2\mu Q/W$ alone (ignoring $P$) earns at most 16.
+\item Candidates who assume the interior contacts need friction $nW/2$ each, and so get the same bound, lose the
+interior-contact marks (M1 A1 A1 E1).
+\end{examnotes}
+\verified{brute force over all contacts for 500 random $(P,Q,W,\mu)$ against $\lfloor2\min(P,\mu Q)/W\rfloor$
+(\texttt{verify\_1988\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Rod on a rotating axle}
+\provenance{self}{Written for this project.}
+\qsummary{Masses $M>m$ at the ends of a light rod of length $2l$, pivoted at its midpoint on a horizontal axle that turns
+about a vertical axis at constant rate $\omega$; the rod stays at angle $\alpha$ to the vertical. Show
+$\omega^2=\frac{M-m}{M+m}\frac g{l\cos\alpha}$ and that the force of the rod on the axle makes angle
+$\tan^{-1}[(\frac{M-m}{M+m})^2\tan\alpha]$ with the downward vertical.}
+
+\begin{marktable}
+$M$ below the axle, $m$ above; both move in horizontal circles of radius $l\sin\alpha$ at rate $\omega$.
+& \mk{B}{1} & \\
+Accelerations $\omega^2l\sin\alpha$ towards the vertical axis.
+& \mk{M}{1}\mk{A}{1} & \\
+The rod turns freely on the axle, so the moments about the axle balance (rotating frame: gravity and centrifugal forces).
+& \mk{M}{1} & \\
+Gravity: moments $Mgl\sin\alpha$ and $mgl\sin\alpha$ in opposite senses, net $(M-m)gl\sin\alpha$ tending to bring $M$ under the axle.
+& \mk{A}{2} & A1 for one term correct. \\
+Centrifugal: $M\omega^2l\sin\alpha\cdot l\cos\alpha+m\omega^2l\sin\alpha\cdot l\cos\alpha$, opposing it.
+& \mk{A}{2} & A1 each term with correct sense. \\
+$(M+m)\omega^2l^2\sin\alpha\cos\alpha=(M-m)gl\sin\alpha$,
+& \mk{M}{1} & \\
+$\omega^2=\dfrac{M-m}{M+m}\cdot\dfrac g{l\cos\alpha}$.
+& \mk{A}{1} & AG. \\
+The heavier mass must be the lower one for $\omega^2>0$.
+& \mk{E}{1} & \\
+Axle on rod: vertical component $(M+m)g$;
+& \mk{M}{1}\mk{A}{1} & \\
+horizontal component $(M-m)\omega^2l\sin\alpha$ (net centripetal force on the system).
+& \mk{M}{1}\mk{A}{1} & \\
+The rod pushes on the axle with the opposite force (Newton's third law).
+& \mk{B}{1} & \\
+Angle $\phi$ with the downward vertical: $\tan\phi=\dfrac{(M-m)\omega^2l\sin\alpha}{(M+m)g}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\Bigl(\dfrac{M-m}{M+m}\Bigr)^2\tan\alpha$.
+& \mk{A}{1} & AG. \\
+Directed downwards and towards the side of $M$; $\phi<\alpha$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\verified{the moment balance; the reaction angle; an inertial-frame computation of $\dot{\vect L}$ and of the net force
+(\texttt{verify\_1988\_S2.py}, Q14).}
+
+%% =====================================================================
+\question{15}{Totals of uniform marks}
+\provenance{self}{Written for this project. See the transcription note on the printed three-paper formula.}
+\qsummary{Marks on each paper are independent and uniform on $\{0,\dots,m\}$. For two papers, show
+$\Prob(\text{total}=n)=(2m-n+1)/(m+1)^2$ for $m<n\le2m$ and find it for $0\le n\le m$; for three papers, find it in all
+three ranges.}
+
+\begin{marktable}
+\mpart{Two papers}
+$\Prob(X_1+X_2=n)=\sum_k\Prob(X_1=k)\Prob(X_2=n-k)$ over admissible $k$.
+& \mk{M}{1} & \\
+$m<n\le2m$: $k$ runs from $n-m$ to $m$, i.e.\ $2m-n+1$ values;
+& \mk{M}{1}\mk{A}{1} & \\
+probability $\dfrac{2m-n+1}{(m+1)^2}$.
+& \mk{A}{1} & AG. \\
+$0\le n\le m$: $k=0,\dots,n$: $\dfrac{n+1}{(m+1)^2}$.
+& \mk{B}{2} & \\
+\mpart{Three papers}
+$\Prob(T_3=n)=\sum_j\Prob(T_2=j)\Prob(X_3=n-j)$, $j$ from $\max(0,n-m)$ to $n$.
+& \mk{M}{1} & \\
+$0\le n\le m$: $\dfrac1{(m+1)^3}\sum_{j=0}^n(j+1)=\dfrac{(n+1)(n+2)}{2(m+1)^3}$.
+& \mk{M}{1}\mk{A}{2} & \\
+$m<n\le2m$: $\sum_{j=n-m}^{m}(j+1)+\sum_{j=m+1}^{n}(2m-j+1)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\tfrac12\bigl[(m+1)(m+2)-(n-m)(n-m+1)\bigr]+\tfrac12\bigl[m(m+1)-(2m-n)(2m-n+1)\bigr]$
+& \mk{A}{1}\mk{A}{1} & \\
+$=\tfrac12(6mn-3m^2-2n^2+3m+2)$, so $\Prob=\dfrac{6mn-3m^2-2n^2+3m+2}{2(m+1)^3}$.
+& \mk{A}{1} & Not the printed $-4m^2$, $(m+1)^2$. \\
+$2m<n\le3m$: replace each mark $X_i$ by $m-X_i$ (same distribution), so $\Prob(T_3=n)=\Prob(T_3=3m-n)$,
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{(3m-n+1)(3m-n+2)}{2(m+1)^3}$.
+& \mk{A}{1} & \\
+Checks: the middle formula agrees with the outer ones at $n=m$ and $n=2m$ (both give $\frac{(m+1)(m+2)}{2(m+1)^3}$);
+& \mk{B}{1} & \\
+e.g.\ $m=1$: $\tfrac18,\tfrac38,\tfrac38,\tfrac18$, summing to $1$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who reaches the correct three-paper formula and notes that it differs from the one printed should
+receive full credit; one who forces the printed formula loses the last A mark of that part.
+\end{examnotes}
+\verified{all formulas exhaustively for $m=1,\dots,8$ with exact fractions; the printed formula fails these checks
+(\texttt{verify\_1988\_S2.py}, Q15).}
+
+%% =====================================================================
+\question{16}{A random quadratic}
+\provenance{self}{Written for this project. Published solution: S.~Siklos, \emph{Advanced Problems in Mathematics:
+Preparing for University} (Open Book Publishers, 2016 and 2019 editions, CC BY), Problem 75 ``Random quadratics''
+(\url{https://books.openbookpublishers.com/10.11647/obp.0075/Chapters/P75.html}). This scheme was written
+independently; its three answers agree with that solution.}
+\qsummary{$X^2+2BX+1=0$ with $B\sim\mathrm N(0,1)$. Find the probability of real roots; given real roots $X_1,X_2$, find
+(i) the probability that both exceed $\tfrac15$, (ii) $\E|X_1+X_2|$; three significant figures.}
+
+\begin{marktable}
+$X=-B\pm\sqrt{B^2-1}$: real iff $|B|\ge1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(|B|\ge1)=2\bigl(1-\Phi(1)\bigr)=2(1-0.84134)=0.3173\approx0.317$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(i)}
+$X_1X_2=1$: roots have the same sign; both positive needs $X_1+X_2=-2B>0$, i.e.\ $B<0$, so $B\le-1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Smaller root $>\tfrac15$: with $h(X)=X^2+2BX+1$, need $h(\tfrac15)>0$ (vertex $-B\ge1>\tfrac15$): $\tfrac1{25}+\tfrac25B+1>0$, $B>-\tfrac{13}5$.
+& \mk{M}{1}\mk{A}{1} & \\
+Equivalently the larger root is less than $5$ (product $1$).
+& \mk{B}{1} & \\
+So $-\tfrac{13}5<B\le-1$.
+& \mk{A}{1} & \\
+$\Prob=\Phi(2.6)-\Phi(1)=0.99534-0.84134=0.15400$.
+& \mk{M}{1}\mk{A}{1} & \\
+Conditional: $0.15400/0.31731=0.485$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+$|X_1+X_2|=2|B|$.
+& \mk{B}{1} & \\
+$\E\bigl(2|B|\,\big|\,|B|\ge1\bigr)=\dfrac{2\cdot2\int_1^\infty b\,\phi(b)\,\dd b}{0.31731}$
+& \mk{M}{1}\mk{A}{1} & \\
+$\int_1^\infty b\,\phi(b)\,\dd b=\phi(1)=\ee^{-1/2}/\sqrt{2\pi}=0.24197$.
+& \mk{A}{1} & \\
+$=0.96788/0.31731=3.05$.
+& \mk{A}{2} & A1 for an unconditional $0.968$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Forgetting to condition on real roots gives $0.154$ and $0.968$: lose the final A marks of (i) and (ii).
+\end{examnotes}
+\verified{all three values from the normal distribution, and by Monte Carlo with $4\times10^6$ draws
+(\texttt{verify\_1988\_S2.py}, Q16).}
+
+\end{document}

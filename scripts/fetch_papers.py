@@ -9,6 +9,7 @@ papers/ folder is git-ignored, so nothing it writes is committed.
 
 Usage:
     python3 scripts/fetch_papers.py 1987              # STEP II and III for 1987
+    python3 scripts/fetch_papers.py 1988                # 1988 (the database covers 1987-2018)
     python3 scripts/fetch_papers.py 1987 1988 1989
     python3 scripts/fetch_papers.py 1987-1995 --papers S2 S3
     python3 scripts/fetch_papers.py 1987 --combine    # also write paper + mark scheme PDFs
@@ -20,7 +21,9 @@ the mark scheme from <year>/<year>-S2-MS.pdf). It needs the pypdf package:
 
 Database naming: https://step.maths.org/sites/default/files/stepdbquestions/YY/YY-S2.pdf
 (YY = last two digits of the year). The database covers 1987 to 2018; 2019
-onwards is not in it.
+onwards is not in it. If step.maths.org cannot be reached, each file is tried
+again on the maths.org/step mirror of the same database
+(https://maths.org/step/sites/maths.org.step/files/stepdbquestions/YY/YY-S2.pdf).
 """
 import argparse
 import pathlib
@@ -29,6 +32,8 @@ import urllib.error
 import urllib.request
 
 BASE = "https://step.maths.org/sites/default/files/stepdbquestions"
+MIRROR = "https://maths.org/step/sites/maths.org.step/files/stepdbquestions"
+FIRST_YEAR, LAST_YEAR = 1987, 2018      # years held in the question database
 REPO = pathlib.Path(__file__).resolve().parent.parent
 ROOT = REPO / "papers"
 
@@ -45,9 +50,11 @@ def years(spec):
 
 
 def urls(year, paper):
+    """Yield (list of candidate URLs, local file name) for the paper's PDF and LaTeX source."""
     yy = f"{year % 100:02d}"
     for ext in ("pdf", "tex"):
-        yield f"{BASE}/{yy}/{yy}-{paper}.{ext}", f"{year}-{paper}.{ext}"
+        name = f"{yy}/{yy}-{paper}.{ext}"
+        yield [f"{BASE}/{name}", f"{MIRROR}/{name}"], f"{year}-{paper}.{ext}"
 
 
 def download(url, dest):
@@ -93,18 +100,27 @@ def main(argv=None):
 
     failures = 0
     for year in years(args.years):
+        if not FIRST_YEAR <= year <= LAST_YEAR:
+            print(f"SKIPPED {year}: the question database covers {FIRST_YEAR}-{LAST_YEAR} only; "
+                  "get later papers from the OCR / Cambridge STEP pages", file=sys.stderr)
+            failures += 1
+            continue
         for paper in args.papers:
-            for url, name in urls(year, paper):
+            for candidates, name in urls(year, paper):
                 dest = ROOT / str(year) / name
                 if args.dry_run:
-                    print(url, "->", dest)
+                    print(" or ".join(candidates), "->", dest)
                     continue
-                try:
-                    download(url, dest)
-                    print("saved", dest)
-                except urllib.error.URLError as e:
+                for url in candidates:
+                    try:
+                        download(url, dest)
+                        print("saved", dest, "from", url)
+                        break
+                    except (urllib.error.URLError, OSError) as e:
+                        print("failed", url, e, file=sys.stderr)
+                else:
                     failures += 1
-                    print("FAILED", url, e, file=sys.stderr)
+                    print("FAILED", name, "(no source reachable)", file=sys.stderr)
 
             if not args.combine:
                 continue
