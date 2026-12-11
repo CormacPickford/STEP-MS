@@ -1,0 +1,868 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1991}{II}{https://step.maths.org/sites/default/files/stepdbquestions/91/91-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/91/91-S2.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1991}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/91/91-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1991 has been published, and no Freedom of Information release of
+one was found. Question~5 appears, with a full solution, as Problem~22 (``Gregory's series'', 1991 Paper~II) of
+S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY~4.0); our scheme for it follows that
+solution's method and is labelled \textbf{adapted}. Every other scheme in this document is \textbf{self-generated}: the
+solutions were worked from first principles. Every final answer and key intermediate result was checked by computer
+algebra, exact enumeration, simulation or numerical integration (\texttt{1991/verify/verify\_1991\_S2.py}, 106 checks,
+all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and transcription notes}
+The database files could not be downloaded from the build environment (its network policy blocks
+\texttt{step.maths.org}). The questions were read from the database's \LaTeX{} source (\texttt{91-S2.tex}) through a web
+reader that returns each question's mathematics verbatim, as \LaTeX{} fragments, and its wording in close paraphrase;
+Questions 2, 10, 11, 12, 13, 15 and 16 were also read sentence by sentence in verbatim quotation. Every formula, condition
+and given answer used below was therefore checked against the source text, but the prose was not compared character by
+character with the PDF. The source is a retyped copy of the 1991 paper. Its slips are all cosmetic:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q2 ``the equations of the asymptote'' (two are meant); Q15 ``expection''; Q16 ``instanetaneously'' and
+``The engineers decides''.
+\end{itemize}
+Points a marker should know about (none is a misprint): in Q12 the condition $pb<(n-p)c$ is sufficient but not
+necessary for the string to stay taut, exactly as the question's wording (``show that it is satisfied if'') allows; in
+Q16 the number of rainfalls is a whole number, so the required $k$ is a whole number, and the comparison asked for in
+the last part is subtler than it looks (see the notes there).
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Quadratics that are multiples of squares & $b^2=4ac$; $\lambda=-1,-2$; $\f=4(x+1)^2-(x+2)^2$, $\g=2(x+1)^2-(x+2)^2$; $\alpha=-\tfrac{16}9$ (then $\lambda=-\tfrac32$).\\
+2 & Tangents and asymptotes of a hyperbola & Asymptotes $y=3x-4$, $3y=x-4$ (via $t\approx3s-4$, $t\approx\frac13s-\frac43$); bisector slopes $\pm1$; centre $(1,-1)$; axes $x+y=0$ (transverse) and $y=x-2$.\\
+3 & A cyclic system of equations & $x-y=(y-z)/(yz)$ etc.\ give $x^2y^2z^2=1$; $xyz+k=(k^2-1)z$ (and cyclically) forces $k=\pm1$, with $xyz=-k$.\\
+4 & $\cos\frac{2\pi}5$ and $\cos\frac{2\pi}{17}$ & $2y^2=3y+2$, $y=-\tfrac12$; $z+z'=-\tfrac12$, $zz'=-1$, so $z=\tfrac14(\sqrt{17}-1)$.\\
+5 & Gregory's series (Siklos P22) & $I_{k+2}+I_k=\frac1{k+1}$, $I_1=\frac12\ln2$, $I_0=\frac\pi4$, $I_k\to0$; $\sum\frac{(-1)^{m-1}}{2m}=\frac12\ln2$, $\sum\frac{(-1)^{m-1}}{2m-1}=\frac\pi4$.\\
+6 & Bounding integrals & Integrate $0\le\cos y\le1$, then $\sin y\le y$, then $\cos y\ge1-\frac12y^2$; upper bounds come from the exact integrals $\int\frac{x\,\dd x}{(3-x^2/2)^2}$ and $\int\frac{x^2\,\dd x}{(1-x^3/6)^2}$.\\
+7 & Functional equations & $x(x+1)\g'(x)=z(z+1)\g'(z)$; $\g(u)=A\ln\frac u{u+1}+B$ with $B=0$, $A$ arbitrary; $\f(x)=C\ln x$.\\
+8 & Quadratic first-order ODEs & $u=\ee^{-x}$ or $-\ee^{x}$; $y=1-\ee^{-x}$; $y'=\tanh\frac x2$, $y=2\ln\cosh\frac x2$.\\
+9 & A group of matrices mod 5 & Group of order $80$; not abelian; $12$ elements of order 1 or 2; not a subgroup ($12\nmid80$).\\
+10 & The shadow of a stick & Shadow tip where the line from the Sun through the tip meets the plane $\vect r\cdot\vect n=a$; displacement $\dfrac{h(c\vect n-\vect S)}{c-b}$, $c=R\cos\phi\sin\theta$.\\
+11 & Exploding shells & Distance at the top $\propto s-\frac34s^2$ ($s=\sin^2\alpha$): $\tan\alpha=\sqrt2$ ($54.7^\circ$), distance $V^2/(g\sqrt3)$; the shell never comes nearer.\\
+12 & Elastic string, oscillating support & Taut iff $c+\frac{bp}{n^2-p^2}(p\sin pt-n\sin nt)>0$ for all $t>0$; $|p\sin pt-n\sin nt|\le n+p$ gives the sufficient condition.\\
+13 & Ring on a falling rod & $F=\alpha mg\cos\theta\frac{k^2+2xd+3\alpha x^2}{k^2+\alpha x^2}$, $N=\alpha mg\sin\theta\frac{k^2-xd}{k^2+\alpha x^2}$; (i) $N\equiv0$: slides at once; (ii) slides when $\mu\tan\theta=\frac{3\alpha x^2+k^2+2xd}{xd-k^2}$.\\
+14 & Crossing a river aiming at $B$ & $\dot x=-v\cos\theta$, $\dot y=\alpha v-v\sin\theta$; $(x/h)^\alpha=(\sec\theta+\tan\theta)^{-1}$; time $\dfrac{h}{v(1-\alpha^2)}$.\\
+15 & Expected distances & $\E|n_1-n_2|=\frac{m^2-1}{3m}$; $r$ terms: $\frac{(r-1)(m^2-1)}{3m}$; invigilator $d\bigl[\frac{m-1}2+N\frac{m^2-1}{3m}\bigr]$.\\
+16 & Reservoir overflow & $u=\dfrac{p^2V}{p^2+Q}$; $N\sim\mathrm B(18,\frac13)$: $k=9$; with half-days $N\sim\mathrm B(36,\frac16)$, variance $5>4$: $k$ higher (still $9$ as a whole number).\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Quadratics that are multiples of squares}
+\provenance{self}{Written for this project.}
+\qsummary{Find when $ax^2+bx+c$ ($a\ne0$) is a constant times a perfect square. With $\f(x)=3x^2+4x$, $\g(x)=x^2-2$,
+find the two $\lambda$ for which $\f+\lambda\g$ is of that form, and hence write $\f$ and $\g$ as combinations of
+$(x+m)^2$ and $(x+n)^2$. If instead $\g(x)=x^2+\alpha$ and exactly one $\lambda$ works, find $\alpha$.}
+
+\begin{marktable}
+\mpart{The condition}
+$a(x+k)^2=ax^2+2akx+ak^2$, so $b=2ak$, $c=ak^2$, giving $b^2=4a^2k^2=4ac$.
+& \mk{M}{1}\mk{A}{1} & \\
+Conversely if $b^2=4ac$, take $k=\dfrac b{2a}$: then $a(x+k)^2=ax^2+bx+\dfrac{b^2}{4a}=ax^2+bx+c$.
+& \mk{E}{1} & Both directions needed for E1. \\
+\mpart{Two values of $\lambda$}
+$\f+\lambda\g=(3+\lambda)x^2+4x-2\lambda$.
+& \mk{B}{1} & \\
+Condition: $16=4(3+\lambda)(-2\lambda)$, i.e.\ $\lambda^2+3\lambda+2=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\lambda=-1$ or $\lambda=-2$; neither makes $3+\lambda=0$, so both are valid.
+& \mk{A}{1}\mk{B}{1} & B1 for the check $a\ne0$. \\
+$\f-\g=2x^2+4x+2=2(x+1)^2$, \quad $\f-2\g=x^2+4x+4=(x+2)^2$.
+& \mk{A}{1}\mk{A}{1} & \\
+Solving these two equations for $\f$ and $\g$:
+& \mk{M}{1} & \\
+$\f=2(\f-\g)-(\f-2\g)=4(x+1)^2-(x+2)^2$,
+& \mk{A}{1} & $A=4$, $m=1$, $B=-1$, $n=2$. \\
+$\g=(\f-\g)-(\f-2\g)=2(x+1)^2-(x+2)^2$.
+& \mk{A}{1} & $C=2$, $D=-1$. Labels $m,n$ may be swapped. \\
+\mpart{Exactly one $\lambda$}
+$\f+\lambda\g=(3+\lambda)x^2+4x+\lambda\alpha$; condition $16=4(3+\lambda)\lambda\alpha$, i.e.\
+$\alpha\lambda^2+3\alpha\lambda-4=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+If $\alpha=0$ this reads $-4=0$: no $\lambda$ at all.
+& \mk{B}{1} & \\
+Otherwise it is a quadratic in $\lambda$; $\lambda=-3$ is never a root (it gives $-4$), so a single admissible value
+means a repeated root.
+& \mk{E}{1} & Needed to rule out ``two roots, one inadmissible''. \\
+Discriminant $9\alpha^2+16\alpha=0$, so $\alpha=-\dfrac{16}{9}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Check: then $\lambda=-\frac32$ and $\f-\frac32\g=\frac32x^2+4x+\frac83=\frac32\bigl(x+\frac43\bigr)^2$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The ``hence'' route is expected, but solving $\f=A(x+m)^2+B(x+n)^2$, $\g=C(x+m)^2+D(x+n)^2$ by comparing
+coefficients earns the same marks if it reaches the same answers.
+\end{examnotes}
+\verified{both $\lambda$; both decompositions; $\alpha=-\frac{16}9$, $\lambda=-\frac32$ and the square
+(\texttt{verify\_1991\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Tangents and asymptotes of a hyperbola}
+\provenance{self}{Written for this project.}
+\qsummary{For the hyperbola $3y^2-10xy+3x^2+16y-16x+15=0$, show the tangent at $(s,t)$ has the given gradient and
+intercept; by finding how $t$ behaves as $s\to\infty$ show the asymptotes are $y=3x-4$ and $3y=x-4$; compare their
+angles with the axes; deduce the slopes of the angle bisectors and find the axes of the hyperbola.}
+
+\begin{marktable}
+\mpart{Tangent}
+Differentiating: $6yy'-10y-10xy'+6x+16y'-16=0$, so $y'(6y-10x+16)=10y-6x+16$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $(s,t)$: gradient $m=\dfrac{5t-3s+8}{3t-5s+8}$.
+& \mk{A}{1} & AG. \\
+Tangent $y=mx+(t-ms)$, and $t-ms=\dfrac{t(3t-5s+8)-s(5t-3s+8)}{3t-5s+8}=\dfrac{3t^2-10st+3s^2+8t-8s}{3t-5s+8}$.
+& \mk{M}{1}\mk{M}{1} & M1 form of the line; M1 common denominator. \\
+On the curve $3t^2-10st+3s^2=16s-16t-15$, so the numerator is $-(8t-8s+15)$, as given.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Asymptotes}
+Dividing the curve equation by $s^2$: $3(t/s)^2-10(t/s)+3\to0$, so $t/s\to3$ or $\frac13$.
+& \mk{M}{1}\mk{A}{1} & \\
+Put $t=\lambda s+\mu+o(1)$: the coefficient of $s$ gives $\mu(6\lambda-10)+16\lambda-16=0$, so $t\approx3s-4$ or $t\approx\frac13s-\frac43$.
+& \mk{M}{1}\mk{A}{1} & This is the relation the hint asks for. \\
+With $t\approx3s-4$: $m\to\frac{12}{4}=3$ and the intercept $\to-\frac{16s}{4s}=-4$: $y=3x-4$.
+With $t\approx\frac13s-\frac43$: $m\to\frac{-4/3}{-4}=\frac13$, intercept $\to-\frac{-16s/3}{-4s}=-\frac43$: $3y=x-4$.
+& \mk{M}{1}\mk{A}{1} & AG; both needed for A1. The $o(1)$ terms do not affect the limits. \\
+\mpart{Angles, bisectors and axes}
+$y=3x-4$ makes angle $\tan^{-1}3$ with the $x$-axis; $3y=x-4$ makes angle $\tan^{-1}\frac13=\frac\pi2-\tan^{-1}3$
+with the $x$-axis, i.e.\ $\tan^{-1}3$ with the $y$-axis.
+& \mk{B}{1}\mk{E}{1} & \\
+So the asymptotes are mirror images in a line of slope $1$; the bisectors have slopes $1$ and $-1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Centre (where the asymptotes meet): $3x-4=\frac13(x-4)$ gives $(1,-1)$.
+& \mk{B}{1} & \\
+Axes: $y=x-2$ and $x+y=0$.
+& \mk{A}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item With $X=x-1$, $Y=y+1$ the curve is $3X^2-10XY+3Y^2=1$, and rotating by $45^\circ$ gives $8q^2-2p^2=1$ with
+$q=(X-Y)/\sqrt2$: the transverse axis is $x+y=0$ (vertices $(\frac54,-\frac54)$, $(\frac34,-\frac34)$). Identifying which
+axis is transverse is not required.
+\item Finding the asymptotes directly from the quadratic terms ($3y^2-10xy+3x^2=(3y-x)(y-3x)$) and then fixing the
+constants is a valid alternative, but the question asks for the limiting-tangent argument: award at most 4 of the 6
+asymptote marks for a method that does not use the tangent.
+\end{examnotes}
+\verified{gradient and intercept (the intercept identity reduces to the curve equation); both asymptotic relations and
+limits; centre, rotated form and vertices (\texttt{verify\_1991\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{A cyclic system of equations}
+\provenance{self}{Written for this project.}
+\qsummary{Distinct non-zero $x,y,z$ satisfy $x+\frac1y=y+\frac1z=z+\frac1x$. Show $x^2y^2z^2=1$ and that the
+common value is $\pm1$.}
+
+\begin{marktable}
+\mpart{$x^2y^2z^2=1$}
+Let $k$ be the common value; $x,y,z\ne0$, so every reciprocal exists.
+& \mk{B}{1} & \\
+From the first two: $x-y=\dfrac1z-\dfrac1y=\dfrac{y-z}{yz}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Likewise $y-z=\dfrac{z-x}{zx}$ and $z-x=\dfrac{x-y}{xy}$.
+& \mk{A}{1}\mk{A}{1} & \\
+Multiplying: $(x-y)(y-z)(z-x)=\dfrac{(y-z)(z-x)(x-y)}{x^2y^2z^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+The product $(x-y)(y-z)(z-x)$ is non-zero because $x,y,z$ are distinct, so it cancels: $x^2y^2z^2=1$.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\mpart{The common value}
+Clearing denominators: $xy+1=ky$, \ $yz+1=kz$, \ $zx+1=kx$.
+& \mk{B}{1} & \\
+Multiply the first by $z$: $xyz+z=kyz$, and use $yz=kz-1$:
+& \mk{M}{1}\mk{M}{1} & \\
+$xyz+k=(k^2-1)z$.
+& \mk{A}{1} & \\
+In the same way $xyz+k=(k^2-1)x$ and $xyz+k=(k^2-1)y$.
+& \mk{A}{1}\mk{A}{1} & One A1 each; ``by symmetry'' is acceptable if the cyclic symmetry is clear. \\
+Subtracting: $(k^2-1)(z-x)=0$, and $z\ne x$, so $k^2=1$: $k=\pm1$.
+& \mk{M}{1}\mk{E}{1}\mk{A}{1} & AG. \\
+Then $xyz=-k$, so $x^2y^2z^2=1$ again, consistent with the first part.
+& \mk{B}{1} & \\
+Both values occur: $(x,y,z)=(2,-1,\frac12)$ gives $k=1$, and $(-2,1,-\frac12)$ gives $k=-1$.
+& \mk{E}{1} & Any valid example, or the observation that $(x,y,z)\mapsto(-x,-y,-z)$ changes the sign of $k$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An alternative for the second part: $x=\phi(y)$, $y=\phi(z)$, $z=\phi(x)$ with $\phi(w)=k-1/w$, so $\phi^3$ fixes three
+distinct points and is the identity. Its matrix $\bigl(\begin{smallmatrix}k&-1\\1&0\end{smallmatrix}\bigr)$ then has cube $\pm\vect I$,
+which forces $k=\pm1$ ($k=\pm2$ give non-diagonalisable matrices). Full marks for a complete version.
+\item Deducing $k=\pm1$ from $xyz=\pm1$ alone is not valid without the elimination step.
+\end{examnotes}
+\verified{the three eliminations as polynomial identities; for $k=\pm1$, 2000 exact rational chains $x\to y\to z$ all
+close with $xyz=-k$; for $k^2\ne1$ a chain closes only when $x=y=z$ (\texttt{verify\_1991\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Sums of cosines: $\cos\frac{2\pi}{5}$ and $\cos\frac{2\pi}{17}$}
+\provenance{self}{Written for this project.}
+\qsummary{With $\phi=\frac{2\pi}5$ and $y=\cos\phi+\cos2\phi$, verify $2y^2=3y+2$ and deduce $y=-\frac12$. With
+$\theta=\frac{2\pi}{17}$, show $\sum_{k=0}^{16}\cos k\theta=0$ and that $z=\cos\theta+\cos2\theta+\cos4\theta+\cos8\theta=\frac14(\sqrt{17}-1)$.}
+
+\begin{marktable}
+\mpart{$y=-\frac12$}
+$y^2=\cos^2\phi+2\cos\phi\cos2\phi+\cos^22\phi$
+& \mk{M}{1} & \\
+$=\tfrac12(1+\cos2\phi)+(\cos3\phi+\cos\phi)+\tfrac12(1+\cos4\phi)$.
+& \mk{M}{1}\mk{M}{1} & Product-to-sum; double angle. \\
+With $5\phi=2\pi$: $\cos3\phi=\cos(2\pi-2\phi)=\cos2\phi$ and $\cos4\phi=\cos\phi$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $y^2=1+\frac32(\cos\phi+\cos2\phi)=1+\frac32y$, i.e.\ $2y^2=3y+2$.
+& \mk{A}{1} & AG. \\
+$(2y+1)(y-2)=0$, so $y=-\frac12$ or $2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y=2$ would need $\cos\phi=\cos2\phi=1$, false; so $y=-\frac12$.
+& \mk{E}{1} & Or: $\cos2\phi<0$. \\
+\mpart{$\theta=\frac{2\pi}{17}$}
+$\sum_{k=0}^{16}\ee^{\ii k\theta}=\dfrac{\ee^{17\ii\theta}-1}{\ee^{\ii\theta}-1}=0$ since $\ee^{17\ii\theta}=1\ne\ee^{\ii\theta}$; take real parts.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$\cos(17-k)\theta=\cos k\theta$, so $1+2\sum_{k=1}^{8}\cos k\theta=0$. With $z'=\cos3\theta+\cos5\theta+\cos6\theta+\cos7\theta$:
+$z+z'=-\frac12$.
+& \mk{M}{1}\mk{A}{1} & \\
+$zz'$ is a sum of $16$ products $\cos a\theta\cos b\theta=\frac12[\cos(a+b)\theta+\cos(a-b)\theta]$, $a\in\{1,2,4,8\}$, $b\in\{3,5,6,7\}$.
+& \mk{M}{1} & \\
+Reducing each angle to $1,\dots,8$ (using $\cos(17-j)\theta=\cos j\theta$), each of $\cos\theta,\dots,\cos8\theta$ occurs exactly four times among the 32 terms,
+& \mk{A}{1} & A table or a clear count. \\
+so $zz'=\frac12\cdot4\sum_{k=1}^8\cos k\theta=2\cdot(-\frac12)=-1$.
+& \mk{A}{1} & \\
+So $z$ and $z'$ are the roots of $t^2+\frac12t-1=0$, i.e.\ $t=\frac14(-1\pm\sqrt{17})$.
+& \mk{M}{1}\mk{A}{1} & \\
+$z>0$: e.g.\ $\cos4\theta>0$ and $\cos2\theta=\cos\frac{4\pi}{17}>\cos\frac\pi{17}-\cos\frac{2\pi}{17}=-(\cos\theta+\cos8\theta)$.
+& \mk{E}{1} & Any valid argument, or a numerical estimate ($z\approx0.78$, $z'\approx-1.28$). \\
+Hence $z=\frac14(\sqrt{17}-1)=-\frac14(1-\sqrt{17})$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item This is the first step of Gauss's construction of the regular 17-gon: $\{1,2,4,8,9,13,15,16\}$ are the quadratic
+residues mod 17, so $2z$ is a Gauss period.
+\item The ``verify by substitution'' part may also be done by writing $c=\cos\phi$, using $4c^2+2c-1=0$; full marks.
+\end{examnotes}
+\verified{$2y^2=3y+2$ and $y=-\frac12$ symbolically; $z$, $z+z'$, $zz'$ to 25 digits; the four-fold count of the 32
+half-products (\texttt{verify\_1991\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Gregory's series}
+\provenance{adapted}{From the solution of Problem 22 (``Gregory's series'', 1991 Paper~II) in S.~Siklos, \emph{Advanced
+Problems in Mathematics} (Open Book Publishers, 2016, CC BY 4.0): the reduction formula, its iteration and the limit
+argument follow that solution. Mark allocation, the explicit bound for $I_k\to0$ and the notes are ours.}
+\qsummary{Sketch $\tan^k\theta$ on $[0,\frac\pi4]$ for $k=1$ and large $k$. Prove the given formula for
+$\int_0^{\pi/4}\tan^{2n+1}\theta\,\dd\theta$, deduce $\sum_{m\ge1}(-1)^{m-1}/(2m)=\frac12\ln2$, and show similarly
+that $\sum_{m\ge1}(-1)^{m-1}/(2m-1)=\frac\pi4$.}
+
+\begin{marktable}
+\mpart{Sketches}
+$k=1$: increasing from $(0,0)$ to $(\frac\pi4,1)$, gradient $1$ at the origin, convex.
+& \mk{B}{1} & \\
+$k\gg1$: almost zero on most of the interval, rising steeply just before $\frac\pi4$ to $(\frac\pi4,1)$.
+& \mk{B}{1} & \\
+Every graph passes through $(\frac\pi4,1)$ and the area under the large-$k$ curve is small.
+& \mk{B}{1} & This observation is what makes $I_k\to0$ plausible. \\
+\mpart{The odd integrals}
+With $I_k=\int_0^{\pi/4}\tan^k\theta\,\dd\theta$: $\tan^{k+2}\theta=\tan^k\theta\sec^2\theta-\tan^k\theta$,
+& \mk{M}{1} & \\
+and $\int_0^{\pi/4}\tan^k\theta\sec^2\theta\,\dd\theta=\Bigl[\dfrac{\tan^{k+1}\theta}{k+1}\Bigr]_0^{\pi/4}=\dfrac1{k+1}$, so
+& \mk{A}{1} & \\
+$I_{k+2}+I_k=\dfrac1{k+1}$.
+& \mk{A}{1} & \\
+$I_1=\bigl[-\ln\cos\theta\bigr]_0^{\pi/4}=\frac12\ln2$.
+& \mk{B}{1} & \\
+Induction: true for $n=0$; if true for $n-1$, then $I_{2n+1}=\dfrac1{2n}-I_{2n-1}=\dfrac1{2n}-(-1)^{n-1}\Bigl(\tfrac12\ln2+\sum_{m=1}^{n-1}\dfrac{(-1)^m}{2m}\Bigr)$
+& \mk{M}{1}\mk{A}{1} & Or iterate the recurrence down to $I_1$. \\
+$=(-1)^n\Bigl(\tfrac12\ln2+\sum_{m=1}^{n}\dfrac{(-1)^m}{2m}\Bigr)$, since $\frac1{2n}=(-1)^n\frac{(-1)^n}{2n}$.
+& \mk{A}{1} & AG. \\
+$I_k\to0$: $\tan^k$ decreases with $k$ on the interval, so $2I_{k+2}\le I_k+I_{k+2}=\dfrac1{k+1}$.
+& \mk{M}{1}\mk{E}{1} & Or $0\le\tan\theta\le\frac{4\theta}\pi$ (convexity), so $I_k\le\frac{\pi}{4(k+1)}$. A sketch-based argument alone: M1 E0. \\
+Letting $n\to\infty$: $\tfrac12\ln2+\sum_{m=1}^\infty\dfrac{(-1)^m}{2m}=0$,
+& \mk{M}{1}\mk{A}{1} & \\
+i.e.\ $\sum_{m=1}^\infty\dfrac{(-1)^{m-1}}{2m}=\tfrac12\ln2$.
+& \mk{A}{1} & AG. \\
+\mpart{The even integrals}
+$I_0=\frac\pi4$.
+& \mk{B}{1} & \\
+The same recurrence with $k=2m-2$ gives $I_{2m}+I_{2m-2}=\dfrac1{2m-1}$, and by the same induction
+$I_{2n}=(-1)^n\Bigl(\dfrac\pi4+\sum_{m=1}^n\dfrac{(-1)^m}{2m-1}\Bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$I_{2n}\to0$ as before, so $\sum_{m=1}^\infty\dfrac{(-1)^{m-1}}{2m-1}=\dfrac\pi4$.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Siklos notes that this method gives an explicit integral for the error after $n$ terms, which is more informative
+than integrating $1/(1+x^2)=1-x^2+x^4-\cdots$ term by term and setting $x=1$ (a delicate step, since that series
+converges only for $|x|<1$).
+\item A candidate who quotes $\ln2=\sum(-1)^{m-1}/m$ or $\frac\pi4=\tan^{-1}1$ series without the integrals earns no
+marks for the deductions.
+\end{examnotes}
+\verified{both integral formulas for $n\le8$ and the recurrence to 20 digits; the bound $0<I_k\le\frac1{2(k-1)}$ for
+$k\le30$; both series sums (\texttt{verify\_1991\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Bounding integrals by integrating inequalities}
+\provenance{self}{Written for this project.}
+\qsummary{Justify integrating an inequality $0\le\f\le\g$. From $0\le\cos y\le1$ prove $0\le\sin x\le x$ and
+$\cos x\ge1-\frac12x^2$ on $[0,\frac\pi2]$; deduce $\frac1{1800}\le\int_0^{1/10}\frac{x}{(2+\cos x)^2}\dd x\le\frac1{1797}$.
+Show $\sin x\ge x-\frac16x^3$, and hence $\frac1{3000}\le\int_0^{1/10}\frac{x^2}{(1-x+\sin x)^2}\dd x\le\frac2{5999}$.}
+
+\begin{marktable}
+\mpart{Integrating inequalities}
+The integrals are the areas under the graphs on $[0,x]$; the graph of $\f$ lies between the axis and the graph of $\g$, so the areas are ordered.
+& \mk{B}{1}\mk{B}{1} & B1 sketch or area statement; B1 for $\int(\g-\f)\ge0$ since $\g-\f\ge0$. \\
+\mpart{The first two inequalities}
+For $0\le y\le x\le\frac\pi2$: $0\le\cos y\le1$, so $0\le\int_0^x\cos y\,\dd y\le\int_0^x1\,\dd y$:
+& \mk{M}{1} & \\
+$0\le\sin x\le x$.
+& \mk{A}{1} & AG. \\
+Then $0\le\sin y\le y$ on $[0,x]$, so $\int_0^x\sin y\,\dd y\le\frac12x^2$:
+& \mk{M}{1} & \\
+$1-\cos x\le\frac12x^2$.
+& \mk{A}{1} & AG. \\
+\mpart{The first integral}
+$\cos x\le1$ gives $\dfrac{x}{(2+\cos x)^2}\ge\dfrac x9$, and $\int_0^{1/10}\frac x9\,\dd x=\dfrac1{1800}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\cos x\ge1-\frac12x^2$ gives $2+\cos x\ge3-\frac12x^2>0$, so $\dfrac{x}{(2+\cos x)^2}\le\dfrac{x}{(3-\frac12x^2)^2}$.
+& \mk{M}{1} & Positivity is needed to square the inequality. \\
+$\displaystyle\int_0^{1/10}\frac{x\,\dd x}{(3-\frac12x^2)^2}=\Bigl[\frac1{3-\frac12x^2}\Bigr]_0^{1/10}$
+& \mk{M}{1}\mk{A}{1} & Substitution $w=3-\frac12x^2$. \\
+$=\dfrac{200}{599}-\dfrac13=\dfrac1{1797}$.
+& \mk{A}{1} & AG. \\
+\mpart{The second integral}
+Integrating $\cos y\ge1-\frac12y^2$ over $[0,x]$: $\sin x\ge x-\frac16x^3$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$\sin x\le x$ gives $0<1-x+\sin x\le1$ (positive because $\sin x\ge x-\frac16x^3$ and $x\le\frac1{10}$), so the integrand is at least $x^2$: integral $\ge\dfrac1{3000}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$1-x+\sin x\ge1-\frac16x^3>0$, so the integrand is at most $\dfrac{x^2}{(1-\frac16x^3)^2}$;
+& \mk{M}{1} & \\
+$\displaystyle\int_0^{1/10}\frac{x^2\,\dd x}{(1-\frac16x^3)^2}=\Bigl[\frac2{1-\frac16x^3}\Bigr]_0^{1/10}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{12000}{5999}-2=\dfrac2{5999}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Replacing $\cos x$ by its smallest value $1-\frac1{200}$ on the whole interval gives only $\bigl(\frac{200}{599}\bigr)^2\cdot\frac1{200}=\frac{200}{358801}\approx\frac1{1794}$, which is
+\emph{not} below $\frac1{1797}$: the bound must be integrated exactly. Award the M marks for that approach but no A marks.
+\item The true values are about $0.000555$ ($\frac1{1800}=0.0005556$, $\frac1{1797}=0.0005565$) and $0.0003334$.
+\end{examnotes}
+\verified{the three inequalities on a fine grid; both integrals numerically between their bounds; the four bounding
+integrals exactly; the crude bound fails (\texttt{verify\_1991\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Two functional equations}
+\provenance{self}{Written for this project.}
+\qsummary{$\g$ satisfies $\g(x)+\g(y)=\g(z)$ with $z=xy/(x+y+1)$ for positive $x,y$. Differentiate with $y$ fixed to
+relate $\g'(x)$ and $\g'(z)$, deduce $2\g'(1)=(u^2+u)\g'(u)$ on $(0,1)$, show $\g(u)=A\ln\frac u{u+1}+B$, check which
+$B$ works and whether $A$ is determined. Then show $\f(x)+\f(y)=\f(xy)$ forces $\f=C\ln x$.}
+
+\begin{marktable}
+\mpart{The derivative relation}
+$\dfrac{\partial z}{\partial x}=\dfrac{y(x+y+1)-xy}{(x+y+1)^2}=\dfrac{y^2+y}{(x+y+1)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Chain rule: $\g'(x)=\g'(z)\dfrac{\partial z}{\partial x}$.
+& \mk{M}{1} & \\
+$z(z+1)=\dfrac{xy}{x+y+1}\cdot\dfrac{(x+1)(y+1)}{x+y+1}$, so $\dfrac{z(z+1)}{x(x+1)}=\dfrac{y(y+1)}{(x+y+1)^2}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The form of $\g$}
+Put $x=1$: $2\g'(1)=z(z+1)\g'(z)$ with $z=\dfrac y{y+2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+As $y$ runs over $(0,\infty)$, $z$ runs over $(0,1)$, so $2\g'(1)=(u^2+u)\g'(u)$ for $0<u<1$.
+& \mk{E}{1} & \\
+$\g'(u)=\dfrac{A}{u(u+1)}=A\Bigl(\dfrac1u-\dfrac1{u+1}\Bigr)$ with $A=2\g'(1)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\g(u)=A\ln\dfrac u{u+1}+B$.
+& \mk{A}{1} & AG. \\
+\mpart{Checking $(*)$}
+$\dfrac{z}{z+1}=\dfrac{xy}{xy+x+y+1}=\dfrac{x}{x+1}\cdot\dfrac{y}{y+1}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\g(x)+\g(y)-\g(z)=B$: $(*)$ holds if and only if $B=0$.
+& \mk{A}{1} & \\
+$A$ is not determined: $(*)$ is linear and homogeneous in $\g$, and every $A$ (including $0$) works.
+& \mk{E}{1} & \\
+\mpart{The second equation}
+Differentiate $\f(x)+\f(y)=\f(xy)$ with respect to $x$: $\f'(x)=y\f'(xy)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Put $x=1$: $\f'(y)=\dfrac{\f'(1)}{y}$, so $\f(y)=C\ln y+D$ with $C=\f'(1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x=y=1$ gives $\f(1)=0$, so $D=0$: $\f(x)=C\ln x$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Differentiating with respect to $y$ instead gives $y(y+1)\g'(y)=z(z+1)\g'(z)$, so $x(x+1)\g'(x)$ is constant for
+\emph{all} $x>0$: the formula for $\g$ holds on $(0,\infty)$, not only on $(0,1)$. Credit this but do not require it.
+\item The two parts are linked: $h(x)=\frac x{x+1}$ turns $z=\frac{xy}{x+y+1}$ into $h(z)=h(x)h(y)$, so $\g=\f\circ h$.
+\item Differentiability of $\g$ and $\f$ is assumed throughout, as in the question.
+\end{examnotes}
+\verified{$\partial z/\partial x$ and the identity; $z=\frac{y}{y+2}$ at $x=1$; $(u^2+u)\g'(u)=A$; the residual of
+$(*)$ is exactly $B$; $h(z)=h(x)h(y)$ (\texttt{verify\_1991\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Differential equations quadratic in $y'$}
+\provenance{self}{Written for this project.}
+\qsummary{Solve $u^2+2u\sinh x-1=0$ for $u$. Hence solve $(y')^2+2y'\sinh x-1=0$ with $y(0)=0$, $y'(0)>0$, and
+solve $\sinh x\,(y')^2+2y'-\sinh x=0$ with $y(0)=0$.}
+
+\begin{marktable}
+\mpart{The quadratic}
+$u=-\sinh x\pm\sqrt{\sinh^2x+1}=-\sinh x\pm\cosh x$
+& \mk{M}{1}\mk{A}{1} & \\
+$u=\ee^{-x}$ \ or \ $u=-\ee^{x}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{First equation}
+So at each $x$, $y'=\ee^{-x}$ or $y'=-\ee^x$.
+& \mk{M}{1} & \\
+One value is always positive and the other always negative; $y'$ cannot jump between them (it would have to pass
+through $0$, which is neither, by the intermediate value property of derivatives), so one branch holds throughout.
+& \mk{E}{1} & Accept ``$y'$ continuous''. \\
+$y'(0)>0$ selects $y'=\ee^{-x}$; with $y(0)=0$, $y=1-\ee^{-x}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{Second equation}
+For $x\ne0$: $y'=\dfrac{-1\pm\sqrt{1+\sinh^2x}}{\sinh x}=\dfrac{-1\pm\cosh x}{\sinh x}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\cosh x-1}{\sinh x}=\dfrac{2\sinh^2\frac x2}{2\sinh\frac x2\cosh\frac x2}=\tanh\dfrac x2$, \quad $\dfrac{-1-\cosh x}{\sinh x}=-\coth\dfrac x2$.
+& \mk{A}{1}\mk{A}{1} & \\
+At $x=0$ the equation reads $2y'(0)=0$, so $y'(0)=0$.
+& \mk{B}{1} & \\
+$-\coth\frac x2$ is unbounded as $x\to0$, so it cannot be $y'$ near $0$; and the two branches never meet
+(their product is $-1$), so $y'=\tanh\frac x2$ for all $x$.
+& \mk{E}{1}\mk{E}{1} & \\
+$y=2\ln\cosh\dfrac x2+C$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $y(0)=0$ gives $C=0$.
+& \mk{A}{1} & \\
+$\tanh 0=0$ agrees with $y'(0)=0$, so the solution also satisfies the equation at $x=0$.
+& \mk{B}{1} & \\
+$y=2\ln\cosh\dfrac x2\ \ \bigl(=\ln\tfrac12(1+\cosh x)\bigr)$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In the first equation the branch $y'=-\ee^x$ with $y(0)=0$ gives $y=1-\ee^x$, which has $y'(0)=-1<0$ and is
+excluded by the condition. Candidates need not discuss it.
+\item Multiplying the second equation by $\sinh x$ shows it is the first with $y'$ replaced by $\sinh x\cdot y'$ and
+$\sinh x$ replaced by $1/\sinh x$; not needed.
+\end{examnotes}
+\verified{the two roots; both solutions substituted back (symbolically and at sample points); the branch
+simplifications (\texttt{verify\_1991\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A group of matrices modulo 5}
+\provenance{self}{Written for this project.}
+\qsummary{$G$ is the set of matrices $\bigl(\begin{smallmatrix}a&b\\0&c\end{smallmatrix}\bigr)$ with entries
+integers mod 5 and $a,c\ne0$. Show $G$ is a group under multiplication (associativity may be assumed); find its order;
+is it commutative? Do the elements of order 1 or 2 form a subgroup?}
+
+\begin{marktable}
+\mpart{Group axioms}
+$\begin{pmatrix}a&b\\0&c\end{pmatrix}\begin{pmatrix}a'&b'\\0&c'\end{pmatrix}=\begin{pmatrix}aa'&ab'+bc'\\0&cc'\end{pmatrix}$
+& \mk{M}{1}\mk{A}{1} & \\
+$aa'\ne0$ and $cc'\ne0$ because $5$ is prime (no zero divisors mod 5): closed.
+& \mk{E}{1} & \\
+Identity $\bigl(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\bigr)\in G$.
+& \mk{B}{1} & \\
+Inverse $\begin{pmatrix}a^{-1}&-a^{-1}bc^{-1}\\0&c^{-1}\end{pmatrix}$ (check the product is the identity),
+& \mk{M}{1}\mk{A}{1} & \\
+which lies in $G$ because every non-zero residue mod 5 has an inverse ($1,2,3,4$ pair with $1,3,2,4$).
+& \mk{E}{1} & \\
+\mpart{Order and commutativity}
+$4$ choices of $a$, $5$ of $b$, $4$ of $c$: $|G|=80$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)\bigl(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\bigr)=\bigl(\begin{smallmatrix}2&1\\0&1\end{smallmatrix}\bigr)$
+but the product in the other order is $\bigl(\begin{smallmatrix}2&2\\0&1\end{smallmatrix}\bigr)$: not commutative.
+& \mk{M}{1}\mk{A}{1} & Any valid pair. \\
+\mpart{Elements of order 1 or 2}
+$M^2=\begin{pmatrix}a^2&b(a+c)\\0&c^2\end{pmatrix}=\vect I$ iff $a^2=c^2=1$ and $b(a+c)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$a,c\in\{1,4\}$ (i.e.\ $\pm1$).
+& \mk{A}{1} & \\
+$a=c$: then $a+c=\pm2\ne0$, so $b=0$: the two matrices $\pm\vect I$.
+& \mk{A}{1} & \\
+$a=-c$: $b$ arbitrary: $2\times5=10$ matrices.
+& \mk{A}{1} & \\
+In all $12$ elements ($\vect I$ of order 1, eleven of order 2).
+& \mk{A}{1} & \\
+Not a subgroup: by Lagrange's theorem a subgroup's order divides $80$, and $12\nmid80$. (Directly:
+$\bigl(\begin{smallmatrix}1&0\\0&4\end{smallmatrix}\bigr)\bigl(\begin{smallmatrix}1&1\\0&4\end{smallmatrix}\bigr)=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$, of order 5.)
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & Either argument; E1 for a correct conclusion with reason. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who forgets $-\vect I$ (getting 11) can still earn the final three marks with the explicit product
+argument.
+\end{examnotes}
+\verified{closure, identity, inverses and associativity exhaustively on all 80 elements; non-commutativity; the 12
+solutions of $M^2=\vect I$; the order-5 product (\texttt{verify\_1991\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{The shadow of a vertical stick}
+\provenance{self}{Written for this project.}
+\qsummary{Earth-centred axes; Sun at $R(\cos\theta,\sin\theta,0)$; stick from $a\vect n$ to $b\vect n$ with
+$\vect n=(0,\cos\phi,\sin\phi)$ and $b-a=h$; ground perpendicular to the stick. Show the vector from the base to the
+tip of the shadow is $Rh(R\cos\phi\sin\theta-b)^{-1}(-\cos\theta,-\sin^2\phi\sin\theta,\cos\phi\sin\phi\sin\theta)$.}
+
+\begin{marktable}
+Ground: the plane through the base $a\vect n$ perpendicular to $\vect n$, i.e.\ $\vect r\cdot\vect n=a$.
+& \mk{B}{1}\mk{E}{1} & E1 for using ``horizontal = perpendicular to the stick''. \\
+The tip of the shadow is where the straight line from the Sun $\vect S$ through the tip $\vect T=b\vect n$ meets the ground.
+& \mk{M}{1}\mk{E}{1} & \\
+Points on that line: $\vect r=\vect S+\lambda(\vect T-\vect S)$.
+& \mk{A}{1} & \\
+$\vect S\cdot\vect n=R\cos\phi\sin\theta=:c$, \quad $\vect T\cdot\vect n=b$.
+& \mk{B}{1}\mk{B}{1} & \\
+On the ground: $c+\lambda(b-c)=a$, so $\lambda=\dfrac{c-a}{c-b}$.
+& \mk{M}{1}\mk{A}{1} & \\
+This needs $c\ne b$; for a shadow on the ground the Sun must be above the stick's horizon, $c>b$.
+& \mk{E}{1} & \\
+Displacement $\vect P-a\vect n=(1-\lambda)\vect S+(\lambda b-a)\vect n$
+& \mk{M}{1} & \\
+with $1-\lambda=\dfrac{a-b}{c-b}=-\dfrac{h}{c-b}$ and $\lambda b-a=\dfrac{(c-a)b-a(c-b)}{c-b}=\dfrac{ch}{c-b}$,
+& \mk{A}{1}\mk{A}{1} & \\
+so $\vect P-a\vect n=\dfrac{h}{c-b}\,(c\vect n-\vect S)$.
+& \mk{A}{1} & \\
+$c\vect n-\vect S$: first component $-R\cos\theta$;
+& \mk{A}{1} & \\
+second $R\cos^2\phi\sin\theta-R\sin\theta=-R\sin^2\phi\sin\theta$;
+& \mk{M}{1}\mk{A}{1} & \\
+third $R\cos\phi\sin\phi\sin\theta$.
+& \mk{A}{1} & \\
+Hence the displacement is $Rh(R\cos\phi\sin\theta-b)^{-1}\bigl(-\cos\theta,\,-\sin^2\phi\sin\theta,\,\cos\phi\sin\phi\sin\theta\bigr)^{\mathrm T}$.
+& \mk{A}{1} & AG. \\
+Check: $(c\vect n-\vect S)\cdot\vect n=c-c=0$, so the displacement is horizontal, as it must be.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Since $R\gg b$, the factor is about $h/(\cos\phi\sin\theta)$: the familiar flat-ground result with the Sun at
+elevation angle whose sine is $\cos\phi\sin\theta$. Not required.
+\item Any correct parametrisation (e.g.\ from the tip in the direction $\vect T-\vect S$) earns full marks.
+\end{examnotes}
+\verified{the formula against a direct line--plane intersection for 200 random configurations (displacement
+horizontal in each); the component identity symbolically (\texttt{verify\_1991\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{Shells that explode on the way down}
+\provenance{self}{Written for this project.}
+\qsummary{Shells fired at fixed speed $V$ may explode at any time after the top of the flight; damage falls with
+distance. The gunners pick the elevation that maximises their distance from the explosion if it happens at the top.
+Find that angle, and say whether the shell comes any nearer on the way down.}
+
+\begin{marktable}
+\mpart{The angle}
+At the top: horizontal distance $X=\dfrac{V^2\sin\alpha\cos\alpha}{g}$, height $H=\dfrac{V^2\sin^2\alpha}{2g}$.
+& \mk{B}{1}\mk{B}{1} & \\
+Distance$^2$ $=X^2+H^2=\dfrac{V^4}{g^2}\bigl(\sin^2\alpha\cos^2\alpha+\tfrac14\sin^4\alpha\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+With $s=\sin^2\alpha$: $\dfrac{V^4}{g^2}\bigl(s-\tfrac34s^2\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Maximum where $1-\frac32s=0$: $s=\frac23$,
+& \mk{M}{1}\mk{A}{1} & \\
+a maximum since the expression is a downward parabola in $s$ and $\frac23\in[0,1]$.
+& \mk{E}{1} & \\
+$\sin^2\alpha=\frac23$, $\tan\alpha=\sqrt2$, $\alpha\approx54.7^\circ$.
+& \mk{A}{1} & \\
+The distance is then $\dfrac{V^2}{g}\sqrt{\tfrac23-\tfrac13}=\dfrac{V^2}{g\sqrt3}$.
+& \mk{B}{1} & \\
+\mpart{The descent}
+With $\vect r=(Vt\cos\alpha,\,Vt\sin\alpha-\frac12gt^2)$: $\dfrac{\dd}{\dd t}|\vect r|^2=2\,\vect r\cdot\dot{\vect r}$.
+& \mk{M}{1} & \\
+$\vect r\cdot\dot{\vect r}=V^2t-\tfrac32Vg\sin\alpha\,t^2+\tfrac12g^2t^3=t\bigl(V^2-\tfrac32Vg\sin\alpha\,t+\tfrac12g^2t^2\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+(At the top itself $\dot{\vect r}=(V\cos\alpha,0)$ and $\vect r\cdot\dot{\vect r}=XV\cos\alpha>0$: the distance is still increasing there.)
+& \mk{B}{1} & \\
+The quadratic has discriminant $V^2g^2\bigl(\frac94\sin^2\alpha-2\bigr)=-\frac12V^2g^2<0$ when $\sin^2\alpha=\frac23$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $|\vect r|$ increases throughout the flight: \textbf{no}, the shell never comes nearer during its descent.
+& \mk{A}{1}\mk{E}{1} & \\
+So the nearest point of the descent is the top, and the chosen angle also achieves the stated policy: for any angle the nearest descending point is no further than the top, and the top is at most $V^2/(g\sqrt3)$ away.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In general the distance from the gun increases throughout the flight exactly when $\sin\alpha<\frac{2\sqrt2}3$
+($\alpha<70.5^\circ$).
+\item Answers in degrees or as $\cos^{-1}\frac1{\sqrt3}$, $\sin^{-1}\sqrt{2/3}$ are all acceptable.
+\end{examnotes}
+\verified{the maximiser $s=\frac23$; monotonic distance along the whole trajectory at that angle; a brute-force
+search over 2901 angles of the true policy (maximise the least distance on the descent) gives $\tan^{-1}\sqrt2$
+(\texttt{verify\_1991\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{An elastic string with an oscillating support}
+\provenance{self}{Written for this project.}
+\qsummary{A particle hangs in equilibrium on an elastic string (natural length $a$, equilibrium extension $c$). From
+$t=0$ the top is moved so its downward displacement is $b\sin pt$. Show the displacement $x$ satisfies
+$\ddot x=-n^2(x-b\sin pt)$, $n^2=g/c$, solve it for $0<p<n$, write down a necessary and sufficient condition for the
+string to stay taut, and show it holds if $pb<(n-p)c$.}
+
+\begin{marktable}
+\mpart{Equation of motion}
+Equilibrium: $\dfrac{\lambda c}{a}=mg$, so the modulus is $\lambda=\dfrac{mga}{c}$.
+& \mk{M}{1}\mk{A}{1} & \\
+At time $t$ the extension is $c+x-b\sin pt$.
+& \mk{M}{1}\mk{A}{1} & \\
+$m\ddot x=mg-\dfrac{mg}{c}(c+x-b\sin pt)$, so $\ddot x=-n^2(x-b\sin pt)$ with $n^2=g/c$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Solution}
+Complementary function $C\cos nt+D\sin nt$.
+& \mk{B}{1} & \\
+Particular integral $K\sin pt$: $-p^2K=-n^2K+n^2b$, $K=\dfrac{n^2b}{n^2-p^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x(0)=0$ gives $C=0$; $\dot x(0)=0$ gives $Kp+Dn=0$, $D=-\dfrac{Kp}{n}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$x=\dfrac{bn}{n^2-p^2}\,(n\sin pt-p\sin nt)$.
+& \mk{A}{1} & AG. \\
+\mpart{Staying taut}
+The string stays taut if and only if the extension stays positive: $c+x(t)-b\sin pt>0$ for all $t>0$ (equivalently, the tension $\frac{mg}{c}(c+x-b\sin pt)$ stays positive).
+& \mk{B}{1}\mk{E}{1} & ``Write down'': B1 for the condition, E1 for why it is the right one. \\
+$x-b\sin pt=\dfrac{bp}{n^2-p^2}\,(p\sin pt-n\sin nt)$, so the condition is $\dfrac{bp}{n^2-p^2}(n\sin nt-p\sin pt)<c$ for all $t>0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$|n\sin nt-p\sin pt|\le n+p$,
+& \mk{M}{1} & \\
+so the left side is at most $\dfrac{bp(n+p)}{n^2-p^2}=\dfrac{bp}{n-p}$, which is less than $c$ when $pb<(n-p)c$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The condition $pb<(n-p)c$ is sufficient, not necessary. When $n/p$ is rational the maximum of $n\sin nt-p\sin pt$
+can be smaller than $n+p$ (for $n=2p$ it is about $2.74p$, not $3p$). When $n/p$ is irrational its supremum is $n+p$, and
+then $pb\le(n-p)c$ is also necessary.
+\item The question assumes $b>0$; the same argument with $|b|$ covers $b<0$.
+\end{examnotes}
+\verified{the solution satisfies the equation and both initial conditions symbolically; 300 random cases with
+$pb<(n-p)c$ stay taut on $0\le t\le200$; a case with $pb>(n-p)c$ that still stays taut (\texttt{verify\_1991\_S2.py},
+Q12).}
+
+%% =====================================================================
+\question{13}{A ring on a falling rod}
+\provenance{self}{Written for this project.}
+\qsummary{A non-uniform rod (mass $m$, centre of mass at distance $d$ from the pivot $A$, moment of inertia $mk^2$ about $A$)
+carries a rough ring of mass $\alpha m$ at distance $x$ from $A$, and is released from horizontal. If $k^2>xd$, show the
+ring starts to slip when $\mu\tan\theta=(3\alpha x^2+k^2+2xd)/(k^2-xd)$, $\theta$ being the angle to the downward
+vertical. Explain what happens if $k^2=xd$ and if $k^2<xd$.}
+
+\begin{marktable}
+\mpart{Motion before slipping}
+Rod and ring move as one body: moment of inertia about $A$ is $m(k^2+\alpha x^2)$.
+& \mk{B}{1} & \\
+Energy from release: $\tfrac12m(k^2+\alpha x^2)\dot\theta^2=mg(d+\alpha x)\cos\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Differentiating: $\ddot\theta=-\dfrac{g(d+\alpha x)\sin\theta}{k^2+\alpha x^2}$.
+& \mk{M}{1}\mk{A}{1} & Or moments about $A$. \\
+\mpart{Forces on the ring}
+Along the rod (towards $A$): $F-\alpha mg\cos\theta=\alpha m x\dot\theta^2$, where $F$ is the friction towards $A$.
+& \mk{M}{1}\mk{A}{1} & \\
+$F=\alpha mg\cos\theta\,\dfrac{k^2+2xd+3\alpha x^2}{k^2+\alpha x^2}$.
+& \mk{A}{1} & \\
+Perpendicular to the rod: $N=\alpha m(g\sin\theta+x\ddot\theta)$, $N$ being the rod's push against the direction of motion,
+& \mk{M}{1}\mk{A}{1} & \\
+$N=\alpha mg\sin\theta\,\dfrac{k^2-xd}{k^2+\alpha x^2}$.
+& \mk{A}{1} & \\
+No slip while $F\le\mu|N|$; with $k^2>xd$, $N>0$ and slipping starts when $F=\mu N$:
+& \mk{M}{1} & \\
+$\mu\tan\theta=\dfrac{3\alpha x^2+k^2+2xd}{k^2-xd}$.
+& \mk{A}{1} & AG. \\
+As $\theta$ falls from $\frac\pi2$, $F/N\propto\cot\theta$ rises from $0$, so the first slip is at this $\theta$ (outwards, away from $A$, since the friction needed points towards $A$).
+& \mk{E}{1} & \\
+\mpart{The other cases}
+(i) $k^2=xd$: $N\equiv0$.
+& \mk{B}{1} & \\
+No friction can act, but $F>0$ is needed as soon as $\theta<\frac\pi2$: the ring starts to slide outwards immediately on release.
+& \mk{E}{1}\mk{E}{1} & \\
+(ii) $k^2<xd$: $N<0$, so the rod presses on the ring from the other side (that point of the rod would fall faster than the ring can).
+& \mk{B}{1} & \\
+The ring slips when $F=\mu|N|$: $\mu\tan\theta=\dfrac{3\alpha x^2+k^2+2xd}{xd-k^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The ring is threaded on the rod, so the normal reaction may act on either side; candidates who say in (ii) that
+the ring ``cannot stay in place'' without noticing this lose the last two marks.
+\item $k^2=xd$ means $x$ is the distance of the centre of oscillation (centre of percussion) of the rod from $A$: there
+the rod's own motion matches free fall along the circle.
+\end{examnotes}
+\verified{$F$ and $N$ symbolically from energy and $\ddot\theta$; the slip ratio; a numerical integration of the rigid
+motion for three parameter sets finds the slip angle the formula predicts (\texttt{verify\_1991\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Crossing a river by aiming at the landing point}
+\provenance{self}{Written for this project.}
+\qsummary{A boat with water-speed $v$ crosses a river of width $h$ whose current is $\alpha v$ ($0<\alpha<1$), always
+heading for the point $B$ opposite its start. With $x$ the distance from the far bank, $y$ downstream and $\theta$ the
+heading's angle to $AB$, find the velocity, derive $\alpha\frac{\dd x}{\dd\theta}=-x\sec\theta$ and
+$(x/h)^\alpha=(\sec\theta+\tan\theta)^{-1}$, use $\tan\theta=\sinh\alpha s$ to show $x=h\ee^{-s}$ and
+$h\ee^{-s}\cosh(\alpha s)\dot s=v$, and show the crossing takes $h/\bigl(v(1-\alpha^2)\bigr)$.}
+
+\begin{marktable}
+\mpart{Velocity}
+Relative to the water the boat moves at $v$ towards $B$: $v(-\cos\theta,-\sin\theta)$; the current adds $(0,\alpha v)$.
+& \mk{M}{1} & \\
+$\dot x=-v\cos\theta$, \quad $\dot y=\alpha v-v\sin\theta$.
+& \mk{A}{1}\mk{A}{1} & Signs depend on orientation; must be consistent. \\
+\mpart{The path}
+Aiming at $B$: $y=x\tan\theta$.
+& \mk{B}{1} & \\
+$\dot y=\tan\theta\,\dot x+x\sec^2\theta\,\dot\theta$, as given.
+& \mk{M}{1}\mk{A}{1} & \\
+Equating: $\alpha v-v\sin\theta=-v\sin\theta+x\sec^2\theta\,\dot\theta$, so $x\sec^2\theta\,\dot\theta=\alpha v$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd x}{\dd\theta}=\dfrac{\dot x}{\dot\theta}=\dfrac{-v\cos\theta}{\alpha v\cos^2\theta/x}$, i.e.\ $\alpha\dfrac{\dd x}{\dd\theta}=-x\sec\theta$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$\alpha\ln x=-\ln(\sec\theta+\tan\theta)+C$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $x=h$ when $\theta=0$: $(x/h)^\alpha=(\sec\theta+\tan\theta)^{-1}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The time}
+$\tan\theta=\sinh\alpha s$ gives $\sec\theta=\cosh\alpha s$ (both positive), $\sec\theta+\tan\theta=\ee^{\alpha s}$, so $x=h\ee^{-s}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$\dot x=-h\ee^{-s}\dot s$ and $\dot x=-v\cos\theta=-v/\cosh\alpha s$: $h\ee^{-s}\cosh(\alpha s)\,\dot s=v$.
+& \mk{A}{1} & AG. \\
+$s$ runs from $0$ (at $A$) to $\infty$ (as $x\to0$), so the time is $\dfrac hv\displaystyle\int_0^\infty\ee^{-s}\cosh\alpha s\,\dd s$.
+& \mk{M}{1}\mk{E}{1} & E1 for the limits. \\
+$=\dfrac h{2v}\Bigl(\dfrac1{1-\alpha}+\dfrac1{1+\alpha}\Bigr)=\dfrac{h}{v(1-\alpha^2)}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The boat really reaches $B$: $y=x\tan\theta=h\ee^{-s}\sinh\alpha s\to0$ because $\alpha<1$. For $\alpha\ge1$ the
+integral diverges and the boat never arrives.
+\end{examnotes}
+\verified{a numerical integration of the pursuit path ($\alpha=0.6$) gives the crossing time and satisfies
+$(x/h)^\alpha=(\sec\theta+\tan\theta)^{-1}$ at 30 points; the integral for three values of $\alpha$
+(\texttt{verify\_1991\_S2.py}, Q14).}
+
+%% =====================================================================
+\question{15}{Expected walking distance of an invigilator}
+\provenance{self}{Written for this project.}
+\qsummary{$n_1,\dots,n_r$ are independent and uniform on $\{1,\dots,m\}$. Find $\Prob(|n_1-n_2|=k)$ and
+$\E|n_1-n_2|$, check the $m=2$ case of $\E(|n_1-n_2|+|n_2-n_3|)$, write down the expectation of the sum of $r-1$
+consecutive gaps, and find the expected distance walked by an invigilator answering $N+1$ calls along a line of $m$
+desks a distance $d$ apart, starting at the first desk.}
+
+\begin{marktable}
+\mpart{One gap}
+$|n_1-n_2|=k$ for the $m-k$ pairs $(i,i+k)$ and the $m-k$ pairs $(i+k,i)$:
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob=\dfrac{2(m-k)}{m^2}$.
+& \mk{A}{1} & AG. \\
+$\E|n_1-n_2|=\dfrac2{m^2}\sum_{k=1}^{m-1}k(m-k)$
+& \mk{M}{1} & \\
+$=\dfrac2{m^2}\Bigl[\dfrac{m^2(m-1)}2-\dfrac{(m-1)m(2m-1)}6\Bigr]$
+& \mk{A}{1} & \\
+$=\dfrac{(m-1)(m+1)}{3m}=\dfrac{m^2-1}{3m}$.
+& \mk{A}{1} & AG. \\
+\mpart{Several gaps}
+$m=2$: of the 8 equally likely triples, the sums are $0,1,2,1,1,2,1,0$, mean $1=\dfrac{2(4-1)}{6}$.
+& \mk{M}{1}\mk{A}{1} & \\
+By linearity of expectation (no independence between the gaps is needed), $\E\sum_{i=1}^{r-1}|n_i-n_{i+1}|=\dfrac{(r-1)(m^2-1)}{3m}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The invigilator}
+Desk $j$ is at distance $(j-1)d$ along the line. The first call is from desk $n_1$: walk $d(n_1-1)$.
+& \mk{M}{1} & \\
+$\E\,d(n_1-1)=d\,\dfrac{m-1}{2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+The next $N$ calls come from $n_2,\dots,n_{N+1}$, independent and uniform (a repeat call from the same desk costs $0$): walks $d|n_i-n_{i+1}|$,
+& \mk{M}{1}\mk{E}{1} & E1: the model matches ``possibly the same''. \\
+with expected total $Nd\,\dfrac{m^2-1}{3m}$.
+& \mk{A}{1} & \\
+Total: $d\Bigl[\dfrac{m-1}2+\dfrac{N(m-1)(m+1)}{3m}\Bigr]$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{d(m-1)}{6m}\bigl[3m+2N(m+1)\bigr]$.
+& \mk{A}{1} & AG. \\
+Linearity again: the walks are dependent but expectations add.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Candidates who treat the first walk as another gap $|n_0-n_1|$ with $n_0$ random lose the M1A1 for it but can
+earn the rest.
+\end{examnotes}
+\verified{both one-gap results by exhaustive enumeration ($m\le11$); the $m=2$ check; the $r$-gap formula and the
+invigilator formula by exhaustive enumeration of all call sequences for small $m$, $N$ (\texttt{verify\_1991\_S2.py}, Q15).}
+
+%% =====================================================================
+\question{16}{Will the reservoir overflow?}
+\provenance{self}{Written for this project.}
+\qsummary{Each rainfall adds volume $V$ at once; water leaves at a constant rate $u$ per day. (i) With at most one rain a
+day (probability $p$, time uniform), find $u$ so that, starting $V$ below the top, the chance of overflow in two days is
+$Q<p^2$. With $u=0$ over 18 days and $p=\frac13$, find (approximately) the least $kV$ to drain so that the chance of
+overflow is below $\frac1{10}$. (ii) If instead it can rain once in each half-day with probability $\frac16$, is $k$
+higher or lower?}
+
+\begin{marktable}
+\mpart{Two days}
+Volume below the top at time $t$ days: $D(t)=V+ut-V\times(\text{rains so far})$; overflow means $D<0$.
+& \mk{M}{1} & \\
+With no rain, or rain on one day only, $D\ge ut\ge0$: no overflow.
+& \mk{E}{1} & \\
+Rain on both days (probability $p^2$), the second at time $1+U$, $U$ uniform on $[0,1]$: overflow iff $u(1+U)<V$.
+& \mk{M}{1}\mk{A}{1} & After the first rain $D=u\tau_1\ge0$. \\
+For $\frac V2\le u\le V$: $\Prob(\text{overflow})=p^2\,\Prob\bigl(U<\tfrac Vu-1\bigr)=p^2\Bigl(\dfrac Vu-1\Bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Setting this equal to $Q$: $u=\dfrac{p^2V}{p^2+Q}$.
+& \mk{A}{1} & \\
+$0<Q<p^2$ makes $\frac V2<u<V$, so the formula used is the right one (if $Q\ge p^2$ no $u$ works).
+& \mk{E}{1} & \\
+\mpart{The summer holiday}
+With $u=0$ the reservoir overflows iff the number $N$ of rainy days exceeds $k$.
+& \mk{M}{1}\mk{A}{1} & \\
+$N\sim\mathrm B(18,\frac13)$: mean $6$, variance $4$.
+& \mk{B}{1}\mk{B}{1} & \\
+Normal approximation $\mathrm N(6,4)$ with continuity correction: for a whole number $K$,
+$\Prob(N\ge K+1)\approx1-\Phi\Bigl(\dfrac{K+\frac12-6}{2}\Bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$K=8$: $1-\Phi(1.25)=0.106>0.1$; \ $K=9$: $1-\Phi(1.75)=0.040<0.1$.
+& \mk{A}{1} & \\
+So $k=9$ (drain $9V$).
+& \mk{A}{1} & Exact binomial: $0.108$ and $0.043$, the same answer. \\
+\mpart{Rain by half-days}
+$N\sim\mathrm B(36,\frac16)$: same mean $6$, variance $5$.
+& \mk{B}{1} & \\
+Same mean, larger variance: the upper tail is heavier, so the required $k$ is \textbf{higher}. In the continuous
+approximation the 90\% point rises from $6+1.28\times2=8.56$ to $6+1.28\sqrt5=8.87$.
+& \mk{M}{1}\mk{A}{1} & \\
+As a whole number of $V$s it is still $9$: $\Prob(N\ge10)\approx1-\Phi(1.57)=0.059<0.1$ (exactly $0.065$), though the risk at $k=9$ is higher.
+& \mk{E}{1} & Accept ``higher'' with the variance reason, or ``the same whole number, but less margin''. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Without the continuity correction a candidate may get $k>8.56$ and answer ``$k=9$'' or ``$k\approx8.6$''. Treat $k=9$
+as correct; for $k\approx8.6$ (which, being between 8 and 9, would allow overflow on a 9th rain with probability 0.108)
+withhold the final A1 in (i).
+\item A Poisson approximation is not suitable ($p$ is not small); award at most M1 for it.
+\item The time of day of the rain does not matter in the summer part, because $u=0$.
+\end{examnotes}
+\verified{the two-day formula symbolically and by a 400\,000-run Monte Carlo simulation; the binomial tails exactly
+and the normal approximations for both models (\texttt{verify\_1991\_S2.py}, Q16).}
+
+\end{document}
