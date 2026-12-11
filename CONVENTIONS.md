@@ -13,7 +13,8 @@ and update this file (and the shared style) when you do.
 
 ```
 tex/stepms.sty                 shared LaTeX style: every mark scheme uses it
-scripts/fetch_papers.py        downloads the official question papers into papers/ (git-ignored)
+scripts/fetch_papers.py        downloads the official question papers into papers/ (git-ignored);
+                               --combine also joins each paper to its mark scheme in one local PDF
 YYYY/
   README.md                    index for the year: links, per-question provenance, errata
   YYYY-S2-MS.tex / .pdf        STEP II mark scheme (source and compiled PDF, both committed)

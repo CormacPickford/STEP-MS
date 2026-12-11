@@ -13,8 +13,13 @@ links to the official paper, and `scripts/fetch_papers.py` downloads them into a
 `papers/` folder:
 
 ```
-python3 scripts/fetch_papers.py 1987
+python3 scripts/fetch_papers.py 1987             # official papers only
+python3 scripts/fetch_papers.py 1987 --combine   # also paper + mark scheme in one PDF (needs: pip install pypdf)
 ```
+
+`--combine` writes `papers/1987/1987-S2-paper-and-MS.pdf` and `1987-S3-paper-and-MS.pdf`: the official
+questions first, then our mark scheme, with a bookmark at the start of each part. These files stay on
+your machine because `papers/` is git-ignored.
 
 ## Status
 
