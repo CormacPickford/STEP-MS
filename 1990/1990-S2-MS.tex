@@ -1,0 +1,915 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1990}{II}{https://step.maths.org/sites/default/files/stepdbquestions/90/90-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/90/90-S2.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1990}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/90/90-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1990 has been published, and no Freedom of Information release of
+one was found. Question~7 appears, with a solution, as Problem~44 (``A differential-difference equation'', 1990 Paper~II)
+of S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, CC BY); our scheme was written
+independently and its answers agree with that solution. Every scheme in this document is \textbf{self-generated}: the
+solutions were worked from first principles and every final answer and key intermediate result was checked by computer
+algebra, exact enumeration, simulation or numerical integration (\texttt{1990/verify/verify\_1990\_S2.py}, 86 checks, all
+pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and transcription notes}
+The database files could not be downloaded from the build environment (its network policy blocks
+\texttt{step.maths.org}). The questions were read from the database's \LaTeX{} source (\texttt{90-S2.tex}) through a web
+reader that returns each question's mathematics verbatim, as \LaTeX{} fragments, and its wording in close paraphrase;
+Questions 12, 14 and 15 were also read sentence by sentence in verbatim quotation. Every formula, condition and given
+answer used below was therefore checked against the source text, but the prose was not compared character by character
+with the PDF. The source is a retyped copy of the 1990 paper. Nothing in it affects the mathematics:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q8: the markup of the term $(y^2-1)y'$ has a misplaced brace; it still renders as $(y^2-1)y'$ (the van der Pol
+equation), which is the reading used.
+\item Q15: ``within a distance $t$ from $O$ it $t^2$'' should read ``is $t^2$''.
+\end{itemize}
+Three questions have features a marker should know about (none is a misprint): in Q8 the only solution meeting the
+stated conditions is $y\equiv0$ (so the identities are true but empty, see the notes there); in Q11 the stated initial
+speed is exactly the critical one; and the equilibrium in Q13 is unstable.
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Quartics with no real roots & $x^2(x-1)^2\ge0$, $(x-4)^2+1>0$; $f=x^2(x-1)^2+17-8x$ on $(0,2]$, $x^3(x-2)+(x-4)^2+1$ on $x>2$; $x^4-x^3+x^2-4x+4=x^3(x-1)+(x-2)^2>0$.\\
+2 & A trigonometric identity and Ptolemy & $\sin(A+B)\sin(A+D)-\sin B\sin D=\sin A\sin(A+B+D)$; chords $2R\sin(\text{half arc})$ give $PQ\cdot RS+QR\cdot PS=PR\cdot QS$.\\
+3 & Sketching a cubic and $y^2=$ cubic & Roots $0$, $b\pm\sqrt{b^2-c^2}$; stationary points iff $2b\ge c\sqrt3$; seven sketches; $y^2$: (i) one branch, (v) oval and branch, (vii) cusp.\\
+4 & Lines dividing the plane & $n^2$ segments; $\tfrac12(n^2+n+2)$ regions (2, 4, 7, 11 for $n=1,\dots,4$).\\
+5 & Perpendicular chords in the Argand diagram & $LM\perp PQ\iff lm+pq=0$; three points: $a_1''=-a_1^2/a_1'$, closes iff $a_1'=\pm\ii a_1$; four points: always closes; $n$ points: always if $n$ even, two positions if $n$ odd.\\
+6 & Fractions between two fractions & $p\ge\frac{a+c}{bc-ad}$, $q\ge\frac{b+d}{bc-ad}$; only $\frac{17}{19}$ lies between $\frac89$ and $\frac9{10}$ with denominator $<20$.\\
+7 & A differential-difference equation & $p+1=k\ee^{-p}$; 1 root for $k>0$, 2 for $-\ee^{-2}<k<0$, 1 for $k=-\ee^{-2}$, none for $k<-\ee^{-2}$; solutions exist iff $k\ge-\ee^{-2}$; decay iff $-\ee^{-2}\le k<1$ ($k\ne0$).\\
+8 & Integral identities for the van der Pol equation & $\int xy=\frac12x(1)^2$; $x(1)=0$; $\int y^2=\frac13\int y^4$; $\int y'^2=\int y^2$.\\
+9 & A parabola inside a cardioid & They meet at $r=2$, $\theta=\pm\frac{2\pi}3$; boundary $=16\sqrt3$ (cardioid) $+\,2\sqrt3+\ln(2+\sqrt3)$ (parabola).\\
+10 & Matrices with $\vect{AB}=\vect 0$ & $\det\vect A\det\vect B=0$; $\vect A=\vect0$ if $\det\vect B\ne0$; $(\vect M+\vect I)(\vect M-2\vect I)(\vect M+3\vect I)$; $a,b\in\{-1,2,-3\}$, $c$ free if $a\ne b$, $c=0$ if $a=b$.\\
+11 & A particle in a groove of a rotating disc & $\omega(k^2+r^2)=\Omega(k^2+a^2)$; $r\sinh(\theta+\alpha)=k$, so $r>0$ for all time.\\
+12 & Bouncing down a staircase & $v_n=\sqrt{2gh}\,\alpha_n$; $d_n=U\sqrt{2h/g}(e\alpha_n+\alpha_{n+1})\to U\sqrt{2h/g}\sqrt{(1+e)/(1-e)}=L$.\\
+13 & A non-uniform rod hung over a peg & $OP=\frac{b(a+d)}a$, $OQ=\frac{b(a-d)}a$; $|OP-OQ|<PQ$ gives $d<a^2/b$.\\
+14 & Elastic marbles in a trough & (i) $v_n=\frac{1-\lambda}{1+\lambda}u$, $v_{n+1}=\frac{2u}{1+\lambda}$, needs $\lambda<1$; (ii) impossible; (iii) $A_0$ rebounds at $\frac{\lambda-1}{\lambda+1}u$, $A_{n+1}$ leaves at $\frac{2u}{1+\lambda}$.\\
+15 & Shots at a circular target & pdf $2ny^{2n-1}$; $\E(\pi Y^2)=\frac{n\pi}{n+1}$; after rejecting the furthest shot $\frac{(n-1)\pi}{n+1}$.\\
+16 & Ties, trousers and a photograph & $\Prob(\text{Sunday}\mid\text{black tie})=\frac{11}{68}$; with jeans every Monday, $\frac{11}{63}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Quartics with no real roots}
+\provenance{self}{Written for this project.}
+\qsummary{Show that $x^4-2x^3+x^2$ and $x^2-8x+17$ are never negative; then, treating $x\le0$, $0<x\le2$ and $x>2$
+separately (or otherwise), show that $x^4-2x^3+x^2-8x+17=0$ has no real roots; finally show the same for
+$x^4-x^3+x^2-4x+4=0$.}
+
+\begin{marktable}
+\mpart{Two non-negative expressions}
+$x^4-2x^3+x^2=x^2(x^2-2x+1)=x^2(x-1)^2\ge0$.
+& \mk{M}{1}\mk{A}{1} & M1 factorising out $x^2$. \\
+$x^2-8x+17=(x-4)^2+1\ge1>0$.
+& \mk{M}{1}\mk{A}{1} & Completing the square, or negative discriminant ($64-68<0$). \\
+\mpart{$f(x)=x^4-2x^3+x^2-8x+17$}
+$x\le0$: \ $x^4\ge0$, $-2x^3\ge0$, $x^2\ge0$, $-8x\ge0$, so $f(x)\ge17>0$.
+& \mk{M}{1}\mk{E}{1} & Sign of each term must be stated. \\
+$0<x\le2$: \ $f(x)=x^2(x-1)^2+(17-8x)$, and $17-8x\ge1$, so $f(x)\ge1>0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & M1 splitting off the first expression. \\
+$x>2$: \ $f(x)=x^3(x-2)+(x^2-8x+17)=x^3(x-2)+(x-4)^2+1>0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & Any valid grouping, e.g.\ $x^4-2x^3=x^3(x-2)>0$. \\
+\mpart{$g(x)=x^4-x^3+x^2-4x+4$}
+$g(x)=x^3(x-1)+(x-2)^2$.
+& \mk{M}{1}\mk{A}{1} & Expand to check: $x^4-x^3+x^2-4x+4$. \\
+$x\le0$: $x^3\le0$ and $x-1<0$, so $x^3(x-1)\ge0$, and $(x-2)^2\ge4$: $g\ge4$.
+& \mk{E}{1} & \\
+$x\ge1$: both terms are $\ge0$, and they cannot both vanish (the first needs $x=1$, the second $x=2$), so $g>0$.
+& \mk{E}{1}\mk{E}{1} & Second E1 for the ``not both zero'' point. \\
+$0<x<1$: $0<x^3(1-x)<1$ (indeed $\le\frac{27}{256}$), while $(x-2)^2>1$; so $g=(x-2)^2-x^3(1-x)>0$.
+& \mk{M}{1}\mk{A}{1} & Any valid bound for $x^3(1-x)$. \\
+Hence $g(x)>0$ for all real $x$: no real roots.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A sum-of-squares proof is equally good: $g(x)=\bigl(x^2-\tfrac12x-\tfrac14\bigr)^2+\tfrac54x^2-\tfrac{17}4x+\tfrac{63}{16}$,
+and the quadratic has discriminant $\tfrac{289}{16}-\tfrac{315}{16}<0$. Award the same 8 marks for a complete version.
+\item Similarly $f(x)=x^2(x-1)^2+(x-4)^2+1-x^2$ does \emph{not} prove $f>0$ on its own; the interval split (or another
+argument) is needed for the 8 marks of the middle part.
+\item A calculator plot or a statement such as ``the minimum is about 1.6'' earns no marks without proof.
+\end{examnotes}
+\verified{both identities for $f$ and the two forms of $g$; no real roots (numpy); minimum of $f$ on $[-5,5]$ about $1.6$;
+$\max_{[0,1]}x^3(1-x)=\frac{27}{256}$ (\texttt{verify\_1990\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{A trigonometric identity and Ptolemy's theorem}
+\provenance{self}{Written for this project.}
+\qsummary{(i) For $A+B+C+D=\pi$, prove $\sin(A+B)\sin(A+D)-\sin B\sin D=\sin A\sin C$. (ii) For four points
+$P,Q,R,S$ in order on a circle, prove $PQ\cdot RS+QR\cdot PS=PR\cdot QS$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\sin(A+B)\sin(A+D)=\tfrac12\bigl[\cos(B-D)-\cos(2A+B+D)\bigr]$.
+& \mk{M}{1}\mk{A}{1} & M1 product-to-sum (or full expansion). \\
+$\sin B\sin D=\tfrac12\bigl[\cos(B-D)-\cos(B+D)\bigr]$.
+& \mk{A}{1} & \\
+Difference $=\tfrac12\bigl[\cos(B+D)-\cos(2A+B+D)\bigr]$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=\sin(A+B+D)\sin A$, using $\cos X-\cos Y=2\sin\frac{X+Y}2\sin\frac{Y-X}2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$A+B+D=\pi-C$, so $\sin(A+B+D)=\sin C$: the result.
+& \mk{E}{1} & AG. \\
+\mpart{(ii)}
+In a circle of radius $\rho$, a chord subtending angle $2\phi$ at the centre ($0<2\phi<2\pi$) has length $2\rho\sin\phi$
+(split the isosceles triangle in half).
+& \mk{B}{1}\mk{E}{1} & \\
+Let the arcs $PQ$, $QR$, $RS$, $SP$ subtend $2\alpha,2\beta,2\gamma,2\delta$ at the centre $O$.
+& \mk{M}{1} & \\
+Because the points are in order round the circle, the arcs do not overlap and fill it: $\alpha+\beta+\gamma+\delta=\pi$.
+& \mk{B}{1}\mk{A}{1} & B1 for using ``in that order''. \\
+$PQ=2\rho\sin\alpha$, $QR=2\rho\sin\beta$, $RS=2\rho\sin\gamma$, $PS=2\rho\sin\delta$.
+& \mk{A}{1} & \\
+The arc $PQR$ subtends $2(\alpha+\beta)<2\pi$, so $PR=2\rho\sin(\alpha+\beta)$; likewise $QS=2\rho\sin(\beta+\gamma)$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: valid even if $\alpha+\beta>\frac\pi2$. \\
+Apply (i) with $A=\beta$, $B=\alpha$, $D=\gamma$, $C=\delta$ (sum $\pi$): \ $\sin(\alpha+\beta)\sin(\beta+\gamma)-\sin\alpha\sin\gamma=\sin\beta\sin\delta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Multiply by $4\rho^2$: \ $PR\cdot QS-PQ\cdot RS=QR\cdot PS$, which is the result.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Inscribed-angle versions (chord $=2\rho\sin(\text{angle subtended at the circumference})$) are equally valid.
+\item A proof of Ptolemy's theorem by similar triangles, not using (i), earns the 12 marks of (ii) only if complete.
+\end{examnotes}
+\verified{the identity at 200 random $(A,B,D)$; Ptolemy for 200 random cyclic quadrilaterals; the chord form of the
+identity (\texttt{verify\_1990\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Sketching a cubic and the curve $y^2=$ cubic}
+\provenance{self}{Written for this project.}
+\qsummary{For $b,c\ge0$ sketch $y=x^3-2bx^2+c^2x$ in seven cases: (i) $2b<c\sqrt3$; (ii) $2b=c\sqrt3\ne0$;
+(iii) $c\sqrt3<2b<2c$; (iv) $b=c\ne0$; (v) $b>c>0$; (vi) $c=0\ne b$; (vii) $b=c=0$. Then sketch
+$y^2=x^3-2bx^2+c^2x$ in cases (i), (v) and (vii).}
+
+\begin{center}
+\pgfplotsset{every axis/.append style={width=4.3cm,height=3.7cm,axis lines=middle,xtick=\empty,ytick=\empty,
+  samples=120,title style={font=\footnotesize,yshift=-3pt},clip=true},every axis plot/.append style={thick}}
+\begin{tikzpicture}
+\begin{axis}[name=a1,title={(i)},xmin=-0.6,xmax=2.2,ymin=-1.2,ymax=5]\addplot[blue,domain=-0.6:2.2]{x^3-x^2+x};\end{axis}
+\begin{axis}[name=a2,at={(a1.east)},anchor=west,xshift=0.3cm,title={(ii)},xmin=-0.6,xmax=2.2,ymin=-1.2,ymax=5]
+  \addplot[blue,domain=-0.6:2.2]{x^3-sqrt(3)*x^2+x};\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(0.5774,0.1925)};\end{axis}
+\begin{axis}[name=a3,at={(a2.east)},anchor=west,xshift=0.3cm,title={(iii)},xmin=-0.4,xmax=1.9,ymin=-0.6,ymax=1.2]
+  \addplot[blue,domain=-0.4:1.9]{x^3-1.9*x^2+x};\end{axis}
+\begin{axis}[name=a4,at={(a3.east)},anchor=west,xshift=0.3cm,title={(iv)},xmin=-0.4,xmax=1.8,ymin=-0.6,ymax=0.7]
+  \addplot[blue,domain=-0.4:1.8]{x*(x-1)^2};\end{axis}
+\end{tikzpicture}\\[2pt]
+\begin{tikzpicture}
+\begin{axis}[name=b1,title={(v)},xmin=-0.5,xmax=2.6,ymin=-1.6,ymax=1.2]\addplot[blue,domain=-0.5:2.6]{x*(x-0.5)*(x-2)};\end{axis}
+\begin{axis}[name=b2,at={(b1.east)},anchor=west,xshift=0.3cm,title={(vi)},xmin=-0.6,xmax=2.6,ymin=-1.6,ymax=1.2]
+  \addplot[blue,domain=-0.6:2.6]{x^2*(x-2)};\end{axis}
+\begin{axis}[name=b3,at={(b2.east)},anchor=west,xshift=0.3cm,title={(vii)},xmin=-1.3,xmax=1.3,ymin=-1.5,ymax=1.5]
+  \addplot[blue,domain=-1.3:1.3]{x^3};\end{axis}
+\end{tikzpicture}\\[2pt]
+\begin{tikzpicture}
+\begin{axis}[name=c1,title={$y^2$: (i)},xmin=-0.25,xmax=1.45,ymin=-1.7,ymax=1.7]
+  \addplot[red] coordinates {(1.4000,-1.4778) (1.3768,-1.4460) (1.3537,-1.4149) (1.3309,-1.3845) (1.3082,-1.3549) (1.2858,-1.3260) (1.2635,-1.2978) (1.2414,-1.2702) (1.2196,-1.2434) (1.1979,-1.2173) (1.1764,-1.1918) (1.1551,-1.1671) (1.1340,-1.1429) (1.1131,-1.1195) (1.0924,-1.0966) (1.0719,-1.0745) (1.0516,-1.0529) (1.0314,-1.0319) (1.0115,-1.0116) (0.9918,-0.9918) (0.9722,-0.9726) (0.9529,-0.9540) (0.9337,-0.9359) (0.9148,-0.9184) (0.8960,-0.9014) (0.8774,-0.8849) (0.8591,-0.8689) (0.8409,-0.8534) (0.8229,-0.8384) (0.8051,-0.8239) (0.7875,-0.8098) (0.7701,-0.7961) (0.7529,-0.7828) (0.7359,-0.7700) (0.7191,-0.7575) (0.7024,-0.7454) (0.6860,-0.7336) (0.6698,-0.7222) (0.6537,-0.7112) (0.6379,-0.7004) (0.6222,-0.6899) (0.6068,-0.6797) (0.5915,-0.6698) (0.5764,-0.6601) (0.5616,-0.6506) (0.5469,-0.6414) (0.5324,-0.6323) (0.5181,-0.6235) (0.5040,-0.6148) (0.4901,-0.6063) (0.4764,-0.5980) (0.4629,-0.5897) (0.4496,-0.5816) (0.4364,-0.5737) (0.4235,-0.5658) (0.4108,-0.5580) (0.3982,-0.5503) (0.3859,-0.5426) (0.3737,-0.5350) (0.3618,-0.5275) (0.3500,-0.5200) (0.3384,-0.5125) (0.3271,-0.5050) (0.3159,-0.4976) (0.3049,-0.4902) (0.2941,-0.4827) (0.2835,-0.4753) (0.2731,-0.4678) (0.2629,-0.4604) (0.2529,-0.4529) (0.2431,-0.4454) (0.2334,-0.4378) (0.2240,-0.4302) (0.2148,-0.4225) (0.2057,-0.4149) (0.1969,-0.4071) (0.1882,-0.3993) (0.1798,-0.3915) (0.1715,-0.3836) (0.1634,-0.3756) (0.1556,-0.3676) (0.1479,-0.3595) (0.1404,-0.3513) (0.1331,-0.3431) (0.1260,-0.3348) (0.1191,-0.3265) (0.1124,-0.3181) (0.1059,-0.3096) (0.0996,-0.3010) (0.0934,-0.2924) (0.0875,-0.2837) (0.0818,-0.2750) (0.0762,-0.2662) (0.0709,-0.2573) (0.0657,-0.2484) (0.0608,-0.2394) (0.0560,-0.2303) (0.0514,-0.2212) (0.0471,-0.2120) (0.0429,-0.2028) (0.0389,-0.1935) (0.0351,-0.1841) (0.0315,-0.1748) (0.0281,-0.1653) (0.0249,-0.1558) (0.0219,-0.1463) (0.0191,-0.1367) (0.0164,-0.1271) (0.0140,-0.1175) (0.0118,-0.1078) (0.0097,-0.0981) (0.0079,-0.0884) (0.0062,-0.0786) (0.0048,-0.0689) (0.0035,-0.0591) (0.0024,-0.0492) (0.0016,-0.0394) (0.0009,-0.0296) (0.0004,-0.0197) (0.0001,-0.0099) (0.0000,0.0000) (0.0001,0.0099) (0.0004,0.0197) (0.0009,0.0296) (0.0016,0.0394) (0.0024,0.0492) (0.0035,0.0591) (0.0048,0.0689) (0.0062,0.0786) (0.0079,0.0884) (0.0097,0.0981) (0.0118,0.1078) (0.0140,0.1175) (0.0164,0.1271) (0.0191,0.1367) (0.0219,0.1463) (0.0249,0.1558) (0.0281,0.1653) (0.0315,0.1748) (0.0351,0.1841) (0.0389,0.1935) (0.0429,0.2028) (0.0471,0.2120) (0.0514,0.2212) (0.0560,0.2303) (0.0608,0.2394) (0.0657,0.2484) (0.0709,0.2573) (0.0762,0.2662) (0.0818,0.2750) (0.0875,0.2837) (0.0934,0.2924) (0.0996,0.3010) (0.1059,0.3096) (0.1124,0.3181) (0.1191,0.3265) (0.1260,0.3348) (0.1331,0.3431) (0.1404,0.3513) (0.1479,0.3595) (0.1556,0.3676) (0.1634,0.3756) (0.1715,0.3836) (0.1798,0.3915) (0.1882,0.3993) (0.1969,0.4071) (0.2057,0.4149) (0.2148,0.4225) (0.2240,0.4302) (0.2334,0.4378) (0.2431,0.4454) (0.2529,0.4529) (0.2629,0.4604) (0.2731,0.4678) (0.2835,0.4753) (0.2941,0.4827) (0.3049,0.4902) (0.3159,0.4976) (0.3271,0.5050) (0.3384,0.5125) (0.3500,0.5200) (0.3618,0.5275) (0.3737,0.5350) (0.3859,0.5426) (0.3982,0.5503) (0.4108,0.5580) (0.4235,0.5658) (0.4364,0.5737) (0.4496,0.5816) (0.4629,0.5897) (0.4764,0.5980) (0.4901,0.6063) (0.5040,0.6148) (0.5181,0.6235) (0.5324,0.6323) (0.5469,0.6414) (0.5616,0.6506) (0.5764,0.6601) (0.5915,0.6698) (0.6068,0.6797) (0.6222,0.6899) (0.6379,0.7004) (0.6537,0.7112) (0.6698,0.7222) (0.6860,0.7336) (0.7024,0.7454) (0.7191,0.7575) (0.7359,0.7700) (0.7529,0.7828) (0.7701,0.7961) (0.7875,0.8098) (0.8051,0.8239) (0.8229,0.8384) (0.8409,0.8534) (0.8591,0.8689) (0.8774,0.8849) (0.8960,0.9014) (0.9148,0.9184) (0.9337,0.9359) (0.9529,0.9540) (0.9722,0.9726) (0.9918,0.9918) (1.0115,1.0116) (1.0314,1.0319) (1.0516,1.0529) (1.0719,1.0745) (1.0924,1.0966) (1.1131,1.1195) (1.1340,1.1429) (1.1551,1.1671) (1.1764,1.1918) (1.1979,1.2173) (1.2196,1.2434) (1.2414,1.2702) (1.2635,1.2978) (1.2858,1.3260) (1.3082,1.3549) (1.3309,1.3845) (1.3537,1.4149) (1.3768,1.4460) (1.4000,1.4778)};\end{axis}
+\begin{axis}[name=c2,at={(c1.east)},anchor=west,xshift=0.3cm,title={$y^2$: (v)},xmin=-0.25,xmax=2.85,ymin=-1.7,ymax=1.7]
+  \addplot[red] coordinates {(0.0000,0.0000) (0.0002,0.0139) (0.0008,0.0277) (0.0017,0.0415) (0.0031,0.0553) (0.0048,0.0689) (0.0069,0.0824) (0.0094,0.0957) (0.0122,0.1089) (0.0155,0.1219) (0.0190,0.1347) (0.0230,0.1472) (0.0272,0.1594) (0.0319,0.1714) (0.0368,0.1830) (0.0421,0.1943) (0.0477,0.2053) (0.0537,0.2159) (0.0599,0.2262) (0.0664,0.2360) (0.0732,0.2454) (0.0803,0.2544) (0.0876,0.2629) (0.0952,0.2710) (0.1031,0.2786) (0.1111,0.2857) (0.1194,0.2923) (0.1278,0.2985) (0.1365,0.3041) (0.1453,0.3092) (0.1543,0.3138) (0.1635,0.3179) (0.1727,0.3214) (0.1821,0.3244) (0.1916,0.3269) (0.2012,0.3289) (0.2109,0.3303) (0.2206,0.3312) (0.2304,0.3315) (0.2402,0.3314) (0.2500,0.3307) (0.2598,0.3295) (0.2696,0.3278) (0.2794,0.3257) (0.2891,0.3230) (0.2988,0.3198) (0.3084,0.3162) (0.3179,0.3121) (0.3273,0.3075) (0.3365,0.3025) (0.3457,0.2971) (0.3547,0.2912) (0.3635,0.2850) (0.3722,0.2783) (0.3806,0.2713) (0.3889,0.2638) (0.3969,0.2561) (0.4048,0.2480) (0.4124,0.2395) (0.4197,0.2308) (0.4268,0.2217) (0.4336,0.2124) (0.4401,0.2028) (0.4463,0.1929) (0.4523,0.1828) (0.4579,0.1725) (0.4632,0.1619) (0.4681,0.1512) (0.4728,0.1403) (0.4770,0.1292) (0.4810,0.1179) (0.4845,0.1065) (0.4878,0.0950) (0.4906,0.0834) (0.4931,0.0716) (0.4952,0.0598) (0.4969,0.0479) (0.4983,0.0360) (0.4992,0.0240) (0.4998,0.0120) (0.5000,0.0000) (0.4998,-0.0120) (0.4992,-0.0240) (0.4983,-0.0360) (0.4969,-0.0479) (0.4952,-0.0598) (0.4931,-0.0716) (0.4906,-0.0834) (0.4878,-0.0950) (0.4845,-0.1065) (0.4810,-0.1179) (0.4770,-0.1292) (0.4728,-0.1403) (0.4681,-0.1512) (0.4632,-0.1619) (0.4579,-0.1725) (0.4523,-0.1828) (0.4463,-0.1929) (0.4401,-0.2028) (0.4336,-0.2124) (0.4268,-0.2217) (0.4197,-0.2308) (0.4124,-0.2395) (0.4048,-0.2480) (0.3969,-0.2561) (0.3889,-0.2638) (0.3806,-0.2713) (0.3722,-0.2783) (0.3635,-0.2850) (0.3547,-0.2912) (0.3457,-0.2971) (0.3365,-0.3025) (0.3273,-0.3075) (0.3179,-0.3121) (0.3084,-0.3162) (0.2988,-0.3198) (0.2891,-0.3230) (0.2794,-0.3257) (0.2696,-0.3278) (0.2598,-0.3295) (0.2500,-0.3307) (0.2402,-0.3314) (0.2304,-0.3315) (0.2206,-0.3312) (0.2109,-0.3303) (0.2012,-0.3289) (0.1916,-0.3269) (0.1821,-0.3244) (0.1727,-0.3214) (0.1635,-0.3179) (0.1543,-0.3138) (0.1453,-0.3092) (0.1365,-0.3041) (0.1278,-0.2985) (0.1194,-0.2923) (0.1111,-0.2857) (0.1031,-0.2786) (0.0952,-0.2710) (0.0876,-0.2629) (0.0803,-0.2544) (0.0732,-0.2454) (0.0664,-0.2360) (0.0599,-0.2262) (0.0537,-0.2159) (0.0477,-0.2053) (0.0421,-0.1943) (0.0368,-0.1830) (0.0319,-0.1714) (0.0272,-0.1594) (0.0230,-0.1472) (0.0190,-0.1347) (0.0155,-0.1219) (0.0122,-0.1089) (0.0094,-0.0957) (0.0069,-0.0824) (0.0048,-0.0689) (0.0031,-0.0553) (0.0017,-0.0415) (0.0008,-0.0277) (0.0002,-0.0139) (0.0000,-0.0000)};\addplot[red] coordinates {(2.7500,-2.1542) (2.7376,-2.1255) (2.7252,-2.0971) (2.7130,-2.0689) (2.7008,-2.0410) (2.6888,-2.0134) (2.6769,-1.9860) (2.6651,-1.9589) (2.6533,-1.9321) (2.6417,-1.9054) (2.6302,-1.8791) (2.6188,-1.8530) (2.6075,-1.8271) (2.5963,-1.8015) (2.5852,-1.7761) (2.5742,-1.7510) (2.5633,-1.7261) (2.5526,-1.7015) (2.5419,-1.6770) (2.5313,-1.6528) (2.5208,-1.6289) (2.5105,-1.6051) (2.5002,-1.5816) (2.4901,-1.5583) (2.4800,-1.5352) (2.4701,-1.5124) (2.4602,-1.4898) (2.4505,-1.4673) (2.4408,-1.4451) (2.4313,-1.4231) (2.4219,-1.4013) (2.4126,-1.3797) (2.4033,-1.3583) (2.3942,-1.3371) (2.3852,-1.3161) (2.3763,-1.2953) (2.3675,-1.2747) (2.3588,-1.2543) (2.3502,-1.2340) (2.3417,-1.2140) (2.3333,-1.1941) (2.3251,-1.1744) (2.3169,-1.1549) (2.3088,-1.1356) (2.3008,-1.1165) (2.2930,-1.0975) (2.2852,-1.0787) (2.2776,-1.0600) (2.2700,-1.0416) (2.2626,-1.0232) (2.2552,-1.0051) (2.2480,-0.9871) (2.2408,-0.9693) (2.2338,-0.9516) (2.2269,-0.9341) (2.2201,-0.9167) (2.2133,-0.8994) (2.2067,-0.8824) (2.2002,-0.8654) (2.1938,-0.8486) (2.1875,-0.8319) (2.1813,-0.8154) (2.1752,-0.7990) (2.1692,-0.7828) (2.1633,-0.7666) (2.1576,-0.7506) (2.1519,-0.7348) (2.1463,-0.7190) (2.1408,-0.7034) (2.1355,-0.6878) (2.1302,-0.6724) (2.1251,-0.6571) (2.1200,-0.6420) (2.1151,-0.6269) (2.1102,-0.6119) (2.1055,-0.5971) (2.1008,-0.5823) (2.0963,-0.5677) (2.0919,-0.5531) (2.0876,-0.5387) (2.0833,-0.5243) (2.0792,-0.5100) (2.0752,-0.4958) (2.0713,-0.4817) (2.0675,-0.4677) (2.0638,-0.4538) (2.0602,-0.4399) (2.0567,-0.4261) (2.0533,-0.4124) (2.0501,-0.3988) (2.0469,-0.3853) (2.0438,-0.3718) (2.0408,-0.3583) (2.0380,-0.3450) (2.0352,-0.3317) (2.0326,-0.3184) (2.0300,-0.3052) (2.0276,-0.2921) (2.0252,-0.2790) (2.0230,-0.2660) (2.0208,-0.2530) (2.0188,-0.2401) (2.0169,-0.2272) (2.0151,-0.2144) (2.0133,-0.2016) (2.0117,-0.1888) (2.0102,-0.1760) (2.0088,-0.1633) (2.0075,-0.1507) (2.0063,-0.1380) (2.0052,-0.1254) (2.0042,-0.1128) (2.0033,-0.1002) (2.0026,-0.0876) (2.0019,-0.0751) (2.0013,-0.0625) (2.0008,-0.0500) (2.0005,-0.0375) (2.0002,-0.0250) (2.0001,-0.0125) (2.0000,0.0000) (2.0001,0.0125) (2.0002,0.0250) (2.0005,0.0375) (2.0008,0.0500) (2.0013,0.0625) (2.0019,0.0751) (2.0026,0.0876) (2.0033,0.1002) (2.0042,0.1128) (2.0052,0.1254) (2.0063,0.1380) (2.0075,0.1507) (2.0088,0.1633) (2.0102,0.1760) (2.0117,0.1888) (2.0133,0.2016) (2.0151,0.2144) (2.0169,0.2272) (2.0188,0.2401) (2.0208,0.2530) (2.0230,0.2660) (2.0252,0.2790) (2.0276,0.2921) (2.0300,0.3052) (2.0326,0.3184) (2.0352,0.3317) (2.0380,0.3450) (2.0408,0.3583) (2.0438,0.3718) (2.0469,0.3853) (2.0501,0.3988) (2.0533,0.4124) (2.0567,0.4261) (2.0602,0.4399) (2.0638,0.4538) (2.0675,0.4677) (2.0713,0.4817) (2.0752,0.4958) (2.0792,0.5100) (2.0833,0.5243) (2.0876,0.5387) (2.0919,0.5531) (2.0963,0.5677) (2.1008,0.5823) (2.1055,0.5971) (2.1102,0.6119) (2.1151,0.6269) (2.1200,0.6420) (2.1251,0.6571) (2.1302,0.6724) (2.1355,0.6878) (2.1408,0.7034) (2.1463,0.7190) (2.1519,0.7348) (2.1576,0.7506) (2.1633,0.7666) (2.1692,0.7828) (2.1752,0.7990) (2.1813,0.8154) (2.1875,0.8319) (2.1938,0.8486) (2.2002,0.8654) (2.2067,0.8824) (2.2133,0.8994) (2.2201,0.9167) (2.2269,0.9341) (2.2338,0.9516) (2.2408,0.9693) (2.2480,0.9871) (2.2552,1.0051) (2.2626,1.0232) (2.2700,1.0416) (2.2776,1.0600) (2.2852,1.0787) (2.2930,1.0975) (2.3008,1.1165) (2.3088,1.1356) (2.3169,1.1549) (2.3251,1.1744) (2.3333,1.1941) (2.3417,1.2140) (2.3502,1.2340) (2.3588,1.2543) (2.3675,1.2747) (2.3763,1.2953) (2.3852,1.3161) (2.3942,1.3371) (2.4033,1.3583) (2.4126,1.3797) (2.4219,1.4013) (2.4313,1.4231) (2.4408,1.4451) (2.4505,1.4673) (2.4602,1.4898) (2.4701,1.5124) (2.4800,1.5352) (2.4901,1.5583) (2.5002,1.5816) (2.5105,1.6051) (2.5208,1.6289) (2.5313,1.6528) (2.5419,1.6770) (2.5526,1.7015) (2.5633,1.7261) (2.5742,1.7510) (2.5852,1.7761) (2.5963,1.8015) (2.6075,1.8271) (2.6188,1.8530) (2.6302,1.8791) (2.6417,1.9054) (2.6533,1.9321) (2.6651,1.9589) (2.6769,1.9860) (2.6888,2.0134) (2.7008,2.0410) (2.7130,2.0689) (2.7252,2.0971) (2.7376,2.1255) (2.7500,2.1542)};\end{axis}
+\begin{axis}[name=c3,at={(c2.east)},anchor=west,xshift=0.3cm,title={$y^2$: (vii)},xmin=-0.25,xmax=1.45,ymin=-1.7,ymax=1.7]
+  \addplot[red] coordinates {(1.4000,-1.6565) (1.3768,-1.6154) (1.3537,-1.5750) (1.3309,-1.5353) (1.3082,-1.4963) (1.2858,-1.4579) (1.2635,-1.4202) (1.2414,-1.3832) (1.2196,-1.3468) (1.1979,-1.3110) (1.1764,-1.2759) (1.1551,-1.2414) (1.1340,-1.2076) (1.1131,-1.1744) (1.0924,-1.1417) (1.0719,-1.1097) (1.0516,-1.0783) (1.0314,-1.0475) (1.0115,-1.0173) (0.9918,-0.9877) (0.9722,-0.9586) (0.9529,-0.9302) (0.9337,-0.9022) (0.9148,-0.8749) (0.8960,-0.8481) (0.8774,-0.8219) (0.8591,-0.7962) (0.8409,-0.7711) (0.8229,-0.7465) (0.8051,-0.7224) (0.7875,-0.6988) (0.7701,-0.6758) (0.7529,-0.6533) (0.7359,-0.6313) (0.7191,-0.6097) (0.7024,-0.5887) (0.6860,-0.5682) (0.6698,-0.5481) (0.6537,-0.5286) (0.6379,-0.5095) (0.6222,-0.4908) (0.6068,-0.4726) (0.5915,-0.4549) (0.5764,-0.4376) (0.5616,-0.4208) (0.5469,-0.4044) (0.5324,-0.3885) (0.5181,-0.3729) (0.5040,-0.3578) (0.4901,-0.3431) (0.4764,-0.3288) (0.4629,-0.3149) (0.4496,-0.3014) (0.4364,-0.2883) (0.4235,-0.2756) (0.4108,-0.2633) (0.3982,-0.2513) (0.3859,-0.2397) (0.3737,-0.2285) (0.3618,-0.2176) (0.3500,-0.2071) (0.3384,-0.1969) (0.3271,-0.1870) (0.3159,-0.1775) (0.3049,-0.1683) (0.2941,-0.1595) (0.2835,-0.1509) (0.2731,-0.1427) (0.2629,-0.1348) (0.2529,-0.1272) (0.2431,-0.1198) (0.2334,-0.1128) (0.2240,-0.1060) (0.2148,-0.0995) (0.2057,-0.0933) (0.1969,-0.0874) (0.1882,-0.0817) (0.1798,-0.0762) (0.1715,-0.0710) (0.1634,-0.0661) (0.1556,-0.0614) (0.1479,-0.0569) (0.1404,-0.0526) (0.1331,-0.0486) (0.1260,-0.0447) (0.1191,-0.0411) (0.1124,-0.0377) (0.1059,-0.0345) (0.0996,-0.0314) (0.0934,-0.0286) (0.0875,-0.0259) (0.0818,-0.0234) (0.0762,-0.0210) (0.0709,-0.0189) (0.0657,-0.0168) (0.0608,-0.0150) (0.0560,-0.0133) (0.0514,-0.0117) (0.0471,-0.0102) (0.0429,-0.0089) (0.0389,-0.0077) (0.0351,-0.0066) (0.0315,-0.0056) (0.0281,-0.0047) (0.0249,-0.0039) (0.0219,-0.0032) (0.0191,-0.0026) (0.0164,-0.0021) (0.0140,-0.0017) (0.0118,-0.0013) (0.0097,-0.0010) (0.0079,-0.0007) (0.0062,-0.0005) (0.0048,-0.0003) (0.0035,-0.0002) (0.0024,-0.0001) (0.0016,-0.0001) (0.0009,-0.0000) (0.0004,-0.0000) (0.0001,-0.0000) (0.0000,0.0000) (0.0001,0.0000) (0.0004,0.0000) (0.0009,0.0000) (0.0016,0.0001) (0.0024,0.0001) (0.0035,0.0002) (0.0048,0.0003) (0.0062,0.0005) (0.0079,0.0007) (0.0097,0.0010) (0.0118,0.0013) (0.0140,0.0017) (0.0164,0.0021) (0.0191,0.0026) (0.0219,0.0032) (0.0249,0.0039) (0.0281,0.0047) (0.0315,0.0056) (0.0351,0.0066) (0.0389,0.0077) (0.0429,0.0089) (0.0471,0.0102) (0.0514,0.0117) (0.0560,0.0133) (0.0608,0.0150) (0.0657,0.0168) (0.0709,0.0189) (0.0762,0.0210) (0.0818,0.0234) (0.0875,0.0259) (0.0934,0.0286) (0.0996,0.0314) (0.1059,0.0345) (0.1124,0.0377) (0.1191,0.0411) (0.1260,0.0447) (0.1331,0.0486) (0.1404,0.0526) (0.1479,0.0569) (0.1556,0.0614) (0.1634,0.0661) (0.1715,0.0710) (0.1798,0.0762) (0.1882,0.0817) (0.1969,0.0874) (0.2057,0.0933) (0.2148,0.0995) (0.2240,0.1060) (0.2334,0.1128) (0.2431,0.1198) (0.2529,0.1272) (0.2629,0.1348) (0.2731,0.1427) (0.2835,0.1509) (0.2941,0.1595) (0.3049,0.1683) (0.3159,0.1775) (0.3271,0.1870) (0.3384,0.1969) (0.3500,0.2071) (0.3618,0.2176) (0.3737,0.2285) (0.3859,0.2397) (0.3982,0.2513) (0.4108,0.2633) (0.4235,0.2756) (0.4364,0.2883) (0.4496,0.3014) (0.4629,0.3149) (0.4764,0.3288) (0.4901,0.3431) (0.5040,0.3578) (0.5181,0.3729) (0.5324,0.3885) (0.5469,0.4044) (0.5616,0.4208) (0.5764,0.4376) (0.5915,0.4549) (0.6068,0.4726) (0.6222,0.4908) (0.6379,0.5095) (0.6537,0.5286) (0.6698,0.5481) (0.6860,0.5682) (0.7024,0.5887) (0.7191,0.6097) (0.7359,0.6313) (0.7529,0.6533) (0.7701,0.6758) (0.7875,0.6988) (0.8051,0.7224) (0.8229,0.7465) (0.8409,0.7711) (0.8591,0.7962) (0.8774,0.8219) (0.8960,0.8481) (0.9148,0.8749) (0.9337,0.9022) (0.9529,0.9302) (0.9722,0.9586) (0.9918,0.9877) (1.0115,1.0173) (1.0314,1.0475) (1.0516,1.0783) (1.0719,1.1097) (1.0924,1.1417) (1.1131,1.1744) (1.1340,1.2076) (1.1551,1.2414) (1.1764,1.2759) (1.1979,1.3110) (1.2196,1.3468) (1.2414,1.3832) (1.2635,1.4202) (1.2858,1.4579) (1.3082,1.4963) (1.3309,1.5353) (1.3537,1.5750) (1.3768,1.6154) (1.4000,1.6565)};\end{axis}
+\end{tikzpicture}\\[4pt]
+{\small Drawn with $c=1$ and $b=\frac12,\ \frac{\sqrt3}2,\ 0.95,\ 1,\ \frac54$ in (i)--(v); $b=1$, $c=0$ in (vi). Dot in (ii): the
+stationary point of inflection.}
+\end{center}
+
+\begin{marktable}
+\mpart{General facts}
+$y=x(x^2-2bx+c^2)$: zero at $x=0$ and at $x=b\pm\sqrt{b^2-c^2}$, which are real iff $b\ge c$ (both $\ge0$).
+& \mk{M}{1}\mk{A}{1} & \\
+$y'=3x^2-4bx+c^2$, discriminant $16b^2-12c^2=4(4b^2-3c^2)$: stationary points iff $2b\ge c\sqrt3$.
+& \mk{M}{1}\mk{A}{1} & \\
+When they exist, both stationary points have $x>0$ (sum $\frac{4b}3$, product $\frac{c^2}3$), and $y\sim x^3$ as $|x|\to\infty$.
+& \mk{B}{1} & \\
+\mpart{The seven cubics}
+(i) $y'>0$ everywhere: increasing, only zero at $O$ (as $b<c$), gradient $c^2$ there, inflection at $x=\frac{2b}3$.
+& \mk{B}{1} & \\
+(ii) $y'=3(x-\frac c{\sqrt3})^2\ge0$: increasing, only zero at $O$, horizontal inflection at $(\frac c{\sqrt3},\frac{c^3}{3\sqrt3})$.
+& \mk{B}{1}\mk{B}{1} & Second B1 for the stationary inflection. \\
+(iii) Maximum then minimum, both at $x>0$; since $b<c$ there is no positive zero, so both stationary values are positive.
+& \mk{B}{1}\mk{B}{1} & Second B1 for the minimum above the axis, with reason. \\
+(iv) $y=x(x-b)^2$: maximum $\frac{4b^3}{27}$ at $x=\frac b3$, touches the axis at $(b,0)$ (minimum).
+& \mk{B}{1} & \\
+(v) Three zeros $0<b-\sqrt{b^2-c^2}<b+\sqrt{b^2-c^2}$; positive maximum between the first two, negative minimum between the last two.
+& \mk{B}{1} & \\
+(vi) $y=x^2(x-2b)$: touches at $O$ (maximum), zero at $2b$, minimum $-\frac{32b^3}{27}$ at $x=\frac{4b}3$.
+& \mk{B}{1} & \\
+(vii) $y=x^3$.
+& \mk{B}{1} & \\
+\mpart{The curves $y^2=x^3-2bx^2+c^2x$}
+Method: the curve exists only where the cubic is $\ge0$, is symmetric in the $x$-axis, and has a vertical tangent where the cubic has a simple zero.
+& \mk{M}{1} & \\
+(i) Cubic $\ge0$ iff $x\ge0$: one branch, vertical tangent at $O$, $y\approx\pm c\sqrt x$ near $O$, $|y|\sim x^{3/2}$ for large $x$.
+& \mk{B}{1}\mk{B}{1} & B1 domain and symmetry; B1 vertical tangent at $O$. \\
+(v) Cubic $\ge0$ on $[0,\beta_-]\cup[\beta_+,\infty)$, $\beta_\pm=b\pm\sqrt{b^2-c^2}$: a closed oval from $O$ to $(\beta_-,0)$ and a separate unbounded branch from $(\beta_+,0)$.
+& \mk{B}{1}\mk{B}{1} & B1 oval; B1 separate branch. \\
+(vii) $y^2=x^3$: a cusp at $O$ pointing left, with both halves tangent to the $x$-axis there.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Sketches need the correct shape and the zeros and stationary points in the right places; exact coordinates of
+stationary points are not required except where noted. Accept any $b$, $c$ satisfying the case conditions.
+\item In (iii) the sketch must show both stationary values above the axis; a candidate who draws the minimum below the
+axis has contradicted $b<c$ and loses that B1.
+\item In $y^2$ (i) the curve has no cusp at $O$ (it is smooth with a vertical tangent); in (vii) it has a cusp. Withhold the
+relevant B1 if these are confused.
+\end{examnotes}
+\verified{the discriminant; the number of real zeros and stationary points in each case; the stationary values in (ii), (iii),
+(iv), (vi); the sign pattern of the cubic in case (v) (\texttt{verify\_1990\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Lines dividing the plane}
+\provenance{self}{Written for this project.}
+\qsummary{$n$ lines in a plane, no two parallel and no three concurrent. After the cases $n=1,2,3,4$, find and justify
+the number of segments into which the lines are cut (counting infinite pieces), and prove that the plane is cut into
+$\frac12(n^2+n+2)$ regions.}
+
+\begin{marktable}
+\mpart{Small cases}
+Segments for $n=1,2,3,4$: \ $1,\ 4,\ 9,\ 16$.
+& \mk{B}{1}\mk{B}{1} & B1 for $n\le2$, B1 for $n=3,4$. \\
+Regions: \ $2,\ 4,\ 7,\ 11$.
+& \mk{B}{1}\mk{B}{1} & \\
+A clear diagram of the case $n=3$ or $n=4$.
+& \mk{B}{1} & \\
+\mpart{Segments}
+Formula: $n^2$ segments.
+& \mk{B}{1} & \\
+Induction: add an $(n+1)$th line. It meets each of the $n$ lines (none parallel) at $n$ distinct points (no three
+concurrent), so it is cut into $n+1$ pieces.
+& \mk{M}{1}\mk{E}{1}\mk{A}{1} & E1 for using both conditions. \\
+Each old line gains one new point, which splits one of its segments into two: $n$ extra segments.
+& \mk{M}{1}\mk{A}{1} & \\
+$S(n+1)=n^2+(n+1)+n=(n+1)^2$, with $S(1)=1$.
+& \mk{A}{1} & Direct count also fine: each line has $n-1$ points, hence $n$ pieces. \\
+\mpart{Regions}
+$R(1)=2$.
+& \mk{B}{1} & \\
+The new line's $n+1$ pieces each lie inside one existing region (a piece meets no other line in its interior) \dots
+& \mk{M}{1}\mk{E}{1} & \\
+\dots\ and cut that region into two, since each piece runs from boundary to boundary (or to infinity).
+& \mk{E}{1} & \\
+So $R(n+1)=R(n)+n+1$.
+& \mk{A}{1} & \\
+$\tfrac12(n^2+n+2)+n+1=\tfrac12\bigl((n+1)^2+(n+1)+2\bigr)$, so the formula follows by induction.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Euler's formula is an acceptable alternative for the regions: add a large circle meeting each line twice; then
+$V=\binom n2+2n$, $E=n^2+2n$, $F=R+1$ and $V-E+F=2$ give $R=1+n^2-\binom n2=\frac12(n^2+n+2)$.
+\item Of the $n^2$ segments, $2n$ are infinite (rays) for $n\ge2$; this is not required.
+\end{examnotes}
+\verified{exact rational computation of random arrangements of $n=1,\dots,8$ lines: $n^2$ segments and, by Euler's formula,
+$\frac12(n^2+n+2)$ regions; the recurrences (\texttt{verify\_1990\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Perpendicular chords in the Argand diagram}
+\provenance{self}{Written for this project.}
+\qsummary{Points on a circle centre $O$. Prove $LM\perp PQ\iff lm+pq=0$. Given $A_1,A_2,A_3$, start at $A_1'$ and draw chords
+$A_1'A_2'\perp A_1A_2$, $A_2'A_3'\perp A_2A_3$, $A_3'A_1''\perp A_3A_1$; show that $A_1''=A_1'$ for exactly two
+starting points. With four points show that $A_1''=A_1'$ always, and state the result for $n$ points.}
+
+\begin{marktable}
+\mpart{Perpendicular chords}
+Let the radius be $\rho$, $l=\rho\ee^{\ii\lambda}$, $m=\rho\ee^{\ii\mu}$, $p=\rho\ee^{\ii\pi_0}$, $q=\rho\ee^{\ii\sigma}$.
+The perpendicular bisector of $LM$ passes through $O$ at angle $\frac12(\lambda+\mu)$ (it bisects angle $LOM$).
+& \mk{M}{1}\mk{A}{1} & \\
+$LM\perp PQ$ iff the two perpendicular bisectors are perpendicular.
+& \mk{E}{1} & \\
+iff $\frac12(\lambda+\mu)-\frac12(\pi_0+\sigma)\equiv\frac\pi2\pmod\pi$, i.e.\ $\ee^{\ii(\lambda+\mu)}=-\ee^{\ii(\pi_0+\sigma)}$.
+& \mk{M}{1} & \\
+Since $|lm|=|pq|=\rho^2$, this is $lm=-pq$, i.e.\ $lm+pq=0$; every step is reversible.
+& \mk{A}{1}\mk{E}{1} & E1 for both directions. \\
+\mpart{Three points}
+Write $a_k$, $a_k'$ for the points. $a_1'a_2'=-a_1a_2$, so $a_2'=-a_1a_2/a_1'$.
+& \mk{M}{1}\mk{A}{1} & \\
+$a_3'=-a_2a_3/a_2'=a_3a_1'/a_1$.
+& \mk{A}{1} & \\
+$a_1''=-a_3a_1/a_3'=-a_1^2/a_1'$.
+& \mk{A}{1} & \\
+$a_1''=a_1'$ iff $a_1'^2=-a_1^2$ iff $a_1'=\pm\ii a_1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Exactly two positions: the ends of the diameter perpendicular to $OA_1$.
+& \mk{E}{1} & \\
+\mpart{Four points}
+Continuing, $a_4'=-a_3a_4/a_3'=-a_1a_4/a_1'$ \dots
+& \mk{A}{1} & \\
+\dots\ and $a_1''=-a_4a_1/a_4'=a_1'$ for every $A_1'$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{$n$ points}
+By induction $a_k'=a_ka_1'/a_1$ for odd $k$ and $a_k'=-a_1a_k/a_1'$ for even $k$.
+& \mk{M}{1}\mk{A}{1} & \\
+$n$ even: $a_1''=-a_na_1/a_n'=a_1'$: the path always closes.
+& \mk{A}{1} & \\
+$n$ odd: $a_1''=-a_1^2/a_1'$: it closes only for the two points $a_1'=\pm\ii a_1$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An algebraic proof of the first part ($\frac{m-l}{q-p}$ is purely imaginary; use $\bar z=\rho^2/z$ on the circle)
+is equally good.
+\item If a chord degenerates (e.g.\ $a_2'=a_1'$, when the perpendicular chord is a tangent), the formula still gives the
+limiting point; candidates need not discuss this.
+\end{examnotes}
+\verified{$lm+pq=0\iff LM\perp PQ$ on 300 random configurations; the chord-chasing map for 3, 4 and $n=2,\dots,9$ points,
+including closure exactly at $\pm\ii a_1$ for odd $n$ (\texttt{verify\_1990\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Fractions between two fractions}
+\provenance{self}{Written for this project.}
+\qsummary{For positive integers prove: (i) $b>a$, $c>1$ give $bc\ge2c\ge2+c$; (ii) $a<b$, $d<c$ give $bc-ad\ge a+c$;
+(iii) $\frac ab<p<\frac cd$ gives $(bc-ad)p\ge a+c$; (iv) $\frac ab<\frac pq<\frac cd$ gives $p\ge\frac{a+c}{bc-ad}$ and
+$q\ge\frac{b+d}{bc-ad}$. Hence find all fractions with denominator less than 20 between $\frac89$ and $\frac9{10}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$b>a\ge1$ with integers, so $b\ge2$ and $bc\ge2c$.
+& \mk{M}{1}\mk{A}{1} & \\
+$c>1$ so $c\ge2$, and $2c=c+c\ge c+2$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+Integers: $b\ge a+1$ and $c\ge d+1$.
+& \mk{M}{1} & \\
+$bc-ad\ge(a+1)c-ad=a(c-d)+c$
+& \mk{M}{1}\mk{A}{1} & \\
+$\ge a+c$, as $c-d\ge1$.
+& \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$\frac ab<p<\frac cd$ gives $a<bp$ and $dp<c$.
+& \mk{M}{1} & \\
+Apply (ii) with $b,d$ replaced by $bp,dp$: \ $(bp)c-a(dp)\ge a+c$, i.e.\ $(bc-ad)p\ge a+c$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(iv)}
+$\frac ab<\frac pq<\frac cd$ gives $aq<bp$ and $dp<cq$.
+& \mk{M}{1} & \\
+(ii) with $(a,b,c,d)\to(aq,bp,cq,dp)$: \ $pq(bc-ad)\ge q(a+c)$; and $bc-ad>0$, so $p\ge\dfrac{a+c}{bc-ad}$.
+& \mk{A}{1}\mk{A}{1} & Must note $bc>ad$ before dividing. \\
+(ii) with $(a,b,c,d)\to(dp,cq,bp,aq)$: \ $pq(bc-ad)\ge p(b+d)$, so $q\ge\dfrac{b+d}{bc-ad}$.
+& \mk{M}{1}\mk{A}{1} & Or by symmetry ($\frac dc<\frac qp<\frac ba$). \\
+\mpart{Fractions between $\frac89$ and $\frac9{10}$}
+$a=8$, $b=9$, $c=9$, $d=10$: $bc-ad=81-80=1$.
+& \mk{M}{1} & \\
+So $p\ge17$ and $q\ge19$.
+& \mk{A}{1} & \\
+Denominator $<20$ forces $q=19$.
+& \mk{M}{1} & \\
+$\frac{17}{19}=0.8947\ldots$ lies between $0.888\ldots$ and $0.9$; $\frac{18}{19}$ does not.
+& \mk{A}{1} & \\
+The only such fraction is $\frac{17}{19}$ (this includes unreduced fractions, as (iv) does not assume lowest terms).
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $\frac{17}{19}$ is the mediant $\frac{8+9}{9+10}$; a candidate who spots this and checks it earns the last A1s only with
+the argument that no other fraction qualifies.
+\end{examnotes}
+\verified{(ii)--(iv) exhaustively for small values; all $p/q$ with $q<20$ between $\frac89$ and $\frac9{10}$ (only $\frac{17}{19}$)
+(\texttt{verify\_1990\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{A differential-difference equation}
+\provenance{self}{Written for this project. Published solution: S.~Siklos, \emph{Advanced Problems in Mathematics:
+Preparing for University} (Open Book Publishers, 2016 and 2019 editions, CC BY), Problem 44 ``A differential-difference
+equation'' (\url{https://books.openbookpublishers.com/10.11647/obp.0075/Chapters/P44.html}). This scheme was written
+independently; its critical value $k=-\ee^{-2}$ (tangency at $p=-2$) and its conclusions agree with that solution, which was
+read through a text extraction that loses minus signs.}
+\qsummary{For $\f'(t)+\f(t)-k\f(t-1)=0$ ($k\ne0$), show that $\f(t)=A\ee^{pt}$ is a solution when $p+1=k\ee^{-p}$; show
+that this has 0, 1 or 2 real roots depending on $k$; find the $k$ for which such solutions exist, and those for which they
+tend to $0$ as $t\to\infty$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=7.5cm,axis lines=middle,xmin=-6.2,xmax=1.1,ymin=-0.24,ymax=1.3,samples=200,
+  xlabel={$p$},ylabel={$k$},xtick={-2,-1},xticklabels={$-2$,$-1$},ytick={1},
+  x tick label style={font=\scriptsize,above,yshift=1pt},y tick label style={font=\scriptsize},
+  xlabel style={anchor=west},ylabel style={anchor=south},clip=false]
+\addplot[blue,thick,domain=-6.2:0.12]{(x+1)*exp(x)};
+\addplot[gray,dashed,domain=-6.2:1.1]{-0.1353};
+\node[font=\scriptsize,anchor=west] at (axis cs:1.1,-0.1353) {$k=-\ee^{-2}$};
+\addplot[gray,densely dotted,domain=-6.2:1.1]{-0.07};
+\node[font=\scriptsize,anchor=east] at (axis cs:-6.2,-0.07) {$-\ee^{-2}<k<0$};
+\addplot[gray,densely dotted,domain=-6.2:1.1]{0.6};
+\node[font=\scriptsize,anchor=east] at (axis cs:-6.2,0.6) {$k>0$};
+\addplot[only marks,mark=*,mark size=1.4pt] coordinates {(-2,-0.1353) (0,1)};
+\end{axis}
+\end{tikzpicture}\\
+{\small $k=(p+1)\ee^{p}$. A horizontal line at height $k$ meets it once if $k>0$, twice if $-\ee^{-2}<k<0$, once if $k=-\ee^{-2}$,
+never if $k<-\ee^{-2}$.}
+\end{center}
+
+\begin{marktable}
+$\f'=pA\ee^{pt}$, $\f(t-1)=A\ee^{pt}\ee^{-p}$; substituting and dividing by $A\ee^{pt}\ne0$: \ $p+1-k\ee^{-p}=0$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Number of real roots: sketch $y=p+1$ and $y=k\ee^{-p}$}
+$k>0$: the line increases from $-\infty$ to $\infty$, the curve is positive and decreasing, so they cross exactly once, at some $p>-1$.
+& \mk{B}{1}\mk{E}{1}\mk{A}{1} & \\
+$k<0$: the curve is negative, increasing and concave, so meets the line only where $p<-1$; there may be 0, 1 (touching) or 2 crossings.
+& \mk{B}{1}\mk{E}{1} & \\
+Tangency: $p+1=k\ee^{-p}$ and $1=-k\ee^{-p}$, so $p+1=-1$: \ $p=-2$, $k=-\ee^{-2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So: one root for $k>0$; two for $-\ee^{-2}<k<0$; one (double) for $k=-\ee^{-2}$; none for $k<-\ee^{-2}$.
+& \mk{A}{1} & \\
+Solutions of this form exist iff $k\ge-\ee^{-2}$ (and $k\ne0$).
+& \mk{A}{1} & \\
+\mpart{Solutions that tend to zero}
+$A\ee^{pt}\to0$ as $t\to\infty$ iff $p<0$ ($p=0$ gives a constant).
+& \mk{M}{1}\mk{E}{1} & \\
+$k>0$: the root is negative iff, at $p=0$, the line ($1$) is above the curve ($k$), i.e.\ iff $k<1$.
+& \mk{M}{1}\mk{A}{1} & Equivalently $k=(p+1)\ee^p$ is increasing for $p>-2$ with value $1$ at $p=0$. \\
+$k<0$: every root has $p<-1<0$.
+& \mk{E}{1} & \\
+Answer: $-\ee^{-2}\le k<0$ \ or \ $0<k<1$.
+& \mk{A}{1}\mk{A}{1} & One A1 for each interval, endpoint $-\ee^{-2}$ included. \\
+$k=1$ gives $p=0$: a constant solution, which does not tend to $0$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Working with $k=(p+1)\ee^{p}$, $\frac{\dd k}{\dd p}=(p+2)\ee^{p}$, minimum $-\ee^{-2}$ at $p=-2$, $k\to0^-$ as $p\to-\infty$, is
+an equally good route to the root count and earns the same marks.
+\item For $k$ in $[-\ee^{-2},0)$ both solutions decay, so ``such solutions tend to zero'' holds whichever root is taken.
+\end{examnotes}
+\verified{the substitution; $h(p)=(p+1)\ee^{p}$ and its minimum; root counts at sample $k$; every root negative for
+$-\ee^{-2}<k<1$, $k\ne0$, and non-negative for $k\ge1$ (\texttt{verify\_1990\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Integral identities for the van der Pol equation}
+\provenance{self}{Written for this project.}
+\qsummary{With $x(t)=\int_0^ty(u)\,\dd u$, show $\int_0^1xy\,\dd t=\frac12x(1)^2$. If $y''+(y^2-1)y'+y=0$ with $y(0)=y(1)$
+and $y'(0)=y'(1)$, prove $x(1)=0$, $\int_0^1y^2\,\dd t=\frac13\int_0^1y^4\,\dd t$ and $\int_0^1y'^2\,\dd t=\int_0^1y^2\,\dd t$.}
+
+\begin{marktable}
+$\int_0^1xy\,\dd t=\int_0^1xx'\,\dd t=\bigl[\tfrac12x^2\bigr]_0^1=\tfrac12x(1)^2$, because $x(0)=0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for $x(0)=0$. \\
+\mpart{$x(1)=0$}
+Integrate $(*)$ over $[0,1]$: \ $\int y''=[y']_0^1=0$ by periodicity.
+& \mk{M}{1}\mk{A}{1} & \\
+$(y^2-1)y'=\frac{\dd}{\dd t}\bigl(\frac13y^3-y\bigr)$, so $\int(y^2-1)y'=\bigl[\frac13y^3-y\bigr]_0^1=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Hence $\int_0^1y\,\dd t=0$, i.e.\ $x(1)=0$.
+& \mk{A}{1} & AG. \\
+\mpart{$\int y^2=\frac13\int y^4$: multiply $(*)$ by $x$ and integrate}
+$\int_0^1xy''=[xy']_0^1-\int_0^1x'y'=x(1)y'(1)-\int yy'=0-\bigl[\frac12y^2\bigr]_0^1=0$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\int_0^1x(y^2-1)y'=\bigl[x(\frac13y^3-y)\bigr]_0^1-\int_0^1y(\frac13y^3-y)=-\frac13\int y^4+\int y^2$
+& \mk{M}{1}\mk{A}{1} & \\
+\quad (boundary term zero because $x(0)=x(1)=0$).
+& \mk{E}{1} & \\
+$\int_0^1xy=\frac12x(1)^2=0$.
+& \mk{B}{1} & \\
+Adding: $\int y^2-\frac13\int y^4=0$.
+& \mk{A}{1} & AG. \\
+\mpart{$\int y'^2=\int y^2$: multiply $(*)$ by $y$ and integrate}
+$\int yy''=[yy']_0^1-\int y'^2=-\int y'^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\int(y^3-y)y'=\bigl[\frac14y^4-\frac12y^2\bigr]_0^1=0$.
+& \mk{A}{1} & \\
+So $-\int y'^2+0+\int y^2=0$.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item All boundary terms vanish only because $y$, $y'$ take equal values at $0$ and $1$ and $x(0)=x(1)=0$; each must be
+justified for the corresponding mark.
+\item Not required, but worth knowing: the equation is autonomous, so the conditions make $y$ periodic with period $1$. Its
+only periodic solutions are $y\equiv0$ and the limit cycle, whose period is about $6.66$; so the only solution meeting the
+conditions is $y\equiv0$ and the identities, though correctly proved, are empty. They hold non-trivially over one period
+of the limit cycle, which is how they were checked.
+\end{examnotes}
+\verified{on the limit cycle (period $6.6633$): $\int y=0$, $\int y^2=\frac13\int y^4$, $\int y'^2=\int y^2$, $\int xy=\frac12x(T)^2$
+to relative accuracy $10^{-6}$ (\texttt{verify\_1990\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A parabola inside a cardioid}
+\provenance{self}{Written for this project.}
+\qsummary{Sketch to show that the parabola $r(1+\cos\theta)=1$ divides the interior of the cardioid $r=4(1+\cos\theta)$ into
+two parts, and show that the part containing the point $r=1$, $\theta=0$ has perimeter $18\sqrt3+\ln(2+\sqrt3)$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=9cm,axis lines=middle,axis equal image,xmin=-2.6,xmax=9,ymin=-5.8,ymax=5.8,
+  xlabel={$x$},ylabel={$y$},xtick=\empty,ytick=\empty,samples=240,clip=false]
+\addplot[fill=blue!12,draw=none,domain=-2.0944:2.0944,variable=t] ({4*(1+cos(deg(t)))*cos(deg(t))},{4*(1+cos(deg(t)))*sin(deg(t))}) -- cycle;
+\addplot[fill=white,draw=none,domain=-1.732:1.732,variable=t] ({(1-t^2)/2},{t}) -- cycle;
+\addplot[blue,thick,domain=0:6.2832,variable=t] ({4*(1+cos(deg(t)))*cos(deg(t))},{4*(1+cos(deg(t)))*sin(deg(t))});
+\addplot[red,thick,domain=-3.3:3.3,variable=t] ({(1-t^2)/2},{t});
+\addplot[only marks,mark=*,mark size=1.4pt] coordinates {(-1,1.732) (-1,-1.732)};
+\node[font=\scriptsize,anchor=south east] at (axis cs:-1,1.732) {$(-1,\sqrt3)$};
+\node[font=\scriptsize,anchor=north east] at (axis cs:-1,-1.732) {$(-1,-\sqrt3)$};
+\node[font=\scriptsize,anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\node[font=\scriptsize,anchor=north west] at (axis cs:8,0) {$8$};
+\end{axis}
+\end{tikzpicture}\\
+{\small Blue: the cardioid (cusp at $O$). Red: the parabola $y^2=1-2x$ (vertex $(\frac12,0)$). Shaded: the part containing $(1,0)$.}
+\end{center}
+
+\begin{marktable}
+$r+r\cos\theta=1$, i.e.\ $\sqrt{x^2+y^2}=1-x$: \ $y^2=1-2x$, a parabola with focus $O$, vertex $(\frac12,0)$, opening to the left.
+& \mk{M}{1}\mk{A}{1} & \\
+Cardioid: cusp at $O$, $r=8$ at $\theta=0$, through $(0,\pm4)$; symmetric in the initial line.
+& \mk{B}{1} & \\
+Sketch of both, the parabola crossing the cardioid twice.
+& \mk{B}{1} & \\
+Intersections: $\dfrac1{1+\cos\theta}=4(1+\cos\theta)$, so $(1+\cos\theta)^2=\frac14$.
+& \mk{M}{1} & \\
+$1+\cos\theta\ge0$ excludes $-\frac12$, so $\cos\theta=-\frac12$: only two points, $\theta=\pm\frac{2\pi}3$, $r=2$, i.e.\ $(-1,\pm\sqrt3)$.
+& \mk{A}{1}\mk{E}{1}\mk{A}{1} & E1: exactly two crossings, so exactly two parts. \\
+The part containing $(1,0)$ lies outside the parabola; its boundary is the cardioid for $|\theta|\le\frac{2\pi}3$ and the parabola between $(-1,\pm\sqrt3)$.
+& \mk{B}{1} & \\
+\mpart{Cardioid arc}
+$\left(\frac{\dd s}{\dd\theta}\right)^2=r^2+\left(\frac{\dd r}{\dd\theta}\right)^2=16\bigl[(1+\cos\theta)^2+\sin^2\theta\bigr]$
+& \mk{M}{1} & \\
+$=32(1+\cos\theta)=64\cos^2\frac\theta2$.
+& \mk{A}{1} & \\
+Length $=\displaystyle\int_{-2\pi/3}^{2\pi/3}8\cos\tfrac\theta2\,\dd\theta=32\sin\tfrac\pi3=16\sqrt3$.
+& \mk{M}{1}\mk{A}{1} & $\cos\frac\theta2>0$ on the range. \\
+\mpart{Parabola arc}
+$x=\frac12(1-y^2)$, $\frac{\dd x}{\dd y}=-y$: length $=\displaystyle\int_{-\sqrt3}^{\sqrt3}\sqrt{1+y^2}\,\dd y$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\int\sqrt{1+y^2}\,\dd y=\frac12\bigl(y\sqrt{1+y^2}+\arsinh y\bigr)$ (by $y=\sinh u$).
+& \mk{M}{1}\mk{A}{1} & \\
+Value $2\bigl(\frac12\cdot\sqrt3\cdot2+\frac12\arsinh\sqrt3\bigr)=2\sqrt3+\arsinh\sqrt3$, and $\arsinh\sqrt3=\ln(\sqrt3+2)$.
+& \mk{A}{1}\mk{B}{1} & \\
+Total: $16\sqrt3+2\sqrt3+\ln(2+\sqrt3)=18\sqrt3+\ln(2+\sqrt3)$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The whole cardioid has length $32$, so the other part (containing the cusp) has perimeter
+$32-16\sqrt3+2\sqrt3+\ln(2+\sqrt3)=32-14\sqrt3+\ln(2+\sqrt3)$. A candidate who finds this instead loses the final A1 only.
+\end{examnotes}
+\verified{the intersection points; both arc lengths by numerical quadrature; the total; the cardioid's leftmost point
+$x=-1$ (\texttt{verify\_1990\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Matrices whose product is zero}
+\provenance{self}{Written for this project.}
+\qsummary{If $\vect{AB}=\vect0$ show that $\det\vect A=0$ or $\det\vect B=0$; say what $\vect A$ is if $\det\vect B\ne0$; show by
+example that $\det\vect A=\det\vect B=0$ does not force $\vect{AB}=\vect0$. Factorise $\vect M^3+2\vect M^2-5\vect M-6\vect I$
+as $(\vect M+p\vect I)(\vect M+q\vect I)(\vect M+r\vect I)$, and find all upper triangular
+$\vect M=\begin{pmatrix}a&c\\0&b\end{pmatrix}$ with $\vect M^3+2\vect M^2-5\vect M-6\vect I=\vect0$.}
+
+\begin{marktable}
+$\det\vect A\det\vect B=\det(\vect{AB})=\det\vect0=0$, so at least one determinant is zero.
+& \mk{M}{1}\mk{A}{1} & \\
+If $\det\vect B\ne0$: $\vect A=\vect A\vect B\vect B^{-1}=\vect0\vect B^{-1}=\vect0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Example: $\vect A=\vect B=\begin{pmatrix}1&0\\0&0\end{pmatrix}$: both singular, but $\vect{AB}=\vect A\ne\vect0$.
+& \mk{B}{1}\mk{B}{1} & B1 singular; B1 product shown non-zero. \\
+\mpart{Factorising}
+$x^3+2x^2-5x-6=(x+1)(x-2)(x+3)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Powers of $\vect M$ commute with each other and with $\vect I$, so the factorisation holds with $x=\vect M$.
+& \mk{E}{1} & \\
+$\{p,q,r\}=\{1,-2,3\}$ (any order).
+& \mk{A}{1} & \\
+\mpart{Upper triangular solutions}
+$\vect M^k=\begin{pmatrix}a^k&c\,s_k\\0&b^k\end{pmatrix}$ with $s_k=\dfrac{a^k-b^k}{a-b}$ ($s_k=ka^{k-1}$ if $a=b$).
+& \mk{M}{1} & Or multiply out the factors directly. \\
+With $P(x)=x^3+2x^2-5x-6$, the diagonal of $P(\vect M)$ is $P(a)$, $P(b)$: so $a,b\in\{-1,2,-3\}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Top-right entry: $c\,\dfrac{P(a)-P(b)}{a-b}$ if $a\ne b$, which is $0$ automatically, whatever $c$ is.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: so $c$ is arbitrary. \\
+If $a=b$ it is $c\,P'(a)$, and $P'(a)=3a^2+4a-5$ equals $2,15,10$ at $a=-1,2,-3$ (simple roots), so $c=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Solutions: $-\vect I$, $2\vect I$, $-3\vect I$; and $\begin{pmatrix}a&c\\0&b\end{pmatrix}$ with $a\ne b$ both in $\{-1,2,-3\}$ and $c$ arbitrary (six families).
+& \mk{A}{1}\mk{A}{1} & A1 scalar cases; A1 the six families with $c$ free. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Hence'' route: e.g.\ for $a=-1$, $b=2$, $(\vect M+\vect I)(\vect M-2\vect I)=\begin{pmatrix}0&c\\0&3\end{pmatrix}
+\begin{pmatrix}-3&c\\0&0\end{pmatrix}=\vect0$ already; for $a=b=-1$ the product is $\begin{pmatrix}0&-6c\\0&0\end{pmatrix}$, forcing $c=0$.
+Equivalent marks.
+\item A candidate who argues ``one factor must be $\vect0$'' (false for matrices: see the first part) loses the method marks for
+the last part.
+\end{examnotes}
+\verified{the counterexample; the factorisation; sympy's complete solution of the three polynomial equations in $a,b,c$
+(nine solution sets: $c=0$ when $a=b$, $c$ free otherwise) (\texttt{verify\_1990\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A particle in a groove of a rotating disc}
+\provenance{self}{Written for this project.}
+\qsummary{A disc (moment of inertia $mk^2$) turns freely in a horizontal plane; a particle of mass $m$ slides in a smooth
+diametral groove. Initially the disc's angular speed is $\Omega$ and the particle is at distance $a$ moving inwards at $V$,
+with $k^2V^2=\Omega^2a^2(k^2+a^2)$. Show the given formulas for $\omega$ and $\dot r$; deduce $k\frac{\dd r}{\dd\theta}=-r\sqrt{k^2+r^2}$;
+use $u=1/r$ to show $r\sinh(\theta+\alpha)=k$ with $\sinh\alpha=k/a$; hence show the particle never reaches the axis.}
+
+\begin{marktable}
+No external torque about the axis (the axis is free; the groove force is internal), so angular momentum is conserved.
+& \mk{E}{1} & \\
+$(mk^2+mr^2)\omega=(mk^2+ma^2)\Omega$, so $\omega=\dfrac{\Omega(k^2+a^2)}{k^2+r^2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+Smooth groove, horizontal plane: kinetic energy is conserved.
+& \mk{E}{1} & \\
+$k^2\omega^2+\dot r^2+r^2\omega^2=k^2\Omega^2+V^2+a^2\Omega^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$V^2=\Omega^2a^2(k^2+a^2)/k^2$, so the right side is $\Omega^2(k^2+a^2)^2/k^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dot r^2=\dfrac{\Omega^2(k^2+a^2)^2}{k^2}-\dfrac{\Omega^2(k^2+a^2)^2}{k^2+r^2}=\dfrac{\Omega^2(k^2+a^2)^2r^2}{k^2(k^2+r^2)}$.
+& \mk{A}{1} & \\
+Moving inwards, $\dot r<0$: \ $\dot r=-\dfrac{\Omega r(k^2+a^2)}{k\sqrt{k^2+r^2}}$.
+& \mk{A}{1} & AG. \\
+$\dfrac{\dd r}{\dd\theta}=\dfrac{\dot r}{\omega}$, giving $k\dfrac{\dd r}{\dd\theta}=-r\sqrt{k^2+r^2}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$u=1/r$: $\dfrac{\dd r}{\dd\theta}=-\dfrac1{u^2}\dfrac{\dd u}{\dd\theta}$, so $k\dfrac{\dd u}{\dd\theta}=\sqrt{1+k^2u^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\arsinh(ku)=\theta+\alpha$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $\theta=0$, $u=1/a$: $\sinh\alpha=k/a$.
+& \mk{A}{1} & \\
+$k/r=\sinh(\theta+\alpha)$, i.e.\ $r\sinh(\theta+\alpha)=k$.
+& \mk{A}{1} & AG. \\
+$r=k/\sinh(\theta+\alpha)>0$ for every finite $\theta$, and $\theta$ is finite at every finite time because
+$\omega\le\Omega(k^2+a^2)/k^2$; so $r$ never reaches $0$.
+& \mk{E}{1} & Both points needed. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The given relation between $V$ and $\Omega$ is exactly the critical one: with $V$ slightly larger the particle passes
+through the axis, slightly smaller and it stops and moves out again. Candidates need not notice this.
+\item Since $\dot r<0$ for every $r>0$, the particle never turns back, so the formulas (derived ``while moving towards the axis'')
+hold for all later time.
+\end{examnotes}
+\verified{the energy equation and $\dot r^2$; $r=k/\sinh(\theta+\alpha)$ solves the $\theta$-equation; direct numerical integration
+of the equations of motion agrees with it to $10^{-6}$; 1\% more speed crosses the axis, 1\% less turns back
+(\texttt{verify\_1990\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Bouncing down a staircase}
+\provenance{self}{Written for this project.}
+\qsummary{A particle leaves the top of a staircase of smooth stairs (height $h$) horizontally at speed $U$ and bounces once on
+each stair, coefficient of restitution $e<1$. Show $d_n=U\sqrt{2h/g}\,(e\alpha_n+\alpha_{n+1})$ with
+$\alpha_n=\sqrt{(1-e^{2n})/(1-e^2)}$, and that for very many stairs $U=\sqrt{L^2g/(2h)}\sqrt{(1-e)/(1+e)}$, where $L$ is the
+tread length.}
+
+\begin{marktable}
+Smooth stairs give only vertical impulses, so the horizontal velocity stays $U$.
+& \mk{B}{1} & \\
+The first fall is $h$ from rest vertically: speed $v_1=\sqrt{2gh}$ at the first bounce (consistent with $\alpha_1=1$).
+& \mk{B}{1} & \\
+After the $n$th bounce the upward speed is $ev_n$; the particle then ends $h$ lower, so by energy $v_{n+1}^2=e^2v_n^2+2gh$.
+& \mk{M}{1}\mk{A}{1} & \\
+Iterating: $v_n^2=2gh(1+e^2+\dots+e^{2(n-1)})$
+& \mk{M}{1}\mk{A}{1} & Or induction. \\
+$=2gh\dfrac{1-e^{2n}}{1-e^2}$, so $v_n=\sqrt{2gh}\,\alpha_n$.
+& \mk{A}{1}\mk{A}{1} & \\
+Between bounces $n$ and $n+1$ the vertical velocity changes uniformly from $+ev_n$ to $-v_{n+1}$, taking $t_n=(ev_n+v_{n+1})/g$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+$d_n=Ut_n=U\dfrac{\sqrt{2gh}}g(e\alpha_n+\alpha_{n+1})=U\sqrt{\dfrac{2h}g}\,(e\alpha_n+\alpha_{n+1})$.
+& \mk{A}{1} & AG. \\
+Check: the horizontal distance before the first bounce is $U\sqrt{2h/g}$, the same formula with $\alpha_0=0$.
+& \mk{B}{1} & \\
+\mpart{Very many stairs}
+$e<1$, so $e^{2n}\to0$ and $\alpha_n\to(1-e^2)^{-1/2}$.
+& \mk{M}{1}\mk{E}{1}\mk{A}{1} & \\
+$d_n\to U\sqrt{\dfrac{2h}g}\,\dfrac{1+e}{\sqrt{1-e^2}}=U\sqrt{\dfrac{2h}g}\sqrt{\dfrac{1+e}{1-e}}$.
+& \mk{A}{1} & \\
+Bouncing once on every stair, the $n$th bounce lands on the $n$th tread, so the mean step $\frac1n\sum d_k\to L$; as $d_n$ converges, its limit must be $L$.
+& \mk{M}{1}\mk{E}{1} & \\
+$U\sqrt{2h/g}\sqrt{(1+e)/(1-e)}=L$ gives $U=\sqrt{\dfrac{L^2g}{2h}}\sqrt{\dfrac{1-e}{1+e}}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``$d_n=L$ for large $n$'' with a brief reason earns the M1 E1; the result is a limit, so for a finite staircase it holds only
+approximately (the early steps $d_n$ are shorter than $L$).
+\end{examnotes}
+\verified{a step-by-step simulation of the bounces reproduces $v_n$ and $d_n$ for three values of $e$; the limit of
+$e\alpha_n+\alpha_{n+1}$; with the stated $U$ the mean step over 4000 bounces is $L$ (\texttt{verify\_1990\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{A non-uniform rod hung over a peg}
+\provenance{self}{Written for this project.}
+\qsummary{A rod $PQ$ of length $2a$ with centre of gravity $a+d$ from $P$ hangs, not vertically, from a smooth peg $O$ by a
+light string of length $2b$ over the peg, tied to $P$ and $Q$. Find $OP$ and $OQ$; by considering angle $POQ$ show $d<a^2/b$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\coordinate (O) at (0,0);
+\coordinate (P) at (-1.217,-1.524);
+\coordinate (Q) at (0.655,-0.820);
+\coordinate (G) at (0,-1.067);
+\draw[thick] (P)--(Q);
+\draw (O)--(P) (O)--(Q);
+\draw[dashed] (O)--(G);
+\fill (O) circle (1.4pt) node[above] {$O$};
+\fill (G) circle (1.2pt);
+\node[below left] at (P) {$P$}; \node[right] at (Q) {$Q$}; \node[below right] at (G) {$G$};
+\draw[-{Stealth}] (G)--++(0,-0.5) node[below] {\scriptsize $W$};
+\end{tikzpicture}\\
+{\small Drawn to scale for $a=1$, $b=1.5$, $d=0.3$: $G$ is vertically below $O$ and $OG$ bisects angle $POQ$.}
+\end{center}
+
+\begin{marktable}
+Light string over a smooth peg: the tension $T$ is the same in both parts.
+& \mk{B}{1}\mk{E}{1} & \\
+Three forces on the rod (tensions along $PO$, $QO$, weight at $G$) are concurrent, and the tensions meet at $O$: so $G$ is vertically below $O$.
+& \mk{M}{1}\mk{E}{1} & \\
+Equal tensions have resultant along the bisector of angle $POQ$, which must be vertical: $OG$ bisects angle $POQ$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+Angle bisector theorem: $\dfrac{OP}{OQ}=\dfrac{PG}{GQ}=\dfrac{a+d}{a-d}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$OP+OQ=2b$.
+& \mk{B}{1} & \\
+$OP=\dfrac{b(a+d)}a$, \quad $OQ=\dfrac{b(a-d)}a$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{The inequality}
+Cosine rule in triangle $POQ$: $4a^2=OP^2+OQ^2-2\,OP\cdot OQ\cos P\hat OQ$.
+& \mk{M}{1}\mk{A}{1} & \\
+The rod is not vertical, so $P\hat OQ>0$ and $\cos P\hat OQ<1$.
+& \mk{E}{1} & \\
+Hence $4a^2>OP^2+OQ^2-2\,OP\cdot OQ=(OP-OQ)^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$OP-OQ=\dfrac{2bd}a$, so $\dfrac{4b^2d^2}{a^2}<4a^2$.
+& \mk{A}{1} & \\
+So $d<\dfrac{a^2}b$ (taking $d\ge0$, i.e.\ $G$ on the $Q$ side of the middle).
+& \mk{A}{1} & AG. \\
+Also $P\hat OQ<\pi$ needs $OP+OQ>PQ$, i.e.\ $b>a$, which a string over the peg must satisfy anyway.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Taking moments about $G$, or resolving, instead of the concurrency argument is fine.
+\item If $d<0$ the same argument gives $|d|<a^2/b$.
+\item Not required: this equilibrium is \emph{unstable}. Moving the string over the peg changes $OG$, and the equilibrium is
+where $OG$ is least, so $G$ is higher than in either vertical position (depth $b\pm d$).
+\end{examnotes}
+\verified{for four sets of $(a,b,d)$: with $OP=b(a+d)/a$, $OG$ bisects angle $POQ$ and $|OG|$ is stationary (a minimum) as the
+string slides (\texttt{verify\_1990\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Elastic marbles in a trough}
+\provenance{self}{Written for this project.}
+\qsummary{A row of touching marbles $A_1,\dots,A_n$ (mass $m$, $n\ge3$) and $A_{n+1}$ (mass $\lambda m$) is hit by $A_0$ (mass $m$,
+speed $u$); kinetic energy is conserved. (i) Only $A_n,A_{n+1}$ moving afterwards: possible iff $\lambda<1$. (ii) For $\lambda>1$,
+only $A_{n-1},A_n,A_{n+1}$ moving is impossible. (iii) For $\lambda>1$, find a motion with only two marbles moving.}
+
+\begin{marktable}
+\mpart{(i)}
+Momentum: $v_n+\lambda v_{n+1}=u$; energy: $v_n^2+\lambda v_{n+1}^2=u^2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Eliminating: $(u-\lambda v_{n+1})^2+\lambda v_{n+1}^2=u^2$, so $v_{n+1}=0$ or $v_{n+1}=\dfrac{2u}{1+\lambda}$, $v_n=\dfrac{(1-\lambda)u}{1+\lambda}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$v_{n+1}=0$, $v_n=u$ is impossible: $A_n$ would move into $A_{n+1}$.
+& \mk{E}{1} & \\
+For $\lambda<1$: $v_n>0$ and $v_{n+1}-v_n=u>0$, so $A_n$ moves away from the resting $A_{n-1}$ and $A_{n+1}$ draws ahead: possible.
+& \mk{E}{1} & \\
+For $\lambda>1$: $v_n<0$, so $A_n$ would move back into $A_{n-1}$, which is at rest: impossible.
+& \mk{E}{1} & \\
+\mpart{(ii)}
+Let $A_{n-1},A_n,A_{n+1}$ have velocities $x,y,z$: \ $x+y+\lambda z=u$, \ $x^2+y^2+\lambda z^2=u^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+No marble can pass through another, and $A_{n-2}$ is at rest behind: $0\le x\le y\le z$.
+& \mk{E}{1} & \\
+Then $u^2=(x+y+\lambda z)^2\ge x^2+y^2+\lambda^2z^2>x^2+y^2+\lambda z^2$ (cross terms $\ge0$; $z>0$, $\lambda>1$).
+& \mk{M}{1}\mk{A}{1} & $z=0$ forces $x=y=0$, $u=0$. \\
+This contradicts energy conservation: no such motion.
+& \mk{E}{1} & \\
+\mpart{(iii)}
+Only $A_0$ can move backwards (all others have a marble at rest behind them), and the front moving marble must be $A_{n+1}$; by the argument of (ii) some velocity must be negative. Try $A_0$ and $A_{n+1}$.
+& \mk{E}{1} & \\
+$w+\lambda z=u$, $w^2+\lambda z^2=u^2$:
+& \mk{M}{1} & \\
+$z=\dfrac{2u}{1+\lambda}$, \ $w=\dfrac{(1-\lambda)u}{1+\lambda}<0$: $A_0$ rebounds with speed $\dfrac{(\lambda-1)u}{\lambda+1}$.
+& \mk{A}{1}\mk{A}{1} & \\
+Consistent: $A_0$ moves away backwards, $A_{n+1}$ moves away forwards, $A_1,\dots,A_n$ stay at rest.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (iii) this is the only two-marble motion; candidates need only find one. The question asks which outcomes are
+\emph{consistent} with the conservation laws, which alone do not decide what happens in simultaneous contacts.
+\end{examnotes}
+\verified{the two solutions in (i) (sympy); for 200 values of $\lambda\in(1,10]$ a grid search finds no $0\le x\le y\le z$ satisfying
+both laws; momentum and energy in (iii) (\texttt{verify\_1990\_S2.py}, Q14).}
+
+%% =====================================================================
+\question{15}{Shots at a circular target}
+\provenance{self}{Written for this project.}
+\qsummary{Each shot lands within distance $t$ of the centre with probability $t^2$ ($0\le t\le1$). With $n$ independent shots,
+$Y$ is the radius of the smallest circle centred at $O$ containing them all: show $Y$ has pdf $2ny^{2n-1}$ and find the
+expected area. If the furthest shot is discarded, show the expected area of the corresponding circle is $\frac{n-1}{n+1}\pi$.}
+
+\begin{marktable}
+The smallest such circle has radius equal to the largest of the $n$ distances.
+& \mk{B}{1} & \\
+$\Prob(Y\le y)=\Prob(\text{all }n\text{ within }y)=(y^2)^n$ by independence.
+& \mk{M}{1}\mk{A}{1} & \\
+pdf $\dfrac{\dd}{\dd y}y^{2n}=2ny^{2n-1}$, $0\le y\le1$.
+& \mk{A}{1} & AG. \\
+$\E(\pi Y^2)=\displaystyle\int_0^1\pi y^2\cdot2ny^{2n-1}\,\dd y$
+& \mk{M}{1} & \\
+$=\dfrac{2n\pi}{2n+2}=\dfrac{n\pi}{n+1}$.
+& \mk{A}{1}\mk{A}{1} & \\
+Check $n=1$: $\frac\pi2$, the mean of $\pi R^2$ with $R^2$ uniform on $[0,1]$.
+& \mk{B}{1} & \\
+\mpart{Discarding the furthest shot}
+The new radius $Z$ is the second largest distance.
+& \mk{B}{1} & \\
+$Z\le z$ iff at most one shot lies beyond $z$; the cases ``none'' and ``exactly one (any of $n$)'' are exclusive:
+& \mk{M}{1}\mk{E}{1} & \\
+$\Prob(Z\le z)=z^{2n}+n(1-z^2)z^{2n-2}$.
+& \mk{A}{1}\mk{A}{1} & \\
+pdf $=2nz^{2n-1}+n\bigl[(2n-2)z^{2n-3}-2nz^{2n-1}\bigr]$
+& \mk{M}{1}\mk{A}{1} & \\
+$=2n(n-1)z^{2n-3}(1-z^2)$.
+& \mk{A}{1} & \\
+$\E(\pi Z^2)=2\pi n(n-1)\displaystyle\int_0^1(z^{2n-1}-z^{2n+1})\,\dd z=2\pi n(n-1)\Bigl(\frac1{2n}-\frac1{2n+2}\Bigr)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{(n-1)\pi}{n+1}$.
+& \mk{A}{1} & AG. \\
+Check $n=2$: $\frac\pi3$, the mean of the smaller of two uniform $R^2$ values.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Slick alternative: $W=R^2$ is uniform on $[0,1]$ and the area is $\pi W$; the $k$th smallest of $n$ uniforms has mean
+$\frac k{n+1}$, giving $\frac{n}{n+1}\pi$ and $\frac{n-1}{n+1}\pi$ at once. Full marks if the order-statistic mean is justified.
+\end{examnotes}
+\verified{the pdf and both expectations symbolically (second for $n=2,\dots,11$); simulation with $n=6$ (200\,000 trials)
+(\texttt{verify\_1990\_S2.py}, Q15).}
+
+%% =====================================================================
+\question{16}{Ties, trousers and a photograph}
+\provenance{self}{Written for this project.}
+\qsummary{Each day one of three pairs of trousers is chosen at random. With brown or grey a tie is chosen at random, but never
+the cravat with brown or the polka-dot tie with grey. With jeans on the six weekdays, half the time no tie is worn,
+otherwise a random one of the four ties; on Sundays with jeans a random tie is always worn. A photograph (equally likely
+from any day) shows the black tie: show $\Prob(\text{Sunday})=\frac{11}{68}$. Then, given that jeans are always worn on Mondays,
+find $\Prob(\text{Sunday})$.}
+
+\begin{marktable}
+Each day has prior probability $\frac17$.
+& \mk{B}{1} & \\
+$\Prob(\text{black}\mid\text{brown})=\frac13$ (three allowed ties), $\Prob(\text{black}\mid\text{grey})=\frac13$.
+& \mk{B}{1}\mk{B}{1} & \\
+Weekday jeans: $\frac12\cdot\frac14=\frac18$; Sunday jeans: $\frac14$.
+& \mk{B}{1} & \\
+Clear tree or table of the cases.
+& \mk{B}{1} & \\
+Weekday: $\frac13\bigl(\frac13+\frac13+\frac18\bigr)=\frac{19}{72}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Sunday: $\frac13\bigl(\frac13+\frac13+\frac14\bigr)=\frac{11}{36}=\frac{22}{72}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Bayes: $\Prob(\text{Sun}\mid\text{black})=\dfrac{\frac17\cdot\frac{22}{72}}{\frac67\cdot\frac{19}{72}+\frac17\cdot\frac{22}{72}}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{22}{114+22}=\dfrac{22}{136}=\dfrac{11}{68}$.
+& \mk{A}{1} & AG. \\
+\mpart{Jeans every Monday}
+Monday: $\Prob(\text{black})=\frac18=\frac9{72}$.
+& \mk{B}{1}\mk{M}{1} & \\
+Tuesday to Saturday unchanged: $\frac{19}{72}$ each; Sunday $\frac{22}{72}$.
+& \mk{A}{1} & \\
+$\Prob(\text{Sun}\mid\text{black})=\dfrac{22}{9+5\cdot19+22}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{22}{126}=\dfrac{11}{63}$.
+& \mk{A}{1}\mk{A}{1} & \\
+It rises (from $0.162$ to $0.175$) because a black tie is less likely on a Monday than on other weekdays.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The second part assumes that on the other days the trousers are still chosen at random; that is the natural reading of
+``the complete information''. A candidate who instead keeps each pair of trousers at one third of the week overall
+(so jeans are rarer on the other six days) and solves that model correctly should get the method marks and, with a clear
+statement of the assumption, the accuracy marks.
+\end{examnotes}
+\verified{exact rational arithmetic, and a full enumeration of the sample space (day, trousers, tie) for the second part
+(\texttt{verify\_1990\_S2.py}, Q16).}
+
+\end{document}
