@@ -1,0 +1,821 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1989}{III}{https://step.maths.org/sites/default/files/stepdbquestions/89/89-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/89/89-S3.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1989}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/89/89-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1989 has been published, and no 1989 question appears in
+S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, CC BY). Every scheme in this document is
+\textbf{self-generated}: the solutions were worked from first principles and every final answer and key intermediate
+result was checked by computer algebra, numerical integration or simulation (\texttt{1989/verify/verify\_1989\_S3.py},
+80 checks, all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and transcription notes}
+The questions were read from the database's \LaTeX{} source (downloaded in full). That file is a retyped version of the
+1989 paper; the points below are where it is wrong or ambiguous, and the reading this scheme uses.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q1: the curve is printed as $(x-c)^2+y^2=c^2$. It must be $(x-c)^2+y^2=a^2$: the question introduces $a$ with $c>a$
+and never uses it otherwise, and with radius $c$ the circle passes through $O$, so there is no tangent from $O$ in the
+intended sense.
+\item Q4(iii): printed as $4z^2(z-5)^2=(z-4)^2(z+1)$. The ``hence'' structure (put $z=x^2$ in (ii)) needs
+$4z(z-5)^2=(z-4)^2(z+1)$; the scheme uses that reading (3 real roots) and gives the answer for the printed equation
+too (4 real roots), with marks for either.
+\item Q5(ii): the printed $a_2=(-1)^k2(k-1)k(k+2)(2k+1)/15$ is missing a factor $(k+1)$ (for $k=2$ it gives $\frac{16}3$, not
+the true $16$). The correct value, proved below, is $a_2=(-1)^k2(k-1)k(k+1)(k+2)(2k+1)/15$.
+\item Q12: the initial speed $(a+2\sqrt{ab})\Omega$ is read as $\Omega a$ (the speed of $A$) plus $2\sqrt{ab}\,\Omega$ for
+$P$'s motion relative to the rotating plane, i.e.\ $b\dot\phi(0)=2\sqrt{ab}\,\Omega$. This is the only reading for which
+$\dot\phi$ comes out as a function of $\phi$ alone in closed form and the final result holds for every $b>a$. Taken
+literally as $P$'s speed in a fixed frame it would give $\dot\phi(0)=(2\sqrt{a/b}-1)\Omega$, and $P$ would cross $OA$
+whenever $b>16a$. See the question for details.
+\item Q14(i): ``an axis through $C$'' should be ``through $O$'', the centre of the disc.
+\item Q16: ``arrow-headed'' in (iv) is narrow-headed; ``fair-headed'' in (vi) is fair-haired; ``a hazel-haired person'' in
+(viii) is a hazel-eyed person (no hair colour other than fair and dark exists in the model).
+\item Minor typing slips with no effect: Q11 ``unifom'', Q13 ``beging'', ``each of the string has''.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Zone of a sphere; cone and cap & Total area $\pi a(a+c)^2/c$ (cone $\pi a(c^2-a^2)/c$, zone $2\pi a^2(a+c)/c$).\\
+2 & The coal seam & Seam $z=-0.6x+0.45y-95$; $\cos(\text{dip})=\frac45$; outcrop bearing $\tan^{-1}\frac{30}{31}\approx044^\circ$ (or $224^\circ$).\\
+3 & Rotation matrices and an affine group & $\vect X_k=\vect P^k\vect X_0+(\vect I+\cdots+\vect P^{k-1})\vect Q$; $\vect X_i*\vect X_j=\vect X_{i+j}$; cyclic group of order $m$.\\
+4 & Curve sketching and roots & Asymptotes $x=\pm2$, $y=2x$; tangent $y=\frac52x$. (i) 2 roots; (ii) 6; (iii) 3 (printed version: 4).\\
+5 & $\cosh(n\cosh^{-1}x)$ & $a_0=(-1)^k(2k+1)$; $a_1$ as printed; the printed $a_2$ lacks a factor $(k+1)$; $\sum a_r=1$.\\
+6 & Polar equations of a conic & Chord $\frac ar=e\cos\theta+\sec\delta\cos(\theta-\gamma)$; tangent $\delta=0$; $T$ on $\theta=\gamma$; $ST$ meets $LM$ at $r=\frac{a\cos\delta}{1+e\cos\gamma\cos\delta}$.\\
+7 & A shear & $P'=P-kd(\cos\alpha,\sin\alpha)$, $d=x\sin\alpha-y\cos\alpha$; commuting iff $t-p=2q\tan\alpha=-2r\cot\alpha$.\\
+8 & Coupled linear ODEs & $x=(24t^2+12t-3)\ee^{2t}+3\ee^{-2t}$, $y=(12t^2-6t-\frac92)\ee^{2t}+\frac92\ee^{-2t}$.\\
+9 & Three series & $4$; \ $2\ln2$; \ $3\sqrt3-4$.\\
+10 & Sums of fifth powers & Telescoping products; squeeze gives $\int_0^ax^5\,\dd x=\frac16a^6$.\\
+11 & Two colliding spheres & $U=\frac74V$ (string); $\frac{125}{127}U$ (rod).\\
+12 & Rod on a rotating plane & $b\ddot\phi+a\Omega^2\sin\phi=0$; $\dot\phi=2\Omega\sqrt{a/b}\cos\frac\phi2$; $\phi\to\pi$ but never reaches it.\\
+13 & Five elastic strings & $T=2\pi\sqrt{am/(5\lambda)}$; $k=16$.\\
+14 & Pulley system and impulse & $I=\frac35ma^2$; $\ddot x_D=\frac{10g(2M-m)}{20M+17m}$; impulse $\frac{10M(2M-m)gt}{20M+17m}$.\\
+15 & Median of a uniform sample & $\int_{-c}^c(c^2-z^2)^n\dd z=\frac{(n!)^2(2c)^{2n+1}}{(2n+1)!}$; $\E Z=0$; $\Var Z=\frac{c^2}{2n+3}$.\\
+16 & Ruritania & Narrow-headed $\frac3{10}$; $0.7^6=0.118$; $\Prob(X\le50)\approx0.071$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{A zone of a sphere, and a cone with a cap}
+\provenance{self}{Written for this project.}
+\qsummary{Prove that the area of the zone of a sphere between two parallel planes is $2\pi\times$radius$\times$distance
+between the planes. For the circle with centre $(c,0)$ and radius $a$ ($c>a$; see the transcription note), the tangent
+from $O$ touches at $P$, and the axis meets the circle at $Q$, $R$; find the area of the surface swept out when $OP$ and
+the arc $PR$ are rotated about the axis.}
+
+\begin{marktable}
+Take the axis perpendicular to the planes; the sphere is generated by $y=\sqrt{R^2-x^2}$, the planes are $x=x_1$, $x=x_2$.
+& \mk{E}{1} & \\
+Area $=\int_{x_1}^{x_2}2\pi y\,\dfrac{\dd s}{\dd x}\,\dd x$, \ $\dfrac{\dd s}{\dd x}=\sqrt{1+\dfrac{x^2}{y^2}}=\dfrac Ry$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=\int_{x_1}^{x_2}2\pi R\,\dd x=2\pi R(x_2-x_1)$.
+& \mk{A}{1} & AG. \\
+\mpart{The surface}
+The curve is the circle with centre $C=(c,0)$ and radius $a$; $Q=(c-a,0)$, $R=(c+a,0)$.
+& \mk{B}{1} & Reading $a$ for the printed $c$. \\
+$OP\perp CP$, so $OP=\sqrt{c^2-a^2}$ and $\sin\angle POC=\frac ac$.
+& \mk{M}{1}\mk{A}{1} & \\
+$P=\Bigl(\dfrac{c^2-a^2}{c},\ \dfrac{a\sqrt{c^2-a^2}}{c}\Bigr)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$OP$ sweeps a cone of slant height $\sqrt{c^2-a^2}$ and base radius $y_P$: area $\pi y_P\cdot OP=\dfrac{\pi a(c^2-a^2)}{c}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for the cone area $\pi rl$ (or by integration). \\
+The arc $PR$ (the one not through $Q$) sweeps the zone of the sphere of radius $a$ between the planes $x=x_P$ and $x=c+a$.
+& \mk{M}{1}\mk{E}{1} & E1 which arc, and that $x$ increases along it. \\
+Width $c+a-\dfrac{c^2-a^2}{c}=\dfrac{a(a+c)}{c}$, so the zone has area $2\pi a\cdot\dfrac{a(a+c)}{c}$.
+& \mk{A}{1}\mk{A}{1} & \\
+Total $=\dfrac{\pi a}{c}\bigl[(c^2-a^2)+2a(a+c)\bigr]$
+& \mk{M}{1} & \\
+$=\dfrac{\pi a(a+c)(c-a+2a)}{c}=\dfrac{\pi a(a+c)^2}{c}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who uses the printed $(x-c)^2+y^2=c^2$, finds that the tangent from $O$ is the $y$-axis and says the
+question cannot be intended can be credited for spotting it, but must use radius $a$ for the remaining marks.
+\end{examnotes}
+\verified{$2\pi y\,\dd s/\dd x=2\pi R$ at 40 random points; the position of $P$; the total area by numerical integration
+of the cone and the zone (two ways) for three $(a,c)$ pairs (\texttt{verify\_1989\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Locating a coal seam}
+\provenance{self}{Written for this project.}
+\qsummary{On a sloping plane, $B$ is $100$\,m north of $A$ and $C$ is $60$\,m east of $B$, with drops of $5$\,m from $A$ to $B$
+and from $B$ to $C$. A plane seam is struck $95$, $45$ and $76$\,m below $A$, $B$, $C$. Show the seam dips at
+$\cos^{-1}\frac45$, and find the bearing of the line where it reaches the surface.}
+
+\begin{marktable}
+Axes: $x$ east, $y$ north, $z$ up, $A$ at the origin: $B=(0,100,-5)$, $C=(60,100,-10)$.
+& \mk{B}{1}\mk{B}{1} & \\
+Seam points: $A'=(0,0,-95)$, $B'=(0,100,-50)$, $C'=(60,100,-86)$.
+& \mk{B}{1}\mk{B}{1} & B1 for $A'$; B1 for $B'$ and $C'$. \\
+Seam $z=px+qy+r$: $r=-95$; $100q-95=-50$, $q=0.45$; $60p+45-95=-86$, $p=-0.6$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Or a normal $\overrightarrow{A'B'}\times\overrightarrow{A'C'}$. \\
+Normal $(0.6,-0.45,1)$, i.e.\ $(12,-9,20)$, of length $25$.
+& \mk{A}{1} & \\
+The angle between the planes is the angle between their normals: $\cos\phi=\dfrac{20}{25}=\dfrac45$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+Ground: $z=sx+ty$ with $100t=-5$, $60s-5=-10$: $z=-\dfrac{x}{12}-\dfrac{y}{20}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Outcrop where the two meet: $-0.6x+0.45y-95=-\dfrac x{12}-\dfrac y{20}$, i.e.\ $31x-30y+5700=0$.
+& \mk{M}{1}\mk{A}{1} & Equivalently depth of seam $\frac{31}{60}x-\frac12y+95=0$. \\
+Its horizontal direction is $(30,31)$: $30$ east for every $31$ north.
+& \mk{A}{1} & \\
+Bearing $\tan^{-1}\dfrac{30}{31}$ east of north
+& \mk{M}{1} & \\
+$\approx044^\circ$ (the line also runs on $224^\circ$).
+& \mk{A}{1}\mk{A}{1} & A1 $44.1^\circ$; A1 noting both directions or giving $044^\circ$ correctly as a three-figure bearing. \\
+The bearing describes the horizontal projection; the outcrop is a line in the sloping ground surface.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{the seam plane through the three points; $\cos=\frac45$ exactly; the outcrop direction from the cross product
+of the two normals, bearing $44.06^\circ$ (\texttt{verify\_1989\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Rotation matrices and a finite group}
+\provenance{self}{Written for this project.}
+\qsummary{For $\vect M$ the rotation by $2\pi/m$, prove $\vect M^{m-1}+\dots+\vect M+\vect I=\vect O$. For
+$\vect X_{k+1}=\vect P\vect X_k+\vect Q$ suggest and prove $\vect X_k$ in terms of $\vect X_0$. With $\vect X_i*\vect X_j$ =
+$\vect X_i$ with $\vect X_j$ substituted for $\vect X_0$, show that for $\vect P=\vect M$ the $\vect X_k$ form a finite group.}
+
+\begin{marktable}
+$\vect M^k$ is the rotation by $2\pi k/m$ (composition of rotations, or induction), so $\vect M^m=\vect I$.
+& \mk{B}{1}\mk{B}{1} & \\
+$(\vect M-\vect I)(\vect M^{m-1}+\dots+\vect I)=\vect M^m-\vect I=\vect O$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\det(\vect M-\vect I)=(\cos\frac{2\pi}m-1)^2+\sin^2\frac{2\pi}m=2-2\cos\frac{2\pi}m\ne0$ for $m>1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Multiply on the left by $(\vect M-\vect I)^{-1}$: the sum is $\vect O$.
+& \mk{A}{1} & AG. \\
+\mpart{The recurrence}
+$\vect X_k=\vect P^k\vect X_0+\vect S_k\vect Q$, \ $\vect S_k=\vect I+\vect P+\dots+\vect P^{k-1}$ ($\vect S_0=\vect O$).
+& \mk{B}{1} & \\
+True for $k=0$ (or $k=1$: $\vect P\vect X_0+\vect Q$).
+& \mk{B}{1} & \\
+If true for $k$: $\vect X_{k+1}=\vect P^{k+1}\vect X_0+\vect P\vect S_k\vect Q+\vect Q=\vect P^{k+1}\vect X_0+\vect S_{k+1}\vect Q$; so true for all $k$ by induction.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for a properly stated induction. \\
+\mpart{The group}
+$\vect X_i*\vect X_j=\vect P^i\bigl(\vect P^j\vect X_0+\vect S_j\vect Q\bigr)+\vect S_i\vect Q$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\vect P^{i+j}\vect X_0+\vect S_{i+j}\vect Q=\vect X_{i+j}$, since $\vect P^i\vect S_j+\vect S_i=\vect S_{i+j}$.
+& \mk{A}{1} & \\
+With $\vect P=\vect M$: $\vect M^m=\vect I$ and $\vect S_m=\vect O$, so $\vect X_{k+m}=\vect X_k$: the set is $\{\vect X_1,\dots,\vect X_m\}$, finite.
+& \mk{M}{1}\mk{A}{1} & \\
+Closure: $\vect X_i*\vect X_j=\vect X_{i+j}$. Associativity: both bracketings give $\vect X_{i+j+k}$ (substitution is composition of maps).
+& \mk{E}{1} & \\
+Identity: $\vect X_m=\vect X_0$ as an expression, so $\vect X_m*\vect X_j=\vect X_j*\vect X_m=\vect X_j$.
+& \mk{B}{1} & \\
+Inverses: $\vect X_i*\vect X_{m-i}=\vect X_m$. So a (cyclic) group of order $m$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The $\vect X_k$ are best regarded as the maps $\vect X_0\mapsto\vect M^k\vect X_0+\vect S_k\vect Q$, which are distinct for
+$k=1,\dots,m$ because the $\vect M^k$ are. A candidate who treats them as fixed matrices and notes that some may coincide
+(giving a group of order dividing $m$) is also correct.
+\end{examnotes}
+\verified{the sum is $\vect O$ for $m=2,\dots,12$; the formula for $\vect X_k$ on random matrices; $\vect X_i*\vect X_j=\vect X_{i+j}$
+and periodicity for $m=5$ (\texttt{verify\_1989\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{A curve sketch used to count roots}
+\provenance{self}{Written for this project. Part (iii) is marked for two readings.}
+\qsummary{Sketch $y=\dfrac{2x(x^2-5)}{x^2-4}$ with its asymptotes and tangent at the origin; use it to count the real
+roots of (i) $4x^2(x^2-5)=(5x-2)(x^2-4)$, (ii) $4x^2(x^2-5)^2=(x^2-4)^2(x^2+1)$, (iii) an equation in $z$ (see the
+transcription note).}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=L,width=7.3cm,height=6.4cm,axis lines=middle,xmin=-5,xmax=5,ymin=-10,ymax=10,
+  xtick={-2,2},ytick=\empty,restrict y to domain=-60:60,samples=200,clip=true,
+  title={\small with (i): $y=\frac52-\frac1x$},xlabel={$x$},ylabel={$y$}]
+\addplot[blue,thick,domain=-5:-2.02] {2*x*(x^2-5)/(x^2-4)};
+\addplot[blue,thick,domain=-1.98:1.98] {2*x*(x^2-5)/(x^2-4)};
+\addplot[blue,thick,domain=2.02:5] {2*x*(x^2-5)/(x^2-4)};
+\addplot[gray,dashed,domain=-5:5] {2*x};
+\addplot[gray,densely dotted,domain=-1.6:1.6] {2.5*x};
+\draw[gray,dashed] (axis cs:-2,-10)--(axis cs:-2,10); \draw[gray,dashed] (axis cs:2,-10)--(axis cs:2,10);
+\addplot[red,thick,domain=-5:-0.1] {2.5-1/x};
+\addplot[red,thick,domain=0.1:5] {2.5-1/x};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(-2.1426,2.9667) (2.4013,2.0836)};
+\end{axis}
+\begin{axis}[at={(L.east)},anchor=west,xshift=0.7cm,width=7.3cm,height=6.4cm,axis lines=middle,xmin=-5,xmax=5,ymin=-10,ymax=10,
+  xtick={-2,2},ytick=\empty,restrict y to domain=-60:60,samples=200,clip=true,
+  title={\small with (ii): $y^2=x^2+1$},xlabel={$x$},ylabel={$y$}]
+\addplot[blue,thick,domain=-5:-2.02] {2*x*(x^2-5)/(x^2-4)};
+\addplot[blue,thick,domain=-1.98:1.98] {2*x*(x^2-5)/(x^2-4)};
+\addplot[blue,thick,domain=2.02:5] {2*x*(x^2-5)/(x^2-4)};
+\addplot[gray,dashed,domain=-5:5] {2*x};
+\draw[gray,dashed] (axis cs:-2,-10)--(axis cs:-2,10); \draw[gray,dashed] (axis cs:2,-10)--(axis cs:2,10);
+\addplot[ForestGreen,thick,domain=-5:5] {sqrt(x^2+1)};
+\addplot[ForestGreen,thick,domain=-5:5] {-sqrt(x^2+1)};
+\addplot[only marks,mark=*,mark size=1.6pt] coordinates {(0.4314,1.0890) (-0.4314,-1.0890) (2.1551,-2.3758) (-2.1551,2.3758) (2.4838,2.6775) (-2.4838,-2.6775)};
+\end{axis}
+\end{tikzpicture}\\
+{\small Blue: the curve. Dashed: $x=\pm2$ and $y=2x$; dotted: the tangent $y=\frac52x$ at $O$. Dots: the real roots.}
+\end{center}
+
+\begin{marktable}
+Odd function; zeros at $0,\pm\sqrt5$; vertical asymptotes $x=\pm2$.
+& \mk{B}{1}\mk{B}{1} & \\
+$y=2x-\dfrac{2x}{x^2-4}$: oblique asymptote $y=2x$ (curve below it for $x>2$, above for $0<x<2$).
+& \mk{M}{1}\mk{A}{1} & \\
+Near $0$: $y\approx\frac{-10x}{-4}$, so the tangent at $O$ is $y=\frac52x$.
+& \mk{B}{1} & \\
+$y'=2+\dfrac{2(x^2+4)}{(x^2-4)^2}>0$: increasing on each of the three intervals.
+& \mk{M}{1}\mk{A}{1} & \\
+Sketch: middle branch rises from $-\infty$ to $+\infty$ through $O$; outer branches rise from $-\infty$ (just right of $x=\pm2$) or to $+\infty$ (just left), approaching $y=2x$.
+& \mk{B}{1} & \\
+\mpart{(i)}
+$x=0,\pm2$ are not roots, so (i) $\iff 2x\,y=5x-2 \iff y=\frac52-\frac1x$, an increasing hyperbola with asymptotes $x=0$, $y=\frac52$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x>2$ and $x<-2$: one crossing each ($y$ goes from $-\infty$ to $\infty$ with $y'>2$, while $\frac52-\frac1x$ is bounded with gradient $<\frac14$). $-2<x<0$: $y<0<\frac52-\frac1x$. $0<x<2$: $y>\frac52x\ge\sqrt{10}-\frac1x>\frac52-\frac1x$ (AM--GM).
+& \mk{E}{1} & Any convincing reasons. \\
+Two real roots.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+$x=\pm2$ are not roots, so (ii) $\iff y^2=x^2+1$: intersections with both branches of the rectangular hyperbola $y^2-x^2=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+For $x>0$: one in $(0,2)$ with the upper branch; for $x>2$ one with each branch (gradients $>2>1>|\dd y/\dd x|$ of the hyperbola). By symmetry the same for $x<0$.
+& \mk{E}{1} & \\
+Six real roots;
+& \mk{A}{1} & \\
+since the equation has degree 6 these are all its roots.
+& \mk{B}{1} & \\
+\mpart{(iii)}
+With $z=x^2$, (ii) becomes $4z(z-5)^2=(z-4)^2(z+1)$.
+& \mk{M}{1} & \\
+Each positive root $z$ gives the pair $x=\pm\sqrt z$ of roots of (ii), and a root $z\le0$ would give non-real $x$; (ii) has 6 real roots in 3 pairs $\pm x$.
+& \mk{E}{1} & \\
+Three real roots (all positive), and the cubic has no others.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{(iii) as printed}, $4z^2(z-5)^2=(z-4)^2(z+1)$: this is not (ii) under $z=x^2$. With
+$q(z)=4z^4-41z^3+107z^2-8z-16$, $q(-1)=144$, $q(0)=-16$, $q(4)=64$, $q(5)=-6$, $q\to+\infty$: four sign changes, so
+\textbf{four} real roots. Award the three (iii) marks for this (M1 a valid method, E1 reasons, A1 four).
+\item Approximate roots: (i) $-2.14$, $2.40$; (ii) $\pm0.431$, $\pm2.155$, $\pm2.484$; (iii) $0.186$, $4.645$, $6.169$.
+\end{examnotes}
+\verified{asymptotes, $y'$, the tangent; the number of real roots of each polynomial with \texttt{numpy}; that the roots
+of the cubic are the squares of (ii)'s positive roots; the printed quartic's four roots and sign values
+(\texttt{verify\_1989\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{The polynomial $\cosh(n\cosh^{-1}x)$}
+\provenance{self}{Written for this project. The printed $a_2$ has a slip; see the notes.}
+\qsummary{For $y=\cosh(n\cosh^{-1}x)$, $x\ge1$, prove $y=\frac12\bigl[(x+\sqrt{x^2-1})^n+(x-\sqrt{x^2-1})^n\bigr]$;
+explain why for $n=2k+1$ it is an odd polynomial $a_0x+a_1x^3+\dots+a_kx^{2k+1}$; find $a_0$, prove formulas for $a_1$ and
+$a_2$, and find $\sum a_r$.}
+
+\begin{marktable}
+Let $x=\cosh t$, $t\ge0$: $\sqrt{x^2-1}=\sinh t$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x\pm\sqrt{x^2-1}=\ee^{\pm t}$.
+& \mk{A}{1} & \\
+$y=\cosh nt=\tfrac12(\ee^{nt}+\ee^{-nt})$, giving the result.
+& \mk{A}{1} & AG. \\
+Binomial expansion: the odd powers of $s=\sqrt{x^2-1}$ cancel: $y=\sum_{i=0}^{k}\binom n{2i}x^{n-2i}(x^2-1)^i$.
+& \mk{M}{1}\mk{A}{1} & \\
+Each term is a polynomial; $n-2i$ is odd and $(x^2-1)^i$ is even, so only odd powers of $x$ appear, the highest being $x^{n}$.
+& \mk{E}{1}\mk{E}{1} & \\
+\mpart{The coefficients}
+$x^1$ needs $n-2i+2j=1$ (from $(x^2-1)^i=\sum_j\binom ij x^{2j}(-1)^{i-j}$), so $i=k$, $j=0$: \ $a_0=\binom n{2k}(-1)^k=(-1)^k(2k+1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x^3$: $(i,j)=(k,1)$ and $(k-1,0)$: \ $a_1=(-1)^{k-1}\Bigl[(2k+1)k+\binom{2k+1}3\Bigr]$
+& \mk{M}{1}\mk{A}{1} & \\
+$=(-1)^{k-1}(2k+1)k\Bigl[1+\frac{2k-1}3\Bigr]=(-1)^{k-1}\dfrac{2k(k+1)(2k+1)}3$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+$x^5$: $(i,j)=(k,2),(k-1,1),(k-2,0)$: \ $a_2=(-1)^k\Bigl[(2k+1)\binom k2+\binom{2k+1}3(k-1)+\binom{2k+1}5\Bigr]$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=(-1)^k(2k+1)k(k-1)\Bigl[\frac12+\frac{2k-1}3+\frac{(2k-1)(2k-3)}{30}\Bigr]=(-1)^k(2k+1)k(k-1)\cdot\dfrac{2(k+1)(k+2)}{15}$.
+& \mk{A}{1} & \\
+So $a_2=(-1)^k\dfrac{2(k-1)k(k+1)(k+2)(2k+1)}{15}$: the printed formula lacks the factor $(k+1)$ (check $k=2$: $\cosh(5\cosh^{-1}x)=16x^5-20x^3+5x$).
+& \mk{B}{1} & For noticing the slip, or checking a case. \\
+$\sum_{r=0}^ka_r=y(1)=\cosh(n\cosh^{-1}1)=\cosh0=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The polynomial is the Chebyshev polynomial $T_n$ ($\cosh(n\cosh^{-1}x)=\cos(n\cos^{-1}x)$); quoting this is not a
+proof, but candidates may use $T_n(\sin\phi)=(-1)^k\sin n\phi$ or the recurrence from $(1-x^2)y''-xy'+n^2y=0$ as alternative methods.
+\item \textbf{The slip in (ii).} A candidate who derives the correct $a_2$ and notes the discrepancy earns full marks; a
+candidate who ``proves'' the printed formula has made an error and loses the A marks of (ii).
+\end{examnotes}
+\verified{the closed form; the binomial form equals $T_n$ and the formulas for $a_0$, $a_1$ and the corrected $a_2$ for
+$k=0,\dots,9$; the printed $a_2$ is right only for $k=0,1$; $\sum a_r=1$ (\texttt{verify\_1989\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Chords and tangents of a conic in polar form}
+\provenance{self}{Written for this project.}
+\qsummary{Show that $lx+my=1$ has a polar equation $1/r=A\cos\theta+B\cos(\theta-\gamma)$; for the conic
+$a/r=1+e\cos\theta$ find the chord joining $\theta=\gamma\pm\delta$ and the tangent at $\theta=\gamma$; show that the line
+from the focus $S$ to the meet $T$ of the tangents at $L$, $M$ bisects $\angle LSM$, and locate where $ST$ meets $LM$.}
+
+\begin{marktable}
+$lx+my=1$: \ $\dfrac1r=l\cos\theta+m\sin\theta$.
+& \mk{M}{1} & \\
+$A\cos\theta+B\cos(\theta-\gamma)=(A+B\cos\gamma)\cos\theta+B\sin\gamma\sin\theta$
+& \mk{M}{1}\mk{A}{1} & \\
+so $B=\dfrac m{\sin\gamma}$, $A=l-m\cot\gamma$ (possible as $\sin\gamma\ne0$).
+& \mk{A}{1} & \\
+\mpart{Chord and tangent}
+Try $\dfrac ar=e\cos\theta+K\cos(\theta-\gamma)$: a straight line (first part, with $A=e/a$, $B=K/a$).
+& \mk{M}{1} & \\
+At $\theta=\gamma\pm\delta$ it agrees with the conic iff $K\cos\delta=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Chord $PQ$: \ $\dfrac ar=e\cos\theta+\sec\delta\cos(\theta-\gamma)$.
+& \mk{A}{1} & \\
+It is a line through the two distinct points $P$, $Q$, so it is the chord.
+& \mk{E}{1} & \\
+Let $\delta\to0$: tangent at $\theta=\gamma$: \ $\dfrac ar=e\cos\theta+\cos(\theta-\gamma)$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The tangents at $L$ and $M$}
+Parameters: $L$ at $\theta=\gamma-\delta$, $M$ at $\theta=\gamma+\delta$ ($\sin\delta\ne0$). Tangents: $\dfrac ar=e\cos\theta+\cos(\theta-\gamma\pm\delta)$.
+& \mk{B}{1} & \\
+At $T$: $\cos(\theta-\gamma+\delta)=\cos(\theta-\gamma-\delta)$, so $\sin(\theta-\gamma)\sin\delta=0$, $\theta=\gamma$ (or $\gamma+\pi$, the same line).
+& \mk{M}{1}\mk{A}{1} & \\
+$SL$ and $SM$ are at angles $\gamma\mp\delta$, so $ST$, along $\theta=\gamma$, bisects $\angle LSM$.
+& \mk{E}{1} & AG. \\
+$T$ is at $r_T=\dfrac{a}{e\cos\gamma+\cos\delta}$.
+& \mk{B}{1} & \\
+$ST$ meets $LM$ where $\theta=\gamma$ on the chord: \ $\dfrac a{r_N}=e\cos\gamma+\sec\delta$
+& \mk{M}{1} & \\
+$r_N=\dfrac{a\cos\delta}{1+e\cos\gamma\cos\delta}$, on the line $\theta=\gamma$.
+& \mk{A}{1}\mk{A}{1} & \\
+Note $r_N/r_T=\dfrac{\cos\delta(e\cos\gamma+\cos\delta)}{1+e\cos\gamma\cos\delta}$; for a circle ($e=0$) this is $\cos^2\delta$, as expected.
+& \mk{E}{1} & Any valid check or interpretation. \\
+\end{marktable}
+\qtotal
+\verified{the line's polar form; that the chord passes through both points; and, for 30 random ellipses and hyperbolas,
+that the tangents meet at the stated $T$ and $ST$ meets $LM$ at the stated point (\texttt{verify\_1989\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{A shear and the matrices that commute with it}
+\provenance{self}{Written for this project.}
+\qsummary{A shear moves $P$ parallel to the line $y=x\tan\alpha$ ($\alpha$ acute) by $k$ times $P$'s distance from that
+line, in the direction that turns $OP$ clockwise. Show that its matrix is the given $\vect M$, and that
+$\begin{pmatrix}p&q\\r&t\end{pmatrix}$ commutes with $\vect M$ iff $t-p=2q\tan\alpha=-2r\cot\alpha$.}
+
+\begin{marktable}
+Unit vector along the invariant line: $\vect u=(\cos\alpha,\sin\alpha)$; signed distance of $P=(x,y)$ from it: $d=x\sin\alpha-y\cos\alpha$, $PN=|d|$.
+& \mk{B}{1}\mk{B}{1} & \\
+$PP'$ is parallel to the line with length $k|d|$: $P'=P+\lambda\vect u$, $|\lambda|=k|d|$.
+& \mk{M}{1}\mk{A}{1} & \\
+$OP\times OP'=\lambda(x\sin\alpha-y\cos\alpha)=\lambda d$; clockwise needs $\lambda d<0$, so $\lambda=-kd$ (with $k>0$).
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+$x'=x-kd\cos\alpha=(1-k\sin\alpha\cos\alpha)x+k\cos^2\alpha\,y$
+& \mk{M}{1}\mk{A}{1} & \\
+$y'=y-kd\sin\alpha=-k\sin^2\alpha\,x+(1+k\sin\alpha\cos\alpha)y$
+& \mk{A}{1} & \\
+which is the given $\vect M$.
+& \mk{A}{1} & AG. \\
+\mpart{Commuting matrices}
+$\vect M=\vect I+k\vect K$, $\vect K=\begin{pmatrix}-sc&c^2\\-s^2&sc\end{pmatrix}$ ($s=\sin\alpha$, $c=\cos\alpha$); as $k\ne0$, $\vect M\vect N=\vect N\vect M\iff\vect K\vect N=\vect N\vect K$.
+& \mk{M}{1} & \\
+Entries $(1,1)$ and $(2,2)$: \ $c^2r=-s^2q$.
+& \mk{M}{1}\mk{A}{1} & \\
+Entry $(1,2)$: $c^2(t-p)=2scq$; \ entry $(2,1)$: $s^2(t-p)=-2scr$.
+& \mk{A}{1} & \\
+Since $s,c\ne0$ ($\alpha$ acute): $t-p=2q\tan\alpha$ and $t-p=-2r\cot\alpha$.
+& \mk{A}{1}\mk{A}{1}\mk{E}{1} & \\
+Conversely these two give $r=-q\tan^2\alpha$, i.e.\ $c^2r=-s^2q$, so all four entries agree: the condition is necessary and sufficient.
+& \mk{E}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The sign of $k$: the stated $\vect M$ turns $OP$ clockwise exactly when $k>0$ (as $OP\times OP'=-kd^2$), which is
+the natural reading of ``$PP'=k\times PN$''.
+\item Checking that $\vect M$ fixes the line $y=x\tan\alpha$, has determinant $1$ and moves points the right distance,
+without deriving it, earns at most the first B1 B1 and the final A1 of the first part.
+\end{examnotes}
+\verified{$\vect M\vect P=\vect P-kd\,\vect u$ symbolically; $OP\times OP'=-kd^2$; $\det\vect M=1$; the commuting condition for
+200 random cases, with perturbed matrices failing (\texttt{verify\_1989\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{A pair of differential equations}
+\provenance{self}{Written for this project.}
+\qsummary{Given $\dot x=4(x-y)$ and $\dot y=x-12(\ee^{2t}+\ee^{-2t})$, find a differential equation for $x$ alone, and
+solve for $x$ and $y$ with $x=y=0$ at $t=0$.}
+
+\begin{marktable}
+$\ddot x=4\dot x-4\dot y=4\dot x-4x+48(\ee^{2t}+\ee^{-2t})$
+& \mk{M}{1}\mk{A}{1} & \\
+$\ddot x-4\dot x+4x=48(\ee^{2t}+\ee^{-2t})$.
+& \mk{A}{1} & \\
+Auxiliary equation $(\lambda-2)^2=0$: complementary function $(A+Bt)\ee^{2t}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\ee^{2t}$ is a double root, so try $Ct^2\ee^{2t}$: $(D-2)^2(t^2\ee^{2t})=2\ee^{2t}$, so $C=24$.
+& \mk{M}{1}\mk{A}{1} & \\
+For $\ee^{-2t}$: $(-2-2)^2=16$, so $3\ee^{-2t}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x=(A+Bt+24t^2)\ee^{2t}+3\ee^{-2t}$.
+& \mk{A}{1} & \\
+$y=x-\tfrac14\dot x$.
+& \mk{M}{1} & \\
+$x(0)=0$: $A=-3$.
+& \mk{A}{1} & \\
+$y(0)=0$ means $\dot x(0)=4(x(0)-y(0))=0$: $B+2A-6=0$, $B=12$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x=(24t^2+12t-3)\ee^{2t}+3\ee^{-2t}$.
+& \mk{A}{1} & \\
+$\dot x=(48t^2+72t+6)\ee^{2t}-6\ee^{-2t}$
+& \mk{M}{1}\mk{A}{1} & \\
+$y=(12t^2-6t-\tfrac92)\ee^{2t}+\tfrac92\ee^{-2t}$.
+& \mk{A}{1}\mk{A}{1} & One A1 for each part. \\
+Check: $y(0)=0$, and $\dot y=x-12(\ee^{2t}+\ee^{-2t})$ holds.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\verified{both equations and both initial conditions by sympy; agreement with \texttt{dsolve} (\texttt{verify\_1989\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Sums of three series}
+\provenance{self}{Written for this project.}
+\qsummary{Sum to infinity (i) $\sum r/2^{r-1}$, (ii) $\sum\frac1r\cdot\frac1{2^{r-1}}$, (iii)
+$\sum_{k\ge2}\dfrac{1\cdot3\cdots(2k-1)}{k!}\cdot\dfrac1{3^{k-1}}$.}
+
+\begin{marktable}
+\mpart{(i)}
+Differentiate $\sum_{r\ge0}x^r=\dfrac1{1-x}$: \ $\sum_{r\ge1}rx^{r-1}=\dfrac1{(1-x)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $x=\frac12$: sum $=4$.
+& \mk{M}{1}\mk{A}{1} & \\
+Check: partial sums $1,2,2.75,3.25,\dots$ increase towards $4$.
+& \mk{B}{1} & Or the method $S-\frac12S$. \\
+\mpart{(ii)}
+$\sum_{r\ge1}\dfrac{x^r}r=-\ln(1-x)$ (integrate the geometric series).
+& \mk{M}{1}\mk{A}{1} & \\
+The series is $2\sum\dfrac{(1/2)^r}{r}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=-2\ln\tfrac12=2\ln2$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{(iii)}
+$(1-2x)^{-1/2}=\sum_{k\ge0}\binom{-1/2}k(-2x)^k$, and $\binom{-1/2}{k}(-2)^k=\dfrac{1\cdot3\cdots(2k-1)}{k!}=:c_k$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+The series is $\sum_{k\ge2}c_k3^{1-k}=3\sum_{k\ge2}c_k\bigl(\tfrac13\bigr)^k$.
+& \mk{M}{1}\mk{A}{1} & The first term is $k=2$. \\
+$=3\Bigl[\bigl(1-\tfrac23\bigr)^{-1/2}-c_0-\tfrac13c_1\Bigr]=3\bigl[\sqrt3-1-\tfrac13\bigr]$
+& \mk{M}{1}\mk{A}{1} & $c_0=c_1=1$. \\
+$=3\sqrt3-4\ (\approx1.196)$.
+& \mk{A}{1} & \\
+Check: the first terms $\frac12+\frac5{18}+\frac{35}{216}+\cdots$ are consistent.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\verified{(i) and (ii) by sympy summation; (iii) to 20 digits with mpmath; the binomial coefficients
+(\texttt{verify\_1989\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Sums of fifth powers and $\int_0^ax^5\,\dd x$}
+\provenance{self}{Written for this project.}
+\qsummary{(i) Prove $\sum_{r=1}^nr(r+1)\cdots(r+4)=\frac16n(n+1)\cdots(n+5)$ and deduce an upper bound for $\sum r^5$.
+(ii) Prove $\sum_{r=0}^{n-1}r^5>\frac16(n-5)(n-4)\cdots n$ for $n>1$. (iii) Use the limit definition of the integral to
+prove $\int_0^ax^5\,\dd x=\frac16a^6$.}
+
+\begin{marktable}
+\mpart{(i)}
+$r(r+1)\cdots(r+4)=\tfrac16\bigl[r(r+1)\cdots(r+5)-(r-1)r\cdots(r+4)\bigr]$
+& \mk{M}{1}\mk{A}{1} & Or induction. \\
+Telescoping from $r=1$ (the $r=1$ subtracted term is $0$) gives the result.
+& \mk{A}{1} & AG. \\
+For $r\ge1$, $r^5<r(r+1)(r+2)(r+3)(r+4)$; sum.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+$(r-4)(r-3)(r-2)(r-1)r=0$ for $r=0,1,2,3$; for $r\ge4$ every factor lies in $(0,r]$ and one is $<r$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $r^5\ge(r-4)\cdots r$ for all $r\ge0$, with strict inequality for $r\ge1$.
+& \mk{E}{1} & \\
+Hence for $n\ge2$ (so that $r=1$ is included) $\sum_{r=0}^{n-1}r^5>\sum_{r=0}^{n-1}(r-4)\cdots r$.
+& \mk{E}{1} & \\
+$(r-4)\cdots r=\tfrac16\bigl[(r-4)\cdots(r+1)-(r-5)\cdots r\bigr]$; telescoping from $r=0$ to $n-1$ (bottom term $(-5)\cdots0=0$):
+& \mk{M}{1}\mk{A}{1} & \\
+$\sum_{r=0}^{n-1}(r-4)\cdots r=\tfrac16(n-5)(n-4)\cdots n$, giving the result.
+& \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$\f(x)=x^5$ is increasing on $[0,a]$. Lower sum $L_n=\dfrac{a^6}{n^6}\sum_{r=0}^{n-1}r^5$, upper sum $U_n=\dfrac{a^6}{n^6}\sum_{r=1}^nr^5$.
+& \mk{M}{1}\mk{A}{1} & \\
+$U_n-L_n=\dfrac{a^6}{n^6}n^5=\dfrac{a^6}n$.
+& \mk{B}{1} & \\
+By (i), (ii): \ $U_n<\dfrac{a^6}6\Bigl(1+\frac1n\Bigr)\cdots\Bigl(1+\frac5n\Bigr)$, \ $L_n>\dfrac{a^6}6\Bigl(1-\frac5n\Bigr)\cdots\Bigl(1-\frac1n\Bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\dfrac{a^6}6\Bigl(1-\frac5n\Bigr)\cdots\Bigl(1-\frac1n\Bigr)<L_n=U_n-\dfrac{a^6}n<\dfrac{a^6}6\Bigl(1+\frac1n\Bigr)\cdots\Bigl(1+\frac5n\Bigr)-\dfrac{a^6}n$; both bounds $\to\frac16a^6$.
+& \mk{M}{1}\mk{A}{1} & \\
+Hence $L_n\to\frac16a^6$ and $U_n=L_n+\frac{a^6}n\to\frac16a^6$: both limits exist and are equal, so $\int_0^ax^5\,\dd x=\frac16a^6$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (iii) both limits must be shown to exist; showing only that one bound tends to $\frac16a^6$ loses the last
+two marks.
+\end{examnotes}
+\verified{both telescoping identities with sympy; both inequalities for $n\le60$; the limits of the
+bounds (\texttt{verify\_1989\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A falling sphere strikes a suspended one}
+\provenance{self}{Written for this project.}
+\qsummary{A sphere (centre $A$, radius $2a$, mass $3m$) hangs from $O$ by a string of length $3a$ fixed to its surface. A
+second sphere (centre $B$, radius $3a$, mass $25m$), held touching $O$ with $OB$ horizontal, is dropped and strikes the
+first ($e=\frac34$). Find $A$'s speed $U$ after impact in terms of $B$'s speed $V$ before; then, with a light rigid rod
+instead of the string, show $A$'s speed is $\frac{125}{127}U$.}
+
+\begin{marktable}
+$A$ hangs at $5a$ below $O$ (string $3a$ plus radius $2a$, along the vertical through $A$); $B$ starts at $(3a,0)$ relative to $O$ and falls vertically.
+& \mk{B}{1} & \\
+Contact when $AB=5a$: $(3a)^2+(5a-s)^2=(5a)^2$, $s=a$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $V=\sqrt{2ga}$; at impact $B=(3a,-a)$, $A=(0,-5a)$.
+& \mk{B}{1} & \\
+Line of centres from $B$ to $A$: unit vector $\vect n=(-\frac35,-\frac45)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Smooth spheres: impulse $J\vect n$ on $A$, $-J\vect n$ on $B$; the string gives an impulsive tension $I$ upwards on $A$, and $A$ moves off horizontally (string taut, $A$ below $O$).
+& \mk{M}{1}\mk{A}{1} & \\
+Horizontal, for $A$: $3mU=\frac35J$, so $J=5mU$.
+& \mk{A}{1} & \\
+$B$ afterwards: $(0,-V)+\dfrac{J}{25m}\bigl(\tfrac35,\tfrac45\bigr)$; its component along $\vect n$ is $\frac45V-\frac{J}{25m}$.
+& \mk{A}{1} & \\
+Restitution along $\vect n$: approach speed $\frac45V$, so $\frac35U-\bigl(\frac45V-\frac U5\bigr)=\frac34\cdot\frac45V$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\frac45U=\frac75V$: \ $U=\dfrac74V$.
+& \mk{A}{1} & \\
+\mpart{With the rigid rod}
+Moment of inertia about $O$: $\frac25(3m)(2a)^2+3m(5a)^2=\dfrac{399}5ma^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Angular impulse about $O$: the line of action of $J\vect n$ passes through $A$; its moment about $O$ is $5a\cdot\frac35J=3aJ$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{399}5ma^2\omega=3aJ$; speed of $A$: $U'=5a\omega=\dfrac{25J}{133m}$.
+& \mk{A}{1} & \\
+Restitution as before: $\frac35U'+\frac{J}{25m}=\frac75V$ with $\frac J{25m}=\frac{133}{625}U'$: $\frac{508}{625}U'=\frac75V$.
+& \mk{M}{1} & \\
+$U'=\dfrac{875}{508}V=\dfrac{500}{508}\cdot\dfrac74V=\dfrac{125}{127}U$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The impulsive tension $I=\frac45J>0$, so the string does stay taut: candidates need not show this.
+\item Momentum is not conserved in either case (the string or the pivot supplies an impulse); conserving momentum of
+the two spheres is a serious error (M0 for the impact equations).
+\end{examnotes}
+\verified{the fall distance; $U=\frac74V$ by solving the impulse and restitution equations; the moment of inertia; the
+rod case $\frac{125}{127}U$; kinetic energy decreases (\texttt{verify\_1989\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{A rod pivoted on a rotating plane}
+\provenance{self}{Written for this project. The initial speed is read as explained below.}
+\qsummary{A smooth plane turns with angular velocity $\Omega$ about $O$. A particle $P$ is joined by a light rod of length
+$b$ to a point $A$ of the plane, $OA=a<b$. Initially $O$, $A$, $P$ are in line and $P$ moves perpendicular to $OP$ (see
+the reading below). With $\phi$ the angle between $AP$ and $OA$ produced, find the acceleration of $P$ perpendicular to
+$AP$, then $\dot\phi$ as a function of $\phi$, and show that $P$ never crosses $OA$.}
+
+\begin{marktable}
+$A$ moves on a circle of radius $a$: acceleration $a\Omega^2$ towards $O$.
+& \mk{B}{1} & \\
+$AP$ has absolute angle $\psi=\Omega t+\phi$: relative to $A$, $P$ has acceleration $b\ddot\psi=b\ddot\phi$ perpendicular to $AP$ and $b\dot\psi^2$ towards $A$.
+& \mk{M}{1}\mk{A}{1} & \\
+The component of $A$'s acceleration perpendicular to $AP$ (in the sense of increasing $\phi$) is $a\Omega^2\sin\phi$.
+& \mk{M}{1}\mk{A}{1} & Sign by a diagram. \\
+So the required component is $b\ddot\phi+a\Omega^2\sin\phi$.
+& \mk{A}{1} & \\
+The rod is light and freely pivoted, so it pushes or pulls on $P$ along $AP$ only; the plane is smooth.
+& \mk{M}{1}\mk{E}{1} & \\
+Hence $b\ddot\phi=-a\Omega^2\sin\phi$ (a pendulum equation).
+& \mk{A}{1} & \\
+Multiply by $\dot\phi$ and integrate: $\dot\phi^2=\dot\phi_0^2-\dfrac{2a\Omega^2}{b}(1-\cos\phi)=\dot\phi_0^2-\dfrac{4a\Omega^2}b\sin^2\dfrac\phi2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Initial conditions}
+Initially $\phi=0$ ($P$ on $OA$ produced). The given speed $(a+2\sqrt{ab})\Omega$ is $A$'s speed $a\Omega$ plus $2\sqrt{ab}\,\Omega$ for $P$ relative to the rotating plane: $b\dot\phi_0=2\sqrt{ab}\,\Omega$.
+& \mk{B}{1}\mk{B}{1} & See notes. \\
+$\dot\phi^2=\dfrac{4a\Omega^2}{b}\Bigl(1-\sin^2\dfrac\phi2\Bigr)$, so $\dot\phi=2\Omega\sqrt{\dfrac ab}\cos\dfrac\phi2$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{$P$ never crosses $OA$}
+$P$ is on the line $OA$ only when $\phi=0$ or $\pi$. While $\phi<\pi$, $\dot\phi>0$, so $\phi$ increases from $0$ and never returns to it.
+& \mk{E}{1} & \\
+Time to reach $\phi$: $t=\displaystyle\int_0^\phi\frac{\dd\phi}{2\Omega\sqrt{a/b}\cos(\phi/2)}$, which diverges as $\phi\to\pi$
+& \mk{M}{1}\mk{A}{1} & \\
+(explicitly $\phi=2\tan^{-1}\bigl(\sinh(\Omega\sqrt{a/b}\,t)\bigr)$), so $\phi\to\pi$ as $t\to\infty$ but $\phi<\pi$ for all $t$.
+& \mk{A}{1} & \\
+So $P$ approaches the line $OA$ (on the far side of $A$ from its start) but never reaches or crosses it.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{The initial speed.} In a fixed frame $P$'s initial speed is $a\Omega+b(\Omega+\dot\phi_0)$. The reading used,
+$b\dot\phi_0=2\sqrt{ab}\,\Omega$, is the separatrix of the pendulum equation; it is the only one for which $\dot\phi$ is a
+function of $\phi$ in closed form and the last part holds for every $b>a$. It corresponds to a fixed-frame speed of
+$(\sqrt a+\sqrt b)^2\Omega$, so the printed $(a+2\sqrt{ab})\Omega$ has most likely lost a $b$ (or treats $b\dot\phi$ as the
+relative part of $P$'s velocity). Award the two B marks for any clearly stated reading that leads to
+$b\dot\phi_0=2\sqrt{ab}\,\Omega$, or for a candidate who points out the problem.
+\item Taking the printed speed literally in a fixed frame gives $\dot\phi_0=(2\sqrt{a/b}-1)\Omega$; then $P$ oscillates
+(and does cross $OA$ produced at $\phi=0$) if $b<16a$, and goes over the top if $b>16a$. Such a candidate can earn
+all marks except the two B marks, the two A marks for $\dot\phi$ and the final E mark.
+\item A rotating-frame solution (centrifugal force $m\Omega^2\,\overrightarrow{OP}$; the Coriolis force is along $AP$) is
+equally good.
+\end{examnotes}
+\verified{by integrating the motion in a fixed frame: $\dot\phi=2\Omega\sqrt{a/b}\cos\frac\phi2$ throughout, $\phi$
+increases towards $\pi$ without reaching it, and agrees with $2\tan^{-1}\sinh(\Omega\sqrt{a/b}\,t)$; the $b>16a$ criterion for
+the literal reading (\texttt{verify\_1989\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{A particle held by five elastic strings}
+\provenance{self}{Written for this project.}
+\qsummary{Five holes $A,\dots,E$ equally spaced on a circle of radius $a$ about $O$ on a smooth table; five strings
+(natural length $a$, modulus $\lambda$) run from $O$ under the table through the holes to a particle $P$ of mass $m$.
+Show that $P$ released from rest anywhere moves in SHM with period $2\pi\sqrt{am/(5\lambda)}$; when string $PAO$ has
+modulus $k\lambda$ and $P$ moves along $OA$ with period $T/2$, find $k$.}
+
+\begin{marktable}
+The five holes are the vertices of a regular pentagon centred at $O$: $\overrightarrow{OA}+\dots+\overrightarrow{OE}=\vect0$.
+& \mk{B}{1} & \\
+The part under the table is $OA=a$ long, so the extension is $PA$.
+& \mk{M}{1}\mk{A}{1} & \\
+Tension $\dfrac{\lambda}{a}PA$ towards $A$: force $\dfrac{\lambda}{a}\bigl(\overrightarrow{OA}-\overrightarrow{OP}\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Total: $\dfrac{\lambda}{a}\Bigl(\sum\overrightarrow{OA}-5\overrightarrow{OP}\Bigr)=-\dfrac{5\lambda}{a}\overrightarrow{OP}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$m\ddot{\vect r}=-\dfrac{5\lambda}a\vect r$; released from rest, $P$ moves on the line $OF$ in SHM.
+& \mk{A}{1}\mk{E}{1} & \\
+$T=2\pi\sqrt{\dfrac{am}{5\lambda}}$.
+& \mk{A}{1} & AG. \\
+\mpart{One string changed}
+Force $\dfrac\lambda a\Bigl[k\overrightarrow{OA}+(\overrightarrow{OB}+\dots+\overrightarrow{OE})-(k+4)\overrightarrow{OP}\Bigr]=\dfrac\lambda a\Bigl[(k-1)\overrightarrow{OA}-(k+4)\overrightarrow{OP}\Bigr]$.
+& \mk{M}{1}\mk{A}{1} & \\
+Equilibrium at $\overrightarrow{OP_e}=\dfrac{k-1}{k+4}\overrightarrow{OA}$, on $OA$.
+& \mk{A}{1} & \\
+If $P$ is on the line $OA$ the force is along $OA$, so $P$ stays on that line.
+& \mk{E}{1} & \\
+With $\vect x=\overrightarrow{P_eP}$: $m\ddot{\vect x}=-\dfrac{(k+4)\lambda}{a}\vect x$: SHM.
+& \mk{M}{1}\mk{A}{1} & \\
+Period $2\pi\sqrt{\dfrac{am}{(k+4)\lambda}}=\dfrac T2$ needs $k+4=4\times5$
+& \mk{M}{1}\mk{A}{1} & \\
+$k=16$ (equilibrium at $\frac34a$ from $O$).
+& \mk{A}{1} & \\
+Every string stays taut (extension $PA\ge0$ always), so the linear law holds throughout.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{the pentagon sum; the resultant $-5\lambda\,\overrightarrow{OP}/a$ at random points; the modified force and that it is
+along $OA$; $k=16$ (\texttt{verify\_1989\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{A disc pulley and a sudden stop}
+\provenance{self}{Written for this project.}
+\qsummary{(i) A disc of radius $a$, mass $m$, with density proportional to distance from the centre has moment of inertia
+$\frac35ma^2$. (ii) A string fixed at $A$ passes under a smooth pulley $B$ (mass $m$), over a rough pulley $C$ (a disc as in
+(i)) and carries $D$ (mass $M$, $m<2M$). After $t$ seconds of motion from rest, $B$ is suddenly stopped: find the impulse on $D$.}
+
+\begin{marktable}
+\mpart{(i)}
+Density $\rho=kr$: \ $m=\int_0^akr\cdot2\pi r\,\dd r=\frac23\pi ka^3$.
+& \mk{M}{1}\mk{A}{1} & \\
+$I=\int_0^akr\cdot r^2\cdot2\pi r\,\dd r=\frac25\pi ka^5$.
+& \mk{A}{1} & \\
+$I=\frac35ma^2$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii) The motion}
+The string length $(y_A-y_B)+(y_C-y_B)+(y_C-y_D)$ is fixed, so when $D$ falls $x$, $B$ rises $\frac12x$.
+& \mk{M}{1}\mk{A}{1} & \\
+$D$: $M\ddot x=Mg-T_2$.
+& \mk{B}{1} & \\
+$B$: $\tfrac12m\ddot x=2T_1-mg$.
+& \mk{M}{1}\mk{A}{1} & \\
+$C$ (mass $m$, no slipping): $(T_2-T_1)a=\frac35ma^2\cdot\dfrac{\ddot x}a$.
+& \mk{M}{1}\mk{A}{1} & \\
+Solving: $\ddot x=\dfrac{10g(2M-m)}{20M+17m}$
+& \mk{M}{1}\mk{A}{1} & Or energy: effective mass $M+\frac{17}{20}m$, force $(M-\frac12m)g$. \\
+which is positive because $m<2M$: $D$ descends and $B$ rises.
+& \mk{E}{1} & \\
+After $t$: $D$ moves down with speed $v=\dfrac{10g(2M-m)t}{20M+17m}$.
+& \mk{A}{1} & \\
+\mpart{Stopping $B$}
+With $A$ and $B$ fixed, the string cannot slide round $B$: the part $AB$ is taut between fixed points, and the part $BC$ is moving towards $C$, which would need $AB$ to shorten.
+& \mk{E}{1} & This is where $m<2M$ matters: if $B$ were moving down, $AB$ could go slack. \\
+So the string at $C$ stops, $C$ stops (no slipping), and $D$ is brought to rest.
+& \mk{E}{1} & \\
+Impulse on $D$ = change in momentum $=Mv$ upwards
+& \mk{M}{1} & \\
+$=\dfrac{10M(2M-m)gt}{20M+17m}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The mass of $C$ is taken as $m$, the mass of the disc in (i); a candidate who uses a general mass $m_C$ and gets
+$\ddot x=\dfrac{(2M-m)g}{2M+\frac12m+\frac65m_C}$ should be given full credit for the motion.
+\end{examnotes}
+\verified{(i) by integration; the acceleration from the three equations of motion and independently from energy; that the
+tensions are positive (\texttt{verify\_1989\_S3.py}, Q14).}
+
+%% =====================================================================
+\question{15}{The median of a uniform sample}
+\provenance{self}{Written for this project.}
+\qsummary{For $X$ uniform on $[-c,c]$ write down the probabilities that $n$ values all exceed, or all lie below, $k$; show
+that the median $Z$ of $2n+1$ values has density $\dfrac{(2n+1)!}{(n!)^2(2c)^{2n+1}}(c^2-z^2)^n$; deduce
+$\int_{-c}^c(c^2-z^2)^n\,\dd z$; find $\E Z$ and $\Var Z$.}
+
+\begin{marktable}
+(i) $\Bigl(\dfrac{c-k}{2c}\Bigr)^n$; \ (ii) $\Bigl(\dfrac{c+k}{2c}\Bigr)^n$.
+& \mk{B}{1}\mk{B}{1} & \\
+$z<Z\le z+\delta z$ when one value is in that interval, $n$ are below $z$ and $n$ above.
+& \mk{M}{1} & \\
+Number of ways of choosing which: $\dfrac{(2n+1)!}{n!\,n!\,1!}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Probability $\approx\dfrac{(2n+1)!}{(n!)^2}\Bigl(\dfrac{c+z}{2c}\Bigr)^n\dfrac{\delta z}{2c}\Bigl(\dfrac{c-z}{2c}\Bigr)^n$, using (i) and (ii).
+& \mk{A}{1} & \\
+Density $\dfrac{(2n+1)!}{(n!)^2(2c)^{2n+1}}(c^2-z^2)^n$ on $[-c,c]$.
+& \mk{A}{1}\mk{E}{1} & AG; E1 for $\delta z\to0$ (or a cdf argument). \\
+The density integrates to 1: \ $\displaystyle\int_{-c}^c(c^2-z^2)^n\,\dd z=\frac{(n!)^2(2c)^{2n+1}}{(2n+1)!}=:I_n$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\E Z=0$: the density is even.
+& \mk{B}{1}\mk{E}{1} & \\
+$\Var Z=\E Z^2=K\int_{-c}^cz^2(c^2-z^2)^n\,\dd z$, \ $K=1/I_n$.
+& \mk{M}{1} & \\
+$z^2=c^2-(c^2-z^2)$: \ $\int z^2(c^2-z^2)^n\,\dd z=c^2I_n-I_{n+1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{I_{n+1}}{I_n}=\dfrac{(n+1)^2(2c)^2}{(2n+3)(2n+2)}=\dfrac{2(n+1)c^2}{2n+3}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Var Z=c^2-\dfrac{2(n+1)c^2}{2n+3}=\dfrac{c^2}{2n+3}$.
+& \mk{A}{1}\mk{A}{1} & \\
+Check: $n=0$ gives $\frac{c^2}3$, the variance of $X$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\verified{normalisation, mean and variance by sympy for $n=0,\dots,6$; a Monte Carlo histogram and variance for $n=3$
+(\texttt{verify\_1989\_S3.py}, Q15).}
+
+%% =====================================================================
+\question{16}{Hair, eyes and heads in Ruritania}
+\provenance{self}{Written for this project.}
+\qsummary{Eight statements describe the proportions of fair/dark hair, green/hazel eyes and narrow/broad heads (see the
+transcription note for three misprints). Find the proportion narrow-headed; comment on six broad-headed acquaintances;
+find the probability of at most 50 narrow-heads in a sample of 200, and comment.}
+
+\begin{marktable}
+Reading: (iv) no narrow-headed person is green-eyed and fair-haired; (vi) green-eyed broad-heads are equally likely fair- or dark-haired; (viii) hazel-eyed: $\Prob(F\,B\mid H)=\Prob(D\,N\mid H)$.
+& \mk{B}{1} & \\
+(v): $\Prob(GN)=\Prob(GB)=\frac1{10}$; (iv): $\Prob(FGN)=0$, so $\Prob(DGN)=\frac1{10}$.
+& \mk{B}{1}\mk{B}{1} & \\
+(vi): $\Prob(FGB)=\Prob(DGB)=\frac1{20}$.
+& \mk{B}{1} & \\
+$\Prob(FH)=\frac14-\frac1{20}=\frac15$; \ $\Prob(DH)=\frac34-\frac3{20}=\frac35$.
+& \mk{M}{1}\mk{A}{1} & \\
+(vii): $\Prob(DHB)=\frac12-\frac1{20}=\frac9{20}$, so $\Prob(DHN)=\frac35-\frac9{20}=\frac3{20}$.
+& \mk{M}{1}\mk{A}{1} & \\
+(viii): $\Prob(FHB)=\frac3{20}$, so $\Prob(FHN)=\frac15-\frac3{20}=\frac1{20}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Narrow-headed: $\frac1{10}+\frac3{20}+\frac1{20}+0=\frac3{10}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Six acquaintances}
+$\Prob(\text{six broad})=0.7^6\approx0.118$.
+& \mk{M}{1}\mk{A}{1} & \\
+Not unusual (about 1 in 8), so no real evidence against the model; and acquaintances are not a random sample.
+& \mk{E}{1} & \\
+\mpart{The sample of 200}
+$X\sim\mathrm B(200,0.3)$: mean $60$, variance $42$.
+& \mk{B}{1} & \\
+$\Prob(X\le50)\approx\Phi\Bigl(\dfrac{50.5-60}{\sqrt{42}}\Bigr)=\Phi(-1.466)\approx0.071$.
+& \mk{M}{1}\mk{A}{1} & Exact binomial value $0.070$. \\
+So 50 or fewer narrow-heads would happen about 7\% of the time under the model: not significant at the 5\% level (one-tailed), though weak evidence that fewer than 30\% are narrow-headed.
+& \mk{E}{1}\mk{E}{1} & Any sensible comment that interprets the probability. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Without the continuity correction: $\Phi(-1.543)\approx0.061$; accept with at most the loss of the A1.
+\item All eight cells: $FGN=0$, $FGB=\frac1{20}$, $FHN=\frac1{20}$, $FHB=\frac3{20}$, $DGN=\frac1{10}$, $DGB=\frac1{20}$,
+$DHN=\frac3{20}$, $DHB=\frac9{20}$; they are non-negative and sum to $1$.
+\end{examnotes}
+\verified{the eight cells solved from the eight statements; narrow-headed $\frac3{10}$; $0.7^6$; the normal approximation
+and the exact binomial probability (\texttt{verify\_1989\_S3.py}, Q16).}
+
+\end{document}

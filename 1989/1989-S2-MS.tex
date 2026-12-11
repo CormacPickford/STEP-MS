@@ -1,0 +1,923 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1989}{II}{https://step.maths.org/sites/default/files/stepdbquestions/89/89-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/89/89-S2.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1989}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/89/89-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1989 has been published, and no 1989 question appears in
+S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, CC BY). Every scheme in this document is
+\textbf{self-generated}: the solutions were worked from first principles and every final answer and key intermediate
+result was checked by computer algebra, exact enumeration or simulation (\texttt{1989/verify/verify\_1989\_S2.py},
+94 checks, all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and transcription notes}
+The questions were read from the database's \LaTeX{} source (downloaded in full). That file is a retyped version of the
+1989 paper; the points below are where it is wrong or ambiguous, and the reading this scheme uses.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q4: the condition ``$a+d\ne c+d$'' must be $a+b\ne c+d$ (as printed it only repeats $a\ne c$; $a+b\ne c+d$ is
+what makes $\f$ take the value $1$ and gives the gradient result content). The words ``real value of'' are also duplicated.
+\item Q7: ``by means of the substitution $x^\alpha$'' has lost its variable; read as $t=x^\alpha$.
+\item Q11: the printed fall time $\sqrt{2(M-m)h/(Mg)}$ does not follow from the stated set-up. The correct time is
+$\sqrt{(2M-m)h/(Mg)}=\sqrt{2(M-\tfrac12m)h/(Mg)}$, so a factor $\tfrac12$ has most likely been lost (the printed value is
+what one gets by ignoring the counterweight's inertia). The other two results of the question are correct as printed.
+Candidates who derive the correct time and point out the discrepancy earn full marks.
+\item Q16: the formula holds for $1\le k\le N$ (and $k=N+1$), not for $k=0$: a batch can also end with no faults because
+it was corrected.
+\item Minor typing slips with no effect: Q8 ``four point'', Q14 ``inextrnsible''.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Cubic by trigonometry & $a=-1$, $b=\sqrt3$, $k=\tfrac{\sqrt3}2$; $x=1+\tfrac1{\sqrt3}\cos\bigl(\tfrac{\pi}{18}+\tfrac{2r\pi}3\bigr)$: $1.57$, $0.629$, $0.803$. Fails for e.g.\ $x^3+x+1=0$.\\
+2 & Series for $\tan$, $\cot$, $\cosec$ & $a_{n-1}=(1-2^n)b_n$ from $\cot x-\tan x=2\cot2x$; $a_{n-1}+b_n=2^nc_n$ from $\tan x+\cot x=2\cosec2x$.\\
+3 & The map $u+\ii v=\sinh(x+\ii y)$ & Confocal ellipse and hyperbola branch (foci $(0,\pm1)$) meeting at $(\sinh a\cos b,\cosh a\sin b)$ at right angles; (i) segment from $(0,-1)$ to $(0,1)$; (ii) from $(0,1)$ to $(0,\cosh a)$.\\
+4 & A rational function & Range misses an interval iff $(a-c)(b-d)(a-d)(b-c)>0$; with $a<b$, $a<c<d$: range is $\mathbb R$ only when $c<b<d$.\\
+5 & Parabolic mirror & Gradient $-\cot\frac\theta2$ gives $r=2k/(1+\cos\theta)$: parabola, focus $O$, axis $L$.\\
+6 & Integral of an inverse function & Areas: L-shaped region $=b\beta-a\alpha$. Volumes about the $y$-axis: shells $+$ discs $=$ difference of two cylinders.\\
+7 & A second-order ODE & $y=A\cos\frac{x^{b+1}}{b+1}+B\sin\frac{x^{b+1}}{b+1}$; unique solution iff $-\tfrac12<b\le0$.\\
+8 & Two M\"obius maps & $R=(z_1z_2z_3)$, $T=(z_0z_2z_3)$; group of order 12 ($A_4$); the 12 odd permutations cannot be produced.\\
+9 & Matrix integrating factor & $\vect A^2=\vect I$; $\vect F=\vect I\cosh t+\vect A\sinh t$; $\vect r=\vect F^{-1}\vect r(0)$.\\
+10 & Lines and planes & $b=\pm1$ (planes coincide); line $\vect r=(1,1,1)+\lambda(1,-1,0)$; one point iff $d\ne-1$ and ($c=1$ or $b=\pm1$).\\
+11 & Tile in a lift & $t=\sqrt{(2M-m)h/(Mg)}$ (printed version has a slip); lift stops; energy lost $mgh$.\\
+12 & Lamina on two pegs & Reactions meet at $(p,q)$ above $G=(a,b)$; $p=d\sin\theta$, $q=d\cos\theta$; $b\cos\theta-a\sin\theta=d\cos2\theta$.\\
+13 & Dynamically equivalent systems & Rod: $\tfrac16m,\tfrac23m,\tfrac16m$; square about a diagonal $\tfrac13Ma^2$; non-uniform rod: $\tfrac23m$ at the middle, $\tfrac13m$ at the heavy end.\\
+14 & String over a table edge & $T=3mg\sin\theta$; force on edge $6mg\sin\theta\sin\frac\theta2$, maximum $8mg/\sqrt3$ at $\cos\theta=-\tfrac13$.\\
+15 & Random triangle in a semicircle & $\Prob(\text{exactly one on diameter})=4\pi/(\pi+2)^2$; $\E A=1/(2+\pi)$.\\
+16 & Quality control & Formula for $1\le k\le N+1$; $\E=\bigl[N+n+pN(n-1)\bigr]p(1-p)^{n-1}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Cubic equations by trigonometry}
+\provenance{self}{Written for this project.}
+\qsummary{Prove the triple-angle formula for $\cos3\theta$; reduce $24x^3-72x^2+66x-19=0$ to the form $4z^3-3z=k$ by
+$y=x+a$, $z=by$; hence find its three roots to 3 s.f.; show that not every cubic can be solved this way.}
+
+\begin{marktable}
+$\cos3\theta=\cos2\theta\cos\theta-\sin2\theta\sin\theta=(2\cos^2\theta-1)\cos\theta-2\sin^2\theta\cos\theta$
+& \mk{M}{1} & Any valid expansion. \\
+$=(2c^2-1)c-2(1-c^2)c=4c^3-3c$, $c=\cos\theta$.
+& \mk{A}{1} & AG. \\
+\mpart{Reducing the cubic}
+To remove the $x^2$ term put $x=y+1$ ($a=-1$): \ $24(y+1)^3-72(y+1)^2+66(y+1)-19=24y^3-6y-1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 completing the cube / shifting by the mean of the roots; A1 $a=-1$; A1 $24y^3-6y-1=0$. \\
+With $y=z/b$: $\dfrac{24}{b^3}z^3-\dfrac6bz=1$. The ratio of the coefficients must be $4:3$: $\dfrac{24/b^3}{6/b}=\dfrac43$, so $b^2=3$, $b=\sqrt3$.
+& \mk{M}{1}\mk{A}{1} & $b=-\sqrt3$ also works (gives $k=-\frac{\sqrt3}2$). \\
+Multiplying by $\frac{\sqrt3}{2}$: \ $4z^3-3z=\dfrac{\sqrt3}{2}=k$.
+& \mk{A}{1} & \\
+\mpart{The roots}
+Put $z=\cos\theta$: $\cos3\theta=\frac{\sqrt3}2$, so $3\theta=\frac\pi6+2r\pi$, $\theta=\frac{\pi}{18},\frac{13\pi}{18},\frac{25\pi}{18}$ (i.e.\ $10^\circ,130^\circ,250^\circ$).
+& \mk{M}{1}\mk{A}{1} & Three distinct values of $\cos\theta$ needed. \\
+$x=1+y=1+\dfrac{z}{\sqrt3}=1+\dfrac{\cos\theta}{\sqrt3}$
+& \mk{M}{1} & \\
+$x=1.57$, \ $0.629$, \ $0.803$ \quad ($1+\frac{\cos10^\circ}{\sqrt3}=1.5686$, $1-\frac{\cos50^\circ}{\sqrt3}=0.6289$, $1-\frac{\cos70^\circ}{\sqrt3}=0.8025$).
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & One A1 per root, 3 s.f. \\
+Check: the roots add to $3=72/24$.
+& \mk{B}{1} & Any valid check. \\
+\mpart{Not all cubics}
+In general, after removing the square term, $y^3+py+q=0$ and $y=z/b$ give $4z^3+4pb^2z+4qb^3=0$; we need $4pb^2=-3$, so a real $b$ exists only if $p<0$.
+& \mk{E}{1} & \\
+Even then $k=-4qb^3$ must satisfy $|k|\le1$ for a real $\theta$ with $\cos3\theta=k$.
+& \mk{E}{1} & \\
+Counterexample: $x^3+x+1=0$ has no square term and $p=1>0$, so no real $b$ exists.
+& \mk{M}{1}\mk{A}{1} & Or $x^3-3x-4=0$: $z=x/2$ gives $4z^3-3z=2$, $|k|>1$. \\
+The method always produces three real roots $\cos\theta$, so it must fail for any cubic with non-real roots (this one has only one real root).
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The method works exactly when the cubic has three real roots. Extending it with $\cosh$ is not required.
+\end{examnotes}
+\verified{the reduction; the roots against \texttt{numpy.roots}; both counterexamples; $|k|\le1$ iff three real roots on
+300 random cubics (\texttt{verify\_1989\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Power series for $\tan$, $\cot$ and $\cosec$}
+\provenance{self}{Written for this project.}
+\qsummary{With $\tan x=\sum a_nx^n$, $x\cot x=1+\sum b_nx^n$ and $x\cosec x=1+\sum c_nx^n$, use
+$\cot x-\tan x=2\cot2x$ to prove $a_{n-1}=(1-2^n)b_n$, and a similar identity for $2\cosec2x$ to prove
+$c_n=\dfrac{2^{n-1}-1}{2^n-1}\cdot\dfrac{a_{n-1}}{2^{n-1}}$.}
+
+\begin{marktable}
+$\cot x-\tan x=\dfrac{\cos^2x-\sin^2x}{\sin x\cos x}=\dfrac{\cos2x}{\frac12\sin2x}=2\cot2x$.
+& \mk{M}{1}\mk{A}{1} & \\
+Multiply by $x$: \ $x\cot x-x\tan x=(2x)\cot(2x)$.
+& \mk{M}{1} & Key step: $2x\cot2x$ is the $x\cot x$ series at $2x$. \\
+$1+\sum_{n\ge1}b_nx^n-\sum_{n\ge0}a_nx^{n+1}=1+\sum_{n\ge1}2^nb_nx^n$.
+& \mk{M}{1}\mk{A}{1} & \\
+Equate coefficients of $x^n$ ($n\ge1$): \ $b_n-a_{n-1}=2^nb_n$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $a_{n-1}=(1-2^n)b_n$.
+& \mk{A}{1} & AG. \\
+Comparing coefficients is valid because both sides are power series equal for all small $x$ (uniqueness). For $n=1$: $a_0=\tan0=0$ and $b_1=0$ ($x\cot x$ is even), consistent.
+& \mk{E}{1} & \\
+\mpart{The $\cosec$ series}
+$\tan x+\cot x=\dfrac{\sin^2x+\cos^2x}{\sin x\cos x}=\dfrac{2}{\sin2x}=2\cosec2x$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 the right identity; M1 A1 its proof. Equivalently $\cot x-\cot2x=\cosec2x$. \\
+Multiply by $x$: \ $x\tan x+x\cot x=(2x)\cosec(2x)$, i.e.\ $\sum a_nx^{n+1}+1+\sum b_nx^n=1+\sum2^nc_nx^n$.
+& \mk{M}{1}\mk{A}{1} & \\
+Coefficient of $x^n$: \ $a_{n-1}+b_n=2^nc_n$.
+& \mk{M}{1}\mk{A}{1} & \\
+Using $b_n=\dfrac{a_{n-1}}{1-2^n}$: \ $2^nc_n=a_{n-1}\Bigl(1-\dfrac1{2^n-1}\Bigr)=a_{n-1}\,\dfrac{2^n-2}{2^n-1}=\dfrac{2(2^{n-1}-1)}{2^n-1}\,a_{n-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$c_n=\dfrac{2^{n-1}-1}{2^n-1}\cdot\dfrac{1}{2^{n-1}}\,a_{n-1}$ \quad($n\ge1$).
+& \mk{A}{1} & AG. \\
+Check: $n=2$: $a_1=1$, so $c_2=\frac13\cdot\frac12=\frac16$; indeed $x\cosec x=1+\frac{x^2}6+\cdots$.
+& \mk{B}{1} & Any valid check or remark. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Candidates who work with the series of $\cot x$ itself (with the $1/x$ term) rather than $x\cot x$ can earn full
+marks if the $x^{-1}$ terms are handled correctly.
+\end{examnotes}
+\verified{both identities; the two coefficient relations and the final formula for $n=1,\dots,16$ from sympy series
+(\texttt{verify\_1989\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Ellipses and hyperbolas from $\sinh$}
+\provenance{self}{Written for this project.}
+\qsummary{With $2(u+\ii v)=\ee^{x+\ii y}-\ee^{-x-\ii y}$, show that $x=a>0$ gives the ellipse
+$(u/\sinh a)^2+(v/\cosh a)^2=1$ and $y=b$ ($0<\sin b<1$) gives one branch of a hyperbola; find an intersection and show
+that the curves cross at right angles there; sketch them with the images of $x=0$ and of $y=\frac\pi2$, $0\le x\le a$.}
+
+\begin{marktable}
+$u+\ii v=\sinh(x+\ii y)=\sinh x\cos y+\ii\cosh x\sin y$, \ so $u=\sinh x\cos y$, $v=\cosh x\sin y$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 expanding the exponentials. \\
+$x=a$: $\cos y=\dfrac{u}{\sinh a}$, $\sin y=\dfrac{v}{\cosh a}$ ($\sinh a\ne0$), and $\cos^2y+\sin^2y=1$ gives the ellipse.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+As $y$ runs over $[0,2\pi)$ every point of the ellipse is obtained.
+& \mk{E}{1} & \\
+$y=b$: $\cos b\ne0$ since $\sin b<1$, so $\sinh x=\dfrac{u}{\cos b}$, $\cosh x=\dfrac{v}{\sin b}$, and $\cosh^2-\sinh^2=1$: \ $\Bigl(\dfrac{v}{\sin b}\Bigr)^2-\Bigl(\dfrac{u}{\cos b}\Bigr)^2=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$v=\cosh x\sin b>0$ for all $x$, so only the upper branch occurs (and all of it, as $\sinh x$ takes every real value).
+& \mk{E}{1} & \\
+Intersection ($x=a$, $y=b$): \ $(u,v)=(\sinh a\cos b,\ \cosh a\sin b)$.
+& \mk{B}{1} & The mirror point $(-\sinh a\cos b,\cosh a\sin b)$ also acceptable. \\
+Tangent to the ellipse (vary $y$): $\bigl(-\sinh a\sin b,\ \cosh a\cos b\bigr)$.
+& \mk{M}{1}\mk{A}{1} & Or implicit differentiation: gradient $-\dfrac{\cosh a\cos b}{\sinh a\sin b}$. \\
+Tangent to the hyperbola (vary $x$): $\bigl(\cosh a\cos b,\ \sinh a\sin b\bigr)$.
+& \mk{A}{1} & Gradient $\dfrac{\sinh a\sin b}{\cosh a\cos b}$. \\
+Scalar product $-\sinh a\sin b\cosh a\cos b+\cosh a\cos b\sinh a\sin b=0$ (product of gradients $-1$): the curves cross at right angles.
+& \mk{A}{1} & \\
+\end{marktable}
+
+\begin{center}
+\begin{tikzpicture}[scale=2.1]
+\def\sa{0.888}\def\ca{1.337}\def\sb{0.565}\def\cb{0.825}
+\draw[->,gray] (-1.5,0)--(1.5,0) node[right,black]{$u$};
+\draw[->,gray] (0,-1.55)--(0,1.75) node[above,black]{$v$};
+\draw[blue,thick,domain=0:360,samples=120] plot ({\sa*cos(\x)},{\ca*sin(\x)});
+\draw[red,thick,domain=-1.45:1.45,samples=80] plot ({\cb*sinh(\x)},{\sb*cosh(\x)});
+\draw[ForestGreen,line width=1.6pt] (0,-1)--(0,1);
+\draw[orange,line width=1.6pt] (0,1)--(0,\ca);
+\fill (0,1) circle (0.6pt) node[left,font=\scriptsize]{$(0,1)$};
+\fill (0,-1) circle (0.6pt) node[left,font=\scriptsize]{$(0,-1)$};
+\fill (0.733,0.755) circle (0.7pt);
+\node[font=\scriptsize,right] at (0.76,0.70) {$(\sinh a\cos b,\cosh a\sin b)$};
+\node[blue,font=\scriptsize] at (0.95,-1.05) {ellipse $x=a$};
+\node[red,font=\scriptsize] at (-1.25,1.55) {hyperbola $y=b$};
+\node[ForestGreen,font=\scriptsize,right] at (0.03,-0.45) {(i) $x=0$};
+\node[orange,font=\scriptsize,left] at (-0.03,1.2) {(ii)};
+\node[font=\scriptsize,above right] at (0,\ca) {$\cosh a$};
+\node[font=\scriptsize,below right] at (\sa,0) {$\sinh a$};
+\node[font=\scriptsize,right] at (0.02,0.5) {$\sin b$};
+\end{tikzpicture}\\
+{\small Drawn for $a=0.8$, $b=0.6$. Both curves have foci $(0,\pm1)$.}
+\end{center}
+
+\begin{marktable}
+\mpart{Sketch}
+Ellipse centred at the origin, semi-axes $\sinh a$ (along $u$) and $\cosh a$ (along $v$), so taller than wide.
+& \mk{B}{1} & \\
+Upper hyperbola branch, vertex $(0,\sin b)$ inside the ellipse, crossing it at two points symmetric in the $v$-axis.
+& \mk{B}{1} & \\
+(i) $x=0$: $u=0$, $v=\sin y$: the segment of the $v$-axis from $(0,-1)$ to $(0,1)$ (traversed repeatedly).
+& \mk{B}{1}\mk{B}{1} & B1 on the $v$-axis; B1 correct end points. \\
+(ii) $y=\frac\pi2$, $0\le x\le a$: $u=0$, $v=\cosh x$: the segment from $(0,1)$ to $(0,\cosh a)$, the top of the ellipse.
+& \mk{B}{1}\mk{B}{1} & B1 on the $v$-axis; B1 correct end points. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The right-angle property also follows from conformality of $\sinh$ (derivative $\cosh(x+\ii y)\ne0$ at the
+point); accept this if clearly stated, for the last three marks of the first table.
+\item It is worth noticing (not required) that both conics have foci $(0,\pm1)$: the family is confocal, and (i) is
+the segment joining the foci.
+\end{examnotes}
+\verified{the formulas for $u$ and $v$; both conic equations symbolically; orthogonality of the tangents at 50 random
+values of $a$ and $b$ (\texttt{verify\_1989\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{A rational function and its range}
+\provenance{self}{Written for this project.}
+\qsummary{For $\f(x)=\dfrac{(x-a)(x-b)}{(x-c)(x-d)}$ with $a,b,c,d$ distinct and $a+b\ne c+d$, prove a formula for
+$x\f'(x)/\f(x)$ and deduce that for large $|x|$ the gradient has the sign of $a+b-c-d$; describe how to prove a given
+condition for $z$ to be a value of $\f$; for $a<b$, $a<c<d$, sketch the four cases and say when the range is not all of $\mathbb R$.}
+
+\begin{marktable}
+$\ln|\f|=\ln|x-a|+\ln|x-b|-\ln|x-c|-\ln|x-d|$, so $\dfrac{\f'}{\f}=\dfrac1{x-a}+\dfrac1{x-b}-\dfrac1{x-c}-\dfrac1{x-d}$.
+& \mk{M}{1}\mk{A}{1} & Or the quotient rule. \\
+Multiply by $x$ and use $\dfrac{x}{x-a}=\Bigl(1-\dfrac ax\Bigr)^{-1}$ etc.
+& \mk{A}{1} & AG. \\
+For $|x|\gg|a|,\dots$: $\bigl(1-\frac ax\bigr)^{-1}=1+\frac ax+O(x^{-2})$, so $\dfrac{x\f'}{\f}=\dfrac{a+b-c-d}{x}+O(x^{-2})$.
+& \mk{M}{1}\mk{A}{1} & \\
+Hence $\f'(x)=\dfrac{\f(x)}{x^2}\bigl[(a+b-c-d)+O(1/x)\bigr]$; $\f(x)\to1>0$ and $x^2>0$, so $\f'$ has the sign of $a+b-c-d$ (for large positive and large negative $x$).
+& \mk{E}{1}\mk{E}{1} & E1 $\f>0$ for large $|x|$; E1 $x^2>0$ (sign same at both ends). \\
+\mpart{Method for the range condition}
+$\f(x)=z$ $\iff$ $(1-z)x^2-\bigl(a+b-z(c+d)\bigr)x+(ab-zcd)=0$ with $x\ne c,d$.
+& \mk{M}{1} & \\
+For $z\ne1$ this quadratic has a real root iff its discriminant $D(z)\ge0$.
+& \mk{M}{1} & \\
+Expanding shows that the given left side minus right side equals $(c-d)^2D(z)$, and $(c-d)^2>0$.
+& \mk{A}{1} & Describing the expansion is enough. \\
+Details: $z=1$ gives a linear equation, solvable since $a+b\ne c+d$; and a root $x=c$ or $d$ is impossible, as it would need $(c-a)(c-b)=0$.
+& \mk{E}{1} & \\
+\mpart{When the range is not $\mathbb R$}
+With $P=(a-c)(b-d)$, $Q=(a-d)(b-c)$ the condition is $\bigl[(c-d)^2z+P+Q\bigr]^2\ge4PQ$: it holds for every $z$ iff $PQ\le0$; if $PQ>0$ the values $z$ with $\bigl|(c-d)^2z+P+Q\bigr|<2\sqrt{PQ}$ are missed.
+& \mk{M}{1}\mk{A}{1} & \\
+With $a<c<d$, $(a-c)(a-d)>0$, so $PQ$ has the sign of $(b-c)(b-d)$: the range is all of $\mathbb R$ iff $c<b<d$.
+& \mk{A}{1} & \\
+\end{marktable}
+
+\newcommand{\qfouraxes}[5]{% c, d, a, b positions; title
+  \draw[->,gray] (-7,0)--(7.3,0) node[right,black,font=\scriptsize]{$x$};
+  \draw[gray,dashed] (-7,1)--(7,1) node[right,black,font=\tiny]{$1$};
+  \draw[gray,dashed] (#1,-6)--(#1,6); \draw[gray,dashed] (#2,-6)--(#2,6);
+  \node[font=\tiny,below] at (#1,-6) {$c$}; \node[font=\tiny,below] at (#2,-6) {$d$};
+  \fill (#3,0) circle (2.2pt); \fill (#4,0) circle (2.2pt);
+  \node[font=\tiny,below left] at (#3,0) {$a$}; \node[font=\tiny,below right] at (#4,0) {$b$};
+  \node[font=\small] at (0,7.4) {#5};}
+\begin{center}
+\begin{tikzpicture}[x=0.42cm,y=0.33cm]
+\begin{scope}
+\qfouraxes{1}{3}{-3}{-1}{(1) $a<b<c<d$}
+\draw[blue,thick] plot[smooth] coordinates {(-7,0.9) (-5,0.62) (-3,0) (-2,-0.9) (-1,0) (0,1.4) (0.6,3.5) (0.86,6)};
+\draw[blue,thick] plot[smooth] coordinates {(1.13,-6) (1.5,-3.2) (2,-2.5) (2.5,-3.2) (2.87,-6)};
+\draw[blue,thick] plot[smooth] coordinates {(3.14,6) (3.5,3) (4.5,1.6) (7,1.12)};
+\draw[red,line width=2.2pt] (-7.6,-2.5)--(-7.6,-0.9); \draw[red,densely dotted] (-7.6,-2.5)--(2,-2.5); \draw[red,densely dotted] (-7.6,-0.9)--(-2,-0.9);
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+\qfouraxes{-1}{3}{-3}{1}{(2) $a<c<b<d$}
+\draw[blue,thick] plot[smooth] coordinates {(-7,0.88) (-5,0.55) (-3,0) (-2,-1.2) (-1.4,-3.5) (-1.13,-6)};
+\draw[blue,thick] plot[smooth] coordinates {(-0.87,6) (-0.5,2.6) (0,1.2) (1,0) (2,-1.2) (2.5,-2.6) (2.87,-6)};
+\draw[blue,thick] plot[smooth] coordinates {(3.14,6) (3.5,3) (4.5,1.6) (7,1.12)};
+\end{scope}
+\end{tikzpicture}\\[6pt]
+\begin{tikzpicture}[x=0.42cm,y=0.33cm]
+\begin{scope}
+\qfouraxes{-1}{1}{-3}{4}{(3) $a<c<d<b$, $a+b>c+d$}
+\draw[blue,thick] plot[smooth] coordinates {(-7,1.18) (-5.5,1.32) (-4.4,1.05) (-3,0) (-2,-1.3) (-1.4,-3.5) (-1.13,-6)};
+\draw[blue,thick] plot[smooth] coordinates {(-0.87,6) (-0.5,3.2) (0,2.5) (0.5,3.2) (0.87,6)};
+\draw[blue,thick] plot[smooth] coordinates {(1.13,-6) (1.5,-3) (2.5,-1) (4,0) (5.3,0.55) (7,0.82)};
+\draw[red,line width=2.2pt] (-7.6,1.32)--(-7.6,2.5); \draw[red,densely dotted] (-7.6,2.5)--(0,2.5); \draw[red,densely dotted] (-7.6,1.32)--(-5.5,1.32);
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+\qfouraxes{0}{2}{-3}{4}{(4) $a<c<d<b$, $a+b<c+d$}
+\draw[blue,thick] plot[smooth] coordinates {(-7,0.85) (-5,0.6) (-3,0) (-1.5,-1.3) (-0.4,-3.5) (-0.13,-6)};
+\draw[blue,thick] plot[smooth] coordinates {(0.13,6) (0.5,3.2) (1,2.5) (1.5,3.2) (1.87,6)};
+\draw[blue,thick] plot[smooth] coordinates {(2.13,-6) (2.5,-3) (3.2,-1) (4,0) (5,0.95) (5.9,1.32) (7,1.2)};
+\draw[red,line width=2.2pt] (-7.6,1.32)--(-7.6,2.5); \draw[red,densely dotted] (-7.6,2.5)--(1,2.5); \draw[red,densely dotted] (-7.6,1.32)--(5.9,1.32);
+\end{scope}
+\end{tikzpicture}\\
+{\small Schematic sketches (not to scale; the $y$-axis is omitted because its position depends on the signs of $a,\dots,d$).
+Dashed: the asymptotes $x=c$, $x=d$, $y=1$. The red bar marks the values that $\f$ does not take: it lies between the two turning values. In case (2) there is none: the range is
+all of $\mathbb R$.}
+\end{center}
+
+\begin{marktable}
+\mpart{Sketches}
+The four cases are: (1) $b<c$; (2) $c<b<d$; (3) $b>d$ with $a+b>c+d$; (4) $b>d$ with $a+b<c+d$ (in (1) and (2) $a+b<c+d$ automatically).
+& \mk{B}{1} & Identifying the four cases. \\
+(1): $\f>0$ on $x<a$, $<0$ on $(a,b)$ with a negative minimum, $>0$ on $(b,c)$, $<0$ on $(c,d)$ with a negative maximum, $>0$ on $x>d$; approaches $1$ from below as $x\to-\infty$ and from above as $x\to+\infty$.
+& \mk{B}{1} & \\
+(2): one branch on $(c,d)$ falls from $+\infty$ to $-\infty$ through $b$; no turning point is needed to cover $\mathbb R$.
+& \mk{B}{1} & \\
+(3) and (4): $\f<0$ on $(a,c)$ and $(d,b)$, a positive minimum on $(c,d)$; a maximum above $1$ for $x<a$ in (3), for $x>b$ in (4).
+& \mk{B}{1}\mk{B}{1} & One B1 each. \\
+Asymptotes $x=c$, $x=d$, $y=1$ and zeros $a$, $b$ shown in all four.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Sketches need the right behaviour at each asymptote and the right side of $y=1$ at each end (from the gradient
+result); turning-point values are not required.
+\end{examnotes}
+\verified{the identity and expansion; the given expression is $(c-d)^2$ times the discriminant; the four cases; ``range
+$=\mathbb R$ iff exactly one zero is between the poles'' on 400 random cases (\texttt{verify\_1989\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{The parabolic mirror}
+\provenance{self}{Written for this project.}
+\qsummary{(i) Show that a polar curve has gradient $(r'\tan\theta+r)/(r'-r\tan\theta)$. (ii) A mirror reflects every
+ray parallel to a fixed line $L$ through a fixed point $O$ of $L$; prove that its section by any plane containing $L$
+is a parabola.}
+
+\begin{marktable}
+\mpart{(i)}
+$x=r\cos\theta$, $y=r\sin\theta$: \ $\dfrac{\dd y}{\dd\theta}=r'\sin\theta+r\cos\theta$, \ $\dfrac{\dd x}{\dd\theta}=r'\cos\theta-r\sin\theta$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\dfrac{\dd y}{\dd x}=\dfrac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta}$; divide top and bottom by $\cos\theta$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+An incident ray through a point $P$ of the mirror is parallel to $L$, and the reflected ray passes through $O\in L$, so both lie in the plane through $P$ containing $L$; the normal at $P$ bisects the angle between them, so it lies in that plane too.
+& \mk{E}{1} & \\
+So within any plane containing $L$ the section curve obeys the reflection law in that plane, and it suffices to work in one such plane.
+& \mk{E}{1} & \\
+Pole $O$, initial line along $L$, rays travelling in the direction $\theta=0$. At $P=(r,\theta)$ the ray back towards the source has direction angle $\pi$, the reflected ray $PO$ has direction angle $\theta+\pi$.
+& \mk{M}{1} & Any consistent set-up, e.g.\ matching the figure. \\
+The normal bisects them: direction angle $\pi+\frac\theta2$, i.e.\ the normal is the line at angle $\frac\theta2$, so the tangent has gradient $-\cot\frac\theta2$.
+& \mk{A}{1}\mk{A}{1} & \\
+By (i): \ $\dfrac{r'\tan\theta+r}{r'-r\tan\theta}=-\dfrac{\cos\frac\theta2}{\sin\frac\theta2}$.
+& \mk{M}{1} & \\
+Cross-multiply and multiply by $\cos\theta$: $r'\bigl(\sin\theta\sin\tfrac\theta2+\cos\theta\cos\tfrac\theta2\bigr)=r\bigl(\sin\theta\cos\tfrac\theta2-\cos\theta\sin\tfrac\theta2\bigr)$, i.e.\ $r'\cos\frac\theta2=r\sin\frac\theta2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{r'}{r}=\tan\dfrac\theta2$, so $\ln r=-2\ln\cos\dfrac\theta2+\text{const}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$r=\dfrac{k}{\cos^2\frac\theta2}=\dfrac{2k}{1+\cos\theta}$.
+& \mk{A}{1} & \\
+$r+r\cos\theta=2k$: \ $\sqrt{x^2+y^2}=2k-x$, so $y^2=4k(k-x)$.
+& \mk{M}{1}\mk{A}{1} & \\
+A parabola with focus $O$ and axis $L$, opening towards the incoming light.
+& \mk{A}{1} & \\
+The other bisector (gradient $\tan\frac\theta2$) gives $r'/r=-\cot\frac\theta2$, $r=2k/(1-\cos\theta)$, $y^2=4k(k+x)$: also a parabola with focus $O$ and axis $L$ (the same mirror met from the other side).
+& \mk{B}{1} & Accept either choice if justified. \\
+This holds in every plane containing $L$, which proves the result.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who writes the reflection law as ``the tangent makes equal angles with the incident ray and with
+$PO$'' and so gets $\psi=\frac\pi2-\frac\theta2$ for the angle between radius and tangent ($\tan\psi=r/r'$) has an
+equivalent method: full credit.
+\item Cartesian methods that do not use (i) can earn all the marks for (ii) except the M1 for using (i).
+\end{examnotes}
+\verified{the gradient formula; that $r=2k/(1+\cos\theta)$ has gradient $-\cot\frac\theta2$ and is $y^2=4k(k-x)$;
+and the reflection property by ray tracing at 50 points (\texttt{verify\_1989\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Integrating an inverse function}
+\provenance{self}{Written for this project.}
+\qsummary{With $\f'>0$ on $[a,b]$ and $\g=\f^{-1}$, $\alpha=\f(a)$, $\beta=\f(b)$, prove by a change of variable that
+$\int_a^b\f=b\beta-a\alpha-\int_\alpha^\beta\g$, and the analogous formula for $2\pi\int_a^bx\f(x)\,\dd x$; interpret both.}
+
+\begin{marktable}
+Since $\f'>0$, $\f$ is strictly increasing on $[a,b]$, so $\g$ exists, is differentiable, and maps $[\alpha,\beta]$ onto $[a,b]$.
+& \mk{E}{1} & \\
+In $\int_a^b\f(x)\,\dd x$ put $x=\g(y)$: \ $\dd x=\g'(y)\,\dd y$, limits $\alpha$ to $\beta$: \ $\int_\alpha^\beta y\,\g'(y)\,\dd y$.
+& \mk{M}{1}\mk{A}{1} & Or substitute $y=\f(x)$ in $\int\g(y)\,\dd y$. \\
+By parts: $\bigl[y\,\g(y)\bigr]_\alpha^\beta-\int_\alpha^\beta\g(y)\,\dd y$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\beta b-\alpha a-\int_\alpha^\beta\g(y)\,\dd y$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\fill[blue!15] (1,0) -- plot[domain=1:3,samples=40] (\x,{0.25*\x*\x+0.5}) -- (3,0) -- cycle;
+\fill[red!15] (0,0.75) -- plot[domain=1:3,samples=40] (\x,{0.25*\x*\x+0.5}) -- (0,2.75) -- cycle;
+\draw[->] (-0.2,0)--(3.6,0) node[right]{$x$};
+\draw[->] (0,-0.2)--(0,3.2) node[above]{$y$};
+\draw[thick,domain=0.6:3.25,samples=40] plot (\x,{0.25*\x*\x+0.5}) node[right]{$y=\f(x)$};
+\draw[dashed] (1,0)--(1,0.75)--(0,0.75); \draw[dashed] (3,0)--(3,2.75)--(0,2.75);
+\node[below] at (1,0) {$a$}; \node[below] at (3,0) {$b$};
+\node[left] at (0,0.75) {$\alpha$}; \node[left] at (0,2.75) {$\beta$};
+\node at (2.2,0.6) {$\int_a^b\f$}; \node at (0.85,1.9) {$\int_\alpha^\beta\g$};
+\end{tikzpicture}\\
+{\small Blue $+$ red $=$ rectangle $[0,b]\times[0,\beta]$ minus rectangle $[0,a]\times[0,\alpha]$.}
+\end{center}
+
+\begin{marktable}
+\mpart{Interpretation}
+$\int_a^b\f$ is the area between the curve, the $x$-axis and $x=a$, $x=b$; $\int_\alpha^\beta\g$ is the area between the curve, the $y$-axis and $y=\alpha$, $y=\beta$.
+& \mk{B}{1}\mk{B}{1} & \\
+Together they fill the L-shaped region: the rectangle $b\beta$ minus the rectangle $a\alpha$.
+& \mk{B}{1}\mk{B}{1} & B1 the two rectangles identified; B1 diagram or clear words showing the regions fit together. \\
+\mpart{The second formula}
+$\int_a^bx\f(x)\,\dd x=\int_\alpha^\beta\g(y)\,y\,\g'(y)\,\dd y$ (same substitution).
+& \mk{M}{1}\mk{A}{1} & \\
+$=\Bigl[\tfrac12y\,\g(y)^2\Bigr]_\alpha^\beta-\tfrac12\int_\alpha^\beta\g(y)^2\,\dd y$, since $\g\g'=\frac12(\g^2)'$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=\tfrac12(b^2\beta-a^2\alpha)-\tfrac12\int_\alpha^\beta\g^2$; multiply by $2\pi$.
+& \mk{A}{1} & AG. \\
+Interpretation: rotate the figure about the $y$-axis. $2\pi\int_a^bx\f(x)\,\dd x$ is the volume swept by the blue region (cylindrical shells).
+& \mk{B}{1} & \\
+$\pi\int_\alpha^\beta\g(y)^2\,\dd y$ is the volume swept by the red region (discs of radius $\g(y)$).
+& \mk{B}{1} & \\
+Together they make a cylinder of radius $b$ and height $\beta$ with a cylinder of radius $a$ and height $\alpha$ removed: $\pi b^2\beta-\pi a^2\alpha$.
+& \mk{B}{1}\mk{B}{1} & \\
+The conditions $a>0$, $\alpha>0$ put the whole figure in the first quadrant, so the regions are as described (no signed areas or volumes cancel, and the axis of rotation does not cut the region).
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Integration by parts directly on $\int\f$ (with $u=\f$, $v=x$) followed by the substitution is equally good.
+\end{examnotes}
+\verified{both formulas numerically for $\f(x)=x^3+x$, $\ee^x$ and $x^2$ (\texttt{verify\_1989\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{A differential equation and its initial conditions}
+\provenance{self}{Written for this project.}
+\qsummary{Using a substitution $t=x^\alpha$, solve $xy''-by'+x^{2b+1}y=0$ ($x>0$, $b>-1$); show that for $b>0$
+the conditions $y\to1$, $y'\to0$ as $x\to0$ hold for many solutions; find the $b$ for which they fix a unique solution.}
+
+\begin{marktable}
+$t=x^\alpha$: \ $\dfrac{\dd y}{\dd x}=\alpha x^{\alpha-1}\dfrac{\dd y}{\dd t}$
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd^2y}{\dd x^2}=\alpha(\alpha-1)x^{\alpha-2}\dfrac{\dd y}{\dd t}+\alpha^2x^{2\alpha-2}\dfrac{\dd^2y}{\dd t^2}$
+& \mk{M}{1}\mk{A}{1} & \\
+$xy''-by'=\alpha(\alpha-1-b)x^{\alpha-1}\dfrac{\dd y}{\dd t}+\alpha^2x^{2\alpha-1}\dfrac{\dd^2y}{\dd t^2}$
+& \mk{A}{1} & \\
+Choose $\alpha=b+1$ ($\ne0$ as $b>-1$) to remove the $\frac{\dd y}{\dd t}$ term; then $2\alpha-1=2b+1$.
+& \mk{M}{1}\mk{A}{1} & \\
+The equation becomes $(b+1)^2\dfrac{\dd^2y}{\dd t^2}+y=0$.
+& \mk{A}{1} & \\
+$y=A\cos\dfrac{x^{b+1}}{b+1}+B\sin\dfrac{x^{b+1}}{b+1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Conditions at $x=0$}
+Let $u=\dfrac{x^{b+1}}{b+1}\to0$ as $x\to0$ (since $b+1>0$): $y\to A$, so $A=1$.
+& \mk{B}{1} & \\
+$\dfrac{\dd y}{\dd x}=x^b\bigl(B\cos u-A\sin u\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+If $b>0$: $x^b\to0$ and the bracket is bounded, so $y'\to0$ whatever $B$ is.
+& \mk{E}{1} & \\
+So $y=\cos u+B\sin u$ satisfies both conditions for every $B$: not unique.
+& \mk{A}{1} & \\
+If $b=0$: $y'\to B$, so $B=0$ is forced: unique ($y=\cos x$).
+& \mk{B}{1} & \\
+If $-1<b<0$: $x^b\to\infty$, so $Bx^b\cos u$ diverges unless $B=0$.
+& \mk{M}{1} & \\
+With $B=0$: $y'=-x^b\sin u\sim-\dfrac{x^{2b+1}}{b+1}$, which tends to $0$ iff $2b+1>0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Unique solution exactly when $-\tfrac12<b\le0$ (for $-1<b\le-\tfrac12$ there is no solution: $y'\to-2$ at $b=-\frac12$, and $y'$ is unbounded below it).
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The answer ``$b\le0$'' without excluding $-1<b\le-\tfrac12$ loses only the last two marks.
+\item The paper's ``substitution $x^\alpha$'' has lost its variable; any name for the new variable is fine.
+\end{examnotes}
+\verified{the general solution satisfies the ODE; $\alpha=b+1$ removes the first-derivative term; the limiting
+behaviour of $y'$ in each range of $b$ (\texttt{verify\_1989\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Two transformations generating a group of order 12}
+\provenance{self}{Written for this project.}
+\qsummary{With $\Omega=\ee^{\ii\pi/3}$, prove $\Omega^2-\Omega+1=0$; verify that $R:z\mapsto\Omega^2z$ and
+$T:z\mapsto(\Omega z+\Omega^2)/(2\Omega^2z+1)$ permute $0,1,\Omega^2,-\Omega$; explain why the group they generate has
+order at least 12; decide whether every permutation of the four points is produced.}
+
+\begin{marktable}
+$\Omega^3=\ee^{\ii\pi}=-1$, so $0=\Omega^3+1=(\Omega+1)(\Omega^2-\Omega+1)$, and $\Omega\ne-1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$R$: $0\mapsto0$, $1\mapsto\Omega^2$, $\Omega^2\mapsto\Omega^4=-\Omega$, $-\Omega\mapsto-\Omega^3=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$T(0)=\Omega^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$T(1)=\dfrac{\Omega+\Omega^2}{2\Omega^2+1}=\dfrac{2\Omega-1}{2\Omega-1}=1$ (using $\Omega^2=\Omega-1$).
+& \mk{A}{1} & \\
+$T(\Omega^2)=\dfrac{\Omega^3+\Omega^2}{2\Omega^4+1}=\dfrac{\Omega^2-1}{1-2\Omega}=\dfrac{\Omega-2}{1-2\Omega}=-\Omega$ (as $-\Omega(1-2\Omega)=2\Omega^2-\Omega=\Omega-2$).
+& \mk{M}{1}\mk{A}{1} & \\
+$T(-\Omega)=\dfrac{-\Omega^2+\Omega^2}{-2\Omega^3+1}=0$.
+& \mk{A}{1} & \\
+So $R=(z_1\,z_2\,z_3)$ and $T=(z_0\,z_2\,z_3)$: two 3-cycles.
+& \mk{B}{1} & \\
+\mpart{Order at least 12}
+A M\"obius map fixing three points is the identity, so each element of the group $G$ generated by $R$ and $T$ is determined by how it permutes the four points: $G$ is (isomorphic to) a subgroup of $S_4$, in particular finite.
+& \mk{E}{1} & \\
+$R$ has order 3, so $3$ divides $|G|$ (Lagrange).
+& \mk{M}{1}\mk{A}{1} & \\
+$G$ moves $z_0$ to every point ($T$: $z_0\to z_2$; then $R$: $z_2\to z_3\to z_1$), so the orbit of $z_0$ has size 4 and $|G|=4\,|\mathrm{Stab}(z_0)|$.
+& \mk{M}{1}\mk{A}{1} & Or: $R,R^2$ and the identity fix $z_0$, so $|\mathrm{Stab}(z_0)|\ge3$. \\
+Hence $12$ divides $|G|$, so $|G|\ge12$.
+& \mk{A}{1} & \\
+\mpart{Missing permutations}
+$R$ and $T$ are 3-cycles, i.e.\ even permutations, and products of even permutations are even.
+& \mk{M}{1}\mk{A}{1} & \\
+So no odd permutation (e.g.\ swapping $z_0$ and $z_1$ only) can be produced: $G$ is exactly the 12 even permutations ($A_4$), and the other 12 permutations are unobtainable.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An argument that lists 12 distinct permutations obtainable from $R$ and $T$ (without a full table) is acceptable
+for the ``at least 12'' marks.
+\item ``Yes'' with a single correct example of an unobtainable permutation and the parity reason earns all three
+final marks.
+\end{examnotes}
+\verified{$\Omega^2-\Omega+1=0$; the images of all four points under $R$ and $T$ exactly; that the generated group has
+order 12 both as permutations and as M\"obius matrices, and is the set of even permutations
+(\texttt{verify\_1989\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A matrix integrating factor}
+\provenance{self}{Written for this project.}
+\qsummary{For $\vect A=\begin{pmatrix}-3&-1\\8&3\end{pmatrix}$ and $\vect F=\vect I+\sum t^n\vect A^n/n!$, find
+$\vect A^2$, show $\vect F=\vect I\cosh t+\vect A\sinh t$, $\vect F^{-1}=\vect I\cosh t-\vect A\sinh t$ and
+$\vect F'=\vect F\vect A$; solve $\vect r'+\vect A\vect r=\vect 0$ with $\vect r(0)=(\alpha,\beta)$ using $\vect F$.}
+
+\begin{marktable}
+$\vect A^2=\begin{pmatrix}9-8&3-3\\-24+24&-8+9\end{pmatrix}=\vect I$.
+& \mk{B}{1}\mk{B}{1} & \\
+So $\vect A^n=\vect I$ ($n$ even), $\vect A$ ($n$ odd): \ $\vect F=\vect I\sum_{n\text{ even}}\dfrac{t^n}{n!}+\vect A\sum_{n\text{ odd}}\dfrac{t^n}{n!}$
+& \mk{M}{1}\mk{A}{1} & $n=0$ term is $\vect I$. \\
+$=\vect I\cosh t+\vect A\sinh t$.
+& \mk{A}{1} & AG. \\
+$(\vect I\cosh t+\vect A\sinh t)(\vect I\cosh t-\vect A\sinh t)=\vect I\cosh^2t-\vect A^2\sinh^2t=\vect I$.
+& \mk{M}{1}\mk{A}{1} & $\vect I$ and $\vect A$ commute. \\
+$\dfrac{\dd\vect F}{\dd t}=\vect I\sinh t+\vect A\cosh t$
+& \mk{M}{1}\mk{A}{1} & \\
+$\vect F\vect A=\vect A\cosh t+\vect A^2\sinh t=\vect A\cosh t+\vect I\sinh t=\dfrac{\dd\vect F}{\dd t}$.
+& \mk{A}{1} & AG. \\
+\mpart{The differential equation}
+Multiply on the left by $\vect F$: $\vect F\vect r'+\vect F\vect A\vect r=\vect F\vect r'+\vect F'\vect r=\dfrac{\dd}{\dd t}(\vect F\vect r)$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\vect F\vect r$ is constant; at $t=0$, $\vect F=\vect I$, so $\vect F\vect r=(\alpha,\beta)^{\mathsf T}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\vect r=\vect F^{-1}\begin{pmatrix}\alpha\\\beta\end{pmatrix}=\cosh t\begin{pmatrix}\alpha\\\beta\end{pmatrix}-\sinh t\,\vect A\begin{pmatrix}\alpha\\\beta\end{pmatrix}$
+& \mk{M}{1} & \\
+$-\vect A\begin{pmatrix}\alpha\\\beta\end{pmatrix}=\begin{pmatrix}3\alpha+\beta\\-8\alpha-3\beta\end{pmatrix}$
+& \mk{A}{1} & \\
+$x=\alpha\cosh t+(3\alpha+\beta)\sinh t$, \ $y=\beta\cosh t-(8\alpha+3\beta)\sinh t$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+Check: at $t=0$, $(x,y)=(\alpha,\beta)$; and $x'=-(-3x-y)$, i.e.\ $x'+(-3x-y)=0$, holds.
+& \mk{B}{1} & Any valid check. \\
+The order matters: the integrating factor goes on the left, and $\vect F'=\vect F\vect A$ (not $\vect A\vect F$, though here they are equal).
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{$\vect A^2=\vect I$; $\vect F$ against \texttt{scipy.linalg.expm}; $\vect F^{-1}$; $\vect F'=\vect F\vect A$; that the
+stated $x(t),y(t)$ satisfy the system and initial conditions (\texttt{verify\_1989\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Lines and planes}
+\provenance{self}{Written for this project.}
+\qsummary{State conditions for two lines to meet in exactly one point; find the two values of $b$ for which
+$x+y+bz=b+2$, $bx+by+z=2b+1$ do not meet in a line, and otherwise write the line as $\vect r=\vect a+\lambda\vect u$
+with $\vect a\cdot\vect u=0$; find conditions on $b,c,d$ for the line $\vect r=(0,0,c)+\mu(1,d,0)$ to have exactly one
+point satisfying both equations.}
+
+\begin{marktable}
+$\vect u\ne\vect0$, $\vect v\ne\vect0$ and $\vect u\times\vect v\ne\vect 0$ (not parallel).
+& \mk{B}{1} & \\
+Coplanar: $(\vect b-\vect a)\cdot(\vect u\times\vect v)=0$.
+& \mk{B}{1}\mk{B}{1} & \\
+Then $\vect a+\lambda\vect u=\vect b+\mu\vect v$ has exactly one solution $(\lambda,\mu)$, since $\vect u,\vect v$ are independent.
+& \mk{E}{1} & \\
+\mpart{The planes}
+Normals $\vect n_1=(1,1,b)$, $\vect n_2=(b,b,1)$; $\vect n_1\times\vect n_2=(1-b^2)(1,-1,0)$, zero iff $b=\pm1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$b=1$: both are $x+y+z=3$; \ $b=-1$: both are $x+y-z=1$. The planes coincide, so they do not meet in a line.
+& \mk{A}{1}\mk{B}{1} & B1 noticing they coincide (not parallel and distinct). \\
+Otherwise the line has direction $\vect u=(1,-1,0)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\vect a\cdot\vect u=0$ means $\vect a=(p,p,q)$: $2p+bq=b+2$, $2bp+q=2b+1$.
+& \mk{M}{1} & \\
+Eliminating $q$: $2p(1-b^2)=2(1-b^2)$, so $p=1$, $q=1$.
+& \mk{A}{1}\mk{A}{1} & \\
+$\vect r=(1,1,1)+\lambda(1,-1,0)$ (the same line for every $b\ne\pm1$).
+& \mk{A}{1} & \\
+\mpart{One common point}
+On the given line $x=\mu$, $y=d\mu$, $z=c$; with $s=\mu(1+d)$: \ $s+bc=b+2$, \ $bs+c=2b+1$.
+& \mk{M}{1} & \\
+$b\times$(first) $-$ (second): \ $(b^2-1)(c-1)=0$ is needed for any solution.
+& \mk{M}{1}\mk{A}{1} & \\
+Then $s$ is determined, and $\mu$ is unique iff $1+d\ne0$.
+& \mk{A}{1} & \\
+Exactly one point iff $d\ne-1$ and ($c=1$ or $b=\pm1$).
+& \mk{A}{1} & \\
+Interpretation: for $b\ne\pm1$ the line must meet $(1,1,1)+\lambda(1,-1,0)$ (coplanar: $c=1$; not parallel: $d\ne-1$); for $b=\pm1$ it need only cross the single plane (not parallel to it: $d\ne-1$).
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{the cross product; that the planes coincide for $b=\pm1$; that $(1,1,1)$ lies on both planes for every $b$;
+the elimination identity; and the final condition on a grid of $(b,c,d)$ (\texttt{verify\_1989\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A tile falling in a lift}
+\provenance{self}{Written for this project. The printed fall time contains a slip; see the notes.}
+\qsummary{A lift of mass $M$ and a counterweight of mass $M$ hang over a light smooth pulley, at rest. A tile of mass
+$m$ falls from the ceiling of the lift (height $h$). Find the time to reach the floor; show that the perfectly
+inelastic impact brings the lift to rest, and that the energy lost is $mgh$.}
+
+\begin{marktable}
+Initially in equilibrium, so the lift's mass $M$ includes the tile; after the tile leaves, the lift has mass $M-m$.
+& \mk{B}{1} & \\
+Lift (up, acceleration $f$): $(M-m)f=T-(M-m)g$; \ counterweight (down): $Mf=Mg-T$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$f=\dfrac{mg}{2M-m}$, upwards.
+& \mk{A}{1} & \\
+The tile falls freely with acceleration $g$.
+& \mk{B}{1} & \\
+Acceleration of the tile relative to the lift: $g+f=\dfrac{2Mg}{2M-m}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$h=\tfrac12\cdot\dfrac{2Mg}{2M-m}\,t^2$
+& \mk{M}{1} & \\
+$t=\sqrt{\dfrac{(2M-m)h}{Mg}}$ \;$\Bigl(=\sqrt{\dfrac{2(M-\frac12m)h}{Mg}}\Bigr)$.
+& \mk{A}{1} & See notes. \\
+\mpart{The impact}
+Just before: lift up and counterweight down with speed $V=ft=\dfrac{mgt}{2M-m}$; tile down with speed $gt$.
+& \mk{M}{1}\mk{A}{1} & \\
+Impulse $J$ in the cable; combined lift and tile (mass $M$) end with upward speed $w$, counterweight down with $w$: \ $Mw-\bigl[(M-m)V-mgt\bigr]=J$, \ $Mw-MV=-J$.
+& \mk{M}{1}\mk{A}{1} & \\
+Adding: $2Mw=(2M-m)V-mgt=mgt-mgt=0$, so $w=0$: the lift is brought to rest.
+& \mk{A}{1} & AG. \\
+(Equivalently: the external forces along the cable balance throughout, so the total momentum along the cable stays $0$.)
+&  & Accept this argument for the previous three marks. \\
+\mpart{Energy}
+Kinetic energy just before impact: $\tfrac12(2M-m)V^2+\tfrac12m(gt)^2$; just after: $0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Up to the impact energy is conserved: the lift side rises $s$, the counterweight falls $s$, the tile falls $h-s$; potential energy lost $=Mgs-(M-m)gs+mg(h-s)=mgh$.
+& \mk{M}{1}\mk{A}{1} & Or evaluate the kinetic energy directly. \\
+So the energy lost in the impact (and overall) is $mgh$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{The printed time.} The database text gives $\sqrt{2(M-m)h/(Mg)}$, which is what one gets by leaving out the
+counterweight's inertia; most likely a $\tfrac12$ has been lost (``$M-\frac12m$''). Award full marks for the correct time with
+the discrepancy noted; forcing the printed answer loses the final A mark of the first part.
+\item The other two results do not depend on this: the lift stops and the loss is $mgh$ for any fall time.
+\end{examnotes}
+\verified{accelerations, fall time, zero momentum along the cable, energy lost $mgh$ (\texttt{verify\_1989\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{A rectangular lamina on two pegs}
+\provenance{self}{Written for this project.}
+\qsummary{A uniform $2a\times2b$ lamina rests in a vertical plane on two smooth pegs at the same level, $d$ apart, with
+one corner below them. Show that if the corner is less than $a$ from the peg on the side of length $2a$, it is less than
+$b$ from the other peg; and show $b\cos\theta-a\sin\theta=d\cos2\theta$, where $\theta$ is the angle of the sides of length $2b$ to the horizontal.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\def\t{35}
+\coordinate (C) at (0,0);
+\coordinate (E1) at ({-sin(\t)},{cos(\t)});
+\coordinate (E2) at ({cos(\t)},{sin(\t)});
+\coordinate (A2) at ($2.4*(E1)$); \coordinate (B2) at ($3.2*(E2)$);
+\coordinate (D) at ($(A2)+(B2)$);
+\draw[thick,fill=black!5] (C)--(A2)--(D)--(B2)--cycle;
+\coordinate (P1) at ($1.044*(E1)$); \coordinate (P2) at ($1.491*(E2)$);
+\coordinate (G) at ($1.2*(E1)+1.6*(E2)$); \coordinate (K) at ($1.044*(E1)+1.491*(E2)$);
+\fill (P1) circle (1.6pt); \fill (P2) circle (1.6pt);
+\draw[dashed,gray] (P1)--(P2);
+\draw[->,red,thick] (P1)--($(P1)+0.9*(E2)$) node[above,font=\scriptsize]{$R_1$};
+\draw[->,red,thick] (P2)--($(P2)+0.7*(E1)$) node[above,font=\scriptsize]{$R_2$};
+\draw[red,densely dotted] ($(P1)+0.9*(E2)$)--(K); \draw[red,densely dotted] ($(P2)+0.7*(E1)$)--(K);
+\fill (G) circle (1.2pt) node[right,font=\scriptsize]{$G$};
+\draw[->,blue,thick] (G)--($(G)+(0,-1.0)$) node[below,font=\scriptsize]{$W$};
+\draw[blue,densely dotted] (G)--($(G)+(0,0.9)$);
+\fill[red] (K) circle (1.1pt) node[above left,font=\scriptsize]{$K$};
+\node[below,font=\scriptsize] at (C) {corner $C$};
+\node[left,font=\scriptsize] at ($0.5*(P1)$) {$p$};
+\node[below right,font=\scriptsize] at ($0.5*(P2)$) {$q$};
+\draw (0.6,0) arc (0:\t:0.6); \node[font=\scriptsize] at (0.78,0.2) {$\theta$};
+\draw[gray] (-0.3,0)--(1.2,0);
+\node[font=\scriptsize] at ($(A2)+(-0.25,0.1)$) {$2a$ side}; \node[font=\scriptsize] at ($(B2)+(0.45,-0.05)$) {$2b$ side};
+\end{tikzpicture}\\
+{\small Drawn for $a=1.2$, $b=1.6$, $\theta=35^\circ$; then $d=1.82$, $p=1.04<a$ and $q=1.49<b$.}
+\end{center}
+
+\begin{marktable}
+Forces: weight $W$ at the centre $G$; smooth pegs give reactions perpendicular to the sides they touch.
+& \mk{B}{1} & \\
+So the reaction $R_1$ on the $2a$ side is parallel to the $2b$ sides, and $R_2$ on the $2b$ side is parallel to the $2a$ sides.
+& \mk{B}{1}\mk{B}{1} & \\
+Three forces in equilibrium are concurrent (or take moments about the meet of two of them).
+& \mk{M}{1} & \\
+Axes along the two sides from the corner $C$: pegs at $(p,0)$ and $(0,q)$; the reactions meet at $K=(p,q)$; $G=(a,b)$.
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & \\
+$\overrightarrow{GK}=(p-a,\,q-b)$ must be vertical. The $2a$ sides make angle $\frac\pi2-\theta$ with the horizontal, so its horizontal component is $(q-b)\cos\theta-(p-a)\sin\theta=0$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 the angle $\frac\pi2-\theta$; A1 the equation. \\
+$\sin\theta,\cos\theta>0$, so $p-a$ and $q-b$ have the same sign: $p<a\Rightarrow q<b$.
+& \mk{E}{1}\mk{E}{1} & AG. \\
+\mpart{The relation}
+Pegs level: $p\cos\theta=q\sin\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Pegs $d$ apart: $p\sin\theta+q\cos\theta=d$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $p=d\sin\theta$, $q=d\cos\theta$.
+& \mk{A}{1} & \\
+Substitute: $(d\cos\theta-b)\cos\theta=(d\sin\theta-a)\sin\theta$
+& \mk{M}{1} & \\
+$d(\cos^2\theta-\sin^2\theta)=b\cos\theta-a\sin\theta$, i.e.\ $b\cos\theta-a\sin\theta=d\cos2\theta$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Resolving and taking moments about $C$ (or a peg) is an equally good method; award the marks at equivalent stages.
+\end{examnotes}
+\verified{200 random configurations: pegs level and $d$ apart, forces concurrent, $p<a\iff q<b$ (\texttt{verify\_1989\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Dynamically equivalent systems}
+\provenance{self}{Written for this project.}
+\qsummary{Define dynamical equivalence (same mass, centre of mass and moments of inertia about axes through the centre);
+show it gives equal moments about every axis; find the three-particle system equivalent to a uniform rod; deduce the
+nine-particle system for a rectangular lamina and the moment of inertia of a square about a diagonal; for a rod with
+density proportional to distance from one end, set up and solve the equations for end and mid-point masses.}
+
+\begin{marktable}
+Any axis $\ell$ is parallel to an axis $\ell_O$ through $O$, at distance $h$. Parallel axes: $I_\ell=I_{\ell_O}+mh^2$ for the body and for the particles.
+& \mk{M}{1}\mk{A}{1} & \\
+Same $m$, same $O$, same $I_{\ell_O}$, so the same $I_\ell$.
+& \mk{E}{1} & \\
+\mpart{Uniform rod}
+Masses $m_1$ at each end (equal, so the centre of mass is the mid-point), $m_2$ at the middle: $2m_1+m_2=m$.
+& \mk{B}{1} & \\
+About the perpendicular axis through $O$: $\tfrac13ma^2=2m_1a^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$m_1=\tfrac16m$, $m_2=\tfrac23m$.
+& \mk{A}{1} & \\
+About an axis through $O$ at angle $\phi$ to the rod both moments are multiplied by $\sin^2\phi$ (both $0$ along the rod), so they agree for every axis through $O$.
+& \mk{E}{1} & \\
+\mpart{Rectangular lamina}
+Cut the lamina into thin strips parallel to one side; replace each by $\frac16$ of its mass at each end and $\frac23$ at its middle. The ends form two uniform rods (two opposite edges) of mass $\frac16M$ each; the middles form a uniform rod through the centre of mass $\frac23M$.
+& \mk{M}{1}\mk{A}{1} & \\
+Each replacement keeps the moment about \emph{every} axis (first result) and the centre of mass, so the new system is equivalent to the lamina.
+& \mk{E}{1} & \\
+Repeat with these three rods: edges give $\frac1{36}M$ at each corner and $\frac19M$ at the middles of those edges; the central rod gives $\frac19M$ at the middles of the other edges and $\frac49M$ at the centre.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{Square about a diagonal}
+Side $2a$; on the diagonal: two corners and the centre (contribute $0$). Other corners at distance $a\sqrt2$; mid-points of sides at $a/\sqrt2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$I=2\cdot\tfrac{M}{36}\cdot2a^2+4\cdot\tfrac M9\cdot\tfrac{a^2}2=\tfrac19Ma^2+\tfrac29Ma^2=\tfrac13Ma^2$.
+& \mk{A}{1} & \\
+\mpart{Non-uniform rod}
+Length $2a$, density $ks$ at distance $s$ from the light end; $m=2ka^2$; centre of mass at $\frac43a$ from the light end; $\int_0^{2a}ks\cdot s^2\,\dd s=2ma^2$.
+& \mk{B}{1} & \\
+Masses $m_1,m_2,m_3$ at $s=0,a,2a$: \ $m_1+m_2+m_3=m$, \ $m_2a+2am_3=\tfrac43am$, \ $m_2a^2+4a^2m_3=2ma^2$.
+& \mk{M}{1}\mk{A}{1} & Second moment about any one point; as for the uniform rod this covers every axis through the centre. \\
+$m_3=\tfrac13m$, $m_2=\tfrac23m$, $m_1=0$: only two particles are needed.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Taking the second moment about the centre of mass instead: $m_1(\frac43a)^2+m_2(\frac13a)^2+m_3(\frac23a)^2=\frac29ma^2$; equivalent.
+\item The rod of the last part may be taken of length $l$; the masses do not depend on it.
+\end{examnotes}
+\verified{the rod masses; that the nine-particle system has the same first and second moments as the lamina (hence
+the same moment about every axis); $\frac13Ma^2$ by direct integration too; the non-uniform rod masses
+(\texttt{verify\_1989\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{A string over the edge of a table}
+\provenance{self}{Written for this project.}
+\qsummary{A string of length $l$ is fixed to a thin smooth table at distance $l-a$ from an edge; a particle on its end
+is held a distance $a$ beyond the edge with the string horizontal and taut, then released. Find the tension when the
+string has turned through $\theta$, and show that the largest force on the edge is $8mg/\sqrt3$.}
+
+\begin{marktable}
+The part on the table is fixed and taut, so the particle moves on a circle of radius $a$ about the edge $E$ (passing under the thin table for $\theta>\frac\pi2$).
+& \mk{B}{1} & \\
+Energy: $\tfrac12mv^2=mga\sin\theta$, so $v^2=2ga\sin\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Towards $E$: $T-mg\sin\theta=\dfrac{mv^2}{a}$
+& \mk{M}{1}\mk{A}{1} & \\
+$T=3mg\sin\theta$.
+& \mk{A}{1} & \\
+$T\ge0$ for $0\le\theta\le\pi$, so the string stays taut; the particle comes to rest at $\theta=\pi$ (under the table).
+& \mk{E}{1} & \\
+\mpart{Force on the edge}
+The edge is smooth, so the tension is $T$ on both sides; the force on the edge is the sum of the pulls along the two straight parts.
+& \mk{B}{1}\mk{M}{1} & \\
+Along the table: $T(-1,0)$; towards the particle: $T(\cos\theta,-\sin\theta)$. Sum $T(\cos\theta-1,-\sin\theta)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Magnitude $T\sqrt{2-2\cos\theta}=2T\sin\frac\theta2$.
+& \mk{A}{1}\mk{A}{1} & \\
+$F=6mg\sin\theta\sin\tfrac\theta2=12mg\sin^2\tfrac\theta2\cos\tfrac\theta2=12mg(c-c^3)$, \ $c=\cos\frac\theta2\in[0,1]$.
+& \mk{A}{1} & \\
+$\dfrac{\dd}{\dd c}(c-c^3)=1-3c^2=0$
+& \mk{M}{1}\mk{A}{1} & \\
+$c=\frac1{\sqrt3}$ (a maximum: $F=0$ at both ends $c=0,1$).
+& \mk{A}{1}\mk{E}{1} & \\
+$F_{\max}=12mg\cdot\tfrac{1}{\sqrt3}\cdot\tfrac23=\dfrac{8mg}{\sqrt3}$.
+& \mk{A}{1} & AG. \\
+It occurs at $\cos\theta=2c^2-1=-\frac13$, $\theta\approx109.5^\circ$, when the particle is below the table: this is why the table must be thin.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Restricting to $0\le\theta\le\frac\pi2$ gives a largest value $3\sqrt2\,mg$ at $\theta=\frac\pi2$, which misses the
+answer: award at most the marks up to $F=6mg\sin\theta\sin\frac\theta2$ and the method mark for maximising.
+\end{examnotes}
+\verified{the tension from the radial equation; $|F|=6mg\sin\theta\sin\frac\theta2$; its maximum $8mg/\sqrt3$ at
+$\cos\theta=-\frac13$ by a fine grid search (\texttt{verify\_1989\_S2.py}, Q14).}
+
+%% =====================================================================
+\question{15}{A random triangle in a semicircle}
+\provenance{self}{Written for this project.}
+\qsummary{Two points are chosen independently and uniformly on the whole boundary (arc and diameter) of a unit
+semicircle. Find the probability that exactly one lies on the diameter; with $A$ the area of the triangle they make with
+the centre, show that $\E(A)$ is $(2\pi)^{-1}$ given exactly one on the diameter, $\pi^{-1}$ given none, and $(2+\pi)^{-1}$ overall.}
+
+\begin{marktable}
+Perimeter $\pi+2$: \ $\Prob(\text{diameter})=\dfrac2{\pi+2}$, $\Prob(\text{arc})=\dfrac\pi{\pi+2}$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & \\
+$\Prob(\text{exactly one on diameter})=2\cdot\dfrac2{\pi+2}\cdot\dfrac\pi{\pi+2}=\dfrac{4\pi}{(\pi+2)^2}$.
+& \mk{M}{1}\mk{A}{1} & Factor 2 for the order. \\
+\mpart{(i)}
+One point at distance $|X|$ from the centre $O$ on the diameter ($|X|$ uniform on $[0,1]$); the other at angle $\phi$ on the arc ($\phi$ uniform on $[0,\pi]$). Area $\tfrac12|X|\sin\phi$.
+& \mk{M}{1}\mk{A}{1} & Base on the diameter, height $\sin\phi$. \\
+Independent, so $\E(A)=\tfrac12\E|X|\,\E\sin\phi$.
+& \mk{M}{1} & \\
+$\E|X|=\tfrac12$, \ $\E\sin\phi=\dfrac1\pi\int_0^\pi\sin\phi\,\dd\phi=\dfrac2\pi$.
+& \mk{A}{1}\mk{A}{1} & \\
+$\E(A)=\tfrac12\cdot\tfrac12\cdot\tfrac2\pi=\dfrac1{2\pi}$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Points at angles $\phi_1,\phi_2$; area $\tfrac12\cdot1\cdot1\cdot\sin|\phi_1-\phi_2|$, and $|\phi_1-\phi_2|$ is the arc distance $X$, with the given density.
+& \mk{M}{1}\mk{A}{1} & \\
+$\E(A)=\displaystyle\int_0^\pi\tfrac12\sin x\cdot\frac{2(\pi-x)}{\pi^2}\,\dd x=\frac1{\pi^2}\int_0^\pi(\pi-x)\sin x\,\dd x$.
+& \mk{M}{1} & \\
+$\int_0^\pi(\pi-x)\sin x\,\dd x=2\pi-\pi=\pi$ (by parts, $\int_0^\pi x\sin x\,\dd x=\pi$).
+& \mk{A}{1} & \\
+$\E(A)=\dfrac1\pi$.
+& \mk{A}{1} & AG. \\
+\mpart{Overall}
+Both on the diameter: $A=0$.
+& \mk{B}{1} & \\
+$\E(A)=\dfrac{4\pi}{(\pi+2)^2}\cdot\dfrac1{2\pi}+\dfrac{\pi^2}{(\pi+2)^2}\cdot\dfrac1\pi+0$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{2+\pi}{(\pi+2)^2}=\dfrac1{2+\pi}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\verified{all three expectations exactly with sympy, and by Monte Carlo with $2\times10^6$ pairs of points
+(\texttt{verify\_1989\_S2.py}, Q15).}
+
+%% =====================================================================
+\question{16}{Quality control of widgets}
+\provenance{self}{Written for this project.}
+\qsummary{Batches of $n+N$ widgets, each faulty with probability $p$ independently. A sample of $n\ge2$ is tested; if
+it has two or more faults the whole batch is corrected, otherwise nothing is corrected. Prove the given formula for the
+probability of exactly $k$ faulty widgets afterwards ($k\le N$), check it for $k=N+1$, and find the expected number.}
+
+\begin{marktable}
+Let $S$ = faults in the sample, $Y$ = faults among the other $N$ (independent binomials). After control: $0$ if $S\ge2$; $S+Y$ if $S\le1$.
+& \mk{B}{1} & \\
+For $1\le k\le N$: $\{S=0,Y=k\}$ or $\{S=1,Y=k-1\}$.
+& \mk{M}{1} & \\
+$\Prob(S=0,Y=k)=(1-p)^n\binom Nkp^k(1-p)^{N-k}$
+& \mk{A}{1} & \\
+$\Prob(S=1,Y=k-1)=np(1-p)^{n-1}\binom N{k-1}p^{k-1}(1-p)^{N-k+1}$
+& \mk{A}{1} & \\
+Total: $p^k(1-p)^{N+n-k}\Bigl[\binom Nk+n\binom N{k-1}\Bigr]$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\binom Nk+n\binom N{k-1}=\dfrac{N!}{k!(N-k+1)!}\bigl[(N-k+1)+nk\bigr]$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{[N+1+k(n-1)]\,N!}{(N-k+1)!\,k!}$, giving the result.
+& \mk{A}{1} & AG. \\
+The formula needs $k\ge1$: for $k=0$ the corrected batches ($S\ge2$) must be added.
+& \mk{E}{1} & \\
+$k=N+1$: only $\{S=1,Y=N\}$: probability $np(1-p)^{n-1}p^N=np^{N+1}(1-p)^{n-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Formula: $\dfrac{(N+1)n\,N!}{0!\,(N+1)!}p^{N+1}(1-p)^{n-1}=np^{N+1}(1-p)^{n-1}$. \checkmark
+& \mk{A}{1} & \\
+\mpart{Expectation}
+$\E=\E\bigl[(S+Y)\mathbf 1_{S\le1}\bigr]=\E\bigl[S\mathbf 1_{S\le1}\bigr]+\E(Y)\Prob(S\le1)$ (independence).
+& \mk{M}{1}\mk{A}{1} & Or $\sum k\,\Prob(k)$ directly. \\
+$\E[S\mathbf 1_{S\le1}]=\Prob(S=1)=np(1-p)^{n-1}$; \ $\E(Y)=Np$.
+& \mk{A}{1} & \\
+$\Prob(S\le1)=(1-p)^n+np(1-p)^{n-1}=(1-p)^{n-1}(1-p+np)$.
+& \mk{B}{1} & \\
+$\E=p(1-p)^{n-1}\bigl[n+N(1-p+np)\bigr]$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\bigl[N+n+pN(n-1)\bigr]p(1-p)^{n-1}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\verified{the distribution after control by exact enumeration for 36 parameter sets: the formula for
+$1\le k\le N+1$, its failure at $k=0$, and the expectation (\texttt{verify\_1989\_S2.py}, Q16).}
+
+\end{document}
