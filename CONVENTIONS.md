@@ -95,6 +95,9 @@ summary table of key answers, any transcription errata, and a contents list.
   (e.g. a text extraction, as for 1988), say so in the PDF and README and list every reading that needed judgement.
   Reading the `.tex` file in a browser that can reach `step.maths.org` (as for 1989) gives the exact source and is
   much better than a PDF text extraction; prefer it when the build environment is blocked.
+  With no browser either (as for 1990), a web-reading tool pointed at the `.tex` URL will not return the whole
+  file, but gives each question's mathematics verbatim if asked for every expression verbatim, in short fragments,
+  and verbatim sentences if asked for them one at a time. Cross-check anything that looks wrong this way.
 - **2019 onwards:** not in that database (checked Dec 2026). Use the OCR / Cambridge Assessment STEP
   pages, which also publish official mark schemes and examiner reports for recent years.
 - **Expert solutions:** S. Siklos, *Advanced Problems in Mathematics: Preparing for University*

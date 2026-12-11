@@ -1,0 +1,879 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1990}{III}{https://step.maths.org/sites/default/files/stepdbquestions/90/90-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/90/90-S3.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1990}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/90/90-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1990 has been published, and no Freedom of Information release of
+one was found; no 1990 Paper III question appears in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book
+Publishers, CC BY), whose contents list was searched. Every scheme in this document is \textbf{self-generated}: the
+solutions were worked from first principles and every final answer and key intermediate result was checked by computer
+algebra, exact enumeration, simulation or numerical integration (\texttt{1990/verify/verify\_1990\_S3.py}, 95 checks, all
+pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and transcription notes}
+The database files could not be downloaded from the build environment (its network policy blocks
+\texttt{step.maths.org}). The questions were read from the database's \LaTeX{} source (\texttt{90-S3.tex}) through a web
+reader that returns each question's mathematics verbatim, as \LaTeX{} fragments, and its wording in close paraphrase;
+Questions 3, 4, 13, 15 and the doubtful formulas below were also read in verbatim quotation. The source is a retyped copy
+of the 1990 paper; these are the points where it is wrong or incomplete, and the reading this scheme uses:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q5: ``if $y=\sin^{-1}y$'' must be $y=\sin^{-1}x$ (the identity to be proved is in $x$).
+\item Q7: ``sketch the graph of $y=4x^4-4a^3-a^4$'' has lost an $x$: it is the quartic $y=4x^4-4a^3x-a^4$ of the inequality
+just proved. Both are sketched quickly; the scheme marks the intended one.
+\item Q8: \textbf{as printed, the solution is not elementary.} With right-hand side $(x^3+3x)\ee^x$ the second integration
+needs $\int\ee^x/x\,\dd x$. The scheme gives that answer (in terms of $\int_2^x\ee^t/t\,\dd t$) and also the answer for
+$(x^3+3x^2)\ee^x=(x^3\ee^x)'$, which is very probably what was set (a lost superscript). The method marks are the same.
+\item Q9(iv): \textbf{the printed identity is false.} Its first term is printed $\frac{\dd u}{\dd\theta}\frac{\dd^2u}{\dd\theta^2}$;
+it must be $\frac{\dd u}{\dd\theta}\frac{\dd^2v}{\dd\theta^2}$, which makes the identity $\frac{\dd}{\dd\theta}\bigl(\frac{\dd u}{\dd\theta}
+\frac{\dd v}{\dd\theta}\bigr)+\bigl(\frac{\dd u}{\dd\theta}\bigr)^2=0$, true. As printed the left side is $\sec^2\theta\tan\theta+1\ne0$.
+\item Q14: ``moves \dots\ a distance in the direction of this line'' has lost the symbol for the distance. The work is
+$3\sqrt{17}$ units per unit distance ($3\sqrt{17}\,d$ for distance $d$).
+\item Minor slip with no effect: Q16 has ``$3-2\sqrt{2.}$'' (a stray full stop inside the root).
+\end{itemize}
+Candidates who work from the corrected statements, or who point out a misprint and proceed sensibly, earn full marks.
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & $\tan9\theta$ and $\tan\frac{k\pi}9$ & $s^3-33s^2+27s-3=0$ has roots $\tan^2\frac\pi9,\tan^2\frac{2\pi}9,\tan^2\frac{4\pi}9$; product of tangents $\sqrt3$; $\sum\tan^6=33273$.\\
+2 & Points on a twisted cubic & $\det[\vect a,\vect b,\vect c]=\pm abc(a-b)(b-c)(c-a)\ne0$, so $OA$, $BC$ skew; $ab=1$: $\cos A\hat OB=3/(a^2+1+a^{-2})\in(0,1)$.\\
+3 & Elements of a group & $ab=(ab)^{-1}=ba$; $dc=c^{-1}(cd)c$; $c^{-n}b^sc^n=b^{sr^n}$ by induction.\\
+4 & Sums of cosines & $\frac{\sin(n+1)\beta\cos(\alpha+n\beta)}{\sin\beta}$; $2^n\cos^n\beta\cos(\alpha+n\beta)$; $\sum\cos r\theta\sec^r\theta$ via $z=1+\ii\tan\theta$.\\
+5 & Leibniz's rule and $\sin^{-1}x$ & Pascal; induction; $(1-x^2)y''-xy'=0$ differentiated $n$ times.\\
+6 & A linear map and an ellipse & Eigenvalues $2,4$; $8X^2+12XY+17Y^2=80$; area $8\pi$; $X_{\max}=2\sqrt{17/5}$; tangent $13X+21Y=50$.\\
+7 & The curve $xy^2+x^3+a^2y=a^3$ & $P$: $a-h+\frac2ah^2$; $Q$: $-3h-\frac{12}ah^2$; $R$: $-a+4h+\frac{11}ah^2$; $-0.246a\le x\le1.072a$; asymptote $x=0$.\\
+8 & An exact second-order equation & $(x-x^4)y'-3x^3y=\int\text{RHS}$; integrating factor $1-x^3$; answer for the printed and for the corrected right-hand side.\\
+9 & $\tan\theta=\sinh u$ & $v=\cos\theta$, $\frac{\dd\theta}{\dd u}=v$; $\sin2\theta$, $\cos2\theta$ from $v$; corrected (iv).\\
+10 & Roots of $kx=\sin x$ & 0, 1, 2 or 3 roots; exactly one iff $\sin\delta<k<\frac2{(4n+1)\pi}$; $\delta\approx\frac1X+\frac2{3X^3}$, $X=(4n+5)\frac\pi2$.\\
+11 & A lamina struck by a particle & $I=\frac{26}3Ma^2$; $\omega_0=\frac{9\sqrt2V}{26a}$; $V^2>\frac{26\sqrt2}3ag$.\\
+12 & A particle on a wedge, then a bounce & $s^2=\frac{200}{19}ga$; wedge speed $\frac25s$; $DE=\frac{192}{19}a$.\\
+13 & Leaving the inside of a sphere & Hits again at $t=4v\sin\theta/g$, height $a\cos\theta(1-4\sin^2\theta)$; need $\theta>30^\circ$.\\
+14 & Forces on a cube & $\lambda=4$, $\mu=3$, $\nu=4$; (i) $(4,3,7)$ at $B$ with couple $(-7a,0,4a)$; (ii) line $\frac x2=\frac y2=\frac z3$, work $3\sqrt{17}$ per unit distance.\\
+15 & A twelve-sided die & $\Prob(M=m,N=n)=(\frac14)^{m+1}(\frac34)^n$; independent geometrics; $\E M=\frac13$, $\E N=4$; $\frac{12}{13}$, $\frac3{52}$, $\frac1{52}$.\\
+16 & Broken rods and obtuse triangles & (i) $3-2\sqrt2$; (ii) $y>\frac{x^2-2x+2}{2-x}$; $3-4\ln2$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{$\tan9\theta$ and the tangents of multiples of $\frac\pi9$}
+\provenance{self}{Written for this project.}
+\qsummary{Prove the given formula for $\tan9\theta$ as a rational function of $t=\tan\theta$; use $\tan9\theta=0$ to find a cubic with
+integer coefficients whose roots are $\tan^2\frac\pi9,\tan^2\frac{2\pi}9,\tan^2\frac{4\pi}9$; deduce
+$\tan\frac\pi9\tan\frac{2\pi}9\tan\frac{4\pi}9$, and show that the sum of the sixth powers of these tangents is $33273$.}
+
+\begin{marktable}
+$\cos9\theta+\ii\sin9\theta=(\cos\theta+\ii\sin\theta)^9=\cos^9\theta\,(1+\ii t)^9$, so $\tan9\theta=\dfrac{\operatorname{Im}(1+\ii t)^9}{\operatorname{Re}(1+\ii t)^9}$.
+& \mk{M}{1} & \\
+$\operatorname{Re}=1-36t^2+126t^4-84t^6+9t^8$, \ $\operatorname{Im}=9t-84t^3+126t^5-36t^7+t^9$.
+& \mk{A}{1}\mk{A}{1} & \\
+Numerator $=t(t^2-3)(t^6-33t^4+27t^2-3)$.
+& \mk{M}{1}\mk{A}{1} & Expanding the given form to check is fine. \\
+Denominator $=(3t^2-1)(3t^6-27t^4+33t^2-1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The cubic}
+$\tan9\theta=0$ iff $\theta=\frac{k\pi}9$; for $k=0,\pm1,\dots,\pm4$ these give nine distinct values of $t$.
+& \mk{M}{1} & \\
+$t=0$ ($k=0$) and $t^2=3$ ($k=\pm3$) are the roots of $t(t^2-3)$.
+& \mk{E}{1} & \\
+So $t=\pm\tan\frac\pi9,\pm\tan\frac{2\pi}9,\pm\tan\frac{4\pi}9$ are the six roots of $t^6-33t^4+27t^2-3=0$.
+& \mk{A}{1}\mk{E}{1} & E1: the six values are distinct, so they are all the roots. \\
+With $s=t^2$: \ $s^3-33s^2+27s-3=0$ has roots $\tan^2\frac\pi9$, $\tan^2\frac{2\pi}9$, $\tan^2\frac{4\pi}9$.
+& \mk{A}{1} & \\
+\mpart{The product}
+Product of the roots: $\tan^2\frac\pi9\tan^2\frac{2\pi}9\tan^2\frac{4\pi}9=3$.
+& \mk{M}{1}\mk{A}{1} & \\
+All three angles are acute, so the tangents are positive: product $=\sqrt3$.
+& \mk{E}{1} & Sign must be justified. \\
+\mpart{Sixth powers}
+$\sum s=33$, $\sum s_is_j=27$, $s_1s_2s_3=3$.
+& \mk{B}{1} & \\
+$\sum s^2=33^2-2\cdot27=1035$.
+& \mk{M}{1}\mk{A}{1} & \\
+Each root satisfies $s^3=33s^2-27s+3$, so $\sum s^3=33\cdot1035-27\cdot33+9=33273$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Applying $\tan3x=\frac{3T-T^3}{1-3T^2}$ twice is an equally good derivation of the formula.
+\item Newton's identity $p_3=e_1^3-3e_1e_2+3e_3=35937-2673+9$ gives the same total.
+\end{examnotes}
+\verified{the formula symbolically, by both routes, and numerically; the cubic's roots; the product $\sqrt3$; the sum
+$33273$ exactly and numerically (\texttt{verify\_1990\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Points on a twisted cubic}
+\provenance{self}{Written for this project.}
+\qsummary{$O$ is the origin and $A$, $B$, $C$ are the distinct points $(t^3,t^2,t)$ for $t=a,b,c$. (i) Prove that the lines $OA$ and $BC$
+do not meet. (ii) If $ab=1$, show that angle $AOB$ can take every value strictly between $0$ and $\frac12\pi$, and no other.}
+
+\begin{marktable}
+\mpart{(i)}
+$t\mapsto(t^3,t^2,t)$ is one-to-one, and only $t=0$ gives $O$; so $a,b,c$ are distinct and non-zero.
+& \mk{B}{1}\mk{E}{1} & \\
+If $OA$ and $BC$ met (or were parallel) they would lie in a plane, so $O,A,B,C$ would be coplanar: $\det[\vect a\ \vect b\ \vect c]=0$.
+& \mk{M}{1}\mk{E}{1} & \\
+$\det\begin{pmatrix}a^3&a^2&a\\b^3&b^2&b\\c^3&c^2&c\end{pmatrix}=abc\det\begin{pmatrix}a^2&a&1\\b^2&b&1\\c^2&c&1\end{pmatrix}=\pm abc(a-b)(b-c)(c-a)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Vandermonde, or row reduction. \\
+This is non-zero, so the four points are not coplanar and the lines are skew: they do not intersect.
+& \mk{E}{1} & \\
+The argument covers the parallel case as well.
+& \mk{E}{1} & \\
+\mpart{(ii)}
+$\vect a\cdot\vect b=a^3b^3+a^2b^2+ab=3$ when $ab=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\cos A\hat OB>0$ always: the angle is acute.
+& \mk{B}{1} & \\
+$|\vect a|^2|\vect b|^2=(a^6+a^4+a^2)(a^{-6}+a^{-4}+a^{-2})=(a^2+1+a^{-2})^2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\cos A\hat OB=\dfrac3{a^2+1+a^{-2}}$.
+& \mk{A}{1} & \\
+$a^2+a^{-2}\ge2$, with equality iff $a=\pm1$, which gives $b=a$ and $A=B$ (excluded).
+& \mk{M}{1}\mk{E}{1} & \\
+So $0<\cos A\hat OB<1$, i.e.\ $0<A\hat OB<\frac\pi2$.
+& \mk{A}{1} & \\
+As $a$ runs over $(1,\infty)$, $a^2+a^{-2}$ takes every value in $(2,\infty)$ continuously, so the cosine takes every value in $(0,1)$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A direct attempt to solve $\lambda\vect a=\vect b+\mu(\vect c-\vect b)$ leads to the same determinant condition; full marks
+if completed.
+\end{examnotes}
+\verified{the determinant factorisation; a positive distance between the lines for 200 random triples; $\cos A\hat OB$ when
+$ab=1$ and its range (\texttt{verify\_1990\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Elements of a group}
+\provenance{self}{Written for this project.}
+\qsummary{In a group: (i) if $a$, $b$ and $a*b$ all have order 2 then $a$ and $b$ commute; (ii) $c*d$ and $d*c$ have the same order;
+(iii) if $c^{-1}*b*c=b^r$ then $c^{-1}*b^s*c=b^{sr}$ and $c^{-n}*b^s*c^n=b^{sr^n}$.}
+
+\begin{marktable}
+\mpart{(i)}
+Order 2: $a=a^{-1}$, $b=b^{-1}$, $ab=(ab)^{-1}$ (writing $ab$ for $a*b$).
+& \mk{M}{1}\mk{A}{1} & \\
+$(ab)^{-1}=b^{-1}a^{-1}=ba$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $ab=ba$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+$dc=c^{-1}(cd)c$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(dc)^n=c^{-1}(cd)c\,c^{-1}(cd)c\cdots=c^{-1}(cd)^nc$ (inner $cc^{-1}$ cancel).
+& \mk{M}{1}\mk{A}{1} & \\
+So $(dc)^n=e\iff(cd)^n=e$ (conjugate by $c$).
+& \mk{E}{1} & \\
+Hence the least such $n$ is the same, or neither exists (both infinite order).
+& \mk{E}{1} & \\
+\mpart{(iii)}
+$c^{-1}b^sc=(c^{-1}bc)(c^{-1}bc)\cdots(c^{-1}bc)$ ($s$ factors)
+& \mk{M}{1}\mk{A}{1} & \\
+$=(b^r)^s=b^{sr}$.
+& \mk{A}{1} & \\
+For $s<0$, invert the result for $-s$; $s=0$ is trivial.
+& \mk{E}{1} & \\
+$n=1$ is the first result.
+& \mk{B}{1} & \\
+If $c^{-n}b^sc^n=b^{sr^n}$ then $c^{-(n+1)}b^sc^{n+1}=c^{-1}(c^{-n}b^sc^n)c=c^{-1}b^{sr^n}c$
+& \mk{M}{1}\mk{A}{1} & \\
+$=b^{(sr^n)r}=b^{sr^{n+1}}$, using the first result with $sr^n$ in place of $s$.
+& \mk{A}{1} & \\
+So the result holds for all $n\ge1$ by induction.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (ii) an argument that shows only $(dc)^n=e\Rightarrow(cd)^n=e$ earns the E marks only if the symmetry (swap $c$, $d$) is stated.
+\end{examnotes}
+\verified{(i) and (ii) exhaustively in $S_4$; (iii) in the non-abelian group of order 21 generated by $b$ (order 7) and $c$
+with $c^{-1}bc=b^r$, for $s\le9$, $n\le4$ (\texttt{verify\_1990\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Sums of cosines}
+\provenance{self}{Written for this project.}
+\qsummary{With $\sin\beta\ne0$, sum $\sum_{r=0}^n\cos(\alpha+2r\beta)$ and $\sum_{r=0}^n\binom nr\cos(\alpha+2r\beta)$. With $\sin\theta\ne0$, prove
+$\sum_{r=0}^n\cos r\theta\sec^r\theta=\dfrac{\sin(n+1)\theta\,\sec^n\theta}{\sin\theta}$.}
+
+\begin{marktable}
+\mpart{First sum}
+$S_1=\operatorname{Re}\sum_{r=0}^n\ee^{\ii(\alpha+2r\beta)}=\operatorname{Re}\Bigl[\ee^{\ii\alpha}\dfrac{\ee^{2\ii(n+1)\beta}-1}{\ee^{2\ii\beta}-1}\Bigr]$ ($\ee^{2\ii\beta}\ne1$ as $\sin\beta\ne0$).
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for noting the ratio is not 1. \\
+$\dfrac{\ee^{2\ii(n+1)\beta}-1}{\ee^{2\ii\beta}-1}=\dfrac{\ee^{\ii(n+1)\beta}\,2\ii\sin(n+1)\beta}{\ee^{\ii\beta}\,2\ii\sin\beta}=\ee^{\ii n\beta}\dfrac{\sin(n+1)\beta}{\sin\beta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$S_1=\dfrac{\sin(n+1)\beta\,\cos(\alpha+n\beta)}{\sin\beta}$.
+& \mk{A}{1} & \\
+\mpart{Second sum}
+$S_2=\operatorname{Re}\Bigl[\ee^{\ii\alpha}\sum_r\binom nr\ee^{2\ii r\beta}\Bigr]=\operatorname{Re}\bigl[\ee^{\ii\alpha}(1+\ee^{2\ii\beta})^n\bigr]$.
+& \mk{M}{1}\mk{A}{1} & \\
+$1+\ee^{2\ii\beta}=2\cos\beta\,\ee^{\ii\beta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$S_2=2^n\cos^n\beta\,\cos(\alpha+n\beta)$.
+& \mk{A}{1} & \\
+\mpart{Third sum}
+$\cos r\theta\sec^r\theta=\operatorname{Re}z^r$ with $z=\dfrac{\ee^{\ii\theta}}{\cos\theta}=1+\ii\tan\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$z\ne1$ because $\sin\theta\ne0$; and $\cos\theta\ne0$ is implicit in $\sec\theta$.
+& \mk{E}{1} & \\
+$\sum_{r=0}^nz^r=\dfrac{z^{n+1}-1}{z-1}=\dfrac{\sec^{n+1}\theta\,\ee^{\ii(n+1)\theta}-1}{\ii\tan\theta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Real part: $\dfrac{\operatorname{Re}\bigl[-\ii\sec^{n+1}\theta\,\ee^{\ii(n+1)\theta}+\ii\bigr]}{\tan\theta}=\dfrac{\sec^{n+1}\theta\sin(n+1)\theta}{\tan\theta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{\sin(n+1)\theta\,\sec^n\theta}{\sin\theta}$, since $\dfrac{\sec\theta}{\tan\theta}=\dfrac1{\sin\theta}$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Real methods are equally good and earn equivalent marks: multiplying $S_1$ by $2\sin\beta$ makes it telescope;
+the third sum can be proved by induction on $n$, the inductive step being
+$\sin(n+1)\theta\cos\theta+\cos(n+1)\theta\sin\theta=\sin(n+2)\theta$ after multiplying through by $\sin\theta\cos^{n+1}\theta$.
+\end{examnotes}
+\verified{all three formulas numerically for $n=0,\dots,11$ at random angles (\texttt{verify\_1990\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Leibniz's rule and the derivatives of $\sin^{-1}x$}
+\provenance{self}{Written for this project. Read with $y=\sin^{-1}x$ (see the transcription notes).}
+\qsummary{Prove $\binom nr+\binom n{r-1}=\binom{n+1}r$ for $1\le r\le n$; hence prove Leibniz's rule for the $n$th derivative of $uv$;
+prove that $y=\sin^{-1}x$ satisfies $(1-x^2)y^{(n+2)}-(2n+1)xy^{(n+1)}-n^2y^{(n)}=0$.}
+
+\begin{marktable}
+\mpart{Pascal's rule}
+$\dfrac{n!}{r!(n-r)!}+\dfrac{n!}{(r-1)!(n-r+1)!}=\dfrac{n!}{r!(n-r+1)!}\bigl[(n-r+1)+r\bigr]$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{(n+1)!}{r!(n+1-r)!}=\binom{n+1}r$.
+& \mk{A}{1} & AG. \\
+Both terms are defined because $1\le r\le n$.
+& \mk{E}{1} & \\
+\mpart{Leibniz's rule, by induction on $n$}
+$n=1$: $(uv)'=u'v+uv'$.
+& \mk{B}{1} & \\
+Assume $(uv)^{(n)}=\sum_{r=0}^n\binom nru^{(n-r)}v^{(r)}$; differentiate: $\sum_r\binom nr\bigl[u^{(n-r+1)}v^{(r)}+u^{(n-r)}v^{(r+1)}\bigr]$.
+& \mk{M}{1}\mk{A}{1} & \\
+Shift $r\to r-1$ in the second sum and combine with Pascal's rule: coefficient of $u^{(n+1-r)}v^{(r)}$ is $\binom nr+\binom n{r-1}=\binom{n+1}r$, $1\le r\le n$.
+& \mk{M}{1}\mk{A}{1} & \\
+End terms: $u^{(n+1)}v$ and $uv^{(n+1)}$, coefficient $1=\binom{n+1}0=\binom{n+1}{n+1}$.
+& \mk{A}{1} & \\
+Hence true for $n+1$, so for all $n\ge1$.
+& \mk{E}{1} & \\
+\mpart{$y=\sin^{-1}x$}
+$y'=(1-x^2)^{-1/2}$.
+& \mk{B}{1} & \\
+$(1-x^2)y'^2=1$; differentiating, $(1-x^2)2y'y''-2xy'^2=0$; divide by $2y'\ne0$:
+& \mk{M}{1}\mk{A}{1} & \\
+$(1-x^2)y''-xy'=0$.
+& \mk{A}{1} & \\
+Leibniz on $(1-x^2)y''$: $(1-x^2)y^{(n+2)}+n(-2x)y^{(n+1)}+\binom n2(-2)y^{(n)}$ (higher derivatives of $1-x^2$ vanish).
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Leibniz on $xy'$: $xy^{(n+1)}+ny^{(n)}$.
+& \mk{A}{1} & \\
+Subtract: $(1-x^2)y^{(n+2)}-(2n+1)xy^{(n+1)}-\bigl(n(n-1)+n\bigr)y^{(n)}=0$, i.e.\ the result with $n^2$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who reads the printed ``$y=\sin^{-1}y$'' literally and says it defines nothing, then proceeds with $y=\sin^{-1}x$,
+loses nothing.
+\end{examnotes}
+\verified{Pascal's rule for $n\le30$; Leibniz's rule symbolically for $n\le6$; the identity for $y=\sin^{-1}x$ for $n=0,\dots,8$
+(\texttt{verify\_1990\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{A linear map and an ellipse}
+\provenance{self}{Written for this project.}
+\qsummary{$T$ has matrix $\frac25\begin{pmatrix}9&-2\\-2&6\end{pmatrix}$. Show that $T$ scales $(1,2)$ and $(2,-1)$ without changing their
+directions; show that the unit circle maps to $E:\ 8X^2+12XY+17Y^2=80$; state the area inside $E$; show that the greatest $X$ on $E$
+is $2\sqrt{17/5}$; find the tangent to $E$ at the image of $\frac15(3,4)$.}
+
+\begin{marktable}
+$T\begin{pmatrix}1\\2\end{pmatrix}=\frac25\begin{pmatrix}5\\10\end{pmatrix}=2\begin{pmatrix}1\\2\end{pmatrix}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$T\begin{pmatrix}2\\-1\end{pmatrix}=\frac25\begin{pmatrix}20\\-10\end{pmatrix}=4\begin{pmatrix}2\\-1\end{pmatrix}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The image of the circle}
+$\det T=\frac4{25}(54-4)=8$; \ $T^{-1}=\frac1{20}\begin{pmatrix}6&2\\2&9\end{pmatrix}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x=\frac{3X+Y}{10}$, $y=\frac{2X+9Y}{20}$; substitute in $x^2+y^2=1$:
+& \mk{M}{1} & \\
+$4(3X+Y)^2+(2X+9Y)^2=400$, i.e.\ $8X^2+12XY+17Y^2=80$.
+& \mk{A}{1} & AG. \\
+\mpart{Area}
+Areas are multiplied by $|\det T|=8$:
+& \mk{M}{1}\mk{A}{1} & \\
+area $=8\pi$.
+& \mk{A}{1} & Or semi-axes $2$ and $4$ along the eigenvectors. \\
+\mpart{Greatest $X$}
+$X=\frac25(9x-2y)$ with $x^2+y^2=1$:
+& \mk{M}{1} & \\
+greatest value $\frac25\sqrt{81+4}=\frac25\sqrt{85}=2\sqrt{17/5}$.
+& \mk{A}{1}\mk{A}{1} & AG. Or: real $Y$ needs $144X^2-68(8X^2-80)\ge0$. \\
+\mpart{Tangent}
+Image of $(\frac35,\frac45)$: $\frac25\cdot\frac15(27-8,\ -6+24)=(\frac{38}{25},\frac{36}{25})$.
+& \mk{M}{1}\mk{A}{1} & \\
+Tangent to the circle there: $3x+4y=5$.
+& \mk{B}{1} & \\
+A linear map sends tangent lines to tangent lines, so the tangent to $E$ is the image of this line.
+& \mk{E}{1} & \\
+$\frac{3(3X+Y)}{10}+\frac{4(2X+9Y)}{20}=5$: \ $13X+21Y=50$.
+& \mk{M}{1}\mk{A}{1} & Implicit differentiation of $E$ gives the same. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scale factors $2$ and $4$ are the eigenvalues; noting that $E$ has semi-axes $2$ (along $(1,2)$) and $4$ (along $(2,-1)$)
+is a quick check of the area.
+\end{examnotes}
+\verified{both eigenvectors; the equation of $E$; $\det T=8$ and area $8\pi$; $X_{\max}$ numerically; the image point and the
+tangent (\texttt{verify\_1990\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{The curve $xy^2+x^3+a^2y-a^3=0$}
+\provenance{self}{Written for this project. The quartic to be sketched is read as $4x^4-4a^3x-a^4$ (see the transcription notes).}
+\qsummary{For the curve $C$: $xy^2+x^3+a^2y-a^3=0$ ($a>0$) through $P(0,a)$, $Q(a,0)$, $R(a,-a)$: give $y$ to second order in a
+small change $h$ of $x$ at each point and sketch $C$ near them; show that points of $C$ satisfy $4x^4-4a^3x-a^4\le0$; sketch that
+quartic; given that the $y$-axis is an asymptote, sketch $C$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8.5cm,height=9.5cm,axis lines=middle,xmin=-0.6,xmax=1.4,ymin=-6.2,ymax=6.2,xlabel={$x$},ylabel={$y$},
+  xtick={-0.2463,1.0724},xticklabels={$x_1$,$x_2$},ytick=\empty,clip=true,
+  x tick label style={font=\scriptsize,below},xlabel style={anchor=west}]
+\addplot[blue,thick] coordinates {(0.1950,-5.9796) (0.2047,-5.7300) (0.2144,-5.5037) (0.2240,-5.2976) (0.2336,-5.1090) (0.2431,-4.9358) (0.2525,-4.7761) (0.2619,-4.6283) (0.2712,-4.4911) (0.2805,-4.3635) (0.2898,-4.2443) (0.2990,-4.1328) (0.3081,-4.0282) (0.3171,-3.9299) (0.3262,-3.8372) (0.3351,-3.7498) (0.3440,-3.6670) (0.3529,-3.5887) (0.3617,-3.5143) (0.3704,-3.4436) (0.3791,-3.3763) (0.3878,-3.3121) (0.3964,-3.2508) (0.4049,-3.1922) (0.4134,-3.1361) (0.4218,-3.0824) (0.4301,-3.0308) (0.4385,-2.9812) (0.4467,-2.9336) (0.4549,-2.8877) (0.4631,-2.8435) (0.4712,-2.8009) (0.4792,-2.7597) (0.4872,-2.7199) (0.4951,-2.6814) (0.5030,-2.6442) (0.5108,-2.6081) (0.5186,-2.5731) (0.5263,-2.5391) (0.5340,-2.5061) (0.5416,-2.4741) (0.5492,-2.4429) (0.5567,-2.4126) (0.5641,-2.3831) (0.5715,-2.3543) (0.5788,-2.3262) (0.5861,-2.2989) (0.5934,-2.2721) (0.6005,-2.2460) (0.6076,-2.2205) (0.6147,-2.1956) (0.6217,-2.1712) (0.6287,-2.1473) (0.6356,-2.1239) (0.6424,-2.1010) (0.6492,-2.0785) (0.6560,-2.0565) (0.6627,-2.0348) (0.6693,-2.0136) (0.6759,-1.9927) (0.6824,-1.9723) (0.6889,-1.9521) (0.6953,-1.9323) (0.7017,-1.9128) (0.7080,-1.8937) (0.7142,-1.8748) (0.7204,-1.8562) (0.7266,-1.8379) (0.7327,-1.8199) (0.7387,-1.8021) (0.7447,-1.7845) (0.7506,-1.7672) (0.7565,-1.7502) (0.7623,-1.7333) (0.7681,-1.7167) (0.7738,-1.7002) (0.7795,-1.6840) (0.7851,-1.6679) (0.7906,-1.6521) (0.7961,-1.6364) (0.8016,-1.6209) (0.8070,-1.6055) (0.8123,-1.5903) (0.8176,-1.5753) (0.8228,-1.5604) (0.8280,-1.5457) (0.8331,-1.5311) (0.8381,-1.5166) (0.8432,-1.5023) (0.8481,-1.4881) (0.8530,-1.4740) (0.8579,-1.4600) (0.8627,-1.4462) (0.8674,-1.4325) (0.8721,-1.4189) (0.8767,-1.4054) (0.8813,-1.3919) (0.8858,-1.3786) (0.8903,-1.3654) (0.8947,-1.3523) (0.8990,-1.3393) (0.9034,-1.3263) (0.9076,-1.3135) (0.9118,-1.3007) (0.9159,-1.2881) (0.9200,-1.2754) (0.9241,-1.2629) (0.9280,-1.2505) (0.9320,-1.2381) (0.9358,-1.2258) (0.9397,-1.2136) (0.9434,-1.2014) (0.9471,-1.1893) (0.9508,-1.1773) (0.9544,-1.1653) (0.9579,-1.1534) (0.9614,-1.1415) (0.9649,-1.1297) (0.9683,-1.1180) (0.9716,-1.1063) (0.9749,-1.0947) (0.9781,-1.0831) (0.9813,-1.0716) (0.9844,-1.0601) (0.9874,-1.0487) (0.9904,-1.0373) (0.9934,-1.0260) (0.9963,-1.0147) (0.9991,-1.0035) (1.0019,-0.9923) (1.0047,-0.9811) (1.0073,-0.9700) (1.0100,-0.9590) (1.0125,-0.9480) (1.0151,-0.9370) (1.0175,-0.9260) (1.0199,-0.9151) (1.0223,-0.9043) (1.0246,-0.8934) (1.0268,-0.8827) (1.0290,-0.8719) (1.0312,-0.8612) (1.0332,-0.8505) (1.0353,-0.8399) (1.0373,-0.8292) (1.0392,-0.8187) (1.0410,-0.8081) (1.0429,-0.7976) (1.0446,-0.7871) (1.0463,-0.7767) (1.0480,-0.7662) (1.0496,-0.7558) (1.0511,-0.7455) (1.0526,-0.7351) (1.0540,-0.7248) (1.0554,-0.7146) (1.0568,-0.7043) (1.0580,-0.6941) (1.0592,-0.6839) (1.0604,-0.6737) (1.0615,-0.6636) (1.0626,-0.6535) (1.0636,-0.6434) (1.0645,-0.6334) (1.0654,-0.6233) (1.0663,-0.6133) (1.0670,-0.6033) (1.0678,-0.5934) (1.0685,-0.5835) (1.0691,-0.5736) (1.0696,-0.5637) (1.0702,-0.5538) (1.0706,-0.5440) (1.0710,-0.5342) (1.0714,-0.5244) (1.0717,-0.5147) (1.0719,-0.5049) (1.0721,-0.4952) (1.0722,-0.4856) (1.0723,-0.4759) (1.0724,-0.4663) (1.0724,-0.4663) (1.0723,-0.4567) (1.0722,-0.4471) (1.0721,-0.4375) (1.0719,-0.4280) (1.0717,-0.4184) (1.0714,-0.4089) (1.0710,-0.3995) (1.0706,-0.3900) (1.0702,-0.3806) (1.0696,-0.3712) (1.0691,-0.3618) (1.0685,-0.3525) (1.0678,-0.3431) (1.0670,-0.3338) (1.0663,-0.3245) (1.0654,-0.3153) (1.0645,-0.3060) (1.0636,-0.2968) (1.0626,-0.2876) (1.0615,-0.2784) (1.0604,-0.2693) (1.0592,-0.2602) (1.0580,-0.2511) (1.0568,-0.2420) (1.0554,-0.2329) (1.0540,-0.2239) (1.0526,-0.2149) (1.0511,-0.2059) (1.0496,-0.1969) (1.0480,-0.1880) (1.0463,-0.1791) (1.0446,-0.1702) (1.0429,-0.1613) (1.0410,-0.1525) (1.0392,-0.1436) (1.0373,-0.1348) (1.0353,-0.1261) (1.0332,-0.1173) (1.0312,-0.1086) (1.0290,-0.0999) (1.0268,-0.0912) (1.0246,-0.0826) (1.0223,-0.0739) (1.0199,-0.0653) (1.0175,-0.0567) (1.0151,-0.0482) (1.0125,-0.0397) (1.0100,-0.0312) (1.0073,-0.0227) (1.0047,-0.0142) (1.0019,-0.0058) (0.9991,0.0026) (0.9963,0.0110) (0.9934,0.0193) (0.9904,0.0277) (0.9874,0.0360) (0.9844,0.0442) (0.9813,0.0525) (0.9781,0.0607) (0.9749,0.0689) (0.9716,0.0771) (0.9683,0.0852) (0.9649,0.0933) (0.9614,0.1014) (0.9579,0.1095) (0.9544,0.1175) (0.9508,0.1255) (0.9471,0.1335) (0.9434,0.1414) (0.9397,0.1493) (0.9358,0.1572) (0.9320,0.1651) (0.9280,0.1729) (0.9241,0.1808) (0.9200,0.1885) (0.9159,0.1963) (0.9118,0.2040) (0.9076,0.2117) (0.9034,0.2194) (0.8990,0.2270) (0.8947,0.2346) (0.8903,0.2422) (0.8858,0.2497) (0.8813,0.2572) (0.8767,0.2647) (0.8721,0.2722) (0.8674,0.2796) (0.8627,0.2870) (0.8579,0.2944) (0.8530,0.3017) (0.8481,0.3090) (0.8432,0.3163) (0.8381,0.3235) (0.8331,0.3307) (0.8280,0.3379) (0.8228,0.3450) (0.8176,0.3521) (0.8123,0.3592) (0.8070,0.3663) (0.8016,0.3733) (0.7961,0.3803) (0.7906,0.3872) (0.7851,0.3942) (0.7795,0.4011) (0.7738,0.4079) (0.7681,0.4147) (0.7623,0.4215) (0.7565,0.4283) (0.7506,0.4350) (0.7447,0.4417) (0.7387,0.4484) (0.7327,0.4550) (0.7266,0.4616) (0.7204,0.4682) (0.7142,0.4747) (0.7080,0.4812) (0.7017,0.4877) (0.6953,0.4941) (0.6889,0.5005) (0.6824,0.5069) (0.6759,0.5132) (0.6693,0.5195) (0.6627,0.5258) (0.6560,0.5320) (0.6492,0.5382) (0.6424,0.5444) (0.6356,0.5506) (0.6287,0.5567) (0.6217,0.5628) (0.6147,0.5688) (0.6076,0.5748) (0.6005,0.5808) (0.5934,0.5868) (0.5861,0.5927) (0.5788,0.5986) (0.5715,0.6045) (0.5641,0.6103) (0.5567,0.6162) (0.5492,0.6220) (0.5416,0.6277) (0.5340,0.6335) (0.5263,0.6392) (0.5186,0.6449) (0.5108,0.6505) (0.5030,0.6562) (0.4951,0.6618) (0.4872,0.6674) (0.4792,0.6729) (0.4712,0.6785) (0.4631,0.6840) (0.4549,0.6895) (0.4467,0.6950) (0.4385,0.7005) (0.4301,0.7060) (0.4218,0.7115) (0.4134,0.7169) (0.4049,0.7224) (0.3964,0.7278) (0.3878,0.7332) (0.3791,0.7386) (0.3704,0.7441) (0.3617,0.7495) (0.3529,0.7549) (0.3440,0.7604) (0.3351,0.7658) (0.3262,0.7713) (0.3171,0.7768) (0.3081,0.7822) (0.2990,0.7878) (0.2898,0.7933) (0.2805,0.7989) (0.2712,0.8045) (0.2619,0.8101) (0.2525,0.8158) (0.2431,0.8216) (0.2336,0.8274) (0.2240,0.8332) (0.2144,0.8392) (0.2047,0.8452) (0.1950,0.8513) (0.1852,0.8575) (0.1754,0.8638) (0.1655,0.8702) (0.1556,0.8767) (0.1456,0.8833) (0.1355,0.8901) (0.1254,0.8971) (0.1153,0.9042) (0.1051,0.9115) (0.0948,0.9191) (0.0845,0.9268) (0.0741,0.9348) (0.0637,0.9431) (0.0300,0.9716) (0.0000,1.0000)};
+\addplot[blue,thick] coordinates {(0.0000,1.0000) (-0.0300,1.0320) (-0.0602,1.0690) (-0.0623,1.0718) (-0.0644,1.0747) (-0.0666,1.0776) (-0.0687,1.0805) (-0.0708,1.0834) (-0.0728,1.0864) (-0.0749,1.0893) (-0.0770,1.0923) (-0.0790,1.0953) (-0.0811,1.0983) (-0.0831,1.1013) (-0.0851,1.1044) (-0.0871,1.1075) (-0.0891,1.1106) (-0.0910,1.1137) (-0.0930,1.1168) (-0.0949,1.1199) (-0.0969,1.1231) (-0.0988,1.1263) (-0.1007,1.1295) (-0.1026,1.1327) (-0.1045,1.1360) (-0.1064,1.1393) (-0.1082,1.1426) (-0.1101,1.1459) (-0.1119,1.1492) (-0.1137,1.1526) (-0.1155,1.1559) (-0.1173,1.1593) (-0.1191,1.1627) (-0.1209,1.1662) (-0.1227,1.1697) (-0.1244,1.1731) (-0.1261,1.1767) (-0.1279,1.1802) (-0.1296,1.1837) (-0.1313,1.1873) (-0.1330,1.1909) (-0.1346,1.1946) (-0.1363,1.1982) (-0.1379,1.2019) (-0.1396,1.2056) (-0.1412,1.2093) (-0.1428,1.2131) (-0.1444,1.2168) (-0.1460,1.2206) (-0.1476,1.2245) (-0.1491,1.2283) (-0.1507,1.2322) (-0.1522,1.2361) (-0.1537,1.2400) (-0.1553,1.2440) (-0.1568,1.2480) (-0.1582,1.2520) (-0.1597,1.2560) (-0.1612,1.2601) (-0.1626,1.2642) (-0.1641,1.2683) (-0.1655,1.2725) (-0.1669,1.2767) (-0.1683,1.2809) (-0.1697,1.2851) (-0.1711,1.2894) (-0.1724,1.2937) (-0.1738,1.2980) (-0.1751,1.3024) (-0.1764,1.3068) (-0.1777,1.3112) (-0.1790,1.3157) (-0.1803,1.3201) (-0.1816,1.3247) (-0.1829,1.3292) (-0.1841,1.3338) (-0.1854,1.3384) (-0.1866,1.3430) (-0.1878,1.3477) (-0.1890,1.3524) (-0.1902,1.3572) (-0.1914,1.3620) (-0.1925,1.3668) (-0.1937,1.3716) (-0.1948,1.3765) (-0.1959,1.3814) (-0.1971,1.3864) (-0.1982,1.3914) (-0.1992,1.3964) (-0.2003,1.4015) (-0.2014,1.4066) (-0.2024,1.4117) (-0.2035,1.4169) (-0.2045,1.4221) (-0.2055,1.4274) (-0.2065,1.4327) (-0.2075,1.4380) (-0.2085,1.4434) (-0.2094,1.4488) (-0.2104,1.4543) (-0.2113,1.4598) (-0.2123,1.4653) (-0.2132,1.4709) (-0.2141,1.4765) (-0.2150,1.4822) (-0.2158,1.4879) (-0.2167,1.4936) (-0.2176,1.4994) (-0.2184,1.5053) (-0.2192,1.5112) (-0.2200,1.5171) (-0.2208,1.5231) (-0.2216,1.5291) (-0.2224,1.5351) (-0.2232,1.5413) (-0.2239,1.5474) (-0.2247,1.5536) (-0.2254,1.5599) (-0.2261,1.5662) (-0.2268,1.5726) (-0.2275,1.5790) (-0.2282,1.5854) (-0.2288,1.5920) (-0.2295,1.5985) (-0.2301,1.6051) (-0.2308,1.6118) (-0.2314,1.6185) (-0.2320,1.6253) (-0.2326,1.6322) (-0.2332,1.6390) (-0.2337,1.6460) (-0.2343,1.6530) (-0.2348,1.6601) (-0.2353,1.6672) (-0.2359,1.6744) (-0.2364,1.6816) (-0.2369,1.6889) (-0.2373,1.6963) (-0.2378,1.7037) (-0.2383,1.7112) (-0.2387,1.7187) (-0.2391,1.7263) (-0.2395,1.7340) (-0.2399,1.7417) (-0.2403,1.7495) (-0.2407,1.7574) (-0.2411,1.7654) (-0.2414,1.7734) (-0.2418,1.7815) (-0.2421,1.7896) (-0.2424,1.7979) (-0.2427,1.8062) (-0.2430,1.8145) (-0.2433,1.8230) (-0.2436,1.8315) (-0.2438,1.8401) (-0.2441,1.8488) (-0.2443,1.8575) (-0.2445,1.8664) (-0.2447,1.8753) (-0.2449,1.8843) (-0.2451,1.8934) (-0.2453,1.9025) (-0.2454,1.9118) (-0.2456,1.9211) (-0.2457,1.9305) (-0.2458,1.9401) (-0.2459,1.9497) (-0.2460,1.9594) (-0.2461,1.9691) (-0.2462,1.9790) (-0.2462,1.9890) (-0.2463,1.9991) (-0.2463,2.0092) (-0.2463,2.0195) (-0.2463,2.0299) (-0.2463,2.0299) (-0.2463,2.0404) (-0.2463,2.0509) (-0.2463,2.0616) (-0.2462,2.0724) (-0.2462,2.0833) (-0.2461,2.0943) (-0.2460,2.1055) (-0.2459,2.1167) (-0.2458,2.1280) (-0.2457,2.1395) (-0.2456,2.1511) (-0.2454,2.1628) (-0.2453,2.1746) (-0.2451,2.1866) (-0.2449,2.1987) (-0.2447,2.2109) (-0.2445,2.2233) (-0.2443,2.2357) (-0.2441,2.2484) (-0.2438,2.2611) (-0.2436,2.2740) (-0.2433,2.2870) (-0.2430,2.3002) (-0.2427,2.3135) (-0.2424,2.3270) (-0.2421,2.3407) (-0.2418,2.3544) (-0.2414,2.3684) (-0.2411,2.3825) (-0.2407,2.3968) (-0.2403,2.4112) (-0.2399,2.4258) (-0.2395,2.4406) (-0.2391,2.4555) (-0.2387,2.4707) (-0.2383,2.4860) (-0.2378,2.5015) (-0.2373,2.5172) (-0.2369,2.5330) (-0.2364,2.5491) (-0.2359,2.5654) (-0.2353,2.5819) (-0.2348,2.5986) (-0.2343,2.6155) (-0.2337,2.6326) (-0.2332,2.6499) (-0.2326,2.6675) (-0.2320,2.6853) (-0.2314,2.7033) (-0.2308,2.7215) (-0.2301,2.7400) (-0.2295,2.7588) (-0.2288,2.7778) (-0.2282,2.7970) (-0.2275,2.8166) (-0.2268,2.8363) (-0.2261,2.8564) (-0.2254,2.8768) (-0.2247,2.8974) (-0.2239,2.9183) (-0.2232,2.9395) (-0.2224,2.9611) (-0.2216,2.9829) (-0.2208,3.0051) (-0.2200,3.0276) (-0.2192,3.0504) (-0.2184,3.0735) (-0.2176,3.0971) (-0.2167,3.1209) (-0.2158,3.1452) (-0.2150,3.1698) (-0.2141,3.1948) (-0.2132,3.2202) (-0.2123,3.2459) (-0.2113,3.2721) (-0.2104,3.2988) (-0.2094,3.3258) (-0.2085,3.3533) (-0.2075,3.3813) (-0.2065,3.4097) (-0.2055,3.4386) (-0.2045,3.4679) (-0.2035,3.4978) (-0.2024,3.5282) (-0.2014,3.5592) (-0.2003,3.5906) (-0.1992,3.6227) (-0.1982,3.6553) (-0.1971,3.6884) (-0.1959,3.7222) (-0.1948,3.7567) (-0.1937,3.7917) (-0.1925,3.8274) (-0.1914,3.8638) (-0.1902,3.9009) (-0.1890,3.9387) (-0.1878,3.9772) (-0.1866,4.0165) (-0.1854,4.0566) (-0.1841,4.0975) (-0.1829,4.1392) (-0.1816,4.1818) (-0.1803,4.2252) (-0.1790,4.2696) (-0.1777,4.3149) (-0.1764,4.3612) (-0.1751,4.4084) (-0.1738,4.4568) (-0.1724,4.5061) (-0.1711,4.5566) (-0.1697,4.6083) (-0.1683,4.6611) (-0.1669,4.7151) (-0.1655,4.7704) (-0.1641,4.8270) (-0.1626,4.8850) (-0.1612,4.9444) (-0.1597,5.0053) (-0.1582,5.0676) (-0.1568,5.1316) (-0.1553,5.1972) (-0.1537,5.2644) (-0.1522,5.3335) (-0.1507,5.4044) (-0.1491,5.4772) (-0.1476,5.5520) (-0.1460,5.6289) (-0.1444,5.7079) (-0.1428,5.7892) (-0.1412,5.8728) (-0.1396,5.9589)};
+\draw[gray,dashed] (axis cs:-0.2463,-6.2)--(axis cs:-0.2463,6.2); \draw[gray,dashed] (axis cs:1.0724,-6.2)--(axis cs:1.0724,6.2);
+\addplot[only marks,mark=*,mark size=1.4pt] coordinates {(0,1) (1,0) (1,-1)};
+\node[font=\scriptsize,anchor=south west] at (axis cs:0,1) {$P$};
+\node[font=\scriptsize,anchor=south east] at (axis cs:1,0) {$Q$};
+\node[font=\scriptsize,anchor=north west] at (axis cs:1,-1) {$R$};
+\end{axis}
+\end{tikzpicture}\\
+{\small $C$ with $a=1$. It lies between $x_1=-0.2463a$ and $x_2=1.0724a$ (vertical tangents at $(x_1,2.030a)$ and
+$(x_2,-0.466a)$); the curve comes up from $y=-\infty$ as $x\to0^+$ and returns to $y=+\infty$ as $x\to0^-$, so the $y$-axis is an asymptote at both ends.}
+\end{center}
+
+\begin{marktable}
+Check: $P$: $a^3-a^3=0$; $Q$: $a^3-a^3=0$; $R$: $a^3+a^3-a^3-a^3=0$.
+& \mk{B}{1} & \\
+\mpart{Local expansions}
+Implicit differentiation: $y^2+3x^2+(2xy+a^2)y'=0$ and $4yy'+6x+2xy'^2+(2xy+a^2)y''=0$ (or substitute $y=y_0+ph+qh^2$).
+& \mk{M}{1} & \\
+$P(0,a)$: $y'=-1$, $y''=\frac4a$: \ $y=a-h+\frac2ah^2$.
+& \mk{A}{1}\mk{A}{1} & \\
+$Q(a,0)$: $y'=-3$, $y''=-\frac{24}a$: \ $y=-3h-\frac{12}ah^2$.
+& \mk{A}{1}\mk{A}{1} & \\
+$R(a,-a)$: $y'=4$, $y''=\frac{22}a$: \ $y=-a+4h+\frac{11}ah^2$.
+& \mk{A}{1}\mk{A}{1} & \\
+Local sketches: concave up at $P$ and $R$, concave down at $Q$, with the right gradients.
+& \mk{B}{1} & \\
+\mpart{The inequality}
+For $x\ne0$, $xy^2+a^2y+(x^3-a^3)=0$ is a quadratic in $y$; real $y$ needs $a^4-4x(x^3-a^3)\ge0$,
+& \mk{M}{1}\mk{A}{1} & \\
+i.e.\ $4x^4-4a^3x-a^4\le0$.
+& \mk{A}{1} & AG. \\
+For $x=0$ the curve gives $y=a$, and $-a^4\le0$ holds.
+& \mk{E}{1} & \\
+\mpart{The quartic $y=4x^4-4a^3x-a^4$}
+$y(0)=-a^4$, minimum where $16x^3=4a^3$, $y\to\infty$ both ways: exactly two zeros, $x_1\approx-0.246a$, $x_2\approx1.072a$.
+& \mk{B}{1}\mk{B}{1} & B1 shape; B1 the two zeros of opposite sign. \\
+So $C$ lies in the strip $x_1\le x\le x_2$, with vertical tangents at its ends.
+& \mk{E}{1} & \\
+\mpart{Sketch of $C$}
+Near $x=0$ the second root $y\approx-a^2/x$: $y\to-\infty$ as $x\to0^+$, $+\infty$ as $x\to0^-$ (the asymptote).
+& \mk{B}{1} & \\
+Vertical tangents at $x=x_1$ (upper left) and $x=x_2$ (lower right).
+& \mk{B}{1} & \\
+One curve: from $+\infty$ near the axis down to $x_1$, back through $P$ and $Q$ to $x_2$, then through $R$ down to $-\infty$.
+& \mk{B}{1}\mk{B}{1} & B1 shape; B1 consistent with the local expansions. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The printed ``$y=4x^4-4a^3-a^4$'' is just a translated $y=4x^4$; a candidate who sketches it and then uses the quartic of the
+inequality is not penalised. A sketch of the printed function alone earns at most the first B1 of that part.
+\end{examnotes}
+\verified{the three points; first and second derivatives there; the discriminant condition; the zeros of $4s^4-4s-1$; the
+vertical tangents and the asymptote (\texttt{verify\_1990\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{An exact second-order differential equation}
+\provenance{self}{Written for this project. Marked for the printed right-hand side and for the probable original (see the
+transcription notes).}
+\qsummary{Prove that $Py''+Qy'+Ry$ can be written as $\frac{\dd}{\dd x}(py'+qy)$ for all $y$ if and only if $P''-Q'+R=0$. Solve
+$(x-x^4)y''+(1-7x^3)y'-9x^2y=(x^3+3x)\ee^x$ with $y=2\ee^2$, $y'=0$ at $x=2$.}
+
+\begin{marktable}
+\mpart{The criterion}
+$(py'+qy)'=py''+(p'+q)y'+q'y$.
+& \mk{M}{1}\mk{A}{1} & \\
+Equal for all $y$ (take $y=1,x,x^2$) iff $P=p$, $Q=p'+q$, $R=q'$.
+& \mk{E}{1} & \\
+Then $P''-Q'+R=p''-(p''+q')+q'=0$.
+& \mk{A}{1} & \\
+Conversely, if $P''-Q'+R=0$, take $p=P$, $q=Q-P'$:
+& \mk{M}{1} & \\
+then $p'+q=Q$ and $q'=Q'-P''=R$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{The equation}
+$P''=-12x^2$, $Q'=-21x^2$, $R=-9x^2$: $P''-Q'+R=0$.
+& \mk{B}{1} & \\
+$p=x-x^4$, $q=Q-P'=1-7x^3-(1-4x^3)=-3x^3$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(x-x^4)y'-3x^3y=\int(x^3+3x)\ee^x\,\dd x=\ee^x(x^3-3x^2+9x-9)+C_1$.
+& \mk{M}{1}\mk{A}{1} & By parts. \\
+At $x=2$: $-14\cdot0-24\cdot2\ee^2=5\ee^2+C_1$, so $C_1=-53\ee^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(x-x^4)y'-3x^3y=x\,\dfrac{\dd}{\dd x}\bigl[(1-x^3)y\bigr]$: divide by $x$ (integrating factor $1-x^3$).
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd}{\dd x}\bigl[(1-x^3)y\bigr]=\ee^x(x^2-3x+9)-\dfrac{9\ee^x}x-\dfrac{53\ee^2}x$; integrate from $2$ (where $(1-x^3)y=-14\ee^2$):
+& \mk{M}{1} & \\
+$(1-x^3)y=\ee^x(x^2-5x+14)-22\ee^2-53\ee^2\ln\dfrac x2-9\displaystyle\int_2^x\frac{\ee^t}t\,\dd t$.
+& \mk{A}{1}\mk{A}{1} & \\
+The last integral is not elementary: evidence that the right-hand side is misprinted.
+& \mk{B}{1} & Credit any sensible comment. \\
+\mpart{If the right-hand side is $(x^3+3x^2)\ee^x$}
+First integral: $(x-x^4)y'-3x^3y=x^3\ee^x+C_1$, \ $C_1=-56\ee^2$.
+& & Same marks as the rows above. \\
+$\dfrac{\dd}{\dd x}\bigl[(1-x^3)y\bigr]=x^2\ee^x-\dfrac{56\ee^2}x$, so $(1-x^3)y=\ee^x(x^2-2x+2)-16\ee^2-56\ee^2\ln\dfrac x2$.
+& & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Accept either final answer, according to the right-hand side the candidate worked with; in the printed case, an answer left
+as $(1-x^3)y=\int_2^x\bigl[\dots\bigr]\dd t-14\ee^2$ with the integrand correct earns the two final A marks.
+\item The solution is valid on $x>1$ (the interval containing $x=2$, where $x-x^4\ne0$).
+\end{examnotes}
+\verified{the criterion symbolically; $P''-Q'+R=0$ and the exact form of the left side; both closed-form solutions satisfy
+their equations and the conditions at $x=2$; the printed case also against a numerical integration to $x=4$
+(\texttt{verify\_1990\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{The substitution $\tan\theta=\sinh u$}
+\provenance{self}{Written for this project. Part (iv) is marked for the corrected identity (see the transcription notes).}
+\qsummary{With $\tan\theta=\sinh u$, $0\le\theta<\frac12\pi$, and $v=\operatorname{sech}u$, prove: (i) $v=\cos\theta$; (ii)
+$\frac{\dd\theta}{\dd u}=v$; (iii) $\sin2\theta=-2\frac{\dd v}{\dd u}$ and $\cos2\theta=-\cosh u\frac{\dd^2v}{\dd u^2}$; (iv) an identity in
+the first and second derivatives of $u$ and $v$ with respect to $\theta$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\cosh^2u=1+\sinh^2u=1+\tan^2\theta=\sec^2\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\cosh u>0$ and $\sec\theta>0$ on the range, so $\cosh u=\sec\theta$ and $v=\cos\theta$.
+& \mk{E}{1} & \\
+\mpart{(ii)}
+$\sec^2\theta\,\dfrac{\dd\theta}{\dd u}=\cosh u$
+& \mk{M}{1}\mk{A}{1} & \\
+so $\dfrac{\dd\theta}{\dd u}=\cosh u\cos^2\theta=\cos\theta=v$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+$\dfrac{\dd v}{\dd u}=-\operatorname{sech}u\tanh u$.
+& \mk{B}{1} & \\
+$\tanh u=\dfrac{\sinh u}{\cosh u}=\tan\theta\cos\theta=\sin\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\dfrac{\dd v}{\dd u}=-\cos\theta\sin\theta=-\frac12\sin2\theta$.
+& \mk{A}{1} & AG. \\
+$\dfrac{\dd^2v}{\dd u^2}=\dfrac{\dd}{\dd\theta}\bigl(-\tfrac12\sin2\theta\bigr)\dfrac{\dd\theta}{\dd u}=-v\cos2\theta$.
+& \mk{M}{1}\mk{A}{1} & Or differentiate $-\operatorname{sech}u\tanh u$ directly. \\
+$v\cosh u=1$, so $-\cosh u\,\dfrac{\dd^2v}{\dd u^2}=\cos2\theta$.
+& \mk{A}{1} & AG. \\
+\mpart{(iv)}
+$\dfrac{\dd u}{\dd\theta}=\dfrac1v=\sec\theta$.
+& \mk{B}{1} & \\
+$\dfrac{\dd^2u}{\dd\theta^2}=\sec\theta\tan\theta$.
+& \mk{A}{1} & \\
+$\dfrac{\dd v}{\dd\theta}=-\sin\theta$, \ $\dfrac{\dd^2v}{\dd\theta^2}=-\cos\theta$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\dfrac{\dd u}{\dd\theta}\dfrac{\dd^2v}{\dd\theta^2}+\dfrac{\dd v}{\dd\theta}\dfrac{\dd^2u}{\dd\theta^2}+\Bigl(\dfrac{\dd u}{\dd\theta}\Bigr)^2=-1-\tan^2\theta+\sec^2\theta$
+& \mk{M}{1} & \\
+$=0$.
+& \mk{A}{1} & \\
+(Alternative: $\frac{\dd u}{\dd\theta}\frac{\dd v}{\dd\theta}=-\tan\theta$, whose derivative is $-\sec^2\theta=-\bigl(\frac{\dd u}{\dd\theta}\bigr)^2$.)
+& & Same M1 A1. \\
+Clear conclusion: the corrected identity holds (as printed, with $\frac{\dd^2u}{\dd\theta^2}$ first, the left side is $\sec^2\theta\tan\theta+1\ne0$).
+& \mk{E}{1} & Either statement earns it. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (iv), a candidate who ``proves'' the printed (false) identity has made an error: at most the four derivative marks.
+Proving the corrected identity earns all 7, with or without a comment on the misprint.
+\end{examnotes}
+\verified{(i)--(iii) symbolically; (iv), corrected and printed forms, at 30 points of $(0,\frac\pi2)$ (\texttt{verify\_1990\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Roots of $kx=\sin x$}
+\provenance{self}{Written for this project.}
+\qsummary{Using the graphs of $y=kx$ ($k>0$) and $y=\sin x$, show that $kx=\sin x$ can have 0, 1, 2 or 3 roots in
+$(4n+1)\frac\pi2<x<(4n+5)\frac\pi2$ ($n$ a positive integer). Show that there is exactly one root when
+$\sin\delta<k<\frac2{(4n+1)\pi}$, where $0<\delta<\frac\pi2$ and $\cos\delta=\bigl((4n+5)\frac\pi2-\delta\bigr)\sin\delta$; show that
+$\delta\approx\frac2{(4n+5)\pi}$ for large $n$ and improve this approximation.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=12cm,height=3.9cm,axis lines=middle,xmin=7.4,xmax=14.6,ymin=-1.15,ymax=1.35,samples=300,
+  xtick={7.854,9.4248,12.566,14.137},xticklabels={$\frac{5\pi}2$,$3\pi$,$4\pi$,$\frac{9\pi}2$},ytick={1},
+  x tick label style={font=\scriptsize,below},clip=true]
+\addplot[blue,thick,domain=7.854:14.137]{sin(deg(x))};
+\addplot[gray,thin,domain=7.4:14.6]{0.045*x};
+\addplot[red,thick,domain=7.4:14.6]{0.0709*x};
+\addplot[ForestGreen,thin,domain=7.4:14.6]{0.1*x};
+\fill (axis cs:14.067,0.9975) circle[radius=1.3pt];
+\end{axis}
+\end{tikzpicture}\\
+{\small $n=1$. Grey: $k$ small (2 roots). Red: $k=\sin\delta\approx0.0709$, tangent to the second arch (dot). Green: $\sin\delta<k<\frac2{5\pi}$
+(1 root).}
+\end{center}
+
+\begin{marktable}
+\mpart{Possible numbers of roots}
+$kx>0$ on the interval, so roots need $\sin x>0$: on the falling arch $\bigl(\frac{(4n+1)\pi}2,(2n+1)\pi\bigr)$ or the rising arch $\bigl((2n+2)\pi,\frac{(4n+5)\pi}2\bigr)$.
+& \mk{M}{1}\mk{E}{1} & \\
+Falling arch: $\sin$ falls from $1$ to $0$ while $kx$ rises, so one root iff $k\cdot\frac{(4n+1)\pi}2<1$, else none.
+& \mk{M}{1}\mk{A}{1} & \\
+Rising arch: $\sin$ is concave, so $kx-\sin x$ is convex: at most two roots. One root if $k\frac{(4n+5)\pi}2<1$; if $k\frac{(4n+5)\pi}2>1$, none, one (tangency) or two.
+& \mk{E}{1}\mk{A}{1} & \\
+Totals: $0$ (if $k\ge\frac2{(4n+1)\pi}$), $1$, $2$ (small $k$) or $3$ (line dips into the rising arch).
+& \mk{A}{1}\mk{B}{1} & B1 for a clear sketch. \\
+\mpart{Exactly one root}
+Need the falling-arch root, $k<\frac2{(4n+1)\pi}$, and the line above the rising arch: $k$ larger than the tangency slope.
+& \mk{M}{1}\mk{A}{1} & \\
+Tangency at $x_t$: $kx_t=\sin x_t$ and $k=\cos x_t$.
+& \mk{M}{1} & \\
+Put $x_t=(4n+5)\frac\pi2-\delta$: $\sin x_t=\cos\delta$, $\cos x_t=\sin\delta$.
+& \mk{A}{1} & \\
+So $k=\sin\delta$ and $\cos\delta=\bigl((4n+5)\frac\pi2-\delta\bigr)\sin\delta$: exactly one root iff $\sin\delta<k<\frac2{(4n+1)\pi}$.
+& \mk{A}{1} & AG. \\
+The tangency is on the rising part, below the top of the arch: $0<\delta<\frac\pi2$.
+& \mk{E}{1} & \\
+\mpart{Approximations ($X=(4n+5)\frac\pi2$)}
+$\cot\delta=X-\delta$, and $\sin\delta=\cos\delta/(X-\delta)\le1/(X-\frac\pi2)\to0$, so $\delta$ is small for large $n$.
+& \mk{E}{1} & \\
+Leading order $\cot\delta\approx\frac1\delta\approx X$: $\delta\approx\frac1X=\frac2{(4n+5)\pi}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+Next: $\frac1\delta-\frac\delta3\approx X-\delta$, so $\frac1\delta\approx X-\frac{2\delta}3\approx X-\frac2{3X}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\delta\approx\dfrac1X+\dfrac2{3X^3}=\dfrac2{(4n+5)\pi}+\dfrac{16}{3(4n+5)^3\pi^3}$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A second approximation by one Newton step, or by iterating $\delta=\cot^{-1}(X-\delta)$, is equally acceptable if it has
+error $O(X^{-5})$ (or is shown to improve on $\frac1X$).
+\item For $n=1$: $\delta=0.070973$, $\frac1X=0.070736$, $\frac1X+\frac2{3X^3}=0.070971$.
+\end{examnotes}
+\verified{root counts in all four $k$-ranges for $n=1,2,3,7$; the tangency; $\delta-\bigl(\frac1X+\frac2{3X^3}\bigr)=O(X^{-5})$ for
+$n$ up to 100 (\texttt{verify\_1990\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A lamina struck by a particle}
+\provenance{self}{Written for this project.}
+\qsummary{A uniform square lamina $OABC$ (side $2a$, mass $M$) hangs at rest from a horizontal axis through $O$ perpendicular to it,
+with $OB$ vertically down. A particle of mass $6M$ moving horizontally at speed $V$ in the plane of the lamina strikes the
+midpoint of $OC$ and sticks. Find the value $V^2$ must exceed for complete revolutions.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\coordinate (O) at (0,0); \coordinate (A) at (-1.414,-1.414); \coordinate (B) at (0,-2.828); \coordinate (C) at (1.414,-1.414);
+\fill[blue!10] (O)--(A)--(B)--(C)--cycle; \draw[thick] (O)--(A)--(B)--(C)--cycle;
+\draw[dashed] (O)--(B);
+\fill (O) circle (1.5pt) node[above] {$O$};
+\node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$};
+\coordinate (D) at (0.707,-0.707); \fill (D) circle (1.3pt);
+\draw[-{Stealth},thick] (2.4,-0.707)--(1.0,-0.707) node[midway,above] {\scriptsize $6M$, $V$};
+\node[font=\scriptsize,below left] at (D) {$D$};
+\end{tikzpicture}\\
+{\small $D$, the midpoint of $OC$, is at distance $a$ from $O$ and $a/\sqrt2$ below it.}
+\end{center}
+
+\begin{marktable}
+Square about its centre (perpendicular axis): $\frac{M(2a)^2+M(2a)^2}{12}=\frac23Ma^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Parallel axes ($OG=a\sqrt2$): $I_O=\frac23Ma^2+2Ma^2=\frac83Ma^2$.
+& \mk{A}{1} & \\
+$OD=a$, and $OC$ is at $45^\circ$ to the vertical, so $D$ is $a/\sqrt2$ below $O$.
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{The impact}
+The impulse at the axis has no moment about $O$: angular momentum about $O$ is conserved (energy is not).
+& \mk{M}{1}\mk{E}{1}\mk{E}{1} & Second E1: no energy equation across the impact. \\
+Before: $6MV\cdot\frac a{\sqrt2}$. \ After: $\bigl(\frac83+6\bigr)Ma^2\omega_0=\frac{26}3Ma^2\omega_0$.
+& \mk{A}{1}\mk{B}{1} & \\
+$\omega_0=\dfrac{9\sqrt2\,V}{26a}$.
+& \mk{A}{1} & \\
+\mpart{Complete revolutions}
+Centre of mass of lamina and particle: $\frac{M(0,-a\sqrt2)+6M(\frac a{\sqrt2},-\frac a{\sqrt2})}{7M}=\bigl(\frac{3\sqrt2}7a,-\frac{4\sqrt2}7a\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Distance from $O$: $\frac{5\sqrt2}7a$; it starts $\frac{4\sqrt2}7a$ below $O$.
+& \mk{A}{1} & \\
+A rigid body on a fixed axis makes complete revolutions iff it reaches the position with its centre of mass directly above $O$ with speed to spare.
+& \mk{E}{1} & \\
+Rise needed: $\frac{5\sqrt2}7a+\frac{4\sqrt2}7a=\frac{9\sqrt2}7a$; energy: $\frac12I\omega_0^2>7Mg\cdot\frac{9\sqrt2}7a=9\sqrt2Mga$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\frac12\cdot\frac{26}3Ma^2\cdot\frac{162V^2}{676a^2}=\frac{27}{26}MV^2$.
+& \mk{A}{1} & \\
+$V^2>\dfrac{26\sqrt2}3\,ag\approx12.26\,ag$.
+& \mk{A}{1}\mk{B}{1} & B1 for the value or a sensible check. \\
+\end{marktable}
+\qtotal
+\newpage
+\begin{examnotes}
+\item Using the lowest position of the centre of mass ($\frac{5\sqrt2}7a$ below $O$) instead of its actual starting depth gives
+$V^2>\frac{260\sqrt2}{27}ag$; this loses the A1 for the rise and the final A1.
+\item Equality ($V^2=\frac{26\sqrt2}3ag$) brings the system to rest exactly in unstable equilibrium; ``must exceed'' is the right condition.
+\end{examnotes}
+\verified{$I_O$; $\omega_0$; the centre of mass; kinetic energy after impact; the threshold; a simulation of the motion goes over
+the top at $1.01$ times the threshold and not at $0.99$ (\texttt{verify\_1990\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{A particle on a wedge, then a bounce}
+\provenance{self}{Written for this project.}
+\qsummary{A smooth wedge of mass $m$ with cross-section $ABC$ ($AB=AC=5a$, $BC=6a$) stands with $BC$ on a smooth table. A particle
+of mass $2m$ is released from rest at $A$ on face $AC$; it slides down, strikes the table, bounces perfectly elastically and lands
+again at $D$, when the wedge's corner $C$ is at $E$. Show $DE=\frac{192}{19}a$.}
+
+\begin{marktable}
+Height of $A$ above $BC$: $\sqrt{25a^2-9a^2}=4a$; face $AC$ makes angle $\alpha$ with $\sin\alpha=\frac45$, $\cos\alpha=\frac35$.
+& \mk{B}{1}\mk{B}{1} & \\
+Let the particle move at speed $s$ down the face relative to the wedge, and the wedge at velocity $V$ (horizontal).
+& \mk{E}{1} & Relative velocity is along the face. \\
+No horizontal external force: $mV+2m\bigl(V+\frac35s\bigr)=0$, so $V=-\frac25s$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Particle's velocity: $\bigl(-\frac25s+\frac35s,\ -\frac45s\bigr)=\bigl(\frac15s,-\frac45s\bigr)$.
+& \mk{A}{1} & \\
+Energy (smooth surfaces): $\frac12m\frac{4s^2}{25}+\frac12(2m)\frac{17s^2}{25}=2mg\cdot4a$
+& \mk{M}{1}\mk{A}{1} & \\
+$\frac{19}{25}s^2=8ga$: \ $s^2=\frac{200}{19}ga$.
+& \mk{A}{1} & \\
+\mpart{The bounce and the flight}
+$C$ is on the table, so the particle meets the table as it reaches the foot of $AC$.
+& \mk{B}{1} & \\
+Perfectly elastic: the vertical velocity is reversed, $\frac45s$ upwards.
+& \mk{B}{1} & \\
+The table is smooth, so the horizontal velocity stays $\frac15s$; the wedge, now free of the particle, keeps velocity $\frac25s$ the other way.
+& \mk{E}{1}\mk{E}{1} & \\
+Time of flight $T=\dfrac{2\cdot\frac45s}g=\dfrac{8s}{5g}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$D$ and $E$ separate at relative speed $\frac15s+\frac25s=\frac35s$: \ $DE=\frac35s\cdot\frac{8s}{5g}=\frac{24s^2}{25g}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{24}{25}\cdot\dfrac{200}{19}a=\dfrac{192}{19}a$.
+& \mk{A}{1} & AG. \\
+The particle moves away from the wedge after the bounce, so there is no further contact.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The motion is consistent: the normal reaction on the face is $0.53mg>0$ throughout, and its moment about $B$ (at most
+$0.74mga$) is less than that of the wedge's weight ($3mga$), so the wedge does not tip. Candidates need not check this.
+\item Solving with Newton's laws (accelerations of wedge and particle, then $s^2=2\,a_{\text{rel}}\cdot5a$) is equally good.
+\end{examnotes}
+\verified{momentum and energy symbolically; $s^2=\frac{200}{19}ga$ also from Newton's laws; $DE=\frac{192}{19}a$
+(\texttt{verify\_1990\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Leaving the inside of a sphere}
+\provenance{self}{Written for this project.}
+\qsummary{A particle is projected from the lowest point along the smooth inside of a fixed sphere (centre $O$) and leaves the surface
+when $OP$ makes angle $\theta$ with the upward vertical. Find the least angle that $\theta$ must exceed for the particle to hit the
+sphere below the level of $O$. (Hint: find when it hits the sphere.)}
+
+\begin{marktable}
+At leaving, the reaction is zero: $mg\cos\theta=\dfrac{mv^2}a$ (radius $a$), so $v^2=ga\cos\theta$, with $0<\theta<\frac\pi2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+(It leaves there if projected with $u^2=ga(2+3\cos\theta)$, by energy.)
+& \mk{M}{1}\mk{A}{1} & \\
+Axes from $O$: leaving point $(a\sin\theta,a\cos\theta)$, velocity $v(-\cos\theta,\sin\theta)$ (along the tangent, upwards).
+& \mk{M}{1}\mk{A}{1} & \\
+Free flight: $x=a\sin\theta-vt\cos\theta$, \ $y=a\cos\theta+vt\sin\theta-\frac12gt^2$.
+& \mk{A}{1} & \\
+$x^2+y^2-a^2=(v^2-ga\cos\theta)t^2-gvt^3\sin\theta+\frac14g^2t^4$
+& \mk{M}{1}\mk{A}{1} & The $t$ terms cancel. \\
+$=t^3\bigl(\frac14g^2t-gv\sin\theta\bigr)$, using $v^2=ga\cos\theta$.
+& \mk{A}{1} & \\
+So it hits the sphere at $T=\dfrac{4v\sin\theta}g$, and is inside it for $0<t<T$.
+& \mk{A}{1}\mk{E}{1} & \\
+Height then: $y=a\cos\theta+\dfrac{4v^2\sin^2\theta}g-\dfrac{8v^2\sin^2\theta}g=a\cos\theta-\dfrac{4v^2\sin^2\theta}g$
+& \mk{M}{1}\mk{A}{1} & \\
+$=a\cos\theta(1-4\sin^2\theta)$.
+& \mk{A}{1} & \\
+Below $O$ iff $1-4\sin^2\theta<0$ (as $\cos\theta>0$), i.e.\ $\sin\theta>\frac12$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\theta$ must exceed $30^\circ$ ($\frac\pi6$).
+& \mk{A}{1}\mk{E}{1} & E1: $30^\circ$ itself hits exactly at the level of $O$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The triple root $t=0$ reflects that the parabola osculates the circle at the leaving point; candidates need not remark on it.
+\end{examnotes}
+\verified{the quartic in $t$ factorises as stated; the height at impact; below $O$ exactly when $\theta>\frac\pi6$ (300 values); the
+projection speed (\texttt{verify\_1990\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Forces on a cube}
+\provenance{self}{Written for this project.}
+\qsummary{A cube of side $a$ has $OA$, $OB$, $OC$ along the axes; forces $(\alpha,\beta,\gamma)$ at $O$, $(\lambda,0,1)$ at $O'(a,a,a)$,
+$(-1,0,2)$ at $B(0,a,0)$ and $(1,\mu,\nu)$ at $B'(a,0,a)$ have zero moment about $O$: find $\lambda,\mu,\nu$. (i) If
+$\alpha=\beta=\gamma=0$, reduce the system to a force at $B$ and a couple. (ii) If $(\alpha,\beta,\gamma)=(2,3,2)$, find the locus of
+points about which the moment is zero, and the work done when the cube moves without rotation along this line.}
+
+\begin{marktable}
+Moment about $O$: $\sum\vect r\times\vect F$; the force at $O$ contributes nothing.
+& \mk{M}{1} & \\
+$(a,a,a)\times(\lambda,0,1)=a(1,\lambda-1,-\lambda)$.
+& \mk{A}{1} & \\
+$(0,a,0)\times(-1,0,2)=a(2,0,1)$.
+& \mk{A}{1} & \\
+$(a,0,a)\times(1,\mu,\nu)=a(-\mu,1-\nu,\mu)$.
+& \mk{A}{1} & \\
+Components: $3-\mu=0$, $\lambda-\nu=0$, $1-\lambda+\mu=0$.
+& \mk{M}{1} & \\
+$\mu=3$, $\lambda=4$, $\nu=4$.
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{(i)}
+Resultant $\vect R=(4,3,7)$.
+& \mk{B}{1} & \\
+Moment about $B$: $\vect M_B=\vect M_O-\overrightarrow{OB}\times\vect R=-(0,a,0)\times(4,3,7)$
+& \mk{M}{1} & \\
+$=(-7a,0,4a)$: force $(4,3,7)$ at $B$ with a couple of moment $(-7a,0,4a)$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+$\vect R=(6,6,9)$, and $\vect M_O=\vect0$ still (the extra force acts at $O$).
+& \mk{B}{1}\mk{E}{1} & \\
+Moment about $\vect p$: $\vect M_O-\vect p\times\vect R=-\vect p\times\vect R$, zero iff $\vect p\parallel\vect R$.
+& \mk{M}{1}\mk{A}{1} & \\
+Locus: the line $\dfrac x2=\dfrac y2=\dfrac z3$ (the line of action of the resultant, through $O$).
+& \mk{A}{1} & \\
+In a translation only the resultant does work: $W=\vect R\cdot\vect d$.
+& \mk{M}{1}\mk{E}{1} & \\
+Along the line, $W=|\vect R|\,d=\sqrt{153}\,d=3\sqrt{17}\,d$: $3\sqrt{17}$ units of work per unit distance.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The printed question has lost the symbol for the distance; accept $3\sqrt{17}$ (per unit distance) or $3\sqrt{17}\,d$.
+\item Sign convention for the couple: any clear convention, consistently used, is acceptable.
+\end{examnotes}
+\verified{$\lambda,\mu,\nu$ by sympy; the resultant; the couple at $B$ and its check; the locus (moments vanish on the line and
+not off it); $|\vect R|=3\sqrt{17}$ (\texttt{verify\_1990\_S3.py}, Q14).}
+
+%% =====================================================================
+\question{15}{A twelve-sided die}
+\provenance{self}{Written for this project.}
+\qsummary{A fair twelve-sided die has three faces $A$ and nine faces $B$. The first $M$ throws show $A$, the next $N$ show $B$, and the
+next shows $A$. Give $\Prob(M=m,N=n)$; find the marginal distributions and means of $M$ and $N$; are they independent? Find
+$\Prob(N>k)$, $\Prob(N>M)$, $\Prob(N=M)$, and show $\Prob(N<M)=\frac1{52}$.}
+
+\begin{marktable}
+$\Prob(M=m,N=n)=\bigl(\frac14\bigr)^m\bigl(\frac34\bigr)^n\frac14$, \ $m\ge0$, $n\ge1$.
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{(i) Marginals}
+$\Prob(M=m)=\bigl(\frac14\bigr)^{m+1}\sum_{n\ge1}\bigl(\frac34\bigr)^n=\bigl(\frac14\bigr)^{m+1}\cdot3=\frac34\bigl(\frac14\bigr)^m$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(N=n)=\bigl(\frac34\bigr)^n\sum_{m\ge0}\bigl(\frac14\bigr)^{m+1}=\frac13\bigl(\frac34\bigr)^n=\frac14\bigl(\frac34\bigr)^{n-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii) Means}
+$\E M=\sum m\cdot\frac34\bigl(\frac14\bigr)^m=\frac{1/4}{3/4}=\frac13$; \ $\E N=\frac1{1/4}=4$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{Independence}
+$\Prob(M=m)\Prob(N=n)=\frac34\bigl(\frac14\bigr)^m\cdot\frac14\bigl(\frac34\bigr)^{n-1}=\bigl(\frac14\bigr)^{m+1}\bigl(\frac34\bigr)^n$: the joint probability. Independent.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Further probabilities}
+$\Prob(N>k)=\sum_{n>k}\frac14\bigl(\frac34\bigr)^{n-1}=\bigl(\frac34\bigr)^k$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(N>M)=\sum_{m\ge0}\frac34\bigl(\frac14\bigr)^m\bigl(\frac34\bigr)^m=\frac34\cdot\frac1{1-3/16}=\frac{12}{13}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & $\Prob(N>0)=1$ covers $m=0$. \\
+$\Prob(N=M)=\sum_{m\ge1}\frac34\bigl(\frac14\bigr)^m\cdot\frac14\bigl(\frac34\bigr)^{m-1}=\frac14\sum_{m\ge1}\bigl(\frac3{16}\bigr)^m=\frac3{52}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(N<M)=1-\frac{12}{13}-\frac3{52}=\frac{52-48-3}{52}=\frac1{52}$.
+& \mk{A}{1} & AG. \\
+Or directly: $\sum_{n\ge1}\frac14\bigl(\frac34\bigr)^{n-1}\bigl(\frac14\bigr)^{n+1}=\frac1{52}$.
+& \mk{B}{1} & Either check. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Independence is also clear from the structure: $M$ depends only on the throws before the first $B$, $N$ only on those after it.
+\end{examnotes}
+\verified{the joint distribution sums to 1; both marginals; independence; the means; $\Prob(N>k)$; the three probabilities
+exactly; a 20\,000-run simulation (\texttt{verify\_1990\_S3.py}, Q15).}
+
+%% =====================================================================
+\question{16}{Broken rods and obtuse triangles}
+\provenance{self}{Written for this project.}
+\qsummary{(i) A unit rod is cut at a uniform point into $X$ and $1-X$, and $1-X$ is halved. Show that, given a triangle can be formed,
+the probability that it is obtuse is $3-2\sqrt2$. (ii) $(X,Y)$ is uniform on the triangle with vertices $(1,0)$, $(1,1)$, $(0,1)$, and a
+triangle has $BC=x$, $CA=y$, $AB=2-x-y$. Show it can always be formed, that angle $B$ is obtuse iff $y>\frac{x^2-2x+2}{2-x}$, and that
+the probability of this is $3-4\ln2$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=4.6cm,height=4.6cm,axis lines=middle,xmin=0,xmax=1.15,ymin=0,ymax=1.15,samples=100,
+  xtick={1},ytick={1},xlabel={$x$},ylabel={$y$},clip=true]
+\addplot[fill=red!25,draw=none,domain=0:1,samples=80] {(x^2-2*x+2)/(2-x)} -- cycle;
+\addplot[red,thick,domain=0:1,samples=80] {(x^2-2*x+2)/(2-x)};
+\draw[thick] (axis cs:1,0)--(axis cs:1,1)--(axis cs:0,1)--cycle;
+\end{axis}
+\end{tikzpicture}\\
+{\small The triangle of possible $(x,y)$; shaded: angle $B$ obtuse (area $\frac32-2\ln2$).}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+Pieces $X$, $c$, $c$ with $c=\frac12(1-X)$. A triangle needs each piece less than half the total: $X<\frac12$ (and $c<\frac12$ always).
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(\text{triangle})=\frac12$.
+& \mk{A}{1} & \\
+Isosceles: the base angles are acute, so it is obtuse iff the angle opposite $X$ is, i.e.\ $X^2>2c^2$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+$X>\sqrt2\,c=\frac{1-X}{\sqrt2}$ iff $X>\frac1{1+\sqrt2}=\sqrt2-1$.
+& \mk{A}{1} & \\
+$\Prob(\text{obtuse}\mid\text{triangle})=\dfrac{\frac12-(\sqrt2-1)}{\frac12}=3-2\sqrt2$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(ii)}
+Triangle inequalities: $x+y\ge2-x-y$, $x+(2-x-y)\ge y$, $y+(2-x-y)\ge x$, i.e.\ $x+y\ge1$, $y\le1$, $x\le1$.
+& \mk{M}{1}\mk{A}{1} & \\
+These say exactly that $(x,y)$ is in the given triangle: always possible (degenerate on its edges).
+& \mk{E}{1} & \\
+Angle $B$ is opposite $CA=y$: obtuse iff $y^2>x^2+(2-x-y)^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$0>x^2+(2-x)^2-2(2-x)y$, i.e.\ $y>\dfrac{x^2+(2-x)^2}{2(2-x)}=\dfrac{x^2-2x+2}{2-x}$ (as $2-x>0$).
+& \mk{A}{1} & AG. \\
+The curve meets $y=1$ at $x=0,1$, and exceeds $1-x$ by $\frac x{2-x}\ge0$: the region is between it and $y=1$, $0<x<1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{x^2-2x+2}{2-x}=-x+\dfrac2{2-x}$; area $=\displaystyle\int_0^1\Bigl(1+x-\frac2{2-x}\Bigr)\dd x=\frac32-2\ln2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Probability $=\dfrac{\frac32-2\ln2}{\frac12}=3-4\ln2$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (i) a candidate who forgets the conditioning and gives $\frac32-\sqrt2$ (the unconditional probability) loses the last A1.
+\end{examnotes}
+\verified{(i) symbolically and by simulation; (ii) the triangle inequalities, the obtuse condition and the area symbolically;
+a 2-million-point simulation of (ii) (\texttt{verify\_1990\_S3.py}, Q16).}
+
+\end{document}
