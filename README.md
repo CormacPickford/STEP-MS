@@ -1,1 +1,53 @@
-# STEP-MS
+# STEP-MS: mark schemes for STEP II and III, 1987 to 2025
+
+Worked solutions and full mark schemes (20 marks per question) for every STEP Mathematics Paper II and
+Paper III (STEP 2 and STEP 3 from 2019), built one year at a time.
+
+Each scheme is a typeset PDF with, for every question: a provenance label (official, adapted from a named
+source, or self-generated), a paraphrase of what the question asks, a full solution laid out as a mark table
+(M/A/B/E marks with guidance), notes for markers on alternative methods and common errors, and a note of
+the computer checks that confirm the answers.
+
+The question papers themselves are not copied here (they are Cambridge Assessment's copyright). Each PDF
+links to the official paper, and `scripts/fetch_papers.py` downloads them into a local, git-ignored
+`papers/` folder:
+
+```
+python3 scripts/fetch_papers.py 1987             # official papers only
+python3 scripts/fetch_papers.py 1987 --combine   # also paper + mark scheme in one PDF (needs: pip install pypdf)
+```
+
+`--combine` writes `papers/1987/1987-S2-paper-and-MS.pdf` and `1987-S3-paper-and-MS.pdf`: the official
+questions first, then our mark scheme, with a bookmark at the start of each part. These files stay on
+your machine because `papers/` is git-ignored.
+
+## Status
+
+| Year | STEP II | STEP III | Provenance | Checks |
+|---|---|---|---|---|
+| 1987 | [PDF](1987/1987-S2-MS.pdf) | [PDF](1987/1987-S3-MS.pdf) | self-generated (no official scheme exists) | 76 checks, all pass |
+
+See [1987/README.md](1987/README.md) for the per-question index of each year.
+
+## Building and checking
+
+Requires a TeX Live installation (`latexmk`, `pdflatex`, packages tcolorbox, pgfplots, enumitem) and
+Python 3 with `sympy`, `mpmath`, `numpy` and `scipy`.
+
+```
+make              # verify every answer, then build every PDF
+make YEAR=1987    # one year
+make verify       # only the verification scripts
+```
+
+The build fails if any question's marks do not add up to 20.
+
+## Conventions
+
+[CONVENTIONS.md](CONVENTIONS.md) describes the scope, file layout, provenance rules, mark-scheme template,
+accuracy requirements and sources. Follow it for every new year.
+
+## Mark allocations
+
+No official mark schemes exist for the early papers. Where a scheme is self-generated, the mark
+allocation is our judgement in the style of recent official STEP schemes, not Cambridge Assessment's.

@@ -1,0 +1,12 @@
+# official question papers fetched by scripts/fetch_papers.py (not ours to redistribute)
+papers/
+# LaTeX build files
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.toc
+*.out
+*.synctex.gz
+# Python
+__pycache__/

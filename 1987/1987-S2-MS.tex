@@ -1,0 +1,776 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1987}{II}{https://step.maths.org/sites/default/files/stepdbquestions/87/87-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/87/87-S2.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1987}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+\quad PDF: \url{\steppaperurl}\\
+\quad \LaTeX{} source: \url{\steptexurl}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads both into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1987 has been published. Every scheme in this document is
+\textbf{self-generated}: the solutions were worked from first principles and every final answer and
+key intermediate result was checked by computer algebra or numerical experiment
+(\texttt{1987/verify/verify\_1987\_S2.py}, all checks pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Sums of squares & General result: if $(p^2+q^2+r^2)x=2(pa+qb+rc)$ then $a^2+b^2+c^2=(px-a)^2+(qx-b)^2+(rx-c)^2$.\\
+2 & Trigonometric identity & Expression $=\sin(A+B+C)\sin(A+B-C)\sin(A-B+C)\sin(A-B-C)$.\\
+3 & Surds and integer parts & $N=\alpha^n+\beta^n$, $r=s=\beta^n$ with $\beta=a-\sqrt{a^2-b}$; $(8+3\sqrt7)^n$ is within $(8-3\sqrt7)^n\approx 16^{-n}$ of an integer.\\
+4 & Equilateral triangles in $\mathbb{C}$ & Condition on the cubic: $a^2=3b$ (and $27c\ne a^3$ for distinct roots).\\
+5 & Lagrange's inversion & (iii) $x=\sum_{n\ge1} n^{n-1}\lambda^{n-1}/n!=1+\lambda+\tfrac32\lambda^2+\tfrac83\lambda^3+\cdots$.\\
+6 & Definite integral & $I=\tfrac12\pi\sec^2\alpha$ for $0<\alpha<\tfrac14\pi$; $I=\tfrac12\pi\cosec^2\alpha$ for $\tfrac14\pi<\alpha<\tfrac12\pi$.\\
+7 & Trapezium rule, factorials & The width-$1/k$ approximation is closer: $(kn)!<k!\,n^{kn+\frac12}(\ee/k)^{k(1-n)}<\g(kn)$ for $k\ge2$.\\
+8 & Vector loci & Plane, sphere on diameter $AB$, two spheres of radius $|AB|/\sqrt2$; common locus is a circle.\\
+9 & Cayley transform & $\vect B^{\mathrm T}\vect B=\vect I\iff\vect A+\vect A^{\mathrm T}=\vect O$.\\
+10 & Group axioms & $\circ$: closure, associativity, identity hold; inverses fail. $*$: closure, identity, inverses hold; associativity fails.\\
+11 & Rod on a rough ring & $\mu=\tan\alpha\sin\theta$.\\
+12 & Bead on a wire & $r(1+\cos\theta)=2d$ ($\theta$ from the upward vertical): a parabola with focus at the ring.\\
+13 & Ice snooker & Closed four-cushion path: launch gradient $eB/(L-(1-e)p)$; exactly two such paths through each interior point.\\
+14 & Elastic band on a cone & $t_0=\sqrt{ml/\lambda}\,\big/\,(4\sin\alpha)$.\\
+15 & Train and lorry & Other cases: $(l_1l_2+l_1d_2+l_2d_1)/\bigl(2d_1(d_1+l_1)\bigr)$ if $d_2+l_2<d_1$; otherwise $1-d_2/\bigl(2(d_1+l_1)\bigr)-d_1/\bigl(2(d_2+l_2)\bigr)$.\\
+16 & Bodies in the fridge & First part $pq/(1-p-q+2pq)$; $\Prob(\text{both }A,B)=pq/(1-p-q+3pq)$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Sums of squares}
+\provenance{self}{Written for this project.}
+\qsummary{Prove two conditional identities of the form $a^2+b^2+c^2=(\lambda x-a)^2+(\mu x-b)^2+(\nu x-c)^2$, one
+with coefficients $1,2,3$ under $a+2b+3c=7x$, one with coefficients $2,3,3$ under $2a+3b+3c=11x$, and state a general
+result containing both.}
+
+\begin{marktable}
+\mpart{(i)}
+$(x-a)^2+(2x-b)^2+(3x-c)^2 = a^2+b^2+c^2+(1+4+9)x^2-2x(a+2b+3c)$
+& \mk{M}{1}\mk{A}{1} & M1 expanding; A1 correct collection. \\
+Using $a+2b+3c=7x$: $\;14x^2-2x\cdot7x=0$, so the right-hand side equals $a^2+b^2+c^2$.
+& \mk{M}{1}\mk{A}{1} & AG. M1 substituting the condition. \\
+Argument runs from the hypothesis to the conclusion (or uses only reversible steps).
+& \mk{E}{1} & Not earned by ``$\text{LHS}=\text{RHS}\Rightarrow 0=0$''. \\
+\mpart{(ii)}
+$(2x-a)^2+(3x-b)^2+(3x-c)^2=a^2+b^2+c^2+22x^2-2x(2a+3b+3c)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=a^2+b^2+c^2+22x^2-22x^2=a^2+b^2+c^2$.
+& \mk{A}{1} & AG. \\
+\mpart{General result}
+Observe $7=\tfrac12(1^2+2^2+3^2)$ and $11=\tfrac12(2^2+3^2+3^2)$.
+& \mk{B}{1} & Any clear recognition of the pattern. \\
+\textbf{Result:} if $(p^2+q^2+r^2)\,x = 2(pa+qb+rc)$ then
+\[a^2+b^2+c^2=(px-a)^2+(qx-b)^2+(rx-c)^2.\]
+& \mk{B}{2} & B1 for a partially correct statement (e.g.\ correct form, wrong condition). \\
+$(px-a)^2+(qx-b)^2+(rx-c)^2-(a^2+b^2+c^2)$
+& \mk{M}{1} & \\
+$\;=x\bigl[(p^2+q^2+r^2)x-2(pa+qb+rc)\bigr]$
+& \mk{A}{2} & A1 for $(p^2+q^2+r^2)x^2-2x(pa+qb+rc)$ unfactorised. \\
+which is zero under the condition, proving the result.
+& \mk{A}{1} & \\
+$(p,q,r)=(1,2,3)$ and $(2,3,3)$ give (i) and (ii).
+& \mk{B}{1} & \\
+Further generalisation, e.g.\ for $n$ variables: if $x\sum p_i^2=2\sum p_ia_i$ then $\sum a_i^2=\sum(p_ix-a_i)^2$.
+& \mk{B}{2} & Any correct, proved, genuinely more general statement. \\
+Converse: for $x\ne0$ the identity holds \emph{only} if the condition holds (from the factorised difference).
+& \mk{E}{1} & \\
+Interpretation: with $\vect a=(a,b,c)$, $\vect p=(p,q,r)$, the condition says $x\vect p=2\dfrac{\vect p\cdot\vect a}{|\vect p|^2}\vect p$, so $x\vect p-\vect a$ is the
+reflection of $\vect a$ in the line through $\vect p$; reflection preserves length.
+& \mk{B}{1} & Accept any valid insight explaining \emph{why} the identity holds. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who gives the general three-variable result with a complete proof and shows (i), (ii) are special
+cases should score at least 16; the last four marks reward the extra generality, the converse and the interpretation.
+\item Proving (i) and (ii) only by numerical examples earns no credit.
+\end{examnotes}
+\verified{symbolic expansion of all three identities and of the factorised difference (\texttt{verify\_1987\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{A trigonometric identity}
+\provenance{self}{Written for this project.}
+\qsummary{Show that a given symmetric quartic expression in $\sin^2A,\sin^2B,\sin^2C$ vanishes whenever one of the four
+angles $A\pm B\pm C$ is a multiple of $\pi$.}
+
+Write $a=\sin^2A$, $b=\sin^2B$, $c=\sin^2C$, so the expression is $E=a^2+b^2+c^2-2bc-2ca-2ab+4abc$.
+
+\begin{marktable}
+Regard $E$ as a quadratic in $c$: $E=c^2-2(a+b-2ab)c+(a-b)^2$.
+& \mk{M}{1}\mk{A}{1} & Any systematic approach that leads to a factorisation earns the M mark. \\
+Discriminant$/4$: $(a+b-2ab)^2-(a-b)^2=(2a-2ab)(2b-2ab)=4ab(1-a)(1-b)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=4\sin^2A\cos^2A\sin^2B\cos^2B$.
+& \mk{B}{1} & \\
+$a+b-2ab=\sin^2A(1-\sin^2B)+\sin^2B(1-\sin^2A)=\sin^2A\cos^2B+\cos^2A\sin^2B$.
+& \mk{M}{1}\mk{A}{1} & \\
+Roots: $c=\sin^2A\cos^2B+\cos^2A\sin^2B\pm2\sin A\cos A\sin B\cos B=(\sin A\cos B\pm\cos A\sin B)^2=\sin^2(A\pm B)$.
+& \mk{M}{1}\mk{A}{2} & A1 for one root. \\
+Hence $E=\bigl(\sin^2C-\sin^2(A+B)\bigr)\bigl(\sin^2C-\sin^2(A-B)\bigr)$.
+& \mk{A}{1} & \\
+$\sin^2X-\sin^2Y=\tfrac12(\cos2Y-\cos2X)=\sin(X+Y)\sin(X-Y)$.
+& \mk{M}{1}\mk{A}{2} & Must be justified (any correct route). \\
+So $E=\sin(C+A+B)\sin(C-A-B)\,\sin(C+A-B)\sin(C-A+B)$
+& \mk{A}{2} & \\
+$=\sin(A+B+C)\,\sin(A+B-C)\,\sin(A-B+C)\,\sin(A-B-C)$, since $\sin(C-A-B)=-\sin(A+B-C)$ and $\sin(C-A+B)=-\sin(A-B-C)$.
+& \mk{B}{2} & The four factors must be matched to the four angles $A\pm B\pm C$. \\
+If any one of $A\pm B\pm C$ is a multiple of $\pi$, the corresponding sine is $0$, so $E=0$.
+& \mk{E}{2} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative.} $E$ depends only on $\sin^2B$, $\sin^2C$, so replacing $B$ by $-B$ or $C$ by $-C$ shows it is
+enough to treat $A+B+C=k\pi$ (B2). Then $\sin^2C=\sin^2(A+B)$ and the substitution makes $E$ identically zero (M1, then
+A marks pro rata for the algebra, up to 16 for a complete verification). Such a solution does not need the factorisation.
+\item The factorised form shows the converse too: $E=0$ only if one of the four angles is a multiple of $\pi$.
+\end{examnotes}
+\verified{the four-sine factorisation at 200 random points; the roots of the quadratic in $\sin^2C$ (Q2).}
+
+%% =====================================================================
+\question{3}{Powers of $a\pm\sqrt{a^2-b}$}
+\provenance{self}{Written for this project.}
+\qsummary{For positive integers $a,b$ with $b<2a-1$, define integers $N,M$ and $r,s\in[0,1)$ by
+$(a+\sqrt{a^2-b})^n=N-r$ and $(a-\sqrt{a^2-b})^n=M+s$. Prove $M=0$, $r=s$ and $r^2-Nr+b^n=0$, then show that
+$(8+3\sqrt7)^n$ is within about $2^{-4n}$ of an integer.}
+
+Let $\alpha=a+\sqrt{a^2-b}$, $\beta=a-\sqrt{a^2-b}$; then $\alpha+\beta=2a$, $\alpha\beta=b$.
+
+\begin{marktable}
+$b<2a-1\le a^2$ so $a^2-b>0$; and $a^2-b>a^2-2a+1=(a-1)^2\ge0$, so $\sqrt{a^2-b}>a-1$, giving $\beta<1$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 for $\alpha\beta=b$ or reality of the root. \\
+$b>0\Rightarrow\sqrt{a^2-b}<a\Rightarrow\beta>0$.
+& \mk{B}{1} & \\
+\mpart{(i)}
+$0<\beta^n<1$, so $M=0$ and $s=\beta^n$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+$\alpha^n+\beta^n=\sum_k\binom nk a^{n-k}\bigl[(\sqrt{a^2-b})^k+(-\sqrt{a^2-b})^k\bigr]$: odd $k$ cancel, even $k$ give integers.
+& \mk{M}{1}\mk{A}{1} & Or: $u_n=\alpha^n+\beta^n$ satisfies $u_{n+1}=2au_n-bu_{n-1}$, $u_0=2$, $u_1=2a$. \\
+$\alpha^n=(\alpha^n+\beta^n)-\beta^n$ with $\alpha^n+\beta^n\in\mathbb Z$ and $0<\beta^n<1$.
+& \mk{M}{1} & \\
+The representation $N-r$ with $N\in\mathbb Z$, $0\le r<1$ is unique, so $N=\alpha^n+\beta^n$ and $r=\beta^n=s$.
+& \mk{A}{1}\mk{E}{1} & E1 for the uniqueness remark. \\
+\mpart{(iii)}
+$r^2-Nr+b^n=\beta^{2n}-(\alpha^n+\beta^n)\beta^n+(\alpha\beta)^n=0$.
+& \mk{M}{1}\mk{A}{2} & \\
+\mpart{The number $(8+3\sqrt7)^n$}
+$a=8$, $\sqrt{a^2-b}=3\sqrt7\Rightarrow a^2-b=63\Rightarrow b=1$; and $1<2a-1=15$.
+& \mk{B}{1}\mk{B}{1} & Second B1 for checking the hypothesis. \\
+So $(8+3\sqrt7)^n=N-r$ with $r=(8-3\sqrt7)^n=(8+3\sqrt7)^{-n}$ (as $\alpha\beta=1$).
+& \mk{M}{1}\mk{A}{1} & Or from (iii): $r=1/(N-r)\approx1/N$. \\
+$8+3\sqrt7\approx15.94\approx16=2^4$, so $r\approx 16^{-n}=2^{-4n}$.
+& \mk{M}{1}\mk{A}{1} & \\
+``About'' is in the logarithmic sense: $\log_2(8+3\sqrt7)=3.994\ldots$, so $r=2^{-3.994n}$; the number of correct binary
+places after the point is about $4n$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Note that $(8+3\sqrt7)^n$ lies \emph{just below} an integer.
+\item Precision: $16r^{1/n}=16(8-3\sqrt7)=1.0039\ldots$, so the ratio $r/2^{-4n}$ grows slowly (like $1.0039^n$); the
+approximation is about the exponent, not the ratio. Do not penalise a candidate who does not remark on this.
+\end{examnotes}
+\verified{$N$ integer, $0<r<1$ and $r^2-Nr+b^n=0$ for all $a\le11$, $b<2a-1$, $n\le7$; $(8+3\sqrt7)^6$ is $6.1\times10^{-8}$ below an integer, against $2^{-24}=6.0\times10^{-8}$ (Q3).}
+
+%% =====================================================================
+\question{4}{Equilateral triangles in the Argand diagram}
+\provenance{self}{Written for this project.}
+\qsummary{Describe the map $z\mapsto z\ee^{\ii\theta}$; give a condition for $\alpha,\beta,\gamma$ to be an
+anticlockwise equilateral triangle; show that they form an equilateral triangle (either orientation) iff
+$\alpha^2+\beta^2+\gamma^2-\beta\gamma-\gamma\alpha-\alpha\beta=0$; find conditions on $a,b,c$ for the roots of
+$z^3+az^2+bz+c=0$ to be the vertices of an equilateral triangle.}
+
+Let $\omega=\ee^{2\pi\ii/3}$, so $1+\omega+\omega^2=0$, $\omega^3=1$, and $\ee^{\ii\pi/3}=-\omega^2$.
+
+\begin{marktable}
+$z\ee^{\ii\theta}$ is the image of $z$ under rotation about $O$ through $\theta$ anticlockwise (same modulus).
+& \mk{B}{2} & \\
+$\alpha,\beta,\gamma$ (distinct) are anticlockwise equilateral $\iff \gamma-\alpha=\ee^{\ii\pi/3}(\beta-\alpha)$.
+& \mk{B}{2} & Any correct equivalent; must be necessary and sufficient. \\
+Using $\ee^{\ii\pi/3}=-\omega^2$: $\gamma-\alpha+\omega^2\beta-\omega^2\alpha=0\iff\omega\alpha+\omega^2\beta+\gamma=0\iff\alpha+\omega\beta+\omega^2\gamma=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Clockwise: $\alpha+\omega^2\beta+\omega\gamma=0$ (swap $\beta,\gamma$).
+& \mk{B}{1} & \\
+$(\alpha+\omega\beta+\omega^2\gamma)(\alpha+\omega^2\beta+\omega\gamma)=\alpha^2+\beta^2+\gamma^2+(\omega+\omega^2)(\alpha\beta+\beta\gamma+\gamma\alpha)$
+$=\alpha^2+\beta^2+\gamma^2-\alpha\beta-\beta\gamma-\gamma\alpha$.
+& \mk{M}{1}\mk{A}{2} & \\
+Equilateral in some order $\iff$ one factor is $0\iff$ the product is $0$ (distinct points).
+& \mk{E}{2} & Both directions needed. \\
+\mpart{The cubic}
+$\alpha+\beta+\gamma=-a$, $\;\alpha\beta+\beta\gamma+\gamma\alpha=b$.
+& \mk{B}{1} & \\
+$\alpha^2+\beta^2+\gamma^2-\alpha\beta-\beta\gamma-\gamma\alpha=(\alpha+\beta+\gamma)^2-3(\alpha\beta+\beta\gamma+\gamma\alpha)=a^2-3b$.
+& \mk{M}{1}\mk{A}{1} & \\
+Condition: $a^2=3b$.
+& \mk{A}{1} & \\
+Distinctness: if $a^2=3b$ then $z^3+az^2+bz+c=(z+\tfrac a3)^3+c-\tfrac{a^3}{27}$, so the roots are
+$-\tfrac a3+\sqrt[3]{\tfrac{a^3}{27}-c}$ (three cube roots); they coincide iff $27c=a^3$.
+& \mk{M}{1}\mk{A}{1} & \\
+\textbf{Answer:} $a^2=3b$ and $a^3\ne27c$ (equivalently $a^2=3b$, $ab\ne9c$).
+& \mk{A}{1} & \\
+The triangle is centred at $-a/3$, the centroid of the roots: consistent with the geometry.
+& \mk{E}{1} & Any sensible check. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Candidates who give only $a^2=3b$, with the rest correct, lose the two distinctness marks (M1 A1) and the final A1 only if they claim it is sufficient without qualification; award the final A1 if the degenerate case is mentioned.
+\end{examnotes}
+\verified{the product identity; $a^2-3b$ identity; 50 random complex cubics with $a^2=3b$ have equilateral roots (Q4).}
+
+%% =====================================================================
+\question{5}{Lagrange's inversion formula}
+\provenance{self}{Written for this project. A discussion of this question appears in S.~Siklos,
+\emph{Advanced Problems in Mathematics: Preparing for University} (Open Book Publishers, 2016, CC~BY~4.0), problem 45;
+this scheme was written independently and has not been compared line by line with it.}
+\qsummary{Use the given formula $\f^{-1}(y)=y+\sum_{n\ge1}\frac1{n!}\frac{\dd^{n-1}}{\dd y^{n-1}}[y-\f(y)]^n$ to
+(i) check the case $\f(x)=\alpha x$, $0<\alpha<2$; (ii) show that a root of $\tfrac12=x-\tfrac14x^3$ is
+$\sum_{n\ge0}\frac{(3n)!}{n!(2n+1)!\,2^{4n+1}}$; (iii) solve $x=\ee^{\lambda x}$ as a series in $\lambda$.}
+
+\begin{marktable}
+\mpart{(i)}
+$y-\f(y)=(1-\alpha)y$; $\;\dfrac{\dd^{n-1}}{\dd y^{n-1}}\bigl[(1-\alpha)^ny^n\bigr]=(1-\alpha)^n\,n!\,y$.
+& \mk{M}{1}\mk{A}{1} & \\
+Series $=y\sum_{n\ge0}(1-\alpha)^n$.
+& \mk{M}{1} & \\
+$=\dfrac{y}{1-(1-\alpha)}=\dfrac y\alpha=\f^{-1}(y)$,
+& \mk{A}{1} & \\
+convergent because $|1-\alpha|<1$ when $0<\alpha<2$.
+& \mk{E}{1} & \\
+\mpart{(ii)}
+Take $\f(x)=x-\tfrac14x^3$; the root required is $x=\f^{-1}(\tfrac12)$.
+& \mk{B}{1} & \\
+$y-\f(y)=\tfrac14y^3$, so $[y-\f(y)]^n=\dfrac{y^{3n}}{4^n}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd^{n-1}}{\dd y^{n-1}}y^{3n}=\dfrac{(3n)!}{(2n+1)!}\,y^{2n+1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$n$th term $=\dfrac{(3n)!}{n!\,(2n+1)!\,4^n}\,y^{2n+1}$
+& \mk{M}{1} & \\
+$=\dfrac{(3n)!}{n!\,(2n+1)!\,2^{2n}\,2^{2n+1}}=\dfrac{(3n)!}{n!\,(2n+1)!\,2^{4n+1}}$ at $y=\tfrac12$.
+& \mk{A}{1} & \\
+The leading $y=\tfrac12$ is the $n=0$ term of the same formula, giving the stated sum.
+& \mk{A}{1} & AG. \\
+\mpart{(iii)}
+Take $\f(x)=x-\ee^{\lambda x}$ ($\lambda$ a fixed parameter); the equation is $\f(x)=0$, so $x=\f^{-1}(0)$.
+& \mk{M}{1} & Any choice of $\f$ that leads to a correct series. \\
+$y-\f(y)=\ee^{\lambda y}$, $\;[y-\f(y)]^n=\ee^{n\lambda y}$, $\;\dfrac{\dd^{n-1}}{\dd y^{n-1}}\ee^{n\lambda y}=(n\lambda)^{n-1}\ee^{n\lambda y}$.
+& \mk{A}{1}\mk{M}{1}\mk{A}{1} & \\
+At $y=0$: $\;x=\displaystyle\sum_{n=1}^\infty\frac{n^{n-1}\lambda^{n-1}}{n!}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=1+\lambda+\tfrac32\lambda^2+\tfrac83\lambda^3+\tfrac{125}{24}\lambda^4+\cdots$.
+Converges for $|\lambda|<1/\ee$ (ratio test); it is the root that tends to $1$ as $\lambda\to0$.
+& \mk{B}{1} & Either remark. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (iii) the series may also be written $\sum_{m\ge0}(m+1)^{m-1}\lambda^m/m!$.
+\item Choices such as $\f(u)=u\ee^{-u}$ with $u=\lambda x$ lead to an unwieldy derivative; credit the M marks if
+the method is valid, A marks only for a correct final series.
+\end{examnotes}
+\verified{(ii) the series sums to $0.5391888728\ldots$, a root of $x-\tfrac14x^3=\tfrac12$; (iii) the series satisfies $x=\ee^{\lambda x}$ at $\lambda=0.2$ to $10^{-12}$; the derivative formula symbolically (Q5).}
+
+%% =====================================================================
+\question{6}{A definite integral}
+\provenance{self}{Written for this project.}
+\qsummary{For $I=\int_{-\pi/2}^{\pi/2}\frac{\cos^2\theta}{1-\sin\theta\sin2\alpha}\,\dd\theta$ with $0<\alpha<\frac14\pi$,
+show the same integral with $+$ in the denominator, reduce it to $\frac{\pi}{\sin^22\alpha}-\cot^22\alpha\int\frac{\sec^2\theta}{1+\cos^22\alpha\tan^2\theta}\dd\theta$,
+show $I=\frac12\pi\sec^2\alpha$, and give $I$ for $\frac14\pi<\alpha<\frac12\pi$.}
+
+Write $s=\sin2\alpha$, $c=\cos2\alpha$.
+
+\begin{marktable}
+Substitute $\theta=-\phi$: $\dd\theta=-\dd\phi$, limits swap, $\sin\theta\to-\sin\phi$, $\cos^2$ unchanged.
+& \mk{M}{1}\mk{A}{1} & \\
+Hence $I=\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\cos^2\theta}{1+s\sin\theta}\,\dd\theta$.
+& \mk{A}{1} & AG. \\
+Adding: $2I=\displaystyle\int\cos^2\theta\Bigl(\frac1{1-s\sin\theta}+\frac1{1+s\sin\theta}\Bigr)\dd\theta$, so $I=\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\cos^2\theta}{1-s^2\sin^2\theta}\,\dd\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\cos^2\theta=\dfrac{(1-s^2\sin^2\theta)-(1-s^2)}{s^2}$, so the integrand is $\dfrac1{s^2}-\dfrac{c^2}{s^2}\cdot\dfrac{1}{1-s^2\sin^2\theta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac1{1-s^2\sin^2\theta}=\dfrac{\sec^2\theta}{\sec^2\theta-s^2\tan^2\theta}=\dfrac{\sec^2\theta}{1+c^2\tan^2\theta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+The constant integrates to $\pi/s^2$, giving the stated form.
+& \mk{A}{1} & AG. \\
+$J=\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\sec^2\theta}{1+c^2\tan^2\theta}\dd\theta=\int_{-\infty}^{\infty}\frac{\dd t}{1+c^2t^2}$ ($t=\tan\theta$)
+& \mk{M}{1} & \\
+$=\Bigl[\tfrac1{|c|}\tan^{-1}(|c|t)\Bigr]_{-\infty}^{\infty}=\dfrac{\pi}{|c|}=\dfrac\pi c$ as $c>0$ here.
+& \mk{A}{1} & \\
+$I=\dfrac\pi{s^2}-\dfrac{c^2}{s^2}\cdot\dfrac\pi c=\dfrac{\pi(1-c)}{1-c^2}=\dfrac\pi{1+c}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{\pi}{2\cos^2\alpha}=\tfrac12\pi\sec^2\alpha$.
+& \mk{A}{1} & AG. \\
+The integral in $J$ is improper at $\pm\frac12\pi$ but converges (integrand of $t$ is $O(t^{-2})$).
+& \mk{E}{1} & \\
+\mpart{$\frac14\pi<\alpha<\frac12\pi$}
+Now $c=\cos2\alpha<0$, so $J=\pi/|c|=-\pi/c$.
+& \mk{M}{1} & Or: $I$ depends on $\sin2\alpha$ only, so $I(\alpha)=I(\tfrac12\pi-\alpha)$. \\
+$I=\dfrac\pi{s^2}+\dfrac{c\pi}{s^2}=\dfrac{\pi}{1-c}=\tfrac12\pi\cosec^2\alpha$.
+& \mk{A}{2} & \\
+The sign of $\cos2\alpha$ is what changes the answer; both give $I=\pi$ at $\alpha=\tfrac14\pi$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The common error is $J=\pi/\cos2\alpha$ in the second range, giving a negative ``$I$''; it earns M0 A0 A0 E0 there.
+\end{examnotes}
+\verified{numerical quadrature for $\alpha=0.1,0.3,0.7,1.0,1.3$ against both formulas; the partial-fraction split symbolically (Q6).}
+
+%% =====================================================================
+\question{7}{Trapezium rule and factorials}
+\provenance{self}{Written for this project.}
+\qsummary{Justify the trapezium rule; apply it to $\int_1^n\ln x\,\dd x$ with unit steps to get
+$n!\approx\g(n)=n^{n+\frac12}\ee^{1-n}$ and show $n!<\g(n)$; with steps $1/k$ obtain
+$(kn)!\approx k!\,n^{kn+\frac12}(\ee/k)^{k(1-n)}$; decide which of this and $\g(kn)$ is closer to $(kn)!$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (0,0)--(6.3,0) node[right]{$x$}; \draw[->] (0,-0.2)--(0,2.2) node[above]{$y$};
+\draw[thick,domain=1:6,samples=60] plot (\x,{ln(\x)}); \node at (6.2,1.95) {$\ln x$};
+\foreach \a in {1,...,5}{\pgfmathsetmacro\b{\a+1}
+ \draw[blue] (\a,{ln(\a)})--(\b,{ln(\b)}); \draw[gray,dashed] (\b,0)--(\b,{ln(\b)});}
+\foreach \a in {1,...,6} \node[below] at (\a,0) {\small $\a$};
+\end{tikzpicture}\\[-2pt]
+{\small $\ln x$ is concave, so each chord lies below the curve: the trapezium rule underestimates.}
+\end{center}
+
+\begin{marktable}
+On $[x_r,x_{r+1}]$ replace $\f$ by the chord; the area under it is the trapezium $\tfrac12h(\f(x_r)+\f(x_{r+1}))$. Summing over $r$ gives the rule.
+& \mk{B}{2} & \\
+$\displaystyle\int_1^n\ln x\,\dd x=[x\ln x-x]_1^n=n\ln n-n+1$.
+& \mk{B}{1} & \\
+Unit steps: $\tfrac12\{\ln1+2\ln2+\cdots+2\ln(n-1)+\ln n\}=\ln n!-\tfrac12\ln n$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\ln n!\approx(n+\tfrac12)\ln n-n+1\;\Rightarrow\;n!\approx n^{n+\frac12}\ee^{1-n}=\g(n)$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$(\ln x)''=-1/x^2<0$: chords lie below the curve (sketch), so the trapezium sum is less than the integral.
+& \mk{M}{1}\mk{E}{1} & \\
+Hence $\ln n!-\tfrac12\ln n<n\ln n-n+1$, i.e.\ $n!<\g(n)$.
+& \mk{A}{1} & \\
+Steps $1/k$: ordinates $\ln(1+\tfrac jk)=\ln\tfrac{k+j}{k}$, $j=0,\ldots,k(n-1)$; the sum is
+$\dfrac1k\displaystyle\sum_{j=0}^{k(n-1)}\ln\frac{k+j}k-\frac1{2k}\ln n$ (as $\ln1=0$).
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\prod_{j=0}^{k(n-1)}\frac{k+j}{k}=\frac{k(k+1)\cdots(kn)}{k^{k(n-1)+1}}=\frac{(kn)!}{k!\,k^{k(n-1)}}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\ln\dfrac{(kn)!}{k!\,k^{k(n-1)}}\approx kn\ln n-k(n-1)+\tfrac12\ln n$, i.e.\ $(kn)!\approx k!\,n^{kn+\frac12}(\ee/k)^{k(1-n)}$.
+& \mk{A}{1} & AG. \\
+Call this $\mathrm h$. Then $\dfrac{\mathrm h}{\g(kn)}=\dfrac{k!\,n^{kn+\frac12}\ee^{k-kn}k^{kn-k}}{(kn)^{kn+\frac12}\ee^{1-kn}}=\dfrac{k!}{k^{k+\frac12}\ee^{1-k}}=\dfrac{k!}{\g(k)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+The same concavity argument gives $(kn)!<\mathrm h$; and $k!<\g(k)$ for $k\ge2$ gives $\mathrm h<\g(kn)$.
+& \mk{M}{1}\mk{E}{1} & \\
+So $(kn)!<\mathrm h<\g(kn)$: the new approximation is closer for $k\ge2$ (they coincide for $k=1$).
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Stirling's formula gives $\mathrm h/\g(kn)=k!/\g(k)\to\sqrt{2\pi}/\ee\approx0.922$ as $k\to\infty$; not required.
+\item Comparing by the size of the trapezium error (finer mesh is more accurate) earns M1 only unless the direction of
+both errors is established.
+\end{examnotes}
+\verified{$n!<\g(n)$ for $2\le n<60$; $(kn)!<\mathrm h<\g(kn)$ for $2\le k\le7$, $2\le n\le11$; $\mathrm h/\g(kn)=k!/\g(k)$ (Q7).}
+
+%% =====================================================================
+\question{8}{Loci in three dimensions}
+\provenance{self}{Written for this project.}
+\qsummary{Describe the loci (i) $(\vect a-\vect b)\cdot\vect r=\frac12(|\vect a|^2-|\vect b|^2)$, (ii) $(\vect a-\vect r)\cdot(\vect b-\vect r)=0$,
+(iii) $|\vect r-\vect a|^2=\frac12|\vect a-\vect b|^2$, (iv) $|\vect r-\vect b|^2=\frac12|\vect a-\vect b|^2$; prove (i)\,\&\,(ii) $\iff$
+(iii)\,\&\,(iv) and explain the geometry.}
+
+Assume $\vect a\ne\vect b$; let $A$, $B$ be the points with position vectors $\vect a$, $\vect b$ and $M$ the midpoint of $AB$.
+
+\begin{marktable}
+(i) $\iff|\vect r|^2-2\vect a\cdot\vect r+|\vect a|^2=|\vect r|^2-2\vect b\cdot\vect r+|\vect b|^2\iff|\vect r-\vect a|=|\vect r-\vect b|$:
+& \mk{M}{1}\mk{A}{1} & \\
+the plane through $M$ perpendicular to $AB$ (perpendicular bisector plane).
+& \mk{B}{1} & \\
+(ii) $\iff|\vect r|^2-(\vect a+\vect b)\cdot\vect r+\vect a\cdot\vect b=0\iff\bigl|\vect r-\tfrac12(\vect a+\vect b)\bigr|^2=\tfrac14|\vect a-\vect b|^2$:
+& \mk{M}{1}\mk{A}{1} & \\
+the sphere on $AB$ as diameter (centre $M$, radius $\tfrac12|AB|$).
+& \mk{B}{1} & \\
+(iii) sphere, centre $A$, radius $|AB|/\sqrt2$. \quad (iv) sphere, centre $B$, radius $|AB|/\sqrt2$.
+& \mk{B}{1}\mk{B}{1} & \\
+(iii)$-$(iv): $-2(\vect a-\vect b)\cdot\vect r+|\vect a|^2-|\vect b|^2=0$, which is (i).
+& \mk{M}{1}\mk{A}{1} & \\
+(iii)$+$(iv): $2|\vect r|^2-2(\vect a+\vect b)\cdot\vect r+|\vect a|^2+|\vect b|^2=|\vect a|^2+|\vect b|^2-2\vect a\cdot\vect b$, which is $2\times$(ii).
+& \mk{M}{1}\mk{A}{1} & \\
+Conversely, writing each condition as ``expression $=0$, (iii) $=$ (ii) $-$ (i) and (iv) $=$ (ii) $+$ (i), so each pair implies the other.
+& \mk{E}{1} & Both directions needed. \\
+\mpart{Geometry}
+(i)\,\&\,(ii): plane $\cap$ sphere $=$ the circle centre $M$, radius $\tfrac12|AB|$, in the plane perpendicular to $AB$.
+& \mk{B}{2} & \\
+A point $P$ on it has $PA=PB$ and $\angle APB=90^\circ$ (angle in a semicircle).
+& \mk{E}{2} & \\
+(iii)\,\&\,(iv): $PA=PB=|AB|/\sqrt2$, i.e.\ the same circle as the intersection of two spheres.
+& \mk{E}{2} & \\
+Equivalence is Pythagoras: $APB$ is right-angled and isosceles $\iff PA^2=PB^2=\tfrac12AB^2$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{(iii)$-$(iv)$=-2\times$(i) and (iii)$+$(iv)$=2\times$(ii) symbolically (Q8).}
+
+%% =====================================================================
+\question{9}{The Cayley transform}
+\provenance{self}{Written for this project.}
+\qsummary{With $\vect B=(\vect I+\vect A)(\vect I-\vect A)^{-1}$ ($\vect I-\vect A$ non-singular), prove
+$\vect B^{\mathrm T}\vect B=\vect I\iff\vect A+\vect A^{\mathrm T}=\vect O$, explaining each step.}
+
+\begin{marktable}
+$(\vect X\vect Y)^{\mathrm T}=\vect Y^{\mathrm T}\vect X^{\mathrm T}$, so $\vect B^{\mathrm T}=\bigl((\vect I-\vect A)^{-1}\bigr)^{\mathrm T}(\vect I+\vect A)^{\mathrm T}$.
+& \mk{B}{1} & \\
+$(\vect X^{-1})^{\mathrm T}=(\vect X^{\mathrm T})^{-1}$ [since $(\vect X^{-1})^{\mathrm T}\vect X^{\mathrm T}=(\vect X\vect X^{-1})^{\mathrm T}=\vect I$].
+& \mk{B}{2} & \\
+$(\vect I-\vect A)^{\mathrm T}=\vect I-\vect A^{\mathrm T}$, non-singular as $\det(\vect I-\vect A^{\mathrm T})=\det(\vect I-\vect A)\ne0$.
+& \mk{B}{2} & \\
+$\vect B^{\mathrm T}\vect B=(\vect I-\vect A^{\mathrm T})^{-1}(\vect I+\vect A^{\mathrm T})(\vect I+\vect A)(\vect I-\vect A)^{-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+If $\vect B^{\mathrm T}\vect B=\vect I$, pre-multiply by $\vect I-\vect A^{\mathrm T}$ and post-multiply by $\vect I-\vect A$:
+$(\vect I+\vect A^{\mathrm T})(\vect I+\vect A)=(\vect I-\vect A^{\mathrm T})(\vect I-\vect A)$.
+& \mk{M}{1}\mk{A}{2} & \\
+Conversely, from this equation pre-multiply by $(\vect I-\vect A^{\mathrm T})^{-1}$ and post-multiply by $(\vect I-\vect A)^{-1}$ to recover $\vect B^{\mathrm T}\vect B=\vect I$.
+& \mk{E}{2} & \\
+Expanding: $\vect I+\vect A+\vect A^{\mathrm T}+\vect A^{\mathrm T}\vect A=\vect I-\vect A-\vect A^{\mathrm T}+\vect A^{\mathrm T}\vect A$
+& \mk{M}{1}\mk{A}{3} & A1 each side; A1 noting $\vect A^{\mathrm T}\vect A$ appears on both sides (order matters). \\
+$\iff2(\vect A+\vect A^{\mathrm T})=\vect O\iff\vect A+\vect A^{\mathrm T}=\vect O$.
+& \mk{A}{1} & \\
+Every step is reversible, so $\vect B^{\mathrm T}\vect B=\vect I\iff\vect A+\vect A^{\mathrm T}=\vect O$; conclusion stated.
+& \mk{E}{3} & E1 for each direction clearly argued; E1 for the final statement. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using $\vect A^{\mathrm T}=-\vect A$ from the start proves only ``$\Leftarrow$'': at most 12 marks.
+\item Commuting $\vect A$ and $\vect A^{\mathrm T}$ (false in general) loses the A marks where used.
+\end{examnotes}
+\verified{for random integer skew-symmetric $\vect A$ ($2\times2$ to $4\times4$) $\vect B$ is orthogonal; for random non-skew $\vect A$ it is not (Q9).}
+
+%% =====================================================================
+\question{10}{Group axioms}
+\provenance{self}{Written for this project.}
+\qsummary{On $S=\{a_1,\ldots,a_N\}$ ($N>2$) decide which group axioms hold for $a_j\circ a_k=a_{\max(j,k)}$ and
+for $a_j*a_k=a_{|j-k|+1}$.}
+
+\begin{marktable}
+\mpart{The operation $\circ$}
+Closure: $\max(j,k)\in\{1,\ldots,N\}$.
+& \mk{B}{1} & \\
+Associativity: $(a_i\circ a_j)\circ a_k=a_{\max(i,j,k)}=a_i\circ(a_j\circ a_k)$: holds.
+& \mk{M}{1}\mk{A}{2} & Must be argued, not just asserted. \\
+Identity: $a_1$, since $\max(1,k)=k$.
+& \mk{B}{1}\mk{A}{1} & \\
+Inverses: for $k\ge2$, $a_k\circ a_j=a_{\max(k,j)}$ with $\max(k,j)\ge k>1$, never $a_1$: no inverse. Fails.
+& \mk{M}{1}\mk{A}{2} & \\
+\mpart{The operation $*$}
+Closure: $0\le|j-k|\le N-1$, so $1\le|j-k|+1\le N$.
+& \mk{B}{1}\mk{A}{1} & \\
+Identity: $a_1*a_k=a_{|1-k|+1}=a_k$ (and $*$ is commutative): $a_1$ is the identity.
+& \mk{M}{1}\mk{A}{1} & \\
+Inverses: $a_k*a_k=a_1$, so every element is its own inverse.
+& \mk{M}{1}\mk{A}{1} & \\
+Associativity fails: $(a_2*a_2)*a_3=a_1*a_3=a_3$ but $a_2*(a_2*a_3)=a_2*a_2=a_1$ (needs $N\ge3$).
+& \mk{M}{1}\mk{A}{3} & M1 for seeking a counterexample; A1 each side; A1 noting $N>2$ makes $a_3$ available. \\
+Summary: neither is a group; $\circ$ fails only inverses, $*$ fails only associativity.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{exhaustive check of all axioms for $3\le N\le8$; the counterexample (Q10).}
+
+%% =====================================================================
+\question{11}{Rod resting on a rough ring}
+\provenance{self}{Written for this project.}
+\qsummary{A rough ring of radius $a$ lies in a plane inclined at $\alpha$ to the horizontal. A uniform rod of length
+$b>a$ is smoothly pivoted at the ring's centre and rests across the ring at an angle $\theta$ to the radius through the
+highest point. Find the relation between $\alpha,\theta,\mu$ in limiting equilibrium.}
+
+Let $O$ be the centre, $P$ the contact point ($OP=a$), $G$ the midpoint of the rod ($OG=\frac b2$), $W$ its weight.
+Use unit vectors $\vect e$ along $OP$, $\vect t$ along the tangent to the ring at $P$ (in the plane), $\vect n$ normal to the plane.
+
+\begin{marktable}
+The rod lies in the plane of the ring. Forces: $W$ at $G$; at $P$ a normal reaction $R$ along $\vect n$ (perpendicular to
+both rod and ring) and friction $F$ along $\vect t$; the pivot reaction at $O$.
+& \mk{B}{2} & \\
+$W$ resolves into $W\cos\alpha$ along $-\vect n$ and $W\sin\alpha$ down the line of greatest slope (in the plane).
+& \mk{B}{2} & \\
+Moments about $O$, axis along $\vect t$: $\;Ra=W\cos\alpha\cdot\tfrac b2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Component of $W\sin\alpha$ perpendicular to the rod, in the plane: $W\sin\alpha\sin\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Moments about $O$, axis along $\vect n$: $\;Fa=W\sin\alpha\sin\theta\cdot\tfrac b2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Friction is along $\vect t$: the rod's point at $P$ can only move round the ring; any component along the rod has no
+moment about $O$ and is not needed.
+& \mk{E}{2} & \\
+Limiting: $F=\mu R$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\mu=\tan\alpha\,\sin\theta$.
+& \mk{A}{2} & \\
+Independent of $a$ and $b$; no friction is needed at $\theta=0$, the most at $\theta=\tfrac12\pi$.
+& \mk{B}{2} & \\
+Equilibrium is possible in the position $\theta$ iff $\tan\alpha\sin\theta\le\mu$.
+& \mk{E}{2} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Treating the reaction at $P$ as vertical, or ignoring the out-of-plane balance, loses the B and first M/A marks;
+the final relation can still be earned if both moment equations are correct.
+\end{examnotes}
+\verified{the vector moment equations solved numerically for 100 random $(\alpha,\theta,a,b)$ give $F/R=\tan\alpha\sin\theta$ (Q11).}
+
+%% =====================================================================
+\question{12}{Bead on a wire, balanced by a hanging mass}
+\provenance{self}{Written for this project.}
+\qsummary{A string through a small fixed ring joins a hanging particle of mass $m$ to a bead of mass $m$ on a smooth wire
+in the ring's vertical plane; the system can rest in any position and the wire's least distance from the ring is $d$.
+Find the wire's polar equation about the ring, and show the bead's speed at distance $r$ is $\bigl(\frac r{2r-d}\bigr)^{1/2}v$.}
+
+Polar coordinates $(r,\theta)$ about the ring $O$, with $\theta$ measured from the \emph{upward} vertical; string length $L$.
+
+\begin{marktable}
+Equilibrium in every position $\iff$ the potential energy is the same in every position (the wire is smooth, the
+string tension does no net work).
+& \mk{B}{1}\mk{E}{1} & Or a force argument along the tangent. \\
+$V=mg\,r\cos\theta-mg(L-r)=mg\,r(1+\cos\theta)-mgL$.
+& \mk{M}{1}\mk{A}{1} & \\
+$V$ constant $\Rightarrow r(1+\cos\theta)=k$.
+& \mk{M}{1}\mk{A}{1} & \\
+Least $r$ is at $\theta=0$: $r=\tfrac k2=d$, so $r(1+\cos\theta)=2d$:
+& \mk{M}{1}\mk{A}{1} & \\
+a parabola with focus at the ring, axis vertical, vertex a distance $d$ above the ring ($y=d-x^2/4d$).
+& \mk{B}{1} & \\
+String taut: the hanging particle moves with speed $|\dot r|$.
+& \mk{B}{1} & \\
+Energy: $\tfrac12mv_b^2+\tfrac12m\dot r^2+V=$ const, so $v_b^2+\dot r^2$ is constant.
+& \mk{M}{1}\mk{A}{1} & \\
+At $r=d$, $\dot r=0$ ($r$ is least there), so $v_b^2+\dot r^2=v^2$.
+& \mk{B}{1} & \\
+$v_b^2=\dot r^2+r^2\dot\theta^2$ and $\dfrac{\dd r}{\dd\theta}=\dfrac{2d\sin\theta}{(1+\cos\theta)^2}=\dfrac{r\sin\theta}{1+\cos\theta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dot r^2}{v_b^2}=\dfrac{(\dd r/\dd\theta)^2}{(\dd r/\dd\theta)^2+r^2}=\dfrac{\sin^2\theta}{\sin^2\theta+(1+\cos\theta)^2}=\dfrac{1-\cos\theta}2$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{r-d}{r}$, using $\cos\theta=\dfrac{2d}r-1$.
+& \mk{A}{1} & \\
+$v_b^2\Bigl(1+\dfrac{r-d}r\Bigr)=v^2\Rightarrow v_b=\Bigl(\dfrac r{2r-d}\Bigr)^{1/2}v$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item With $\theta$ from the downward vertical the curve is $r(1-\cos\theta)=2d$; equally acceptable.
+\item The ratio $\dot r/v_b=\sin\tfrac12\theta$ also follows from the reflection property of the parabola.
+\end{examnotes}
+\verified{$\dot r^2/v_b^2=(r-d)/r$ on $r(1+\cos\theta)=2d$ symbolically and at sample points (Q12).}
+
+%% =====================================================================
+\question{13}{Ice snooker}
+\provenance{self}{Written for this project.}
+\qsummary{A puck on a frictionless $L\times B$ table with smooth cushions (restitution $e$). Show that after bouncing off
+two adjacent cushions its path is parallel to the original; show that from any point of a side of length $L$ it can be
+sent clockwise off the other three cushions back to its starting point; explain why from any interior point there are
+two different clockwise four-cushion shots returning to the start.}
+
+Coordinates: table $[0,L]\times[0,B]$; start $S=(p,0)$ on the bottom cushion with $p=\dfrac{zL}{1+z}\in(0,L)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\def\L{5}\def\B{3}\def\e{0.6}\def\p{1.8}
+\pgfmathsetmacro\t{\e*\B/(\L-(1-\e)*\p)}
+\pgfmathsetmacro\yone{\p*\t}
+\draw[thick] (0,0) rectangle (\L,\B);
+\draw[blue,thick,-{Latex[length=2mm]}] (\p,0)--(0,\yone);
+\draw[blue,thick,-{Latex[length=2mm]}] (0,\yone)--(\L-\p,\B);
+\draw[blue,thick,-{Latex[length=2mm]}] (\L-\p,\B)--(\L,\B-\yone);
+\draw[blue,thick,-{Latex[length=2mm]}] (\L,\B-\yone)--(\p,0);
+\fill (\p,0) circle (1.2pt) node[below]{$S=(p,0)$};
+\node[left] at (0,\yone) {$P_1$}; \node[above] at (\L-\p,\B) {$P_2=(L-p,B)$};
+\node[right] at (\L,\B-\yone) {$P_3$};
+\draw[dashed,gray] (0,0)--(\L,\B); \draw[dashed,gray] (\L,0)--(0,\B);
+\end{tikzpicture}\\
+{\small A closed clockwise path (drawn for $e=0.6$). It is symmetric under a half-turn about the centre of the table.
+As $p\to0$ or $p\to L$ it collapses onto a diagonal (dashed).}
+\end{center}
+
+\begin{marktable}
+\mpart{Two adjacent cushions}
+Smooth cushion: velocity component along it unchanged; component perpendicular reversed and multiplied by $e$.
+& \mk{B}{1}\mk{B}{1} & \\
+$(u,v)\to(-eu,v)\to(-eu,-ev)=-e(u,v)$
+& \mk{M}{1}\mk{A}{1} & \\
+so the final path is parallel to the original (in the opposite sense).
+& \mk{E}{1} & \\
+\mpart{Return to the starting point}
+Launch with velocity $(-1,t)$ ($t>0$) towards the left cushion. Hits: $P_1=(0,pt)$; then $(e,t)$ to the top at
+$x_2=e(B/t-p)$; then $(e,-et)$ to the right cushion at $y_3=B-t(L-x_2)$; then $(-e^2,-et)$ to the bottom at
+$x=L-ey_3/t$.
+& \mk{M}{1}\mk{A}{3} & A1 for each of $P_1$, $P_2$, $P_3$. \\
+Closing condition $L-ey_3/t=p$ simplifies to $(1+e)(L-(1-e)p)\,t=eB(1+e)$, i.e.\
+$t=\dfrac{eB}{L-(1-e)p}$, which is positive.
+& \mk{M}{1}\mk{A}{2} & \\
+Then $pt<B\iff p<L$; $x_2=L-p\in(0,L)$; $y_3=B-pt\in(0,B)$: the three hits are on the three cushions in turn, for every
+$p\in(0,L)$, i.e.\ every $z>0$.
+& \mk{E}{2} & Both hits on the correct cushions must be checked. \\
+\mpart{Shots from an interior point $Q$}
+A closed clockwise four-cushion shot from $Q$ crosses the bottom cushion at some $S$, and from $S$ it is the closed path
+above; so we count the members of this family through $Q$.
+& \mk{B}{1} & \\
+As $p$ increases from $0$ to $L$ both intercepts of side $SP_1$ increase, so these sides are nested and sweep out the
+triangle below the diagonal from $(L,0)$ to $(0,B)$ exactly once; the sides $P_2P_3$ (their half-turn images) sweep the
+triangle above it. So $Q$ lies on exactly one side of type $SP_1$/$P_2P_3$.
+& \mk{B}{2} & \\
+Likewise sides $P_1P_2$ and $P_3S$ sweep the two triangles cut off by the other diagonal, so $Q$ lies on exactly one side of
+that type.
+& \mk{B}{2} & \\
+These two paths are different (a point inside the table lies on only one side of a given path), so there are two shots.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A less formal ``continuity'' explanation (the path sweeps from one diagonal to the other, passing over every
+point once on each pair of sides) earns the last 6 marks if both families of sides are considered.
+\item Points on a diagonal correspond to the degenerate limiting paths into a corner; candidates need not discuss them.
+\end{examnotes}
+\verified{simulation of the four bounces for 200 random $(L,B,e,p)$ confirms closure and $P_2=(L-p,B)$ (Q13).}
+
+%% =====================================================================
+\question{14}{Elastic band on a smooth cone}
+\provenance{self}{Written for this project.}
+\qsummary{An elastic band (mass $m$, natural length $l$, modulus $\lambda$) is stretched round a smooth
+cone of semi-vertical angle $\alpha$ and released from rest; gravity is ignored. Using the given inward force $T\delta\theta$ on an element,
+show $\ddot x+\frac{4\pi^2\lambda}{ml}(x-l)\sin^2\alpha=0$ for the band's length $x$ while taut, and find the time $t_0$
+at which it becomes slack.}
+
+\begin{marktable}
+The band is a circle of radius $\rho=x/2\pi$, at distance $s$ from the vertex along a generator: $\rho=s\sin\alpha$.
+& \mk{B}{2} & \\
+Element subtending $\delta\theta$ has mass $m\,\delta\theta/2\pi$.
+& \mk{B}{1} & \\
+Forces on it: $T\delta\theta$ towards the axis, normal reaction from the cone; by symmetry it moves along a generator.
+& \mk{B}{2} & \\
+Component of $T\delta\theta$ along the generator (towards the vertex): $T\delta\theta\sin\alpha$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{m\,\delta\theta}{2\pi}\ddot s=-T\delta\theta\sin\alpha$.
+& \mk{M}{1}\mk{A}{1} & Normal reaction has no component along the generator. \\
+$x=2\pi s\sin\alpha\Rightarrow\ddot x=2\pi\sin\alpha\,\ddot s=-\dfrac{4\pi^2\sin^2\alpha}{m}T$.
+& \mk{M}{1}\mk{A}{1} & \\
+Hooke: $T=\dfrac{\lambda(x-l)}{l}$.
+& \mk{B}{1} & \\
+$\ddot x+\dfrac{4\pi^2\lambda}{ml}(x-l)\sin^2\alpha=0$.
+& \mk{A}{1} & AG. \\
+SHM about $x=l$ with $\omega=2\pi\sin\alpha\sqrt{\lambda/(ml)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Released from rest at $x_0$: $x-l=(x_0-l)\cos\omega t$.
+& \mk{M}{1}\mk{A}{1} & \\
+Slack when $x=l$: $\omega t_0=\tfrac12\pi$, so $t_0=\dfrac{\pi}{2\omega}=\dfrac{1}{4\sin\alpha}\sqrt{\dfrac{ml}{\lambda}}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$t_0$ is a quarter period, independent of the initial stretch.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{the solution $x=l+(x_0-l)\cos\omega t$ satisfies the ODE and reaches $x=l$ at $t_0$ (Q14).}
+
+%% =====================================================================
+\question{15}{Train and lorry at a level crossing}
+\provenance{self}{Written for this project.}
+\qsummary{A train (length $l_1$, speed $u_1$, front $d_1$ from the crossing) and a lorry ($l_2$, $u_2$, $d_2$) approach a level
+crossing. Find when they collide and shade the collision region in the $(u_1,u_2)$ plane; with $u_1,u_2$ independent
+$U(0,V)$, show the collision probability is $\frac{l_1l_2+l_2d_1+l_1d_2}{2d_2(l_2+d_2)}$ when $d_1+l_1<d_2$, and find it in
+the other two cases.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\def\V{4}\def\ma{1.3}\def\mb{2.4}
+\fill[red!15] (0,0)--(\V/\mb,\V)--(\V/\ma,\V)--cycle;
+\draw[->] (0,0)--(4.6,0) node[right]{$u_1$}; \draw[->] (0,0)--(0,4.6) node[above]{$u_2$};
+\draw (0,\V) node[left]{$V$}--(\V,\V)--(\V,0) node[below]{$V$};
+\draw[thick] (0,0)--(\V/\ma,\V) node[pos=0.8,right,font=\small]{$u_2=m_1u_1$};
+\draw[thick] (0,0)--(\V/\mb,\V) node[pos=0.85,left,font=\small]{$u_2=m_2u_1$};
+\node[font=\small] at (2.15,3.55) {collision};
+\end{tikzpicture}\\
+{\small Case $d_1+l_1<d_2$: both lines are steeper than the diagonal ($m_2>m_1>1$).}
+\end{center}
+
+\begin{marktable}
+Treat the crossing as a point. A collision occurs iff the time intervals during which each vehicle occupies the crossing
+overlap.
+& \mk{B}{2} & \\
+Train: $\dfrac{d_1}{u_1}\le t\le\dfrac{d_1+l_1}{u_1}$; lorry: $\dfrac{d_2}{u_2}\le t\le\dfrac{d_2+l_2}{u_2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Overlap $\iff\dfrac{d_1}{u_1}<\dfrac{d_2+l_2}{u_2}$ and $\dfrac{d_2}{u_2}<\dfrac{d_1+l_1}{u_1}$
+& \mk{M}{1}\mk{A}{1} & \\
+$\iff m_1u_1<u_2<m_2u_1$, where $m_1=\dfrac{d_2}{d_1+l_1}$, $m_2=\dfrac{d_2+l_2}{d_1}$.
+& \mk{A}{1} & \\
+Diagram: the wedge between the lines $u_2=m_1u_1$ and $u_2=m_2u_1$, shaded.
+& \mk{B}{2} & \\
+Probability $=$ (area of wedge inside $[0,V]^2$)$/V^2$. Given case: $d_1+l_1<d_2\iff m_1>1$, so both lines leave the
+square through the top side.
+& \mk{M}{1}\mk{B}{1} & \\
+Area $=\tfrac12V\Bigl(\dfrac V{m_1}-\dfrac V{m_2}\Bigr)$, so $\Prob=\tfrac12\Bigl(\dfrac{d_1+l_1}{d_2}-\dfrac{d_1}{d_2+l_2}\Bigr)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{l_1l_2+l_2d_1+l_1d_2}{2d_2(l_2+d_2)}$.
+& \mk{A}{1} & AG. \\
+Case $d_2+l_2<d_1$ ($m_2<1$, both lines leave through the right side): $\Prob=\tfrac12(m_2-m_1)=\dfrac{l_1l_2+l_1d_2+l_2d_1}{2d_1(d_1+l_1)}$.
+& \mk{M}{1}\mk{A}{1} & Symmetry $1\leftrightarrow2$ is acceptable reasoning. \\
+Otherwise ($m_1\le1\le m_2$): square minus two triangles,
+$\Prob=1-\dfrac{d_2}{2(d_1+l_1)}-\dfrac{d_1}{2(d_2+l_2)}$.
+& \mk{M}{1}\mk{A}{2} & \\
+The three formulas agree on the boundaries between cases (e.g.\ at $m_1=1$).
+& \mk{E}{1} & Or any other sensible check. \\
+\end{marktable}
+\qtotal
+\verified{Monte Carlo ($4\times10^5$ samples) for five parameter sets covering all three cases agrees with the formulas to within $0.004$ (Q15).}
+
+%% =====================================================================
+\question{16}{Bodies in the fridge}
+\provenance{self}{Written for this project. This question is discussed in S.~Siklos,
+\emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC~BY~4.0), problem 70; this scheme was written
+independently.}
+\qsummary{Two independent informants, truthful with probabilities $p$ and $q$, both say there is a body in my fridge;
+my prior was $\frac12$. Explain why the posterior is $\frac{pq}{1-p-q+2pq}$. Given that there is a body, and that $A$ only,
+$B$ only, or both were equally likely, both informants say $A$ is there: find the probability that both are.}
+
+\begin{marktable}
+Assumptions: each informant either tells the truth or asserts the opposite; their answers are independent given the
+true state; prior $\Prob(\text{body})=\tfrac12$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\Prob(\text{both say ``body''}\mid\text{body})=pq$, $\;\Prob(\text{both say ``body''}\mid\text{no body})=(1-p)(1-q)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Bayes: $\Prob(\text{body}\mid\text{both say so})=\dfrac{\frac12pq}{\frac12pq+\frac12(1-p)(1-q)}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{pq}{1-p-q+2pq}$.
+& \mk{A}{1} & AG. \\
+Careful explanation of why the likelihoods multiply (independence) and why we condition on what was said.
+& \mk{E}{2} & ``Explain carefully'' requires words, not just a formula. \\
+Now: hypotheses $A$ only, $B$ only, both, each with prior $\tfrac13$.
+& \mk{B}{1} & \\
+``$A$ is in the fridge'' is true under ``$A$ only'' and ``both'': likelihood $pq$; false under ``$B$ only'': $(1-p)(1-q)$.
+& \mk{M}{1}\mk{A}{2} & \\
+$\Prob(\text{both}\mid\text{answers})=\dfrac{\frac13pq}{\frac13pq+\frac13pq+\frac13(1-p)(1-q)}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{pq}{1-p-q+3pq}$.
+& \mk{A}{2} & \\
+Checks: $p=q=\tfrac12$ gives $\tfrac13$ (no information); $p,q\to1$ gives $\tfrac12$.
+& \mk{E}{2} & \\
+I tell the truth always, so ``at least one body'' is certain and may be conditioned on.
+& \mk{B}{1} & Accept any sensible comment. \\
+\end{marktable}
+\qtotal
+\verified{both posterior formulas symbolically (Q16).}
+
+\end{document}
