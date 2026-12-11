@@ -89,6 +89,10 @@ summary table of key answers, any transcription errata, and a contents list.
   `YY` = last two digits of the year. Per-question pages: `https://step.maths.org/questions/87-s2-q1`.
   These are **retyped** versions; they contain occasional slips. Record any slip that matters in the
   year's README and the PDF's errata section.
+  The same files are mirrored at `https://maths.org/step/sites/maths.org.step/files/stepdbquestions/YY/YY-S2.pdf`;
+  `fetch_papers.py` falls back to it. Both hosts are blocked in the Default cloud environment: work in an
+  environment that allows `step.maths.org` and `maths.org`. If the papers could only be read some other way
+  (e.g. a text extraction, as for 1988), say so in the PDF and README and list every reading that needed judgement.
 - **2019 onwards:** not in that database (checked Dec 2026). Use the OCR / Cambridge Assessment STEP
   pages, which also publish official mark schemes and examiner reports for recent years.
 - **Expert solutions:** S. Siklos, *Advanced Problems in Mathematics: Preparing for University*

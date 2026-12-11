@@ -26,8 +26,9 @@ your machine because `papers/` is git-ignored.
 | Year | STEP II | STEP III | Provenance | Checks |
 |---|---|---|---|---|
 | 1987 | [PDF](1987/1987-S2-MS.pdf) | [PDF](1987/1987-S3-MS.pdf) | self-generated (no official scheme exists) | 76 checks, all pass |
+| 1988 | [PDF](1988/1988-S2-MS.pdf) | [PDF](1988/1988-S3-MS.pdf) | self-generated (no official scheme exists; II Q16 agrees with Siklos P75) | 128 checks, all pass |
 
-See [1987/README.md](1987/README.md) for the per-question index of each year.
+See each year's README ([1987](1987/README.md), [1988](1988/README.md)) for its per-question index and errata.
 
 ## Building and checking
 
