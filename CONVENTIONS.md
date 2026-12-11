@@ -93,6 +93,8 @@ summary table of key answers, any transcription errata, and a contents list.
   `fetch_papers.py` falls back to it. Both hosts are blocked in the Default cloud environment: work in an
   environment that allows `step.maths.org` and `maths.org`. If the papers could only be read some other way
   (e.g. a text extraction, as for 1988), say so in the PDF and README and list every reading that needed judgement.
+  Reading the `.tex` file in a browser that can reach `step.maths.org` (as for 1989) gives the exact source and is
+  much better than a PDF text extraction; prefer it when the build environment is blocked.
 - **2019 onwards:** not in that database (checked Dec 2026). Use the OCR / Cambridge Assessment STEP
   pages, which also publish official mark schemes and examiner reports for recent years.
 - **Expert solutions:** S. Siklos, *Advanced Problems in Mathematics: Preparing for University*

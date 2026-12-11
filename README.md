@@ -27,8 +27,9 @@ your machine because `papers/` is git-ignored.
 |---|---|---|---|---|
 | 1987 | [PDF](1987/1987-S2-MS.pdf) | [PDF](1987/1987-S3-MS.pdf) | self-generated (no official scheme exists) | 76 checks, all pass |
 | 1988 | [PDF](1988/1988-S2-MS.pdf) | [PDF](1988/1988-S3-MS.pdf) | self-generated (no official scheme exists; II Q16 agrees with Siklos P75) | 128 checks, all pass |
+| 1989 | [PDF](1989/1989-S2-MS.pdf) | [PDF](1989/1989-S3-MS.pdf) | self-generated (no official scheme exists; no Siklos problem) | 174 checks, all pass |
 
-See each year's README ([1987](1987/README.md), [1988](1988/README.md)) for its per-question index and errata.
+See each year's README ([1987](1987/README.md), [1988](1988/README.md), [1989](1989/README.md)) for its per-question index and errata.
 
 ## Building and checking
 
