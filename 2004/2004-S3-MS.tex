@@ -1,0 +1,673 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2004}{III}{https://step.maths.org/sites/default/files/stepdbquestions/04/04-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/04/04-S3.tex}
+
+\providecommand{\Cov}{\mathrm{Cov}}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2004}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/04/04-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 2004 has been published, and no Freedom of Information release of one was
+found. Cambridge did publish brief \emph{Hints and Answers} for the 2004 papers, but the only copy found is a scanned image with no
+text layer, on a host that this build environment cannot reach, so it could \textbf{not} be read and nothing here is taken from it.
+No 2004 question is among the problems solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016).
+Every scheme in this document is therefore \textbf{self-generated}: the solutions were worked from first principles and every final
+answer and key intermediate result was checked by computer algebra, exact arithmetic, exhaustive enumeration, simulation or
+numerical integration (\texttt{2004/verify/verify\_2004\_S3.py}, 79 checks, all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and notes on the questions}
+The build environment cannot reach the question database, so the questions were read from the database's \LaTeX{} source
+(\texttt{04-S3.tex}) through a web-reading tool: every formula verbatim (the three long displays of Q1 and Q3 as faithful
+restatements, all of which were then confirmed by the checks), the instructions closely paraphrased, and the key phrases of Q4,
+Q9, Q10, Q12, Q13 and Q14 verbatim. The paper has fourteen questions (eight pure, three mechanics, three probability). No
+transcription error affecting the mathematics was found. Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q9 asks what happens to the hoop when the mouse ``passes the point'' $A\hat OM=2\arctan\mu$, without saying whether the
+mouse keeps running; the scheme credits ``equilibrium is no longer possible, the mouse slips and the hoop turns about $P$'' and
+gives a further mark for the direction.
+\item Q4 has no diagram in the source; $C_0$ is a semicircle centred at the midpoint of $AB$ (on the side of $O$), as stated.
+\item Q12 gives $\ee\approx2\frac{72}{100}$, i.e.\ $2.72$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Hyperbolic integrals & $\int_0^a\frac{\cosh x}{1+2\sinh^2x}\dd x=\frac1{\sqrt2}\arctan(\sqrt2\sinh a)$;
+$\int_1^\infty\frac{\dd u}{1+u^4}=\frac{\pi-2\ln(1+\sqrt2)}{4\sqrt2}$.\\
+2 & A curve with a tangent asymptote & $x=0$, $x=4$, $y=x-4$ (tangent at $(-\frac12,-\frac92)$); $\f=0$ at $x=-2$ (double), $6\pm2\sqrt{10}$.\\
+3 & Bounds for $\sum1/n^2$ & midpoint $<$ integral $<$ trapezium for $1/x^2$ on $[n-1,n]$; $\frac32<\sum\frac1{n^2}<\frac74$.\\
+4 & A chain of circles in a triangle & ratio $\frac{1-\sin\alpha}{1+\sin\alpha}$; $S/\triangle=\frac\pi4(1+\sin^2\alpha)\cos\alpha$; e.g.\ $\alpha=\frac\pi4$: $\frac{3\sqrt2\pi}{16}>\frac45$.\\
+5 & Trigonometric equations & (a) $x=\pi+\omega$, $\frac{3\pi}2+\omega$; (b) $x=\omega$, $2\omega$.\\
+6 & A quadratic recurrence & $v_1=2$; period 2: $1,2,1,2,\dots$; period 4: $1,2,7,2,1,2,7,2,\dots$\\
+7 & An integral giving $\ln2$ & $I_{n+1}=I_n-\frac1{n2^n}$, $I_n<\frac1{n2^{n-1}}$; $\frac23<\ln2<\frac{17}{24}$.\\
+8 & A Bernoulli-type equation & $y^2=2x+Cx^2$: circle $C=-1$, parabola $C=0$, hyperbola $C=\frac12$.\\
+9 & A mouse in a hoop & $u=\sqrt{ag}$; friction ratio $\tan\frac\theta2$, limiting at $\theta=2\arctan\mu$.\\
+10 & Two elastic strings & SHM $\omega=2\sqrt{g/a}$ then $\sqrt{g/a}$; reaches $B$ (at rest) after $\frac{3\pi}4\sqrt{a/g}$.\\
+11 & Two repelling particles & $z=\sqrt{4t^2-2t+1}$; $x_1=\frac{2t+1-z}3$, $x_2=\frac{2t+1+2z}3$.\\
+12 & Shirts and the Poisson approximation & $\Var C_1=\frac{m-1}{m^2}$, $\Cov=\frac1{m^2(m-1)}$; $\Prob(N=0)=\frac38$ vs $\ee^{-1}\approx0.368$.\\
+13 & An endurance competition & (i) $\frac{q^3}{1-p^3}$; (ii) $3(1-p^{r-1})p^{2r-2}q^2$; (iii) $\frac{3p(1+p^2)}{(1+p)(1+p+p^2)}$.\\
+14 & Testing a standard deviation & $c=\frac{z_\alpha\sigma_0}{\sqrt n}$; $\beta=2\Phi(z_\alpha\sigma_0/\sigma_1)-1$; $\sigma_1/\sigma_0\gtrsim31$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Hyperbolic integrals}
+\provenance{self}{Written for this project.}
+\qsummary{Show that $\int_0^a\frac{\sinh x}{2\cosh^2x-1}\dd x=\frac1{2\sqrt2}\ln\frac{\sqrt2\cosh a-1}{\sqrt2\cosh a+1}+\frac1{2\sqrt2}
+\ln\frac{\sqrt2+1}{\sqrt2-1}$; find $\int_0^a\frac{\cosh x}{1+2\sinh^2x}\dd x$; hence show $\int_0^\infty\frac{\cosh x-\sinh x}{1+2\sinh^2x}
+\dd x=\frac\pi{2\sqrt2}-\frac1{2\sqrt2}\ln\frac{\sqrt2+1}{\sqrt2-1}$; then use $u=\ee^x$ (or otherwise) to find
+$\int_1^\infty\frac{\dd u}{1+u^4}$.}
+
+\begin{marktable}
+\mpart{First integral}
+$c=\cosh x$, $\dd c=\sinh x\,\dd x$: integral $=\int_1^{\cosh a}\dfrac{\dd c}{2c^2-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac1{2c^2-1}=\dfrac12\Bigl(\dfrac1{\sqrt2c-1}-\dfrac1{\sqrt2c+1}\Bigr)$, with antiderivative $\dfrac1{2\sqrt2}\ln\dfrac{\sqrt2c-1}{\sqrt2c+1}$.
+& \mk{M}{1}\mk{A}{1} & Partial fractions. \\
+Between $1$ and $\cosh a$ this gives the stated result (the lower limit contributes $-\frac1{2\sqrt2}\ln\frac{\sqrt2-1}{\sqrt2+1}$).
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{Second integral}
+$s=\sinh x$: $\int_0^{\sinh a}\dfrac{\dd s}{1+2s^2}=\dfrac1{\sqrt2}\arctan(\sqrt2\sinh a)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{The infinite integral}
+$1+2\sinh^2x=2\cosh^2x-1$, so the integrand is the difference of the two integrands.
+& \mk{B}{1} & \\
+As $a\to\infty$: $\frac1{\sqrt2}\arctan(\sqrt2\sinh a)\to\frac\pi{2\sqrt2}$ and $\frac{\sqrt2\cosh a-1}{\sqrt2\cosh a+1}\to1$, so the
+first integral $\to\frac1{2\sqrt2}\ln\frac{\sqrt2+1}{\sqrt2-1}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Subtracting gives $\dfrac\pi{2\sqrt2}-\dfrac1{2\sqrt2}\ln\dfrac{\sqrt2+1}{\sqrt2-1}$.
+& \mk{E}{1} & AG. \\
+\mpart{$\int_1^\infty\frac{\dd u}{1+u^4}$}
+$u=\ee^x$: $\cosh x-\sinh x=\ee^{-x}=\frac1u$, $1+2\sinh^2x=1+\frac12\bigl(u-\frac1u\bigr)^2=\frac{u^4+1}{2u^2}$, $\dd x=\frac{\dd u}u$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\int_0^\infty\frac{\cosh x-\sinh x}{1+2\sinh^2x}\dd x=\int_1^\infty\frac1u\cdot\frac{2u^2}{u^4+1}\cdot\frac{\dd u}u=2\int_1^\infty\frac{\dd u}{1+u^4}$.
+& \mk{M}{1}\mk{A}{1} & Limits $0\mapsto1$, $\infty\mapsto\infty$. \\
+$\displaystyle\int_1^\infty\frac{\dd u}{1+u^4}=\frac\pi{4\sqrt2}-\frac1{4\sqrt2}\ln\frac{\sqrt2+1}{\sqrt2-1}=\frac{\pi-2\ln(1+\sqrt2)}{4\sqrt2}\approx0.2437$.
+& \mk{A}{1}\mk{A}{1} & Either form. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $\frac{\sqrt2+1}{\sqrt2-1}=(\sqrt2+1)^2$, so the logarithm is $2\ln(1+\sqrt2)=2\arsinh1$; candidates may simplify.
+\end{examnotes}
+\verified{both finite integrals at $a=0.3,2,5$ to 30 digits; the infinite integral and $\int_1^\infty\frac{\dd u}{1+u^4}$ by quadrature;
+the substitution symbolically (\texttt{verify\_2004\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{A curve with a tangent asymptote}
+\provenance{self}{Written for this project.}
+\qsummary{For $\f(x)=x-4-\frac{16(2x+1)^2}{x^2(x-4)}$: write down the vertical and oblique asymptotes and show that the oblique
+asymptote touches the curve; show that $\f(x)=0$ has a double root; sketch the curve.}
+
+\begin{marktable}
+\mpart{Asymptotes}
+Vertical: $x=0$ and $x=4$. Oblique: $y=x-4$, since the fraction has numerator of degree 2 and denominator of degree 3, so it tends to $0$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & \\
+\mpart{Tangency}
+$\f(x)-(x-4)=-\dfrac{16(2x+1)^2}{x^2(x-4)}$ vanishes only at $x=-\frac12$, where it has a double zero.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So the line meets the curve at $\bigl(-\frac12,-\frac92\bigr)$ with a repeated intersection: it is a tangent there ($\f'(-\frac12)=1$).
+& \mk{E}{1} & \\
+\mpart{The double root}
+$\f(x)=0\iff x^2(x-4)^2=16(2x+1)^2\iff x(x-4)=\pm4(2x+1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Minus sign: $x^2+4x+4=(x+2)^2=0$: double root $x=-2$. Plus sign: $x^2-12x-4=0$, $x=6\pm2\sqrt{10}$.
+& \mk{A}{1}\mk{A}{1}\mk{E}{1} & Numerator of $\f$ is $(x+2)^2(x^2-12x-4)$. \\
+\mpart{Behaviour}
+Near $x=0$: $\f\approx-4+\frac4{x^2}\to+\infty$ on both sides. Near $x=4$: $\f\approx-\frac{81}{x-4}$, $+\infty$ as $x\to4^-$, $-\infty$ as $x\to4^+$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+For $x<4$, $x\ne-\frac12$, the curve is above $y=x-4$; for $x>4$ it is below.
+& \mk{B}{1} & \\
+\mpart{Sketch}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=7.6cm,height=7cm,axis lines=middle,xmin=-6,xmax=16,ymin=-16,ymax=75,xtick={-2,4,12.32},
+  xticklabels={$-2$,$4$,$6+2\sqrt{10}$},ytick={42.7},yticklabels={$42.7$},tick label style={font=\scriptsize},clip=true,
+  restrict y to domain=-40:90]
+\addplot[provself,thick,domain=-6:-0.2,samples=400]{x-4-16*(2*x+1)^2/(x^2*(x-4))};
+\addplot[provself,thick,domain=0.25:3.86,samples=300]{x-4-16*(2*x+1)^2/(x^2*(x-4))};
+\addplot[provself,thick,domain=5.2:16,samples=300]{x-4-16*(2*x+1)^2/(x^2*(x-4))};
+\addplot[black!45,dashed,domain=-6:16]{x-4};
+\draw[black!45,dashed] (axis cs:4,-16) -- (axis cs:4,75);
+\addplot[only marks,mark=*,mark size=1pt] coordinates {(-2,0) (-0.5,-4.5)};
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 left branch (touches the axis at $-2$, maximum there; touches asymptote at $-\frac12$; crosses at
+$6-2\sqrt{10}\approx-0.32$); B1 middle branch ($U$-shape between $0$ and $4$, all above the axis); B1 right branch (from $-\infty$,
+crosses at $6+2\sqrt{10}$, approaches $y=x-4$ from below). \\
+Stationary points: maximum $(-2,0)$; minima near $(-0.51,-4.50)$ and $(1.35,42.7)$ (not required in detail).
+& \mk{B}{1} & B1 for $(-2,0)$ identified as a maximum. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The minimum near $x=-0.51$ lies just above the asymptote (they touch at $x=-0.5$); a sketch that crosses the asymptote there
+loses the first sketch mark.
+\item The middle branch's minimum value is about $42.7$; sketches need only show it well above the axis.
+\end{examnotes}
+\verified{asymptotes and tangency symbolically; the factorised numerator; stationary points numerically; limits at $0$ and $4$
+(\texttt{verify\_2004\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Bounds for $\sum1/n^2$}
+\provenance{self}{Written for this project.}
+\qsummary{If $\f''>0$ on $[a,b]$, explain with a sketch why $(b-a)\f(\frac{a+b}2)<\int_a^b\f<\frac12(b-a)(\f(a)+\f(b))$. Deduce
+$\frac4{(2n-1)^2}<\frac1{n-1}-\frac1n<\frac12\bigl(\frac1{n^2}+\frac1{(n-1)^2}\bigr)$, then
+$4(\frac1{3^2}+\frac1{5^2}+\cdots)<1<\frac12+(\frac1{2^2}+\frac1{3^2}+\cdots)$; show
+$\frac12(\frac1{3^2}+\frac1{4^2}+\cdots)<\frac1{3^2}+\frac1{5^2}+\cdots$, and hence $\frac32<\sum\frac1{n^2}<\frac74$.}
+
+\begin{marktable}
+\mpart{The convexity inequalities}
+Sketch: a convex curve lies above its tangent at the midpoint and below its chord. The area under the tangent over $[a,b]$ is
+$(b-a)\f(\frac{a+b}2)$ (a trapezium whose mid-height is $\f(\frac{a+b}2)$); the area under the chord is $\frac12(b-a)(\f(a)+\f(b))$.
+& \mk{B}{1}\mk{E}{1}\mk{E}{1} & B1 sketch; E1 tangent argument; E1 chord argument. \\
+\mpart{Choosing $\f$}
+$\f(x)=x^{-2}$, $\f''=6x^{-4}>0$; $a=n-1$, $b=n$: $\int_{n-1}^nx^{-2}\dd x=\frac1{n-1}-\frac1n$, $\f(\frac{a+b}2)=\frac4{(2n-1)^2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{Summing}
+Sum over $n=2,\dots,N$ and let $N\to\infty$: the middle telescopes to $1-\frac1N\to1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Left: $\sum_{n\ge2}\frac4{(2n-1)^2}=4\bigl(\frac1{3^2}+\frac1{5^2}+\cdots\bigr)$. Right: $\frac12\sum_{n\ge2}\bigl(\frac1{(n-1)^2}+\frac1{n^2}\bigr)=\frac12+\bigl(\frac1{2^2}+\frac1{3^2}+\cdots\bigr)$.
+& \mk{A}{1}\mk{A}{1} & Strictness survives the limit because each term inequality is strict (e.g.\ keep the $n=2$ term). \\
+\mpart{The extra inequality}
+$\frac1{3^2}+\frac1{4^2}+\cdots=\bigl(\frac1{3^2}+\frac1{5^2}+\cdots\bigr)+\bigl(\frac1{4^2}+\frac1{6^2}+\cdots\bigr)$, and
+$\frac1{(2k)^2}<\frac1{(2k-1)^2}$, so the even part is less than $\frac1{3^2}+\frac1{5^2}+\cdots$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Hence $\frac1{3^2}+\frac1{4^2}+\cdots<2\bigl(\frac1{3^2}+\frac1{5^2}+\cdots\bigr)$, as required.
+& \mk{E}{1} & AG. \\
+\mpart{Conclusion}
+Let $S=\sum_1^\infty\frac1{n^2}$. From $1<\frac12+(S-1)$: $S>\frac32$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+From the extra inequality and $4(\frac1{3^2}+\frac1{5^2}+\cdots)<1$: $\frac12\bigl(S-1-\frac14\bigr)<\frac14$, so $S<\frac74$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $S=\frac{\pi^2}6\approx1.645$; the bounds are $1.5$ and $1.75$.
+\end{examnotes}
+\verified{the term inequalities exactly for $2\le n<200$; the integral; all bounds against $\frac{\pi^2}6$ and $\sum_{\text{odd}\ge3}=\frac{\pi^2}8-1$
+(\texttt{verify\_2004\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{A chain of circles in a triangle}
+\provenance{self}{Written for this project.}
+\qsummary{$OAB$ is isosceles with $OA=OB$ and apex angle $2\alpha$. $C_0$ is a semicircle centred at the midpoint of $AB$ touching
+$OA$ and $OB$; each circle $C_n$ touches $C_{n-1}$ and both sides $OA$, $OB$. Show $r_{n+1}/r_n=\frac{1-\sin\alpha}{1+\sin\alpha}$, that
+the total area is $S=\frac{1+\sin^2\alpha}{4\sin\alpha}\pi r_0^2$, and that for some $\alpha$, $S$ exceeds four fifths of the triangle's area.}
+
+\begin{marktable}
+\mpart{Ratio of radii}
+All centres lie on the axis of symmetry through $O$. A circle of radius $r$ touching both sides has its centre at distance
+$x=r/\sin\alpha$ from $O$.
+& \mk{M}{1}\mk{A}{1} & \\
+Consecutive circles touch externally on the axis: $x_n-x_{n+1}=r_n+r_{n+1}$ (for $n=0$ too: $C_1$ touches the arc of $C_0$ on the axis).
+& \mk{M}{1}\mk{A}{1} & \\
+$\frac{r_n-r_{n+1}}{\sin\alpha}=r_n+r_{n+1}\Rightarrow r_n(1-\sin\alpha)=r_{n+1}(1+\sin\alpha)$: $\dfrac{r_{n+1}}{r_n}=\dfrac{1-\sin\alpha}{1+\sin\alpha}$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{Total area}
+With $s=\sin\alpha$, $k=\frac{1-s}{1+s}$: $S=\frac12\pi r_0^2+\pi r_0^2\sum_{n\ge1}k^{2n}=\pi r_0^2\Bigl(\frac12+\frac{k^2}{1-k^2}\Bigr)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 half of $C_0$ plus a geometric series. \\
+$\dfrac{k^2}{1-k^2}=\dfrac{(1-s)^2}{(1+s)^2-(1-s)^2}=\dfrac{(1-s)^2}{4s}$, so $S=\pi r_0^2\,\dfrac{2s+(1-s)^2}{4s}=\dfrac{1+s^2}{4s}\pi r_0^2$.
+& \mk{A}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{Comparison with the triangle}
+If $M$ is the midpoint of $AB$, $OM=r_0/\sin\alpha$ and $AM=OM\tan\alpha$, so the area of $OAB$ is $OM^2\tan\alpha=\dfrac{r_0^2}{\sin\alpha\cos\alpha}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\dfrac S{\triangle}=\dfrac\pi4(1+\sin^2\alpha)\cos\alpha$.
+& \mk{A}{1} & \\
+At $\alpha=\frac\pi4$: $\frac\pi4\cdot\frac32\cdot\frac1{\sqrt2}=\frac{3\sqrt2\pi}{16}\approx0.833>\frac45$ (as $15\sqrt2\pi\approx66.6>64$).
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & Any valid $\alpha$ with a convincing numerical check. \\
+(The ratio is greatest when $\cos^2\alpha=\frac23$, value $\frac\pi3\sqrt{\frac23}\approx0.855$; as $\alpha\to0$ it tends to $\frac\pi4<\frac45$,
+so not every $\alpha$ works.)
+& \mk{B}{1} & For locating the maximum or a range of valid $\alpha$; not required for full marks if the example is checked. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The B1 at the end may instead be given for a clear argument that the ratio is a continuous function of $\alpha$, so an
+interval of values works.
+\end{examnotes}
+\verified{the ratio and total area by constructing the chain numerically for three angles; the area ratio and its maximum
+symbolically; the $\alpha=\frac\pi4$ value (\texttt{verify\_2004\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Trigonometric equations}
+\provenance{self}{Written for this project.}
+\qsummary{Show that $\cos(x-\alpha)=\cos\beta$ implies $\tan x=\tan(\alpha+\beta)$ or $\tan(\alpha-\beta)$, and give an example
+showing the converse fails. With $\omega$ acute and $\tan\omega=\frac43$, solve for $0\le x\le2\pi$, giving answers in terms of
+$\omega$: (a) $\cos x-7\sin x=5$; (b) $2\cos x+11\sin x=10$, showing one solution is twice the other.}
+
+\begin{marktable}
+\mpart{The implication and a counterexample}
+$\cos(x-\alpha)=\cos\beta\Rightarrow x-\alpha=\pm\beta+2k\pi\Rightarrow x=\alpha\pm\beta+2k\pi$, so $\tan x=\tan(\alpha\pm\beta)$ (where defined).
+& \mk{M}{1}\mk{E}{1} & \\
+Example: $\alpha=\beta=0$, $x=\pi$: $\tan x=0=\tan(\alpha+\beta)$ but $\cos(x-\alpha)=-1\ne1=\cos\beta$.
+& \mk{B}{1}\mk{B}{1} & B1 example; B1 verified. \\
+\mpart{(a)}
+$\cos x-7\sin x=5\sqrt2\cos(x-\alpha)$ with $\cos\alpha=\frac1{5\sqrt2}$, $\sin\alpha=-\frac7{5\sqrt2}$ ($\tan\alpha=-7$); $\cos(x-\alpha)=\frac1{\sqrt2}$, $\beta=\frac\pi4$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\tan x=\frac{-7+1}{1+7}=-\frac34$ or $\frac{-7-1}{1-7}=\frac43$; so $x\in\{\omega,\pi+\omega\}$ or $\{\frac\pi2+\omega,\frac{3\pi}2+\omega\}$.
+& \mk{M}{1}\mk{A}{1} & $\tan(\frac\pi2+\omega)=-\cot\omega=-\frac34$. \\
+Checking ($\sin\omega=\frac45$, $\cos\omega=\frac35$): only $x=\pi+\omega$ and $x=\frac{3\pi}2+\omega$ satisfy the equation (the others give $-5$).
+& \mk{E}{1}\mk{A}{1}\mk{A}{1} & E1 the need to check, by the first part. \\
+\mpart{(b)}
+$2\cos x+11\sin x=5\sqrt5\cos(x-\alpha)$, $\tan\alpha=\frac{11}2$; $\cos(x-\alpha)=\frac2{\sqrt5}$, so $\tan\beta=\frac12$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\tan(\alpha-\beta)=\frac{5}{1+\frac{11}4}=\frac43$, \quad $\tan(\alpha+\beta)=\frac{6}{1-\frac{11}4}=-\frac{24}7$.
+& \mk{A}{1}\mk{A}{1} & \\
+$\tan2\omega=\frac{2\cdot\frac43}{1-\frac{16}9}=-\frac{24}7$; checking candidates, $x=\omega$ ($\frac65+\frac{44}5=10$) and $x=2\omega$
+($-\frac{14}{25}+\frac{264}{25}=10$) are the solutions in $[0,2\pi]$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So the solutions are $\omega$ and $2\omega$: one is twice the other.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Each equation $R\cos(x-\alpha)=c$ with $|c|<R$ has exactly two solutions in a period; candidates should end with exactly two.
+\end{examnotes}
+\verified{all four solutions substituted; exactly two roots of each equation by a sign-change count on a fine grid; the tangent
+values in exact arithmetic (\texttt{verify\_2004\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{A quadratic recurrence}
+\provenance{self}{Written for this project.}
+\qsummary{With $F_n=w_n^2+w_{n-1}^2-4w_nw_{n-1}$, show $F_n-F_{n-1}=(w_n-w_{n-2})(w_n+w_{n-2}-4w_{n-1})$. (i) If $u_0=1$, $u_1=2$,
+$u_n=4u_{n-1}-u_{n-2}$, prove $u_n^2+u_{n-1}^2=4u_nu_{n-1}-3$. (ii) For $v_0=1$ and $v_n^2+v_{n-1}^2=4v_nv_{n-1}-3$ $(*)$: find $v_1$ and
+prove each $v_n$ is $4v_{n-1}-v_{n-2}$ or $v_{n-2}$; show the sequence $1,2,1,2,\dots$ satisfies $(*)$; find one of period 4 that does.}
+
+\begin{marktable}
+\mpart{The identity}
+$F_n-F_{n-1}=w_n^2-w_{n-2}^2-4w_{n-1}(w_n-w_{n-2})=(w_n-w_{n-2})(w_n+w_{n-2}-4w_{n-1})$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{(i)}
+For $u$, the second factor is $0$ for every $n\ge2$, so $F_n=F_{n-1}=\dots=F_1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$F_1=4+1-8=-3$, so $u_n^2+u_{n-1}^2-4u_nu_{n-1}=-3$ for all $n\ge1$.
+& \mk{A}{1}\mk{E}{1} & AG. Induction phrasing is fine. \\
+\mpart{(ii)(a)}
+$n=1$: $v_1^2+1=4v_1-3$, i.e.\ $(v_1-2)^2=0$, $v_1=2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(*)$ says $F_n=-3$ for all $n\ge1$, so $F_n-F_{n-1}=0$ for $n\ge2$: one factor vanishes, i.e.\ $v_n=v_{n-2}$ or $v_n=4v_{n-1}-v_{n-2}$.
+& \mk{M}{1}\mk{E}{1} & AG. \\
+\mpart{(ii)(b)}
+For $1,2,1,2,\dots$ every pair $\{v_n,v_{n-1}\}=\{1,2\}$: $1+4=5=8-3$. \checkmark
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{(ii)(c)}
+Use the branching freely: $v_0=1$, $v_1=2$, $v_2=4\cdot2-1=7$, $v_3=v_1=2$, $v_4=v_2$ or $4\cdot2-7=1$; choose $1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Then $v_5=4\cdot1-2=2$ (both options agree), and the pattern repeats: $1,2,7,2,1,2,7,2,\dots$
+& \mk{A}{1} & \\
+Check: pairs $\{1,2\}$: $5=8-3$; pairs $\{2,7\}$: $4+49=53=56-3$. So $(*)$ holds for all $n$.
+& \mk{B}{1}\mk{B}{1}\mk{E}{1} & E1 the period is exactly 4. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The branching rule is necessary, not sufficient, in general; here it suffices because $F_n=F_{n-1}$ is all that is needed after
+$F_1=-3$. A check of $(*)$ itself, as above, is the safest way to earn the final marks.
+\item Enumerating all branches shows that $1,2,7,2$ is the only start of a sequence of period exactly 4.
+\end{examnotes}
+\verified{the identity symbolically; (i) for $n\le31$; $v_1=2$; both sequences; an enumeration of all branches to depth 8
+(\texttt{verify\_2004\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{An integral giving $\ln2$}
+\provenance{self}{Written for this project.}
+\qsummary{With $I_n=\int_0^1\frac{t^{n-1}}{(t+1)^n}\dd t$ ($n\ge1$): use the greatest value of $\frac t{t+1}$ on $[0,1]$ to show
+$I_{n+1}<\frac12I_n$; show $I_{n+1}=I_n-\frac1{n2^n}$; deduce $I_n<\frac1{n2^{n-1}}$; prove $\ln2=\sum_{r=1}^n\frac1{r2^r}+I_{n+1}$ and
+hence $\frac23<\ln2<\frac{17}{24}$.}
+
+\begin{marktable}
+\mpart{$I_{n+1}<\frac12I_n$}
+$\frac t{t+1}=1-\frac1{t+1}$ increases on $[0,1]$, so it is at most $\frac12$, with equality only at $t=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$I_{n+1}=\int_0^1\frac t{t+1}\cdot\frac{t^{n-1}}{(t+1)^n}\dd t<\frac12I_n$ (strict, as the integrand is positive on $(0,1)$).
+& \mk{E}{1} & AG. \\
+\mpart{The recurrence}
+$I_n-I_{n+1}=\int_0^1\frac{t^{n-1}}{(t+1)^n}\Bigl(1-\frac t{t+1}\Bigr)\dd t=\int_0^1\frac{t^{n-1}}{(t+1)^{n+1}}\dd t$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\frac{\dd}{\dd t}\Bigl(\frac t{t+1}\Bigr)^n=\frac{nt^{n-1}}{(t+1)^{n+1}}$, so this is $\frac1n\bigl[(\frac t{t+1})^n\bigr]_0^1=\frac1{n2^n}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{The bound}
+$I_n-\frac1{n2^n}=I_{n+1}<\frac12I_n\Rightarrow\frac12I_n<\frac1{n2^n}\Rightarrow I_n<\frac1{n2^{n-1}}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{The series}
+$I_1=\int_0^1\frac{\dd t}{t+1}=\ln2$.
+& \mk{B}{1} & \\
+Summing the recurrence from $1$ to $n$: $I_1-I_{n+1}=\sum_{r=1}^n\frac1{r2^r}$, i.e.\ $\ln2=\sum_{r=1}^n\frac1{r2^r}+I_{n+1}$.
+& \mk{M}{1}\mk{E}{1} & AG. \\
+\mpart{The bounds}
+$n=3$: $\sum=\frac12+\frac18+\frac1{24}=\frac23$ and $I_4>0$, so $\ln2>\frac23$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$n=2$: $\ln2=\frac58+I_3$ and $I_3<\frac1{3\cdot2^2}=\frac1{12}$, so $\ln2<\frac58+\frac1{12}=\frac{17}{24}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item With $n=3$ the upper bound improves to $\frac23+\frac1{32}=\frac{67}{96}$; any correct route to $\frac{17}{24}$ is fine.
+\end{examnotes}
+\verified{$I_n$ by quadrature for $n\le11$: the inequality, the recurrence and the bound; the two rational sums
+(\texttt{verify\_2004\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{A Bernoulli-type equation}
+\provenance{self}{Written for this project.}
+\qsummary{Show that $u=y^2$ turns $\frac{\dd y}{\dd x}=\f(x)y+\frac{\g(x)}y$ into a linear equation. Solve
+$\frac{\dd y}{\dd x}=\frac yx-\frac1y$, find the solution curves through $(1,1)$, $(2,2)$ and $(4,4)$, and sketch them on one diagram.}
+
+\begin{marktable}
+\mpart{The substitution}
+$\frac{\dd u}{\dd x}=2y\frac{\dd y}{\dd x}=2\f(x)y^2+2\g(x)$, i.e.\ $\frac{\dd u}{\dd x}-2\f(x)u=2\g(x)$: linear in $u$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Solving}
+Here $\f=\frac1x$, $\g=-1$: $u'-\frac2xu=-2$. Integrating factor $x^{-2}$: $\bigl(\frac u{x^2}\bigr)'=-\frac2{x^2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\frac u{x^2}=\frac2x+C$, so $y^2=2x+Cx^2$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{The three curves}
+$(1,1)$: $C=-1$, $y^2=2x-x^2$, i.e.\ $(x-1)^2+y^2=1$ (upper half, $0<x<2$).
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$(2,2)$: $C=0$, $y^2=2x$ (upper branch of a parabola, $x>0$).
+& \mk{A}{1} & \\
+$(4,4)$: $C=\frac12$, $y^2=2x+\frac12x^2$, i.e.\ $(x+2)^2-2y^2=4$: a rectangular-type hyperbola; branch $x>0$, $y>0$.
+& \mk{A}{1}\mk{A}{1} & \\
+Each solution needs $y\ne0$ and $x\ne0$ (the equation is undefined there), so each curve is the part with $x>0$, $y>0$.
+& \mk{E}{1}\mk{B}{1} & \\
+\mpart{Sketch}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=6.6cm,height=5.4cm,axis lines=middle,xmin=0,xmax=6,ymin=0,ymax=6,xtick={1,2,4},ytick={1,2,4},
+  tick label style={font=\scriptsize},xlabel={$x$},ylabel={$y$},label style={font=\footnotesize}]
+\addplot[provself,thick,domain=0.0001:1.9999,samples=300]{sqrt(2*x-x^2)};
+\addplot[provadapted,thick,domain=0.0001:6,samples=200]{sqrt(2*x)};
+\addplot[provofficial,thick,domain=0.0001:6,samples=200]{sqrt(2*x+0.5*x^2)};
+\addplot[black!40,dashed,domain=0:6]{(x+2)/sqrt(2)};
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(1,1) (2,2) (4,4)};
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 semicircle; B1 parabola; B1 hyperbola branch with asymptote $y=\frac{x+2}{\sqrt2}$. \\
+All three start from the origin tangent to the $y$-axis ($y\approx\sqrt{2x}$ near $0$); the circle returns to the axis at $x=2$.
+& \mk{B}{1}\mk{B}{1} & B1 common behaviour at $O$; B1 correct relative positions. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The curves do not cross for $x>0$: $y^2$ differs by $(C_1-C_2)x^2\ne0$.
+\end{examnotes}
+\verified{$y^2=2x+Cx^2$ in the equation and the linear form; the three constants; a numerical solution from $(1,1)$
+(\texttt{verify\_2004\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A mouse in a hoop}
+\provenance{self}{Written for this project.}
+\qsummary{A hoop of radius $a$ hangs from a fixed horizontal axis through a point $P$ of its rim, with $POA$ a vertical diameter. A
+mouse $M$ runs at constant speed $u$ round the rough inside of the lower part of the hoop. Show that the mouse can choose $u$ so
+that the hoop stays in equilibrium with $POA$ vertical, and describe what happens to the hoop when the mouse passes the point
+where $A\hat OM=2\arctan\mu$.}
+
+\begin{marktable}
+\mpart{Forces on the mouse}
+Let $\theta=A\hat OM$, mouse mass $m$. Towards $O$: $N-mg\cos\theta=\dfrac{mu^2}a$.
+& \mk{M}{1}\mk{A}{1} & \\
+Constant speed, so no tangential acceleration: friction on the mouse $F=mg\sin\theta$ (along its direction of motion, up the hoop).
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Moments on the hoop about $P$}
+The mouse exerts $N$ outward along $OM$ and $F$ tangentially (backwards) on the hoop; the hoop's weight and the axle reaction
+have no moment about $P$ while $POA$ is vertical.
+& \mk{M}{1}\mk{E}{1} & E1 identifying the forces on the hoop (Newton's third law). \\
+$N$ acts along a line through $O$, at perpendicular distance $a\sin\theta$ from $P$: moment $Na\sin\theta$.
+& \mk{A}{1} & \\
+$F$ acts along the tangent at $M$, at perpendicular distance $a(1+\cos\theta)$ from $P$, in the opposite sense: moment $Fa(1+\cos\theta)$.
+& \mk{A}{1} & \\
+Equilibrium: $N\sin\theta=F(1+\cos\theta)=mg\sin\theta(1+\cos\theta)$, so $N=mg(1+\cos\theta)$ (for $\theta\ne0$).
+& \mk{M}{1}\mk{A}{1} & \\
+Then $mg\cos\theta+\frac{mu^2}a=mg+mg\cos\theta$, i.e.\ $u^2=ag$: the same speed works for every $\theta$. So $u=\sqrt{ag}$.
+& \mk{A}{1}\mk{A}{1}\mk{E}{1} & \\
+\mpart{The friction limit}
+Friction needed: $\dfrac FN=\dfrac{\sin\theta}{1+\cos\theta}=\tan\dfrac\theta2$; this must not exceed $\mu$.
+& \mk{M}{1}\mk{A}{1} & \\
+So equilibrium is possible exactly for $\tan\frac\theta2\le\mu$, i.e.\ $\theta\le2\arctan\mu$.
+& \mk{A}{1}\mk{E}{1} & \\
+Beyond this point the friction available ($\mu N$) is too small: the mouse's feet slip on the hoop (it cannot keep up the
+required motion), and the moments on the hoop no longer balance, so the hoop starts to rotate about $P$.
+& \mk{E}{1}\mk{B}{1} & E1 equilibrium lost; B1 the hoop turns. \\
+With $F=\mu N$ the net moment is $aN(1+\cos\theta)\bigl(\tan\frac\theta2-\mu\bigr)$ in the sense of $N$'s moment: the hoop swings so that
+its lowest part moves towards the mouse's side.
+& \mk{B}{1} & Direction (or any equivalent correct description). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An alternative for the first part: moments about $P$ for the whole system (hoop $+$ mouse) equal the rate of change of the
+mouse's angular momentum about $P$; this gives the same $u^2=ag$.
+\item The answer does not depend on $m$, and $2\arctan\mu<\frac\pi2$ needs $\mu<1$ (the mouse stays on the lower half).
+\end{examnotes}
+\verified{the net moment about $P$ symbolically ($\propto u^2/a-g$); $N$, $F$ and $F/N=\tan\frac\theta2$; the sign of the moment beyond
+the limit (\texttt{verify\_2004\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Two elastic strings}
+\provenance{self}{Written for this project.}
+\qsummary{$A$ is $9a$ vertically above $B$. A particle $P$ of mass $m$ is joined to $A$ and $B$ by elastic strings of modulus $6mg$
+and natural lengths $6a$ ($AP$) and $2a$ ($BP$); $x=AP$. Released from rest at $x=6a$, show $\ddot x=\frac{4g}a(7a-x)$ for $6a<x<7a$
+and $\frac ga(7a-x)$ for $7a<x<9a$, and find the time taken to reach $B$.}
+
+\begin{marktable}
+\mpart{Equations of motion ($x$ downwards)}
+$T_{AP}=\dfrac{6mg(x-6a)}{6a}$ (taut for $x>6a$); $T_{BP}=\dfrac{6mg(9a-x-2a)}{2a}=\dfrac{3mg(7a-x)}a$ (taut for $x<7a$).
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$6a<x<7a$: $m\ddot x=mg-T_{AP}+T_{BP}=mg\bigl(28-\frac{4x}a\bigr)$, so $\ddot x=\frac{4g}a(7a-x)$.
+& \mk{M}{1}\mk{E}{1} & AG. \\
+$7a<x<9a$: $BP$ slack, $m\ddot x=mg-T_{AP}$, so $\ddot x=\frac ga(7a-x)$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{First stage}
+SHM about $x=7a$ with $\omega_1=2\sqrt{g/a}$, starting at rest at $x=6a$: $x=7a-a\cos\omega_1t$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Reaches $x=7a$ after a quarter period, $t_1=\frac\pi{2\omega_1}=\frac\pi4\sqrt{\frac ag}$, with speed $a\omega_1=2\sqrt{ag}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{Second stage}
+SHM about $x=7a$ with $\omega_2=\sqrt{g/a}$, through the centre with speed $2\sqrt{ag}$: amplitude $\frac{2\sqrt{ag}}{\omega_2}=2a$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $x=7a+2a\sin\omega_2t'$; it just reaches $x=9a$, i.e.\ $B$, with zero speed after another quarter period $t_2=\frac\pi2\sqrt{\frac ag}$.
+& \mk{A}{1}\mk{E}{1} & E1 noting it reaches $B$ (amplitude exactly $2a$). \\
+Total time $t_1+t_2=\dfrac{3\pi}4\sqrt{\dfrac ag}$.
+& \mk{A}{1} & cao. \\
+\mpart{Checks}
+Energy: at $x=7a$, $\frac12v^2=2ag$; from $7a$ to $9a$ the work per unit mass is $\int_{7a}^{9a}\frac ga(7a-x)\dd x=-2ag$.
+& \mk{B}{1} & Either check. \\
+Release at $x=6a$: $AP$ is just taut and $\ddot x=4g>0$, so $P$ moves down into the first régime.
+& \mk{B}{1}\mk{B}{1} & B1 initial acceleration; B1 direction. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who uses the second formula's period ($2\pi\sqrt{a/g}$) for the whole motion, or assumes $P$ passes $B$, loses the
+second-stage A marks.
+\end{examnotes}
+\verified{both accelerations from the string tensions; the motion by numerical integration (first arrival at $x=9a$ at $t=\frac{3\pi}4$,
+with $a=g=1$, at rest); the energy check (\texttt{verify\_2004\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{Two repelling particles}
+\provenance{self}{Written for this project.}
+\qsummary{Particles $P$ (mass 2) and $Q$ (mass 1) move on a line at $x_1<x_2$, repelling each other with force $\frac2{z^3}$,
+$z=x_2-x_1$. Initially $x_1=0$, $x_2=1$, $Q$ at rest and $P$ moving towards $Q$ with speed 1. Show $\ddot z=\frac3{z^3}$; by writing
+$\ddot z=v\frac{\dd v}{\dd z}$ show $z=\sqrt{4t^2-2t+1}$; use the equation for $2x_1+x_2$ to find $x_1$ and $x_2$.}
+
+\begin{marktable}
+\mpart{The equation for $z$}
+$2\ddot x_1=-\frac2{z^3}$, $\ddot x_2=\frac2{z^3}$, so $\ddot z=\ddot x_2-\ddot x_1=\frac2{z^3}+\frac1{z^3}=\frac3{z^3}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{Solving}
+$v\frac{\dd v}{\dd z}=\frac3{z^3}\Rightarrow v^2=C-\frac3{z^2}$; at $t=0$, $z=1$, $v=\dot x_2-\dot x_1=-1$, so $C=4$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 $v(0)=-1$. \\
+Initially $v<0$: $\frac{\dd z}{\dd t}=-\frac{\sqrt{4z^2-3}}z$, so $\int\frac{z\,\dd z}{\sqrt{4z^2-3}}=-\int\dd t$: $\frac14\sqrt{4z^2-3}=\frac14-t$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$4z^2-3=(1-4t)^2\Rightarrow z^2=4t^2-2t+1$, valid while $t\le\frac14$.
+& \mk{A}{1}\mk{A}{1} & \\
+At $t=\frac14$, $z^2=\frac34$, $v=0$; after that $v>0$ and the same calculation with the $+$ sign gives $4z^2-3=(4t-1)^2$, the same
+formula. So $z=\sqrt{4t^2-2t+1}$ for all $t\ge0$.
+& \mk{E}{1}\mk{E}{1} & E1 sign of $v$; E1 continuation past $t=\frac14$ (or direct verification that $\ddot z=3/z^3$ with the initial conditions). \\
+\mpart{$x_1$ and $x_2$}
+$2\ddot x_1+\ddot x_2=0$ (internal forces), so $2\dot x_1+\dot x_2=2\cdot1+0=2$ and $2x_1+x_2=2t+1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+With $x_2-x_1=z$: $3x_1=2t+1-z$, so $x_1=\dfrac{2t+1-\sqrt{4t^2-2t+1}}3$, \quad $x_2=\dfrac{2t+1+2\sqrt{4t^2-2t+1}}3$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Check: $x_1(0)=0$, $x_2(0)=1$, $\dot x_1(0)=\frac13(2+1)=1$, $\dot x_2(0)=\frac13(2-2)=0$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The closest approach is $z=\frac{\sqrt3}2$ at $t=\frac14$; as $t\to\infty$, $\dot x_1\to\frac13\cdot(2-2)=0$, $\dot x_2\to\frac{2+4}3=2$.
+\item Candidates who choose the positive root throughout without comment lose the first E1.
+\end{examnotes}
+\verified{$z$, $x_1$, $x_2$ against a numerical integration of the equations of motion; $\ddot z=3/z^3$ and $v^2=4-3/z^2$ symbolically
+(\texttt{verify\_2004\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Shirts and the Poisson approximation}
+\provenance{self}{Written for this project.}
+\qsummary{$m$ numbered shirts are handed at random to $m$ players; $C_i=1$ if player $i$ gets shirt $i$. Show $\E(C_1)=\frac1m$; find
+$\Var(C_1)$ and $\Cov(C_1,C_2)$; with $N=\sum C_i$ show $\E(N)=\Var(N)=1$. Explain why a Normal approximation to $N$ is unlikely to be
+good for any $m$ but a Poisson one may be. For $m=4$ find the probability that nobody has the right shirt and check that a Poisson
+approximation is about 2\% out (using $\ee\approx2.72$).}
+
+\begin{marktable}
+\mpart{Indicators}
+$\E(C_1)=\Prob(C_1=1)=\frac1m$ (shirt 1 is equally likely to go to any player).
+& \mk{B}{1} & AG. \\
+$C_1^2=C_1$: $\Var(C_1)=\frac1m-\frac1{m^2}=\frac{m-1}{m^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\E(C_1C_2)=\Prob(C_1=C_2=1)=\frac1m\cdot\frac1{m-1}$, so $\Cov(C_1,C_2)=\frac1{m(m-1)}-\frac1{m^2}=\frac1{m^2(m-1)}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{Mean and variance of $N$}
+$\E(N)=m\cdot\frac1m=1$.
+& \mk{B}{1} & AG. \\
+$\Var(N)=m\Var(C_1)+m(m-1)\Cov(C_1,C_2)=\frac{m-1}m+\frac1m=1$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. M1 the variance of a sum with all $m(m-1)$ ordered pairs. \\
+\mpart{Approximations}
+$N$ takes only values $0,1,\dots,m$ (never $m-1$) with mean 1 and s.d.\ 1: it is discrete and strongly skewed near its lower limit
+$0$, one s.d.\ below the mean, whatever $m$ is; a Normal $N(1,1)$ puts 16\% of its probability below $0$.
+& \mk{E}{1}\mk{E}{1} & E1 skewness/bounded at 0; E1 ``for any $m$'' (mean and variance do not grow). \\
+$N$ counts many (nearly independent) rare events, and its mean equals its variance: the hallmarks of a Poisson distribution, $\mathrm{Po}(1)$.
+& \mk{E}{1} & \\
+\mpart{$m=4$}
+Arrangements with no fixed point: $4!-\binom41 3!+\binom42 2!-\binom43 1!+1=24-24+12-4+1=9$, so $\Prob(N=0)=\frac9{24}=\frac38=0.375$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Listing is fine. \\
+Poisson: $\Prob(N=0)\approx\ee^{-1}\approx\frac1{2.72}\approx0.3676$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Relative error $\frac{0.375-0.3676}{0.375}\approx0.0196\approx2\%$.
+& \mk{A}{1} & Relative to either value. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In fact $\Prob(N=0)=\sum_{k=0}^m\frac{(-1)^k}{k!}\to\ee^{-1}$, which is why the Poisson approximation is good even for small $m$.
+\end{examnotes}
+\verified{all moments by enumeration of permutations for $m=3,\dots,6$; the nine derangements of 4; the relative error
+(\texttt{verify\_2004\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{An endurance competition}
+\provenance{self}{Written for this project.}
+\qsummary{In each round every remaining competitor independently passes with probability $p$ or fails and drops out. The prize
+goes to a competitor who passes a round that all the others remaining fail; none is awarded if all remaining competitors fail in the
+same round. With three competitors find the probability that (i) all three drop out in the same round; (ii) two drop out in round $r$
+($r\ge2$) and the third in an earlier round; (iii) the prize is awarded.}
+
+\begin{marktable}
+\mpart{(i)}
+Let $q=1-p$. One competitor drops out in round $k$ with probability $p^{k-1}q$, independently of the others.
+& \mk{M}{1}\mk{B}{1} & \\
+$\Prob(\text{all in round $k$})=(p^{k-1}q)^3$; summing, $\displaystyle\sum_{k\ge1}q^3p^{3(k-1)}=\frac{q^3}{1-p^3}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+Choose the early leaver: 3 ways. It drops out before round $r$ with probability $1-p^{r-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+The other two both drop out in round $r$: $(p^{r-1}q)^2$. Total $3(1-p^{r-1})p^{2r-2}q^2$.
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{(iii)}
+No prize exactly when the last competitors to remain all fail together: either all three together (i), or one leaves first and the
+other two later fail together (ii, for some $r\ge2$).
+& \mk{M}{1}\mk{E}{1} & E1 the complete case analysis. \\
+$\sum_{r\ge2}3q^2\bigl(p^{2r-2}-p^{3r-3}\bigr)=3q^2\Bigl(\dfrac{p^2}{1-p^2}-\dfrac{p^3}{1-p^3}\Bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Using $1-p^2=q(1+p)$, $1-p^3=q(1+p+p^2)$: $\Prob(\text{no prize})=\dfrac{q^2}{1+p+p^2}+\dfrac{3qp^2}{1+p}-\dfrac{3qp^3}{1+p+p^2}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{q(1+2p^2)}{(1+p)(1+p+p^2)}$.
+& \mk{A}{1} & \\
+$\Prob(\text{prize})=1-\dfrac{(1-p)(1+2p^2)}{(1+p)(1+p+p^2)}=\dfrac{3p(1+p^2)}{(1+p)(1+p+p^2)}$.
+& \mk{M}{1}\mk{A}{1} & Any correct equivalent form. \\
+Checks: $p\to0$ gives $0$ (everyone fails in round 1); $p\to1$ gives $1$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A prize is awarded the moment exactly one competitor remains; in particular, if two drop out together while the third passes,
+the third wins.
+\end{examnotes}
+\verified{the series sum and simplification symbolically; (i), (ii) with $r=3$, and (iii) at $p=0.3,0.7$ by simulation of
+$2$--$3\times10^5$ competitions (\texttt{verify\_2004\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Testing a standard deviation}
+\provenance{self}{Written for this project.}
+\qsummary{$X\sim N(\mu,\sigma^2)$ with $\mu$ known and $\sigma=\sigma_0$ or $\sigma_1>\sigma_0$. Using the mean $\overline X$ of $n$
+observations, test $H_0:\sigma=\sigma_0$ against $H_1:\sigma=\sigma_1$, accepting $H_0$ if $\mu-c<\overline X<\mu+c$. Explain why this
+two-sided form is appropriate; find $c$ in terms of $n$, $\sigma_0$ and $z_\alpha$; show that $\beta=\Prob(\text{accept }H_0\mid H_1)$
+does not depend on $n$; and, given $\Phi(1.960)\approx0.975$, $\Phi(0.063)\approx0.525$, find approximately the least $\sigma_1/\sigma_0$
+for which $\alpha,\beta<0.05$.}
+
+\begin{marktable}
+\mpart{Why two-sided}
+Under either hypothesis $\overline X$ has mean $\mu$; a larger $\sigma$ only spreads $\overline X$ further from $\mu$ on both sides. So
+values far from $\mu$ in either direction are evidence for $H_1$.
+& \mk{E}{1}\mk{E}{1} & \\
+\mpart{$c$}
+Under $H_0$, $\overline X\sim N(\mu,\sigma_0^2/n)$. $\alpha=\Prob(|\overline X-\mu|\ge c)=2\bigl(1-\Phi(c\sqrt n/\sigma_0)\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\Phi(c\sqrt n/\sigma_0)=1-\frac12\alpha=\Phi(z_\alpha)$, and $c=\dfrac{z_\alpha\sigma_0}{\sqrt n}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{$\beta$}
+Under $H_1$: $\beta=\Prob(|\overline X-\mu|<c)=2\Phi\Bigl(\dfrac{c\sqrt n}{\sigma_1}\Bigr)-1=2\Phi\Bigl(\dfrac{z_\alpha\sigma_0}{\sigma_1}\Bigr)-1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+This contains no $n$: increasing the sample size does not help (because $\overline X$ carries no information on $\sigma$ beyond its spread,
+which scales with $\sigma/\sqrt n$ under both hypotheses alike).
+& \mk{E}{1} & AG. \\
+\mpart{The least ratio}
+$\alpha<0.05\iff1-\frac12\alpha>0.975\iff z_\alpha>1.960$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\beta<0.05\iff\Phi\bigl(z_\alpha\sigma_0/\sigma_1\bigr)<0.525\iff z_\alpha\dfrac{\sigma_0}{\sigma_1}<0.063$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So $\dfrac{\sigma_1}{\sigma_0}>\dfrac{z_\alpha}{0.063}>\dfrac{1.960}{0.063}\approx31$.
+& \mk{M}{1}\mk{A}{1} & \\
+The minimum ratio is about $31$ (approached as $\alpha\to0.05$).
+& \mk{A}{1}\mk{E}{1} & E1 comment: the test is very weak; $\sigma_1$ must be about 31 times $\sigma_0$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A better test would use $\sum(X_i-\mu)^2$; not required.
+\end{examnotes}
+\verified{$c$ gives size $\alpha$ for $n=1,4,25$; $\beta$ independent of $n$; $1.960/0.063\approx31.1$; $\beta$ at $\sigma_1/\sigma_0=32$ by
+simulation (\texttt{verify\_2004\_S3.py}, Q14).}
+
+\end{document}

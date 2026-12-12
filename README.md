@@ -32,8 +32,9 @@ your machine because `papers/` is git-ignored.
 | 1991 | [PDF](1991/1991-S2-MS.pdf) | [PDF](1991/1991-S3-MS.pdf) | self-generated (no official scheme exists), except II Q5 adapted from Siklos P22 | 196 checks, all pass |
 | 2000 | [PDF](2000/2000-S2-MS.pdf) | [PDF](2000/2000-S3-MS.pdf) | self-generated (no official scheme exists; II Q1, Q6, Q7, Q12, Q13 and III Q6 agree with Siklos) | 178 checks, all pass |
 | 2001 | [PDF](2001/2001-S2-MS.pdf) | [PDF](2001/2001-S3-MS.pdf) | self-generated (no official scheme exists; II Q5, Q12 agree with Siklos P50, P69) | 149 checks, all pass |
+| 2004 | [PDF](2004/2004-S2-MS.pdf) | [PDF](2004/2004-S3-MS.pdf) | self-generated (no official scheme; the 2004 Hints and Answers is a scanned PDF not yet read; no Siklos problem) | 164 checks, all pass |
 
-See each year's README ([1987](1987/README.md), [1988](1988/README.md), [1989](1989/README.md), [1990](1990/README.md), [1991](1991/README.md), [2000](2000/README.md), [2001](2001/README.md)) for its per-question index and errata.
+See each year's README ([1987](1987/README.md), [1988](1988/README.md), [1989](1989/README.md), [1990](1990/README.md), [1991](1991/README.md), [2000](2000/README.md), [2001](2001/README.md), [2004](2004/README.md)) for its per-question index and errata.
 
 ## Building and checking
 

@@ -1,0 +1,698 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2004}{II}{https://step.maths.org/sites/default/files/stepdbquestions/04/04-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/04/04-S2.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2004}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/04/04-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 2004 has been published, and no Freedom of Information release of one was
+found. Cambridge did publish brief \emph{Hints and Answers} for the 2004 papers (the earliest such booklet that is publicly
+available), but the only copy found is a scanned image with no text layer, on a host that this build environment cannot reach,
+so it could \textbf{not} be read and nothing here is taken from it. None of the fourteen questions is among the problems solved
+in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016). Every scheme in this document is therefore
+\textbf{self-generated}: the solutions were worked from first principles and every final answer and key intermediate result was
+checked by computer algebra, exact arithmetic, exhaustive search, simulation or numerical integration
+(\texttt{2004/verify/verify\_2004\_S2.py}, 85 checks, all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and notes on the questions}
+The build environment cannot reach the question database, so the questions were read from the database's \LaTeX{} source
+(\texttt{04-S2.tex}) through a web-reading tool: every formula verbatim, the instructions closely paraphrased, and the key
+phrases of Q9, Q10, Q13 and Q14 verbatim. The paper has fourteen questions (eight pure, three mechanics, three probability).
+Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q10 (transcription error).} The database source asks to show that the particles collide ``$(3-\sqrt6)b+1$'' seconds
+after $P$ is projected; no $b$ is defined. The correct time is $(3-\sqrt6)T+1$ (verified), so $b$ is a slip for $T$.
+\item Q10(ii) asks for ``the energy lost due to friction'' without saying whose; this scheme gives the total for both particles
+($24$\,J) and accepts $20$\,J for $P$ alone if clearly labelled.
+\item Q14 does not state that each sixpence is equally likely to be in each pudding, independently of the others; that model is
+the natural reading of ``stirs \dots\ thoroughly'' and is assumed (candidates should say so).
+\item Q4 and Q9 depend on diagrams that are not in the source; the geometry used here reproduces every printed result.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Three surd equations & (i) $x=0,1,4$; (ii) $x=0,1$; (iii) $x=1,4$ ($x=0$ is spurious).\\
+2 & An inequality with $|x|$ & no solutions if $|\alpha|<2\sqrt2$; $\alpha=3$: $1<|x|<2$; $S=2\sqrt{\alpha^2-8}<2\alpha$.\\
+3 & Curve sketching & $y'=(x-2)^3(2x-1)(3x+2)$: min $(-\frac23,-\frac{8192}{729})$, max $(\frac12,\frac{243}{64})$, min $(2,0)$.\\
+4 & A rod and a table round a corner & $L(\theta)=a\cosec\theta+b\sec\theta$, least at $\tan^3\theta=\frac ab$;
+outer edge $a\cosec\theta+b\sec\theta-2w\cosec2\theta$.\\
+5 & An integral equation & $\int_0^\pi x\sin x\,\dd x=\pi$, $\int_0^\pi x\cos x\,\dd x=-2$; $A=-2$, $B=0$: $\f(t)=t-2\sin t$.\\
+6 & Resolving vectors & $\vect p=4\vect a$, $\vect q=\vect b-3\vect a$; $\vect P=2\vect a$, $\vect Q=\frac32(\vect b-3\vect a)$,
+$\vect R=\vect c+\frac72\vect a-\frac12\vect b$.\\
+7 & Interval bisection & $I_1=[\frac\pi2,\frac{3\pi}4]$, $I_2=[\frac\pi2,\frac{5\pi}8]$, $I_3=[\frac{9\pi}{16},\frac{5\pi}8]$.\\
+8 & $\dot x=(1-x^n)^{1/n}$ & $x=1-\ee^{-t}$; $x=\sin t$ (reaches 1 at $\frac\pi2$); the $n=3$ curve lies above, so reaches 1 sooner.\\
+9 & A loaded hemisphere & $\tan\alpha=\frac{Mq+mr}{Mp}$, $\tan\beta=\frac{Mq-mr}{Mp}$.\\
+10 & Two particles on a rough slope & decelerations $6$ up, $4$ down; collide at $(3-\sqrt6)T+1$; $T=1+\sqrt{2/3}$: $24$\,J.\\
+11 & Two trains & $v_B=\frac{4P^2(1-\ee^{-kt/4m})^2}{k^2}$; $v_A=\frac{64P^2}{81k^2}$, $v_B=\frac{16P^2}{9k^2}$.\\
+12 & A truncated density & mode $1$ ($a\le\frac12$), $\frac1{\sqrt{2a}}$ ($a>\frac12$); $h=\sqrt{-\frac1a\ln\frac{1+\ee^{-a}}2}$.\\
+13 & Drawing balls for a reward & gain $\frac{b-r-n(r+1)}{b-n}$; $r=1$: $\frac b4$ ($b$ even), $\frac{b^2-1}{4b}$ ($b$ odd).\\
+14 & Sixpences in puddings & $1-3(\frac23)^r+3(\frac13)^r$; need $r\ge6$; $\Prob(2,2,2\mid\text{none empty})=\frac16$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Three surd equations}
+\provenance{self}{Written for this project.}
+\qsummary{Find all real $x$ satisfying (i) $\sqrt{3x^2+1}+\sqrt x-2x-1=0$; (ii) $\sqrt{3x^2+1}-2\sqrt x+x-1=0$;
+(iii) $\sqrt{3x^2+1}-2\sqrt x-x+1=0$.}
+
+\begin{marktable}
+\mpart{Method common to all three}
+$\sqrt x$ needs $x\ge0$; put $s=\sqrt x\ge0$, so $x=s^2$. Isolate $\sqrt{3s^4+1}$ and square; squaring can introduce roots, so
+each candidate must make the isolated right-hand side $\ge0$.
+& \mk{M}{1}\mk{B}{1} & B1 for $x\ge0$ (or $s\ge0$) stated. \\
+\mpart{(i)}
+$\sqrt{3s^4+1}=2s^2-s+1$. Squaring: $3s^4+1=4s^4-4s^3+5s^2-2s+1$, i.e.\ $s^4-4s^3+5s^2-2s=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$s(s^3-4s^2+5s-2)=s(s-1)^2(s-2)=0$, so $s=0,1,2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 spotting a root and factorising; A1 factors; A1 roots. \\
+$2s^2-s+1>0$ for all $s$ (discriminant $-7$), so none is spurious: $x=0,\ 1,\ 4$.
+& \mk{E}{1}\mk{A}{1} & E1 validity checked (or each substituted). \\
+\mpart{(ii)}
+$\sqrt{3s^4+1}=-s^2+2s+1$. Squaring: $2s^4+4s^3-2s^2-4s=0$, i.e.\ $2s(s-1)(s+1)(s+2)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$s\ge0$ leaves $s=0,1$ (reject $s=-1,-2$).
+& \mk{A}{1} & \\
+The right-hand side is $1$ and $2$ there (both $\ge0$), so neither is spurious: $x=0,\ 1$.
+& \mk{E}{1}\mk{A}{1} & \\
+\mpart{(iii)}
+$\sqrt{3s^4+1}=s^2+2s-1$. Squaring: $2s^4-4s^3-2s^2+4s=0$, i.e.\ $2s(s-1)(s+1)(s-2)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$s\ge0$ leaves $s=0,1,2$. At $s=0$ the right-hand side is $-1<0$ (indeed the left side of (iii) is $2\ne0$ at $x=0$), so $s=0$
+is spurious.
+& \mk{B}{1}\mk{E}{1} & E1 for rejecting $x=0$ with a reason. \\
+At $s=1,2$ the right-hand side is $2,7>0$: $x=1,\ 4$.
+& \mk{E}{1}\mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The three equations differ only in signs, and the same cubic-type factorisations appear; examiners should expect candidates
+to notice $s=1$ always works. Answers without any check of spurious roots lose the E marks even when the final lists are right.
+\item Squaring without the substitution (working with $\sqrt x$ directly) is fine if the algebra is equivalent.
+\end{examnotes}
+\verified{the three factorisations symbolically; each root substituted; a fine numerical scan of $(0,60]$ finds no other roots
+(\texttt{verify\_2004\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{An inequality with $|x|$}
+\provenance{self}{Written for this project.}
+\qsummary{For $x^2-\alpha|x|+2<0$ $(*)$: prove there is no real solution if $|\alpha|<2\sqrt2$; solve $(*)$ when $\alpha=3$;
+for $\alpha>2\sqrt2$ find the total length $S$ of the solution intervals, deduce $S<2\alpha$, and sketch $S$ against $\alpha$.}
+
+\begin{marktable}
+\mpart{No solutions when $|\alpha|<2\sqrt2$}
+Put $y=|x|\ge0$; since $x^2=|x|^2$, $(*)$ is $y^2-\alpha y+2<0$.
+& \mk{M}{1} & \\
+$y^2-\alpha y+2=\bigl(y-\frac\alpha2\bigr)^2+2-\frac{\alpha^2}4>0$ when $\alpha^2<8$, so no $y$, hence no $x$, satisfies $(*)$.
+& \mk{A}{1}\mk{E}{1} & Discriminant $\alpha^2-8<0$ is equivalent. \\
+\mpart{$\alpha=3$}
+$y^2-3y+2=(y-1)(y-2)<0\iff1<y<2$, i.e.\ $1<|x|<2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 $1<y<2$; A1 back to $x$. \\
+Solution set: $-2<x<-1$ or $1<x<2$.
+& \mk{A}{1} & Both intervals needed. \\
+\mpart{The length $S$ for $\alpha>2\sqrt2$}
+The roots of $y^2-\alpha y+2=0$ are $y_\pm=\frac12\bigl(\alpha\pm\sqrt{\alpha^2-8}\bigr)$, real and distinct.
+& \mk{M}{1}\mk{A}{1} & \\
+Both are positive: $y_+y_-=2>0$ and $y_++y_-=\alpha>0$. So $(*)\iff y_-<|x|<y_+$.
+& \mk{E}{1} & Needed: otherwise part of the interval would have $y<0$. \\
+That is two intervals, $(y_-,y_+)$ and $(-y_+,-y_-)$, each of length $y_+-y_-=\sqrt{\alpha^2-8}$; so $S=2\sqrt{\alpha^2-8}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 the two symmetric intervals; A1 each length; A1 $S$. \\
+\mpart{Deduction}
+$\alpha^2-8<\alpha^2$ and $\alpha>0$, so $\sqrt{\alpha^2-8}<\alpha$ and $S<2\alpha$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. E1 uses $\alpha>0$ when taking square roots. \\
+\mpart{Sketch}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=6.2cm,height=4.6cm,axis lines=left,xmin=0,xmax=8,ymin=0,ymax=16,xtick={2.828},xticklabels={$2\sqrt2$},
+  ytick=\empty,xlabel={$\alpha$},ylabel={$S$},tick label style={font=\footnotesize},label style={font=\footnotesize}]
+\addplot[provself,thick,domain=2.8285:8,samples=300]{2*sqrt(x^2-8)};
+\addplot[provself,thick,domain=0:2.8284]{0};
+\addplot[black!45,dashed,domain=0:8]{2*x} node[pos=0.88,left,font=\footnotesize]{$S=2\alpha$};
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 starts at $(2\sqrt2,0)$ with vertical tangent; B1 increasing, concave; B1 below and asymptotic to
+$S=2\alpha$. \\
+For $\alpha\le2\sqrt2$ there is no solution, so $S=0$ there (if the sketch covers that range).
+& \mk{B}{1} & Allow a sketch drawn only for $\alpha>2\sqrt2$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The asymptote: $2\alpha-2\sqrt{\alpha^2-8}=\frac{16}{\alpha+\sqrt{\alpha^2-8}}\to0$.
+\item For $\alpha\le-2\sqrt2$ both roots $y_\pm$ are negative, so there are no solutions either; not required.
+\end{examnotes}
+\verified{the $\alpha=3$ set by sympy; $S$ numerically for $\alpha=3,4,10$; the asymptote (\texttt{verify\_2004\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Curve sketching}
+\provenance{self}{Written for this project.}
+\qsummary{For $y=x(x+1)(x-2)^4$, find and classify all stationary points and sketch the curve. Then sketch, separately,
+(i) $y^2=x(x+1)(x-2)^4$ and (ii) $y=x^2(x^2+1)(x^2-2)^4$.}
+
+\begin{marktable}
+\mpart{Stationary points of $C$}
+$y'=(2x+1)(x-2)^4+4x(x+1)(x-2)^3=(x-2)^3\bigl(6x^2+x-2\bigr)=(x-2)^3(2x-1)(3x+2)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 product rule; A1 common factor; A1 factorised. \\
+Stationary at $x=-\frac23$, $\frac12$, $2$: points $\bigl(-\frac23,-\frac{8192}{729}\bigr)$, $\bigl(\frac12,\frac{243}{64}\bigr)$, $(2,0)$.
+& \mk{A}{1}\mk{A}{1} & A1 $x$-values; A1 $y$-values. \\
+Signs of $y'$: $-$ on $(-\infty,-\frac23)$, $+$ on $(-\frac23,\frac12)$, $-$ on $(\frac12,2)$, $+$ on $(2,\infty)$: minimum, maximum,
+minimum.
+& \mk{M}{1}\mk{A}{1} & Any valid test. \\
+At $x=2$, $y''=y'''=0$, so the second-derivative test fails; the sign change of $y'$ (or $y=(x-2)^4\times$positive) shows a minimum.
+& \mk{B}{1} & \\
+\mpart{Sketch of $C$}
+Zeros at $x=-1$, $0$ (crossing) and $x=2$ (touching, quartic contact); $y\to+\infty$ as $x\to\pm\infty$ (degree 6, positive leading
+coefficient); $y<0$ only on $(-1,0)$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 shape and ends; B1 intercepts; B1 flat touching at $(2,0)$. \\
+\mpart{(i) $y^2=x(x+1)(x-2)^4$}
+Real only where $x(x+1)\ge0$: $x\le-1$ or $x\ge0$. Then $y=\pm(x-2)^2\sqrt{x(x+1)}$: symmetric in the $x$-axis.
+& \mk{B}{1}\mk{B}{1} & B1 domain; B1 symmetry. \\
+Vertical tangents at $(-1,0)$ and $(0,0)$; the two branches touch the axis at $(2,0)$ (both have zero gradient there); for $x\ge0$ the
+upper branch rises to a maximum (at $x\approx0.5$) and falls to $(2,0)$; $|y|\sim x^3$ for large $|x|$.
+& \mk{B}{1}\mk{B}{1} & B1 behaviour at $-1$, $0$; B1 at $2$ and large $|x|$. \\
+\mpart{(ii) $y=x^2(x^2+1)(x^2-2)^4$}
+Even, $y\ge0$; it is $C$'s function evaluated at $x^2$. $\frac{\dd y}{\dd x}=2x\,(x^2-2)^3(2x^2-1)(3x^2+2)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 chain rule or the link with $C$; A1 each factor correct. \\
+Minima $(0,0)$, $(\pm\sqrt2,0)$; maxima $\bigl(\pm\frac1{\sqrt2},\frac{243}{64}\bigr)$; $y\to\infty$ as $|x|\to\infty$; a ``W''-like
+curve with two humps.
+& \mk{B}{1}\mk{B}{1} & B1 the five stationary points; B1 sketch. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (i), the upper branch for $x\ge0$ has its maximum where $\frac{\dd}{\dd x}\bigl[(x-2)^4x(x+1)\bigr]=0$, i.e.\ at the same
+$x=\frac12$ as $C$ (with $y=\sqrt{243/64}$); candidates need not find it.
+\item A sketch of (ii) that is negative anywhere, or that is not symmetric, loses the sketch marks.
+\end{examnotes}
+\verified{the factorised derivative; stationary values; natures by sign and higher derivatives; the stationary points of (ii)
+(\texttt{verify\_2004\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{A rod and a table round a corner}
+\provenance{self}{Written for this project.}
+\qsummary{Two corridors of widths $a$ and $b$ ($a\ne b$) meet at a right angle. Show that a rod carried horizontally round the
+corner must have $L\le a\cosec\alpha+b\sec\alpha$ with $\tan^3\alpha=a/b$. For a rectangular table-top of width $w$ and length
+$l$, show $l\le a\cosec\beta+b\sec\beta-2w\cosec2\beta$, where $w=\frac{a-b\tan^3\beta}{1-\tan^2\beta}\cos\beta$.}
+
+\begin{marktable}
+\mpart{The rod}
+Take the inner corner as origin, the outer walls as $y=a$ and $x=b$. A segment through the inner corner at angle $\theta$ to the
+walls of the first corridor meets the outer walls at distances $a\cosec\theta$ and $b\sec\theta$ from the corner, so the longest rod
+that fits at angle $\theta$ has length $L(\theta)=a\cosec\theta+b\sec\theta$.
+& \mk{M}{1}\mk{A}{1} & M1 a correct diagram and right triangles. \\
+To get round, the rod must pass every angle from $0$ to $\frac\pi2$, so $L\le\min_\theta L(\theta)$.
+& \mk{E}{1} & The key idea. \\
+$L'(\theta)=-\dfrac{a\cos\theta}{\sin^2\theta}+\dfrac{b\sin\theta}{\cos^2\theta}=0\iff b\sin^3\theta=a\cos^3\theta\iff\tan^3\theta=\dfrac ab$.
+& \mk{M}{1}\mk{A}{1} & \\
+$L\to\infty$ at both ends, so this single stationary point is the minimum: $L\le a\cosec\alpha+b\sec\alpha$, $\tan^3\alpha=\frac ab$.
+& \mk{E}{1}\mk{A}{1} & AG; E1 for the nature of the stationary point. \\
+\mpart{The table-top}
+At angle $\theta$, with its inner long edge against the inner corner, the outer long edge lies on the line at distance $w$ from the
+corner. It meets $y=a$ and $x=b$ at points whose separation is
+& \mk{M}{1} & M1 the outer edge as the limiting segment. \\
+$\dfrac{a}{\sin\theta}+\dfrac{b}{\cos\theta}-\dfrac{w}{\sin\theta\cos\theta}=a\cosec\theta+b\sec\theta-2w\cosec2\theta.$
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & A1 each of the two reductions (by $w\cot\theta$ and $w\tan\theta$); A1 combined. \\
+So $l\le\min_\theta g(\theta)$ with $g(\theta)=a\cosec\theta+b\sec\theta-2w\cosec2\theta$.
+& \mk{E}{1} & \\
+$g'(\theta)=-\dfrac{a\cos\theta}{\sin^2\theta}+\dfrac{b\sin\theta}{\cos^2\theta}+\dfrac{4w\cos2\theta}{\sin^22\theta}$; multiplying by
+$\sin^2\theta\cos^2\theta$:
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 derivative of $\cosec2\theta$ term. \\
+$g'(\beta)=0\iff-a\cos^3\beta+b\sin^3\beta+w\cos2\beta=0\iff w=\dfrac{a\cos^3\beta-b\sin^3\beta}{\cos^2\beta-\sin^2\beta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Dividing top and bottom by $\cos^2\beta$: $w=\dfrac{a-b\tan^3\beta}{1-\tan^2\beta}\cos\beta$; hence $l\le a\cosec\beta+b\sec\beta-2w\cosec2\beta$.
+& \mk{A}{1}\mk{E}{1} & AG. E1 for the minimum (as for the rod). \\
+$a\ne b$ ensures $\beta\ne\frac\pi4$ here, so the division by $1-\tan^2\beta$ is valid.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Which of $a$, $b$ goes with $\cosec$ depends on the measurement of the angle (the diagram); either consistent convention earns
+full credit.
+\item With $w=0$ the table result reduces to the rod result: a good check for candidates.
+\item The conditions are necessary (the question says ``show that $L\le\dots$''); no sufficiency argument is needed.
+\end{examnotes}
+\verified{the minimum of $a\cosec\theta+b\sec\theta$ numerically; the outer-edge length from coordinates; the stationary condition for
+$w$ symbolically and at numerical minima (\texttt{verify\_2004\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{An integral equation}
+\provenance{self}{Written for this project.}
+\qsummary{Evaluate $\int_0^\pi x\sin x\,\dd x$ and $\int_0^\pi x\cos x\,\dd x$. Show that a solution of
+$\f(t)=t+\int_0^\pi\f(x)\sin(x+t)\,\dd x$ $(*)$ has the form $t+A\sin t+B\cos t$ with $A=\int_0^\pi\f(x)\cos x\,\dd x$,
+$B=\int_0^\pi\f(x)\sin x\,\dd x$; find $A$ and $B$ by substituting back into $(*)$.}
+
+\begin{marktable}
+\mpart{The two integrals}
+$\int_0^\pi x\sin x\,\dd x=\bigl[-x\cos x\bigr]_0^\pi+\int_0^\pi\cos x\,\dd x=\pi$.
+& \mk{M}{1}\mk{A}{1} & M1 integration by parts. \\
+$\int_0^\pi x\cos x\,\dd x=\bigl[x\sin x\bigr]_0^\pi-\int_0^\pi\sin x\,\dd x=-2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The form of $\f$}
+$\sin(x+t)=\sin x\cos t+\cos x\sin t$, and $t$ is constant in the integral, so
+$\f(t)=t+\sin t\int_0^\pi\f(x)\cos x\,\dd x+\cos t\int_0^\pi\f(x)\sin x\,\dd x$.
+& \mk{M}{1}\mk{A}{1} & \\
+The integrals are constants: $\f(t)=t+A\sin t+B\cos t$ with $A$, $B$ as stated.
+& \mk{E}{1} & AG. \\
+\mpart{Finding $A$ and $B$}
+$A=\int_0^\pi(x+A\sin x+B\cos x)\cos x\,\dd x=-2+A\cdot0+B\cdot\frac\pi2$,
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 substitution; A1 $\int\sin x\cos x=0$; A1 $\int\cos^2x=\frac\pi2$. \\
+$B=\int_0^\pi(x+A\sin x+B\cos x)\sin x\,\dd x=\pi+A\cdot\frac\pi2+0$.
+& \mk{A}{1}\mk{A}{1} & \\
+(Equivalently, substitute into $(*)$ and equate coefficients of $\sin t$ and $\cos t$; this gives the same pair.)
+& \mk{B}{1} & For a correct statement of the coefficient comparison. \\
+So $A=-2+\frac\pi2B$, $B=\pi+\frac\pi2A$. Substituting: $A=-2+\frac{\pi^2}2+\frac{\pi^2}4A$, so $A\bigl(1-\frac{\pi^2}4\bigr)=-2\bigl(1-\frac{\pi^2}4\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$1-\frac{\pi^2}4\ne0$, so $A=-2$, and then $B=\pi-\pi=0$.
+& \mk{E}{1}\mk{A}{1}\mk{A}{1} & E1 the division is valid. \\
+So $\f(t)=t-2\sin t$; check: $\int_0^\pi(x-2\sin x)\sin(x+t)\,\dd x=\pi\cos t-2\sin t-\pi\cos t=-2\sin t$. \checkmark
+& \mk{B}{1}\mk{B}{1} & B1 $\f$; B1 any check. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question's ``show that'' is the necessity argument; there is exactly one solution because $1-\frac{\pi^2}4\ne0$.
+\end{examnotes}
+\verified{both integrals and the linear system symbolically; $\f(t)=t-2\sin t$ substituted numerically into $(*)$ at four values of $t$
+(\texttt{verify\_2004\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Resolving vectors}
+\provenance{self}{Written for this project.}
+\qsummary{$\vect a$, $\vect b$ lie in a plane $\Pi$ with $|\vect a|=1$, $\vect a\cdot\vect b=3$. Find $\vect p\parallel\vect a$ and
+$\vect q\perp\vect a$ in $\Pi$ with $\vect p+\vect q=\vect a+\vect b$. Given also $\vect c$ (not parallel to $\Pi$) with
+$\vect a\cdot\vect c=-2$, $\vect b\cdot\vect c=2$ and $|\vect b|=5$, find $\vect P\parallel\vect p$, $\vect Q\parallel\vect q$ and
+$\vect R\perp\Pi$ with $\vect P+\vect Q+\vect R=\vect a+\vect b+\vect c$.}
+
+\begin{marktable}
+\mpart{$\vect p$ and $\vect q$}
+$\vect p=\lambda\vect a$; dotting $\vect p+\vect q=\vect a+\vect b$ with $\vect a$: $\lambda=\vect a\cdot(\vect a+\vect b)=1+3=4$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\vect p=4\vect a$, $\vect q=\vect a+\vect b-4\vect a=\vect b-3\vect a$ (check: $\vect a\cdot\vect q=3-3=0$; both in $\Pi$).
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{$\vect P$, $\vect Q$, $\vect R$}
+$|\vect q|^2=|\vect b|^2-6\,\vect a\cdot\vect b+9|\vect a|^2=25-18+9=16$.
+& \mk{M}{1}\mk{A}{1} & \\
+Write $\vect P=\mu\vect a$, $\vect Q=\nu\vect q$; $\vect a$, $\vect q$ are orthogonal and span $\Pi$, and $\vect R$ is normal to both.
+& \mk{M}{1} & \\
+Dot $\mu\vect a+\nu\vect q+\vect R=\vect a+\vect b+\vect c$ with $\vect a$: $\mu=1+3-2=2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Dot with $\vect q=\vect b-3\vect a$: $16\nu=\vect q\cdot\vect a+\vect q\cdot\vect b+\vect q\cdot\vect c=0+(25-9)+(2+6)=24$, so $\nu=\frac32$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 $\vect q\cdot\vect c=8$; A1 $\nu$. \\
+$\vect P=2\vect a$, \quad $\vect Q=\frac32(\vect b-3\vect a)=\frac32\vect b-\frac92\vect a$.
+& \mk{A}{1}\mk{A}{1} & \\
+$\vect R=\vect a+\vect b+\vect c-\vect P-\vect Q=\vect c+\frac72\vect a-\frac12\vect b$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Check: $\vect R\cdot\vect a=-2+\frac72-\frac32=0$ and $\vect R\cdot\vect b=2+\frac{21}2-\frac{25}2=0$, so $\vect R\perp\Pi$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\vect R\ne\vect 0$ because $\vect c$ is not in $\Pi$, so the decomposition is genuine.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Candidates who take $\vect p=3\vect a$ (the component of $\vect b$ alone) have misread $\vect p+\vect q=\vect a+\vect b$; at most
+the method marks.
+\item Any correct expression for $\vect R$ in terms of $\vect a,\vect b,\vect c$ earns full marks.
+\end{examnotes}
+\verified{a numerical instance ($\vect a=\vect e_1$, $\vect b=(3,4,0)$, $\vect c=(-2,2,7)$) and a symbolic family of admissible $\vect c$
+(\texttt{verify\_2004\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Interval bisection}
+\provenance{self}{Written for this project.}
+\qsummary{Show graphically that $\f(x)=2\sin x-x$ has exactly one root in $I_0=[\frac\pi2,\pi]$. With the bisection rule
+(keep the half on which $\f$ changes sign), use $\frac1{\sqrt2}\approx0.7$ and $\pi\approx\sqrt{10}$ to show
+$I_2=[\frac\pi2,\frac58\pi]$, and find $I_3$.}
+
+\begin{marktable}
+\mpart{One root in $I_0$}
+Sketch $y=\sin x$ and $y=\frac x2$: on $[\frac\pi2,\pi]$ the sine curve decreases from $1$ to $0$ while the line increases from
+$\frac\pi4<1$ to $\frac\pi2>0$.
+& \mk{B}{1}\mk{B}{1} & B1 sketch; B1 values at the ends. \\
+So they cross exactly once there; equivalently $\f(\frac\pi2)>0>\f(\pi)$ and $\f'=2\cos x-1<0$ on $I_0$.
+& \mk{E}{1} & ``Exactly'' needs monotonicity or the graph argument. \\
+\mpart{$I_1$}
+$c_0=\frac{3\pi}4$: $\f(c_0)=\sqrt2-\frac{3\pi}4$; $(\sqrt2)^2=2<\frac{9\pi^2}{16}\approx\frac{90}{16}$, so $\f(c_0)<0$, $\f(\frac\pi2)>0$:
+$I_1=[\frac\pi2,\frac{3\pi}4]$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 sign of $\f(c_0)$; A1 $I_1$. \\
+\mpart{$I_2$}
+$c_1=\frac{5\pi}8$: $\sin\frac{5\pi}8=\cos\frac\pi8=\sqrt{\tfrac12(1+\cos\frac\pi4)}$, so $(2\sin c_1)^2=2(1+\tfrac1{\sqrt2})\approx3.4$.
+& \mk{M}{1}\mk{A}{1} & M1 half-angle formula. \\
+$c_1^2=\frac{25\pi^2}{64}\approx\frac{250}{64}\approx3.9>3.4$, so $\f(c_1)<0$ and $I_2=[\frac\pi2,\frac{5\pi}8]$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. E1: comparing squares is valid since both quantities are positive. \\
+\mpart{$I_3$}
+$c_2=\frac{9\pi}{16}$: $\sin\frac{9\pi}{16}=\cos\frac\pi{16}$, $(2\cos\frac\pi{16})^2=2(1+\cos\frac\pi8)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\cos\frac\pi8=\sqrt{0.85}\approx0.92$, so $(2\sin c_2)^2\approx3.84$; $c_2^2=\frac{81\pi^2}{256}\approx\frac{810}{256}\approx3.16$.
+& \mk{A}{1}\mk{A}{1} & \\
+So $\f(c_2)>0$, $\f(\frac{5\pi}8)<0$: $I_3=\bigl[\frac{9\pi}{16},\frac{5\pi}8\bigr]$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 sign; A1 interval. \\
+The margins ($3.4$ vs $3.9$; $3.84$ vs $3.16$) are large compared with the errors in the approximations, so the conclusions are safe.
+& \mk{E}{1}\mk{B}{1} & E1 comment on reliability; B1 final interval stated clearly. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The root is $x\approx1.8955$, inside $[\frac{9\pi}{16},\frac{5\pi}8]\approx[1.767,1.963]$.
+\item Decimal evaluation of $\sin$ by calculator is not in the spirit of the question; award the method marks only if the given
+approximations are used.
+\end{examnotes}
+\verified{monotonicity on $I_0$; each comparison with the given approximations and with exact values; the root by Brent's method
+(\texttt{verify\_2004\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Comparing solutions of $\dot x=(1-x^n)^{1/n}$}
+\provenance{self}{Written for this project.}
+\qsummary{For $\frac{\dd x}{\dd t}=(1-x^n)^{1/n}$ with $x=0$ at $t=0$: (i) solve for $n=1$ and sketch for $t>0$; (ii) prove
+$1-x<(1-x^2)^{1/2}$ for $0<x<1$, use it to sketch the $n=2$ solution on the same axes, then solve it by $x=\sin y$; (iii) given
+$(1-x^2)^{1/2}<(1-x^3)^{1/3}$ on $(0,1)$, sketch the $n=3$ solution without solving and show that it reaches $x=1$ before $t=\frac\pi2$.}
+
+\begin{marktable}
+\mpart{(i) $n=1$}
+$\frac{\dd x}{1-x}=\dd t\Rightarrow-\ln(1-x)=t$ (using $x(0)=0$), so $x=1-\ee^{-t}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Sketch: increasing from $(0,0)$ with gradient $1$, concave, asymptotic to $x=1$.
+& \mk{B}{1}\mk{B}{1} & B1 shape; B1 asymptote. \\
+\mpart{(ii) The inequality}
+For $0<x<1$: $(1-x)^2=(1-x)(1-x)<(1-x)(1+x)=1-x^2$ since $1-x>0$ and $x>0$; take positive square roots.
+& \mk{M}{1}\mk{E}{1} & \\
+\mpart{(ii) Sketch for $n=2$}
+At any $x\in(0,1)$ the $n=2$ solution has the larger gradient. Both start at the origin with gradient $1$; just after $0$ the
+$n=1$ curve bends down ($\ddot x=-1$) while the $n=2$ curve has $\ddot x=0$, so the $n=2$ curve is above.
+& \mk{M}{1}\mk{A}{1} & \\
+If the curves met again at some $t_1>0$, the $n=2$ curve would have to arrive from above with gradient no greater than the other's
+at the same height, contradicting the inequality. So the $n=2$ curve stays above the $n=1$ curve.
+& \mk{E}{1} & \\
+\mpart{(ii) Solving for $n=2$}
+$x=\sin y$: $\cos y\,\dot y=\cos y$ (with $\cos y>0$ for $0\le y<\frac\pi2$), so $\dot y=1$, $y=t$, and $x=\sin t$ for $0\le t\le\frac\pi2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 the sign of $\sqrt{1-\sin^2y}$. \\
+It reaches $x=1$ (with zero gradient) at $t=\frac\pi2$.
+& \mk{B}{1} & \\
+\mpart{(iii) $n=3$}
+By the same argument the $n=3$ curve lies above $x=\sin t$ for $0<t<\frac\pi2$ (same start, larger gradient at each height).
+& \mk{M}{1}\mk{A}{1} & \\
+Sketch: all three on one set of axes, $n=3$ highest, $n=1$ lowest.
+& \mk{B}{1}\mk{B}{1} & B1 ordering; B1 $n=2,3$ reach $x=1$, $n=1$ only tends to it. \\
+Since $x_3(t)>\sin t\to1$ as $t\to\frac\pi2$, $x_3$ reaches $1$ at some $t\le\frac\pi2$; strictly before, because the time to reach $1$ is
+$\int_0^1(1-x^3)^{-1/3}\dd x<\int_0^1(1-x^2)^{-1/2}\dd x=\frac\pi2$.
+& \mk{M}{1}\mk{E}{1}\mk{A}{1} & M1 time as an integral or the comparison; E1 strictness; A1 conclusion. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The actual time for $n=3$ is $\int_0^1(1-x^3)^{-1/3}\dd x=\frac{2\pi}{3\sqrt3}\approx1.209$; not required.
+\item After reaching $x=1$ the solutions can stay at $x=1$ (the right-hand side is then $0$); candidates may mention this.
+\end{examnotes}
+\verified{each solution; the inequalities on a grid; a numerical $n=3$ solution above $\sin t$; the $n=3$ time by quadrature
+(\texttt{verify\_2004\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A loaded hemisphere}
+\provenance{self}{Written for this project.}
+\qsummary{A non-uniform solid hemisphere (mass $M$, base radius $r$, centre of gravity $G$ at distance $p$ from the base and
+$\sqrt{p^2+q^2}$ from the centre of the base) rests on its curved surface on a horizontal plane. A particle of mass $m$ is fixed at
+the lowest point $A$ of the rim of the base; find the angle $\alpha$ the base then makes with the horizontal. The particle is moved
+to the opposite end $B$ of the diameter; find the new angle $\beta$ and show
+$\tan(\alpha-\beta)=\frac{2mMrp}{M^2(p^2+q^2)-m^2r^2}$.}
+
+\begin{marktable}
+\mpart{Equilibrium principle}
+The curved surface is part of a sphere centred at $O$, the centre of the base, so the normal reaction always passes through $O$.
+In equilibrium the centre of mass of the whole body is vertically below $O$.
+& \mk{M}{1}\mk{E}{1} & \\
+\mpart{Initial position and the point $A$}
+Body axes at $O$: $\vect k$ along the axis of symmetry into the hemisphere, $\vect i$ in the base towards the side of $G$; then
+$\overrightarrow{OG}=q\vect i+p\vect k$.
+& \mk{B}{1} & \\
+Unloaded, $OG$ is vertical, so the base is tilted and its lowest point $A$ is the end of the radius in the direction $\vect i$:
+$\overrightarrow{OA}=r\vect i$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 why $A$ is on the side of $G$. \\
+\mpart{Particle at $A$}
+Combined moment about $O$: $M(q\vect i+p\vect k)+mr\vect i=(Mq+mr)\vect i+Mp\vect k$; this direction is vertical.
+& \mk{M}{1}\mk{A}{1} & \\
+The base is perpendicular to $\vect k$, so its angle with the horizontal equals the angle between $\vect k$ and the vertical:
+$\tan\alpha=\dfrac{Mq+mr}{Mp}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Particle at $B$}
+$\overrightarrow{OB}=-r\vect i$: combined moment $(Mq-mr)\vect i+Mp\vect k$, so $\tan\beta=\dfrac{Mq-mr}{Mp}$ (if $mr>Mq$ the base
+tilts the other way; $\beta$ is then negative with this sign convention).
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & B1 for handling the sign. \\
+\mpart{$\tan(\alpha-\beta)$}
+$\tan(\alpha-\beta)=\dfrac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}=\dfrac{2mr/(Mp)}{1+\dfrac{M^2q^2-m^2r^2}{M^2p^2}}$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 numerator; A1 denominator. \\
+$=\dfrac{2mMrp}{M^2p^2+M^2q^2-m^2r^2}=\dfrac{2mMrp}{M^2(p^2+q^2)-m^2r^2}$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+Alternatively by moments about the contact point in each position: $Mg$ and $mg$ have equal and opposite moments.
+& \mk{B}{1}\mk{B}{1} & For either approach stated in full (moment form or centre-of-mass form). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The tilt of the base in the unloaded position is $\arctan\frac qp$; this is the $m=0$ case of both formulae, a useful check.
+\item Candidates who place $A$ on the side away from $G$ get $\tan\alpha=\frac{Mq-mr}{Mp}$ and $\tan\beta=\frac{Mq+mr}{Mp}$; the
+final result then has the opposite sign. Award the method marks.
+\end{examnotes}
+\verified{the identity symbolically; the tilts by minimising the height of the combined centre of mass numerically
+(\texttt{verify\_2004\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Two particles on a rough slope}
+\provenance{self}{Written for this project.}
+\qsummary{$P$ is projected up a line of greatest slope of a rough plane inclined at $30^\circ$, from $A$, at $6\,$m\,s$^{-1}$; $Q$ is
+projected in the same way $T$ seconds later. $\mu=\frac1{5\sqrt3}$, both masses $4\,$kg, $g=10$. (i) For $T<1+\sqrt{3/2}$ show
+they collide $(3-\sqrt6)T+1$ seconds after $P$ is projected. (ii) For $T=1+\sqrt{2/3}$ find the energy lost to friction up to the
+collision.}
+
+\begin{marktable}
+\mpart{Accelerations}
+Normal reaction $4g\cos30^\circ=20\sqrt3$; friction $\mu R=\frac{20\sqrt3}{5\sqrt3}=4\,$N.
+& \mk{M}{1}\mk{A}{1} & \\
+Going up: $4a=-(4g\sin30^\circ+4)=-24$, deceleration $6$. Coming down: $4a=20-4=16$, acceleration $4$ (down the slope).
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{(i) Motion}
+$P$ (distance up $\ell$ from $A$): stops at $t=1$, $s=3$; then $s_P=3-2(t-1)^2$, back at $A$ when $t=1+\sqrt{3/2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$Q$, while rising ($T\le t\le T+1$): $s_Q=6(t-T)-3(t-T)^2$.
+& \mk{A}{1}\mk{B}{1} & B1 the range of validity. \\
+They can only meet with $P$ descending and $Q$ ascending (before $P$'s return to $A$, which is why $T<1+\sqrt{3/2}$ is needed).
+& \mk{E}{1} & \\
+$s_P=s_Q$: $3-2(t-1)^2=6(t-T)-3(t-T)^2$. With $t=(3-\sqrt6)T+1$, i.e.\ $t-1=(3-\sqrt6)T$ and $t-T=1-(\sqrt6-2)T$:
+& \mk{M}{1} & \\
+left $=3-2(15-6\sqrt6)T^2$; right $=3-3(\sqrt6-2)^2T^2=3-3(10-4\sqrt6)T^2$; both equal $3-(30-12\sqrt6)T^2$.
+& \mk{A}{1}\mk{E}{1} & AG. Solving the quadratic directly is equally good: the other root is $(3+\sqrt6)T+1$, rejected. \\
+Validity: $t-T=1-(\sqrt6-2)T\in[0,1]$ exactly when $T\le\frac1{\sqrt6-2}=1+\sqrt{\tfrac32}$, and $t\ge1$; so the time is admissible.
+& \mk{B}{1} & \\
+\mpart{(ii) $T=1+\sqrt{2/3}$}
+$t=(3-\sqrt6)(1+\sqrt{2/3})+1=3-\sqrt6+\sqrt6-2+1=2$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $t=2$: $s_P=3-2=1$, so $P$ has travelled $3+2=5\,$m. $Q$: $t-T=1-\sqrt{2/3}$, $s_Q=1$ (still rising), so $Q$ has travelled $1\,$m.
+& \mk{A}{1}\mk{A}{1} & \\
+Work done against friction $=4\times(5+1)=24\,$J ($20\,$J by $P$, $4\,$J by $Q$).
+& \mk{M}{1}\mk{A}{1} & Accept $20\,$J if clearly for $P$ only (the question does not say whose). \\
+Check by energy for $P$: $72-\frac12\cdot4\cdot4^2-4\cdot10\cdot\frac12=72-32-20=20$. \checkmark
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Transcription error:} the database source prints the collision time as ``$(3-\sqrt6)b+1$''; $b$ is not defined
+in the question and must be read as $T$.
+\item The friction force is the same ($4\,$N) whichever way a particle moves, so the energy lost is $4\times$(total distance).
+\end{examnotes}
+\verified{the collision time symbolically and by simulation at $T=1.3$; the $T=1+\sqrt{2/3}$ case and both energy balances
+(\texttt{verify\_2004\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{Two trains}
+\provenance{self}{Written for this project.}
+\qsummary{Train $A$ (mass $m$) has maximum power $Pv^{3/2}$, train $B$ (mass $2m$) $2Pv^{3/2}$; both have resistance $kv$. Starting
+from (almost) rest at full power at $t=0$: (i) show $v_A=\frac{P^2}{k^2}(1-\ee^{-kt/2m})^2$ and write down $v_B$; (ii) find $v_A$, $v_B$
+when $9v_A=4v_B$; (iii) both engines are then switched off; show that afterwards $k^2v_B^2=4P^2v_A$.}
+
+\begin{marktable}
+\mpart{(i)}
+Driving force $=$ power$/v=P v^{1/2}$, so $m\dot v=Pv^{1/2}-kv$.
+& \mk{M}{1}\mk{A}{1} & \\
+Put $v=w^2$: $2mw\dot w=Pw-kw^2$, so $2m\dot w=P-kw$ (for $w>0$).
+& \mk{M}{1}\mk{A}{1} & Separating $\frac{\dd v}{Pv^{1/2}-kv}$ directly is equivalent. \\
+$w=\frac Pk\bigl(1-\ee^{-kt/2m}\bigr)$ (as $w\approx0$ at $t=0$), so $v_A=\dfrac{P^2(1-\ee^{-kt/2m})^2}{k^2}$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+For $B$: $2m\dot v=2Pv^{1/2}-kv$ gives $4m\dot w=2P-kw$, so $v_B=\dfrac{4P^2(1-\ee^{-kt/4m})^2}{k^2}$.
+& \mk{B}{1}\mk{B}{1} & B1 each factor ($4P^2$, $\ee^{-kt/4m}$). \\
+\mpart{(ii)}
+$9v_A=4v_B\iff3\sqrt{v_A}=2\sqrt{v_B}$. Put $E=\ee^{-kt/4m}$, so $\ee^{-kt/2m}=E^2$: $3(1-E^2)=4(1-E)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$E\ne1$ (for $t>0$): $3(1+E)=4$, $E=\frac13$.
+& \mk{A}{1} & \\
+$v_A=\dfrac{P^2}{k^2}\Bigl(1-\dfrac19\Bigr)^2=\dfrac{64P^2}{81k^2}$, \quad $v_B=\dfrac{4P^2}{k^2}\Bigl(\dfrac23\Bigr)^2=\dfrac{16P^2}{9k^2}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{(iii)}
+Engines off: $m\dot v_A=-kv_A$, $2m\dot v_B=-kv_B$, so $v_A=V_A\ee^{-k\tau/m}$, $v_B=V_B\ee^{-k\tau/2m}$ ($\tau$ from switch-off).
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So $v_B^2=V_B^2\ee^{-k\tau/m}=\dfrac{V_B^2}{V_A}v_A$.
+& \mk{M}{1}\mk{A}{1} & Eliminating $\tau$. \\
+$\dfrac{V_B^2}{V_A}=\dfrac{256P^4}{81k^4}\cdot\dfrac{81k^2}{64P^2}=\dfrac{4P^2}{k^2}$, so $k^2v_B^2=4P^2v_A$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The engines ``crawl'' at very low speed for $t\le0$, which justifies $v\approx0$ at $t=0$ while avoiding the singularity of
+$Pv^{3/2}/v$ at $v=0$; candidates need not comment.
+\end{examnotes}
+\verified{both speed formulae against numerical solutions of the equations of motion; the values in (ii); the relation in (iii)
+at three times (\texttt{verify\_2004\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{A truncated density}
+\provenance{self}{Written for this project.}
+\qsummary{Sketch $y=kx\ee^{-ax^2}$ for $x\ge0$. $X$ has density $kx\ee^{-ax^2}$ on $[0,1]$. Show $k=\frac{2a}{1-\ee^{-a}}$; find the
+mode $m$ (cases $a<\frac12$, $a>\frac12$) and the median $h$; show $h>m$ when $a>-\ln(2\ee^{-1/2}-1)$, that this exceeds $\frac12$,
+and that then $\Prob(X>m\mid X<h)=\frac{2\ee^{-1/2}-\ee^{-a}-1}{1-\ee^{-a}}$.}
+
+\begin{marktable}
+\mpart{Sketch}
+$y'=k\ee^{-ax^2}(1-2ax^2)$: from the origin (gradient $k$) up to a maximum at $x=\frac1{\sqrt{2a}}$, then down, $y\to0$ as $x\to\infty$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 through origin; B1 maximum located; B1 shape and asymptote. \\
+\mpart{$k$}
+$\int_0^1kx\ee^{-ax^2}\dd x=\Bigl[-\frac k{2a}\ee^{-ax^2}\Bigr]_0^1=\frac k{2a}(1-\ee^{-a})=1$, so $k=\frac{2a}{1-\ee^{-a}}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Mode}
+If $a\le\frac12$, $\frac1{\sqrt{2a}}\ge1$, so the density increases on $[0,1]$: $m=1$. If $a>\frac12$: $m=\frac1{\sqrt{2a}}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{Median}
+$\Prob(X<h)=\dfrac{1-\ee^{-ah^2}}{1-\ee^{-a}}=\dfrac12\iff\ee^{-ah^2}=\dfrac{1+\ee^{-a}}2$, so $h=\sqrt{-\dfrac1a\ln\dfrac{1+\ee^{-a}}2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{When is $h>m$?}
+If $a\le\frac12$, $m=1>h$. So suppose $a>\frac12$: $h>\frac1{\sqrt{2a}}\iff ah^2>\frac12\iff\frac{1+\ee^{-a}}2<\ee^{-1/2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\iff\ee^{-a}<2\ee^{-1/2}-1\iff a>-\ln(2\ee^{-1/2}-1)$ ($2\ee^{-1/2}-1\approx0.213>0$).
+& \mk{A}{1}\mk{E}{1} & AG. \\
+$-\ln(2\ee^{-1/2}-1)>\frac12\iff2\ee^{-1/2}-1<\ee^{-1/2}\iff\ee^{-1/2}<1$, true. (So the case $a\le\frac12$ is consistent.)
+& \mk{M}{1}\mk{A}{1} & AG. Value $\approx1.546$. \\
+\mpart{Conditional probability}
+$\Prob(X>m\mid X<h)=\dfrac{\Prob(m<X<h)}{\Prob(X<h)}=2\Bigl(\dfrac12-\Prob(X<m)\Bigr)=1-2\,\dfrac{1-\ee^{-1/2}}{1-\ee^{-a}}$,
+using $am^2=\frac12$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$=\dfrac{1-\ee^{-a}-2+2\ee^{-1/2}}{1-\ee^{-a}}=\dfrac{2\ee^{-1/2}-\ee^{-a}-1}{1-\ee^{-a}}$.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item At $a=\frac12$ both cases give $m=1$; either inequality sign for the boundary case is acceptable.
+\end{examnotes}
+\verified{normalisation and the turning point symbolically; the median, the threshold ($\approx1.546$) and the comparison $h>m$ on a
+scan of $a$; the conditional probability at three values of $a$ (\texttt{verify\_2004\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Drawing balls for a reward}
+\provenance{self}{Written for this project.}
+\qsummary{A bag has $b$ balls, $r$ red, the rest white; they are drawn without replacement and the player may stop at any time,
+earning \pounds1 per white ball, but drawing a red ball forfeits everything. After $n$ whites in $n$ draws, find the expected gain
+from the next draw and show it is $0$ when $n=\frac{b-r}{r+1}$. Show the expected reward is maximised by aiming for
+$n=\lfloor\frac{b+1}{r+1}\rfloor$ balls; for $r=1$ find it when $b$ is even ($\frac b4$) and when $b$ is odd.}
+
+\begin{marktable}
+\mpart{Expected gain from the next draw}
+$b-n$ balls remain, $r$ red. White (probability $\frac{b-n-r}{b-n}$): gain \pounds1. Red (probability $\frac r{b-n}$): lose the \pounds$n$ held.
+& \mk{M}{1}\mk{A}{1} & \\
+Expected gain $=\dfrac{(b-n-r)-rn}{b-n}=\dfrac{b-r-n(r+1)}{b-n}$, which is $0$ when $n=\dfrac{b-r}{r+1}$.
+& \mk{A}{1}\mk{A}{1} & AG for the zero. \\
+\mpart{Optimal target}
+The only information available is that all draws so far are white, so a strategy is ``draw until $n$ whites (or a red)''; its expected
+reward is $R(n)=n\,\Prob(\text{first $n$ all white})$.
+& \mk{M}{1}\mk{E}{1} & \\
+$R(n+1)-R(n)=\Prob(\text{first $n$ white})\times(\text{expected gain of draw $n+1$})$, which has the sign of $b-r-n(r+1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $R$ increases while $n<\frac{b-r}{r+1}=\frac{b+1}{r+1}-1$ and decreases after: it is maximised at the least integer
+$n\ge\frac{b+1}{r+1}-1$.
+& \mk{A}{1}\mk{E}{1} & \\
+If $\frac{b+1}{r+1}\notin\mathbb Z$ that integer is $\lfloor\frac{b+1}{r+1}\rfloor$; if $\frac{b+1}{r+1}\in\mathbb Z$, $R(n)=R(n+1)$ at
+$n=\frac{b+1}{r+1}-1$, so $\frac{b+1}{r+1}$ is also optimal. Either way $n=\lfloor\frac{b+1}{r+1}\rfloor$ works.
+& \mk{B}{1}\mk{E}{1} & B1 the tie case. \\
+\mpart{$r=1$}
+With one red ball, $\Prob(\text{first $n$ white})=\frac{b-n}b$, so $R(n)=\frac{n(b-n)}b$.
+& \mk{M}{1}\mk{A}{1} & \\
+$b$ even: $n=\lfloor\frac{b+1}2\rfloor=\frac b2$, $R=\frac{(b/2)^2}b=\frac b4$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+$b$ odd: $n=\frac{b+1}2$, $R=\dfrac{\frac{b+1}2\cdot\frac{b-1}2}b=\dfrac{b^2-1}{4b}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 $n$; A1 value. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item For $b$ odd, $n=\frac{b-1}2$ gives the same value, consistent with the tie case ($\frac{b+1}2\in\mathbb Z$).
+\item $R(n)=n\binom{b-r}n\big/\binom bn$ in general.
+\end{examnotes}
+\verified{the optimal $n$ by exhaustive comparison for all $1\le r<b<30$ in exact arithmetic; the gain formula; both $r=1$ values;
+a simulation for $b=9$, $r=2$ (\texttt{verify\_2004\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Sixpences in puddings}
+\provenance{self}{Written for this project.}
+\qsummary{Explain the inclusion--exclusion formula for $\Prob(A\cup B\cup C)$. A cook stirs $r$ sixpences into a mixture and divides
+it into three equal puddings. Find the probability that every pudding contains at least one sixpence; show that $r\ge6$ is needed
+for the probability that some pudding has none to be below $\frac13$; given $r=6$ and that every pudding has one, find the probability
+that each has exactly two.}
+
+\begin{marktable}
+\mpart{Inclusion--exclusion}
+Adding $\Prob(A)+\Prob(B)+\Prob(C)$ counts outcomes in exactly two of the events twice and those in all three three times.
+& \mk{M}{1}\mk{B}{1} & B1 Venn diagram or region counting. \\
+Subtracting the three pairwise intersections counts each ``exactly two'' outcome once, but removes each triple outcome three times
+(counted $3-3=0$); adding $\Prob(A\cap B\cap C)$ restores it.
+& \mk{E}{1}\mk{E}{1} & \\
+\mpart{Every pudding has a sixpence}
+Model: each sixpence independently in each pudding with probability $\frac13$. Let $E_i$: pudding $i$ has none.
+& \mk{B}{1} & Model stated. \\
+$\Prob(E_i)=(\frac23)^r$, $\Prob(E_i\cap E_j)=(\frac13)^r$, $\Prob(E_1\cap E_2\cap E_3)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(\text{some empty})=3(\frac23)^r-3(\frac13)^r$; $\Prob(\text{all have one})=1-3(\frac23)^r+3(\frac13)^r$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{At least six}
+$\Prob(\text{some empty})=\dfrac{3(2^r-1)}{3^r}<\dfrac13\iff2^r-1<3^{r-2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$r=5$: $31>27$ (probability $\frac{31}{81}>\frac13$); and for $r\le4$, $2^r-1\ge3^{r-2}$ too ($15>9$, $7>3$, $3>1$, $1>\frac13$).
+& \mk{A}{1}\mk{A}{1} & Each $r\le5$ must be dealt with. \\
+$r=6$: $63<81$; and if $2^r-1<3^{r-2}$ then $2^{r+1}-1=2(2^r-1)+1<2\cdot3^{r-2}+1\le3^{r-1}$. So it holds exactly when $r\ge6$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{Conditional probability}
+$\Prob(2,2,2)=\dfrac{6!}{2!\,2!\,2!}\Bigl(\dfrac13\Bigr)^6=\dfrac{90}{729}$.
+& \mk{M}{1}\mk{A}{1} & Multinomial. \\
+$\Prob(\text{all have one})=1-\frac{192}{729}+\frac3{729}=\frac{540}{729}$.
+& \mk{A}{1} & \\
+$\Prob(2,2,2\mid\text{all have one})=\dfrac{90}{540}=\dfrac16$.
+& \mk{M}{1}\mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question does not state the independence model; ``stirs thoroughly'' and ``equal portions'' justify it. Candidates who
+state it get B1.
+\item Treating the sixpences as indistinguishable and the ``stars and bars'' outcomes as equally likely (giving $\frac1{10}$) is a
+standard error.
+\end{examnotes}
+\verified{the formula by enumeration for $r\le8$; the condition $r\ge6$ for $r\le40$; the $\frac16$ by enumeration of all $3^6$
+placements (\texttt{verify\_2004\_S2.py}, Q14).}
+
+\end{document}
