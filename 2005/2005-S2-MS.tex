@@ -1,0 +1,736 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2005}{II}{https://step.maths.org/sites/default/files/stepdbquestions/05/05-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/05/05-S2.tex}
+\newcommand{\HA}{OCR, \emph{STEP Mathematics (9465, 9470, 9475) Hints and Answers}, June 2005}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2005}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provadapted!4,colframe=provadapted!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/05/05-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official \emph{mark scheme} for 2005 has been published, and no Freedom of Information release of one was
+found. Cambridge (OCR) did publish \emph{Hints and Answers} for the 2005 papers, together with the examiners' \emph{Report on the
+Components} (one 64-page booklet; Paper II on pp.~15--21 and 42--52). The copy used is a scanned image
+(\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2005\%20Hints\%20and\%20Answers.pdf}); it was read by
+OCR and checked against the page images where the OCR was unclear. Every question below is therefore labelled
+\textbf{adapted}: the method and final answers agree with that booklet, while the full working, the mark allocation and the marker
+guidance were written for this project, partly using the examiners' report. None of the fourteen questions is solved in
+S.~Siklos, \emph{Advanced Problems in Mathematics}. Every final answer and key intermediate result was also checked by computer
+algebra, exact arithmetic, exhaustive search, simulation or numerical integration (\texttt{2005/verify/verify\_2005\_S2.py},
+83 checks, all pass).
+
+\textbf{Marking.} Each question is marked out of 20. The booklet gives no marks; the allocations follow the style of recent official
+STEP mark schemes and are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and notes on the questions}
+The questions were read from the database's \LaTeX{} source (\texttt{05-S2.tex}) through a web-reading tool: every formula verbatim,
+the instructions closely paraphrased, and the key sentences of Q1, Q7, Q9, Q10, Q11, Q12 and Q13 verbatim. The paper has fourteen
+questions (eight pure, three mechanics, three probability). The Hints and Answers confirm the reading of every question.
+Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q5.} The deduction $R\le\frac1{\pi(\pi-1)}$ is true but \emph{not attained}: the quadratic peaks at
+$q=\frac{\pi}{\pi-1}\approx1.467$, while a right-angled triangle has $1<q\le\sqrt2\approx1.414$. The true maximum is at the isosceles
+triangle, $R=2\sqrt2-3+\frac1\pi\approx0.1467$ (bound $0.1486$). Neither the question nor the booklet says so; candidates are not
+required to notice it.
+\item \textbf{Q9.} The examiners' report summary line says the least force in (a) acts ``parallel to the slope''; its own working
+and the Hints and Answers give the direction at $\frac\pi3$ to the horizontal (i.e.\ at $\frac\pi6$ to the slope). The latter is correct
+(verified); the summary line is a slip. In (b) the least force is horizontal.
+\item \textbf{Q11.} The Hints and Answers call the downward acceleration ``$g/10$''; it is $g/5$ (the $g/10$ is $\frac12\cdot\frac g5$
+in $s=\frac12at^2$). The final ratio is unaffected.
+\item \textbf{Q12.} The model is that the twin online is chosen afresh for each e-mail (the examiners' report counts ``the same twin
+answered both'' as an error). The printed results happen to hold under either reading (verified).
+\item \textbf{Q14.} The paper gives $\Phi(\frac23+\frac23\surd7)=0.9921$; the true value is $0.99246$. The intended answer, $0.8307$, uses the
+printed value; $0.8308$ from the true value is equally acceptable.
+\item Q2(c): $146411=41\times3571$ is not prime, so $p=11$, $m=5$ is the only solution (checked exhaustively).
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Stationary points of $\mathrm P(x)\ee^{-x^2}$ & $x=0,\pm1$; $\mathrm P(x)=-\frac12x^4+\bigl(\frac{a^2+b^2}2-1\bigr)x^2+\frac{a^2+b^2-a^2b^2}2-1$
+(or any non-zero multiple).\\
+2 & A product over prime factors & $\f(12)=4$, $\f(180)=48$; (i) false, (ii) true, (iii) false; $p=11$, $m=5$.\\
+3 & An integral inequality for $\pi$ & $y'=x\sin x$; $\int y=2-\frac\pi2$, $\int y^2=\frac{\pi^3}{48}-\frac\pi8$; $y^2\le y$ gives $\pi^3+18\pi<96$.\\
+4 & Sums of arctangents & e.g.\ $p=7$, $q=1$, $r=50$, $s=5$, $t=13$, $u=25$, $v=130$.\\
+5 & Incircle and circumcircle & $2r=b+c-a$; $\pi R=\frac1{\pi-1}-(\pi-1)\bigl(q-\frac\pi{\pi-1}\bigr)^2\le\frac1{\pi-1}$.\\
+6 & Binomial series sums & $\sum n2^{-n}=2$, $\sum n^22^{-n}=6$; $\sqrt{3/2}$ and $\frac14\sqrt{3/2}$.\\
+7 & Two particles on circles & $P$: circle radius 1 in $z=0$; $Q$: circle radius 3 in $\sqrt3x-z=0$; total time $\frac{3\pi}2$.\\
+8 & A separable differential equation & $y\approx3-\frac9x$; $z=\pm\sqrt y$, asymptotes $z=\pm\sqrt3$.\\
+9 & Two particles on a rough slope & (a) $\frac{11\sqrt3}8mg$ at $\frac\pi3$ to the horizontal; (b) $\frac{\sqrt3}8mg$, horizontal.\\
+10 & Missile and anti-missile & $T=1$ (collision at $t=1.5$\,s, height $78.75$\,m).\\
+11 & Connected particles, string breaks & time to top $\frac{2m_2T}{m_1+m_2}$; $m_1:m_2=3:5$.\\
+12 & Twins answering e-mails & $\Prob(H\mid\text{yes})=ap+bq$; (ii) $\frac12$; (iii) $\frac12$.\\
+13 & Misprints and the binomial & $q\approx\frac12\lambda^2$; $n\approx2/\lambda$; $1-n(\lambda^2/2)^{n-1}$.\\
+14 & A normal--uniform mixture & $k=\frac1{1+\lambda}$, $\mu=\frac{\lambda^2}{2(1+\lambda)}$; $\lambda=2$: $\Prob(0<X<\mu+2\sigma)=0.8307$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Stationary points of $\mathrm P(x)\ee^{-x^2}$}
+\provenance{adapted}{\HA, Paper II Q1 (p.~16), and the examiners' report: method (the equation $\mathrm P'-2x\mathrm P=x(x^2-a^2)(x^2-b^2)$
+and the even quartic trial) and answer. Working and marks written for this project.}
+\qsummary{Find where $\frac{\dd}{\dd x}\bigl(x^2\ee^{-x^2}\bigr)=0$. For distinct positive $a$, $b$, find a polynomial $\mathrm P$ such
+that $\frac{\dd}{\dd x}\bigl(\mathrm P(x)\ee^{-x^2}\bigr)$ vanishes at $x=0,\pm a,\pm b$ and nowhere else.}
+
+\begin{marktable}
+\mpart{First part}
+$\frac{\dd}{\dd x}\bigl(x^2\ee^{-x^2}\bigr)=(2x-2x^3)\ee^{-x^2}=2x(1-x)(1+x)\ee^{-x^2}$.
+& \mk{M}{1}\mk{A}{1} & M1 product and chain rules. \\
+$\ee^{-x^2}\ne0$, so the derivative is zero exactly at $x=0,\ 1,\ -1$.
+& \mk{A}{1}\mk{A}{1} & All three, with $\ee^{-x^2}\ne0$ noted. \\
+\mpart{Setting up}
+$\frac{\dd}{\dd x}\bigl(\mathrm P\ee^{-x^2}\bigr)=\bigl(\mathrm P'(x)-2x\mathrm P(x)\bigr)\ee^{-x^2}$, so we need the polynomial
+$\mathrm P'-2x\mathrm P$ to vanish at $0,\pm a,\pm b$ only. Take $\mathrm P'(x)-2x\mathrm P(x)=\kappa\,x(x^2-a^2)(x^2-b^2)$, $\kappa\ne0$.
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & B1 recognising a degree-5 right-hand side with exactly these roots is enough. \\
+If $\deg\mathrm P=n$ the left side has degree $n+1$, so $n=4$; the right side is odd, so try $\mathrm P$ even:
+$\mathrm P(x)=\alpha x^4+\beta x^2+\gamma$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & M1 degree argument; A1 even trial (a general quartic also works, with more algebra). \\
+\mpart{Solving}
+$\mathrm P'-2x\mathrm P=-2\alpha x^5+(4\alpha-2\beta)x^3+(2\beta-2\gamma)x$.
+& \mk{M}{1}\mk{A}{1} & \\
+Compare with $\kappa\bigl(x^5-(a^2+b^2)x^3+a^2b^2x\bigr)$, taking $\kappa=1$: $\alpha=-\frac12$, \quad
+$4\alpha-2\beta=-(a^2+b^2)\Rightarrow\beta=\frac{a^2+b^2}2-1$,
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 equating coefficients; A1 $\alpha$; A1 $\beta$. \\
+\quad $2\beta-2\gamma=a^2b^2\Rightarrow\gamma=\frac{a^2+b^2-a^2b^2}2-1$. So
+$\mathrm P(x)=-\frac12x^4+\Bigl(\frac{a^2+b^2}2-1\Bigr)x^2+\frac{a^2+b^2-a^2b^2}2-1.$
+& \mk{A}{1}\mk{A}{1}\mk{B}{1} & A1 $\gamma$; A1 $\mathrm P$ in full. Any non-zero multiple, e.g.\ $x^4+(2-a^2-b^2)x^2+a^2b^2-a^2-b^2+2$. \\
+\mpart{Checking}
+Then $\bigl(\mathrm P\ee^{-x^2}\bigr)'=x(x^2-a^2)(x^2-b^2)\ee^{-x^2}$, which is zero at $0,\pm a,\pm b$ (five distinct values since $a\ne b$,
+$a,b>0$) and nowhere else.
+& \mk{E}{1}\mk{E}{1} & E1 the derivative recomputed (or the construction made reversible); E1 ``no other values'' justified. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The booklet also accepts integrating $x(x^2-a^2)(x^2-b^2)\ee^{-x^2}$ (with $\int x\ee^{-x^2}=-\frac12\ee^{-x^2}$ and parts),
+giving $\mathrm P\ee^{-x^2}$ up to a constant; a non-zero constant of integration would add $C\ee^{x^2}$ to $\mathrm P$, which is not a
+polynomial, so it must be zero (credit this observation).
+\item The report: a common error was taking $\mathrm P(x)=x(x^2-a^2)(x^2-b^2)$ itself (M0), or writing $(x^2-a)(x^2-b)$.
+\item $\mathrm P$ is unique only up to a non-zero factor; one valid $\mathrm P$ earns full marks.
+\end{examnotes}
+\verified{the first derivative; $(\mathrm P\ee^{-x^2})'=x(x^2-a^2)(x^2-b^2)\ee^{-x^2}$ symbolically; that the scheme's and the booklet's
+forms differ by the factor $-2$; real roots for three $(a,b)$ pairs (\texttt{verify\_2005\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{A product over prime factors}
+\provenance{adapted}{\HA, Paper II Q2 (p.~16): method and answers, including the counterexamples $\f(3)\f(9)\ne\f(27)$ and
+$\f(5)\f(6)=\f(30)$. Working and marks written for this project.}
+\qsummary{With $\f(N)=N\prod(1-\frac1{p_i})$ over the distinct primes dividing $N$: evaluate $\f(12)$, $\f(180)$; show $\f(N)$ is
+always an integer; prove or disprove (i) $\f(m)\f(n)=\f(mn)$, (ii) $\f(p)\f(q)=\f(pq)$ for distinct primes, (iii) $\f(p)\f(q)=\f(pq)$
+\emph{only} when $p,q$ are distinct primes; find $m$ and a prime $p$ with $\f(p^m)=146410$.}
+
+\begin{marktable}
+\mpart{(a)}
+$12=2^2\cdot3$: $\f(12)=12\cdot\frac12\cdot\frac23=4$. \quad $180=2^2\cdot3^2\cdot5$: $\f(180)=180\cdot\frac12\cdot\frac23\cdot\frac45=48$.
+& \mk{B}{1}\mk{B}{1} & \\
+Write $N=p_1^{\alpha_1}\cdots p_k^{\alpha_k}$ ($\alpha_i\ge1$). Then
+$\f(N)=\prod p_i^{\alpha_i}\bigl(1-\frac1{p_i}\bigr)=\prod p_i^{\alpha_i-1}(p_i-1)$,
+& \mk{M}{1}\mk{A}{1} & \\
+a product of integers (each $\alpha_i-1\ge0$), so $\f(N)$ is an integer. ($\f(1)=1$, the empty product.)
+& \mk{E}{1}\mk{E}{1} & E1 needs $\alpha_i-1\ge0$ stated. \\
+\mpart{(b)(i)}
+False: $\f(2)\f(2)=1\cdot1=1$ but $\f(4)=2$ (or $\f(3)\f(9)=12\ne\f(27)=18$).
+& \mk{B}{1}\mk{B}{1} & B1 a valid counterexample; B1 the conclusion ``false'' stated. \\
+\mpart{(b)(ii)}
+True: $\f(p)=p-1$, $\f(q)=q-1$, and $pq$ has exactly the prime factors $p,q$, so
+$\f(pq)=pq\bigl(1-\frac1p\bigr)\bigl(1-\frac1q\bigr)=(p-1)(q-1)=\f(p)\f(q)$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 uses $p\ne q$ (for $p=q$, $\f(p^2)=p(p-1)$). \\
+\mpart{(b)(iii)}
+False: $\f(4)\f(3)=2\cdot2=4=\f(12)$, yet $4$ is not prime (or $\f(5)\f(6)=8=\f(30)$).
+& \mk{B}{1}\mk{B}{1}\mk{E}{1} & B1 example; B1 conclusion. In fact the identity holds whenever $\gcd(p,q)=1$. \\
+\mpart{(c)}
+$\f(p^m)=p^{m-1}(p-1)=146410=2\cdot5\cdot11^4$.
+& \mk{M}{1}\mk{A}{1} & M1 the formula for a prime power; A1 factorising 146410. \\
+If $m\ge2$, $p$ divides $146410$, so $p\in\{2,5,11\}$; only $p=11$ works: $11^{m-1}\cdot10=11^4\cdot10$ gives $m=5$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 $p=11$, $m=5$ (not $m=4$: the report's most common error). \\
+If $m=1$ we would need $146411$ prime; it is $41\times3571$, so this gives nothing.
+& \mk{B}{1} & Not required by the booklet; B1 may instead be given for checking $\f(11^5)=146410$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report stresses that in (b) each conclusion (true / false) must be stated explicitly; withhold the conclusion B mark otherwise.
+\item Logical errors such as treating ``$P\Rightarrow Q$'' as ``$Q\Rightarrow P$'' in (iii) earn no credit for the conclusion.
+\item $\f$ is Euler's totient function; candidates who know this may quote multiplicativity for coprime arguments, but (a) still needs
+the prime-power argument.
+\end{examnotes}
+\verified{$\f$ equals Euler's $\varphi$ and is an integer for $N\le3000$; the counterexamples; (ii) for all distinct primes below 200;
+exhaustive search showing $p=11$, $m=5$ is the only solution and $146411=41\cdot3571$ (\texttt{verify\_2005\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{An integral inequality for $\pi$}
+\provenance{adapted}{\HA, Paper II Q3 (pp.~16--17): method and results; the examiners' report on the sketch. Working and marks
+written for this project.}
+\qsummary{Sketch $y=\sin x-x\cos x$ on $[0,\frac\pi2]$ and show $0\le y\le1$; show $\int_0^{\pi/2}y\,\dd x=2-\frac\pi2$ and
+$\int_0^{\pi/2}y^2\,\dd x=\frac{\pi^3}{48}-\frac\pi8$; deduce $\pi^3+18\pi<96$.}
+
+\begin{marktable}
+\mpart{Sketch and bounds}
+$y'=\cos x-\cos x+x\sin x=x\sin x$: zero at $x=0$, positive on $(0,\frac\pi2]$; so $y$ is increasing.
+& \mk{M}{1}\mk{A}{1} & \\
+$y(0)=0$, $y(\frac\pi2)=1$, hence $0\le y\le1$ on the interval.
+& \mk{E}{1} & AG. \\
+$y''=\sin x+x\cos x>0$ on $(0,\frac\pi2)$, $y''(0)=0$: concave up, $y\approx\frac{x^3}3$ near $0$, gradient $\frac\pi2$ at $(\frac\pi2,1)$.
+\par\smallskip
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=5.6cm,height=4.2cm,axis lines=left,xmin=0,xmax=1.75,ymin=0,ymax=1.15,xtick={1.5708},xticklabels={$\frac\pi2$},
+  ytick={1},tick label style={font=\footnotesize},label style={font=\footnotesize},xlabel={$x$},ylabel={$y$}]
+\addplot[provadapted,thick,domain=0:1.5708,samples=120]{sin(deg(x))-x*cos(deg(x))};
+\addplot[black!40,dashed] coordinates {(0,1) (1.5708,1) (1.5708,0)};
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 zero gradient at the origin; B1 increasing, ending at $(\frac\pi2,1)$ with non-zero gradient (both were common
+errors). \\
+\mpart{$\int y$}
+$\int_0^{\pi/2}\sin x\,\dd x=1$; by parts $\int_0^{\pi/2}x\cos x\,\dd x=\bigl[x\sin x\bigr]_0^{\pi/2}-\int_0^{\pi/2}\sin x\,\dd x=\frac\pi2-1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So $\int_0^{\pi/2}y\,\dd x=1-\bigl(\frac\pi2-1\bigr)=2-\frac\pi2$.
+& \mk{A}{1} & AG. \\
+\mpart{$\int y^2$}
+$y^2=\sin^2x-x\sin2x+x^2\cos^2x$; $\int_0^{\pi/2}\sin^2x\,\dd x=\frac\pi4$.
+& \mk{M}{1}\mk{A}{1} & M1 expanding with $2\sin x\cos x=\sin2x$. \\
+$\int_0^{\pi/2}x\sin2x\,\dd x=\bigl[-\tfrac12x\cos2x\bigr]_0^{\pi/2}+\tfrac12\int_0^{\pi/2}\cos2x\,\dd x=\frac\pi4$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\int_0^{\pi/2}x^2\cos^2x\,\dd x=\frac12\int_0^{\pi/2}x^2\,\dd x+\frac12\int_0^{\pi/2}x^2\cos2x\,\dd x=\frac{\pi^3}{48}+\frac12\Bigl(\bigl[\tfrac12x^2\sin2x\bigr]-\int_0^{\pi/2}x\sin2x\,\dd x\Bigr)=\frac{\pi^3}{48}-\frac\pi8$.
+& \mk{M}{1}\mk{A}{1} & M1 double angle and parts twice (or reuse of the previous integral). \\
+Total: $\frac\pi4-\frac\pi4+\frac{\pi^3}{48}-\frac\pi8=\frac{\pi^3}{48}-\frac\pi8$.
+& \mk{A}{1} & AG. \\
+\mpart{Deduction}
+Since $0\le y\le1$, $y^2\le y$, with strict inequality on $(0,\frac\pi2)$, so $\int y^2<\int y$:
+& \mk{M}{1}\mk{E}{1} & E1 for the reason $y^2\le y$ (needs $0\le y\le1$). \\
+$\frac{\pi^3}{48}-\frac\pi8<2-\frac\pi2\iff\pi^3-6\pi<96-24\pi\iff\pi^3+18\pi<96$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Strictness: $y^2<y$ wherever $0<y<1$, i.e.\ on $(0,\frac\pi2)$, so the integrals differ; ``$\le$'' alone gives $\le96$ and loses
+the E mark only if the candidate claims strict inequality without comment.
+\item The report notes that most candidates made at least one slip in $\int y^2$; an error in that part does not affect the
+deduction marks if the method is right.
+\item Numerically $\pi^3+18\pi\approx87.5$.
+\end{examnotes}
+\verified{$y'$, $y''$, end values; $0\le y\le1$, monotone and convex on a fine grid; both integrals and the three pieces exactly; the
+equivalence of the final inequalities (\texttt{verify\_2005\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Sums of arctangents}
+\provenance{adapted}{\HA, Paper II Q4 (p.~17): method and the values $q=1$, $r=50$, $s=5$, $t=13$, $u=25$, $v=130$. Working and marks
+written for this project.}
+\qsummary{If $a,b,c>0$ and $bc=a^2+1$, prove $\arctan\frac1{a+b}+\arctan\frac1{a+c}=\arctan\frac1a$. With
+$qr=p^2+1$, $st=(p+q)^2+1$, $uv=(p+r)^2+1$ (all positive), prove the four-term sum
+$\sum\arctan\frac1{p+\dots}=\arctan\frac1p$; hence show $\arctan\frac1{13}+\arctan\frac1{21}+\arctan\frac1{82}+\arctan\frac1{187}=\arctan\frac17$.}
+
+\begin{marktable}
+\mpart{First identity}
+Let $\alpha=\arctan\frac1{a+b}$, $\beta=\arctan\frac1{a+c}$, both in $(0,\frac\pi2)$.
+$\tan(\alpha+\beta)=\dfrac{\frac1{a+b}+\frac1{a+c}}{1-\frac1{(a+b)(a+c)}}=\dfrac{2a+b+c}{(a+b)(a+c)-1}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$(a+b)(a+c)-1=a^2+a(b+c)+bc-1=2a^2+a(b+c)=a(2a+b+c)$, using $bc=a^2+1$; so $\tan(\alpha+\beta)=\frac1a$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\alpha+\beta\in(0,\pi)$ and its tangent is positive, so $\alpha+\beta\in(0,\frac\pi2)$ and $\alpha+\beta=\arctan\frac1a$.
+& \mk{E}{1} & E1 for the range argument (needed because $\tan$ is not one-one). \\
+\mpart{Four-term identity}
+Apply the first result with $(a,b,c)=(p+q,s,t)$ (valid as $st=(p+q)^2+1$):
+$\arctan\frac1{p+q+s}+\arctan\frac1{p+q+t}=\arctan\frac1{p+q}$;
+& \mk{M}{1}\mk{A}{1} & \\
+and with $(p+r,u,v)$: $\arctan\frac1{p+r+u}+\arctan\frac1{p+r+v}=\arctan\frac1{p+r}$.
+& \mk{A}{1} & \\
+Finally with $(p,q,r)$ ($qr=p^2+1$): $\arctan\frac1{p+q}+\arctan\frac1{p+r}=\arctan\frac1p$. Adding gives the result.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{Numerical case}
+Take $p=7$, so $qr=50$. Need $\{p+q+s,p+q+t\}=\{13,21\}$: with $q+s=6$, $q+t=14$, $st=(7+q)^2+1$ gives
+$(6-q)(14-q)=(7+q)^2+1$, so $84-20q=50+14q$, $q=1$; then $s=5$, $t=13$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 a systematic search or equations; A1 $q$; A1 $s,t$. \\
+Then $r=50$, and $p+r+u=82$, $p+r+v=187$ give $u=25$, $v=130$.
+& \mk{A}{1}\mk{A}{1} & \\
+Check every condition: $qr=50=7^2+1$; $st=65=8^2+1$; $uv=3250=57^2+1$; all positive.
+& \mk{E}{1}\mk{E}{1} & E1 conditions checked; E1 conclusion. The booklet stresses the check: an unchecked choice cannot get full marks. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Candidates who verify the numerical identity directly (e.g.\ by repeated $\tan$-addition) without using the identity get at most
+the two E marks for that part (``hence'').
+\item The report: most candidates did not see how the second part follows from the first and started again; full marks are still
+available for a correct independent proof.
+\end{examnotes}
+\verified{the first identity symbolically and numerically; the values satisfy all three conditions and give 13, 21, 82, 187; the final
+identity to 28 digits and by Gaussian integers (\texttt{verify\_2005\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Incircle and circumcircle of a right-angled triangle}
+\provenance{adapted}{\HA, Paper II Q5 (pp.~17--18): method (tangent lengths, $r=\frac a2(q-1)$, $bc=\frac{a^2}2(q^2-1)$, completing the
+square). The remark on attainment is added here. Working and marks written for this project.}
+\qsummary{Triangle $ABC$ has a right angle at $A$, incircle $S_1$ (radius $r$) and circumcircle $S_2$. Show $2r=b+c-a$. If $R$ is
+the ratio of the area inside the triangle but outside $S_1$ to the area of $S_2$, show
+$\pi R=-(\pi-1)q^2+2\pi q-(\pi+1)$ with $q=\frac{b+c}a$; deduce $R\le\frac1{\pi(\pi-1)}$.}
+
+\begin{marktable}
+\mpart{$2r=b+c-a$}
+Let $S_1$ touch $BC,CA,AB$ at $P,Q,R'$. With centre $I$, $AQIR'$ is a square (right angle at $A$), so $AQ=AR'=r$.
+& \mk{M}{1}\mk{A}{1} & Diagram with tangent points expected. \\
+Tangents from a point are equal: $BP=BR'=c-r$, $CP=CQ=b-r$; and $BP+CP=a$, so $b+c-2r=a$.
+& \mk{M}{1}\mk{A}{1} & AG. (Or: area $=\frac12r(a+b+c)=\frac12bc$ and $a^2=b^2+c^2$.) \\
+\mpart{$\pi R$}
+$BC$ is a diameter of $S_2$ (angle in a semicircle), so $S_2$ has radius $\frac a2$ and area $\frac{\pi a^2}4$.
+& \mk{B}{1}\mk{B}{1} & \\
+$R=\dfrac{\frac12bc-\pi r^2}{\frac14\pi a^2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$r=\frac a2(q-1)$, and $(b+c)^2=b^2+c^2+2bc=a^2+2bc$ gives $bc=\frac{a^2}2(q^2-1)$.
+& \mk{A}{1}\mk{M}{1}\mk{A}{1} & \\
+So $\pi R=\dfrac{a^2(q^2-1)-\pi a^2(q-1)^2}{a^2}=q^2-1-\pi(q^2-2q+1)=-(\pi-1)q^2+2\pi q-(\pi+1)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{Deduction}
+Completing the square: $\pi R=\dfrac1{\pi-1}-(\pi-1)\Bigl(q-\dfrac\pi{\pi-1}\Bigr)^2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 method; A1 vertex; A1 maximum value $\frac1{\pi-1}$. \\
+Since $\pi-1>0$ the square term is $\le0$, so $\pi R\le\frac1{\pi-1}$, i.e.\ $R\le\frac1{\pi(\pi-1)}$.
+& \mk{E}{1}\mk{A}{1} & AG. E1 the reason it is a maximum (calculus needs the second derivative; the booklet and report both require it). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Not attained.} For a right-angled triangle $q=\frac{b+c}a=\sin B+\cos B\in(1,\sqrt2\,]$, but the vertex is at
+$q=\frac\pi{\pi-1}\approx1.467>\sqrt2$. So the bound is strict; the actual maximum is at $q=\sqrt2$ (isosceles), where
+$R=2\sqrt2-3+\frac1\pi\approx0.1467$, against $\frac1{\pi(\pi-1)}\approx0.1486$. Not required; a candidate who notices it deserves
+credit in place of any lost mark.
+\item Candidates who keep $R$ in terms of $a,b,c$ and cannot convert to $q$ can earn the first 6 or 7 marks.
+\end{examnotes}
+\verified{$2r=b+c-a$ and the formula for $\pi R$ on 200 random right-angled triangles; the completed square; the bound and the true
+maximum at $q=\sqrt2$ (\texttt{verify\_2005\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Binomial series sums}
+\provenance{adapted}{\HA, Paper II Q6 (p.~18): method and answers $2$, $6$, $\sqrt{3/2}$, $\frac14\sqrt{3/2}$. Working and marks written for
+this project.}
+\qsummary{(i) Write down the general terms of the expansions of $(1-x)^{-1},(1-x)^{-2},(1-x)^{-3}$ and use them to evaluate
+$\sum_1^\infty n2^{-n}$ and $\sum_1^\infty n^22^{-n}$. (ii) Show the general term of $(1-x)^{-1/2}$ is $\frac{(2n)!}{(n!)^2}\frac{x^n}{2^{2n}}$ and
+evaluate $\sum_0^\infty\frac{(2n)!}{(n!)^22^{2n}3^n}$ and $\sum_1^\infty\frac{n(2n)!}{(n!)^22^{2n}3^n}$.}
+
+\begin{marktable}
+\mpart{(i)}
+General terms: $x^n$, \ $(n+1)x^n$, \ $\frac12(n+1)(n+2)x^n$ ($n\ge0$).
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & \\
+$\sum_{n\ge1}nx^n=\sum(n+1)x^n-\sum x^n=\frac1{(1-x)^2}-\frac1{1-x}=\frac x{(1-x)^2}$; at $x=\frac12$: $\sum n2^{-n}=2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$n^2=2\cdot\frac12(n+1)(n+2)-3(n+1)+1$, so $\sum n^2x^n=\frac2{(1-x)^3}-\frac3{(1-x)^2}+\frac1{1-x}$; at $x=\frac12$: $16-12+2=6$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Any correct combination (e.g.\ $\sum n(n+1)2^{-n}=8$, minus 2). \\
+\mpart{(ii)}
+Coefficient of $x^n$ in $(1-x)^{-1/2}$: $\dfrac{\frac12\cdot\frac32\cdots\frac{2n-1}2}{n!}=\dfrac{1\cdot3\cdots(2n-1)}{2^nn!}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$1\cdot3\cdots(2n-1)=\dfrac{(2n)!}{2\cdot4\cdots2n}=\dfrac{(2n)!}{2^nn!}$, giving $\dfrac{(2n)!}{(n!)^2\,2^{2n}}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+Put $x=\frac13$: $\sum_{n\ge0}\frac{(2n)!}{(n!)^22^{2n}3^n}=\bigl(\frac23\bigr)^{-1/2}=\sqrt{\tfrac32}\ \bigl(=\tfrac{\sqrt6}2\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Differentiate: $\sum_{n\ge1}n\frac{(2n)!}{(n!)^22^{2n}}x^{n-1}=\frac12(1-x)^{-3/2}$; multiply by $x$ and put $x=\frac13$:
+& \mk{M}{1}\mk{M}{1} & M1 differentiating; M1 multiplying by $x$ (or equivalent). \\
+$\frac13\cdot\frac12\bigl(\frac23\bigr)^{-3/2}=\frac16\cdot\frac{3\sqrt3}{2\sqrt2}=\frac14\sqrt{\tfrac32}\ \bigl(=\tfrac{\sqrt6}8\bigr)$.
+& \mk{A}{1}\mk{A}{1} & A1 unsimplified; A1 simplified. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Validity: $x=\frac12$ and $x=\frac13$ lie inside $|x|<1$; differentiation term by term inside the radius of convergence may be
+assumed.
+\item The report: the second sum in (ii) was the hardest step; the idea (differentiate, then $x=\frac13$) earns both M marks even if the
+arithmetic fails.
+\end{examnotes}
+\verified{the three series' coefficients; both sums in (i) exactly; the general term of $(1-x)^{-1/2}$ for $n\le12$; both sums in (ii) to
+25 digits (\texttt{verify\_2005\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Two particles moving on circles}
+\provenance{adapted}{\HA, Paper II Q7 (p.~18) and the examiners' report: the description of both circles, the formula for $\cos\theta$ and
+the intervals. Working and marks written for this project.}
+\qsummary{$P$ is at $\cos t\,\vect i+\sin t\,\vect j$ and $Q$ at $\cos(t+\frac\pi4)\bigl[\frac32\vect i+\frac{3\sqrt3}2\vect k\bigr]+3\sin(t+\frac\pi4)\vect j$,
+$0\le t\le2\pi$. (i) Describe the motion of $P$ and $Q$. (ii) For $\theta=\angle POQ\in[0,\pi]$, show
+$\cos\theta=\frac{3\sqrt2}8-\frac14\cos(2t+\frac\pi4)$, and show that $\theta\ge\frac\pi4$ for a total time $\frac{3\pi}2$.}
+
+\begin{marktable}
+\mpart{(i)}
+$P$: $z=0$ and $x^2+y^2=1$: $P$ moves once round the circle centre $O$, radius 1, in the $xy$-plane, with unit angular speed.
+& \mk{B}{1}\mk{B}{1} & B1 circle, centre, radius; B1 plane. \\
+$Q$: $x=\frac32\cos\phi$, $y=3\sin\phi$, $z=\frac{3\sqrt3}2\cos\phi$ ($\phi=t+\frac\pi4$), so $\sqrt3x-z=0$ and $x^2+y^2+z^2=9$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $Q$ moves once round the circle centre $O$, radius 3, in the plane $\sqrt3x=z$ (through the $y$-axis, at $\frac\pi3$ to the $xy$-plane),
+also with unit angular speed, with a phase lead of $\frac\pi4$.
+& \mk{B}{1}\mk{B}{1} & B1 circle radius 3 (not an ellipse); B1 plane identified. \\
+\mpart{(ii) $\cos\theta$}
+$\cos\theta=\dfrac{\vect{OP}\cdot\vect{OQ}}{1\cdot3}=\frac12\cos t\cos(t+\tfrac\pi4)+\sin t\sin(t+\tfrac\pi4)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\cos t\cos(t+\frac\pi4)=\frac12\bigl[\cos(2t+\frac\pi4)+\frac{\sqrt2}2\bigr]$, \
+$\sin t\sin(t+\frac\pi4)=\frac12\bigl[\frac{\sqrt2}2-\cos(2t+\frac\pi4)\bigr]$.
+& \mk{M}{1}\mk{A}{1} & Correct product-to-sum formulae (a common error in the report). \\
+So $\cos\theta=\frac{\sqrt2}8+\frac{\sqrt2}4+\bigl(\frac14-\frac12\bigr)\cos(2t+\frac\pi4)=\frac{3\sqrt2}8-\frac14\cos(2t+\frac\pi4)$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii) Total time}
+$\theta\ge\frac\pi4\iff\cos\theta\le\frac1{\sqrt2}$ ($\cos$ decreasing on $[0,\pi]$) $\iff\cos(2t+\frac\pi4)\ge-\frac1{\sqrt2}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+As $t$ runs over $[0,2\pi]$, $\psi=2t+\frac\pi4$ runs over two full periods; $\cos\psi\ge-\frac1{\sqrt2}$ for $\frac34$ of each period.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Explicitly $t\in[0,\frac\pi4]\cup[\frac\pi2,\frac{5\pi}4]\cup[\frac{3\pi}2,2\pi]$; total $\frac\pi4+\frac{3\pi}4+\frac\pi2=\frac{3\pi}2$.
+& \mk{A}{1}\mk{E}{1} & AG. E1 a complete argument (intervals or the period-fraction argument). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: many described $Q$'s path as an ellipse even after finding $|OQ|=3$; that loses the B mark for $Q$'s circle.
+\item Equivalently $\theta<\frac\pi4$ exactly for $t\in(\frac\pi4,\frac\pi2)\cup(\frac{5\pi}4,\frac{3\pi}2)$, total $\frac\pi2$.
+\end{examnotes}
+\verified{$|OP|=1$, $|OQ|=3$, the plane, the speeds; $\cos\theta$ symbolically; the measure of $\{\theta\ge\frac\pi4\}$ numerically and the
+three intervals on a fine grid (\texttt{verify\_2005\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{A separable differential equation}
+\provenance{adapted}{\HA, Paper II Q8 (p.~19) and the examiners' report: the integral, the large-$x$ expansion, the features of the
+sketch and the substitution $y=z^2$. Working and marks written for this project.}
+\qsummary{For $x\ge0$, $C$ satisfies $\frac{\dd y}{\dd x}=\frac{x^3y^2}{(1+x^2)^{5/2}}$, $y(0)=1$. Show
+$\frac1y=\frac{2+3x^2}{3(1+x^2)^{3/2}}+\frac13$, hence $y\approx3-\frac9x$ for large $x$; sketch $C$. Sketch the solutions of
+$\frac{\dd z}{\dd x}=\frac{x^3z^3}{2(1+x^2)^{5/2}}$ with $z(0)=1$ and $z(0)=-1$.}
+
+\begin{marktable}
+\mpart{Solving}
+Separate: $\int y^{-2}\,\dd y=\int x^3(1+x^2)^{-5/2}\,\dd x$, i.e.\ $-\frac1y=\int x^3(1+x^2)^{-5/2}\,\dd x$.
+& \mk{M}{1}\mk{A}{1} & \\
+With $w=1+x^2$: $\frac12\int(w-1)w^{-5/2}\,\dd w=-w^{-1/2}+\frac13w^{-3/2}+\text{const}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Any valid method (parts, $x=\tan\theta$, \dots). \\
+So $\frac1y=(1+x^2)^{-1/2}-\frac13(1+x^2)^{-3/2}+A=\dfrac{3(1+x^2)-1}{3(1+x^2)^{3/2}}+A=\dfrac{2+3x^2}{3(1+x^2)^{3/2}}+A$.
+& \mk{A}{1}\mk{A}{1} & \\
+$y(0)=1$: $1=\frac23+A$, $A=\frac13$.
+& \mk{A}{1} & AG. Differentiating the given answer is verification only (report): max 2 of these 8 marks. \\
+\mpart{Large $x$}
+$\dfrac{2+3x^2}{3(1+x^2)^{3/2}}=\dfrac{3x^2(1+\frac2{3x^2})}{3x^3(1+\frac1{x^2})^{3/2}}=\frac1x\Bigl(1+O(x^{-2})\Bigr)$, so
+$\frac1y=\frac13+\frac1x+O(x^{-3})$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 expanding with enough terms (the report criticised premature truncation). \\
+$y=\dfrac{3}{1+\frac3x+O(x^{-3})}=3\bigl(1-\tfrac3x+O(x^{-2})\bigr)=3-\frac9x+O(x^{-2})$.
+& \mk{A}{1} & AG. \\
+\mpart{Sketch of $C$}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=6.4cm,height=4.4cm,axis lines=left,xmin=0,xmax=10,ymin=0,ymax=3.4,ytick={1,3},xtick=\empty,
+  tick label style={font=\footnotesize},label style={font=\footnotesize},xlabel={$x$},ylabel={$y$}]
+\addplot[provadapted,thick,domain=0:10,samples=200]{1/((2+3*x^2)/(3*(1+x^2)^1.5)+1/3)};
+\addplot[black!40,dashed,domain=0:10]{3};
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 starts at $(0,1)$ with zero gradient; B1 increasing ($y'\ge0$) with one point of inflexion;
+B1 asymptote $y=3$ approached from below. \\
+\mpart{The $z$ equation}
+If $y=z^2$ then $\frac{\dd y}{\dd x}=2z\frac{\dd z}{\dd x}=\frac{x^3z^3}{(1+x^2)^{5/2}}\cdot z=\frac{x^3y^2}{(1+x^2)^{5/2}}$, and $z(0)=\pm1$
+gives $y(0)=1$. So $z^2$ is the solution $y$ above: $z=\sqrt y$ or $z=-\sqrt y$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 the sign of $z$ is fixed by $z(0)$ ($z$ never vanishes since $y>0$). \\
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=6.4cm,height=4.6cm,axis lines=middle,xmin=0,xmax=10,ymin=-2,ymax=2,ytick={-1.732,-1,1,1.732},
+  yticklabels={$-\sqrt3$,$-1$,$1$,$\sqrt3$},xtick=\empty,tick label style={font=\footnotesize},label style={font=\footnotesize},xlabel={$x$},ylabel={$z$}]
+\addplot[provadapted,thick,domain=0:10,samples=200]{sqrt(1/((2+3*x^2)/(3*(1+x^2)^1.5)+1/3))};
+\addplot[provadapted,thick,domain=0:10,samples=200]{-sqrt(1/((2+3*x^2)/(3*(1+x^2)^1.5)+1/3))};
+\addplot[black!40,dashed,domain=0:10]{1.732};
+\addplot[black!40,dashed,domain=0:10]{-1.732};
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1} & B1 two branches, reflections in the $x$-axis, from $(0,\pm1)$ with zero gradient; B1 asymptotes $z=\pm\sqrt3$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Solving the $z$ equation independently ($z^{-2}=1/y$) is fine; the question does not require a formula for $z$.
+\item For large $x$, $z\approx\pm\sqrt3\bigl(1-\frac3{2x}\bigr)$ (booklet).
+\item A sketch of $C$ with non-zero gradient at $(0,1)$ or no asymptote shown loses the corresponding B mark (report).
+\end{examnotes}
+\verified{the given $1/y$ solves the equation with $y(0)=1$; the antiderivative; the series $3-\frac9x$; monotonicity, one inflexion
+(at $x\approx1.69$) and the limit 3; $z=\pm\sqrt y$ symbolically and by numerical integration (\texttt{verify\_2005\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Two particles on a rough slope}
+\provenance{adapted}{\HA, Paper II Q9 (pp.~19--20) and the examiners' report: the limiting-friction equations with $P$ at a general
+angle, and both answers. Working and marks written for this project.}
+\qsummary{Particles $A$ (mass $m$, $\mu=\frac{\sqrt3}6$) and $B$ (mass $2m$, $\mu=\frac{\sqrt3}3$) lie on a line of greatest slope $\ell$
+of a plane inclined at $30^\circ$, $B$ higher, joined by a taut light string; a force $P$ acts on $B$. (a) Show the least $P$ for
+which the particles move up $\ell$ is $\frac{11}8\sqrt3\,mg$, and give its direction. (b) Find the least $P$ for which the particles
+do not slip down $\ell$.}
+
+\begin{marktable}
+\mpart{Model}
+Let $P$ act in the vertical plane through $\ell$ at angle $\phi$ above the up-slope direction (no direction may be assumed). A force
+off that plane only wastes magnitude.
+& \mk{B}{1} & Assuming $P$ parallel to the slope trivialises the question (report): at most 6 marks in all. \\
+Normal reactions: $R_A=mg\cos30^\circ=\frac{\sqrt3}2mg$, \ $R_B=2mg\cos30^\circ-P\sin\phi=\sqrt3mg-P\sin\phi$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(a) About to move up}
+$A$: $T=mg\sin30^\circ+\frac{\sqrt3}6\cdot\frac{\sqrt3}2mg=\frac12mg+\frac14mg=\frac34mg$.
+& \mk{M}{1}\mk{A}{1} & Friction down the slope, limiting on both. \\
+$B$: $P\cos\phi=T+2mg\sin30^\circ+\frac{\sqrt3}3(\sqrt3mg-P\sin\phi)=\frac34mg+mg+mg-\frac{P\sin\phi}{\sqrt3}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $P\bigl(\cos\phi+\frac1{\sqrt3}\sin\phi\bigr)=\frac{11}4mg$, i.e.\ $\frac2{\sqrt3}P\cos(\phi-\frac\pi6)=\frac{11}4mg$.
+& \mk{M}{1}\mk{A}{1} & M1 harmonic form (or calculus with a justified minimum). \\
+$P$ is least when $\cos(\phi-\frac\pi6)=1$: $P_{\min}=\frac{11\sqrt3}8mg$, acting at $\frac\pi6$ to the slope, i.e.\ at $\frac\pi3$ above the
+horizontal, up the slope. ($R_B=\sqrt3mg-\frac{11\sqrt3}{16}mg>0$.)
+& \mk{A}{1}\mk{A}{1}\mk{B}{1} & AG for the magnitude; A1 direction; B1 $R_B>0$ checked. \\
+\mpart{(b) About to slip down}
+Without $P$, $A$ would slip ($\frac12mg>\frac14mg$) while $B$ is exactly limiting ($mg=mg$), so some $P$ is needed. Friction now acts
+up the slope, limiting on both: $T=\frac12mg-\frac14mg=\frac14mg$.
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & \\
+$B$: $P\cos\phi+\frac{\sqrt3}3(\sqrt3mg-P\sin\phi)=mg+\frac14mg$, so $P\bigl(\cos\phi-\frac1{\sqrt3}\sin\phi\bigr)=\frac14mg$,
+i.e.\ $\frac2{\sqrt3}P\cos(\phi+\frac\pi6)=\frac14mg$.
+& \mk{M}{1}\mk{A}{1} & \\
+Least when $\phi=-\frac\pi6$: $P_{\min}=\frac{\sqrt3}8mg$, acting horizontally (pressing $B$ into the plane, which increases friction).
+& \mk{A}{1}\mk{A}{1}\mk{E}{1} & A1 magnitude; A1 direction (not asked, but confirms the optimum). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Report slip.} The report's summary line says the direction in (a) is ``parallel to the slope''. Its own working and the
+Hints and Answers give $\phi=\frac\pi6$; that is correct. Do not penalise $\frac\pi3$ to the horizontal.
+\item If $P$ is taken parallel to $\ell$: (a) $\frac{11}4mg$, (b) $\frac14mg$. Award the model and equation marks that apply, but not the
+optimisation or final answers.
+\item A sideways component of $P$ (out of the vertical plane through $\ell$) never helps; a candidate need not discuss it.
+\end{examnotes}
+\verified{both minima by numerical optimisation over the direction of $P$ (and over all 3D directions for (a)); the tension values; that
+$A$ alone slips and $B$ is limiting without $P$ (\texttt{verify\_2005\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Missile and anti-missile}
+\provenance{adapted}{\HA, Paper II Q10 (p.~20) and the examiners' report: the four displacement equations, $T^2-91T+90=0$ and the
+12-second flight time. Working and marks written for this project.}
+\qsummary{$A$ and $B$ are 180\,m apart on level ground. A missile leaves $A$ at 100\,m\,s$^{-1}$ at elevation $\arcsin\frac35$ towards $B$;
+$T$ seconds later an anti-missile leaves $B$ at 200\,m\,s$^{-1}$ at elevation $\arcsin\frac45$ towards $A$, in the same vertical plane.
+They collide. With $g=10$, find $T$.}
+
+\begin{marktable}
+\mpart{Equations of motion}
+Origin $A$, $x$ towards $B$, $t$ from the first launch. Missile: $x_1=80t$, $y_1=60t-5t^2$.
+& \mk{B}{1}\mk{B}{1} & B1 components $80$, $60$; B1 both equations. \\
+Anti-missile ($t\ge T$): $x_2=180-120(t-T)$, $y_2=160(t-T)-5(t-T)^2$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 components 120, 160; M1 shifted time origin and $x$-origin; A1 both. \\
+\mpart{Collision}
+$x_1=x_2$: $200t=180+120T$, so $t=0.9+0.6T$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$y_1=y_2$: $60t-160(t-T)=5t^2-5(t-T)^2=5T(2t-T)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Substituting $t=0.9+0.6T$: $-90+100T=5T(1.8+0.2T)=9T+T^2$, i.e.\ $T^2-91T+90=0$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$(T-1)(T-90)=0$, so $T=1$ or $T=90$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{Choosing the root}
+The first missile is airborne only for $0\le t\le\frac{2\cdot60}{10}=12$\,s (and the anti-missile needs $t\ge T$); $T=90$ would give
+$t=54.9$, long after it has landed (and $t-T<0$). So $T=1$.
+& \mk{M}{1}\mk{E}{1}\mk{E}{1} & E1 a valid reason for rejecting 90 (the report: hardly anyone gave one). \\
+Check: $t=1.5$\,s, $t-T=0.5$\,s; $x=120$\,m; $y_1=90-11.25=78.75$\,m, $y_2=80-1.25=78.75$\,m.
+& \mk{B}{1}\mk{B}{1} & B1 time and place of collision; B1 consistent check. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using different time variables for the two missiles is fine if they are linked correctly; errors usually come from mixing
+the two time origins (report).
+\item A candidate who obtains $T=1$ by trial, with full verification, scores the last four marks only.
+\end{examnotes}
+\verified{the quadratic in $T$ symbolically; its roots; the collision point; a simulation with $T=1$ (\texttt{verify\_2005\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{Connected particles: the string breaks}
+\provenance{adapted}{\HA, Paper II Q11 (p.~20) and the examiners' report: the constant $\lambda=\frac{m_2-m_1}{m_2+m_1}$, time to the top
+$(1+\lambda)T$, and $\lambda=\frac14$. (The booklet's ``acceleration $g/10$'' should read $g/5$; see the notes.) Working and marks written
+for this project.}
+\qsummary{A plane is inclined at $\arctan\frac34$; $A$ (mass $m_1$, $\mu=\frac12$) on the plane is joined over a smooth pulley at the top to
+$B$ (mass $m_2>m_1$) hanging freely. Show the acceleration is $\frac{m_2-m_1}{m_2+m_1}g$. The string breaks at time $T$. Find the time
+at which $A$ is highest; given that this always equals the time $A$ then takes to slide back to its starting point, find $m_1:m_2$.}
+
+\begin{marktable}
+\mpart{First phase}
+$\sin\alpha=\frac35$, $\cos\alpha=\frac45$; friction on $A$ (moving up) is $\frac12\cdot\frac45m_1g=\frac25m_1g$, down the slope.
+& \mk{B}{1} & \\
+$B$: $m_2g-T_s=m_2f$; \ $A$: $T_s-\frac35m_1g-\frac25m_1g=m_1f$.
+& \mk{M}{1}\mk{A}{1} & \\
+Adding: $f=\dfrac{m_2-m_1}{m_1+m_2}g=\lambda g$.
+& \mk{A}{1} & AG. \\
+\mpart{Time to the highest point}
+At the break, $A$ has speed $\lambda gT$ and has gone $\frac12\lambda gT^2$.
+& \mk{B}{1} & \\
+Afterwards, going up, the deceleration is $g(\frac35+\frac25)=g$, so it stops after a further $\lambda T$, having gone $\frac12\lambda^2gT^2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Highest point at time $(1+\lambda)T=\dfrac{2m_2T}{m_1+m_2}$ after release.
+& \mk{A}{1} & \\
+$A$ does slide back: $\frac35m_1g>\frac12\cdot\frac45m_1g$ (i.e.\ $\tan\alpha>\mu$).
+& \mk{E}{1} & \\
+\mpart{The descent}
+Down the slope the acceleration is $g(\frac35-\frac25)=\frac g5$.
+& \mk{M}{1}\mk{A}{1} & \\
+Distance back to the start is $s=\frac12gT^2(\lambda+\lambda^2)$; descent time $\tau$ with $\frac12\cdot\frac g5\tau^2=s$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Setting $\tau=(1+\lambda)T$: $\frac g{10}(1+\lambda)^2T^2=\frac g2\lambda(1+\lambda)T^2$, so $1+\lambda=5\lambda$ (for every $T$).
+& \mk{M}{1}\mk{A}{1} & M1 the condition; A1 the equation in $\lambda$. \\
+$\lambda=\frac14$: $4(m_2-m_1)=m_1+m_2$, so $3m_2=5m_1$ and $m_1:m_2=3:5$.
+& \mk{A}{1}\mk{A}{1} & A1 $\lambda$; A1 ratio. \\
+\mpart{Consequence}
+The time to the highest point is then $\frac54T$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Booklet slip.} The Hints and Answers say the downward acceleration is $g/10$; it is $g/5$. Its equation
+$\frac g{10}(1+\lambda)^2T^2=\dots$ is right because $\frac12\cdot\frac g5=\frac g{10}$. Mark the correct value.
+\item $g$ cancels, so the ratio does not depend on taking $g=10$.
+\item ``Does not reach the pulley'' just guarantees the motion described; no condition needs deriving from it.
+\end{examnotes}
+\verified{the acceleration; the decelerations $g$ and $\frac g5$; $\lambda=\frac14$ and $m_1:m_2=3:5$ symbolically; a time-stepping
+simulation with $m_1:m_2=3:5$, $T=1.7$ (\texttt{verify\_2005\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Twins answering e-mails}
+\provenance{adapted}{\HA, Paper II Q12 (p.~21) and the examiners' report: the notation $G=ap+bq$ and the three conditional
+probabilities. Working and marks written for this project.}
+\qsummary{Twins share a computer; Anna is online with probability $p$ and answers each question truthfully with probability $a$,
+Bella (probability $q=1-p$) with probability $b$, all independently. I toss a fair coin and ask ``heads?''. (i) The answer is ``yes'':
+show $\Prob(\text{heads})=\frac12\iff2(ap+bq)=1$. (ii) I ask again and get ``no'': show $\Prob(\text{heads})=\frac12$. (iii) I ask again and
+get ``yes'': show $\Prob(\text{heads})=\frac12$ if $2(ap+bq)=1$.}
+
+\begin{marktable}
+\mpart{(i)}
+Let $G=\Prob(\text{a reply is truthful})=pa+qb$ (twin online, then truthfulness).
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(\text{yes}\mid H)=G$, $\Prob(\text{yes}\mid T)=1-G$, so $\Prob(H\mid\text{yes})=\dfrac{\frac12G}{\frac12G+\frac12(1-G)}=G$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 Bayes. \\
+So $\Prob(H\mid\text{yes})=\frac12\iff G=\frac12\iff2(ap+bq)=1$.
+& \mk{E}{1} & Both directions (the result is an ``iff''). \\
+\mpart{(ii)}
+Each reply comes from whichever twin is online at that time, independently, so the two replies are independent given the coin.
+& \mk{B}{1} & The report counts ``the same twin answered both'' as an error; see notes. \\
+$\Prob(\text{yes, no}\mid H)=G(1-G)$, $\Prob(\text{yes, no}\mid T)=(1-G)G$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\Prob(H\mid\text{yes, no})=\dfrac{\frac12G(1-G)}{\frac12G(1-G)+\frac12G(1-G)}=\frac12$, whatever $G$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(iii)}
+$\Prob(\text{yes, yes}\mid H)=G^2$, $\Prob(\text{yes, yes}\mid T)=(1-G)^2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\Prob(H\mid\text{yes, yes})=\dfrac{G^2}{G^2+(1-G)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+If $2(ap+bq)=1$ then $G=\frac12$ and this is $\dfrac{1/4}{1/4+1/4}=\frac12$.
+& \mk{A}{1}\mk{A}{1}\mk{E}{1} & AG. E1 the condition used explicitly. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Reading of the model.} ``Only the twin currently online responds'' is read as a fresh draw for each e-mail. Under the
+other reading (same twin both times) the results still hold: $\Prob(\text{yes,no}\mid H)=pa(1-a)+qb(1-b)=\Prob(\text{yes,no}\mid T)$, and
+$\Prob(\text{yes,yes}\mid H)-\Prob(\text{yes,yes}\mid T)=2G-1$. A candidate who states that reading clearly and argues correctly should
+receive full credit, although the report treated it as an error.
+\item A clear tree diagram is an acceptable method throughout.
+\end{examnotes}
+\verified{(i)--(iii) symbolically; a Monte Carlo simulation of the stated model with $(p,a,b)=(0.3,0.9,0.4)$; the same-twin reading
+symbolically (\texttt{verify\_2005\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Misprints and the binomial distribution}
+\provenance{adapted}{\HA, Paper II Q13 (p.~21) and the examiners' report: the expansions of $q$, $\Prob(Y=n)$ and $\Prob(Y>1\mid Y>0)$.
+Working and marks written for this project.}
+\qsummary{Errors per page of an $N$-page book are independent Poisson($\lambda$). $Y$ is the number of pages with fewer than two errors in
+a random sample of $n\ge2$ pages ($n\ll N$). Show $Y\sim\mathrm B(n,p)$ with $p=(1+\lambda)\ee^{-\lambda}$; for small $\lambda$ show
+$q\approx\frac12\lambda^2$, that the largest $n$ with $\Prob(Y=n)\ge1-\lambda$ is about $2/\lambda$, and that
+$\Prob(Y>1\mid Y>0)\approx1-n(\frac12\lambda^2)^{n-1}$.}
+
+\begin{marktable}
+\mpart{Distribution of $Y$}
+$\Prob(\text{page has }<2\text{ errors})=\ee^{-\lambda}+\lambda\ee^{-\lambda}=(1+\lambda)\ee^{-\lambda}=p$.
+& \mk{B}{1}\mk{B}{1} & \\
+The sampled pages are distinct and their error counts independent, each ``good'' with the same probability $p$; $Y$ counts successes
+in $n$ independent trials, so $Y\sim\mathrm B(n,p)$.
+& \mk{E}{1}\mk{E}{1} & E1 independence; E1 fixed $n$, constant $p$ (report: rarely justified). \\
+\mpart{(i)}
+$q=1-(1+\lambda)\bigl(1-\lambda+\frac{\lambda^2}2-\frac{\lambda^3}6+\dots\bigr)=1-\bigl(1-\frac{\lambda^2}2+\frac{\lambda^3}3-\dots\bigr)$
+& \mk{M}{1}\mk{A}{1} & M1 expanding $\ee^{-\lambda}$ to enough terms. \\
+$=\frac12\lambda^2-\frac13\lambda^3+\dots\approx\frac12\lambda^2$ for small $\lambda$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$\Prob(Y=n)=p^n=(1-q)^n\approx1-nq\approx1-\frac12n\lambda^2$ (valid while $nq$ is small).
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$1-\frac12n\lambda^2\ge1-\lambda\iff n\le\frac2\lambda$; so the largest such $n$ is approximately $2/\lambda$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+At $n\approx2/\lambda$, $nq\approx\lambda$ is small, so the approximation is consistent.
+& \mk{E}{1} & \\
+\mpart{(iii)}
+$\Prob(Y>1\mid Y>0)=\dfrac{\Prob(Y>1)}{\Prob(Y>0)}=\dfrac{1-q^n-npq^{n-1}}{1-q^n}=1-\dfrac{npq^{n-1}}{1-q^n}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 conditional probability; A1 numerator; A1 simplified. \\
+For small $\lambda$: $p\approx1$, $q^n\approx0$, $q\approx\frac12\lambda^2$, so this is $\approx1-n\bigl(\frac12\lambda^2\bigr)^{n-1}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+The relative error is $O(\lambda)$, from $q=\frac12\lambda^2(1+O(\lambda))$ and $p=1+O(\lambda^2)$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using $\Prob(Y\ne n)\le nq$ (Bernoulli) gives the same bound rigorously in (ii).
+\item Treating sampling without replacement as exactly binomial is correct here because the pages' error counts are independent,
+not because $n\ll N$; either justification earns the E marks.
+\end{examnotes}
+\verified{$p$; the series of $q$ to order $\lambda^3$; the largest $n$ by direct search for $\lambda=0.01,0.003,0.001$; the conditional
+probability against its approximation for three $(\lambda,n)$ (\texttt{verify\_2005\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{A normal--uniform mixture}
+\provenance{adapted}{\HA, Paper II Q14 (p.~21): $k$, $\mu$, $\E(X^2)$, the three-piece CDF and $0.8307$. Working and marks written for this
+project.}
+\qsummary{$X$ has density $\f(x)=k[\phi(x)+\lambda\g(x)]$, with $\phi$ the standard normal density, $\lambda>0$ and $\g$ uniform on
+$[0,\lambda]$. Find $\mu$ in terms of $\lambda$ and prove $\sigma^2=\frac{\lambda^4+4\lambda^3+12\lambda+12}{12(1+\lambda)^2}$. For
+$\lambda=2$: sketch $y=\f(x)$; express the CDF in terms of $\Phi$; find $\Prob(0<X<\mu+2\sigma)$ given
+$\Phi(\frac23+\frac23\sqrt7)=0.9921$.}
+
+\begin{marktable}
+\mpart{Mean and variance}
+$\int\f=k(1+\lambda)=1$, so $k=\frac1{1+\lambda}$.
+& \mk{B}{1} & \\
+$\mu=k\bigl[\int x\phi+\lambda\int_0^\lambda\frac x\lambda\,\dd x\bigr]=k\bigl[0+\frac{\lambda^2}2\bigr]=\dfrac{\lambda^2}{2(1+\lambda)}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\E(X^2)=k\bigl[1+\lambda\cdot\frac{\lambda^2}3\bigr]=\dfrac{3+\lambda^3}{3(1+\lambda)}$.
+& \mk{M}{1}\mk{A}{1} & B1-worthy facts: $\int x^2\phi=1$, $\int_0^\lambda x^2/\lambda=\lambda^2/3$. \\
+$\sigma^2=\dfrac{3+\lambda^3}{3(1+\lambda)}-\dfrac{\lambda^4}{4(1+\lambda)^2}=\dfrac{4(3+\lambda^3)(1+\lambda)-3\lambda^4}{12(1+\lambda)^2}
+=\dfrac{\lambda^4+4\lambda^3+12\lambda+12}{12(1+\lambda)^2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{(i) $\lambda=2$: sketch}
+$k=\frac13$: $\f(x)=\frac13\phi(x)$ for $x<0$ or $x>2$, and $\frac13\phi(x)+\frac13$ on $[0,2]$.
+\par\smallskip
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=6.6cm,height=4.2cm,axis lines=left,xmin=-3.5,xmax=4,ymin=0,ymax=0.55,xtick={0,2},ytick={0.333},yticklabels={$\frac13$},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},xlabel={$x$},ylabel={$y$}]
+\addplot[provadapted,thick,domain=-3.5:0,samples=80]{exp(-x^2/2)/(3*sqrt(2*pi))};
+\addplot[provadapted,thick,domain=0:2,samples=80]{exp(-x^2/2)/(3*sqrt(2*pi))+1/3};
+\addplot[provadapted,thick,domain=2:4,samples=60]{exp(-x^2/2)/(3*sqrt(2*pi))};
+\addplot[provadapted,dashed] coordinates {(0,0.133) (0,0.466)};
+\addplot[provadapted,dashed] coordinates {(2,0.018) (2,0.351)};
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 scaled normal curve outside $[0,2]$; B1 raised by $\frac13$ on $[0,2]$, with jumps at $0$ and $2$. \\
+\mpart{(ii) CDF}
+$\mathrm F(x)=\frac13\Phi(x)$ \ ($x<0$); \quad $\frac13\Phi(x)+\frac x3$ \ ($0\le x\le2$); \quad $\frac13\Phi(x)+\frac23$ \ ($x>2$).
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 middle piece; A1 the other two. \\
+\mpart{(iii)}
+$\mu=\frac46=\frac23$; $\sigma^2=\frac{16+32+24+12}{108}=\frac79$, so $\sigma=\frac{\sqrt7}3$ and $\mu+2\sigma=\frac23+\frac23\sqrt7\approx2.43>2$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\Prob(0<X<\mu+2\sigma)=\mathrm F(\mu+2\sigma)-\mathrm F(0)=\frac13(0.9921)+\frac23-\frac16$
+& \mk{M}{1}\mk{A}{1} & M1 using the right pieces (needs $\mu+2\sigma>2$). \\
+$=0.8307$.
+& \mk{A}{1} & Accept $0.831$; accept $0.8308$ from the true $\Phi$ value. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The paper's $\Phi(2.4305)=0.9921$ is slightly wrong (true value $0.99246$); the intended answer uses the printed value.
+\item $\mathrm F$ is continuous although $\f$ jumps; a CDF with jumps loses the last A mark of (ii).
+\item The report: few candidates got beyond $\sigma^2$; method marks in (ii) and (iii) are available independently of (i).
+\end{examnotes}
+\verified{$k$, $\mu$, $\sigma^2$ symbolically; for $\lambda=2$ the density's total, mean and the CDF pieces by numerical integration;
+$0.8307$ from the printed $\Phi$ value and $0.83082$ from the true one (\texttt{verify\_2005\_S2.py}, Q14).}
+
+\end{document}
