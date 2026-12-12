@@ -22,12 +22,16 @@ Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbque
 (\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
 
 \textbf{Provenance.} No official mark scheme for 2004 has been published, and no Freedom of Information release of one was
-found. Cambridge did publish brief \emph{Hints and Answers} for the 2004 papers, but the only copy found is a scanned image with no
-text layer, on a host that this build environment cannot reach, so it could \textbf{not} be read and nothing here is taken from it.
-No 2004 question is among the problems solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016).
-Every scheme in this document is therefore \textbf{self-generated}: the solutions were worked from first principles and every final
-answer and key intermediate result was checked by computer algebra, exact arithmetic, exhaustive enumeration, simulation or
-numerical integration (\texttt{2004/verify/verify\_2004\_S3.py}, 79 checks, all pass). Each question carries its own provenance label.
+found. OCR did publish \emph{Hints and Answers} for the 2004 papers (scanned copy at
+\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2004\%20Hints\%20and\%20Answers.pdf}). It gives worked hints and final answers but \textbf{no mark allocations}. These schemes were first written
+independently, then the booklet was read (by optical character recognition, checked against the page images) and every answer
+compared with it. \textbf{Every numerical and algebraic answer agrees.} The one disagreement is the \emph{direction} in which the hoop
+of Q9 starts to turn: the booklet says opposite to the mouse, and this scheme shows it is the same sense as the mouse (see Q9). Where
+the booklet adds a method or a marking point, it has been added to the question's notes and the question is labelled \textbf{adapted}
+(Q2, 4, 7, 8, 14); the others are labelled \textbf{self-generated}, with the agreement noted. No 2004 question is in S.~Siklos,
+\emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016). Every final answer and key intermediate result, including each
+point taken from the booklet, was checked by computer algebra, exact arithmetic, exhaustive enumeration, simulation or numerical
+integration (\texttt{2004/verify/verify\_2004\_S3.py}, 84 checks, all pass).
 
 \textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
 mark schemes; they are the author's judgement, not Cambridge Assessment's.
@@ -35,7 +39,7 @@ mark schemes; they are the author's judgement, not Cambridge Assessment's.
 
 \subsection*{How the paper was read, and notes on the questions}
 The build environment cannot reach the question database, so the questions were read from the database's \LaTeX{} source
-(\texttt{04-S3.tex}) through a web-reading tool: every formula verbatim (the three long displays of Q1 and Q3 as faithful
+(\texttt{04-S3.tex}) through a web-reading tool (the source and a scan of the original paper were obtained later): every formula verbatim (the three long displays of Q1 and Q3 as faithful
 restatements, all of which were then confirmed by the checks), the instructions closely paraphrased, and the key phrases of Q4,
 Q9, Q10, Q12, Q13 and Q14 verbatim. The paper has fourteen questions (eight pure, three mechanics, three probability). No
 transcription error affecting the mathematics was found. Points a marker should know:
@@ -82,7 +86,7 @@ $\int_1^\infty\frac{\dd u}{1+u^4}=\frac{\pi-2\ln(1+\sqrt2)}{4\sqrt2}$.\\
 
 %% =====================================================================
 \question{1}{Hyperbolic integrals}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2004 \emph{Hints and Answers} (OCR), which uses the same method and adds nothing that changes the scheme.}
 \qsummary{Show that $\int_0^a\frac{\sinh x}{2\cosh^2x-1}\dd x=\frac1{2\sqrt2}\ln\frac{\sqrt2\cosh a-1}{\sqrt2\cosh a+1}+\frac1{2\sqrt2}
 \ln\frac{\sqrt2+1}{\sqrt2-1}$; find $\int_0^a\frac{\cosh x}{1+2\sinh^2x}\dd x$; hence show $\int_0^\infty\frac{\cosh x-\sinh x}{1+2\sinh^2x}
 \dd x=\frac\pi{2\sqrt2}-\frac1{2\sqrt2}\ln\frac{\sqrt2+1}{\sqrt2-1}$; then use $u=\ee^x$ (or otherwise) to find
@@ -124,7 +128,7 @@ the substitution symbolically (\texttt{verify\_2004\_S3.py}, Q1).}
 
 %% =====================================================================
 \question{2}{A curve with a tangent asymptote}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: its list of what the sketch must show (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{For $\f(x)=x-4-\frac{16(2x+1)^2}{x^2(x-4)}$: write down the vertical and oblique asymptotes and show that the oblique
 asymptote touches the curve; show that $\f(x)=0$ has a double root; sketch the curve.}
 
@@ -171,13 +175,14 @@ Stationary points: maximum $(-2,0)$; minima near $(-0.51,-4.50)$ and $(1.35,42.7
 \item The minimum near $x=-0.51$ lies just above the asymptote (they touch at $x=-0.5$); a sketch that crosses the asymptote there
 loses the first sketch mark.
 \item The middle branch's minimum value is about $42.7$; sketches need only show it well above the axis.
+\item \emph{Hints and Answers}: the sketch should show the double root at $(-2,0)$ as a local maximum touching the axis; the roots $6\pm2\sqrt{10}$; the curve below the asymptote $y=x-4$ as $x\to\infty$, above it as $x\to-\infty$, touching it at $(-\frac12,-\frac92)$; $y\to+\infty$ as $x\to0$ from either side, $+\infty$ as $x\to4^-$, $-\infty$ as $x\to4^+$; and local minima in $0<x<4$ (with $y>0$) and in $-2<x<-\frac12$ (with $-\frac92>y>x-4$), the second \emph{not} at the point of tangency.
 \end{examnotes}
 \verified{asymptotes and tangency symbolically; the factorised numerator; stationary points numerically; limits at $0$ and $4$
 (\texttt{verify\_2004\_S3.py}, Q2).}
 
 %% =====================================================================
 \question{3}{Bounds for $\sum1/n^2$}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2004 \emph{Hints and Answers} (OCR), which uses the same method and adds nothing that changes the scheme.}
 \qsummary{If $\f''>0$ on $[a,b]$, explain with a sketch why $(b-a)\f(\frac{a+b}2)<\int_a^b\f<\frac12(b-a)(\f(a)+\f(b))$. Deduce
 $\frac4{(2n-1)^2}<\frac1{n-1}-\frac1n<\frac12\bigl(\frac1{n^2}+\frac1{(n-1)^2}\bigr)$, then
 $4(\frac1{3^2}+\frac1{5^2}+\cdots)<1<\frac12+(\frac1{2^2}+\frac1{3^2}+\cdots)$; show
@@ -217,7 +222,7 @@ From the extra inequality and $4(\frac1{3^2}+\frac1{5^2}+\cdots)<1$: $\frac12\bi
 
 %% =====================================================================
 \question{4}{A chain of circles in a triangle}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: its route through the maximum of the ratio (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{$OAB$ is isosceles with $OA=OB$ and apex angle $2\alpha$. $C_0$ is a semicircle centred at the midpoint of $AB$ touching
 $OA$ and $OB$; each circle $C_n$ touches $C_{n-1}$ and both sides $OA$, $OB$. Show $r_{n+1}/r_n=\frac{1-\sin\alpha}{1+\sin\alpha}$, that
 the total area is $S=\frac{1+\sin^2\alpha}{4\sin\alpha}\pi r_0^2$, and that for some $\alpha$, $S$ exceeds four fifths of the triangle's area.}
@@ -251,13 +256,14 @@ so not every $\alpha$ works.)
 \begin{examnotes}
 \item The B1 at the end may instead be given for a clear argument that the ratio is a continuous function of $\alpha$, so an
 interval of values works.
+\item \emph{Hints and Answers} route: $\frac ST=\frac\pi4\cos\alpha(2-\cos^2\alpha)$ is greatest where $2-3\cos^2\alpha=0$, with value $\frac\pi4\sqrt{\frac23}\cdot\frac43=\frac\pi3\sqrt{\frac23}>\sqrt{\frac23}=\sqrt{\frac{16}{24}}>\sqrt{\frac{16}{25}}=\frac45$. This earns the last four marks (M1 A1 E1 B1) as fully as a checked particular $\alpha$.
 \end{examnotes}
 \verified{the ratio and total area by constructing the chain numerically for three angles; the area ratio and its maximum
 symbolically; the $\alpha=\frac\pi4$ value (\texttt{verify\_2004\_S3.py}, Q4).}
 
 %% =====================================================================
 \question{5}{Trigonometric equations}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2004 \emph{Hints and Answers} (OCR), which uses the same method and adds nothing that changes the scheme. (It uses the same counterexample, $x=\pi$, $\alpha=\beta=0$.)}
 \qsummary{Show that $\cos(x-\alpha)=\cos\beta$ implies $\tan x=\tan(\alpha+\beta)$ or $\tan(\alpha-\beta)$, and give an example
 showing the converse fails. With $\omega$ acute and $\tan\omega=\frac43$, solve for $0\le x\le2\pi$, giving answers in terms of
 $\omega$: (a) $\cos x-7\sin x=5$; (b) $2\cos x+11\sin x=10$, showing one solution is twice the other.}
@@ -295,7 +301,7 @@ values in exact arithmetic (\texttt{verify\_2004\_S3.py}, Q5).}
 
 %% =====================================================================
 \question{6}{A quadratic recurrence}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2004 \emph{Hints and Answers} (OCR), which uses the same method and adds nothing that changes the scheme.}
 \qsummary{With $F_n=w_n^2+w_{n-1}^2-4w_nw_{n-1}$, show $F_n-F_{n-1}=(w_n-w_{n-2})(w_n+w_{n-2}-4w_{n-1})$. (i) If $u_0=1$, $u_1=2$,
 $u_n=4u_{n-1}-u_{n-2}$, prove $u_n^2+u_{n-1}^2=4u_nu_{n-1}-3$. (ii) For $v_0=1$ and $v_n^2+v_{n-1}^2=4v_nv_{n-1}-3$ $(*)$: find $v_1$ and
 prove each $v_n$ is $4v_{n-1}-v_{n-2}$ or $v_{n-2}$; show the sequence $1,2,1,2,\dots$ satisfies $(*)$; find one of period 4 that does.}
@@ -336,7 +342,7 @@ $F_1=-3$. A check of $(*)$ itself, as above, is the safest way to earn the final
 
 %% =====================================================================
 \question{7}{An integral giving $\ln2$}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: the integration-by-parts route to the recurrence (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{With $I_n=\int_0^1\frac{t^{n-1}}{(t+1)^n}\dd t$ ($n\ge1$): use the greatest value of $\frac t{t+1}$ on $[0,1]$ to show
 $I_{n+1}<\frac12I_n$; show $I_{n+1}=I_n-\frac1{n2^n}$; deduce $I_n<\frac1{n2^{n-1}}$; prove $\ln2=\sum_{r=1}^n\frac1{r2^r}+I_{n+1}$ and
 hence $\frac23<\ln2<\frac{17}{24}$.}
@@ -369,13 +375,14 @@ $n=2$: $\ln2=\frac58+I_3$ and $I_3<\frac1{3\cdot2^2}=\frac1{12}$, so $\ln2<\frac
 \qtotal
 \begin{examnotes}
 \item With $n=3$ the upper bound improves to $\frac23+\frac1{32}=\frac{67}{96}$; any correct route to $\frac{17}{24}$ is fine.
+\item \emph{Hints and Answers} route to the recurrence: integrate by parts, $I_{n+1}=\bigl[-\frac{t^n}{n(t+1)^n}\bigr]_0^1+\int_0^1\frac{t^{n-1}}{(t+1)^n}\dd t=I_n-\frac1{n2^n}$. Same marks.
 \end{examnotes}
 \verified{$I_n$ by quadrature for $n\le11$: the inequality, the recurrence and the bound; the two rational sums
 (\texttt{verify\_2004\_S3.py}, Q7).}
 
 %% =====================================================================
 \question{8}{A Bernoulli-type equation}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: its description of the three curves (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{Show that $u=y^2$ turns $\frac{\dd y}{\dd x}=\f(x)y+\frac{\g(x)}y$ into a linear equation. Solve
 $\frac{\dd y}{\dd x}=\frac yx-\frac1y$, find the solution curves through $(1,1)$, $(2,2)$ and $(4,4)$, and sketch them on one diagram.}
 
@@ -415,13 +422,14 @@ All three start from the origin tangent to the $y$-axis ($y\approx\sqrt{2x}$ nea
 \qtotal
 \begin{examnotes}
 \item The curves do not cross for $x>0$: $y^2$ differs by $(C_1-C_2)x^2\ne0$.
+\item \emph{Hints and Answers}: the curves through $(1,1)$, $(2,2)$, $(4,4)$ are $y^2+(x-1)^2=1$ (circle, centre $(1,0)$), $y^2=2x$ (parabola) and $(x+2)^2-2y^2=4$ (hyperbola, centre $(-2,0)$, asymptotes $y=\pm\frac{x+2}{\sqrt2}$). The sketch should make clear that all three pass through the origin and that this is their only common point.
 \end{examnotes}
 \verified{$y^2=2x+Cx^2$ in the equation and the linear form; the three constants; a numerical solution from $(1,1)$
 (\texttt{verify\_2004\_S3.py}, Q8).}
 
 %% =====================================================================
 \question{9}{A mouse in a hoop}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project. Checked against the 2004 \emph{Hints and Answers} (OCR): it agrees that $u^2=ag$ and that friction becomes inadequate beyond $A\hat OM=2\arctan\mu$, but it says the hoop then turns in the \emph{opposite} sense to the mouse's motion, which this scheme does not accept (note below).}
 \qsummary{A hoop of radius $a$ hangs from a fixed horizontal axis through a point $P$ of its rim, with $POA$ a vertical diameter. A
 mouse $M$ runs at constant speed $u$ round the rough inside of the lower part of the hoop. Show that the mouse can choose $u$ so
 that the hoop stays in equilibrium with $POA$ vertical, and describe what happens to the hoop when the mouse passes the point
@@ -462,13 +470,14 @@ its lowest part moves towards the mouse's side.
 \item An alternative for the first part: moments about $P$ for the whole system (hoop $+$ mouse) equal the rate of change of the
 mouse's angular momentum about $P$; this gives the same $u^2=ag$.
 \item The answer does not depend on $m$, and $2\arctan\mu<\frac\pi2$ needs $\mu<1$ (the mouse stays on the lower half).
+\item \textbf{Disagreement with the \emph{Hints and Answers}.} The booklet states that ``initially, the hoop will begin to rotate in the opposite sense to the mouse's motion round the circle''. Taking the mouse as moving anticlockwise, the friction on the hoop gives a clockwise moment $Fa(1+\cos\theta)$ and the normal force an anticlockwise moment $Na\sin\theta$, balanced when $F=N\tan\frac\theta2$. Beyond the limit friction can supply only $\mu N<N\tan\frac\theta2$, so the clockwise moment is the one that falls short and the hoop starts to turn \emph{anticlockwise}, in the same sense as the mouse. We believe the booklet's direction is a slip. Award the direction B1 for the mouse's sense of rotation backed by a moment argument; the booklet's direction does not earn it.
 \end{examnotes}
 \verified{the net moment about $P$ symbolically ($\propto u^2/a-g$); $N$, $F$ and $F/N=\tan\frac\theta2$; the sign of the moment beyond
 the limit (\texttt{verify\_2004\_S3.py}, Q9).}
 
 %% =====================================================================
 \question{10}{Two elastic strings}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2004 \emph{Hints and Answers} (OCR), which uses the same method and adds nothing that changes the scheme.}
 \qsummary{$A$ is $9a$ vertically above $B$. A particle $P$ of mass $m$ is joined to $A$ and $B$ by elastic strings of modulus $6mg$
 and natural lengths $6a$ ($AP$) and $2a$ ($BP$); $x=AP$. Released from rest at $x=6a$, show $\ddot x=\frac{4g}a(7a-x)$ for $6a<x<7a$
 and $\frac ga(7a-x)$ for $7a<x<9a$, and find the time taken to reach $B$.}
@@ -509,7 +518,7 @@ with $a=g=1$, at rest); the energy check (\texttt{verify\_2004\_S3.py}, Q10).}
 
 %% =====================================================================
 \question{11}{Two repelling particles}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2004 \emph{Hints and Answers} (OCR), which uses the same method and adds nothing that changes the scheme. (It also uses $2x_1+x_2$, whose second derivative is zero.)}
 \qsummary{Particles $P$ (mass 2) and $Q$ (mass 1) move on a line at $x_1<x_2$, repelling each other with force $\frac2{z^3}$,
 $z=x_2-x_1$. Initially $x_1=0$, $x_2=1$, $Q$ at rest and $P$ moving towards $Q$ with speed 1. Show $\ddot z=\frac3{z^3}$; by writing
 $\ddot z=v\frac{\dd v}{\dd z}$ show $z=\sqrt{4t^2-2t+1}$; use the equation for $2x_1+x_2$ to find $x_1$ and $x_2$.}
@@ -546,7 +555,7 @@ Check: $x_1(0)=0$, $x_2(0)=1$, $\dot x_1(0)=\frac13(2+1)=1$, $\dot x_2(0)=\frac1
 
 %% =====================================================================
 \question{12}{Shirts and the Poisson approximation}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2004 \emph{Hints and Answers} (OCR), which uses the same method and adds nothing that changes the scheme. (It gives the relative error as $1-\frac{800}{3\times272}=\frac2{102}\approx2\%$.)}
 \qsummary{$m$ numbered shirts are handed at random to $m$ players; $C_i=1$ if player $i$ gets shirt $i$. Show $\E(C_1)=\frac1m$; find
 $\Var(C_1)$ and $\Cov(C_1,C_2)$; with $N=\sum C_i$ show $\E(N)=\Var(N)=1$. Explain why a Normal approximation to $N$ is unlikely to be
 good for any $m$ but a Poisson one may be. For $m=4$ find the probability that nobody has the right shirt and check that a Poisson
@@ -588,7 +597,7 @@ Relative error $\frac{0.375-0.3676}{0.375}\approx0.0196\approx2\%$.
 
 %% =====================================================================
 \question{13}{An endurance competition}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2004 \emph{Hints and Answers} (OCR), which uses the same method and adds nothing that changes the scheme.}
 \qsummary{In each round every remaining competitor independently passes with probability $p$ or fails and drops out. The prize
 goes to a competitor who passes a round that all the others remaining fail; none is awarded if all remaining competitors fail in the
 same round. With three competitors find the probability that (i) all three drop out in the same round; (ii) two drop out in round $r$
@@ -630,7 +639,7 @@ $2$--$3\times10^5$ competitions (\texttt{verify\_2004\_S3.py}, Q13).}
 
 %% =====================================================================
 \question{14}{Testing a standard deviation}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: its rounding of the final ratio (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{$X\sim N(\mu,\sigma^2)$ with $\mu$ known and $\sigma=\sigma_0$ or $\sigma_1>\sigma_0$. Using the mean $\overline X$ of $n$
 observations, test $H_0:\sigma=\sigma_0$ against $H_1:\sigma=\sigma_1$, accepting $H_0$ if $\mu-c<\overline X<\mu+c$. Explain why this
 two-sided form is appropriate; find $c$ in terms of $n$, $\sigma_0$ and $z_\alpha$; show that $\beta=\Prob(\text{accept }H_0\mid H_1)$
@@ -666,6 +675,7 @@ The minimum ratio is about $31$ (approached as $\alpha\to0.05$).
 \qtotal
 \begin{examnotes}
 \item A better test would use $\sum(X_i-\mu)^2$; not required.
+\item \emph{Hints and Answers} gives the bound as $\frac{\sigma_1}{\sigma_0}>\frac{1.960}{0.063}=\frac{280}9\approx30$; accept $30$ or $31$ (the exact quotient is $31.1$).
 \end{examnotes}
 \verified{$c$ gives size $\alpha$ for $n=1,4,25$; $\beta$ independent of $n$; $1.960/0.063\approx31.1$; $\beta$ at $\sigma_1/\sigma_0=32$ by
 simulation (\texttt{verify\_2004\_S3.py}, Q14).}

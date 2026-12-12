@@ -307,6 +307,34 @@ c = 1.96 * s0 / math.sqrt(nn)
 xb1 = rng.normal(0, s1 / math.sqrt(nn), Nsim)
 check("Q14 simulation σ1/σ0 = 32: β ≈ 0.049 < 0.05", abs(np.mean(np.abs(xb1) < c) - (2 * Phi(1.96 / 32) - 1)) < 0.003 and 2 * Phi(1.96 / 32) - 1 < 0.05)
 
+# ---------------------------------------------------------------- cross-checks: 2004 Hints and Answers (OCR)
+al = sp.symbols("al", positive=True)
+# Q4: S/T = (pi/4) cos a (2 - cos^2 a); maximum where cos^2 a = 2/3, value (pi/3) sqrt(2/3) > sqrt(2/3) > 4/5
+rat = sp.pi / 4 * sp.cos(al) * (2 - sp.cos(al)**2)
+amax = sp.acos(sp.sqrt(sp.Rational(2, 3)))
+check("H&A Q4 d/da of ratio vanishes at cos^2 a = 2/3; max = (pi/3)sqrt(2/3) > 4/5",
+      abs(float(sp.diff(rat, al).subs(al, amax))) < 1e-14 and abs(float(rat.subs(al, amax) - sp.pi / 3 * sp.sqrt(sp.Rational(2, 3)))) < 1e-14
+      and sp.Rational(16, 24) > sp.Rational(16, 25))
+# Q7: integration by parts: I_{n+1} = -1/(n 2^n) + I_n
+tt = sp.symbols("tt", positive=True)
+In = lambda n: sp.integrate(tt**(n - 1) / (tt + 1)**n, (tt, 0, 1))
+check("H&A Q7 I_{n+1} = I_n - 1/(n 2^n) for n = 1..5 (exact)",
+      all(sp.simplify(In(n + 1) - In(n) + sp.Rational(1, n * 2**n)) == 0 for n in range(1, 6)))
+# Q8: H&A's curves through (1,1), (2,2), (4,4)
+X_, Y_ = sp.symbols("X_ Y_")
+check("H&A Q8 y^2+(x-1)^2=1, y^2=2x, (x+2)^2-2y^2=4 are y^2 = Cx^2 + 2x with C = -1, 0, 1/2",
+      sp.expand(Y_**2 + (X_ - 1)**2 - 1 - (Y_**2 - (-X_**2 + 2 * X_))) == 0
+      and sp.expand((X_ + 2)**2 - 2 * Y_**2 - 4 + 2 * (Y_**2 - (X_**2 / 2 + 2 * X_))) == 0)
+# Q9: H&A says the hoop turns opposite to the mouse; the moment beyond the limit is in the mouse's sense (see scheme)
+th_ = 2 * math.atan(0.4) + 0.1
+mom_N = math.sin(th_); mom_F = -0.4 * (1 + math.cos(th_))    # per unit a N; anticlockwise positive, mouse moving anticlockwise
+check("H&A Q9 disagreement: with F = muN the net moment (N part + friction part) is anticlockwise, the mouse's sense",
+      mom_N + mom_F > 0 and mom_F < 0)
+# Q12: relative error (9/24 - e^-1)/(9/24) ~ 2%
+check("H&A Q12 relative error 1 - (8/3)e^-1 = 0.019 (about 2%)", abs((1 - 8 / 3 * math.exp(-1)) - 0.0190) < 5e-4)
+# Q14: H&A bound 1.960/0.063 = 280/9 = 31.1 ('about 30')
+check("H&A Q14 1.960/0.063 = 280/9", Fr(1960, 63) == Fr(280, 9))
+
 print()
 print(f"{len(FAILS)} failure(s)" if FAILS else "ALL CHECKS PASS")
 sys.exit(1 if FAILS else 0)

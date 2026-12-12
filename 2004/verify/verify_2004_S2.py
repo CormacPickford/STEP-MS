@@ -332,6 +332,47 @@ pa, pb, pc = U.mean(axis=0)
 rhs = pa + pb + pc - np.mean(U[:, 0] & U[:, 1]) - np.mean(U[:, 1] & U[:, 2]) - np.mean(U[:, 2] & U[:, 0]) + np.mean(U.all(axis=1))
 check("Q14 inclusion-exclusion identity holds exactly on simulated events", abs(lhs - rhs) < 1e-12)
 
+# ---------------------------------------------------------------- cross-checks: 2004 Hints and Answers (OCR)
+xx = sp.symbols("xx")
+# Q1: H&A says squaring twice gives x^4 - 6x^3 + 9x^2 - 4x = 0 for all three parts (roots 0, 1, 4)
+quart = xx**4 - 6 * xx**3 + 9 * xx**2 - 4 * xx
+check("H&A Q1 quartic x^4-6x^3+9x^2-4x = x(x-1)^2(x-4)", sp.expand(xx * (xx - 1)**2 * (xx - 4) - quart) == 0)
+# (i) sqrt(3x^2+1) = 2x+1 - sqrt x -> 2(2x+1)sqrt x = x^2+5x -> 4x(2x+1)^2 - x^2(x+5)^2
+e1 = sp.expand(4 * xx * (2 * xx + 1)**2 - xx**2 * (xx + 5)**2)
+# (ii) sqrt(3x^2+1) = 2 sqrt x - x + 1 -> 3x^2+1 = 4x + (1-x)^2 + 4(1-x)sqrt x -> 2x^2+2x... square
+e2 = sp.expand((3 * xx**2 + 1 - 4 * xx - (1 - xx)**2)**2 - 16 * (1 - xx)**2 * xx)
+# (iii) sqrt(3x^2+1) = 2 sqrt x + x - 1
+e3 = sp.expand((3 * xx**2 + 1 - 4 * xx - (xx - 1)**2)**2 - 16 * (xx - 1)**2 * xx)
+check("H&A Q1 each part squares out to a multiple of the same quartic",
+      all(sp.simplify(sp.cancel(e / quart)).is_number for e in [e1, e2, e3]))
+# Q2: S = 2 sqrt(alpha^2 - 8) lies on 4 alpha^2 - S^2 = 32
+al = sp.symbols("al", positive=True)
+check("H&A Q2 S=2sqrt(a^2-8) is the hyperbola 4a^2 - S^2 = 32, through (2sqrt2, 0), asymptote S = 2a",
+      sp.simplify(4 * al**2 - (2 * sp.sqrt(al**2 - 8))**2 - 32) == 0 and sp.limit(2 * sp.sqrt(al**2 - 8) - 2 * al, al, sp.oo) == 0)
+# Q3: near x = 2, y ~ 6(x-2)^4 (a minimum, not an inflexion)
+yy = xx * (xx + 1) * (xx - 2)**4
+check("H&A Q3 y/(x-2)^4 -> 6 as x -> 2", sp.limit(yy / (xx - 2)**4, xx, 2) == 6)
+# Q5: putting t = 0 and t = pi/2 gives B = pi + (pi/2)A and A = -2 + (pi/2)B, so A = -2, B = 0
+A_, B_ = sp.symbols("A_ B_")
+I = lambda tt: sp.integrate((xx + A_ * sp.sin(xx) + B_ * sp.cos(xx)) * sp.sin(xx + tt), (xx, 0, sp.pi))
+eqs = [sp.Eq(B_, 0 + I(0)), sp.Eq(sp.pi / 2 + A_, sp.pi / 2 + I(sp.pi / 2))]
+check("H&A Q5 t=0 and t=pi/2 equations give A=-2, B=0", sp.solve(eqs, [A_, B_]) == {A_: -2, B_: 0})
+# Q7: x = sin(5pi/8) satisfies 8x^4 - 8x^2 + 1 = 0 with x^2 = 1/2 + 1/(2 sqrt2)
+s58 = sp.sin(5 * sp.pi / 8)
+check("H&A Q7 sin^2(5pi/8) = 1/2 + 1/(2sqrt2), root of 8x^4-8x^2+1",
+      abs(float(s58**2 - (sp.Rational(1, 2) + 1 / (2 * sp.sqrt(2))))) < 1e-14 and abs(float(8 * s58**4 - 8 * s58**2 + 1)) < 1e-14)
+# Q10(ii): at t=2, KE = 32 + 48 = 80 J, PE gained 40 J, initial KE 144 J, so friction 24 J
+vP, vQ = 4.0, 6 - 6 * (1 - math.sqrt(2 / 3))
+check("H&A Q10 v_Q(2) = 2sqrt6; KE 80 J; PE 40 J; 144 - 80 - 40 = 24 J",
+      abs(vQ - 2 * math.sqrt(6)) < 1e-12 and abs(0.5 * 4 * vP**2 + 0.5 * 4 * vQ**2 - 80) < 1e-9
+      and abs(4 * 10 * 0.5 * (1 + 1) - 40) < 1e-12 and abs(2 * 0.5 * 4 * 36 - 80 - 40 - 24) < 1e-12)
+# Q12: H&A form of h, sqrt((1/a) ln(2/(1+e^-a))), equals ours
+check("H&A Q12 h = sqrt((1/a) ln(2/(1+e^{-a}))) agrees with the scheme",
+      all(abs(math.sqrt(math.log(2 / (1 + math.exp(-A))) / A) - math.sqrt(-math.log((1 + math.exp(-A)) / 2) / A)) < 1e-14 for A in [0.3, 1, 2.5]))
+# Q14: original paper asks P(at least one pudding empty) = 3[(2/3)^r - (1/3)^r]
+check("H&A Q14 P_r = 3[(2/3)^r - (1/3)^r] = 1 - P(none empty)",
+      all(3 * (Fr(2, 3) ** r - Fr(1, 3) ** r) == 1 - p_all(r) for r in range(1, 12)))
+
 print()
 print(f"{len(FAILS)} failure(s)" if FAILS else "ALL CHECKS PASS")
 sys.exit(1 if FAILS else 0)

@@ -21,28 +21,34 @@ Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbque
 (\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
 
 \textbf{Provenance.} No official mark scheme for 2004 has been published, and no Freedom of Information release of one was
-found. Cambridge did publish brief \emph{Hints and Answers} for the 2004 papers (the earliest such booklet that is publicly
-available), but the only copy found is a scanned image with no text layer, on a host that this build environment cannot reach,
-so it could \textbf{not} be read and nothing here is taken from it. None of the fourteen questions is among the problems solved
-in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016). Every scheme in this document is therefore
-\textbf{self-generated}: the solutions were worked from first principles and every final answer and key intermediate result was
+found. OCR did publish \emph{Hints and Answers} for the 2004 papers (the earliest such booklet that is publicly available;
+scanned copy at \url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2004\%20Hints\%20and\%20Answers.pdf}). It gives worked hints and final answers but \textbf{no mark allocations}. These schemes were first
+written independently, then the booklet was read (by optical character recognition, checked against the page images) and every
+answer compared with it: \textbf{all fourteen agree}. Where the booklet adds a method, a warning or a marking point, it has been
+added to the question's notes and the question is labelled \textbf{adapted} (Q1--5, 7--10, 12, 14); Q6, Q11 and Q13 are labelled
+\textbf{self-generated}, with the agreement noted. None of the questions is in S.~Siklos, \emph{Advanced Problems in Mathematics}
+(Open Book Publishers, 2016). Every final answer and key intermediate result, including each point taken from the booklet, was
 checked by computer algebra, exact arithmetic, exhaustive search, simulation or numerical integration
-(\texttt{2004/verify/verify\_2004\_S2.py}, 85 checks, all pass). Each question carries its own provenance label.
+(\texttt{2004/verify/verify\_2004\_S2.py}, 93 checks, all pass).
 
 \textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
 mark schemes; they are the author's judgement, not Cambridge Assessment's.
 \end{tcolorbox}
 
 \subsection*{How the paper was read, and notes on the questions}
-The build environment cannot reach the question database, so the questions were read from the database's \LaTeX{} source
-(\texttt{04-S2.tex}) through a web-reading tool: every formula verbatim, the instructions closely paraphrased, and the key
-phrases of Q9, Q10, Q13 and Q14 verbatim. The paper has fourteen questions (eight pure, three mechanics, three probability).
+The questions were first read from the database's \LaTeX{} source (\texttt{04-S2.tex}) through a web-reading tool: every
+formula verbatim, the instructions closely paraphrased, and the key phrases of Q9, Q10, Q13 and Q14 verbatim. The source itself and
+a scan of the original paper were later obtained and used to settle the points below. The paper has fourteen questions (eight pure, three mechanics, three probability).
 Points a marker should know:
 \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
 \item \textbf{Q10 (transcription error).} The database source asks to show that the particles collide ``$(3-\sqrt6)b+1$'' seconds
-after $P$ is projected; no $b$ is defined. The correct time is $(3-\sqrt6)T+1$ (verified), so $b$ is a slip for $T$.
+after $P$ is projected; no $b$ is defined. The original paper prints $(3-\sqrt6)T+1$, which is correct (verified).
+\item \textbf{Q14 (database differs from the original).} The original paper asks for the probability that \emph{at least one
+pudding contains no sixpence}; the database asks for the complementary probability. Either form is accepted.
+\item \textbf{Q9.} The \emph{Hints and Answers} proves the result as $\tan(\alpha+\beta)$ with $\beta$ measured the other way; the
+paper asks for $\tan(\alpha-\beta)$, as proved here (see the Q9 notes).
 \item Q10(ii) asks for ``the energy lost due to friction'' without saying whose; this scheme gives the total for both particles
-($24$\,J) and accepts $20$\,J for $P$ alone if clearly labelled.
+($24$\,J, as the \emph{Hints and Answers} does) and accepts $20$\,J for $P$ alone if clearly labelled.
 \item Q14 does not state that each sixpence is equally likely to be in each pudding, independently of the others; that model is
 the natural reading of ``stirs \dots\ thoroughly'' and is assumed (candidates should say so).
 \item Q4 and Q9 depend on diagrams that are not in the source; the geometry used here reproduces every printed result.
@@ -84,7 +90,7 @@ $\vect R=\vect c+\frac72\vect a-\frac12\vect b$.\\
 
 %% =====================================================================
 \question{1}{Three surd equations}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: the observation that all three parts reduce to one quartic (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{Find all real $x$ satisfying (i) $\sqrt{3x^2+1}+\sqrt x-2x-1=0$; (ii) $\sqrt{3x^2+1}-2\sqrt x+x-1=0$;
 (iii) $\sqrt{3x^2+1}-2\sqrt x-x+1=0$.}
 
@@ -121,13 +127,14 @@ At $s=1,2$ the right-hand side is $2,7>0$: $x=1,\ 4$.
 \item The three equations differ only in signs, and the same cubic-type factorisations appear; examiners should expect candidates
 to notice $s=1$ always works. Answers without any check of spurious roots lose the E marks even when the final lists are right.
 \item Squaring without the substitution (working with $\sqrt x$ directly) is fine if the algebra is equivalent.
+\item \emph{Hints and Answers}: isolate the surds and square, twice. All three equations lead to the same quartic $x^4-6x^3+9x^2-4x=0$, i.e.\ $x(x-1)^2(x-4)=0$; each part is then a matter of checking which of $0,1,4$ satisfy the original equation, since squaring can introduce spurious roots. Withhold the final A mark in a part unless every candidate root has been checked.
 \end{examnotes}
 \verified{the three factorisations symbolically; each root substituted; a fine numerical scan of $(0,60]$ finds no other roots
 (\texttt{verify\_2004\_S2.py}, Q1).}
 
 %% =====================================================================
 \question{2}{An inequality with $|x|$}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: the completed-square route and the description of the graph of $S$ (notes below). The booklet gives no marks; the allocation is ours.}
 \qsummary{For $x^2-\alpha|x|+2<0$ $(*)$: prove there is no real solution if $|\alpha|<2\sqrt2$; solve $(*)$ when $\alpha=3$;
 for $\alpha>2\sqrt2$ find the total length $S$ of the solution intervals, deduce $S<2\alpha$, and sketch $S$ against $\alpha$.}
 
@@ -170,12 +177,14 @@ For $\alpha\le2\sqrt2$ there is no solution, so $S=0$ there (if the sketch cover
 \begin{examnotes}
 \item The asymptote: $2\alpha-2\sqrt{\alpha^2-8}=\frac{16}{\alpha+\sqrt{\alpha^2-8}}\to0$.
 \item For $\alpha\le-2\sqrt2$ both roots $y_\pm$ are negative, so there are no solutions either; not required.
+\item \emph{Hints and Answers}: write $x^2-\alpha|x|+2=\bigl(|x|-\frac\alpha2\bigr)^2+2-\frac{\alpha^2}4$; then $|\alpha|<2\sqrt2$ gives a positive expression at once, with no need to treat $x>0$ and $x<0$ separately, and still less to use calculus.
+\item \emph{Hints and Answers}: the graph of $S$ is the part of the hyperbola $4\alpha^2-S^2=32$ in the first quadrant, starting at $(2\sqrt2,0)$ and approaching $S=2\alpha$ from below; the sketch should leave the other quadrants empty.
 \end{examnotes}
 \verified{the $\alpha=3$ set by sympy; $S$ numerically for $\alpha=3,4,10$; the asymptote (\texttt{verify\_2004\_S2.py}, Q2).}
 
 %% =====================================================================
 \question{3}{Curve sketching}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: the warning about the point $(2,0)$ and the features of the two derived sketches (notes below). The booklet gives no marks; the allocation is ours.}
 \qsummary{For $y=x(x+1)(x-2)^4$, find and classify all stationary points and sketch the curve. Then sketch, separately,
 (i) $y^2=x(x+1)(x-2)^4$ and (ii) $y=x^2(x^2+1)(x^2-2)^4$.}
 
@@ -212,13 +221,15 @@ curve with two humps.
 \item In (i), the upper branch for $x\ge0$ has its maximum where $\frac{\dd}{\dd x}\bigl[(x-2)^4x(x+1)\bigr]=0$, i.e.\ at the same
 $x=\frac12$ as $C$ (with $y=\sqrt{243/64}$); candidates need not find it.
 \item A sketch of (ii) that is negative anywhere, or that is not symmetric, loses the sketch marks.
+\item \emph{Hints and Answers}: ``$y''=0$ at $x=2$, so $(2,0)$ is a point of inflexion'' is \textbf{false}: near $x=2$, $y\approx6(x-2)^4$, so $(2,0)$ is a minimum. Give no credit for calling it an inflexion. It is also unnecessary to simplify $y''$ before substituting.
+\item \emph{Hints and Answers}: sketch (i) is symmetric about the $x$-axis with no part in $-1<x<0$; sketch (ii) is symmetric about the $y$-axis with no part below the $x$-axis. Both follow from the sketch of $C$.
 \end{examnotes}
 \verified{the factorised derivative; stationary values; natures by sign and higher derivatives; the stationary points of (ii)
 (\texttt{verify\_2004\_S2.py}, Q3).}
 
 %% =====================================================================
 \question{4}{A rod and a table round a corner}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: the emphasis on variable angles and its formulation for the table (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{Two corridors of widths $a$ and $b$ ($a\ne b$) meet at a right angle. Show that a rod carried horizontally round the
 corner must have $L\le a\cosec\alpha+b\sec\alpha$ with $\tan^3\alpha=a/b$. For a rectangular table-top of width $w$ and length
 $l$, show $l\le a\cosec\beta+b\sec\beta-2w\cosec2\beta$, where $w=\frac{a-b\tan^3\beta}{1-\tan^2\beta}\cos\beta$.}
@@ -259,13 +270,14 @@ $a\ne b$ ensures $\beta\ne\frac\pi4$ here, so the division by $1-\tan^2\beta$ is
 full credit.
 \item With $w=0$ the table result reduces to the rod result: a good check for candidates.
 \item The conditions are necessary (the question says ``show that $L\le\dots$''); no sufficiency argument is needed.
+\item \emph{Hints and Answers}: $\alpha$ is a constant fixed by $a$ and $b$ (and $\beta$ by $a$, $b$, $w$); a separate variable angle is needed for the general position of the rod or table, and the bound comes from requiring the condition for every value of it. Its table formulation, $y=a\cosec\phi+b\sec\phi-2w\cosec2\phi$, is the one used here; other formulations are possible.
 \end{examnotes}
 \verified{the minimum of $a\cosec\theta+b\sec\theta$ numerically; the outer-edge length from coordinates; the stationary condition for
 $w$ symbolically and at numerical minima (\texttt{verify\_2004\_S2.py}, Q4).}
 
 %% =====================================================================
 \question{5}{An integral equation}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: the alternative way of finding $A$ and $B$ (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{Evaluate $\int_0^\pi x\sin x\,\dd x$ and $\int_0^\pi x\cos x\,\dd x$. Show that a solution of
 $\f(t)=t+\int_0^\pi\f(x)\sin(x+t)\,\dd x$ $(*)$ has the form $t+A\sin t+B\cos t$ with $A=\int_0^\pi\f(x)\cos x\,\dd x$,
 $B=\int_0^\pi\f(x)\sin x\,\dd x$; find $A$ and $B$ by substituting back into $(*)$.}
@@ -299,13 +311,14 @@ So $\f(t)=t-2\sin t$; check: $\int_0^\pi(x-2\sin x)\sin(x+t)\,\dd x=\pi\cos t-2\
 \qtotal
 \begin{examnotes}
 \item The question's ``show that'' is the necessity argument; there is exactly one solution because $1-\frac{\pi^2}4\ne0$.
+\item \emph{Hints and Answers} alternative: substitute $t=0$ and $t=\frac\pi2$ in the identity, giving $B=\pi+\frac\pi2A$ and $A=-2+\frac\pi2B$, so $A=-2$, $B=0$. Full credit, with the same marks as comparing coefficients.
 \end{examnotes}
 \verified{both integrals and the linear system symbolically; $\f(t)=t-2\sin t$ substituted numerically into $(*)$ at four values of $t$
 (\texttt{verify\_2004\_S2.py}, Q5).}
 
 %% =====================================================================
 \question{6}{Resolving vectors}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2004 \emph{Hints and Answers} (OCR), which uses the same method and adds nothing that changes the scheme.}
 \qsummary{$\vect a$, $\vect b$ lie in a plane $\Pi$ with $|\vect a|=1$, $\vect a\cdot\vect b=3$. Find $\vect p\parallel\vect a$ and
 $\vect q\perp\vect a$ in $\Pi$ with $\vect p+\vect q=\vect a+\vect b$. Given also $\vect c$ (not parallel to $\Pi$) with
 $\vect a\cdot\vect c=-2$, $\vect b\cdot\vect c=2$ and $|\vect b|=5$, find $\vect P\parallel\vect p$, $\vect Q\parallel\vect q$ and
@@ -346,7 +359,7 @@ the method marks.
 
 %% =====================================================================
 \question{7}{Interval bisection}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: its algebraic route to $\sin\frac{5\pi}8$ (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{Show graphically that $\f(x)=2\sin x-x$ has exactly one root in $I_0=[\frac\pi2,\pi]$. With the bisection rule
 (keep the half on which $\f$ changes sign), use $\frac1{\sqrt2}\approx0.7$ and $\pi\approx\sqrt{10}$ to show
 $I_2=[\frac\pi2,\frac58\pi]$, and find $I_3$.}
@@ -382,13 +395,14 @@ The margins ($3.4$ vs $3.9$; $3.84$ vs $3.16$) are large compared with the error
 \item The root is $x\approx1.8955$, inside $[\frac{9\pi}{16},\frac{5\pi}8]\approx[1.767,1.963]$.
 \item Decimal evaluation of $\sin$ by calculator is not in the spirit of the question; award the method marks only if the given
 approximations are used.
+\item \emph{Hints and Answers} route for $I_2$: $x=\sin\frac{5\pi}8$ satisfies $2x\sqrt{1-x^2}=\sin\frac{3\pi}4=\frac1{\sqrt2}$, so $8x^4-8x^2+1=0$ and $x^2=\frac12+\frac1{2\sqrt2}\approx0.85$; then $4x^2-\frac{25\pi^2}{64}\approx\frac{17}5-\frac{125}{32}<0$. Equivalent to the half-angle route; full credit. For $I_1$ it compares $2$ with $\frac{9\pi^2}{16}\approx\frac{45}8$.
 \end{examnotes}
 \verified{monotonicity on $I_0$; each comparison with the given approximations and with exact values; the root by Brent's method
 (\texttt{verify\_2004\_S2.py}, Q7).}
 
 %% =====================================================================
 \question{8}{Comparing solutions of $\dot x=(1-x^n)^{1/n}$}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: its guidance on invalid arguments, on quoting the $\arcsin$ integral and on the $n=3$ sketch (notes below). The booklet gives no marks; the allocation is ours.}
 \qsummary{For $\frac{\dd x}{\dd t}=(1-x^n)^{1/n}$ with $x=0$ at $t=0$: (i) solve for $n=1$ and sketch for $t>0$; (ii) prove
 $1-x<(1-x^2)^{1/2}$ for $0<x<1$, use it to sketch the $n=2$ solution on the same axes, then solve it by $x=\sin y$; (iii) given
 $(1-x^2)^{1/2}<(1-x^3)^{1/3}$ on $(0,1)$, sketch the $n=3$ solution without solving and show that it reaches $x=1$ before $t=\frac\pi2$.}
@@ -427,13 +441,16 @@ $\int_0^1(1-x^3)^{-1/3}\dd x<\int_0^1(1-x^2)^{-1/2}\dd x=\frac\pi2$.
 \begin{examnotes}
 \item The actual time for $n=3$ is $\int_0^1(1-x^3)^{-1/3}\dd x=\frac{2\pi}{3\sqrt3}\approx1.209$; not required.
 \item After reaching $x=1$ the solutions can stay at $x=1$ (the right-hand side is then $0$); candidates may mention this.
+\item \emph{Hints and Answers}: arguments that run the wrong way (assume $1-x<(1-x^2)^{1/2}$ and deduce something true, such as $x-x^2>0$) are invalid; they can be rescued only by making every step an explicit ``$\Leftarrow$''. Withhold the E mark otherwise.
+\item \emph{Hints and Answers}: the question does not allow $\int(1-x^2)^{-1/2}\dd x=\sin^{-1}x+c$ to be quoted without proof; the substitution $x=\sin y$ is required for the M mark.
+\item \emph{Hints and Answers}: the $n=3$ sketch should make clear that once $x$ reaches $1$ it stays there.
 \end{examnotes}
 \verified{each solution; the inequalities on a grid; a numerical $n=3$ solution above $\sin t$; the $n=3$ time by quadrature
 (\texttt{verify\_2004\_S2.py}, Q8).}
 
 %% =====================================================================
 \question{9}{A loaded hemisphere}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: the moments-about-the-contact-point route and the note on its sign convention (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{A non-uniform solid hemisphere (mass $M$, base radius $r$, centre of gravity $G$ at distance $p$ from the base and
 $\sqrt{p^2+q^2}$ from the centre of the base) rests on its curved surface on a horizontal plane. A particle of mass $m$ is fixed at
 the lowest point $A$ of the rim of the base; find the angle $\alpha$ the base then makes with the horizontal. The particle is moved
@@ -475,13 +492,14 @@ Alternatively by moments about the contact point in each position: $Mg$ and $mg$
 \item The tilt of the base in the unloaded position is $\arctan\frac qp$; this is the $m=0$ case of both formulae, a useful check.
 \item Candidates who place $A$ on the side away from $G$ get $\tan\alpha=\frac{Mq-mr}{Mp}$ and $\tan\beta=\frac{Mq+mr}{Mp}$; the
 final result then has the opposite sign. Award the method marks.
+\item \emph{Hints and Answers} takes moments about the point of contact: $mgr\cos\alpha=Mg(p\sin\alpha-q\cos\alpha)$, so $\tan\alpha=\frac{Mq+mr}{Mp}$. For the second position it writes $mgr\cos\beta=Mg(p\sin\beta+q\cos\beta)$, so $\tan\beta=\frac{mr-Mq}{Mp}$, and states $\tan(\alpha+\beta)=\frac{2mMrp}{M^2(p^2+q^2)-m^2r^2}$, adding that if the sense of rotation is taken into account $\beta$ becomes $-\beta$. The question (original paper and database alike) asks for $\tan(\alpha-\beta)$, which is what this scheme proves with both tilts measured in the same sense. Accept either convention if it is stated and used consistently. The booklet also insists on a properly annotated diagram of a possible equilibrium.
 \end{examnotes}
 \verified{the identity symbolically; the tilts by minimising the height of the combined centre of mass numerically
 (\texttt{verify\_2004\_S2.py}, Q9).}
 
 %% =====================================================================
 \question{10}{Two particles on a rough slope}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: the energy-balance alternative for (ii), and confirmation that it also intends the total for both particles (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{$P$ is projected up a line of greatest slope of a rough plane inclined at $30^\circ$, from $A$, at $6\,$m\,s$^{-1}$; $Q$ is
 projected in the same way $T$ seconds later. $\mu=\frac1{5\sqrt3}$, both masses $4\,$kg, $g=10$. (i) For $T<1+\sqrt{3/2}$ show
 they collide $(3-\sqrt6)T+1$ seconds after $P$ is projected. (ii) For $T=1+\sqrt{2/3}$ find the energy lost to friction up to the
@@ -521,13 +539,15 @@ Check by energy for $P$: $72-\frac12\cdot4\cdot4^2-4\cdot10\cdot\frac12=72-32-20
 \item \textbf{Transcription error:} the database source prints the collision time as ``$(3-\sqrt6)b+1$''; $b$ is not defined
 in the question and must be read as $T$.
 \item The friction force is the same ($4\,$N) whichever way a particle moves, so the energy lost is $4\times$(total distance).
+\item \emph{Hints and Answers} alternative for (ii): at $t=2$, $v_P=4$ and $v_Q=2\sqrt6\,$m\,s$^{-1}$, so the kinetic energy is $80\,$J; the potential energy gained is $40\,$J; so friction took $144-80-40=24\,$J. Or directly: friction force $4\,$N times total distance $6\,$m. It gives $24\,$J, the total for both particles, as this scheme does.
+\item The original question paper (scanned copy) prints the collision time as $(3-\sqrt6)T+1$, confirming that the database's ``$b$'' is a transcription slip.
 \end{examnotes}
 \verified{the collision time symbolically and by simulation at $T=1.3$; the $T=1+\sqrt{2/3}$ case and both energy balances
 (\texttt{verify\_2004\_S2.py}, Q10).}
 
 %% =====================================================================
 \question{11}{Two trains}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2004 \emph{Hints and Answers} (OCR), which uses the same method and adds nothing that changes the scheme.}
 \qsummary{Train $A$ (mass $m$) has maximum power $Pv^{3/2}$, train $B$ (mass $2m$) $2Pv^{3/2}$; both have resistance $kv$. Starting
 from (almost) rest at full power at $t=0$: (i) show $v_A=\frac{P^2}{k^2}(1-\ee^{-kt/2m})^2$ and write down $v_B$; (ii) find $v_A$, $v_B$
 when $9v_A=4v_B$; (iii) both engines are then switched off; show that afterwards $k^2v_B^2=4P^2v_A$.}
@@ -567,7 +587,7 @@ at three times (\texttt{verify\_2004\_S2.py}, Q11).}
 
 %% =====================================================================
 \question{12}{A truncated density}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: the description of the sketch (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{Sketch $y=kx\ee^{-ax^2}$ for $x\ge0$. $X$ has density $kx\ee^{-ax^2}$ on $[0,1]$. Show $k=\frac{2a}{1-\ee^{-a}}$; find the
 mode $m$ (cases $a<\frac12$, $a>\frac12$) and the median $h$; show $h>m$ when $a>-\ln(2\ee^{-1/2}-1)$, that this exceeds $\frac12$,
 and that then $\Prob(X>m\mid X<h)=\frac{2\ee^{-1/2}-\ee^{-a}-1}{1-\ee^{-a}}$.}
@@ -602,13 +622,14 @@ $=\dfrac{1-\ee^{-a}-2+2\ee^{-1/2}}{1-\ee^{-a}}=\dfrac{2\ee^{-1/2}-\ee^{-a}-1}{1-
 \qtotal
 \begin{examnotes}
 \item At $a=\frac12$ both cases give $m=1$; either inequality sign for the boundary case is acceptable.
+\item \emph{Hints and Answers}: the sketch of $y=kx\ee^{-ax^2}$ ($x\ge0$) is unimodal and lies in the first quadrant, with $y'(0^+)>0$ and $y\to0$ as $x\to\infty$. It also gives $h=\sqrt{\frac1a\ln\frac2{1+\ee^{-a}}}$ (the same as here) and advises setting out the seven separate tasks in an orderly way.
 \end{examnotes}
 \verified{normalisation and the turning point symbolically; the median, the threshold ($\approx1.546$) and the comparison $h>m$ on a
 scan of $a$; the conditional probability at three values of $a$ (\texttt{verify\_2004\_S2.py}, Q12).}
 
 %% =====================================================================
 \question{13}{Drawing balls for a reward}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2004 \emph{Hints and Answers} (OCR), which uses the same method and adds nothing that changes the scheme.}
 \qsummary{A bag has $b$ balls, $r$ red, the rest white; they are drawn without replacement and the player may stop at any time,
 earning \pounds1 per white ball, but drawing a red ball forfeits everything. After $n$ whites in $n$ draws, find the expected gain
 from the next draw and show it is $0$ when $n=\frac{b-r}{r+1}$. Show the expected reward is maximised by aiming for
@@ -650,7 +671,7 @@ a simulation for $b=9$, $r=2$ (\texttt{verify\_2004\_S2.py}, Q13).}
 
 %% =====================================================================
 \question{14}{Sixpences in puddings}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2004 \emph{Hints and Answers} (OCR), which reaches the same answers. Taken from it: the second explanation of the identity and the form of the probability asked for in the original paper (notes below). The booklet gives no marks; the allocation is ours.}
 \qsummary{Explain the inclusion--exclusion formula for $\Prob(A\cup B\cup C)$. A cook stirs $r$ sixpences into a mixture and divides
 it into three equal puddings. Find the probability that every pudding contains at least one sixpence; show that $r\ge6$ is needed
 for the probability that some pudding has none to be below $\frac13$; given $r=6$ and that every pudding has one, find the probability
@@ -691,6 +712,8 @@ $\Prob(2,2,2\mid\text{all have one})=\dfrac{90}{540}=\dfrac16$.
 state it get B1.
 \item Treating the sixpences as indistinguishable and the ``stars and bars'' outcomes as equally likely (giving $\frac1{10}$) is a
 standard error.
+\item \emph{Hints and Answers}: the identity may be explained by a diagram or by replacing $B$ with $B\cup C$ in $\Prob(A\cup B)=\Prob(A)+\Prob(B)-\Prob(A\cap B)$; either earns the marks.
+\item The original paper (scanned copy) asks for the probability that \emph{at least one pudding contains no sixpence}; the database asks for its complement, \emph{each pudding contains at least one}. The booklet gives $P_r=3\bigl[(\frac23)^r-(\frac13)^r\bigr]$, with $P_5=\frac{31}{81}>\frac13$ and $P_6=\frac7{27}<\frac13$. Accept either form.
 \end{examnotes}
 \verified{the formula by enumeration for $r\le8$; the condition $r\ge6$ for $r\le40$; the $\frac16$ by enumeration of all $3^6$
 placements (\texttt{verify\_2004\_S2.py}, Q14).}
