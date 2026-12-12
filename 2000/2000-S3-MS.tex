@@ -1,0 +1,765 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2000}{III}{https://step.maths.org/sites/default/files/stepdbquestions/00/00-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/00/00-S3.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2000}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/00/00-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 2000 has been published, and no Freedom of Information release of
+one was found. Question~6 is solved as Problem~48 (``Solving a quartic'', 2000 Paper~III) of S.~Siklos,
+\emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY); our scheme was written independently and
+its answers agree with that solution. No other 2000 Paper~III question is in the book. Every scheme in this document is
+\textbf{self-generated}: the solutions were worked from first principles and every final answer and key intermediate
+result was checked by computer algebra, exact arithmetic, simulation or numerical integration
+(\texttt{2000/verify/verify\_2000\_S3.py}, 78 checks, all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and notes on the questions}
+The questions were read from the database's exact \LaTeX{} source (\texttt{00-S3.tex}), opened in a browser, so every
+formula below was compared with the source character by character; key data (Q3, Q4, Q7, Q10, Q11, Q12) were also
+compared with a text extraction of a copy of the original paper. The paper has fourteen questions (eight pure, three mechanics, three
+probability). The source has no transcription error that affects the mathematics. One question has a flaw a marker
+must know about:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q4: the first claim fails at $|a|=1$.} The question asks to prove that $y=x+c$ always meets
+$y=\frac{x(x-2)(x-a)}{x^2-1}$ when $|a|\ge1$. That is true for $|a|>1$, but at $a=1$ the curve is $y=\frac{x(x-2)}{x+1}$ with the
+point $x=1$ removed, and the lines $y=x-\frac32$ and $y=x-3$ miss it (the only common point would be at the hole); at
+$a=-1$ the lines $y=x-\frac12$ and $y=x-1$ miss it similarly. The expected (discriminant) argument does not notice the
+excluded points $x=\pm1$. The scheme gives full marks for the standard argument, and credits a candidate who spots the
+exception. (The text extraction of the original available to us cannot show reliably whether it prints $\ge$ or $>$.)
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Two hyperbolas and a square & $Q=(-a,-b)$; $M=(-b,a)$, $N=(b,-a)$; $P,M,Q,N$ are successive $90^\circ$ rotations of $P$ about $O$.\\
+2 & An integral by substitution & $\int_{3/2}^2\sqrt{\frac{x-1}{3-x}}\,\dd x=\frac{\pi+3\sqrt3-6}6$; general case by $x=\frac{a+b}2-\frac{b-a}2\cos\theta$.\\
+3 & Equilateral triangles on a triangle & $N=(1-\alpha)p-\alpha^2r$, $L=\alpha(p+q)$, $M=-(q+r)$; $LC$, $MA$, $NB$ pass through $O$, each of length $p+q+r$.\\
+4 & Lines meeting a rational curve & $(a+2+c)x^2-(2a+1)x-c=0$, discriminant in $c$ has discriminant $48(1-a^2)$; asymptote $y=x-a-2$. Claim false at $a=\pm1$.\\
+5 & Images under a $2\times2$ matrix & $\vect M=[\vect p\ \vect q][\vect a\ \vect b]^{-1}$; $\Delta(\vect a,\vect b)\vect c+\Delta(\vect c,\vect a)\vect b+\Delta(\vect b,\vect c)\vect a=\vect0$; $\Delta(\vect M\vect a,\vect M\vect b)=\det\vect M\,\Delta(\vect a,\vect b)$.\\
+6 & Factorising a quartic & $p=b+c-a^2$, $q=a(b-c)$, $r=bc$; $y^4-8y^3+23y^2-34y+39=(y^2-7y+13)(y^2-y+3)$.\\
+7 & $(1+\frac1n)^n$ and a product & $(1+\frac1n)^n\le\sum_0^n\frac1{r!}<\ee$; $\mathrm P(n)<(1+\frac1n)^n<\ee$; $\mathrm P(3)=\frac{135}{64}>2$; $L\approx2.384$.\\
+8 & A nonlinear recurrence & $a_n=1,1,2,5,13,34,\dots$; $a_n=3a_{n-1}-a_{n-2}$; roots $\alpha^{\pm2}$ of $x^2-3x+1$.\\
+9 & An elastic collision of discs & $V=\frac{2\vect u\cdot\vect n}{1+\mu}$; $\cos\phi=\frac{1+\mu}{2\sqrt{2\mu}}$; $3-\sqrt8\le\mu\le3+\sqrt8$.\\
+10 & A beam resting on a sphere & beam at $60^\circ$; $N=\frac32W$; $F=G=\frac{\sqrt3}2W$, $R=\frac52W$; $\mu_1=\frac1{\sqrt3}$, $\mu_2=\frac{\sqrt3}5$.\\
+11 & A rod tipping over a beam & $I_C=9ma^2$; $F=\frac32mg\sin\theta$, $R=\frac34mg\cos\theta$; $\mu_{\min}=\frac1{\sqrt2}$.\\
+12 & Sharing a lottery prize & $\Prob(\le3\text{ winners}\mid\text{you win})\approx5\ee^{-2}\approx\frac23$; $\E=3-\frac1N$.\\
+13 & First and last dice to show a six & $G_R=\frac{(1-q^n)t}{1-q^nt}$, $\E R=\frac1{1-q^n}=\frac{36}{11}$; $G_S=\frac{p^2t(1+qt)}{(1-qt)(1-q^2t)}$, $\E S=\frac2p-\frac1{1-q^2}=\frac{96}{11}$.\\
+14 & Uncorrelated but dependent & $\E(XY)-\E X\E Y=(a-pq)(x_1-x_2)(y_1-y_2)$; example $B=SA$ with $S=\pm1$ independent.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Two hyperbolas and a square}
+\provenance{self}{Written for this project.}
+\qsummary{Sketch $xy=1$ and $x^2-y^2=2$, which meet at $P(a,b)$ and $Q$; give $Q$. With $M$ the meet of the tangent to the
+first curve at $P$ and the tangent to the second at $Q$, and $N$ the meet of the tangent to the second at $P$ and the
+tangent to the first at $Q$, show $M=(-b,a)$, find $N$, and show $PMQN$ is a square.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.5cm,height=7.5cm,axis lines=middle,xmin=-3.2,xmax=3.2,ymin=-3.2,ymax=3.2,ticks=none,
+  xlabel={$x$},ylabel={$y$},axis equal image,clip=true]
+\addplot[blue,thick,domain=0.31:3.2,samples=100]{1/x};
+\addplot[blue,thick,domain=-3.2:-0.31,samples=100]{1/x};
+\addplot[red,thick,domain=-2.6:2.6,samples=100] ({sqrt(2+x^2)},{x});
+\addplot[red,thick,domain=-2.6:2.6,samples=100] ({-sqrt(2+x^2)},{x});
+\addplot[gray,dashed,domain=-3.2:3.2]{x}; \addplot[gray,dashed,domain=-3.2:3.2]{-x};
+\draw[black!70] (axis cs:1.5538,0.6436)--(axis cs:-0.6436,1.5538)--(axis cs:-1.5538,-0.6436)--(axis cs:0.6436,-1.5538)--cycle;
+\node[circle,fill,inner sep=1pt,label=right:{$P$}] at (axis cs:1.5538,0.6436) {};
+\node[circle,fill,inner sep=1pt,label=above:{$M$}] at (axis cs:-0.6436,1.5538) {};
+\node[circle,fill,inner sep=1pt,label=left:{$Q$}] at (axis cs:-1.5538,-0.6436) {};
+\node[circle,fill,inner sep=1pt,label=below:{$N$}] at (axis cs:0.6436,-1.5538) {};
+\node[blue,font=\scriptsize] at (axis cs:0.55,2.6) {$xy=1$};
+\node[red,font=\scriptsize] at (axis cs:2.6,1.6) {$x^2-y^2=2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Sketch and $Q$}
+$xy=1$: rectangular hyperbola in the first and third quadrants, asymptotes the axes. $x^2-y^2=2$: vertices
+$(\pm\sqrt2,0)$, asymptotes $y=\pm x$. They cross once in the first and once in the third quadrant.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & One per feature: each curve, and the two crossings. \\
+Both curves are unchanged by $(x,y)\mapsto(-x,-y)$, so $Q=(-a,-b)$.
+& \mk{B}{1}\mk{E}{1} & \\
+\mpart{$M$}
+Tangent to $xy=1$ at $(x_0,y_0)$: $y_0x+x_0y=2$ (slope $-y_0/x_0$). At $P$: $bx+ay=2$.
+& \mk{M}{1}\mk{A}{1} & Uses $ab=1$. \\
+Tangent to $x^2-y^2=2$ at $(x_0,y_0)$: $x_0x-y_0y=2$. At $Q$: $-ax+by=2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(-b,a)$: \ $b(-b)+a\cdot a=a^2-b^2=2$ \ and \ $-a(-b)+b\cdot a=2ab=2$, so $M=(-b,a)$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. The lines are not parallel, so this is the meet. \\
+\mpart{$N$}
+Tangent to $C_2$ at $P$: $ax-by=2$; tangent to $C_1$ at $Q$: $-bx-ay=2$.
+& \mk{A}{1}\mk{A}{1} & \\
+$N=(b,-a)$ (check: $ab+ab=2$, $-b^2+a^2=2$).
+& \mk{A}{1} & \\
+\mpart{The square}
+$P=(a,b)$, $M=(-b,a)$, $Q=(-a,-b)$, $N=(b,-a)$: each is the previous one rotated by $90^\circ$ about $O$.
+& \mk{M}{1}\mk{A}{1} & Or side vectors. \\
+So $|OP|=|OM|=|OQ|=|ON|$ and consecutive radii are perpendicular: the diagonals $PQ$, $MN$ are equal, perpendicular and
+bisect each other at $O$.
+& \mk{E}{1}\mk{E}{1} & \\
+Hence $PMQN$ is a square (sides $\overrightarrow{PM}=(-a-b,a-b)$, $\overrightarrow{MQ}=(b-a,-a-b)$: equal length, perpendicular).
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The sketch must show the correct relative position: the second hyperbola's vertex $(\sqrt2,0)$, and intersections
+at about $(1.55,0.64)$ and its reflection in $O$ (exact values not needed).
+\item Checking only that $|PM|=|MQ|=|QN|=|NP|$ gives a rhombus: the right angle (or equal diagonals) is needed for the last E1.
+\end{examnotes}
+\verified{the intersection point, both tangent lines (implicit differentiation, sympy), $M$ and $N$ by solving the line pairs,
+equal sides and diagonals, and the $90^\circ$ rotation property (\texttt{verify\_2000\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{An integral by substitution}
+\provenance{self}{Written for this project.}
+\qsummary{Use $x=2-\cos\theta$ to evaluate $\int_{3/2}^2\sqrt{(x-1)/(3-x)}\,\dd x$. Show that for $a<b$,
+$\int_p^q\sqrt{(x-a)/(b-x)}\,\dd x=\frac{(b-a)(\pi+3\sqrt3-6)}{12}$ with $p=\frac{3a+b}4$, $q=\frac{a+b}2$.}
+
+\begin{marktable}
+\mpart{The first integral}
+$x-1=1-\cos\theta=2\sin^2\frac\theta2$, \ $3-x=1+\cos\theta=2\cos^2\frac\theta2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\sqrt{\frac{x-1}{3-x}}=\tan\frac\theta2$, positive as $0\le\theta\le\pi$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for the sign. \\
+$\dd x=\sin\theta\,\dd\theta$; $x=\frac32\Rightarrow\cos\theta=\frac12$, $\theta=\frac\pi3$; $x=2\Rightarrow\theta=\frac\pi2$.
+& \mk{B}{1}\mk{B}{1} & \\
+Integrand $\tan\frac\theta2\sin\theta=\tan\frac\theta2\cdot2\sin\frac\theta2\cos\frac\theta2=2\sin^2\frac\theta2=1-\cos\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\int_{\pi/3}^{\pi/2}(1-\cos\theta)\,\dd\theta=\bigl[\theta-\sin\theta\bigr]_{\pi/3}^{\pi/2}=\frac\pi2-1-\frac\pi3+\frac{\sqrt3}2$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{\pi+3\sqrt3-6}6$ $(\approx0.190)$.
+& \mk{A}{1} & \\
+\mpart{The general integral}
+Substitute $x=\frac{a+b}2-\frac{b-a}2\cos\theta$ (centre $\frac{a+b}2$, half-width $\frac{b-a}2$).
+& \mk{M}{1}\mk{A}{1} & \\
+$x-a=\frac{b-a}2(1-\cos\theta)$, $b-x=\frac{b-a}2(1+\cos\theta)$: the integrand is again $\tan\frac\theta2$.
+& \mk{B}{1} & \\
+$x=p=\frac{3a+b}4\Rightarrow\cos\theta=\frac12$; $x=q\Rightarrow\cos\theta=0$: limits $\frac\pi3$ to $\frac\pi2$ as before.
+& \mk{B}{1} & \\
+$\dd x=\frac{b-a}2\sin\theta\,\dd\theta$, so the integral is $\frac{b-a}2$ times the first integral's $\theta$-integral.
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{b-a}2\cdot\dfrac{\pi+3\sqrt3-6}6=\dfrac{(b-a)(\pi+3\sqrt3-6)}{12}$; consistent with $a=1$, $b=3$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The general case may be done by the linear substitution $x=a+\frac{b-a}2X$ reducing it to the first integral
+($X$ from $\frac12$ to $1$): equally good. Note the first integral is the case $a=1$, $b=3$.
+\end{examnotes}
+\verified{the $\theta$-integral exactly (sympy), quadrature of the original, the half-angle identity, and the general formula for
+20 random pairs $a<b$ (\texttt{verify\_2000\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Equilateral triangles on a triangle}
+\provenance{self}{Written for this project.}
+\qsummary{With $\alpha=\ee^{\ii\pi/3}$, prove $1+\alpha^2=\alpha$. Triangle $ABC$ has vertices $p$, $q\alpha^2$, $-r\alpha$
+($p,q,r>0$). Equilateral triangles $ABL$, $BCM$, $CAN$ (each lettered clockwise) are erected on the sides. Show
+$N=(1-\alpha)p-\alpha^2r$, find $L$ and $M$, and show $LC$, $MA$, $NB$ all pass through $O$ and have common length $p+q+r$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\coordinate (O) at (0,0);
+\coordinate (A) at (2,0); \coordinate (B) at (-0.75,1.299); \coordinate (C) at (-0.6,-1.039);
+\coordinate (L) at (1.75,3.031); \coordinate (M) at (-2.7,0); \coordinate (N) at (1.6,-2.771);
+\draw[thick] (A)--(B)--(C)--cycle;
+\draw[blue] (A)--(L)--(B); \draw[blue] (B)--(M)--(C); \draw[blue] (C)--(N)--(A);
+\draw[red,dashed] (L)--(C); \draw[red,dashed] (M)--(A); \draw[red,dashed] (N)--(B);
+\fill (O) circle (1.3pt) node[below right,font=\scriptsize] {$O$};
+\foreach \P/\pos in {A/right,B/above left,C/below left,L/above,M/left,N/below} \fill (\P) circle (1.3pt) node[\pos] {$\P$};
+\end{tikzpicture}\\
+{\small Drawn with $p=2$, $q=1.5$, $r=1.2$. $OA$, $OB$, $OC$ are at $0^\circ$, $120^\circ$, $240^\circ$.}
+\end{center}
+
+\begin{marktable}
+\mpart{$1+\alpha^2=\alpha$}
+$\alpha^3=\ee^{\ii\pi}=-1$, so $(\alpha+1)(\alpha^2-\alpha+1)=0$ and $\alpha\ne-1$: $\alpha^2-\alpha+1=0$.
+& \mk{M}{1}\mk{A}{1} & Or $1+\ee^{2\ii\pi/3}=\frac12+\frac{\sqrt3}2\ii$. \\
+\mpart{Sketch}
+$A$ on the positive real axis, $B$ at argument $\frac{2\pi}3$, $C$ at argument $\frac{4\pi}3$ ($-\alpha=\ee^{4\ii\pi/3}$); $O$ inside $ABC$.
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{$N$, $L$, $M$}
+$ABC$ is anticlockwise, so the outward equilateral triangle on a side $XY$ (lettered clockwise $X,Y,Z$) has
+$Z=X+\ee^{-\ii\pi/3}(Y-X)$, and $\ee^{-\ii\pi/3}=\bar\alpha=1-\alpha$.
+& \mk{M}{1}\mk{B}{1} & B1 for $\ee^{-\ii\pi/3}=1-\alpha$. \\
+$N=C+(1-\alpha)(A-C)=\alpha C+(1-\alpha)A=-\alpha^2r+(1-\alpha)p$.
+& \mk{A}{1} & AG. \\
+$L=\alpha A+(1-\alpha)B=\alpha p+(\alpha^2-\alpha^3)q=\alpha p+(\alpha^2+1)q=\alpha(p+q)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$M=\alpha B+(1-\alpha)C=\alpha^3q-(\alpha-\alpha^2)r=-q-r$.
+& \mk{A}{1}\mk{A}{1} & Uses $\alpha-\alpha^2=1$. \\
+\mpart{Concurrency and lengths}
+$L=(p+q)\alpha$ and $C=-r\alpha$ are real multiples of $\alpha$ of opposite signs: $O$ lies on segment $LC$.
+& \mk{M}{1}\mk{E}{1} & \\
+$|LC|=|\alpha|(p+q+r)=p+q+r$.
+& \mk{A}{1} & \\
+$M=-(q+r)$ and $A=p$ are real, of opposite signs: $O$ on $MA$, and $|MA|=p+q+r$.
+& \mk{E}{1}\mk{A}{1} & \\
+$1-\alpha=-\alpha^2$, so $N=-\alpha^2(p+r)$, while $B=q\alpha^2$: $O$ on $NB$, $|NB|=p+q+r$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Candidates who take $Z=X+\ee^{+\ii\pi/3}(Y-X)$ erect the triangles inwards; they cannot reach the given $N$, so
+should notice and correct this. Award the method marks for $L$ and $M$ if the same (correct) rule as their $N$ is used.
+\item ``All meet at the origin'' requires showing $O$ is on each line; the segment statement (opposite signs) is a bonus
+that the length argument needs.
+\end{examnotes}
+\verified{$1+\alpha^2=\alpha$, $1-\alpha=-\alpha^2$; $L$, $M$, $N$, the clockwise orientation, outward erection, collinearity
+with $O$ and the common length for 50 random triangles (\texttt{verify\_2000\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Lines meeting a rational curve}
+\provenance{self}{Written for this project.}
+\qsummary{For $\f(x)=\frac{x(x-2)(x-a)}{x^2-1}$, prove algebraically that $y=x+c$ meets $y=\f(x)$ whenever $|a|\ge1$, but
+that for $|a|<1$ some values of $c$ give no intersection. Find the oblique asymptote and sketch the curve for
+(i) $a<-1$ and (ii) $-1<a<-\frac12$.}
+
+\begin{marktable}
+\mpart{Intersections}
+$x(x-2)(x-a)=(x+c)(x^2-1)$, $x\ne\pm1$, simplifies to $(a+2+c)x^2-(2a+1)x-c=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Discriminant $\Delta=(2a+1)^2+4c(a+2+c)=4c^2+4(a+2)c+(2a+1)^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+As a quadratic in $c$, $\Delta$ has discriminant $16(a+2)^2-16(2a+1)^2=48(1-a)(1+a)=48(1-a^2)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$|a|>1$: $48(1-a^2)<0$ and the leading coefficient is $4>0$, so $\Delta>0$ for every $c$: real roots.
+& \mk{E}{1} & \\
+A root at $x=1$ needs $a=1$ and at $x=-1$ needs $a=-1$ (substitute), so for $|a|>1$ these are genuine intersections.
+& \mk{E}{1} & Credit here, or a remark, for seeing that $a=\pm1$ is exceptional (see notes). \\
+If $c=-(a+2)$ the equation is linear: $x=\frac{a+2}{2a+1}$, an intersection (this line is the asymptote).
+& \mk{B}{1} & \\
+$|a|<1$: $\Delta(c)$ is negative between its two roots, e.g.\ at $c=-\frac{a+2}2$, $\Delta=-3(1-a^2)<0$ (and there $a+2+c\ne0$): no intersection.
+& \mk{E}{1}\mk{A}{1} & \\
+\mpart{Asymptote}
+$\f(x)=x-(a+2)+\dfrac{(2a+1)x-(a+2)}{x^2-1}$, so the oblique asymptote is $y=x-a-2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Sketches (see figure)}
+Both: vertical asymptotes $x=\pm1$, oblique $y=x-a-2$, zeros at $0$, $2$, $a$, $\f(0)=0$; since $2a+1<0$ the curve is below the
+asymptote as $x\to+\infty$ and above it as $x\to-\infty$, crossing it once at $x=\frac{a+2}{2a+1}$.
+& \mk{B}{1} & \\
+(i) $a<-1$: signs $-,+,-,+,-,+$ on $(-\infty,a)$, $(a,-1)$, $(-1,0)$, $(0,1)$, $(1,2)$, $(2,\infty)$; $\f\to+\infty$ as
+$x\to-1^-$ and as $x\to1^-$, $\to-\infty$ as $x\to-1^+$ and as $x\to1^+$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 asymptotes and zeros placed; B1 behaviour at the poles; B1 overall shape (three branches,
+outer two approaching the oblique asymptote). \\
+(ii) $-1<a<-\frac12$: zero $a$ now between $-1$ and $0$; signs $-,+,-,+,-,+$ on $(-\infty,-1)$, $(-1,a)$, $(a,0)$, $(0,1)$,
+$(1,2)$, $(2,\infty)$; $\f\to-\infty$ as $x\to-1^-$, $+\infty$ as $x\to-1^+$; the crossing of the asymptote is at some $x<-1$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 zeros order; B1 pole behaviour at $-1$ (reversed from (i)); B1 shape, including the left
+branch crossing the asymptote. \\
+\end{marktable}
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=s1,width=7cm,height=6.5cm,axis lines=middle,xmin=-6,xmax=6,ymin=-10,ymax=10,ticks=none,
+  title={(i) $a=-3$},unbounded coords=jump,restrict y to domain=-30:30]
+\addplot[blue,thick,domain=-6:-1.04,samples=150]{x*(x-2)*(x+3)/(x^2-1)};
+\addplot[blue,thick,domain=-0.96:0.96,samples=150]{x*(x-2)*(x+3)/(x^2-1)};
+\addplot[blue,thick,domain=1.04:6,samples=150]{x*(x-2)*(x+3)/(x^2-1)};
+\addplot[gray,dashed,domain=-6:6]{x+1};
+\draw[gray,dashed] (axis cs:-1,-10)--(axis cs:-1,10); \draw[gray,dashed] (axis cs:1,-10)--(axis cs:1,10);
+\end{axis}
+\begin{axis}[at={(s1.east)},anchor=west,xshift=0.6cm,width=7cm,height=6.5cm,axis lines=middle,xmin=-4.5,xmax=4.5,ymin=-7,ymax=7,ticks=none,
+  title={(ii) $a=-\frac34$},unbounded coords=jump,restrict y to domain=-30:30]
+\addplot[blue,thick,domain=-4.5:-1.02,samples=150]{x*(x-2)*(x+0.75)/(x^2-1)};
+\addplot[blue,thick,domain=-0.98:0.98,samples=150]{x*(x-2)*(x+0.75)/(x^2-1)};
+\addplot[blue,thick,domain=1.02:4.5,samples=150]{x*(x-2)*(x+0.75)/(x^2-1)};
+\addplot[gray,dashed,domain=-4.5:4.5]{x-1.25};
+\draw[gray,dashed] (axis cs:-1,-7)--(axis cs:-1,7); \draw[gray,dashed] (axis cs:1,-7)--(axis cs:1,7);
+\end{axis}
+\end{tikzpicture}\\
+{\small Dashed: $x=\pm1$ and the oblique asymptote $y=x-a-2$. In (ii) the left branch crosses the asymptote at
+$x=\frac{a+2}{2a+1}=-2.5$.}
+\end{center}
+
+\begin{examnotes}
+\item \textbf{The flaw at $|a|=1$.} At $a=1$, $\f(x)=\frac{x(x-2)}{x+1}$ ($x\ne1$) and the quadratic is $(x-1)\bigl((3+c)x+c\bigr)=0$;
+the lines $y=x-\frac32$ (other root also $x=1$) and $y=x-3$ (the asymptote, linear case $x=1$) do not meet the curve.
+Likewise $a=-1$ with $y=x-\frac12$ and $y=x-1$. So the claim is true for $|a|>1$ only. Award the standard argument full
+marks; a candidate who also notes the exception has shown more insight than the question demands and should not lose
+anything for saying the claim is false at $a=\pm1$.
+\item A purely graphical argument earns no marks for the ``prove algebraically'' part.
+\item Turning points are not required; sketches need correct asymptotes, zeros, pole behaviour and end behaviour.
+\end{examnotes}
+\verified{the intersection quadratic; the discriminant-of-discriminant $48(1-a^2)$; the asymptote decomposition; every line
+$y=x+c$ ($82$ values of $c$, including the asymptote) meets the curve for five values with $|a|>1$; a line missing the curve for
+$a=-\frac34,0,\frac12$; the four lines missing the curve at $a=\pm1$; sign patterns for the sketches
+(\texttt{verify\_2000\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Images under a $2\times2$ matrix}
+\provenance{self}{Written for this project.}
+\qsummary{With $\Delta(\vect a,\vect b)=a_1b_2-a_2b_1$, and $\vect a,\vect b,\vect c$ (and $\vect p,\vect q,\vect r$) pairwise
+non-parallel: (i) show some $2\times2$ matrix $\vect M$ maps $A,B$ to $P,Q$; (ii) prove
+$\Delta(\vect a,\vect b)\vect c+\Delta(\vect c,\vect a)\vect b+\Delta(\vect b,\vect c)\vect a=\vect0$, and that $P,Q,R$ are
+images of $A,B,C$ under one matrix iff the ratios $\Delta(\vect a,\vect b):\Delta(\vect b,\vect c):\Delta(\vect c,\vect a)$ and
+$\Delta(\vect p,\vect q):\Delta(\vect q,\vect r):\Delta(\vect r,\vect p)$ agree.}
+
+\begin{marktable}
+\mpart{(i)}
+$\vect a,\vect b$ not parallel $\iff\Delta(\vect a,\vect b)\ne0$, i.e.\ the matrix $\vect A=[\vect a\ \vect b]$ (columns) is invertible.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & \\
+$\vect M=[\vect p\ \vect q]\,\vect A^{-1}$ satisfies $\vect M\vect A=[\vect p\ \vect q]$, i.e.\ $\vect M\vect a=\vect p$, $\vect M\vect b=\vect q$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & Or solve four linear equations for the entries. \\
+\mpart{(ii) The identity}
+First component: $(a_1b_2-a_2b_1)c_1+(c_1a_2-c_2a_1)b_1+(b_1c_2-b_2c_1)a_1=0$ (terms cancel in pairs); second similarly.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 per component. \\
+\mpart{Necessity}
+$\Delta(\vect M\vect a,\vect M\vect b)=\det(\vect M[\vect a\ \vect b])=\det\vect M\,\Delta(\vect a,\vect b)$.
+& \mk{M}{1}\mk{A}{1} & \\
+If $\vect p=\vect M\vect a$ etc., all three $\Delta$'s are multiplied by $\det\vect M$, which is non-zero (as $\Delta(\vect p,\vect q)\ne0$): the ratios agree.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+\mpart{Sufficiency}
+Suppose $\Delta(\vect p,\vect q)=k\Delta(\vect a,\vect b)$, $\Delta(\vect q,\vect r)=k\Delta(\vect b,\vect c)$, $\Delta(\vect r,\vect p)=k\Delta(\vect c,\vect a)$, $k\ne0$.
+& \mk{B}{1} & \\
+Take $\vect M$ from (i). By the identity, $\vect c=-\dfrac{\Delta(\vect c,\vect a)\vect b+\Delta(\vect b,\vect c)\vect a}{\Delta(\vect a,\vect b)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\vect M\vect c=-\dfrac{\Delta(\vect c,\vect a)\vect q+\Delta(\vect b,\vect c)\vect p}{\Delta(\vect a,\vect b)}
+=-\dfrac{\Delta(\vect r,\vect p)\vect q+\Delta(\vect q,\vect r)\vect p}{\Delta(\vect p,\vect q)}=\vect r$,
+by the identity for $\vect p,\vect q,\vect r$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The ratio condition makes sense because no $\Delta$ is zero (no two vectors parallel).
+\item Necessity and sufficiency must both be shown; a candidate who proves one direction only can score at most 15.
+\end{examnotes}
+\verified{the identity and $\Delta(\vect M\vect a,\vect M\vect b)=\det\vect M\,\Delta(\vect a,\vect b)$ symbolically (sympy); the
+construction of $\vect M$ and both directions of the criterion for 200 random configurations (\texttt{verify\_2000\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Factorising a quartic}
+\provenance{self}{Written for this project. Siklos, Problem~48 (``Solving a quartic, 2000 Paper~III''), solves this question;
+our answers agree with it.}
+\qsummary{If $x^4+px^2+qx+r=(x^2-ax+b)(x^2+ax+c)$, express $p,q,r$ in terms of $a,b,c$; show $a^2$ is a root of
+$u^3+2pu^2+(p^2-4r)u-q^2=0$; explain why this cubic has a non-negative root and verify $u=9$ when $p=-1$, $q=-6$, $r=15$.
+Hence factorise $y^4-8y^3+23y^2-34y+39$ into two quadratics.}
+
+\begin{marktable}
+\mpart{Coefficients}
+Expanding: $x^4+(b+c-a^2)x^2+a(b-c)x+bc$.
+& \mk{M}{1} & \\
+$p=b+c-a^2$, \ $q=a(b-c)$, \ $r=bc$.
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{The cubic}
+$b+c=p+a^2$ and (for $a\ne0$) $b-c=q/a$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(b+c)^2-(b-c)^2=4bc$: \ $(p+a^2)^2-\dfrac{q^2}{a^2}=4r$.
+& \mk{M}{1}\mk{A}{1} & \\
+Multiply by $a^2=u$: $u(u+p)^2-q^2-4ru=0$, i.e.\ $u^3+2pu^2+(p^2-4r)u-q^2=0$.
+& \mk{A}{1} & AG. \\
+If $a=0$ then $q=0$ and $u=0$ is a root anyway.
+& \mk{E}{1} & \\
+\mpart{A non-negative root}
+$g(u)=u^3+\dots$ has $g(0)=-q^2\le0$ and $g(u)\to+\infty$ as $u\to\infty$; continuity gives a root in $[0,\infty)$.
+& \mk{M}{1}\mk{E}{1} & (This is what makes $a=\sqrt u$ real.) \\
+$p=-1$, $q=-6$, $r=15$: $g(9)=729-162-531-36=0$.
+& \mk{B}{1} & \\
+\mpart{The factorisation}
+$a=3$: $b+c=8$, $b-c=-2$, so $b=3$, $c=5$: \ $x^4-x^2-6x+15=(x^2-3x+3)(x^2+3x+5)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$y=x+2$ removes the cubic term: $y^4-8y^3+23y^2-34y+39=x^4-x^2-6x+15$.
+& \mk{M}{1}\mk{A}{1} & M1 for the shift $x=y-2$ (from $-8/4$). \\
+$=\bigl((y-2)^2-3(y-2)+3\bigr)\bigl((y-2)^2+3(y-2)+5\bigr)=(y^2-7y+13)(y^2-y+3)$.
+& \mk{A}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Taking $a=-3$ swaps the roles of the two quadratics and gives the same factorisation.
+\item The other two roots of the cubic, $u=\frac{-7\pm\sqrt{33}}2$, are negative; they correspond to the other two ways of pairing the
+(complex) roots of the quartic, with $a$ imaginary.
+\item ``Hence, or otherwise'': a correct factorisation found by comparing coefficients directly earns the last 4 marks only if
+the shift (or equivalent) is shown.
+\end{examnotes}
+\verified{the expansion, the resolvent cubic identity, $g(9)=0$ and the other roots, both factorisations and the shift
+(\texttt{verify\_2000\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{$(1+\frac1n)^n$ and a product}
+\provenance{self}{Written for this project.}
+\qsummary{Using the series for $\ee$ and the binomial theorem, show $(1+\frac1n)^n<\ee$. For
+$\mathrm P(n)=\frac32\cdot\frac54\cdot\frac98\cdots\frac{2^n+1}{2^n}$, use the AM--GM inequality to show $\mathrm P(n)<\ee$; explain
+why $\mathrm P(n)$ has a limit $L$ and show $2<L\le\ee$.}
+
+\begin{marktable}
+\mpart{$(1+\frac1n)^n<\ee$}
+$(1+\frac1n)^n=\displaystyle\sum_{r=0}^n\binom nr\frac1{n^r}$.
+& \mk{M}{1} & \\
+$\dbinom nr\dfrac1{n^r}=\dfrac1{r!}\cdot\dfrac nn\cdot\dfrac{n-1}n\cdots\dfrac{n-r+1}n\le\dfrac1{r!}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So $(1+\frac1n)^n\le\sum_{r=0}^n\frac1{r!}<\sum_{r=0}^\infty\frac1{r!}=\ee$, the last inequality strict because the omitted terms are positive.
+& \mk{E}{1}\mk{A}{1} & \\
+\mpart{$\mathrm P(n)<\ee$}
+$\mathrm P(n)=\prod_{k=1}^n(1+2^{-k})$; apply AM--GM to the positive numbers $a_k=1+2^{-k}$.
+& \mk{M}{1}\mk{B}{1} & B1 for the factors written as $1+2^{-k}$. \\
+$\dfrac1n\displaystyle\sum_{k=1}^n(1+2^{-k})=1+\dfrac{1-2^{-n}}n<1+\dfrac1n$.
+& \mk{A}{1}\mk{A}{1} & Geometric series. \\
+So $\mathrm P(n)^{1/n}<1+\frac1n$, $\mathrm P(n)<(1+\frac1n)^n<\ee$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{The limit}
+Each factor exceeds 1, so $\mathrm P(n)$ is increasing; it is bounded above by $\ee$; hence it converges.
+& \mk{B}{1}\mk{B}{1}\mk{E}{1} & Monotone bounded sequences converge. \\
+$\mathrm P(n)<\ee$ for all $n$ gives $L\le\ee$ (strict inequality need not survive the limit).
+& \mk{E}{1} & \\
+$\mathrm P(3)=\frac32\cdot\frac54\cdot\frac98=\frac{135}{64}>2$, and $\mathrm P$ is increasing, so $L\ge\mathrm P(3)>2$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & Note $\mathrm P(2)=\frac{15}8<2$: three factors are needed. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In fact $L\approx2.3842$; the bound $L<\ee$ is true but the question asks only for $L\le\ee$.
+\item For $n=1$ the binomial argument reads $2<\ee$; no separate case is needed if the strict inequality is justified as above.
+\end{examnotes}
+\verified{$(1+\frac1n)^n<\ee$ for $n\le200$; the term-by-term bound in exact arithmetic; the AM--GM chain for $n\le59$ in exact
+rationals; $\mathrm P(1),\mathrm P(2),\mathrm P(3)$; monotonicity and the limit $2.38423\ldots$ (\texttt{verify\_2000\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{A nonlinear recurrence}
+\provenance{self}{Written for this project.}
+\qsummary{With $a_0=a_1=1$ and $a_n=(1+a_{n-1}^2)/a_{n-2}$ ($n\ge2$), prove by induction that $a_n=3a_{n-1}-a_{n-2}$, and
+hence that $a_n=(\alpha^{2n-1}+\alpha^{-(2n-1)})/\sqrt5$ for $n\ge1$, where $\alpha=\frac{1+\sqrt5}2$.}
+
+\begin{marktable}
+\mpart{The linear recurrence}
+$a_2=2$, $a_3=5$, $a_4=13$; base case $a_2=2=3\cdot1-1$.
+& \mk{B}{1}\mk{B}{1} & \\
+Suppose $a_n=3a_{n-1}-a_{n-2}$ for some $n\ge2$. We need $a_{n+1}=3a_n-a_{n-1}$, i.e.\ (as $a_{n+1}a_{n-1}=1+a_n^2$)
+$1+a_n^2=3a_na_{n-1}-a_{n-1}^2$.
+& \mk{M}{1}\mk{M}{1}\mk{A}{1} & \\
+$3a_na_{n-1}-a_n^2-a_{n-1}^2=a_n(3a_{n-1}-a_n)-a_{n-1}^2=a_na_{n-2}-a_{n-1}^2=1$, using the hypothesis then the definition.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So the result holds for $n+1$, hence for all $n\ge2$.
+& \mk{E}{1} & \\
+The terms are positive integers (the linear recurrence gives $a_n\ge a_{n-1}\ge1$ inductively), so no division by zero occurs.
+& \mk{E}{1} & \\
+\mpart{The closed form}
+Auxiliary equation $x^2-3x+1=0$: roots $\frac{3\pm\sqrt5}2=\alpha^{2},\ \alpha^{-2}$ (as $\alpha^2=\alpha+1=\frac{3+\sqrt5}2$, $\alpha^2\alpha^{-2}=1$).
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$a_n=A\alpha^{2n}+B\alpha^{-2n}$.
+& \mk{M}{1} & \\
+The formula is of this form with $A=\frac{\alpha^{-1}}{\sqrt5}$, $B=\frac{\alpha}{\sqrt5}$, so it satisfies the recurrence; check $n=1,2$:
+& \mk{M}{1} & \\
+$\alpha+\alpha^{-1}=\frac{1+\sqrt5}2+\frac{\sqrt5-1}2=\sqrt5$, so the formula gives $a_1=1$.
+& \mk{A}{1} & \\
+$\alpha^3+\alpha^{-3}=(\alpha+\alpha^{-1})^3-3(\alpha+\alpha^{-1})=5\sqrt5-3\sqrt5=2\sqrt5$, giving $a_2=2$.
+& \mk{A}{1}\mk{A}{1} & \\
+Two consecutive values and the same second-order recurrence (for $n\ge3$) give equality for all $n\ge1$.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Solving for $A$, $B$ from $a_1$, $a_2$ instead of verifying is equally good.
+\item The sequence is $F_{2n-1}$, the odd-indexed Fibonacci numbers; not required.
+\end{examnotes}
+\verified{the sequence to $n=39$ in exact arithmetic; the linear recurrence; the algebra of the inductive step (sympy); the closed
+form for $n\le39$; the auxiliary roots (\texttt{verify\_2000\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{An elastic collision of discs}
+\provenance{self}{Written for this project.}
+\qsummary{A disc of mass $m$ moving with velocity $\vect u$ strikes a stationary disc of mass $\mu m$, which moves off along the
+unit vector $\vect n$; the collision is perfectly elastic. (i) Show the second disc's speed is $2\vect u\cdot\vect n/(1+\mu)$.
+(ii) If the discs then have equal kinetic energies, find the cosine of the angle between $\vect n$ and $\vect u$ and show
+$3-\sqrt8\le\mu\le3+\sqrt8$.}
+
+\begin{marktable}
+\mpart{(i)}
+Smooth discs: the impulse is along the line of centres, so the second disc moves along $\vect n$ with speed $V$.
+& \mk{B}{1} & \\
+Momentum: $m\vect u=m\vect v+\mu mV\vect n$, so $\vect v=\vect u-\mu V\vect n$.
+& \mk{M}{1}\mk{A}{1} & \\
+Energy: $u^2=|\vect u-\mu V\vect n|^2+\mu V^2=u^2-2\mu V\,\vect u\cdot\vect n+\mu^2V^2+\mu V^2$.
+& \mk{M}{1}\mk{A}{1} & Or restitution $e=1$ along $\vect n$. \\
+$V\ne0$: $\mu(1+\mu)V=2\mu\,\vect u\cdot\vect n$, so $V=\dfrac{2\vect u\cdot\vect n}{1+\mu}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{(ii)}
+Equal kinetic energies: each is half the total, $\frac12\mu mV^2=\frac14mu^2$, i.e.\ $\mu V^2=\frac12u^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\mu\cdot\dfrac{4u^2\cos^2\phi}{(1+\mu)^2}=\dfrac{u^2}2$, where $\vect u\cdot\vect n=u\cos\phi$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\cos^2\phi=\dfrac{(1+\mu)^2}{8\mu}$, and $\cos\phi>0$ (as $V>0$): $\cos\phi=\dfrac{1+\mu}{2\sqrt{2\mu}}$.
+& \mk{A}{1}\mk{A}{1}\mk{E}{1} & \\
+Need $\cos\phi\le1$: $(1+\mu)^2\le8\mu$, i.e.\ $\mu^2-6\mu+1\le0$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Roots $3\pm2\sqrt2=3\pm\sqrt8$, so $3-\sqrt8\le\mu\le3+\sqrt8$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item At $\mu=3\pm\sqrt8$ the collision is head-on ($\phi=0$).
+\item A candidate who equates the KE of the first disc to $\frac12m|\vect u-\mu V\vect n|^2$ directly and simplifies correctly gets
+the same result: full marks.
+\end{examnotes}
+\verified{momentum, energy and restitution for the formula in 200 random collisions; equal kinetic energies at the stated
+angle for 40 values of $\mu$; the inequality solved exactly (\texttt{verify\_2000\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{A beam resting on a sphere}
+\provenance{self}{Written for this project.}
+\qsummary{A sphere (radius $a$, weight $W$) rests on the ground. A uniform beam (length $2a$, weight $3\sqrt3W$) is hinged to the
+ground at $X$, a distance $\sqrt3a$ from the sphere's point of contact with the ground, and rests on the sphere in the plane of
+its centre. If the sphere is about to slip at both contacts, find the friction coefficients $\mu_1$ (beam--sphere) and $\mu_2$
+(sphere--ground).}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3,>=Stealth]
+\draw[thick] (-2.3,0)--(1.4,0);
+\fill[pattern=north east lines] (-2.3,-0.12) rectangle (1.4,0);
+\draw (0,1) circle (1); \fill (0,1) circle (1pt) node[right,font=\scriptsize] {$O$};
+\coordinate (X) at (-1.732,0); \coordinate (D) at (-0.866,1.5); \coordinate (E) at (-0.732,1.732);
+\draw[line width=2pt,black!60] (X)--(E);
+\fill (X) circle (1.3pt) node[below,font=\scriptsize] {$X$};
+\fill (D) circle (1pt) node[above left,font=\scriptsize] {$D$};
+\fill (0,0) circle (1pt) node[below,font=\scriptsize] {$T$};
+\draw (-1.332,0) arc (0:60:0.4); \node[font=\scriptsize] at (-1.15,0.18) {$60^\circ$};
+\draw[->,blue] (D)--++(0.52,-0.3) node[right,font=\scriptsize] {$N$};
+\draw[->,red] (D)--++(-0.25,-0.433) node[left,font=\scriptsize] {$F$};
+\draw[->,blue] (0,0)--(0,0.6) node[right,font=\scriptsize] {$R$};
+\draw[->,red] (0,0)--(-0.45,0) node[above,font=\scriptsize] {$G$};
+\draw[->] (0,1)--(0,0.5) node[right,font=\scriptsize] {$W$};
+\end{tikzpicture}\\
+{\small Forces on the sphere. $XT=XD=\sqrt3a$ (equal tangents), $\angle OXT=30^\circ$.}
+\end{center}
+
+\begin{marktable}
+\mpart{Geometry}
+The beam is tangent to the sphere at $D$; tangents from $X$ are equal, so $XD=XT=\sqrt3a<2a$ ($D$ is on the beam).
+& \mk{M}{1}\mk{A}{1} & \\
+$\tan\angle OXT=\frac a{\sqrt3a}$, so $\angle OXT=30^\circ$ and the beam makes $60^\circ$ with the ground.
+& \mk{A}{1}\mk{B}{1} & \\
+\mpart{The beam}
+Moments about $X$ (the friction at $D$ acts along the beam, through $X$): $N\cdot\sqrt3a=3\sqrt3W\cdot a\cos60^\circ$.
+& \mk{M}{1}\mk{E}{1}\mk{A}{1} & E1: friction has no moment about $X$. \\
+$N=\frac32W$.
+& \mk{A}{1} & \\
+\mpart{The sphere}
+Moments about $O$: the normal forces pass through $O$, so the two friction forces have equal magnitude: $F=G$.
+& \mk{M}{1}\mk{A}{1} & \\
+Horizontally: $N\cos30^\circ=F\cos60^\circ+G$ (friction on the sphere from the beam acts down the beam towards $X$, ground
+friction towards $X$), so $\frac{\sqrt3}2N=\frac32F$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for the directions. \\
+$F=\frac N{\sqrt3}=\frac{\sqrt3}2W$, so $\mu_1=\frac FN=\frac1{\sqrt3}$.
+& \mk{A}{1}\mk{A}{1} & \\
+Vertically: $R=W+N\sin30^\circ+F\sin60^\circ=W+\frac34W+\frac34W=\frac52W$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\mu_2=\frac GR=\dfrac{\sqrt3W/2}{5W/2}=\dfrac{\sqrt3}5$.
+& \mk{M}{1}\mk{A}{2} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The result $\mu_1=\frac1{\sqrt3}$ does not depend on the beam's weight: equilibrium of the sphere alone fixes $F/N$.
+\item Resolving along and perpendicular to the beam is equally good. A sign error in a friction direction typically gives
+$\mu_2=\frac{\sqrt3}{2}$ or similar: lose the E1 and the dependent A marks.
+\end{examnotes}
+\verified{the tangent geometry; the beam's moment equation; the sphere's three equilibrium equations solved exactly (sympy),
+giving $F=G=\frac{\sqrt3}2W$, $R=\frac52W$, $\mu_1=\frac1{\sqrt3}$, $\mu_2=\frac{\sqrt3}5$; consistency of the beam's equilibrium
+(\texttt{verify\_2000\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A rod tipping over a beam}
+\provenance{self}{Written for this project.}
+\qsummary{A uniform rod $ACB$ (length $9a$, mass $m$, $AC=3a$) rests horizontally on a fixed beam at $C$, at height $2a$, and
+is released. Find the least coefficient of friction $\mu$ for which $B$ hits the ground before the rod slips at $C$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\draw[thick] (-4,0)--(7,0); \fill[pattern=north east lines] (-4,-0.25) rectangle (7,0);
+\fill (0,2) circle (3pt) node[above,font=\scriptsize] {$C$};
+\draw[dashed] (-3,2)--(6,2); \node[font=\scriptsize,above] at (-3,2) {$A$}; \node[font=\scriptsize,above] at (6,2) {$B$};
+\draw[line width=1.5pt,black!60] (-2.828,3)--(5.657,0); \node[font=\scriptsize,below] at (5.657,-0.25) {$B$ lands};
+\draw[<->] (7,0)--(7,2) node[midway,right,font=\scriptsize] {$2a$};
+\end{tikzpicture}\\
+{\small Initial (dashed) and final positions; $CB=6a$, so $B$ lands when $\sin\theta=\frac13$.}
+\end{center}
+
+\begin{marktable}
+\mpart{Motion before slipping}
+$CB=6a$, the centre $G$ is $\frac32a$ from $C$ on the $B$ side; $B$ lands when $6a\sin\theta=2a$, $\sin\theta=\frac13$.
+& \mk{B}{1}\mk{B}{1} & \\
+$I_C=\frac1{12}m(9a)^2+m(\frac32a)^2=9ma^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Energy: $\frac12(9ma^2)\dot\theta^2=mg\cdot\frac32a\sin\theta$, so $\dot\theta^2=\dfrac{g\sin\theta}{3a}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Moments about $C$: $9ma^2\ddot\theta=mg\cdot\frac32a\cos\theta$, so $\ddot\theta=\dfrac{g\cos\theta}{6a}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Forces at $C$}
+Along the rod ($G$ towards $C$): $F-mg\sin\theta=m\cdot\frac32a\dot\theta^2$, so $F=\frac32mg\sin\theta$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Centripetal acceleration of $G$. \\
+Perpendicular: $mg\cos\theta-R=m\cdot\frac32a\ddot\theta$, so $R=\frac34mg\cos\theta$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Tangential acceleration of $G$. \\
+\mpart{Least $\mu$}
+No slipping while $F\le\mu R$: $\mu\ge2\tan\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$2\tan\theta$ increases with $\theta$, so the condition is hardest when $B$ lands: $\tan\theta=\frac1{\sqrt8}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Least $\mu=\dfrac2{\sqrt8}=\dfrac1{\sqrt2}$; and $R>0$ throughout, so the rod stays in contact.
+& \mk{A}{1}\mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The minimum is $\mu=\frac1{\sqrt2}$; with $\mu$ exactly this the rod is on the point of slipping as $B$ lands. Accept
+``$\mu\ge\frac1{\sqrt2}$'' or ``$\mu>\frac1{\sqrt2}$''.
+\item Taking moments about $G$ for $\ddot\theta$ (with $R$ unknown) and combining is equally valid.
+\end{examnotes}
+\verified{$I_C$; consistency of the energy and moment equations; $F$ and $R$ (sympy); the minimum $\mu$; a numerical integration
+of the rotation showing $F/R$ increases to exactly $\frac1{\sqrt2}$ at impact with $R>0$ (\texttt{verify\_2000\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Sharing a lottery prize}
+\provenance{self}{Written for this project.}
+\qsummary{Each of $2N$ players gets one of $N$ numbers at random; one number wins. Given that you hold a winning ticket, write
+the exact probability of three or fewer winners and show it is about $\frac23$ for large $N$. Discuss the effect of players
+choosing their own numbers. Show the expected number of winners, given you win, is $3-N^{-1}$.}
+
+\begin{marktable}
+\mpart{The probability}
+Given you win, each of the other $2N-1$ players independently holds the winning number with probability $\frac1N$:
+the number $X$ of other winners is $\mathrm{B}(2N-1,\frac1N)$.
+& \mk{B}{1}\mk{M}{1}\mk{E}{1} & E1: independence of the others' numbers from yours (chosen by machine). \\
+$\Prob(X\le2)=\bigl(1-\tfrac1N\bigr)^{2N-1}+(2N-1)\tfrac1N\bigl(1-\tfrac1N\bigr)^{2N-2}+\binom{2N-1}2\tfrac1{N^2}\bigl(1-\tfrac1N\bigr)^{2N-3}$.
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & One per term. \\
+For large $N$: $(1-\frac1N)^{2N-k}\approx\ee^{-2}$ for $k=1,2,3$; $\frac{2N-1}N\approx2$; $\binom{2N-1}2\frac1{N^2}\approx2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{E}{1} & E1: $N$ large compared with the fixed exponent shifts. \\
+$\Prob\approx\ee^{-2}(1+2+2)=5\ee^{-2}\approx0.68\approx\frac23$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{Players choosing}
+People's choices are not uniform (birthdays, patterns, ``lucky'' numbers), so numbers cluster.
+& \mk{B}{1} & \\
+Given you win, your number is no more likely to be drawn than any other, but if it is a popular choice many others share it:
+the expected number of co-winners is $(2N-1)\sum p_i^2\ge\frac{2N-1}N$ (equality only for uniform choice).
+& \mk{E}{2} & Cauchy--Schwarz not required; the idea of clustering is. \\
+So more sharing is expected and the probability of three or fewer winners would decrease.
+& \mk{E}{1} & Any sensible reasoned conclusion. \\
+\mpart{Expected number}
+$\E(X)=(2N-1)\cdot\frac1N$; total winners $1+X$ (counting you).
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & \\
+$\E(1+X)=1+2-\frac1N=3-\frac1N$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The Poisson$(2)$ approximation to $\mathrm B(2N-1,\frac1N)$ is the same calculation; it earns full credit if the
+approximation is justified.
+\item The discussion marks need a reason (clustering of chosen numbers); an unexplained ``decrease'' gets B1 only.
+\end{examnotes}
+\verified{the exact probability against $5\ee^{-2}$ for $N=50$, $1000$, $10^6$; a simulation of the expected number of winners;
+the algebra $1+\frac{2N-1}N=3-\frac1N$; a non-uniform example (\texttt{verify\_2000\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{First and last dice to show a six}
+\provenance{self}{Written for this project.}
+\qsummary{$n$ dice are rolled repeatedly; each shows a six with probability $p$ ($q=1-p$). Show the first six (among all
+dice) comes on roll $r$ with probability $q^{nr}(q^{-n}-1)$; find the pgf and $\E(R)$, and show $\E(R)=\frac{36}{11}$ when $n=2$,
+$p=\frac16$. Show the last die to show a six does so on roll $r$ with probability $(1-q^r)^n-(1-q^{r-1})^n$; for $n=2$ find
+the pgf and $\E(S)$, and evaluate for $p=\frac16$.}
+
+\begin{marktable}
+\mpart{First six}
+No die shows a six in the first $r-1$ rolls, and at least one does on roll $r$: $(q^n)^{r-1}(1-q^n)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=q^{nr}(q^{-n}-1)$.
+& \mk{A}{1} & AG. \\
+$G_R(t)=\sum_{r\ge1}(1-q^n)q^{n(r-1)}t^r$
+& \mk{M}{1} & \\
+$=\dfrac{(1-q^n)t}{1-q^nt}$ \ $(|t|<q^{-n})$.
+& \mk{A}{1}\mk{A}{1} & Geometric series. \\
+$\E(R)=G_R'(1)=\dfrac{1}{1-q^n}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$n=2$, $q=\frac56$: $\dfrac1{1-\frac{25}{36}}=\dfrac{36}{11}$.
+& \mk{A}{1} & AG. \\
+\mpart{Last six}
+$S\le r$ iff every die has shown a six by roll $r$: $\Prob(S\le r)=(1-q^r)^n$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(S=r)=\Prob(S\le r)-\Prob(S\le r-1)=(1-q^r)^n-(1-q^{r-1})^n$.
+& \mk{A}{1} & AG. \\
+$n=2$: $\Prob(S=r)=2pq^{r-1}-(1-q^2)q^{2(r-1)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$G_S(t)=\dfrac{2pt}{1-qt}-\dfrac{(1-q^2)t}{1-q^2t}=\dfrac{p^2t(1+qt)}{(1-qt)(1-q^2t)}$.
+& \mk{A}{1}\mk{A}{1} & Either form. \\
+$\E(S)=G_S'(1)=\dfrac2p-\dfrac1{1-q^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$p=\frac16$: $12-\frac{36}{11}=\dfrac{96}{11}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Check: $\E(S)+\E(R)=\E(\text{first die})+\E(\text{second die})=\frac2p$ for $n=2$, since $\{R,S\}$ are the two dice's waiting times.
+\item ``Simplify'' for $G_R$: the closed form is required for the A marks.
+\end{examnotes}
+\verified{the probability formula; both pgfs by series expansion; $\E(R)=\frac{36}{11}$, $\E(S)=\frac{96}{11}$ exactly; the
+distribution of $S$ sums to 1; a simulation of $R$ and $S$ (\texttt{verify\_2000\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Uncorrelated but dependent}
+\provenance{self}{Written for this project.}
+\qsummary{$X$ takes values $x_1\ne x_2$ and $Y$ takes $y_1\ne y_2$, with $\Prob(x_1,y_1)=a$, $\Prob(x_1,y_2)=q-a$,
+$\Prob(x_2,y_1)=p-a$. Show that $\E(XY)=\E(X)\E(Y)$ implies $(a-pq)(x_1-x_2)(y_1-y_2)=0$, and hence that two-valued variables
+with $\E(XY)=\E(X)\E(Y)$ are independent. Give a joint distribution for $A$, $B$, each uniform on $\{-1,0,1\}$, with
+$\E(AB)=\E(A)\E(B)$ but not independent.}
+
+\begin{marktable}
+\mpart{The identity}
+$\Prob(x_2,y_2)=1-p-q+a$; $\Prob(X=x_1)=q$, $\Prob(Y=y_1)=p$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\E(XY)=ax_1y_1+(q-a)x_1y_2+(p-a)x_2y_1+(1-p-q+a)x_2y_2$; $\E X=qx_1+(1-q)x_2$; $\E Y=py_1+(1-p)y_2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\E(XY)-\E X\,\E Y=(a-pq)(x_1y_1-x_1y_2-x_2y_1+x_2y_2)=(a-pq)(x_1-x_2)(y_1-y_2)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. Careful expansion, or the shift $x\mapsto x-x_2$, $y\mapsto y-y_2$. \\
+\mpart{Independence}
+$x_1\ne x_2$, $y_1\ne y_2$, so $a=pq=\Prob(X=x_1)\Prob(Y=y_1)$.
+& \mk{E}{1} & \\
+Then $q-a=q(1-p)$, $p-a=p(1-q)$, $1-p-q+a=(1-p)(1-q)$: every cell is the product of its marginals.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So $X$ and $Y$ are independent.
+& \mk{E}{1} & \\
+\mpart{A counterexample}
+$\Prob(0,0)=\frac13$, $\Prob(\pm1,\pm1)=\frac16$ (all four sign combinations), other cells $0$. (Equivalently $B=SA$ with $S=\pm1$ equally likely, independent of $A$.)
+& \mk{B}{2} & Any valid example. \\
+Marginals: each of $A$, $B$ is $-1,0,1$ with probability $\frac13$.
+& \mk{B}{1} & \\
+$\E(AB)=\frac16(1-1-1+1)=0=\E(A)\E(B)$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\Prob(A=0,B=0)=\frac13\ne\frac19=\Prob(A=0)\Prob(B=0)$: not independent.
+& \mk{B}{1}\mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item No example of the form $B=\pi(A)$, with $\pi$ a permutation of $\{-1,0,1\}$, works: $\E(AB)=\frac13\bigl(\pi(1)-\pi(-1)\bigr)=0$
+would force $\pi(1)=\pi(-1)$. So some randomness is needed. Check the marginals of any example offered.
+\end{examnotes}
+\verified{the identity and the factorisation of all four cells (sympy); the example's marginals, $\E(AB)=0$ and dependence in exact
+arithmetic (\texttt{verify\_2000\_S3.py}, Q14).}
+
+\end{document}
