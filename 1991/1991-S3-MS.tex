@@ -1,0 +1,898 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1991}{III}{https://step.maths.org/sites/default/files/stepdbquestions/91/91-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/91/91-S3.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1991}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/91/91-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1991 has been published, and no Freedom of Information release of
+one was found. No 1991 Paper~III question appears in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book
+Publishers, CC BY). Every scheme in this document is \textbf{self-generated}: the solutions were worked from first
+principles and every final answer and key intermediate result was checked by computer algebra, exact enumeration,
+simulation or numerical integration (\texttt{1991/verify/verify\_1991\_S3.py}, 90 checks, all pass). Each question
+carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and transcription notes}
+The database files could not be downloaded from the build environment (its network policy blocks
+\texttt{step.maths.org}). The questions were read from the database's \LaTeX{} source (\texttt{91-S3.tex}) through a web
+reader that returns each question's mathematics verbatim, as \LaTeX{} fragments, and its wording in close paraphrase;
+Questions 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14 and 16 were also read sentence by sentence in verbatim quotation. Every
+formula, condition and given answer used below was checked against the source text, but the prose was not compared
+character by character with the PDF. The source is a retyped copy of the 1991 paper. These points change the
+mathematics or need a reading:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q2:} the displayed condition is printed as $\dfrac{z_1-z_2}{z_2-z_3}=\dfrac{w_1-w_2}{w_1-w_3}$, with
+different denominators on the two sides. As printed it is \emph{false} (it fails for $w_i=z_i$). The intended condition
+is $\dfrac{z_1-z_2}{z_1-z_3}=\dfrac{w_1-w_2}{w_1-w_3}$ (or the same with both denominators $z_2-z_3$, $w_2-w_3$); both
+give the stated determinant. The scheme uses the first.
+\item \textbf{Q10:} ``prove that $S_p=p^q$'' should read $S_p=q^p$.
+\item \textbf{Q11:} the diagram is not available. The string must leave the groove on its upper side and run up the slope
+to $Q$: that is the only configuration in which $\mu\ge\frac13\tan\alpha$ comes out (string from the lower side gives
+$\mu\ge\tan\alpha$). The label $P$ (``attached to the cylinder at one end'') has been lost.
+\item \textbf{Q14:} the question does not say what the other end of the spring on $B$ is fixed to. The formula for $OB$
+holds whether it is $O$ or $A$, but the given angle $\tan^{-1}\frac{13}{21}$ is possible only if the spring joins $B$ to the
+particle at $A$ (with the spring to $O$ the reaction at $A$ is always at $\tan^{-1}\frac13$). The scheme uses $B$--$A$, which
+gives $k=6$.
+\item Minor typing slips with no effect: Q6 ``not necessary through'', ``that is the necessary and sufficient'';
+Q11 ``would round'' (wound), ``remain unchanged''; Q13 ``a room with has''; Q16 ``when $y$ is off'' (odd).
+\end{itemize}
+Also note: in Q4 the path meets the second sight line from $O_1$ at $(0,-24a,-32a)$, on the backward extension of the
+ray from $O_1$; the lines of sight are treated as full lines, as their equations describe.
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & A sum and two series & $\frac76-\frac2{n+1}+\frac1{n+2}+\frac1{n+3}$; $\ln(1+x+x^2+x^3)=\sum c_kx^k$, $c_k=\frac1k$ ($4\nmid k$), $-\frac3k$ ($4\mid k$); $(1+x)^x=1+x^2-\frac12x^3+\frac56x^4+\cdots$.\\
+2 & Similar triangles in the Argand diagram & Condition $\iff\det=0$; $w=z^2$: Vandermonde $\ne0$; $w=z^3$: $(z_1+z_2+z_3)\times$Vandermonde; equilateral $\iff P_1P_2P_3\sim P_2P_3P_1$.\\
+3 & A function built from moduli & $\f$ strictly decreasing, no maxima or minima; stationary inflection $(0,1)$; continuous, not differentiable at $x=1$; $\f^{-1}(x)=2-\sqrt{5+x}$, $-\sqrt{(x-1)/3}$, $\sqrt{(1-x)/5}$.\\
+4 & A line seen from two points & Planes $9x+8y-6z=0$, $x-3y+2z=8a$; path $\dfrac{x-2a}2=\dfrac y{24}=\dfrac{z-3a}{35}$.\\
+5 & A polar loop from an ODE & $r=\sin2\theta-\sin3\theta=-2\cos\frac{5\theta}2\sin\frac\theta2$, zero at $\frac\pi5$, $\frac{3\pi}5$; area as given.\\
+6 & A hyperbolic rotation & Invariant lines $y=\pm x$; $v'=v+u$; angles preserved iff $v_1+v_2=-u$ (or parallel); images are the mirror images of $\ell_2,\ell_1$ in the $x$-axis.\\
+7 & The log-sine integral & $\int_0^{\pi/2}\ln\sin x\,\dd x=-\frac\pi2\ln2$; $\int_0^{\pi/2}x\cot x\,\dd x=\frac\pi2\ln2$.\\
+8 & Binomial sums of cosines & $\frac{\dd}{\dd x}(\cos^kx\sin kx)=2k\cos^kx\cos kx-k\cos^{k-1}x\cos(k-1)x$; $(1+\ee^{2\ii\theta})^m$; telescoping $2^kI_k$.\\
+9 & Two forms of an ellipse & $E_2$'s origin is the focus $(ae,0)$, axes parallel; both perimeter integrals; $\frac\pi{64}(64-16e^2-3e^4)$.\\
+10 & Power sums of roots & $S_p=q^p$ ($p<n$); $S_{n+m}=q^{n+m}-(n+m)q^mr$ for $0\le m<n$.\\
+11 & Cylinder held by a string & $F=\frac12T$, $\mu\ge\frac13\tan\alpha$; with the $3M$ particle and $\tan\alpha=\frac12$: least coefficient $\frac{39}{58}$.\\
+12 & Particle in an elliptic tube & Normal acceleration $ab\dot\theta^2/\sqrt{a^2\sin^2\theta+b^2\cos^2\theta}$; leaves where $5\sin^3\theta+12\sin\theta-8=0$ ($\sin\theta\approx0.584$).\\
+13 & Bouncing off the ceiling & $\alpha\ge\frac\pi6$; $D=4h\cos\alpha\bigl(1-2\sin\alpha+\sqrt{4\sin^2\alpha-1}\bigr)$ (inelastic goes further), maximum $4h(\sqrt2-1)$ at $\alpha=\frac\pi4$.\\
+14 & Rotating rod, ring and spring & $OB=\frac{(10k+8)a}{10k-9}$; spring force $2mg$, $k=6$, $OB=\frac43a$; reaction on $B$ is $mg$.\\
+15 & Pairs among cards & $P(1\text{ pair})=\frac{12(n-2)}{(2n-1)(2n-3)}$; $\binom nr\binom{n-r}{k-2r}2^{k-2r}\big/\binom{2n}k$.\\
+16 & A discrete joint distribution & $\Prob(X=x)=c(a-x)(2a+2x+1)$; odd $y$: $\frac{3(2a-1-y)(2a+1+y)}{2a(a-1)(8a+5)}$; $\E(Y)=\frac{6a^2+4a+1}{8a+5}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{A telescoping sum and two series}
+\provenance{self}{Written for this project.}
+\qsummary{(i) Sum $\frac{6}{r(r+1)(r+3)}$ from $r=1$ to $n$. (ii) Expand $\ln(1+x+x^2+x^3)$ for $|x|<1$: first five
+non-zero terms and the general term. (iii) Expand $\ee^{x\ln(1+x)}$ as far as $x^4$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac6{r(r+1)(r+3)}=\dfrac2r-\dfrac3{r+1}+\dfrac1{r+3}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 method; A1 for any two coefficients, A1 the third. \\
+$=2\Bigl(\dfrac1r-\dfrac1{r+1}\Bigr)-\Bigl(\dfrac1{r+1}-\dfrac1{r+3}\Bigr)$: both brackets telescope.
+& \mk{M}{1} & \\
+$\displaystyle\sum_{r=1}^n=2\Bigl(1-\frac1{n+1}\Bigr)-\Bigl(\frac12+\frac13-\frac1{n+2}-\frac1{n+3}\Bigr)$
+& \mk{A}{1} & \\
+$=\dfrac76-\dfrac2{n+1}+\dfrac1{n+2}+\dfrac1{n+3}$.
+& \mk{A}{1} & oe. \\
+Check $n=1$: $\frac76-1+\frac13+\frac14=\frac34=\frac6{8}$.
+& \mk{B}{1} & Any check, or the limit $\frac76$. \\
+\mpart{(ii)}
+$1+x+x^2+x^3=\dfrac{1-x^4}{1-x}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\ln(1+x+x^2+x^3)=\ln(1-x^4)-\ln(1-x)$, both valid for $|x|<1$.
+& \mk{M}{1} & \\
+$=\displaystyle\sum_{k\ge1}\frac{x^k}{k}-\sum_{j\ge1}\frac{x^{4j}}{j}$.
+& \mk{A}{1} & \\
+$=x+\tfrac12x^2+\tfrac13x^3-\tfrac34x^4+\tfrac15x^5+\cdots$
+& \mk{A}{1}\mk{A}{1} & A1 for the first three, A1 for $-\frac34x^4$ and $\frac15x^5$. \\
+General term: $\dfrac{x^k}{k}$ if $4\nmid k$, and $\dfrac{x^k}{k}-\dfrac{x^k}{k/4}=-\dfrac{3x^k}{k}$ if $4\mid k$.
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{(iii)}
+$x\ln(1+x)=x^2-\tfrac12x^3+\tfrac13x^4-\cdots$
+& \mk{M}{1}\mk{A}{1} & \\
+$\ee^w=1+w+\frac12w^2+\cdots$ with $w^2=x^4+O(x^5)$:
+& \mk{M}{1} & \\
+$\ee^{x\ln(1+x)}=1+x^2-\tfrac12x^3+\tfrac56x^4+\cdots$.
+& \mk{A}{1}\mk{A}{1} & A1 for $1+x^2-\frac12x^3$; A1 for $\frac56x^4$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (ii), expanding $\ln(1+X)$ with $X=x+x^2+x^3$ is valid but laborious; full marks if correct, but the general
+term needs the factorisation.
+\item In (iii) the series is that of $(1+x)^x$; the range $-1<x\le1$ is where $\ln(1+x)$ has its series.
+\end{examnotes}
+\verified{the partial fractions; the closed form exactly for $n\le40$; the series in (ii) to $x^{13}$ and in (iii) to
+$x^4$ by sympy (\texttt{verify\_1991\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Similar triangles in the Argand diagram}
+\provenance{self}{Written for this project. The question's displayed condition is misprinted in the source; see the transcription notes.}
+\qsummary{Show that triangles $P_1P_2P_3$ and $Q_1Q_2Q_3$ (vertices $z_i$, $w_i$) are directly similar, $P_i$ matching
+$Q_i$, iff a ratio condition holds, and that it is $\det\bigl(\begin{smallmatrix}z_1&z_2&z_3\\w_1&w_2&w_3\\1&1&1\end{smallmatrix}\bigr)=0$.
+Show that $w_i=z_i^2$ never gives similar triangles, that $w_i=z_i^3$ does iff the centroid of $P_1P_2P_3$ is $0$, and that
+$P_1P_2P_3$ is equilateral iff $z_2z_3+z_3z_1+z_1z_2=z_1^2+z_2^2+z_3^2$.}
+
+\begin{marktable}
+\mpart{The condition}
+$\dfrac{z_1-z_2}{z_1-z_3}$ has modulus $\dfrac{P_1P_2}{P_1P_3}$ and argument the angle from $\overrightarrow{P_1P_3}$ to $\overrightarrow{P_1P_2}$, with sign.
+& \mk{M}{1}\mk{A}{1} & \\
+If the triangles are directly similar, these ratios of sides and this signed angle are equal for the two triangles, so $\dfrac{z_1-z_2}{z_1-z_3}=\dfrac{w_1-w_2}{w_1-w_3}$.
+& \mk{E}{1} & \\
+Conversely, equal moduli and arguments give two pairs of sides in the same ratio with equal included angles, in the same sense: similar (SAS), directly.
+& \mk{E}{1} & \\
+(The printed version, with $z_2-z_3$ on the left, is false, e.g.\ for $w_i=z_i$; credit either consistent form.)
+& \mk{B}{1} & B1 for any correct consistent form used. \\
+$(z_1-z_2)(w_1-w_3)-(w_1-w_2)(z_1-z_3)=z_1(w_2-w_3)-z_2(w_1-w_3)+z_3(w_1-w_2)$, which is the determinant.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(i) $w_i=z_i^2$}
+$\det\begin{pmatrix}z_1&z_2&z_3\\z_1^2&z_2^2&z_3^2\\1&1&1\end{pmatrix}=(z_2-z_1)(z_3-z_1)(z_3-z_2)$
+& \mk{M}{1}\mk{A}{1} & Vandermonde, by expansion or row operations. \\
+which is non-zero because the points are distinct: never similar.
+& \mk{E}{1} & \\
+\mpart{(ii) $w_i=z_i^3$}
+$\det\begin{pmatrix}z_1&z_2&z_3\\z_1^3&z_2^3&z_3^3\\1&1&1\end{pmatrix}=(z_1+z_2+z_3)(z_2-z_1)(z_3-z_1)(z_3-z_2)$.
+& \mk{M}{1}\mk{A}{1} & E.g.\ the determinant vanishes when $z_1+z_2+z_3=0$ and compare degrees. \\
+So it is zero iff $z_1+z_2+z_3=0$, i.e.\ iff the centroid $\frac13(z_1+z_2+z_3)$ is the origin.
+& \mk{A}{1}\mk{E}{1} & E1: both directions. \\
+\mpart{(iii) Equilateral}
+$P_1P_2P_3$ is equilateral iff it is directly similar to $P_2P_3P_1$ (with $P_1\to P_2\to P_3\to P_1$).
+& \mk{M}{1} & \\
+($\Leftarrow$) the similarity multiplies lengths by some $\rho$: $P_2P_3=\rho P_1P_2$, $P_3P_1=\rho P_2P_3$, $P_1P_2=\rho P_3P_1$, so $\rho^3=1$, $\rho=1$; ($\Rightarrow$) all sides and angles equal, same sense.
+& \mk{E}{1} & \\
+With $w=(z_2,z_3,z_1)$: $\det\begin{pmatrix}z_1&z_2&z_3\\z_2&z_3&z_1\\1&1&1\end{pmatrix}=z_1(z_3-z_1)-z_2(z_2-z_1)+z_3(z_2-z_3)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=(z_1z_2+z_2z_3+z_3z_1)-(z_1^2+z_2^2+z_3^2)$, so equilateral iff $z_2z_3+z_3z_1+z_1z_2=z_1^2+z_2^2+z_3^2$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (iii): $z_1^2+z_2^2+z_3^2-z_1z_2-z_2z_3-z_3z_1=(z_1+\omega z_2+\omega^2z_3)(z_1+\omega^2z_2+\omega z_3)$, and
+$z_1+\omega z_2+\omega^2z_3=0$ says $P_1P_2P_3$ is equilateral one way round. Full marks.
+\item ``Similar'' here means directly similar in the stated correspondence; candidates need not discuss reflections.
+\end{examnotes}
+\verified{the determinant identity for both consistent forms; the printed form fails for $w=z$; determinants vanish for
+300 random direct similarities and not for reflections; the two factorisations; the equilateral identity on random
+triangles (\texttt{verify\_1991\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{A function built from moduli}
+\provenance{self}{Written for this project.}
+\qsummary{For $x<2$, $\f(x)=2|x^2-x|+|x^2-1|-2|x^2+x|$. Find its maxima, minima and inflections and sketch it; is it
+continuous, differentiable? Find $\f^{-1}$ on the appropriate intervals.}
+
+\begin{marktable}
+\mpart{Pieces}
+$x\le-1$ and $1\le x<2$: $\f=x^2-4x-1$.
+& \mk{M}{1}\mk{A}{1} & M1 for splitting at $-1,0,1$. \\
+$-1\le x\le0$: $\f=3x^2+1$; \quad $0\le x\le1$: $\f=1-5x^2$.
+& \mk{A}{1}\mk{A}{1} & \\
+Values at the joins agree: $\f(-1)=4$, $\f(0)=1$, $\f(1)=-4$.
+& \mk{B}{1} & \\
+One-sided derivatives: at $-1$, $2x-4=-6$ and $6x=-6$: smooth.
+& \mk{B}{1} & \\
+At $0$: $6x=0$ and $-10x=0$: smooth, $\f'(0)=0$.
+& \mk{B}{1} & \\
+At $1$: $-10$ from the left, $2x-4=-2$ from the right: a corner.
+& \mk{B}{1} & \\
+\mpart{Shape}
+$\f'<0$ everywhere except $\f'(0)=0$ ($2x-4<0$ for $x<2$, $6x<0$ on $(-1,0)$, $-10x<0$ on $(0,1)$): $\f$ is strictly decreasing, so there are \textbf{no maxima or minima}.
+& \mk{M}{1}\mk{A}{1} & \\
+$\f''$ changes from $6$ to $-10$ at $x=0$: $(0,1)$ is a (stationary) point of inflection.
+& \mk{M}{1}\mk{A}{1} & \\
+At $(1,-4)$ the concavity also changes ($-10$ to $+2$), but there is no tangent: a corner, not an inflection in the usual sense.
+& \mk{B}{1} & Accept either view with this explanation. \\
+Sketch: decreasing from $+\infty$; through $(-1,4)$ (convex), $(0,1)$ (flat inflection), $(1,-4)$ (corner) to $-5$ as $x\to2$ (open end).
+& \mk{B}{1}\mk{B}{1} & B1 shape; B1 key points and end behaviour. \\
+Continuous everywhere: yes. Differentiable everywhere: no, not at $x=1$.
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{Inverse}
+$\f$ is a continuous strictly decreasing bijection from $(-\infty,2)$ to $(-5,\infty)$; invert each piece on its range:
+& \mk{M}{1} & \\
+$\f^{-1}(x)=2-\sqrt{5+x}$ for $x\ge4$ and for $-5<x\le-4$;
+& \mk{A}{1} & Root sign from the decreasing branch. \\
+$\f^{-1}(x)=-\sqrt{\tfrac13(x-1)}$ for $1\le x\le4$; \quad $\f^{-1}(x)=\sqrt{\tfrac15(1-x)}$ for $-4\le x\le1$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.62\linewidth,height=6cm,axis lines=middle,xmin=-2.2,xmax=2.3,ymin=-6,ymax=11,
+  xlabel=$x$,ylabel=$y$,xtick={-2,-1,1,2},ytick={-5,-4,1,4},tick label style={font=\scriptsize},
+  every axis x label/.style={at={(current axis.right of origin)},anchor=west},
+  every axis y label/.style={at={(current axis.above origin)},anchor=south}]
+\addplot[thick,blue,domain=-2:-1,samples=40]{x^2-4*x-1};
+\addplot[thick,blue,domain=-1:0,samples=40]{3*x^2+1};
+\addplot[thick,blue,domain=0:1,samples=40]{1-5*x^2};
+\addplot[thick,blue,domain=1:1.99,samples=40]{x^2-4*x-1};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-1,4) (0,1) (1,-4)};
+\addplot[only marks,mark=o,mark size=1.6pt] coordinates {(2,-5)};
+\addplot[dashed,gray] coordinates {(2,-6) (2,11)};
+\node[font=\scriptsize,anchor=south west] at (axis cs:0,1) {$(0,1)$};
+\node[font=\scriptsize,anchor=north east] at (axis cs:1,-4) {$(1,-4)$};
+\node[font=\scriptsize,anchor=south west] at (axis cs:-1,4) {$(-1,4)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Candidates who differentiate the moduli carelessly often report a ``minimum'' at $x=0$ or $x=1$; both are wrong, as
+$\f$ is decreasing on both sides.
+\end{examnotes}
+\verified{the four pieces on a fine grid; values and one-sided derivatives at the joins; strict decrease on
+$(-6,2)$; second derivatives on each piece; $\f(\f^{-1}(w))=w$ for 5001 values in $(-5,40]$ (\texttt{verify\_1991\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{A straight path observed from two points}
+\provenance{self}{Written for this project.}
+\qsummary{$P$ moves along a straight line. From $O_1=(0,0,0)$ it is seen along $\frac x2=\frac z3,\ y=0$ and later along
+$x=0,\ \frac y3=\frac z4$; from $O_2=(8a,0,0)$ along $\frac{x-8a}{-3}=y=\frac z3$ and later along $\frac{x-8a}{-4}=\frac y2=\frac z5$.
+Find the path of $P$.}
+
+\begin{marktable}
+The path meets both sight lines from $O_1$; two lines through $O_1$ are met by a line only if it passes through $O_1$ or lies in their plane $\Pi_1$.
+& \mk{M}{1}\mk{E}{1} & \\
+Likewise for $O_2$ and $\Pi_2$. $O_1\notin\Pi_2$ (shown below), so a path through $O_1$ would have to be the line $O_1O_2$ (the $x$-axis), putting $P$ at $O_1$ at both times $t_1$, $t_1'$: excluded. So the path is $\Pi_1\cap\Pi_2$.
+& \mk{E}{1} & \\
+$\Pi_1$: normal $(2,0,3)\times(0,3,4)=(-9,-8,6)$,
+& \mk{M}{1}\mk{A}{1} & \\
+$9x+8y-6z=0$.
+& \mk{A}{1} & \\
+$\Pi_2$: normal $(-3,1,3)\times(-4,2,5)=(-1,3,-2)$,
+& \mk{M}{1}\mk{A}{1} & \\
+$x-3y+2z=8a$ (through $(8a,0,0)$).
+& \mk{A}{1} & \\
+$O_1$ is not on $\Pi_2$ ($0\ne8a$), as used above.
+& \mk{B}{1} & \\
+Direction of the intersection: $(9,8,-6)\times(1,-3,2)\parallel(2,24,35)$.
+& \mk{M}{1}\mk{A}{1} & \\
+A common point: $y=0$ gives $z=\frac32x$ and $4x=8a$: $(2a,0,3a)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Path: $\dfrac{x-2a}{2}=\dfrac{y}{24}=\dfrac{z-3a}{35}$.
+& \mk{A}{1} & oe. \\
+It meets the four sight lines at
+$(2a,0,3a)$,
+& \mk{B}{1} & \\
+$(0,-24a,-32a)$,
+& \mk{B}{1} & \\
+$\bigl(\tfrac{80}{37}a,\tfrac{72}{37}a,\tfrac{216}{37}a\bigr)$,
+& \mk{B}{1} & \\
+$\bigl(\tfrac{56}{25}a,\tfrac{72}{25}a,\tfrac{36}{5}a\bigr)$.
+& \mk{B}{1} & \\
+So this line satisfies every condition, and by the argument above it is the only one.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The point for $t_1'$ is on the backward extension of the ray from $O_1$ (it is $-8a(0,3,4)$). The question gives
+the sight lines as full lines, so this is not penalised; a candidate who remarks on it should be credited in the E marks.
+\item Finding the path by writing a general line and imposing four intersection conditions is valid but long; the
+same marks apply.
+\end{examnotes}
+\verified{both normals and planes; the direction; the path lies in both planes and meets each sight line at the
+stated parameter (\texttt{verify\_1991\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{A closed loop defined by a differential equation}
+\provenance{self}{Written for this project.}
+\qsummary{$C$ satisfies $r''+4r=5\sin3\theta$ for $\frac\pi5\le\theta\le\frac{3\pi}5$, with $r=1$, $r'=-2$ at
+$\theta=\frac\pi2$. Show $C$ is a closed loop and find the area it encloses (given).}
+
+\begin{marktable}
+Complementary function $A\cos2\theta+B\sin2\theta$.
+& \mk{B}{1} & \\
+Particular integral $K\sin3\theta$: $-9K+4K=5$, $K=-1$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $\frac\pi2$: $r=-A+1=1$, so $A=0$;
+& \mk{M}{1}\mk{A}{1} & \\
+$r'=2B\cos\pi-3\cos\frac{3\pi}2=-2B=-2$, so $B=1$.
+& \mk{A}{1} & \\
+$r=\sin2\theta-\sin3\theta$.
+& \mk{A}{1} & \\
+$r=-2\cos\tfrac{5\theta}2\sin\tfrac\theta2$,
+& \mk{M}{1}\mk{A}{1} & \\
+which is $0$ at $\theta=\frac\pi5$ and $\frac{3\pi}5$ and positive in between ($\cos\frac{5\theta}2<0$ for $\frac\pi2<\frac{5\theta}2<\frac{3\pi}2$),
+& \mk{A}{1} & \\
+so the curve leaves the pole and returns to it: a closed loop.
+& \mk{E}{1} & \\
+Area $=\tfrac12\displaystyle\int_{\pi/5}^{3\pi/5}r^2\,\dd\theta$.
+& \mk{M}{1} & \\
+$r^2=\sin^22\theta+\sin^23\theta-2\sin2\theta\sin3\theta=1-\tfrac12\cos4\theta-\tfrac12\cos6\theta-\cos\theta+\cos5\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Integrals over $[\frac\pi5,\frac{3\pi}5]$: $\int1=\frac{2\pi}5$; $\int\cos5\theta=0$;
+& \mk{A}{1} & \\
+$\int\cos4\theta=\frac14(\sin\frac{12\pi}5-\sin\frac{4\pi}5)=-\frac14\Delta$, $\int\cos6\theta=\frac16(\sin\frac{18\pi}5-\sin\frac{6\pi}5)=\frac16\Delta$, $\int\cos\theta=-\Delta$, where $\Delta=\sin\frac\pi5-\sin\frac{2\pi}5$.
+& \mk{A}{1}\mk{M}{1}\mk{A}{1} & M1 for reducing the angles. \\
+Area $=\tfrac12\bigl[\tfrac{2\pi}5+\tfrac18\Delta-\tfrac1{12}\Delta+\Delta\bigr]$
+& \mk{A}{1} & \\
+$=\dfrac\pi5+\dfrac{25}{48}\Bigl[\sin\dfrac\pi5-\sin\dfrac{2\pi}5\Bigr]$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The area is about $0.4795$; $\Delta<0$, so the bracket reduces $\frac\pi5$.
+\end{examnotes}
+\verified{the solution satisfies the equation and the initial conditions; zeros and positivity; the area to 25 digits
+(\texttt{verify\_1991\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{A hyperbolic rotation of the plane}
+\provenance{self}{Written for this project.}
+\qsummary{$T$ has matrix $\bigl(\begin{smallmatrix}\cosh u&\sinh u\\\sinh u&\cosh u\end{smallmatrix}\bigr)$, $u>0$.
+Show $x^2-y^2=1$ maps to itself; find two invariant lines through $O$; show a line of gradient $\tanh v$ maps to one of
+gradient $\tanh(v+u)$; find when two lines meet at the same angle as their images, and illustrate when they meet at $O$.}
+
+\begin{marktable}
+$x'^2-y'^2=(\cosh^2u-\sinh^2u)(x^2-y^2)=x^2-y^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$T$ is invertible with inverse $T(-u)$, which also preserves $x^2-y^2$: the curve maps \emph{onto} itself.
+& \mk{E}{1} & \\
+Invariant lines through $O$: eigenvectors.
+& \mk{M}{1} & \\
+$(1,1)\mapsto\ee^u(1,1)$ and $(1,-1)\mapsto\ee^{-u}(1,-1)$: the lines $y=x$ and $y=-x$.
+& \mk{A}{1}\mk{A}{1} & \\
+A line of gradient $\tanh v$ has direction $(\cosh v,\sinh v)$, which maps to
+$(\cosh u\cosh v+\sinh u\sinh v,\ \sinh u\cosh v+\cosh u\sinh v)=(\cosh(u+v),\sinh(u+v))$,
+& \mk{M}{1}\mk{A}{1} & \\
+so the image has gradient $\tanh(v+u)$: $v'=v+u$.
+& \mk{A}{1} & AG. \\
+$T$ is linear, so a line not through $O$ maps to a line with the image direction; the position does not matter.
+& \mk{E}{1} & \\
+The angle $\psi$ between lines of gradients $\tanh v_1$, $\tanh v_2$:
+$\tan\psi=\dfrac{\tanh v_1-\tanh v_2}{1+\tanh v_1\tanh v_2}=\dfrac{\sinh(v_1-v_2)}{\cosh(v_1+v_2)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+For the images: $\dfrac{\sinh(v_1-v_2)}{\cosh(v_1+v_2+2u)}$.
+& \mk{A}{1} & \\
+Equal (for non-parallel lines) iff $\cosh(v_1+v_2)=\cosh(v_1+v_2+2u)$; as $u\ne0$ this needs $v_1+v_2=-(v_1+v_2+2u)$,
+& \mk{M}{1}\mk{A}{1} & \\
+i.e.\ $v_1+v_2=-u$ (parallel lines, $v_1=v_2$, trivially keep angle $0$).
+& \mk{A}{1} & \\
+Then $v_1'=v_1+u=-v_2$ and $v_2'=-v_1$: the image of $\ell_1$ is the mirror image of $\ell_2$ in the $x$-axis, and vice versa.
+& \mk{M}{1}\mk{A}{1} & \\
+Diagram (below): $\ell_1$, $\ell_2$ through $O$ and their images, the image pair being the reflection of the original pair in the $x$-axis with the labels swapped.
+& \mk{B}{1}\mk{B}{1} & B1 lines; B1 the reflection relation shown. \\
+\end{marktable}
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\draw[->,gray] (-2.3,0)--(2.4,0) node[right]{$x$};
+\draw[->,gray] (0,-1.9)--(0,1.9) node[above]{$y$};
+\draw[dashed,gray!70] (-1.8,-1.8)--(1.8,1.8) node[right,font=\scriptsize]{$y=x$};
+\draw[dashed,gray!70] (-1.8,1.8)--(1.8,-1.8) node[right,font=\scriptsize]{$y=-x$};
+% u = 0.8, v1 = 0.2, v2 = -1.0: slopes 0.197, -0.762; images 0.762, -0.197
+\draw[thick,blue] (-2.2,-0.434)--(2.2,0.434) node[right]{$\ell_1$};
+\draw[thick,blue] (-2.0,1.524)--(2.0,-1.524) node[right]{$\ell_2$};
+\draw[thick,red,dashed] (-2.0,-1.524)--(2.0,1.524) node[right]{$T\ell_1$};
+\draw[thick,red,dashed] (-2.2,0.434)--(2.2,-0.434) node[right]{$T\ell_2$};
+\end{tikzpicture}
+
+{\small Example $u=0.8$, $v_1=0.2$, $v_2=-1$: $T\ell_1$ (gradient $\tanh1$) is the reflection of $\ell_2$, and $T\ell_2$
+(gradient $\tanh(-0.2)$) the reflection of $\ell_1$, in the $x$-axis.}
+\end{center}
+\begin{examnotes}
+\item Signed angles are also preserved, because $v_1'-v_2'=v_1-v_2$ keeps the sign of $\sinh(v_1-v_2)$.
+\item Lines with gradient of modulus at least 1 cannot be written as $\tanh v$; the question only concerns the others.
+\end{examnotes}
+\verified{invariance of $x^2-y^2$; $T^{-1}=T(-u)$; eigenvectors; the image direction; the formula for $\tan\psi$; 200 random
+pairs with $v_1+v_2=-u$ keep their angle and perturbed pairs do not (\texttt{verify\_1991\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{The log-sine integral}
+\provenance{self}{Written for this project.}
+\qsummary{(i) Prove $\int_0^{\pi/2}\ln\sin x=\int_0^{\pi/2}\ln\cos x=\frac12\int_0^{\pi/2}\ln\sin2x-\frac\pi4\ln2$ and
+$\int_0^{\pi/2}\ln\sin2x=\frac12\int_0^\pi\ln\sin x=\int_0^{\pi/2}\ln\sin x$; evaluate. (ii) From $\ln u<u$ ($u\ge1$)
+deduce $\frac12\ln x<\sqrt x$, $\frac{\ln x}x\to0$ as $x\to\infty$ and $x\ln x\to0$ as $x\to0$. (iii) Evaluate
+$\int_0^{\pi/2}x\cot x\,\dd x$.}
+
+\begin{marktable}
+\mpart{(i)}
+$x\mapsto\frac\pi2-x$ gives $I=\int_0^{\pi/2}\ln\sin x=\int_0^{\pi/2}\ln\cos x$.
+& \mk{B}{1} & \\
+Adding: $2I=\int_0^{\pi/2}\ln(\sin x\cos x)=\int_0^{\pi/2}\ln(\tfrac12\sin2x)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $I=\frac12\int_0^{\pi/2}\ln\sin2x\,\dd x-\frac\pi4\ln2$.
+& \mk{A}{1} & AG. \\
+$t=2x$: $\int_0^{\pi/2}\ln\sin2x\,\dd x=\frac12\int_0^\pi\ln\sin t\,\dd t$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\int_0^{\pi/2}\ln\sin t\,\dd t$, since $\sin(\pi-t)=\sin t$.
+& \mk{E}{1} & \\
+So $I=\frac12I-\frac\pi4\ln2$:
+& \mk{M}{1} & \\
+$I=-\dfrac\pi2\ln2$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+$u=\sqrt x\ge1$: $\ln\sqrt x<\sqrt x$, i.e.\ $\frac12\ln x<\sqrt x$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+For $x\ge1$: $0\le\dfrac{\ln x}x<\dfrac2{\sqrt x}\to0$.
+& \mk{M}{1}\mk{A}{1} & Squeeze; the lower bound is needed. \\
+$x=1/y$: $x\ln x=-\dfrac{\ln y}{y}\to0$ as $y\to\infty$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(iii)}
+By parts: $\displaystyle\int_0^{\pi/2}x\cot x\,\dd x=\bigl[x\ln\sin x\bigr]_0^{\pi/2}-\int_0^{\pi/2}\ln\sin x\,\dd x$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $\frac\pi2$ the bracket is $0$; at $0$, $x\ln\sin x=x\ln x+x\ln\dfrac{\sin x}x\to0+0$ by (ii).
+& \mk{E}{1} & \\
+So the integral is $\dfrac\pi2\ln2$.
+& \mk{A}{1} & \\
+The integrand tends to $1$ as $x\to0$, so the integral is proper.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The evaluation in (i) silently uses convergence of $\int_0^{\pi/2}\ln\sin x$, which the question allows candidates to assume.
+\end{examnotes}
+\verified{the three log-sine integrals and the $x\cot x$ integral to 25 digits; the inequality of (ii) on a grid up to
+$10^8$ (\texttt{verify\_1991\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Binomial sums of cosines and sines}
+\provenance{self}{Written for this project.}
+\qsummary{(i) With $I_k=\int_0^\theta\cos^kx\cos kx\,\dd x$ prove $2kI_k=kI_{k-1}+\cos^k\theta\sin k\theta$. (ii) Prove
+$\sum_r\binom mr\cos2r\theta=2^m\cos^m\theta\cos m\theta$. (iii) Use these to prove
+$\sum_{r=1}^m\binom mr\frac{\sin2r\theta}{2r}=\sum_{r=1}^m\frac1r2^{r-1}\cos^r\theta\sin r\theta$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{\dd}{\dd x}\bigl(\cos^kx\sin kx\bigr)=-k\cos^{k-1}x\sin x\sin kx+k\cos^kx\cos kx$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\sin x\sin kx=\cos(k-1)x-\cos x\cos kx$, so this is $2k\cos^kx\cos kx-k\cos^{k-1}x\cos(k-1)x$.
+& \mk{M}{1}\mk{A}{1} & \\
+Integrating from $0$ to $\theta$:
+& \mk{M}{1} & \\
+$\cos^k\theta\sin k\theta=2kI_k-kI_{k-1}$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$\sum_{r=0}^m\binom mr\ee^{2\ii r\theta}=(1+\ee^{2\ii\theta})^m$.
+& \mk{M}{1}\mk{A}{1} & \\
+$1+\ee^{2\ii\theta}=\ee^{\ii\theta}(\ee^{-\ii\theta}+\ee^{\ii\theta})=2\cos\theta\,\ee^{\ii\theta}$, so the sum is $2^m\cos^m\theta\,\ee^{\ii m\theta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Real parts give the result.
+& \mk{A}{1} & AG. \\
+\mpart{(iii)}
+Integrate (ii) from $0$ to $\theta$ (dummy variable $x$):
+& \mk{M}{1} & \\
+$\theta+\sum_{r=1}^m\binom mr\dfrac{\sin2r\theta}{2r}=2^mI_m$.
+& \mk{A}{1} & \\
+Multiply (i) by $2^{k-1}/k$: $2^kI_k-2^{k-1}I_{k-1}=\dfrac{2^{k-1}}k\cos^k\theta\sin k\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Sum for $k=1,\dots,m$ (telescoping):
+& \mk{M}{1} & \\
+$2^mI_m-I_0=\sum_{k=1}^m\dfrac1k2^{k-1}\cos^k\theta\sin k\theta$,
+& \mk{A}{1} & \\
+and $I_0=\int_0^\theta1\,\dd x=\theta$,
+& \mk{B}{1} & \\
+so the $\theta$s cancel and the two sides of (iii) are equal.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Proving (i) by integrating by parts is equally good: full marks for any complete derivation.
+\end{examnotes}
+\verified{the recurrence numerically for $k\le7$ at three values of $\theta$; the derivative identity; (ii) and (iii) for
+$m\le9$ at seven values of $\theta$ (\texttt{verify\_1991\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Two descriptions of an ellipse}
+\provenance{self}{Written for this project.}
+\qsummary{$E_1$: $(a\cos\theta_1,b\sin\theta_1)$; $E_2$: $\bigl(\frac{k\cos\theta_2}{1+e\cos\theta_2},\frac{k\sin\theta_2}{1+e\cos\theta_2}\bigr)$,
+the same ellipse in different axes. Locate $E_2$'s axes relative to $E_1$'s and show $k=a(1-e^2)$, $b^2=a^2(1-e^2)$.
+Prove $\int_0^\pi\sqrt{1-e^2\cos^2\theta}\,\dd\theta=\int_0^\pi\frac{1-e^2}{(1+e\cos\theta)^2}\sqrt{1+e^2+2e\cos\theta}\,\dd\theta$,
+and show both are $\frac\pi{64}(64-16e^2-3e^4)$ if $e^6$ is neglected.}
+
+\begin{marktable}
+\mpart{(i)}
+$E_2$ is $r=\dfrac{k}{1+e\cos\theta}$, i.e.\ $r=k-ex$.
+& \mk{M}{1} & \\
+Squaring: $(1-e^2)x^2+2kex+y^2=k^2$.
+& \mk{A}{1} & \\
+Completing the square: $(1-e^2)\Bigl(x+\dfrac{ke}{1-e^2}\Bigr)^2+y^2=\dfrac{k^2}{1-e^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Centre $\Bigl(-\dfrac{ke}{1-e^2},0\Bigr)$; semi-axes $\dfrac{k}{1-e^2}$ along $x$ and $\dfrac k{\sqrt{1-e^2}}$ along $y$.
+& \mk{A}{1}\mk{A}{1} & \\
+Matching with $E_1$ (major axis $a$ along $x$, since $b<a$): $a=\dfrac{k}{1-e^2}$, so $k=a(1-e^2)$;
+& \mk{A}{1} & AG. \\
+$b^2=\dfrac{k^2}{1-e^2}=a^2(1-e^2)$.
+& \mk{A}{1} & AG. \\
+So $E_2$'s origin is the focus at $(ae,0)$ of $E_1$'s axes, and its axes are parallel to $E_1$'s with the same directions ($\theta_2=0$ gives the vertex $(a,0)$).
+& \mk{B}{1}\mk{B}{1} & B1 origin at a focus, distance $ae$ from the centre; B1 orientation. Accept the other focus with the $x$-axis reversed. \\
+\mpart{(ii)}
+On $E_1$: $\Bigl(\dfrac{\dd s}{\dd\theta_1}\Bigr)^2=a^2\sin^2\theta_1+b^2\cos^2\theta_1=a^2(1-e^2\cos^2\theta_1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+On $E_2$: $\Bigl(\dfrac{\dd s}{\dd\theta}\Bigr)^2=r^2+r'^2=\dfrac{k^2\bigl[(1+e\cos\theta)^2+e^2\sin^2\theta\bigr]}{(1+e\cos\theta)^4}=\dfrac{k^2(1+e^2+2e\cos\theta)}{(1+e\cos\theta)^4}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Each parameter over $[0,\pi]$ traces half the ellipse (the part with $y\ge0$), so the two half-perimeters are equal; dividing by $a$ and using $k=a(1-e^2)$ gives the identity.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(iii)}
+$\sqrt{1-w}=1-\frac12w-\frac18w^2+O(w^3)$ with $w=e^2\cos^2\theta$;
+& \mk{M}{1} & \\
+$\int_0^\pi\cos^2\theta=\frac\pi2$,
+& \mk{A}{1} & \\
+$\int_0^\pi\cos^4\theta=\frac{3\pi}8$,
+& \mk{A}{1} & \\
+so either integral is $\pi-\frac\pi4e^2-\frac{3\pi}{64}e^4=\dfrac\pi{64}(64-16e^2-3e^4)$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Expanding the second integral to order $e^4$ also gives this (a useful check, much longer); full marks either way.
+\end{examnotes}
+\verified{$E_2$ shifted by $ae$ lies on $E_1$ for 50 random ellipses; the two integrals agree for four values of $e$; both
+expansions to $e^4$ by sympy (\texttt{verify\_1991\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Power sums of the roots of $x^n-qx^{n-1}+r=0$}
+\provenance{self}{Written for this project. The source prints $S_p=p^q$ for $S_p=q^p$; see the transcription notes.}
+\qsummary{For the roots of $x^n-qx^{n-1}+r=0$ ($n\ge5$), with $\Sigma_m$ the elementary symmetric functions and $S_m$
+the power sums, prove $S_p=q^p$ for $1\le p\le n-1$ (Newton's identities may be assumed). Find $S_n$, $S_{n+1}$,
+$S_{n+2}$, and conjecture and prove $S_{n+m}$ for $m<n$.}
+
+\begin{marktable}
+$\Sigma_1=q$, $\Sigma_2=\cdots=\Sigma_{n-1}=0$,
+& \mk{B}{1} & \\
+$\Sigma_n=(-1)^nr$.
+& \mk{B}{1} & \\
+$p=1$: $S_1-\Sigma_1=0$, $S_1=q$.
+& \mk{B}{1} & \\
+$2\le p\le n-1$: every term with $\Sigma_j$, $j\ge2$, vanishes, leaving $S_p-qS_{p-1}=0$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $S_p=q^p$ by induction.
+& \mk{A}{1} & \\
+$p=n$: $S_n-qS_{n-1}+(-1)^nn\Sigma_n=0$, so $S_n=q^n-nr$.
+& \mk{M}{1}\mk{A}{1} & \\
+Each root has $\alpha^n=q\alpha^{n-1}-r$, so $\alpha^{n+m}=q\alpha^{n+m-1}-r\alpha^m$ and $S_{n+m}=qS_{n+m-1}-rS_m$.
+& \mk{M}{1}\mk{A}{1} & (For $m=0$: $S_0=n$.) \\
+$S_{n+1}=q(q^n-nr)-rq=q^{n+1}-(n+1)qr$.
+& \mk{A}{1} & \\
+$S_{n+2}=q\bigl(q^{n+1}-(n+1)qr\bigr)-rq^2=q^{n+2}-(n+2)q^2r$.
+& \mk{A}{1} & \\
+Conjecture: $S_{n+m}=q^{n+m}-(n+m)q^mr$ for $0\le m<n$.
+& \mk{B}{1} & \\
+True for $m=0$ (and $1$, $2$).
+& \mk{B}{1} & \\
+If true for $m-1$ (with $1\le m\le n-1$): $S_{n+m}=qS_{n+m-1}-rS_m=q\bigl[q^{n+m-1}-(n+m-1)q^{m-1}r\bigr]-rS_m$
+& \mk{M}{1}\mk{A}{1} & \\
+and $S_m=q^m$ because $m\le n-1$,
+& \mk{E}{1} & This is where $m<n$ is used. \\
+giving $q^{n+m}-(n+m)q^mr$.
+& \mk{A}{1} & \\
+So the formula holds for $0\le m\le n-1$ by induction.
+& \mk{A}{1} & \\
+At $m=n$ it fails, because $S_n=q^n-nr\ne q^n$: $S_{2n}=q^{2n}-2nq^nr+nr^2$.
+& \mk{E}{1} & Explains the restriction. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Candidates who try to prove the misprinted $S_p=p^q$ will find it false at once ($S_1=q$); treat a candidate who
+notes this and proves $S_p=q^p$ as fully correct.
+\end{examnotes}
+\verified{for $n=5,6,7$ and three $(q,r)$ pairs, the power sums of the numerical roots match $S_p=q^p$,
+$S_n$, $S_{n+1}$, $S_{n+2}$, the general formula for $0\le m<n$, and the extra $nr^2$ at $m=n$
+(\texttt{verify\_1991\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A grooved cylinder held on a slope by a string}
+\provenance{self}{Written for this project. Diagram not available; geometry inferred (see the transcription notes).}
+\qsummary{A uniform cylinder (radius $2a$, mass $M$) with a central groove of radius $a$ rests on a rough slope of angle
+$\alpha$, held by a string wound round the groove whose free part runs to a point $Q$ on the slope at angle $2\alpha$ to it.
+Show $\mu\ge\frac13\tan\alpha$. If instead $Q$ is a particle of mass $3M$ on the slope, the string unchanged, and
+$\tan\alpha=\frac12$, find the least coefficient of friction between particle and slope.}
+
+\begin{marktable}
+\mpart{The cylinder}
+Forces: weight $Mg$ at the centre $O$, normal $R$ and friction $F$ at the contact, tension $T$ along the string (tangent to the groove, distance $a$ from $O$).
+& \mk{B}{1} & \\
+Moments about $O$: $F\cdot2a=T\cdot a$, so $F=\frac12T$;
+& \mk{M}{1}\mk{A}{1} & \\
+friction acts up the slope (it must balance the string's moment).
+& \mk{E}{1} & \\
+Along the slope: $T\cos2\alpha+F=Mg\sin\alpha$.
+& \mk{M}{1}\mk{A}{1} & \\
+Normal to the slope: $R=Mg\cos\alpha+T\sin2\alpha$.
+& \mk{M}{1}\mk{A}{1} & The string pulls towards the slope. \\
+$T=\dfrac{Mg\sin\alpha}{\cos2\alpha+\frac12}$.
+& \mk{A}{1} & \\
+$\dfrac FR=\dfrac{\frac12\sin\alpha}{(\cos2\alpha+\frac12)\cos\alpha+\sin2\alpha\sin\alpha}$
+& \mk{M}{1} & \\
+and the denominator is $\cos(2\alpha-\alpha)+\frac12\cos\alpha=\frac32\cos\alpha$,
+& \mk{A}{1} & \\
+so $\dfrac FR=\dfrac13\tan\alpha$,
+& \mk{A}{1} & \\
+and equilibrium needs $F\le\mu R$: $\mu\ge\frac13\tan\alpha$.
+& \mk{E}{1} & AG. \\
+\mpart{The particle}
+The cylinder's equations are unchanged, so $T$ is the same.
+& \mk{B}{1} & \\
+$\tan\alpha=\frac12$: $\sin\alpha=\frac1{\sqrt5}$, $\cos\alpha=\frac2{\sqrt5}$, $\cos2\alpha=\frac35$, $\sin2\alpha=\frac45$;
+& \mk{B}{1} & \\
+$T=\dfrac{10Mg}{11\sqrt5}$.
+& \mk{A}{1} & \\
+The string pulls the particle down the slope and away from it: $N=3Mg\cos\alpha-T\sin2\alpha=\dfrac{58}{11}\cdot\dfrac{Mg}{\sqrt5}$,
+& \mk{M}{1}\mk{A}{1} & \\
+friction needed up the slope $F'=3Mg\sin\alpha+T\cos2\alpha=\dfrac{39}{11}\cdot\dfrac{Mg}{\sqrt5}$.
+& \mk{A}{1} & \\
+Least coefficient $\dfrac{F'}{N}=\dfrac{39}{58}$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The equilibrium of the cylinder in the second part also needs its own $\mu\ge\frac16$, assumed by ``the system
+remains in equilibrium''.
+\item If a candidate's diagram has the string leaving the lower side of the groove they will find $\mu\ge\tan\alpha$;
+since the answer is given, they should see the error. Award method marks only.
+\end{examnotes}
+\verified{$F/R=\frac13\tan\alpha$ symbolically and by solving the full statics in coordinates for three angles; the
+second part exactly: $\frac{39}{58}$ (\texttt{verify\_1991\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{A particle inside an elliptic tube}
+\provenance{self}{Written for this project.}
+\qsummary{A smooth horizontal tube has cross-section $x=a\cos\theta$, $y=b\sin\theta$ ($y$ up). Show the inward normal
+acceleration of a particle moving round the inside is $ab\dot\theta^2/\sqrt{a^2\sin^2\theta+b^2\cos^2\theta}$. Projected
+from the lowest point with speed $2\sqrt{bg}$, with $2a=3b$, show it leaves the surface where $5\sin^3\theta+12\sin\theta-8=0$.}
+
+\begin{marktable}
+\mpart{Normal acceleration}
+$\ddot x=-a\cos\theta\,\dot\theta^2-a\sin\theta\,\ddot\theta$, \quad $\ddot y=-b\sin\theta\,\dot\theta^2+b\cos\theta\,\ddot\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Tangent $\propto(-a\sin\theta,b\cos\theta)$; inward unit normal $\vect n=-\dfrac{(b\cos\theta,a\sin\theta)}{\Delta}$, $\Delta=\sqrt{a^2\sin^2\theta+b^2\cos^2\theta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\ddot{\vect r}\cdot\vect n=\dfrac{ab\cos^2\theta\,\dot\theta^2+ab\sin^2\theta\,\dot\theta^2}{\Delta}=\dfrac{ab\dot\theta^2}{\Delta}$ (the $\ddot\theta$ terms cancel).
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Leaving the surface}
+Energy: $v^2=4bg-2g(b\sin\theta+b)=2bg(1-\sin\theta)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$v^2=\dot\theta^2\Delta^2$.
+& \mk{B}{1} & \\
+Inward: $m\dfrac{ab\dot\theta^2}{\Delta}=R+mg\,\dfrac{a\sin\theta}{\Delta}$ (the inward component of gravity is $mg\,a\sin\theta/\Delta$).
+& \mk{M}{1}\mk{A}{1} & \\
+$R=0$ when $b\dot\theta^2=g\sin\theta$,
+& \mk{M}{1}\mk{A}{1} & \\
+i.e.\ $2b^2(1-\sin\theta)=\sin\theta\,(a^2\sin^2\theta+b^2\cos^2\theta)$.
+& \mk{M}{1}\mk{A}{1} & \\
+With $a^2=\frac94b^2$: $2-2s=s+\frac54s^3$ ($s=\sin\theta$),
+& \mk{M}{1} & \\
+i.e.\ $5\sin^3\theta+12\sin\theta-8=0$.
+& \mk{A}{1} & AG. \\
+The left side increases with $s$, so there is one root, $s\approx0.584$; for smaller $s$, $R>0$, and $v^2>0$ there, so the particle does reach it.
+& \mk{E}{1}\mk{E}{1} & \\
+It leaves at $\sin\theta\approx0.584$ ($\theta\approx35.7^\circ$, in the upper half).
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using $\kappa v^2$ with the curvature of the ellipse is an equally good route to the normal acceleration.
+\end{examnotes}
+\verified{the normal acceleration symbolically; the cubic from $R=0$; its single real root; a numerical integration of the
+motion ($a=3$, $b=2$) loses contact at the same $\sin\theta$ (\texttt{verify\_1991\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Bouncing off the ceiling}
+\provenance{self}{Written for this project.}
+\qsummary{A particle is projected at speed $\sqrt{8gh}$ and angle $\alpha$ in a room of height $h$ and rebounds elastically
+from the ceiling. Show $\alpha\ge\frac\pi6$ and the range is $8h\cos\alpha\bigl(2\sin\alpha-\sqrt{4\sin^2\alpha-1}\bigr)$. A
+second particle hits the ceiling inelastically. Find the difference $D$ of the ranges and show it is greatest at $\alpha=\frac\pi4$.}
+
+\begin{marktable}
+\mpart{Elastic}
+Greatest height $\dfrac{8gh\sin^2\alpha}{2g}=4h\sin^2\alpha\ge h$, so $\sin\alpha\ge\frac12$, $\alpha\ge\frac\pi6$.
+& \mk{M}{1}\mk{A}{1} & \\
+Time to the ceiling: $h=V\sin\alpha\,t-\frac12gt^2$ (first root), $t_1=\sqrt{\dfrac{2h}g}\bigl(2\sin\alpha-\sqrt{4\sin^2\alpha-1}\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+The rebound reverses the vertical velocity, so the fall to the floor is the upward flight in reverse: it also takes $t_1$.
+& \mk{M}{1}\mk{E}{1} & \\
+Range $=2t_1\sqrt{8gh}\cos\alpha=8h\cos\alpha\bigl(2\sin\alpha-\sqrt{4\sin^2\alpha-1}\bigr)$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Inelastic, and the difference}
+The vertical velocity is destroyed; the particle then falls $h$ from rest vertically,
+& \mk{M}{1} & \\
+taking $\sqrt{2h/g}$, with the same horizontal speed.
+& \mk{A}{1} & \\
+Range $=\sqrt{8gh}\cos\alpha\bigl(t_1+\sqrt{2h/g}\bigr)=4h\cos\alpha\bigl(2\sin\alpha-\sqrt{4\sin^2\alpha-1}+1\bigr)$.
+& \mk{A}{1} & \\
+$D=4h\cos\alpha\bigl(1-2\sin\alpha+\sqrt{4\sin^2\alpha-1}\bigr)$; this is $\ge0$ (the inelastic particle goes further).
+& \mk{M}{1}\mk{A}{1} & Either sign convention. \\
+\mpart{Maximum}
+With $s=\sin\alpha$, $Q=\sqrt{4s^2-1}$: $\dfrac{Q}{4h}\dfrac{\dd D}{\dd\alpha}=Q(4s^2-s-2)+5s-8s^3$.
+& \mk{M}{1}\mk{A}{1} & Any correct derivative. \\
+At $\alpha=\frac\pi4$: $s=\frac1{\sqrt2}$, $4s^2=2$, $Q=1$: $Q(4s^2-s-2)=-s$ and $5s-8s^3=s(5-4)=s$, so the derivative is $0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$D=0$ at $\alpha=\frac\pi6$ and $\frac\pi2$ and $D>0$ between; the derivative is positive near $\frac\pi6$ and negative near $\frac\pi2$, and $\frac\pi4$ is its only zero (squaring gives $(2s^2-1)(8s^3-s^2-2s-2)=0$, whose other root fails the unsquared equation).
+& \mk{E}{1}\mk{E}{1} & E1 for a maximum (sign change or endpoints); E1 for uniqueness or a convincing equivalent. \\
+$D_{\max}=4h\cdot\frac1{\sqrt2}(2-\sqrt2)=4h(\sqrt2-1)$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $D$ is the horizontal speed times the difference of the descent times: the elastic particle is thrown downwards, so lands sooner.
+\item Verifying $D'(\frac\pi4)=0$ and the sign of $D'$ on either side earns both E marks.
+\end{examnotes}
+\verified{both ranges against direct kinematics at 200 angles; the maximiser and $D_{\max}$; the squared
+stationarity polynomial and its spurious root (\texttt{verify\_1991\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{A rotating rod with a particle, a ring and a spring}
+\provenance{self}{Written for this project. The spring's attachment is inferred from the data (see the transcription notes).}
+\qsummary{A smooth light rod $OA$ (length $2a$) through fixed $O$ at angle $\sin^{-1}\frac35$ to the downward vertical
+rotates about it at $\omega=\sqrt{5g/2a}$. A particle of mass $m$ is fixed at $A$; a ring $B$ of mass $m$ slides on the rod,
+held by a spring (natural length $a$, modulus $kmg$), at rest relative to the rod. Show $OB=\frac{(10k+8)a}{10k-9}$. Given the
+rod's reaction on the particle is at $\tan^{-1}\frac{13}{21}$ to the horizontal, find $k$ and the reaction on the ring.}
+
+\begin{marktable}
+\mpart{The ring}
+$\sin\beta=\frac35$, $\cos\beta=\frac45$; $B$ moves on a horizontal circle of radius $r\sin\beta$, $r=OB$.
+& \mk{B}{1} & \\
+Spring: joining $B$ to $A$ it has length $2a-r$, compressed by $r-a$, and pushes $B$ towards $O$ with force $S=kmg\dfrac{r-a}{a}$ (the same force as a spring $OB$ stretched by $r-a$).
+& \mk{B}{1} & \\
+Along the rod (outwards): $mg\cos\beta-S=-m\omega^2r\sin^2\beta$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 forces; A1 acceleration component. \\
+$\frac45+\frac{9r}{10a}=k\frac{r-a}a$, so $r(10k-9)=(10k+8)a$:
+& \mk{M}{1} & \\
+$OB=\dfrac{(10k+8)a}{10k-9}$.
+& \mk{A}{1} & AG. \\
+\mpart{The particle and $k$}
+$A$ moves on a circle of radius $2a\sin\beta=\frac65a$: required force $m\omega^2\cdot\frac65a=3mg$ horizontally inwards.
+& \mk{M}{1}\mk{A}{1} & \\
+Forces on the particle: weight, the spring's push $S$ outwards along the rod, the rod's reaction $\vect R$.
+& \mk{M}{1} & \\
+$\vect R=\bigl(3mg+\tfrac35S\bigr)$ inwards horizontally, $\bigl(mg+\tfrac45S\bigr)$ upwards.
+& \mk{A}{1}\mk{A}{1} & \\
+$\dfrac{mg+\frac45S}{3mg+\frac35S}=\dfrac{13}{21}$ gives $S=2mg$.
+& \mk{M}{1}\mk{A}{1} & \\
+$S=kmg\cdot\dfrac{17}{10k-9}=2mg$, so $k=6$ (and $OB=\frac{68}{51}a=\frac43a$).
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Reaction on the ring}
+The rod is smooth, so its reaction on $B$ is perpendicular to the rod (and in the vertical plane, as $\omega$ is constant).
+& \mk{M}{1} & \\
+Perpendicular to the rod: $N-mg\sin\beta=-m\omega^2r\sin\beta\cos\beta$, so $N=m\sin\beta(g-\omega^2r\cos\beta)$.
+& \mk{A}{1} & \\
+With $r=\frac43a$: $N=\frac35m\bigl(g-\frac{5g}{2a}\cdot\frac43a\cdot\frac45\bigr)=\frac35m\bigl(g-\frac83g\bigr)=-mg$.
+& \mk{A}{1} & \\
+The reaction has magnitude $mg$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who attaches the spring to $O$ gets the same $OB$ (full marks for that part), but then finds the reaction at
+$A$ at $\tan^{-1}\frac13$ for every $k$. Credit a candidate who points out that the data are then inconsistent with
+the M marks for finding $k$, and let the marks for the reaction on $B$ follow through from any value of $OB$.
+\end{examnotes}
+\verified{$OB$ symbolically; $3mg$; the spring force $2mg$ from the angle; $k=6$, $OB=\frac43a$; $|N|=mg$; the $O$--$B$
+spring would give $\tan^{-1}\frac13$ (\texttt{verify\_1991\_S3.py}, Q14).}
+
+%% =====================================================================
+\question{15}{Pairs in a hand of cards}
+\provenance{self}{Written for this project.}
+\qsummary{A pack has two cards of each of $n\ge4$ sorts. For four cards drawn, show $\Prob(\text{no pair})=\frac{4(n-2)(n-3)}{(2n-1)(2n-3)}$ and
+find $\Prob(\text{exactly one pair})$. For $k$ cards ($2<k<2n$) find $\Prob(\text{exactly }r\text{ pairs})$, $r<\frac12k$,
+and show that for even $k$ the probability of $\frac12k$ pairs is $\frac{1\cdot3\cdots(k-1)}{(2n-1)(2n-3)\cdots(2n-k+1)}$.}
+
+\begin{marktable}
+\mpart{Four cards}
+All hands equally likely: $\binom{2n}4$.
+& \mk{B}{1} & \\
+No pair: choose 4 sorts and one card of each: $\binom n4\cdot2^4$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{16\,n(n-1)(n-2)(n-3)/24}{2n(2n-1)(2n-2)(2n-3)/24}=\dfrac{4(n-2)(n-3)}{(2n-1)(2n-3)}$.
+& \mk{A}{1} & AG. \\
+Exactly one pair: $n\cdot\binom{n-1}2\cdot2^2$ hands,
+& \mk{M}{1}\mk{A}{1} & \\
+probability $\dfrac{12(n-2)}{(2n-1)(2n-3)}$.
+& \mk{A}{1} & \\
+Check: two pairs, $\binom n2\big/\binom{2n}4=\dfrac3{(2n-1)(2n-3)}$, and the three add to $1$.
+& \mk{B}{1} & \\
+\mpart{$k$ cards}
+Choose the $r$ sorts that are paired: $\binom nr$.
+& \mk{M}{1} & \\
+The other $k-2r$ cards come from different sorts among the remaining $n-r$, one card each: $\binom{n-r}{k-2r}2^{k-2r}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(r\text{ pairs})=\dbinom nr\dbinom{n-r}{k-2r}2^{k-2r}\Big/\dbinom{2n}k$,
+& \mk{A}{1} & \\
+which is $0$ when $k-r>n$, as it should be.
+& \mk{B}{1} & \\
+Check: $k=4$ with $r=0$ and $r=1$ gives the two four-card results.
+& \mk{B}{1} & \\
+\mpart{All pairs}
+$k=2j$, $r=j$: $\Prob=\dbinom nj\Big/\dbinom{2n}{2j}=\dfrac{n!\,(2j)!\,(2n-2j)!}{j!\,(n-j)!\,(2n)!}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{(2i)!}{i!}=2^i\cdot1\cdot3\cdots(2i-1)$ for $i=j$, $n-j$ and $n$:
+& \mk{M}{1}\mk{A}{1} & \\
+the powers of 2 cancel ($2^j2^{n-j}=2^n$),
+& \mk{A}{1} & \\
+leaving $\dfrac{1\cdot3\cdots(2j-1)\times1\cdot3\cdots(2n-2j-1)}{1\cdot3\cdots(2n-1)}=\dfrac{1\cdot3\cdots(k-1)}{(2n-1)(2n-3)\cdots(2n-k+1)}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A sequential argument also works for the last part: each new card must match a card already drawn whose partner is
+still in the pack. Full marks.
+\end{examnotes}
+\verified{all three four-card probabilities by enumerating every hand for $n=4,\dots,8$; the general formula for every
+$k$ and $r$ with $n\le7$; the all-pairs product formula for $n\le8$ (\texttt{verify\_1991\_S3.py}, Q15).}
+
+%% =====================================================================
+\question{16}{A discrete joint distribution on a triangle}
+\provenance{self}{Written for this project.}
+\qsummary{$\Prob(X=x,Y=y)=c(2x+y)$ for integers $x,y\ge1$ with $2x+y\le2a$ ($a>1$ an integer). Find $\Prob(X=x)$ and show
+$c=\frac6{a(a-1)(8a+5)}$; show the given formula for $\Prob(Y=y)$ with $y$ even and find it for $y$ odd; find $\E(Y)$.}
+
+\begin{marktable}
+\mpart{$X$ and $c$}
+For given $x$: $1\le y\le2a-2x$, which needs $1\le x\le a-1$.
+& \mk{B}{1} & \\
+$\Prob(X=x)=c\sum_{y=1}^{2a-2x}(2x+y)=c\bigl[2x(2a-2x)+\tfrac12(2a-2x)(2a-2x+1)\bigr]$
+& \mk{M}{1}\mk{A}{1} & \\
+$=c(a-x)(2a+2x+1)$.
+& \mk{A}{1} & \\
+$\sum_{x=1}^{a-1}$: with $j=a-x$, $\sum_{j=1}^{a-1}j(4a+1-2j)$
+& \mk{M}{1} & \\
+$=(4a+1)\dfrac{a(a-1)}2-\dfrac{(a-1)a(2a-1)}3=\dfrac{a(a-1)(8a+5)}6$,
+& \mk{A}{1} & \\
+so $c=\dfrac6{a(a-1)(8a+5)}$.
+& \mk{A}{1} & AG. \\
+\mpart{$Y$}
+For given $y$: $1\le x\le M=\lfloor\frac{2a-y}2\rfloor$, and $\sum_{x=1}^M(2x+y)=M(M+1+y)$.
+& \mk{M}{1} & \\
+$y$ even: $M=a-\frac y2$,
+& \mk{A}{1} & \\
+$\Prob(Y=y)=c\bigl(a-\tfrac y2\bigr)\bigl(a+1+\tfrac y2\bigr)=\tfrac c4(2a-y)(2a+2+y)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{3(2a-y)(2a+2+y)}{2a(a-1)(8a+5)}$.
+& \mk{A}{1} & AG. \\
+$y$ odd: $M=a-\frac{y+1}2$, $M+1+y=\frac{2a+y+1}2$,
+& \mk{A}{1} & \\
+$\Prob(Y=y)=\dfrac{3(2a-1-y)(2a+1+y)}{2a(a-1)(8a+5)}$.
+& \mk{A}{1} & \\
+\mpart{$\E(Y)$}
+$\E(Y)=c\sum_x\sum_{y=1}^{L}y(2x+y)$ with $L=2a-2x$, and $\sum_{y=1}^Ly(2x+y)=\frac16L(L+1)(6x+2L+1)$.
+& \mk{M}{1} & Or sum $y\Prob(Y=y)$ over even and odd $y$ separately. \\
+With $j=a-x$: $\E(Y)=\dfrac c3\sum_{j=1}^{a-1}j(2j+1)(6a+1-2j)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac c3\cdot\dfrac{a(a-1)(6a^2+4a+1)}{2}$
+& \mk{A}{1} & \\
+$=\dfrac{6a^2+4a+1}{8a+5}$.
+& \mk{A}{1} & cao. \\
+Check $a=2$: the points $(1,1)$, $(1,2)$ have probabilities $\frac37$, $\frac47$, and $\E(Y)=\frac{11}7=\frac{24+8+1}{21}$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item For large $a$, $\E(Y)\approx\frac34a$: a useful sanity check (the region is a triangle with $Y$ up to $2a$ and the
+weights favour large $2x+y$).
+\end{examnotes}
+\verified{$c$, both marginals and $\E(Y)$ by exact summation for $a=2,\dots,12$ (\texttt{verify\_1991\_S3.py}, Q16).}
+
+\end{document}

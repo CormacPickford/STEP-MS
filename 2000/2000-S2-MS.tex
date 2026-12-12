@@ -1,0 +1,708 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2000}{II}{https://step.maths.org/sites/default/files/stepdbquestions/00/00-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/00/00-S2.tex}
+
+\providecommand{\p}{\mathrm{p}}\providecommand{\q}{\mathrm{q}}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2000}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/00/00-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 2000 has been published, and no Freedom of Information release of
+one was found. Five of the fourteen questions are solved in S.~Siklos, \emph{Advanced Problems in Mathematics}
+(Open Book Publishers, 2016, CC BY): Q1 (Problem~11, ``Egyptian fractions''), Q6 (P43, ``The $t$ substitution''),
+Q7 (P47, ``Vector geometry''), Q12 (P72, ``Commuting by train'') and Q13 (P73, ``Collecting voles''). Our schemes were
+written independently and their answers agree with those solutions; the book was used only as a cross-check. Every
+scheme in this document is therefore \textbf{self-generated}: the solutions were worked from first principles and every
+final answer and key intermediate result was checked by computer algebra, exhaustive search, simulation or numerical
+integration (\texttt{2000/verify/verify\_2000\_S2.py}, 100 checks, all pass). Each question carries its own provenance
+label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and transcription notes}
+The questions were read from the database's exact \LaTeX{} source (\texttt{00-S2.tex}), opened in a browser, so every
+formula below was compared with the source character by character. The 2000 paper has fourteen questions
+(eight pure, three mechanics, three probability). The source is a retyped copy; the points that a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q8: the database copy ends with a bracketed note allowing $\sin\theta\approx\theta$, $\cos\theta\approx1-\frac12\theta^2$.
+\textbf{This note is not on the original paper} (checked against a copy of the original 2000 paper): it is a stray copy of the
+kind of note that ends Q5, and nothing in Q8 uses it. Ignore it.
+\item Q3: ``$4\cdot9\times10^{-2}$'' uses the old British decimal point: it means $4.9\times10^{-2}$, which is the
+value that makes the bounds tidy (each of the three terms of $\eta$ is then at most $0.026$, $0.098$ and $0.072$, sum $0.196$).
+\end{itemize}
+Two features of the questions themselves (not misprints): in Q5 the limit $R\to0$ is immediate because $\f\to0$;
+the scheme accepts that, but the expected work uses the approximations. In Q8(ii) the phrase ``any solution'' needs
+$y>-3$ for the power $(y+3)^{1-k}$ to make sense; on the other branch ($y<-3$, possible when $k=2$) the limit is $-1/\sqrt6$.
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Unit fractions & $\frac1N=\frac1{N+1}+\frac1{N(N+1)}$; $N$ prime: only $\{N+1,N^2+N\}$; $\frac2N=\frac1{(N+1)/2}+\frac1{(N^2+N)/2}$, unique for odd prime $N$.\\
+2 & Repeated factors of a polynomial & $(x-a)^4\mid\p\Rightarrow \p(a)=\p'(a)=\p''(a)=\p'''(a)=0$; $a=-2$, $k=48$; $\p=(x+2)^4(x-1)(x-3)$.\\
+3 & Small errors in a triangle & $a=7$; $\eta=\frac1{14}(13\epsilon_1-2\epsilon_2+24\sqrt3\,\epsilon_3)$; $-0.014\le\eta\le0.014$.\\
+4 & De Moivre and $\arctan$ identities & $(5-\ii)^2(1+\ii)=34+14\ii$; $(4+\ii)^3(20+\ii)(1985+\ii)=1970113(1+\ii)$.\\
+5 & Best linear approximation & $\lambda=3\int_0^1x\f$; $R^2=\int\f^2-\frac13\lambda^2$; $\lambda=\frac{3(\sin\kappa-\kappa\cos\kappa)}{\kappa^2}\approx\kappa=\frac\pi n$; $R^2\approx\kappa^6/1575\to0$.\\
+6 & The $t$ substitution & $\int_0^{\pi/2}\frac{\dd\theta}{1+\cos\alpha\sin\theta}=\frac{\alpha}{\sin\alpha}$; $\int_0^{\pi/2}\frac{\dd\theta}{1+\sin\alpha\cos\theta}=\frac{\frac12\pi-\alpha}{\cos\alpha}$.\\
+7 & A line at a fixed angle & $\cos\phi=\frac{a(\cos\theta+\sqrt3)+\sqrt2\,b\sin\theta+c(\cos\theta-\sqrt3)}{2\sqrt2\sqrt{a^2+b^2+c^2}}$; $m$: $\vect r=\mu(\vect i-\vect k)$; centre $(2\sqrt3,0,-2\sqrt3)$, radius $2\sqrt2$.\\
+8 & Separable differential equations & (i) $y=(\ee^{-x^2}+2)^2-3\to1$; (ii) $k=2$, $\ee^{-3x^2}y\to1/\sqrt6$.\\
+9 & Free fall with air resistance & Jane $v<g/k$; Karen $v<g/(2k)$; Jane $k^{-1}\ln\frac32$; Karen $\frac{\ln4}{3k}=\frac{2\ln2}{3k}$.\\
+10 & A double pulley system & Phase 1: $B$ down, $C$ up, both $\frac g3$; phase 2: $A$ down $\frac g5$, $B$ down $\frac g5$, $C$ up $\frac{3g}5$; speed of $A$ $\frac{gT}5$.\\
+11 & An elastic string that goes slack & slack with $v^2=\frac{2g}3$; top $\frac76$\,m below $A$; $\omega^2=\frac{20g}3$; time as given.\\
+12 & Henry the commuter & $\Prob(\text{late})=A$ (King's Cross), $B$ (Liverpool St), $A>B$; $L=M(pA+(1-p)B)$; $p\approx\frac{3B}{2A+3B}$.\\
+13 & Capture--recapture of voles & $k=\frac{(200!)^2}{11!\,(189!)^2}$; $\frac{p_N}{p_{N-1}}=\frac{(N-200)^2}{N(N-389)}$; $\hat N=3636$; Vandermonde identity.\\
+14 & Median of uniform variables & $k=\frac{(2n+1)!}{(n!)^2}$; $\E Y=\frac12$, $\Var Y=\frac1{4(2n+3)}$; $\Var\bar X=\frac1{12(2n+1)}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Unit fractions}
+\provenance{self}{Written for this project. Siklos, \emph{Advanced Problems in Mathematics}, Problem~11
+(``Egyptian fractions, 2000 Paper~II'') solves this question; our answers agree with it.}
+\qsummary{From $\frac12=\frac13+\frac16$ and $\frac13=\frac14+\frac1{12}$, guess $\frac1N=\frac1a+\frac1b$ and prove every unit
+fraction is a sum of two distinct unit fractions. Using $(a-N)(b-N)=N^2$, show the representation is unique when $N$ is
+prime. Show similarly that $\frac2N$ ($N$ an odd prime) has a unique representation.}
+
+\begin{marktable}
+\mpart{The general identity}
+Guess $a=N+1$, $b=N(N+1)$: \ $\dfrac1{N+1}+\dfrac1{N(N+1)}=\dfrac{N+1}{N(N+1)}=\dfrac1N$.
+& \mk{B}{1}\mk{B}{1} & B1 guess, B1 verification. \\
+$N+1$ and $N(N+1)$ are integers greater than 1 and distinct (as $N>1$), so every unit fraction is such a sum.
+& \mk{E}{1} & Distinctness must be mentioned. \\
+\mpart{Uniqueness for $N$ prime}
+$\frac1N=\frac1a+\frac1b\iff ab=N(a+b)\iff ab-Na-Nb+N^2=N^2\iff(a-N)(b-N)=N^2$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$\frac1a<\frac1N$ and $\frac1b<\frac1N$, so $a,b>N$: both factors are positive integers.
+& \mk{E}{1} & Essential: excludes negative factor pairs. \\
+$N$ prime: the factorisations of $N^2$ into positive factors are $1\times N^2$, $N\times N$, $N^2\times1$.
+& \mk{M}{1} & \\
+$N\times N$ gives $a=b=2N$ (not distinct); the others give $\{a,b\}=\{N+1,\,N^2+N\}$: one representation.
+& \mk{A}{1}\mk{A}{1}\mk{E}{1} & A1 each of $a$, $b$; E1 for rejecting $a=b$. \\
+\mpart{$\frac2N$, $N$ an odd prime}
+$\frac2N=\frac1a+\frac1b\iff2ab=N(a+b)\iff(2a-N)(2b-N)=N^2$.
+& \mk{M}{1}\mk{A}{1} & Multiply by 2 and complete the product. \\
+$\frac1a<\frac2N$ so $2a>N$, similarly $2b>N$: positive factors.
+& \mk{E}{1} & \\
+$2a-N=2b-N=N$ gives $a=b$; so $\{2a-N,2b-N\}=\{1,N^2\}$, giving $a=\frac{N+1}2$, $b=\frac{N^2+N}2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$N$ odd, so $N+1$ and $N^2+N=N(N+1)$ are even: $a,b$ are integers; $a\ne b$ as $N>1$; and $a>1$ as $N\ge3$.
+& \mk{E}{1}\mk{E}{1} & Integrality is the point of ``$N>2$''. \\
+Hence $\dfrac2N=\dfrac1{\frac12(N+1)}+\dfrac1{\frac12N(N+1)}$, uniquely.
+& \mk{A}{1}\mk{A}{1} & e.g.\ $\frac27=\frac14+\frac1{28}$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question's ``uniquely'' means up to order of the two fractions; do not penalise a candidate who says so.
+\item A direct proof of the $\frac2N$ form (halving the $\frac1N$ identity with $N$ replaced by $\frac{N+1}2$) earns the
+existence marks, but uniqueness needs the factor argument.
+\item Not checking positivity of the factors loses the E marks only.
+\end{examnotes}
+\verified{the identity for $N\le499$; both factorisation identities (sympy); \emph{exhaustive} search confirming exactly one
+representation of $\frac1p$ and of $\frac2p$ for every prime $p<400$, several for $N=6$, none for $\frac22$
+(\texttt{verify\_2000\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Repeated factors of a polynomial}
+\provenance{self}{Written for this project.}
+\qsummary{Show that $(x-a)^2\mid\p(x)$ implies $\p'(a)=0$; state and prove the analogue for $(x-a)^4$. Given that
+$x^6+4x^5-5x^4-40x^3-40x^2+32x+k$ has a factor $(x-a)^4$, find $k$.}
+
+\begin{marktable}
+\mpart{Two general results}
+$\p(x)=(x-a)^2\q(x)$ with $\q$ a polynomial: $\p'(x)=2(x-a)\q(x)+(x-a)^2\q'(x)$, so $\p'(a)=0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & Product rule; E1 for evaluating at $a$ with $\q(a)$ finite. \\
+If $\p=(x-a)^4\q$ then $\p^{(j)}(x)$ has a factor $(x-a)^{4-j}$ for $j=0,1,2,3$, so $\p(a)=\p'(a)=\p''(a)=\p'''(a)=0$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1}\mk{E}{1} & B1 statement (at least $\p'''(a)=0$, with $\p''(a)=\p'(a)=0$). Proof by repeated product
+rule or by induction. \\
+\mpart{The sextic}
+$\p'''(x)=120x^3+240x^2-120x-240=120(x+2)(x+1)(x-1)$; since $\p'''(a)=0$, $a\in\{-2,-1,1\}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{E}{1} & E1: $a$ must be a root of $\p'''$. M1 differentiating three times; A1 cubic; A1 roots. \\
+$\p''(x)=30x^4+80x^3-60x^2-240x-80$: \ $\p''(-2)=0$, $\p''(1)=-270$, $\p''(-1)=50$.
+& \mk{M}{1}\mk{A}{1} & Testing candidates. \\
+So $a=-2$; check $\p'(-2)=-192+320+160-480+160+32=0$.
+& \mk{A}{1}\mk{B}{1} & B1 for checking $\p'(-2)=0$. \\
+$\p(-2)=64-128-80+320-160-64+k=k-48=0$, so $\boxed{k=48}$.
+& \mk{M}{1}\mk{A}{2} & \\
+Check: $(x+2)^4(x^2-4x+3)=(x+2)^4(x-1)(x-3)$ expands to the given sextic with $k=48$.
+& \mk{B}{2} & Comparing coefficients of $x^5$, $x^4$ gives the quadratic; constant $16\times3=48$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative: write $\p=(x-a)^4(x^2+\beta x+\gamma)$ and compare coefficients: $\beta-4a=4$,
+$6a^2-4a\beta+\gamma=-5$, \dots\ leading to $a=-2$, $\beta=-4$, $\gamma=3$, $k=48$. Full marks for a complete solution;
+the first part's marks are still for the general results.
+\item The ``corresponding result'' must include $\p'''(a)=0$; ``$\p'(a)=0$'' alone gets B0.
+\end{examnotes}
+\verified{the derivative results with a general $\q$; $\p'''$ factorisation; values of $\p''$, $\p'$; $k=48$; the
+factorisation (\texttt{verify\_2000\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Small errors in a triangle}
+\provenance{self}{Written for this project.}
+\qsummary{With $b=8+\epsilon_1$, $c=3+\epsilon_2$, $A=\frac\pi3+\epsilon_3$ (small errors), show
+$a\approx7+\eta$ with $\eta=(13\epsilon_1-2\epsilon_2+24\sqrt3\,\epsilon_3)/14$; then, given bounds on the
+$|\epsilon_i|$, find the range of $\eta$.}
+
+\begin{marktable}
+\mpart{The approximation}
+Cosine rule $a^2=b^2+c^2-2bc\cos A$; at $b=8$, $c=3$, $A=\frac\pi3$: $a^2=64+9-24=49$, $a=7$.
+& \mk{M}{1}\mk{A}{1} & \\
+First-order change: $2a\,\delta a=(2b-2c\cos A)\epsilon_1+(2c-2b\cos A)\epsilon_2+2bc\sin A\,\epsilon_3$, products of small
+quantities neglected.
+& \mk{M}{2}\mk{E}{1} & M2 for a correct first-order method (total differential, or substituting and expanding); E1 for
+saying second-order terms are dropped. \\
+If expanding directly: $\cos(\frac\pi3+\epsilon_3)\approx\frac12-\frac{\sqrt3}2\epsilon_3$.
+& \mk{B}{1} & Or $\frac{\dd}{\dd A}\cos A=-\sin A$ used correctly. \\
+$b-c\cos A=8-\frac32=\frac{13}2$, \ $c-b\cos A=3-4=-1$, \ $bc\sin A=24\cdot\frac{\sqrt3}2=12\sqrt3$.
+& \mk{A}{3} & One per coefficient. \\
+$14\,\delta a=13\epsilon_1-2\epsilon_2+24\sqrt3\,\epsilon_3$, so $a\approx7+\eta$ with $\eta$ as given.
+& \mk{A}{1} & AG. \\
+\mpart{Range of $\eta$}
+$|\eta|\le\frac1{14}\bigl(13|\epsilon_1|+2|\epsilon_2|+24\sqrt3|\epsilon_3|\bigr)$.
+& \mk{M}{2} & Triangle inequality, or extremes of a linear function. \\
+Equality is attained: $\eta$ is largest at $\epsilon_1,\epsilon_3$ at their maxima and $\epsilon_2$ at its minimum, and smallest at the
+opposite choices (the $\epsilon_i$ vary independently).
+& \mk{E}{1}\mk{B}{2} & B1 for each extreme configuration. \\
+$13\times0.002=0.026$, \ $2\times0.049=0.098$, \ $24\sqrt3\times\sqrt3\times10^{-3}=0.072$.
+& \mk{A}{3} & One per term. \\
+Sum $0.196$, so $|\eta|\le0.014$: \ $\boxed{-0.014\le\eta\le0.014}$.
+& \mk{A}{1}\mk{A}{1} & A1 value, A1 both ends of the interval. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``$4\cdot9$'' is $4.9$ (decimal point). A candidate who reads it as $4\times9=36$ obtains a meaningless bound
+($|\epsilon_2|\le0.36$ is not small but the arithmetic is the same): give the method marks and A marks ft.
+\item The range is the interval $[-0.014,0.014]$; ``$|\eta|\le0.014$'' is equally good.
+\end{examnotes}
+\verified{$a=7$; the three partial derivatives exactly; a numerical check that $a-7-\eta$ is second order; the bound
+$0.196/14=0.014$ (\texttt{verify\_2000\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{De Moivre's theorem and $\arctan$ identities}
+\provenance{self}{Written for this project.}
+\qsummary{Prove the product formula for $\cos\theta+\ii\sin\theta$ and de Moivre's theorem for positive integers $n$.
+Using $(5-\ii)^2(1+\ii)$, prove $\arctan\frac7{17}+2\arctan\frac15=\frac\pi4$; prove also
+$3\arctan\frac14+\arctan\frac1{20}+\arctan\frac1{1985}=\frac\pi4$.}
+
+\begin{marktable}
+\mpart{Product formula and de Moivre}
+$(\cos\theta+\ii\sin\theta)(\cos\phi+\ii\sin\phi)=(\cos\theta\cos\phi-\sin\theta\sin\phi)+\ii(\sin\theta\cos\phi+\cos\theta\sin\phi)$
+$=\cos(\theta+\phi)+\ii\sin(\theta+\phi)$.
+& \mk{M}{1}\mk{A}{1} & Compound angle formulae quoted. \\
+Induction: true for $n=1$; if true for $n$, then $(\cos\theta+\ii\sin\theta)^{n+1}=(\cos n\theta+\ii\sin n\theta)(\cos\theta+\ii\sin\theta)
+=\cos(n+1)\theta+\ii\sin(n+1)\theta$ by the product formula.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for a properly stated induction. \\
+\mpart{First identity}
+$(5-\ii)^2=24-10\ii$; \ $(24-10\ii)(1+\ii)=34+14\ii$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\arg(5-\ii)=-\arctan\frac15$, $\arg(1+\ii)=\frac\pi4$, $\arg(34+14\ii)=\arctan\frac{14}{34}=\arctan\frac7{17}$.
+& \mk{M}{1}\mk{B}{1} & B1: arguments add under multiplication (the product formula). \\
+So $\frac\pi4-2\arctan\frac15=\arctan\frac7{17}+2\pi j$; both sides lie in $(-\pi,\pi)$ (indeed in $(0,\frac\pi4)$), so $j=0$.
+& \mk{A}{1}\mk{E}{1} & E1 for dealing with the multiple of $2\pi$. \\
+Hence $\arctan\frac7{17}+2\arctan\frac15=\frac\pi4$.
+& \mk{A}{1} & AG. \\
+\mpart{Second identity}
+Consider $(4+\ii)^3(20+\ii)(1985+\ii)$: $(4+\ii)^2=15+8\ii$, $(4+\ii)^3=52+47\ii$.
+& \mk{M}{1}\mk{A}{1} & Choosing this product is the method mark. \\
+$(52+47\ii)(20+\ii)=993+992\ii$.
+& \mk{A}{1} & \\
+$(993+992\ii)(1985+\ii)=(1971105-992)+(993+1969120)\ii=1970113(1+\ii)$.
+& \mk{A}{2} & \\
+So $3\arctan\frac14+\arctan\frac1{20}+\arctan\frac1{1985}=\frac\pi4+2\pi j$; the left side lies in $(0,\frac\pi2)$ (each term
+is positive and $3\arctan\frac14<\frac34$, etc.), so $j=0$, which is the identity.
+& \mk{M}{1}\mk{E}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An ``otherwise'' route via $\tan(A+B)$ formulae earns full marks if the range argument is made.
+\item Without any argument that the angles lie in the right interval, lose the two E marks only.
+\end{examnotes}
+\verified{the products exactly (sympy); both identities to 45 decimal places (mpmath); de Moivre at random angles
+(\texttt{verify\_2000\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Best linear approximation}
+\provenance{self}{Written for this project.}
+\qsummary{Choosing $\lambda$ to minimise $\int_0^1(\f(x)-\lambda x)^2\,\dd x$, show $\lambda=3\int_0^1x\f(x)\,\dd x$ and
+$R^2=\int_0^1\f^2\,\dd x-\frac13\lambda^2$. For $\f(x)=\sin(\pi x/n)$ show $\lambda\approx\pi/n$ for large $n$ and
+$R\to0$; explain why these are expected.}
+
+Write $\kappa=\pi/n$ throughout.
+
+\begin{marktable}
+\mpart{General results}
+$J(\lambda)=\int\f^2-2\lambda\int x\f+\frac13\lambda^2$, a quadratic in $\lambda$ with positive leading coefficient.
+& \mk{M}{1}\mk{A}{1} & Expanding; $\int_0^1x^2=\frac13$. \\
+$J'(\lambda)=-2\int x\f+\frac23\lambda=0\iff\lambda=3\int_0^1x\f(x)\,\dd x$ (a minimum).
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. E1: minimum justified by $J''=\frac23>0$ or completing the square. \\
+$R^2=J(\lambda)=\int\f^2-2\lambda\cdot\frac\lambda3+\frac{\lambda^2}3=\int\f^2-\frac13\lambda^2$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(i) $\lambda$ for $\f=\sin\kappa x$}
+$\int_0^1x\sin\kappa x\,\dd x=\Bigl[-\frac{x\cos\kappa x}{\kappa}\Bigr]_0^1+\frac1\kappa\int_0^1\cos\kappa x\,\dd x
+=\frac{\sin\kappa-\kappa\cos\kappa}{\kappa^2}$.
+& \mk{M}{1}\mk{A}{1} & Parts. \\
+So $\lambda=\dfrac{3(\sin\kappa-\kappa\cos\kappa)}{\kappa^2}$; for small $\kappa$,
+$\sin\kappa-\kappa\cos\kappa\approx\kappa-\frac{\kappa^3}6-\kappa+\frac{\kappa^3}2=\frac{\kappa^3}3$.
+& \mk{M}{1}\mk{A}{1} & Using the given approximations. \\
+Hence $\lambda\approx\kappa=\pi/n$ for large $n$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii) $R\to0$}
+$\int_0^1\sin^2\kappa x\,\dd x=\frac12-\frac{\sin2\kappa}{4\kappa}\approx\frac12-\frac{2\kappa-\frac43\kappa^3}{4\kappa}=\frac{\kappa^2}3$.
+& \mk{M}{1}\mk{A}{1} & Double angle; then $\sin2\kappa\approx2\kappa-\frac16(2\kappa)^3$. \\
+$R^2=\int\f^2-\frac13\lambda^2\approx\frac{\kappa^2}3-\frac{\kappa^2}3$, and both terms tend to 0 as $n\to\infty$.
+& \mk{M}{1}\mk{A}{1} & \\
+Since $0\le R^2\le\int_0^1\f^2\,\dd x\to0$, \ $R\to0$.
+& \mk{E}{1} & Any valid limit argument. \\
+\mpart{Why expected}
+For large $n$, $\pi x/n$ is small on $[0,1]$, so $\sin(\pi x/n)\approx\pi x/n$: $\f$ is very nearly the linear function
+$(\pi/n)x$ itself.
+& \mk{E}{2} & \\
+So the best line $\lambda x$ should have $\lambda\approx\pi/n$ and fit almost exactly (residual error tending to 0).
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The approximations give $R^2\approx0$ to order $\kappa^2$ only; a sharper (not required) result is
+$\lambda=\kappa-\frac{\kappa^3}{10}+\dots$ and $R^2=\frac{\kappa^6}{1575}+\dots$, the residual of $-\frac{\kappa^3}6x^3$
+after removing its component along $x$.
+\item ``$R\to0$ because $\f\to0$'' is a correct argument (it bounds $R^2$ by $\int\f^2$) and earns the E mark; the M and A
+marks for $\int\f^2$ are still needed for full credit.
+\end{examnotes}
+\verified{stationarity and minimum of $J$; the $R^2$ identity; closed form and series of $\lambda$; $\int\f^2$ and its series;
+$R^2=\kappa^6/1575+O(\kappa^8)$; quadrature at $n=10$ (\texttt{verify\_2000\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{The $t$ substitution}
+\provenance{self}{Written for this project. Siklos, Problem~43 (``The $t$ substitution, 2000 Paper~II''), solves this
+question; our answers agree with it.}
+\qsummary{With $t=\tan\frac12\theta$, prove the formulae for $\sin\theta$, $\cos\theta$ and $(1+\cos\theta)/\sin\theta=
+\tan(\frac12\pi-\frac12\theta)$. Use the substitution to show $\int_0^{\pi/2}\frac{\dd\theta}{1+\cos\alpha\sin\theta}=
+\frac{\alpha}{\sin\alpha}$ for $0<\alpha<\frac12\pi$, and deduce the value of $\int_0^{\pi/2}\frac{\dd\theta}{1+\sin\alpha\cos\theta}$.}
+
+\begin{marktable}
+\mpart{The three formulae}
+$\sin\theta=2\sin\frac\theta2\cos\frac\theta2=\dfrac{2\tan\frac\theta2}{\sec^2\frac\theta2}=\dfrac{2t}{1+t^2}$;
+\ $\cos\theta=\dfrac{\cos^2\frac\theta2-\sin^2\frac\theta2}{\cos^2\frac\theta2+\sin^2\frac\theta2}=\dfrac{1-t^2}{1+t^2}$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\dfrac{1+\cos\theta}{\sin\theta}=\dfrac{2/(1+t^2)}{2t/(1+t^2)}=\dfrac1t=\cot\frac\theta2=\tan(\frac\pi2-\frac\theta2)$.
+& \mk{B}{2} & \\
+\mpart{The integral}
+$\dd\theta=\dfrac{2\,\dd t}{1+t^2}$; limits $0\to0$, $\frac\pi2\to1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Integrand: $\dfrac1{1+\cos\alpha\cdot\frac{2t}{1+t^2}}\cdot\dfrac2{1+t^2}=\dfrac2{t^2+2t\cos\alpha+1}=\dfrac2{(t+\cos\alpha)^2+\sin^2\alpha}$.
+& \mk{M}{1}\mk{A}{1} & Complete the square. \\
+$=\Bigl[\dfrac2{\sin\alpha}\arctan\dfrac{t+\cos\alpha}{\sin\alpha}\Bigr]_0^1
+=\dfrac2{\sin\alpha}\Bigl(\arctan\dfrac{1+\cos\alpha}{\sin\alpha}-\arctan\dfrac{\cos\alpha}{\sin\alpha}\Bigr)$.
+& \mk{M}{1}\mk{A}{2} & Standard integral $\int\frac{\dd t}{t^2+c^2}$. \\
+By the third formula $\frac{1+\cos\alpha}{\sin\alpha}=\tan(\frac\pi2-\frac\alpha2)$, and $\cot\alpha=\tan(\frac\pi2-\alpha)$; both
+angles lie in $(0,\frac\pi2)$, so the bracket is $(\frac\pi2-\frac\alpha2)-(\frac\pi2-\alpha)=\frac\alpha2$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: principal values justified by the range of $\alpha$. \\
+Integral $=\dfrac2{\sin\alpha}\cdot\dfrac\alpha2=\dfrac\alpha{\sin\alpha}$.
+& \mk{A}{1} & AG. \\
+\mpart{Deduction}
+Replace $\alpha$ by $\frac\pi2-\alpha$ (also in $(0,\frac\pi2)$): $\int_0^{\pi/2}\dfrac{\dd\theta}{1+\sin\alpha\sin\theta}=\dfrac{\frac\pi2-\alpha}{\cos\alpha}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Substitute $\theta=\frac\pi2-\phi$ (which swaps $\sin\theta$ and $\cos\phi$ and maps $[0,\frac\pi2]$ to itself):
+$\displaystyle\int_0^{\pi/2}\frac{\dd\theta}{1+\sin\alpha\cos\theta}=\frac{\frac12\pi-\alpha}{\cos\alpha}$.
+& \mk{M}{1}\mk{A}{2} & Either order of the two steps. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Deduce'': a candidate who integrates the second integral from scratch correctly may have the last 4 marks.
+\item A sign or range slip with $\arctan$ that happens to give $\alpha/\sin\alpha$ loses the E mark and the final A.
+\end{examnotes}
+\verified{the half-angle formulae (sympy and 30 points); both integrals by quadrature for 25 values of $\alpha$; the
+transformed $t$-integral (\texttt{verify\_2000\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{A line at a fixed angle}
+\provenance{self}{Written for this project. Siklos, Problem~47 (``Vector geometry, 2000 Paper~II''), solves this question;
+our answers agree with it.}
+\qsummary{The line $l$ is $\vect r=\lambda\vect s$ with $\vect s=(\cos\theta+\sqrt3)\vect i+\sqrt2\sin\theta\,\vect j+
+(\cos\theta-\sqrt3)\vect k$. Find the angle between $l$ and $\vect r=\mu(a\vect i+b\vect j+c\vect k)$; show there is a line
+$m$ through $O$ making angle $\pi/6$ with $l$ for every $\theta$. Show the point $P$ where $l$ meets $x-z=4\sqrt3$ describes a
+circle centred on $m$, and find its radius.}
+
+\begin{marktable}
+\mpart{The angle}
+$|\vect s|^2=(\cos\theta+\sqrt3)^2+2\sin^2\theta+(\cos\theta-\sqrt3)^2=2\cos^2\theta+6+2\sin^2\theta=8$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\cos\phi=\dfrac{a(\cos\theta+\sqrt3)+\sqrt2\,b\sin\theta+c(\cos\theta-\sqrt3)}{2\sqrt2\sqrt{a^2+b^2+c^2}}$
+(acute angle: take the modulus).
+& \mk{M}{1}\mk{A}{1} & Scalar product. \\
+\mpart{The line $m$}
+Numerator $=(a+c)\cos\theta+\sqrt2\,b\sin\theta+\sqrt3(a-c)$: independent of $\theta$ iff $a+c=0$ and $b=0$
+($\cos\theta$ and $\sin\theta$ are independent functions).
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+Take $(a,b,c)=(1,0,-1)$: $\cos\phi=\dfrac{2\sqrt3}{2\sqrt2\cdot\sqrt2}=\dfrac{\sqrt3}2$, so $\phi=\pi/6$ for all $\theta$;
+$m$ is $\vect r=\mu(\vect i-\vect k)$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{The circle}
+On $l$: $x-z=\lambda\bigl((\cos\theta+\sqrt3)-(\cos\theta-\sqrt3)\bigr)=2\sqrt3\lambda=4\sqrt3$, so $\lambda=2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$P=(2\cos\theta+2\sqrt3,\ 2\sqrt2\sin\theta,\ 2\cos\theta-2\sqrt3)$.
+& \mk{A}{1} & \\
+Let $C=(2\sqrt3,0,-2\sqrt3)$, which is on $m$ ($\mu=2\sqrt3$) and in the plane.
+& \mk{B}{1}\mk{B}{1} & \\
+$\overrightarrow{CP}=(2\cos\theta,\,2\sqrt2\sin\theta,\,2\cos\theta)$, \ $|CP|^2=8\cos^2\theta+8\sin^2\theta=8$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $P$ lies on the sphere of radius $2\sqrt2$ about $C$ and in the plane through $C$: a circle with centre $C$.
+& \mk{E}{1} & \\
+Moreover $\overrightarrow{CP}=2\sqrt2(\cos\theta\,\vect e_1+\sin\theta\,\vect e_2)$ with $\vect e_1=\frac1{\sqrt2}(1,0,1)$,
+$\vect e_2=\vect j$ orthonormal and parallel to the plane, so the whole circle is traced.
+& \mk{E}{1} & \\
+Radius $2\sqrt2$.
+& \mk{A}{2} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Geometrically: $l$ lies on the cone of semi-angle $\frac\pi6$ about $m$, and the plane is perpendicular to $m$
+($m$'s direction $(1,0,-1)$ is the plane's normal), so it cuts the cone in a circle centred on $m$. A candidate who argues
+this way, with the distance $OC=|\overrightarrow{OP}|\cos\frac\pi6=4\sqrt2\cdot\frac{\sqrt3}2=2\sqrt6$ and radius
+$4\sqrt2\sin\frac\pi6=2\sqrt2$, earns full marks.
+\item Uniqueness of $m$ is not asked for; the existence and the value $\pi/6$ are.
+\end{examnotes}
+\verified{$|\vect s|^2=8$; the $\theta$-independence condition; $\lambda=2$; centre on $m$ and in the plane; $|CP|^2=8$;
+$CP\perp m$; the parametrisation of the full circle (\texttt{verify\_2000\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Separable differential equations}
+\provenance{self}{Written for this project.}
+\qsummary{(i) Solve $y'+4x\ee^{-x^2}(y+3)^{1/2}=0$ ($x\ge0$) with $y(0)=6$ and show $y\to1$. (ii) For
+$y'-x\ee^{6x^2}(y+3)^{1-k}=0$, find $k$ such that $\ee^{-3x^2}y$ tends to a finite non-zero limit, and find the limit.}
+
+\begin{marktable}
+\mpart{(i)}
+Separate: $\displaystyle\int(y+3)^{-1/2}\,\dd y=-\int4x\ee^{-x^2}\,\dd x$.
+& \mk{M}{1} & \\
+$2(y+3)^{1/2}=2\ee^{-x^2}+C$.
+& \mk{A}{1}\mk{A}{1} & One per side. \\
+$x=0$, $y=6$: $6=2+C$, $C=4$; so $(y+3)^{1/2}=\ee^{-x^2}+2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y=(\ee^{-x^2}+2)^2-3$.
+& \mk{A}{2} & oe, e.g.\ $\ee^{-2x^2}+4\ee^{-x^2}+1$. \\
+As $x\to\infty$, $\ee^{-x^2}\to0$ and $y\to4-3=1$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Separate: $\displaystyle\int(y+3)^{k-1}\,\dd y=\int x\ee^{6x^2}\,\dd x$.
+& \mk{M}{1} & \\
+For $k\ne0$: $\dfrac{(y+3)^k}k=\dfrac{\ee^{6x^2}}{12}+C$, i.e.\ $(y+3)^k=\dfrac k{12}\ee^{6x^2}+kC$.
+& \mk{A}{1}\mk{A}{1} & \\
+For large $x$ (with $k>0$): $y+3\sim\bigl(\frac k{12}\bigr)^{1/k}\ee^{6x^2/k}$, so $\ee^{-3x^2}y$ has a finite
+non-zero limit iff $6/k=3$.
+& \mk{M}{2}\mk{A}{1} & \\
+So $\boxed{k=2}$: $(y+3)^2=\frac16\ee^{6x^2}+2C$, and $y+3=\sqrt{\frac16\ee^{6x^2}+2C}$ (positive root, as $y+3>0$).
+& \mk{A}{1}\mk{A}{1}\mk{E}{1} & \\
+$\ee^{-3x^2}y=\sqrt{\frac16+2C\ee^{-6x^2}}-3\ee^{-3x^2}\to\dfrac1{\sqrt6}$.
+& \mk{M}{1}\mk{A}{2} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question asks for ``a value'' of $k$; a candidate need not show $k=2$ is the only one, but the comparison of
+exponents (the M2) must be seen. (For $k<0$ the right side becomes negative and the solution ceases to exist; for $k=0$,
+$\ln(y+3)=\frac1{12}\ee^{6x^2}+C$ grows far too fast.)
+\item With $k=2$ the equation also has solutions with $y<-3$ (the negative square root), for which the limit is
+$-1/\sqrt6$. The power $(y+3)^{1-k}$ in general needs $y+3>0$, so $1/\sqrt6$ is the expected answer; accept
+$\pm1/\sqrt6$ with this explanation.
+\item The database copy of this question ends with a note about $\sin\theta\approx\theta$; it is not in the original
+paper and has no bearing on the question.
+\end{examnotes}
+\verified{(i) the solution satisfies the equation and $y(0)=6$, $y\to1$ (sympy), and a numerical solution reaches 1;
+(ii) the $k=2$ family satisfies the equation, the limit $1/\sqrt6$ for two constants, and $k=1,3,\frac12$ fail
+(\texttt{verify\_2000\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Free fall with air resistance}
+\provenance{self}{Written for this project.}
+\qsummary{Jane falls with resistance $kv$ per unit mass, Karen with $kv+(2k^2/g)v^2$. Show Jane's speed never reaches
+$g/k$ and find Karen's analogue. Show Jane reaches $g/(3k)$ after time $k^{-1}\ln\frac32$; find Karen's time to the same speed.}
+
+\begin{marktable}
+\mpart{Limiting speeds}
+Jane: $\dot v=g-kv$; with $v(0)=0$, $\displaystyle\int_0^v\frac{\dd v}{g-kv}=t$ gives $v=\frac gk(1-\ee^{-kt})<\frac gk$ for all $t$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: strict inequality for all finite $t$ (or: $\dot v>0$ while $v<g/k$ and $v=g/k$ is an
+equilibrium solution, so it cannot be reached). \\
+Karen: $\dot v=g-kv-\frac{2k^2}gv^2$. Zero when $2k^2v^2+gkv-g^2=0$, i.e.\ $(2kv-g)(kv+g)=0$, so $v=\frac g{2k}$.
+& \mk{M}{1}\mk{A}{2} & \\
+Karen's speed can never reach $\dfrac g{2k}$ (same argument).
+& \mk{A}{1}\mk{E}{1} & \\
+\mpart{Jane's time}
+$t=\displaystyle\int_0^{g/3k}\frac{\dd v}{g-kv}=\Bigl[-\frac1k\ln(g-kv)\Bigr]_0^{g/3k}=\frac1k\ln\frac{g}{2g/3}=\frac1k\ln\frac32$.
+& \mk{M}{1}\mk{A}{2} & AG. \\
+\mpart{Karen's time}
+With $w=kv/g$: $g-kv-\frac{2k^2}gv^2=g(1-w-2w^2)=g(1-2w)(1+w)$, and $\dd v=\frac gk\dd w$.
+& \mk{M}{1}\mk{A}{1} & Any correct factorisation. \\
+$t=\dfrac1k\displaystyle\int_0^{1/3}\frac{\dd w}{(1-2w)(1+w)}$.
+& \mk{A}{1} & \\
+Partial fractions: $\dfrac1{(1-2w)(1+w)}=\dfrac13\Bigl(\dfrac2{1-2w}+\dfrac1{1+w}\Bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$t=\dfrac1{3k}\Bigl[\ln\dfrac{1+w}{1-2w}\Bigr]_0^{1/3}=\dfrac1{3k}\ln\dfrac{4/3}{1/3}=\dfrac{\ln4}{3k}$.
+& \mk{M}{1}\mk{A}{2} & \\
+$=\dfrac{2\ln2}{3k}$ $(\approx0.462/k$, longer than Jane's $0.405/k$, as it should be with more resistance$)$.
+& \mk{A}{1} & oe. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Working without substituting $w$ is fine: $\dfrac1{g-kv-2k^2v^2/g}=\dfrac g{(g-2kv)(g+kv)}=\dfrac13\Bigl(\dfrac2{g-2kv}+\dfrac1{g+kv}\Bigr)$;
+any correct partial fractions earn the M1A1.
+\item The sense check in the last line is not required.
+\end{examnotes}
+\verified{Jane's solution against a numerical solution; Karen's terminal speed and factorisation; Karen's time
+$\ln4/(3k)$ symbolically and by an event-located numerical solution; Karen's speed stays below $g/(2k)$
+(\texttt{verify\_2000\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{A double pulley system}
+\provenance{self}{Written for this project.}
+\qsummary{A string over a fixed pulley carries a 4\,kg particle $A$ on one end and a light pulley on the other; over that
+pulley a string carries 2\,kg ($B$) and 1\,kg ($C$). With $A$ held, $B$ and $C$ are released from rest: find their
+accelerations. After $T$\,s $A$ is released: find all three accelerations, and the speed of $A$ when $B$ has moved a total
+distance $0.6gT^2$\,m.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>=Stealth]
+\fill[pattern=north east lines] (-0.6,4.2) rectangle (2.6,4.45); \draw (-0.6,4.2)--(2.6,4.2);
+\draw (1,3.6) circle (0.6); \draw (1,4.2)--(1,3.6);
+\draw (0.4,3.6)--(0.4,0.6); \draw[fill=black!15] (0.1,0.0) rectangle (0.7,0.6); \node at (0.4,0.3) {\scriptsize 4};
+\node[left] at (0.1,0.3) {$A$};
+\draw (1.6,3.6)--(1.6,2.4); \draw (1.6,2.0) circle (0.4); \draw (1.6,2.4)--(1.6,2.0);
+\draw (1.2,2.0)--(1.2,0.6); \draw[fill=black!15] (0.95,0.1) rectangle (1.45,0.6); \node at (1.2,0.35) {\scriptsize 2};
+\node[below] at (1.2,0.1) {$B$};
+\draw (2.0,2.0)--(2.0,1.0); \draw[fill=black!15] (1.8,0.6) rectangle (2.2,1.0); \node at (2.0,0.8) {\scriptsize 1};
+\node[right] at (2.2,0.8) {$C$};
+\node[right] at (2.05,2.2) {\scriptsize light pulley};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Phase 1 ($A$ held, so the second pulley is fixed)}
+$B$: $2g-T_1=2f$; \ $C$: $T_1-g=f$; so $f=\frac g3$.
+& \mk{M}{1}\mk{A}{1} & \\
+$B$ accelerates downwards and $C$ upwards, each at $\frac g3$\,m\,s$^{-2}$ (tension $\frac{4g}3$).
+& \mk{A}{1}\mk{A}{1} & Directions needed. \\
+\mpart{Phase 2}
+Light pulley: tension in $A$'s string $=2T$, where $T$ is the tension in $BC$.
+& \mk{B}{1} & \\
+Let $A$ accelerate down at $\alpha$; the pulley then accelerates up at $\alpha$. Let $B$ accelerate down at $\beta$
+relative to the pulley ($C$ up at $\beta$ relative to it). Absolute (downwards): $B$: $\beta-\alpha$; $C$: $-\alpha-\beta$.
+& \mk{M}{1}\mk{A}{1} & Correct kinematic constraint. \\
+$A$: $4g-2T=4\alpha$; \ $B$: $2g-T=2(\beta-\alpha)$; \ $C$: $g-T=-(\alpha+\beta)$.
+& \mk{M}{1}\mk{A}{2} & M1 three equations; A1 each pair. \\
+Solving: $\alpha=\frac g5$, $\beta=\frac{2g}5$, $T=\frac{8g}5$.
+& \mk{A}{1} & \\
+$A$: $\frac g5$ downwards; $B$: $\frac g5$ downwards; $C$: $\frac{3g}5$ upwards.
+& \mk{A}{2} & A1 for two, A2 for all three with directions. \\
+\mpart{Speed of $A$}
+At time $T$, $B$ has fallen $\frac12\cdot\frac g3T^2=\frac{gT^2}6$ and has speed $\frac{gT}3$ downwards.
+& \mk{B}{1} & \\
+After a further time $t$, $B$'s distance is $\frac{gT^2}6+\frac{gT}3t+\frac g{10}t^2$ (it keeps moving down, so
+distance $=$ displacement).
+& \mk{M}{1}\mk{A}{1} & \\
+Set equal to $0.6gT^2$: $3t^2+10Tt-13T^2=0$, $(t-T)(3t+13T)=0$, so $t=T$.
+& \mk{M}{1}\mk{A}{1} & \\
+$A$ started phase 2 from rest, so its speed is then $\frac g5\cdot T=\dfrac{gT}5$\,m\,s$^{-1}$.
+& \mk{A}{2} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Units: the answers are in m\,s$^{-2}$ and m\,s$^{-1}$ with $g$ in m\,s$^{-2}$ and $T$ in seconds.
+\item A candidate who treats $B$ and $C$ as a single mass $3$\,kg against $A$ (ignoring the relative motion) has the wrong
+model: at most the B marks.
+\end{examnotes}
+\verified{both phases by solving the equations of motion (sympy); the quadratic for $t$; conservation of energy over
+phase 2 and the string-length constraint (\texttt{verify\_2000\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{An elastic string that goes slack}
+\provenance{self}{Written for this project.}
+\qsummary{A string of natural length 1.5\,m, modulus $5g$\,N, hangs from the ceiling (height 2.5\,m) with a 0.5\,kg
+particle $P$, released from rest 0.5\,m above the floor. Show the string becomes slack but $P$ does not reach the
+ceiling; show that while the string is taut the motion is SHM, and that $P$ returns to its start after the given time.}
+
+\begin{marktable}
+\mpart{Slack, but not to the ceiling}
+At release $P$ is 2\,m below $A$: extension $0.5$\,m, tension $\frac{5g\times0.5}{1.5}=\frac{5g}3>0.5g$, so $P$ rises.
+& \mk{B}{1} & \\
+Energy from release to natural length (rise 0.5\,m): $\frac12(0.5)v^2=\frac{5g(0.5)^2}{2(1.5)}-0.5g(0.5)=\frac{5g}{12}-\frac g4=\frac g6$.
+& \mk{M}{1}\mk{A}{1} & EPE $\frac{\lambda x^2}{2l}$. \\
+$v^2=\frac{2g}3>0$: $P$ is still moving up when the string reaches its natural length, so the string becomes slack.
+& \mk{A}{1}\mk{E}{1} & \\
+It then rises freely a further $\frac{v^2}{2g}=\frac13$\,m, to $1.5-\frac13=\frac76$\,m below $A$: it does not reach the ceiling.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{SHM}
+With $x$ the extension: $0.5\ddot x=0.5g-\frac{5g}{1.5}x$, i.e.\ $\ddot x=-\frac{20g}3(x-0.15)$.
+& \mk{M}{1}\mk{A}{1} & \\
+SHM about $x=0.15$ with $\omega^2=\frac{20g}3$, amplitude $0.5-0.15=0.35$; valid only while $x>0$ (taut).
+& \mk{A}{1}\mk{E}{1} & \\
+\mpart{The time}
+$x-0.15=0.35\cos\omega t$; the string goes slack at $x=0$: $\cos\omega t_1=-\frac37$, $\omega t_1=\pi-\arccos\frac37$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\frac1\omega=\sqrt{\frac3{20g}}$, so $t_1=\sqrt{\frac3{20g}}\bigl(\pi-\arccos\frac37\bigr)$.
+& \mk{A}{1} & \\
+Free flight up and back down to the natural-length point: $\frac{2v}g=\frac2g\sqrt{\frac{2g}3}=\sqrt{\frac8{3g}}$.
+& \mk{M}{1}\mk{A}{1} & \\
+By symmetry (time reversal) the return through the taut phase takes $t_1$ again, ending at rest at the start.
+& \mk{E}{1} & \\
+Total $=\sqrt{\frac8{3g}}+2\sqrt{\frac3{20g}}\bigl(\pi-\arccos\frac37\bigr)=\sqrt{\frac8{3g}}+\sqrt{\frac3{5g}}\bigl(\pi-\arccos\frac37\bigr)$.
+& \mk{M}{1}\mk{A}{2} & AG; M1 combining $2\sqrt{\frac3{20g}}=\sqrt{\frac3{5g}}$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The SHM argument may use the displacement $y$ from equilibrium: $\ddot y=-\frac{20g}3y$.
+\item If the candidate times only to the top of the flight and doubles, that is fine with a symmetry remark.
+\end{examnotes}
+\verified{equilibrium extension, slack speed, top of the flight, $\omega^2$; a full numerical simulation (piecewise
+elastic/slack) that returns $P$ to rest at its start at exactly the given time and never above $\frac76$\,m below $A$
+(\texttt{verify\_2000\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Henry the commuter}
+\provenance{self}{Written for this project. Siklos, Problem~72 (``Commuting by train, 2000 Paper~II''), solves this
+question; our answers agree with it.}
+\qsummary{Henry takes the 07:15 to King's Cross (prob.\ $p$; journey $N(55,25)$, then $N(30,144)$ to work) or the 07:20 to
+Liverpool Street (journey $N(65,16)$, then $N(25,9)$); he starts at 09:00. Show the first route is more likely to make him
+late. With $A=1-\Phi(\frac{20}{13})$, $B=1-\Phi(2)$, find the expected number $L$ of late days in $M$ journeys and show
+$BM\le L\le AM$. Given $\frac35$ of late days were King's Cross days, estimate $p$.}
+
+\begin{marktable}
+\mpart{Which train}
+Assuming independence, King's Cross total time $\sim N(85,\,25+144)=N(85,13^2)$; he is late if it exceeds 105 minutes.
+& \mk{M}{1}\mk{A}{1} & M1 adding means and variances (independence stated). \\
+$\Prob(\text{late}\mid\text{KX})=\Prob\bigl(Z>\frac{20}{13}\bigr)=1-\Phi(\frac{20}{13})=A$.
+& \mk{A}{1} & \\
+Liverpool Street total $\sim N(90,25)$; late if over 100: $\Prob=\Prob(Z>2)=1-\Phi(2)=B$.
+& \mk{A}{1}\mk{A}{1} & Allowed times 105 and 100 minutes. \\
+$\frac{20}{13}<2$ and $\Phi$ is increasing, so $A>B$: more likely late on the first train.
+& \mk{E}{2} & No tables needed. \\
+\mpart{Expected number late}
+$\Prob(\text{late})=pA+(1-p)B$, so $L=M\bigl(pA+(1-p)B\bigr)$.
+& \mk{M}{1}\mk{A}{2} & \\
+$L=M\bigl(B+p(A-B)\bigr)$ is increasing in $p\in[0,1]$ (as $A>B$): $L$ runs from $BM$ ($p=0$) to $AM$ ($p=1$).
+& \mk{M}{1}\mk{E}{2} & Or: $L$ is a weighted average of $AM$ and $BM$. \\
+\mpart{Estimating $p$}
+$\Prob(\text{KX}\mid\text{late})=\dfrac{pA}{pA+(1-p)B}$.
+& \mk{M}{1}\mk{A}{1} & Bayes. \\
+Equate to $\frac35$: $5pA=3pA+3(1-p)B$, so $2pA+3pB=3B$.
+& \mk{M}{1}\mk{A}{1} & \\
+$p\approx\dfrac{3B}{2A+3B}$.
+& \mk{A}{2} & \\
+($\approx0.355$ with $A\approx0.062$, $B\approx0.023$, not required.)
+& \mk{B}{1} & Any comment that the estimate uses the observed proportion in place of the probability, since $M$ is large. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question forbids tables of $\Phi$; the comparison $A>B$ must come from $\frac{20}{13}<2$.
+\item Independence of the train and onward journeys is needed for the sums to be normal with added variances; credit a
+statement of it with the first M1.
+\end{examnotes}
+\verified{both lateness probabilities (scipy), a simulation of the King's Cross route, the formula for $p$ (sympy) and its
+numerical value (\texttt{verify\_2000\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Capture--recapture of voles}
+\provenance{self}{Written for this project. Siklos, Problem~73 (``Collecting voles, 2000 Paper~II''), solves this question;
+our answers agree with it.}
+\qsummary{200 voles are marked and released; a second sample of 200 contains 11 marked. Show the probability is
+$p_N=k\,((N-200)!)^2/(N!\,(N-389)!)$, and find the $N$ maximising $p_N$. After marking the second sample, write down the
+probability that a third sample of 200 contains $j$ marked voles, and deduce
+$\sum_{j=0}^{200}\binom{389}j\binom{3247}{200-j}=\binom{3636}{200}$.}
+
+\begin{marktable}
+\mpart{$p_N$}
+All $\binom N{200}$ second samples equally likely; favourable: $\binom{200}{11}\binom{N-200}{189}$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 for the equally-likely (random sample) assumption. \\
+$p_N=\dfrac{\binom{200}{11}\binom{N-200}{189}}{\binom N{200}}=\binom{200}{11}\dfrac{(N-200)!}{189!\,(N-389)!}\cdot\dfrac{200!\,(N-200)!}{N!}$.
+& \mk{M}{1} & \\
+$=k\dfrac{((N-200)!)^2}{N!\,(N-389)!}$ with $k=\dfrac{(200!)^2}{11!\,(189!)^2}$, independent of $N$.
+& \mk{A}{1}\mk{A}{1} & AG; A1 for $k$. \\
+\mpart{The maximum}
+$\dfrac{p_N}{p_{N-1}}=\dfrac{(N-200)^2}{N(N-389)}$.
+& \mk{M}{1}\mk{A}{2} & \\
+$>1\iff N^2-400N+40000>N^2-389N\iff11N<40000\iff N\le3636$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $p_N$ increases up to $N=3636$ and decreases after: the estimate is $\boxed{N=3636}$.
+& \mk{E}{1}\mk{A}{1} & E1 for the increase-then-decrease argument. \\
+\mpart{Third sample}
+Now $200+189=389$ are marked and (taking $N=3636$) $3247$ are unmarked.
+& \mk{B}{1} & \\
+$\Prob(j\text{ marked})=\dfrac{\binom{389}j\binom{3247}{200-j}}{\binom{3636}{200}}$, \ $j=0,1,\dots,200$.
+& \mk{M}{1}\mk{A}{2} & \\
+These probabilities sum to 1 over $j=0,\dots,200$ (every possible number of marked voles; $389\ge200$, $3247\ge200$), giving the identity.
+& \mk{M}{1}\mk{E}{2} & AG. E1 for the range of $j$ and E1 for the conclusion. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The comparison may be of $p_{N+1}/p_N$ instead, giving $N+1\le3636$ and the same conclusion.
+\item The identity is a case of Vandermonde's convolution; the deduction must come from the probabilities summing to 1.
+\end{examnotes}
+\verified{$p_N=k\,(\ldots)$ in exact arithmetic at four values of $N$; the ratio formula exactly; a scan showing the maximum at
+3636; the identity by exact big-integer arithmetic (\texttt{verify\_2000\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{The median of uniform variables}
+\provenance{self}{Written for this project.}
+\qsummary{$Y$ is the median of $2n+1$ independent $U(0,1)$ variables, with density $ky^n(1-y)^n$ on $[0,1]$. Using the beta
+integral, show $k=(2n+1)!/(n!)^2$ and find $\E(Y)$ and $\Var(Y)$. Hence show that for any $d>0$,
+$\Prob(|Y-\frac12|<d/\sqrt n)<\Prob(|\bar X-\frac12|<d/\sqrt n)$ for large $n$ (both approximately normal).}
+
+\begin{marktable}
+\mpart{$k$, mean and variance}
+$1=k\int_0^1y^n(1-y)^n\,\dd y=k\dfrac{(n!)^2}{(2n+1)!}$, so $k=\dfrac{(2n+1)!}{(n!)^2}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$\E(Y)=k\dfrac{(n+1)!\,n!}{(2n+2)!}=\dfrac{(2n+1)!\,(n+1)!}{n!\,(2n+2)!}=\dfrac{n+1}{2n+2}=\dfrac12$.
+& \mk{M}{1}\mk{A}{2} & Or by symmetry of $\g$ about $\frac12$ (B3). \\
+$\E(Y^2)=k\dfrac{(n+2)!\,n!}{(2n+3)!}=\dfrac{(n+2)(n+1)}{(2n+3)(2n+2)}=\dfrac{n+2}{2(2n+3)}$.
+& \mk{M}{1}\mk{A}{2} & \\
+$\Var(Y)=\dfrac{n+2}{2(2n+3)}-\dfrac14=\dfrac{2n+4-2n-3}{4(2n+3)}=\dfrac1{4(2n+3)}$.
+& \mk{M}{1}\mk{A}{2} & \\
+\mpart{Comparison with $\bar X$}
+$\Var(X_i)=\frac1{12}$, so $\E(\bar X)=\frac12$ and $\Var(\bar X)=\dfrac1{12(2n+1)}$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\Prob(|Y-\tfrac12|<d/\sqrt n)\approx2\Phi\Bigl(\dfrac{d}{\sqrt n\,\sigma_Y}\Bigr)-1$, with $n\sigma_Y^2=\dfrac n{8n+12}\to\dfrac18$.
+& \mk{M}{1}\mk{A}{1} & Standardise. \\
+Similarly $\Prob(|\bar X-\tfrac12|<d/\sqrt n)\approx2\Phi\Bigl(\dfrac{d}{\sqrt n\,\sigma_{\bar X}}\Bigr)-1$, with
+$n\sigma_{\bar X}^2=\dfrac n{24n+12}\to\dfrac1{24}$.
+& \mk{A}{1} & \\
+Limits: $2\Phi(d\sqrt8)-1<2\Phi(d\sqrt{24})-1$ since $\Phi$ is strictly increasing and $d>0$.
+& \mk{M}{1}\mk{E}{1} & \\
+The probabilities tend to these different limits, so the inequality holds for all sufficiently large $n$.
+& \mk{E}{2} & (Indeed $\sigma_{\bar X}<\sigma_Y$ for every $n\ge1$, as $24n+12>8n+12$.) \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The point of the question: the sample mean is a more efficient estimator of the centre of a uniform distribution
+than the sample median (variance ratio $\to3$).
+\item A candidate who compares the variances only, saying the smaller variance gives the larger probability for a
+normal variable with the same mean, earns the last 4 marks if the argument is clear.
+\end{examnotes}
+\verified{$k$, $\E Y$ and $\Var Y$ by exact integration for $n=1,\dots,7$ and $\E(Y^2)$ for general $n$ (sympy); a simulation of
+the median for $n=5$; the variance comparison for $n<1000$ and the limits (\texttt{verify\_2000\_S2.py}, Q14).}
+
+\end{document}
