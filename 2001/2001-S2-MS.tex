@@ -1,0 +1,723 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2001}{II}{https://step.maths.org/sites/default/files/stepdbquestions/01/01-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/01/01-S2.tex}
+
+\providecommand{\F}{\mathrm{F}}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2001}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/01/01-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 2001 has been published (the earliest Cambridge solutions
+material that is publicly available is for 2004), and no Freedom of Information release of one was found. Two of the
+fourteen questions are solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY):
+Q5 (Problem~50, ``More curve sketching'') and Q12 (P69, ``Lottery''). Our schemes were written independently and their
+answers agree with those solutions; the book was used only as a cross-check. Every scheme in this document is therefore
+\textbf{self-generated}: the solutions were worked from first principles and every final answer and key intermediate
+result was checked by computer algebra, exact arithmetic, simulation or numerical integration
+(\texttt{2001/verify/verify\_2001\_S2.py}, 77 checks, all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and notes on the questions}
+The build environment cannot reach the question database, so the questions were read from the database's \LaTeX{} source
+(\texttt{01-S2.tex}) through a web-reading tool: every sentence of Q1--3 and Q8--11 verbatim, and for the other
+questions every formula verbatim with the instructions closely paraphrased. The key data of all fourteen questions were also
+compared with a text extraction of a copy of the original paper; they agree. The paper has fourteen questions (eight pure,
+three mechanics, three probability). No transcription error that affects the mathematics was found. Points a marker
+should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q1: the ``first neglected term'' gives an error of $2.08\times10^{-7}$ in $\sqrt{11}$; the true error is
+$2.10\times10^{-7}$. Both are $2\times10^{-7}$ to one significant figure, as the question intends.
+\item Q9: ``the energy expended in reaching this height'' means the work done against the total force $F$, i.e.\ the kinetic
+energy lost. A candidate who reads it as the work done against air resistance alone and says so is not penalised (see the
+notes).
+\item Q4: the second part's $\g$ corresponds to $P=1$, $Q=1$, $R=-1$, for which the first part's condition \emph{fails}; that is
+why $\g$ has roots other than multiples of $\pi/(2n)$. This is by design, not a misprint.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Binomial approximations to surds & $\sqrt{1-x}\approx1-\frac12x-\frac18x^2$; error in $\sqrt{11}$ about $2\times10^{-7}$ (too large);
+$\sqrt{1111}\approx\frac{799959999}{24000000}$.\\
+2 & Sums with integer parts & $S_N=1-2^{2-N}+3\cdot2^{-2N}\to1$.\\
+3 & Diagonals of a cuboid & $R=\frac{\lambda}{2+3\lambda}<\frac13$; $R\ge\frac14\iff\lambda\ge2\Rightarrow\cos\alpha=1-\frac8{\lambda^2+5}\ge\frac19$.\\
+4 & Zeros of trigonometric sums & $\f=\sin x\,(4R\cos^2x+2Q\cos x+P-R)$; largest root $\frac\pi2-\frac\pi{3n}$ ($n$ even),
+$\frac\pi2-\frac\pi{6n}$ ($n$ odd).\\
+5 & Two curves from their gradients & $C_1$: $y=\frac12x^2\ee^{-x^2}$, other stationary point $(-1,\frac12\ee^{-1})$ (maximum);
+$k=\int_0^1x(1-x^2)\ee^{-x^3}\dd x\approx0.2034>\frac12\ee^{-1}$.\\
+6 & Integrals with $\tan^{-1}$ & (i) $\frac\pi{16}-\frac16$; (ii) $\frac\pi{32}-\frac1{12}$.\\
+7 & A regular 12-gon in the Argand diagram & $S=(3+\sqrt3)(1+\ii)$; $C=1+(2+\sqrt3)\ii$; rotation $\frac{7\pi}{12}$.\\
+8 & A periodic coefficient & e.g.\ $\f(x)=2+\sin2\pi x$; $y=\ee^{-\F(x)}$, $y(n)=\ee^{-n\F(1)}\to0$.\\
+9 & Air resistance from an energy law & energy $\frac\alpha\beta(1-\ee^{-\beta x})$; resistance $\frac12\beta v^2$; downward
+resistance $g(1-\ee^{-\beta y})$.\\
+10 & Two particles and a wall & $v_A=\frac{(1-ke_1)u}{1+k}$, $v_B=\frac{(1+e_1)u}{1+k}$;
+$\text{KE}-\frac{mu^2}{27}=\frac{mu^2(k-5)^2}{54(1+k)^2}>0$.\\
+11 & A two-stage missile & fall time $\frac{v_e+\sqrt{v_e^2+v^2}}g$; condition equivalent to the one given.\\
+12 & A lottery syndicate & other winners $\sim\mathrm{Po}(2.8)$; most probable number of winning tickets 3;
+$\E(\text{share})=\frac{5(1-\ee^{-2.8})}{14}W$.\\
+13 & Lifetimes of light bulbs & $M=\frac{2^{1/\alpha}-1}k$, $m=\frac1{k(\alpha-1)}$; $\alpha\approx2$, $k\approx\frac1{2400}$;
+probability $\frac12$.\\
+14 & Combining two coins & $\Var T=\lambda^2p(1-p)+\frac12(1-\lambda)^2p(1-2p)$; minimum $\frac{p(1-p)(1-2p)}{3-4p}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Binomial approximations to surds}
+\provenance{self}{Written for this project.}
+\qsummary{Find the degree-2 binomial approximation to $\sqrt{1-x}$; with $x=\frac1{100}$ deduce $\sqrt{11}\approx\frac{79599}{24000}$ and
+estimate the error to 1 s.f.\ from the first neglected term. Find a rational approximation to $\sqrt{1111}$ with error about $2\times10^{-12}$.}
+
+\begin{marktable}
+\mpart{The approximation}
+$(1-x)^{1/2}=1-\frac12x+\frac{\frac12(-\frac12)}{2!}x^2+\frac{\frac12(-\frac12)(-\frac32)}{3!}(-x)^3+\dots
+=1-\frac12x-\frac18x^2-\frac1{16}x^3-\cdots$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 binomial series with $n=\frac12$; A1 each of $-\frac12x$, $-\frac18x^2$. \\
+\mpart{$\sqrt{11}$}
+$x=\frac1{100}$: $\sqrt{1-x}=\sqrt{\frac{99}{100}}=\frac{3\sqrt{11}}{10}$.
+& \mk{B}{1} & \\
+$\sqrt{0.99}\approx1-\frac1{200}-\frac1{80000}=0.9949875$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\sqrt{11}\approx\frac{10}3\times0.9949875=\frac{9.949875}{3}=3.316625=\frac{79599}{24000}$.
+& \mk{A}{1} & AG. Exact fraction arithmetic is equally good. \\
+First neglected term $-\frac1{16}x^3=-6.25\times10^{-8}$, so $\sqrt{0.99}$ is overestimated by about $6.25\times10^{-8}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Multiplying by $\frac{10}3$: error in $\sqrt{11}$ about $2.1\times10^{-7}$, i.e.\ $\boxed{2\times10^{-7}}$ (the approximation is too large).
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & M1 for scaling by $\frac{10}3$; A1 for $2\times10^{-7}$; B1 for the direction (the neglected terms are all negative). \\
+\mpart{$\sqrt{1111}$}
+Look for a near power of 10: $9\times1111=9999=10^4(1-10^{-4})$, so $\sqrt{1111}=\frac{100}3\sqrt{1-10^{-4}}$.
+& \mk{M}{1}\mk{A}{1} & The key idea, prompted by the $\sqrt{11}$ case ($9\times11=99$). \\
+$\sqrt{1-10^{-4}}\approx1-\frac12\times10^{-4}-\frac18\times10^{-8}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\sqrt{1111}\approx\frac{100}3\Bigl(1-\frac1{20000}-\frac1{8\times10^8}\Bigr)=\boxed{\dfrac{799959999}{24000000}}$.
+& \mk{A}{1} & Unsimplified equivalent forms are fine. \\
+Error $\approx\frac{100}3\times\frac1{16}\times10^{-12}\approx2.1\times10^{-12}$, about $2\times10^{-12}$ as required.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: the candidate must connect the error to the specification. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The true error in $\frac{79599}{24000}$ is $2.096\times10^{-7}$; ``$2\times10^{-7}$'' is the expected answer, and the
+question tells candidates to use the first neglected term.
+\item Other decompositions of $1111$ (e.g.\ $1111=33^2+22$) give approximations with much larger errors and do not meet the
+specification: award the M marks for a correct binomial method but not the last A or E marks.
+\item Answers as decimals only (e.g.\ $33.33166666$) do not answer ``a rational number''; withhold the A1 for the fraction
+unless a fraction is also given.
+\end{examnotes}
+\verified{the series to $x^3$; the exact fractions $\frac{79599}{24000}$ and $\frac{799959999}{24000000}$; both errors to 40 digits
+with mpmath (\texttt{verify\_2001\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Sums with integer parts}
+\provenance{self}{Written for this project.}
+\qsummary{Sketch $[x/N]$ for $0<x<2N$. Prove $\sum_{k=1}^{2N}(-1)^{[k/N]}k=2N-N^2$; find $S_N=\sum_{k=1}^{2N}(-1)^{[k/N]}2^{-k}$ and its
+limit as $N\to\infty$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (0,0)--(6.6,0) node[right]{$x$};
+\draw[->] (0,0)--(0,1.8) node[above]{$[x/N]$};
+\draw[very thick,blue] (0,0)--(3,0);
+\draw[blue,fill=white] (3,0) circle (2.2pt);
+\draw[very thick,blue] (3,1)--(6,1);
+\draw[blue,fill=blue] (3,1) circle (2.2pt);
+\draw[blue,fill=white] (6,1) circle (2.2pt);
+\draw (3,0.08)--(3,-0.08) node[below]{$N$};
+\draw (6,0.08)--(6,-0.08) node[below]{$2N$};
+\draw (0.08,1)--(-0.08,1) node[left]{$1$};
+\node[below left] at (0,0){$0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Sketch}
+$[x/N]=0$ for $0<x<N$ and $=1$ for $N\le x<2N$: a step of height 1 at $x=N$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 each level; B1 endpoints correct (filled at $(N,1)$, open at $(N,0)$ and $(2N,1)$). \\
+\mpart{The first sum}
+$[k/N]=0$ for $1\le k\le N-1$; $=1$ for $N\le k\le2N-1$; $=2$ for $k=2N$.
+& \mk{M}{1}\mk{A}{1} & The term $k=2N$ must not be missed. \\
+$\displaystyle\sum_{k=1}^{N-1}k=\tfrac12N(N-1)$, \ $\displaystyle\sum_{k=N}^{2N-1}k=\tfrac12N(3N-1)$, \ last term $+2N$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{B}{1} & \\
+Total $\frac12N(N-1)-\frac12N(3N-1)+2N=-N^2+2N$.
+& \mk{A}{1} & AG. \\
+\mpart{$S_N$}
+$\displaystyle\sum_{k=1}^{N-1}2^{-k}=1-2^{1-N}$ \ (geometric series).
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\sum_{k=N}^{2N-1}2^{-k}=2^{-N}\bigl(2-2^{1-N}\bigr)=2^{1-N}-2^{1-2N}$; \ last term $+2^{-2N}$.
+& \mk{A}{1}\mk{B}{1} & \\
+$S_N=1-2^{1-N}-2^{1-N}+2^{1-2N}+2^{-2N}=\boxed{1-2^{2-N}+3\cdot2^{-2N}}$.
+& \mk{A}{1}\mk{A}{1} & Any equivalent form, e.g.\ $1-\frac4{2^N}+\frac3{4^N}$. \\
+Check $N=1$: $S_1=-\frac12+\frac14=-\frac14=1-2+\frac34$.
+& \mk{B}{1} & Any valid check, or the formula shown valid for $N=1$ (empty first sum). \\
+$2^{-N}\to0$ and $4^{-N}\to0$, so $\boxed{S_N\to1}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A common error is to take $[k/N]=1$ for $k=2N$; this gives $-N^2$ for the first sum (cannot reach the AG) and
+$1-2^{2-N}+2^{-2N}$ for $S_N$ (A0 for $S_N$, but the limit 1 earns M1 A1 ft).
+\item Proof by induction on $N$ is awkward (every term's sign changes with $N$); direct splitting is expected.
+\end{examnotes}
+\verified{the first sum for $N\le300$ and the formula for $S_N$ for $N\le60$ in exact rational arithmetic
+(\texttt{verify\_2001\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Diagonals of a cuboid}
+\provenance{self}{Written for this project.}
+\qsummary{A cuboid has $AB=2$, $BC=1$, $AE=\lambda$. Show the acute angle $\alpha$ between diagonals $AG$ and $BH$ has
+$\cos\alpha=\bigl|\frac{3-\lambda^2}{5+\lambda^2}\bigr|$; show the volume-to-surface ratio $R$ is less than $\frac13$; prove
+$R\ge\frac14\Rightarrow\alpha\le\arccos\frac19$.}
+
+\begin{marktable}
+\mpart{The angle}
+Axes along $AB$, $AD$, $AE$: $A=(0,0,0)$, $B=(2,0,0)$, $G=(2,1,\lambda)$, $H=(0,1,\lambda)$.
+& \mk{B}{1} & Any consistent labelling ($E$ above $A$, etc.). \\
+$\overrightarrow{AG}=(2,1,\lambda)$, $\overrightarrow{BH}=(-2,1,\lambda)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\overrightarrow{AG}\cdot\overrightarrow{BH}=\lambda^2-3$; \ $|\overrightarrow{AG}|=|\overrightarrow{BH}|=\sqrt{5+\lambda^2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+The angle between the lines is acute, so take the modulus: $\cos\alpha=\Bigl|\dfrac{3-\lambda^2}{5+\lambda^2}\Bigr|$.
+& \mk{E}{1}\mk{A}{1} & E1: lines, not vectors; the modulus picks the acute angle. AG. \\
+\mpart{The ratio $R$}
+$V=2\lambda$; surface $=2(2\cdot1+2\lambda+1\cdot\lambda)=4+6\lambda$; $R=\dfrac{2\lambda}{4+6\lambda}=\dfrac{\lambda}{2+3\lambda}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$3\lambda<2+3\lambda$ for every $\lambda>0$, so $R<\frac13$.
+& \mk{E}{1} & Or $\frac13-R=\frac2{3(2+3\lambda)}>0$. \\
+\mpart{The deduction}
+$R\ge\frac14\iff4\lambda\ge2+3\lambda\iff\lambda\ge2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Then $\lambda^2\ge4>3$, so $\cos\alpha=\dfrac{\lambda^2-3}{\lambda^2+5}=1-\dfrac8{\lambda^2+5}$.
+& \mk{M}{1}\mk{A}{1} & Dealing correctly with the modulus. \\
+This increases with $\lambda$, so for $\lambda\ge2$: $\cos\alpha\ge1-\frac89=\frac19$.
+& \mk{E}{1}\mk{A}{1} & \\
+$\arccos$ is decreasing on $[0,1]$ and $\alpha\in[0,\frac\pi2]$, so $\alpha\le\arccos\frac19$.
+& \mk{E}{1}\mk{E}{1} & E1 monotonicity of $\arccos$ (direction of the inequality reverses); E1 complete logical chain. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Labelling: some candidates put $ABCD$ with $AB$ and $BC$ in a different orientation. Any labelling consistent with
+$ABCD$, $EFGH$ being opposite faces with $E$ above $A$ etc.\ gives the same diagonals.
+\item Using the cosine rule in the rectangle $ABGH$ (diagonals of length $\sqrt{5+\lambda^2}$ crossing at their midpoints) is an
+equally good method for the first part.
+\end{examnotes}
+\verified{dot product and lengths (sympy); $R$ and $\frac13-R$; $R(2)=\frac14$ and $R$ increasing; $\cos\alpha$ at $\lambda=2$;
+a numerical sweep of $\lambda\in(0,50]$ checking the formula and $\alpha\le\arccos\frac19$ whenever $R\ge\frac14$
+(\texttt{verify\_2001\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Zeros of trigonometric sums}
+\provenance{self}{Written for this project.}
+\qsummary{For $\f(x)=P\sin x+Q\sin2x+R\sin3x$, show that if $Q^2<4R(P-R)$ then $\f(x)=0$ only at $x=m\pi$ (using
+$\sin3x=\sin x(4\cos^2x-1)$). Find the largest root of $\g(x)=\sin2nx+\sin4nx-\sin6nx$ in $0<x<\frac12\pi$, separately for $n$ even
+and $n$ odd.}
+
+\begin{marktable}
+\mpart{The general result}
+$\sin2x=2\sin x\cos x$, so $\f(x)=\sin x\,\bigl(4R\cos^2x+2Q\cos x+P-R\bigr)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+The quadratic $4Rc^2+2Qc+(P-R)$ has discriminant $4Q^2-16R(P-R)=4\bigl(Q^2-4R(P-R)\bigr)<0$, so it has no real zero.
+& \mk{M}{1}\mk{A}{1} & (The condition forces $R\neq0$, so this really is a quadratic.) \\
+Hence the bracket is never zero (in particular not for $c=\cos x$), and $\f(x)=0\iff\sin x=0\iff x=m\pi$.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\mpart{The function $\g$}
+With $\theta=2nx$: $\g=\sin\theta+\sin2\theta-\sin3\theta$, i.e.\ $P=Q=1$, $R=-1$, for which $Q^2<4R(P-R)$ fails ($1<-8$ is false).
+& \mk{B}{1} & Recognising that the first part does not apply. \\
+$\g=\sin\theta\,(1+2\cos\theta-4\cos^2\theta+1)=-2\sin\theta\,(2\cos\theta+1)(\cos\theta-1)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Zeros: $\sin\theta=0$, i.e.\ $\theta=m\pi$; or $\cos\theta=-\frac12$, i.e.\ $\theta=2m\pi\pm\frac{2\pi}3$.
+($\cos\theta=1$ is included in $\sin\theta=0$.)
+& \mk{A}{1}\mk{A}{1} & \\
+$0<x<\frac12\pi\iff0<\theta<n\pi$; we want the largest such $\theta$.
+& \mk{B}{1} & \\
+\emph{$n$ even}, $n\pi=2M\pi$: the largest is $\theta=2M\pi-\frac{2\pi}3=n\pi-\frac{2\pi}3$, which exceeds $(n-1)\pi$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $x=\dfrac{\theta}{2n}=\boxed{\dfrac\pi2-\dfrac\pi{3n}}$.
+& \mk{A}{1} & \\
+\emph{$n$ odd}, $n\pi=(2M+1)\pi$: candidates $\theta=2M\pi+\frac{2\pi}3=n\pi-\frac\pi3$ and $\theta=(n-1)\pi$; the first is larger.
+& \mk{E}{1}\mk{A}{1} & E1: comparison with the largest multiple of $\pi$. \\
+So $x=\boxed{\dfrac\pi2-\dfrac\pi{6n}}$.
+& \mk{A}{1} & e.g.\ $n=1$: $x=\frac\pi3$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The candidate must check that the largest root comes from $\cos\theta=-\frac12$ and not from $\sin\theta=0$; answers
+without this comparison lose the E mark only.
+\item Answers in terms of $\theta$ only (not converted to $x$) lose the two final A marks.
+\end{examnotes}
+\verified{the factorisation of $\f$ and the discriminant (sympy); the factorisation of $\g$; the largest root found
+numerically (sign changes and root refinement) for $n=1,\dots,8$ agrees with both formulae (\texttt{verify\_2001\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Two curves from their gradients}
+\provenance{self}{Written for this project. Siklos, \emph{Advanced Problems in Mathematics}, Problem~50 (``More curve
+sketching'', 2001 Paper~II) solves this question; our answers agree with it.}
+\qsummary{$C_1$ passes through $O$ with gradient $x(1-x^2)\ee^{-x^2}$: show it has a minimum at $O$ and a maximum at
+$(1,\frac12\ee^{-1})$, find the other stationary point, and sketch it. $C_2$ passes through $O$ with gradient $x(1-x^2)\ee^{-x^3}$:
+show it has a minimum at $O$ and a maximum at $(1,k)$ with $k>\frac12\ee^{-1}$ (without finding $k$).}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.5cm,height=2.8cm,axis lines=middle,xmin=-3.2,xmax=3.2,ymin=-0.03,ymax=0.25,
+  xtick={-1,1},ytick={0.1839},yticklabels={$\frac12\ee^{-1}$},xlabel={$x$},ylabel={$y$},clip=false]
+\addplot[blue,thick,domain=-3.1:3.1,samples=200]{0.5*x^2*exp(-x^2)};
+\addplot[gray,dashed,domain=-1:1]{0.1839};
+\node[blue,font=\scriptsize] at (axis cs:2.3,0.12){$C_1$: $y=\frac12x^2\ee^{-x^2}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{$C_1$}
+$y'=0$ at $x=0,\pm1$ (as $\ee^{-x^2}>0$).
+& \mk{B}{1} & \\
+Sign of $y'$ is that of $x(1-x)(1+x)$: $-$ on $(-1,0)$, $+$ on $(0,1)$, $-$ on $(1,\infty)$: minimum at $0$, maximum at $1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Or $y''=(2x^4-5x^2+1)\ee^{-x^2}$: $y''(0)=1>0$, $y''(\pm1)=-2/\ee<0$. \\
+$y=\displaystyle\int_0^xt(1-t^2)\ee^{-t^2}\dd t$; with $u=t^2$: $\tfrac12\displaystyle\int_0^{x^2}(1-u)\ee^{-u}\dd u=\tfrac12\bigl[u\ee^{-u}\bigr]_0^{x^2}$,
+so $y=\tfrac12x^2\ee^{-x^2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & By parts or by recognising $\frac{\dd}{\dd u}(u\ee^{-u})$. \\
+At $x=1$: $y=\frac12\ee^{-1}$.
+& \mk{A}{1} & AG. \\
+Other stationary point $\bigl(-1,\frac12\ee^{-1}\bigr)$, a maximum (sign of $y'$ changes $+$ to $-$; or $y$ even).
+& \mk{B}{1}\mk{B}{1} & \\
+Sketch: even, $y\ge0$, touching the $x$-axis at $O$, equal maxima at $x=\pm1$, $y\to0$ as $|x|\to\infty$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & One each: shape at $O$; maxima at $\pm1$ with correct height; asymptote $y=0$ both ways. \\
+\mpart{$C_2$}
+$\ee^{-x^3}>0$, so $y'$ again has the sign of $x(1-x^2)$: stationary points at $0,\pm1$; minimum at $0$, maximum at $1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Or second derivatives: $y''(0)=1$, $y''(1)=-2/\ee$. \\
+$k=\displaystyle\int_0^1x(1-x^2)\ee^{-x^3}\dd x$ (curve through $O$).
+& \mk{M}{1} & \\
+For $0<x<1$: $x^3<x^2\Rightarrow\ee^{-x^3}>\ee^{-x^2}$, and $x(1-x^2)>0$; so the integrand exceeds that for $C_1$.
+& \mk{E}{1}\mk{E}{1} & E1 the exponential comparison; E1 the positive factor (needed for the inequality to survive multiplication). \\
+Hence $k>\displaystyle\int_0^1x(1-x^2)\ee^{-x^2}\dd x=\tfrac12\ee^{-1}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The sketch of $C_2$ is not asked for. (For interest: $C_2\to0.154$, not $0$, as $x\to+\infty$, and $C_2\to-\infty$ as
+$x\to-\infty$; Siklos's post-mortem notes the first of these.)
+\item There is no elementary closed form for $k$: the comparison argument is required for the last four marks.
+\end{examnotes}
+\verified{$y=\frac12x^2\ee^{-x^2}$, derivatives (sympy); $k=0.20335>\frac12\ee^{-1}=0.18394$ (quadrature);
+second derivatives of $C_2$; the limit $0.1537$ of $C_2$ (\texttt{verify\_2001\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Integrals with inverse tangents}
+\provenance{self}{Written for this project.}
+\qsummary{Show $\int_0^1\frac{x^4}{1+x^2}\dd x=\frac\pi4-\frac23$. Evaluate (i) $\int_0^1x^3\tan^{-1}\frac{1-x}{1+x}\dd x$ and (ii)
+$\int_0^1\frac{(1-y)^3}{(1+y)^5}\tan^{-1}y\,\dd y$.}
+
+\begin{marktable}
+\mpart{The given integral}
+$\dfrac{x^4}{1+x^2}=x^2-1+\dfrac1{1+x^2}$.
+& \mk{M}{1}\mk{A}{1} & Polynomial division. \\
+$\displaystyle\int_0^1=\tfrac13-1+\tfrac\pi4=\tfrac\pi4-\tfrac23$.
+& \mk{A}{1} & AG. \\
+\mpart{(i)}
+For $0\le x\le1$: $\tan\bigl(\frac\pi4-\tan^{-1}x\bigr)=\dfrac{1-x}{1+x}$ and $\frac\pi4-\tan^{-1}x\in[0,\frac\pi4]$, so
+$\tan^{-1}\dfrac{1-x}{1+x}=\dfrac\pi4-\tan^{-1}x$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for the range check (principal value). Or differentiate: both sides have derivative $-\frac1{1+x^2}$ and agree at $0$. \\
+$\displaystyle\int_0^1\tfrac\pi4x^3\dd x=\tfrac\pi{16}$.
+& \mk{B}{1} & \\
+$\displaystyle\int_0^1x^3\tan^{-1}x\,\dd x=\Bigl[\tfrac14x^4\tan^{-1}x\Bigr]_0^1-\tfrac14\int_0^1\frac{x^4}{1+x^2}\dd x$
+& \mk{M}{1}\mk{A}{1} & By parts. \\
+$=\tfrac\pi{16}-\tfrac14\bigl(\tfrac\pi4-\tfrac23\bigr)=\tfrac16$.
+& \mk{A}{1} & \\
+So (i) $=\boxed{\dfrac\pi{16}-\dfrac16}$.
+& \mk{A}{1} & $\approx0.0297$. \\
+\mpart{(ii)}
+Substitute $y=\dfrac{1-x}{1+x}$ (self-inverse: $x=\frac{1-y}{1+y}$), so $\tan^{-1}y=\tan^{-1}\frac{1-x}{1+x}$.
+& \mk{M}{1} & The link to (i) is the point. \\
+$1-y=\dfrac{2x}{1+x}$, $1+y=\dfrac2{1+x}$, $\dd y=-\dfrac{2}{(1+x)^2}\dd x$.
+& \mk{A}{1}\mk{A}{1} & \\
+$\dfrac{(1-y)^3}{(1+y)^5}\dd y=\dfrac{8x^3}{(1+x)^3}\cdot\dfrac{(1+x)^5}{32}\cdot\dfrac{-2\,\dd x}{(1+x)^2}=-\tfrac12x^3\dd x$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Limits $y=0\to1$ become $x=1\to0$; the minus sign reverses them back.
+& \mk{E}{1} & \\
+(ii) $=\tfrac12\times$(i) $=\boxed{\dfrac\pi{32}-\dfrac1{12}}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (i) by parts directly, using $\frac{\dd}{\dd x}\tan^{-1}\frac{1-x}{1+x}=-\frac1{1+x^2}$:
+$\bigl[\frac14x^4\tan^{-1}\frac{1-x}{1+x}\bigr]_0^1+\frac14\int_0^1\frac{x^4}{1+x^2}\dd x=0+\frac14\bigl(\frac\pi4-\frac23\bigr)$, the same answer
+(the boundary term vanishes at both ends). This is the quickest route; full marks.
+\item (ii) attempted from scratch by parts is very long; credit any correct method, but the substitution is intended.
+\end{examnotes}
+\verified{the given integral (sympy); the identity $\tan^{-1}\frac{1-x}{1+x}=\frac\pi4-\tan^{-1}x$ on $(-1,50]$; $\int_0^1x^3\tan^{-1}x=\frac16$;
+both answers by 30-digit quadrature; the substitution's Jacobian (\texttt{verify\_2001\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{A regular 12-gon in the Argand diagram}
+\provenance{self}{Written for this project.}
+\qsummary{$O=0$, $P=2$, and $OP=PQ=QR=RS$ with angles $OPQ$, $PQR$, $QRS$ each $\frac{5\pi}6$, so that $O,P,Q,R,S$ are vertices of a
+regular 12-gon in the upper half-plane. Show $Q=2+\sqrt3+\ii$, find $S$, and, with $C$ the centre of the circle through $O,P,Q$,
+show that rotating the polygon anticlockwise about $O$ until $C$ first lies on the real axis takes $S$ to
+$-\frac12(3\sqrt2+\sqrt6)(\sqrt3-\ii)$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+\def\R{3.8637}
+\coordinate (C) at (1,3.7321);
+\foreach \j in {0,...,11}{\coordinate (V\j) at ($(C)+({\R*cos(-105+30*\j)},{\R*sin(-105+30*\j)})$);}
+\draw[gray] (V0)--(V1)--(V2)--(V3)--(V4)--(V5)--(V6)--(V7)--(V8)--(V9)--(V10)--(V11)--cycle;
+\draw[->] (-3.5,0)--(6.5,0); \draw[->] (0,-0.5)--(0,8);
+\draw[thick,blue] (V0)--(V1)--(V2)--(V3)--(V4);
+\foreach \j/\n/\pos in {0/O/below left,1/P/below right,2/Q/right,3/R/right,4/S/right}{\fill (V\j) circle (2pt) node[\pos]{$\n$};}
+\fill (C) circle (2pt) node[left]{$C$};
+\draw[dashed] (0,0)--(C);
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{$Q$ and $S$}
+Going $O\to P\to Q\to\cdots$ each side turns through the exterior angle $\pi-\frac{5\pi}6=\frac\pi6$, anticlockwise (the polygon is above
+the real axis).
+& \mk{M}{1}\mk{E}{1} & \\
+$\overrightarrow{PQ}=2\ee^{\ii\pi/6}=\sqrt3+\ii$, so $Q=2+\sqrt3+\ii$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+$R=Q+2\ee^{\ii\pi/3}=3+\sqrt3+(1+\sqrt3)\ii$, \ $S=R+2\ee^{\ii\pi/2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$S=(3+\sqrt3)+(3+\sqrt3)\ii=(3+\sqrt3)(1+\ii)$.
+& \mk{A}{1} & \\
+\mpart{The centre $C$}
+The circle through $O,P,Q$ is the circumcircle of the polygon, so $C$ is the centre of the 12-gon.
+& \mk{E}{1} & \\
+$C$ lies on the perpendicular bisector $\operatorname{Re}z=1$ of $OP$; $|C|=|C-Q|$, or the half-angle at $C$ subtended by $OP$ is
+$\frac\pi{12}$, gives $\operatorname{Im}C=\cot\frac\pi{12}=2+\sqrt3$.
+& \mk{M}{1}\mk{A}{1} & \\
+$C=1+(2+\sqrt3)\ii$.
+& \mk{A}{1} & \\
+$\arg C=\tan^{-1}(2+\sqrt3)=\frac{5\pi}{12}$.
+& \mk{M}{1}\mk{A}{1} & $\tan\frac{5\pi}{12}=\tan(\frac\pi4+\frac\pi6)=2+\sqrt3$. \\
+\mpart{The rotation}
+Turning anticlockwise, $C$ first reaches the real axis on its negative half, after an angle $\pi-\frac{5\pi}{12}=\frac{7\pi}{12}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: why not $-\frac{5\pi}{12}$ (that is clockwise). \\
+$S=\sqrt2(3+\sqrt3)\ee^{\ii\pi/4}\mapsto\sqrt2(3+\sqrt3)\ee^{\ii(\pi/4+7\pi/12)}=\sqrt2(3+\sqrt3)\ee^{5\pi\ii/6}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=(3\sqrt2+\sqrt6)\bigl(-\tfrac{\sqrt3}2+\tfrac12\ii\bigr)=-\tfrac12(3\sqrt2+\sqrt6)(\sqrt3-\ii)$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Multiplying $S$ by $\ee^{7\pi\ii/12}=\frac{\sqrt2-\sqrt6}4+\frac{\sqrt2+\sqrt6}4\ii$ in Cartesian form is equally good, though heavier.
+\item Rotating by $\frac{5\pi}{12}$ clockwise misreads ``anticlockwise'': M1 for the last stage only.
+\end{examnotes}
+\verified{$Q$, $R$, $S$ exactly (sympy); $C$ equidistant from $O,P,Q$; $\arg C=\frac{5\pi}{12}$; the rotated $S$; the rotated $C$ on the
+negative real axis; all twelve vertices in $\operatorname{Im}z\ge0$ (\texttt{verify\_2001\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{A differential equation with a periodic coefficient}
+\provenance{self}{Written for this project.}
+\qsummary{$\f$ has period 1 and is positive: give an example. With $\F'=\f$, $\F(0)=0$, show $\F(n)=n\F(1)$ for positive integers $n$.
+If $y'+\f(x)y=0$ and $y(0)=1$, show $y(n)\to0$ as $n\to\infty$ through the integers.}
+
+\begin{marktable}
+\mpart{Example}
+e.g.\ $\f(x)=2+\sin2\pi x$ (or any positive constant, or $1+\cos^2\pi x$).
+& \mk{B}{1}\mk{B}{1} & B1 period 1 (not $2\pi$: $\sin x$ fails); B1 positive everywhere. \\
+\mpart{$\F(n)=n\F(1)$}
+Let $\mathrm{G}(x)=\F(x+1)-\F(x)$. Then $\mathrm{G}'(x)=\f(x+1)-\f(x)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\mathrm{G}$ is constant: $\F(x+1)-\F(x)=\mathrm{G}(0)=\F(1)-\F(0)=\F(1)$.
+& \mk{E}{1}\mk{A}{1} & \\
+By induction, $\F(n)=\F(n-1)+\F(1)=\dots=n\F(1)$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: base case and step stated. \\
+$\F(1)=\displaystyle\int_0^1\f(x)\,\dd x>0$ since $\f>0$.
+& \mk{B}{1}\mk{E}{1} & Needed below. \\
+\mpart{The differential equation}
+$\dfrac{\dd}{\dd x}\bigl(y\ee^{\F(x)}\bigr)=\ee^{\F}(y'+\f y)=0$, so $y\ee^{\F(x)}$ is constant.
+& \mk{M}{1}\mk{A}{1} & Integrating factor $\ee^{\F}$; or separate variables. \\
+$x=0$: $y\ee^0=1$, so $y=\ee^{-\F(x)}$.
+& \mk{A}{1}\mk{A}{1} & \\
+If separating variables: $y\neq0$ must be justified (the solution through $(0,1)$ is $\ee^{-\F}>0$).
+& \mk{E}{1} & Award to the integrating-factor method automatically. \\
+$y(n)=\ee^{-\F(n)}=\ee^{-n\F(1)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\F(1)>0$, so $\ee^{-n\F(1)}=\bigl(\ee^{-\F(1)}\bigr)^n\to0$ (ratio in $(0,1)$).
+& \mk{E}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An alternative for $\F(n)=n\F(1)$: $\int_k^{k+1}\f=\int_0^1\f(t+k)\,\dd t=\int_0^1\f$ by the substitution $x=t+k$ and periodicity;
+then sum over $k=0,\dots,n-1$. Full marks.
+\item The point of the question is that $y$ need not be monotonic or have a simple form, yet decays along the integers; no marks
+for showing $y(x)\to0$ for a particular example only.
+\end{examnotes}
+\verified{for two positive period-1 functions, $\F(n)=n\F(1)$ by quadrature for $n\le7$; the ODE solved numerically agrees with
+$\ee^{-n\F(1)}$ for $n\le6$ (\texttt{verify\_2001\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Air resistance from an energy law}
+\provenance{self}{Written for this project.}
+\qsummary{A unit mass projected up with speed $u$ feels total force (gravity plus resistance) $F=\alpha\ee^{-\beta x}$ on the way up.
+Find the energy expended in reaching height $x$; show $F=\frac12\beta v^2+\alpha-\frac12\beta u^2$; explain why $\alpha=\frac12\beta u^2+g$;
+find the air resistance on the way down at distance $y$ below the top.}
+
+\begin{marktable}
+\mpart{Energy and $F$}
+Energy expended (work done against $F$) $=\displaystyle\int_0^x\alpha\ee^{-\beta s}\dd s=\dfrac\alpha\beta\bigl(1-\ee^{-\beta x}\bigr)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+This is the loss of kinetic energy: $\frac12u^2-\frac12v^2=\dfrac\alpha\beta\bigl(1-\ee^{-\beta x}\bigr)$.
+& \mk{M}{1}\mk{A}{1} & Or from $v\frac{\dd v}{\dd x}=-\alpha\ee^{-\beta x}$. \\
+So $\alpha\ee^{-\beta x}=\alpha-\frac12\beta(u^2-v^2)$, i.e.\ $F=\frac12\beta v^2+\alpha-\frac12\beta u^2$.
+& \mk{A}{1} & AG. \\
+At the highest point $v=0$; air resistance acts only on a moving particle, so there $F=g$ (weight alone, unit mass).
+& \mk{E}{1}\mk{E}{1} & \\
+Putting $v=0$: $g=\alpha-\frac12\beta u^2$, i.e.\ $\alpha=\frac12\beta u^2+g$.
+& \mk{A}{1} & AG. \\
+\mpart{The resistance law}
+Resistance on the way up $=F-g=\frac12\beta v^2+\alpha-\frac12\beta u^2-g=\frac12\beta v^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Assume it depends only on speed (it opposes the motion), so on the way down it is $\frac12\beta v^2$, upwards.
+& \mk{E}{1} & The assumption must be stated. \\
+\mpart{The downward journey}
+$v\dfrac{\dd v}{\dd y}=g-\tfrac12\beta v^2$, \ $v=0$ at $y=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd(v^2)}{\dd y}+\beta v^2=2g$ \ $\Rightarrow$ \ $v^2=\dfrac{2g}\beta\bigl(1-\ee^{-\beta y}\bigr)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Linear in $v^2$, or separate. \\
+Resistance $=\tfrac12\beta v^2=\boxed{g\bigl(1-\ee^{-\beta y}\bigr)}$, acting upwards.
+& \mk{A}{1}\mk{A}{1}\mk{B}{1} & B1 for the direction. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Energy expended'': the intended answer is the work done against the total force, $\frac\alpha\beta(1-\ee^{-\beta x})$. A
+candidate who explicitly interprets it as the work done against air resistance, $\frac\alpha\beta(1-\ee^{-\beta x})-gx$, has made a
+defensible reading: award the first three marks.
+\item The answer $g(1-\ee^{-\beta y})$ tends to $g$: terminal speed $\sqrt{2g/\beta}$. A candidate noting this shows understanding but
+earns no extra mark.
+\end{examnotes}
+\verified{the integral and the identity for $F$ (sympy); a numerical solution of the upward motion with resistance $\frac12\beta v^2$
+and $\alpha=\frac12\beta u^2+g$ reproduces $F=\alpha\ee^{-\beta x}$; a numerical solution of the downward motion confirms the
+resistance $g(1-\ee^{-\beta y})$ (\texttt{verify\_2001\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Two particles and a wall}
+\provenance{self}{Written for this project.}
+\qsummary{$A$ (mass $m$) moves at speed $u$ towards $B$ (mass $km$, at rest), beyond which is a wall perpendicular to $AB$; restitution $e_1$
+between the particles and $e_2$ at the wall. Show a second collision occurs if $k<\frac{1+e_2(1+e_1)}{e_1}$; with $e_1=\frac13$,
+$e_2=\frac12$, $k<5$, show the kinetic energy just after $B$ rebounds exceeds $\frac{mu^2}{27}$.}
+
+\begin{marktable}
+\mpart{First collision}
+Momentum: $mu=mv_A+kmv_B$; \ restitution: $v_B-v_A=e_1u$ (velocities towards the wall positive).
+& \mk{M}{1}\mk{A}{1}\mk{M}{1}\mk{A}{1} & \\
+$v_A=\dfrac{(1-ke_1)u}{1+k}$, \ $v_B=\dfrac{(1+e_1)u}{1+k}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{Second collision}
+$v_B>0$ and $v_B>v_A$, so $B$ reaches the wall first and rebounds with velocity $-e_2v_B$.
+& \mk{B}{1} & \\
+They meet again unless $A$ is moving away from the wall at least as fast as $B$: the condition is $v_A>-e_2v_B$.
+& \mk{M}{1}\mk{E}{1} & E1 for the correct comparison (covers $v_A\ge0$ and $v_A<0$). \\
+$1-ke_1+e_2(1+e_1)>0\iff k<\dfrac{1+e_2(1+e_1)}{e_1}$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{The kinetic energy}
+$e_1=\frac13$, $e_2=\frac12$: the bound is $3\bigl(1+\frac12\cdot\frac43\bigr)=5$, so $k<5$ guarantees a second collision.
+& \mk{B}{1} & \\
+$v_A=\dfrac{(3-k)u}{3(1+k)}$; $B$'s speed after the wall $\frac12v_B=\dfrac{2u}{3(1+k)}$.
+& \mk{A}{1}\mk{A}{1} & \\
+$\text{KE}=\frac12m v_A^2+\frac12km\bigl(\frac12v_B\bigr)^2=\dfrac{mu^2}{18(1+k)^2}\bigl((3-k)^2+4k\bigr)=\dfrac{mu^2(k^2-2k+9)}{18(1+k)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\text{KE}-\dfrac{mu^2}{27}=\dfrac{mu^2\bigl(3(k^2-2k+9)-2(1+k)^2\bigr)}{54(1+k)^2}=\dfrac{mu^2(k-5)^2}{54(1+k)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+This is positive because $k\neq5$ (indeed $k<5$).
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The neat form $(k-5)^2$ shows that the bound is attained at exactly the boundary of the second-collision condition; candidates
+who reach $9k^2-90k+225>0$ and factorise it earn full marks.
+\item Sign conventions: any consistent convention. A candidate who omits the case $v_A<0$ (A rebounds) but writes the correct
+inequality earns the E mark only if the inequality is justified for both signs.
+\end{examnotes}
+\verified{momentum and restitution (sympy); the second-collision condition; the kinetic energy and the identity
+$\text{KE}-\frac{mu^2}{27}=\frac{mu^2(k-5)^2}{54(1+k)^2}$; the bound $5$ (\texttt{verify\_2001\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A two-stage missile}
+\provenance{self}{Written for this project.}
+\qsummary{A missile launched with velocity components $(u,v)$ splits at the top; fragment $P$ keeps horizontal speed $u$ and moves
+vertically up at $v_e$. Show $P$ lands at distance $R$ with $\frac{gR}u=v+v_e+\sqrt{v_e^2+v^2}$; with $D>\frac{2uv}g$, show $R>D$ if
+$v_e>\frac{gD}{2u}\cdot\frac{gD-2uv}{gD-uv}$.}
+
+\begin{marktable}
+\mpart{The range}
+Top reached after time $v/g$, at horizontal distance $uv/g$ and height $H=\dfrac{v^2}{2g}$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & \\
+After the explosion: horizontal speed $u$, vertical velocity $v_e$ upwards, height $H$.
+& \mk{B}{1} & \\
+Lands after time $t$ with $-H=v_et-\frac12gt^2$, i.e.\ $gt^2-2v_et-\dfrac{v^2}g=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$t=\dfrac{v_e+\sqrt{v_e^2+v^2}}g$ (the positive root).
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for rejecting the negative root. \\
+$R=\dfrac{uv}g+ut$, so $\dfrac{gR}u=v+v_e+\sqrt{v_e^2+v^2}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The condition}
+Let $c=\dfrac{gD}u-v$. Then $R>D\iff v_e+\sqrt{v_e^2+v^2}>c$, and $D>\dfrac{2uv}g$ gives $c>v>0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+If $v_e<c$: both sides of $\sqrt{v_e^2+v^2}>c-v_e$ are positive, so square: $v^2>c^2-2cv_e$.
+(If $v_e\ge c$ the inequality holds trivially.)
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for justifying the squaring. \\
+$v_e>\dfrac{c^2-v^2}{2c}=\dfrac{(c-v)(c+v)}{2c}$, with $c-v=\dfrac{gD-2uv}u$, $c+v=\dfrac{gD}u$, $2c=\dfrac{2(gD-uv)}u$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $R>D$ if $v_e>\dfrac{gD}{2u}\cdot\dfrac{gD-2uv}{gD-uv}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Neat alternative: $\phi(v_e)=v_e+\sqrt{v_e^2+v^2}$ is strictly increasing, and at $v_e=\frac{c^2-v^2}{2c}$ one has
+$\sqrt{v_e^2+v^2}=\frac{c^2+v^2}{2c}$ and $\phi=c$. Full marks.
+\item The condition is in fact necessary as well as sufficient; the question asks only for sufficiency.
+\item The role of $D>\frac{2uv}g$ (twice the unexploded half-range) is to make $c>v$, so the threshold is positive.
+\end{examnotes}
+\verified{the fall time and range (sympy); the algebraic identity for the threshold; 3000 random cases confirming $R>D$
+exactly when $v_e$ exceeds the threshold (\texttt{verify\_2001\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{A lottery syndicate}
+\provenance{self}{Written for this project. Siklos, \emph{Advanced Problems in Mathematics}, Problem~69 (``Lottery'', 2001
+Paper~II) solves this question; our answers agree with it.}
+\qsummary{Numbers $1$ to $N$ ($N$ large), \pounds1 tickets, jackpot shared equally among holders of the winning number. A syndicate buys
+one ticket on every number; $3.8N$ tickets are sold in all, and the others choose at random. Find the most probable number of winning
+tickets and show the syndicate's expected net loss is about $N-\frac{5(1-\ee^{-2.8})}{14}W$.}
+
+\begin{marktable}
+\mpart{The distribution}
+The other $2.8N$ tickets each carry the winning number with probability $\frac1N$, independently.
+& \mk{B}{1}\mk{M}{1} & \\
+So $X$, the number of other winning tickets, is $\mathrm{B}(2.8N,\frac1N)\approx\mathrm{Po}(2.8)$ ($N$ large, $\frac1N$ small, mean $2.8$).
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for justifying the approximation. \\
+Winning tickets $=X+1$ (the syndicate holds exactly one).
+& \mk{B}{1} & \\
+\mpart{Most probable number}
+$\dfrac{\Prob(X=j)}{\Prob(X=j-1)}=\dfrac{2.8}j$: $>1$ for $j=1,2$; $<1$ for $j\ge3$.
+& \mk{M}{1}\mk{A}{1} & Or list $\Prob(X=0..4)\approx0.061,0.170,0.238,0.222,0.156$. \\
+So the mode of $X$ is $2$, and the most probable number of winning tickets is $\boxed{3}$.
+& \mk{E}{1}\mk{A}{1} & A0 for ``2'' (forgetting the syndicate). \\
+\mpart{Expected loss}
+The syndicate receives $\dfrac W{X+1}$ (the whole jackpot when $X=0$).
+& \mk{M}{1}\mk{A}{1} & \\
+$\E\Bigl(\dfrac1{X+1}\Bigr)=\displaystyle\sum_{j\ge0}\frac{\ee^{-2.8}2.8^j}{(j+1)\,j!}=\frac{\ee^{-2.8}}{2.8}\sum_{j\ge0}\frac{2.8^{j+1}}{(j+1)!}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{\ee^{-2.8}}{2.8}\bigl(\ee^{2.8}-1\bigr)=\dfrac{1-\ee^{-2.8}}{2.8}=\dfrac{5(1-\ee^{-2.8})}{14}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 recognising the exponential series less its first term. \\
+Net loss $=N-\E(\text{winnings})\approx N-\dfrac{5(1-\ee^{-2.8})}{14}W$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. M1 cost $N$; A1 expectation of winnings; A1 final form. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item With the exact binomial the mode is the same (checked for $N=10^6$); the expectation is not a tidy closed form, which is why the
+question says ``approximately''.
+\item Numerically $\frac{5(1-\ee^{-2.8})}{14}\approx0.336$: the syndicate gets about a third of the jackpot on average.
+\end{examnotes}
+\verified{the Poisson and binomial modes; $\E\bigl(\frac1{X+1}\bigr)$ by summation against $\frac{5(1-\ee^{-2.8})}{14}$; the binomial value for
+$N=1000$ agrees to $10^{-3}$ (\texttt{verify\_2001\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Lifetimes of light bulbs}
+\provenance{self}{Written for this project.}
+\qsummary{$\Prob(T>t)=(1+kt)^{-\alpha}$ with $\alpha>1$: find the median $M$ and mean $m$. Nine bulbs are run to failure; the fifth
+fails at 1000 hours and the mean lifetime is 2400 hours. Show $\alpha\approx2$ and find $k$; estimate the probability that a bulb that has
+lasted $M$ hours lasts a further $m-M$ hours.}
+
+\begin{marktable}
+\mpart{Median and mean}
+$(1+kM)^{-\alpha}=\frac12\Rightarrow M=\dfrac{2^{1/\alpha}-1}k$.
+& \mk{M}{1}\mk{A}{1} & \\
+$m=\displaystyle\int_0^\infty\Prob(T>t)\,\dd t=\int_0^\infty(1+kt)^{-\alpha}\dd t=\Bigl[\frac{-(1+kt)^{1-\alpha}}{k(\alpha-1)}\Bigr]_0^\infty=\frac1{k(\alpha-1)}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Or via the pdf $\alpha k(1+kt)^{-\alpha-1}$ and parts. $\alpha>1$ needed for convergence. \\
+\mpart{Fitting the data}
+Sample median (5th of 9) estimates $M$: $M\approx1000$; sample mean estimates $m$: $m\approx2400$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\dfrac mM=\dfrac1{(\alpha-1)(2^{1/\alpha}-1)}\approx2.4$.
+& \mk{M}{1}\mk{A}{1} & Eliminating $k$. \\
+At $\alpha=2$: $\dfrac1{\sqrt2-1}=\sqrt2+1\approx2.41\approx2.4$, so $\alpha\approx2$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+$k=\dfrac1{m(\alpha-1)}\approx\dfrac1{2400}\approx4.2\times10^{-4}$ (per hour).
+& \mk{M}{1}\mk{A}{1} & Accept $\frac{\sqrt2-1}{1000}\approx4.1\times10^{-4}$ from the median. \\
+\mpart{The conditional probability}
+$\Prob(T>m\mid T>M)=\dfrac{\Prob(T>m)}{\Prob(T>M)}=\Bigl(\dfrac{1+kM}{1+km}\Bigr)^{\alpha}$.
+& \mk{M}{1}\mk{A}{1} & ``A further $m-M$ hours'' means $T>m$. \\
+With $\alpha=2$: $1+kM=2^{1/2}$ and $1+km=1+\frac1{\alpha-1}=2$.
+& \mk{M}{1}\mk{A}{1} & \\
+So the probability is $\bigl(\frac{\sqrt2}2\bigr)^2=\boxed{\frac12}$.
+& \mk{A}{1}\mk{A}{1} & Numerical values of $k$ give $0.50$ either way. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The exact root of $\frac1{(\alpha-1)(2^{1/\alpha}-1)}=2.4$ is $\alpha=2.01$; candidates are not expected to find it.
+\item The answer $\frac12$ is independent of $k$ once $\alpha=2$: $1+kM$ and $1+km$ depend only on $\alpha$.
+\item Treating the data as exact (rather than estimates) is the intended level; no penalty for not discussing sampling error.
+\end{examnotes}
+\verified{the mean in closed form and by quadrature; the median; $m/M$ at $\alpha=2$; the exact root $\alpha=2.01$; the conditional
+probability for both estimates of $k$; a simulation of $10^6$ lifetimes (\texttt{verify\_2001\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Combining two coins}
+\provenance{self}{Written for this project.}
+\qsummary{Coins $A$, $B$ show heads with probabilities $p$, $2p$ ($0<p<\frac12$); $X,Y$ are the head indicators and
+$T=\lambda X+\frac12(1-\lambda)Y$. Show $\E T=p$, find $\Var T$, and show it is least at $\lambda=\frac{1-2p}{3-4p}$. With $\overline T$
+the mean of $n>30$ tosses, show the maximum over $\lambda$ of $\Prob(|\overline T-p|<b)$ is about $2\Phi(b/s)-1$,
+$s^2=\frac{p(1-p)(1-2p)}{(3-4p)n}$.}
+
+\begin{marktable}
+\mpart{Mean and variance}
+$\E T=\lambda p+\frac12(1-\lambda)(2p)=p$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$\Var X=p(1-p)$, $\Var Y=2p(1-2p)$.
+& \mk{B}{1}\mk{B}{1} & \\
+Independent, so $\Var T=\lambda^2p(1-p)+\frac14(1-\lambda)^2\cdot2p(1-2p)=\lambda^2p(1-p)+\frac12(1-\lambda)^2p(1-2p)$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Minimising}
+$\dfrac{\dd}{\dd\lambda}\Var T=2\lambda p(1-p)-(1-\lambda)p(1-2p)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\lambda(2-2p+1-2p)=1-2p$, so $\lambda=\dfrac{1-2p}{3-4p}$.
+& \mk{A}{1} & AG. \\
+Second derivative $2p(1-p)+p(1-2p)=p(3-4p)>0$: a minimum.
+& \mk{E}{1} & Or: $\Var T$ is a quadratic in $\lambda$ with positive leading coefficient. \\
+Minimum value $\dfrac{p(1-p)(1-2p)}{3-4p}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & e.g.\ $1-\lambda=\frac{2(1-p)}{3-4p}$, then simplify. \\
+\mpart{The sample mean}
+$\E\overline T=p$, $\Var\overline T=\Var T/n$; with $n>30$, $\overline T$ is approximately normal (central limit theorem).
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+$\Prob(|\overline T-p|<b)\approx2\Phi\bigl(b/\sigma\bigr)-1$, \ $\sigma^2=\Var T/n$.
+& \mk{M}{1}\mk{A}{1} & Standardise; use symmetry. \\
+$\Phi$ is increasing, so this is largest when $\sigma$ is least, i.e.\ at the $\lambda$ above, giving $2\Phi(b/s)-1$ with $s$ as given.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $\overline T$ is a discrete variable; the normal approximation is the intended (and only practical) route.
+\item At $\lambda=0$ (use only coin $B$) the variance is $\frac12p(1-2p)$; at $\lambda=1$ (only $A$) it is $p(1-p)$; the combination
+beats both. A candidate who remarks on this earns no extra marks but shows understanding.
+\end{examnotes}
+\verified{$\E T$, the stationary point, the second derivative and the minimum variance (sympy); a simulation with $p=0.3$, $n=40$,
+$b=0.1$ ($2\times10^5$ samples) agrees with $2\Phi(b/s)-1$ (\texttt{verify\_2001\_S2.py}, Q14).}
+
+\end{document}

@@ -1,0 +1,758 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2001}{III}{https://step.maths.org/sites/default/files/stepdbquestions/01/01-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/01/01-S3.tex}
+
+\DeclareMathOperator{\arcosh}{arcosh}
+\providecommand{\p}{\mathrm{p}}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2001}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/01/01-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 2001 has been published (the earliest Cambridge solutions
+material that is publicly available is for 2004), and no Freedom of Information release of one was found. No 2001
+Paper~III question is solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY).
+Every scheme in this document is therefore \textbf{self-generated}: the solutions were worked from first principles and every
+final answer and key intermediate result was checked by computer algebra, exact enumeration, simulation or numerical
+integration (\texttt{2001/verify/verify\_2001\_S3.py}, 72 checks, all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and notes on the questions}
+The build environment cannot reach the question database, so the questions were read from the database's \LaTeX{} source
+(\texttt{01-S3.tex}) through a web-reading tool: every formula verbatim (with equation tags such as $(*)$ and $(**)$) and every
+instruction closely paraphrased. The key data of all fourteen questions were also compared with a text extraction of a copy
+of the original paper; they agree. The paper has fourteen questions (eight pure, three mechanics, three probability). No
+transcription error that affects the mathematics was found. Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q4 asks for $\f$ on $-1\le x\le1$ and $x\ge1$ only; a complete sketch also needs $\f(x)=-\pi-2\tan^{-1}x$ for $x\le-1$ (by oddness).
+\item Q8(iii) asks for the image of the locus $(*)$, a circle \emph{through the origin}; under $w=2/z$ it is a \emph{line}, not a circle.
+\item Q10: the ships move on the sea, so the velocities are two-dimensional; ``two possible velocities'' depends on this.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Maclaurin series of $\arsinh x$ & $y^{(n+2)}(0)=-n^2y^{(n)}(0)$; next term $-\frac5{112}x^7$.\\
+2 & Area between two hyperbolas & corners $(\pm3,\pm1)$; area $4\bigl[(\frac32+2\ln2)-(\frac32-\frac85\ln2)\bigr]=\frac{72}5\ln2$.\\
+3 & Roots of a quadratic and the $(b,c)$ plane & (ii) $c\le\frac14b^2$, $c>|b|-1$ (so $|b|<2$).\\
+4 & $\sin^{-1}\frac{2x}{1+x^2}$ & range of $\g$ is $[-1,1]$; $\f=2\tan^{-1}x$, $\pi-2\tan^{-1}x$, $-\pi-2\tan^{-1}x$.\\
+5 & Normals to a parabola & $at^3+(2a-h)t-k=0$; two normals on $27ak^2=4(h-2a)^3$, $h>2a$.\\
+6 & Euler line of a triangle & orthocentre $=$ foot from $O$, circumcentre $=$ foot from $M$; $HG:GK=2:1$.\\
+7 & Orthogonal trajectories & parabolas $y=C(x^2-1)$; curve $y^2=\ln x-\frac12x^2+\frac32$ (a closed oval).\\
+8 & Loci and an inversion & circle $|z-1-\ii|=\sqrt2$; $(**)$ is its arc in $\operatorname{Im}z>0$; image line $u-v=1$, half-line $v<0$.\\
+9 & A plank slipping over two beams & SHM about the midpoint, $\omega^2=\frac{g(\mu_2-\mu_1)\cos\alpha}d$; time $\pi/\omega$.\\
+10 & Relative velocity of three ships & $u=\frac12(v_1+v_2)\pm\frac12J(v_1-v_2)$; special case $u=0$ or $v_1+v_2$.\\
+11 & A cylinder with a particle and a weight & $\omega^2=\frac{2ga\,(m\theta-M(1-\cos\theta))}{I+(m+M)a^2}$; $\max\frac{1-\cos\theta}\theta=\sin\alpha$, $\alpha\approx2.331$.\\
+12 & Drawing balls from a bag & (i) $\frac{bw}{w+1}$; (ii) $\frac bw$; $b\bigl(1+\frac12+\cdots+\frac1w\bigr)$.\\
+13 & Races between coin sequences & $P(A\text{ beats }B)=\frac23$; $P(B\text{ beats }C)=\frac34$; $P(C\text{ beats }D)=\frac23$; $P(D\text{ beats }A)=\frac34$.\\
+14 & Sample variance of two uniforms & $\Var X=\frac{a^2}{12}$; $\E(2V)=\frac{a^2}{12}$; $\Prob(V<\frac{a^2}{12})=\frac2{\sqrt3}-\frac13\approx0.8$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Maclaurin series of $\arsinh x$}
+\provenance{self}{Written for this project.}
+\qsummary{For $y=\ln(x+\sqrt{x^2+1})$ show $y'=(x^2+1)^{-1/2}$; prove by induction that
+$(x^2+1)y^{(n+2)}+(2n+1)xy^{(n+1)}+n^2y^{(n)}=0$ for $n\ge0$; deduce the series $x-\frac{x^3}6+\frac{3x^5}{40}+\cdots$ and the next
+non-zero term.}
+
+\begin{marktable}
+\mpart{The derivative}
+$y'=\dfrac{1+x(x^2+1)^{-1/2}}{x+\sqrt{x^2+1}}=\dfrac{\bigl(\sqrt{x^2+1}+x\bigr)/\sqrt{x^2+1}}{x+\sqrt{x^2+1}}=\dfrac1{\sqrt{x^2+1}}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The recurrence}
+$\sqrt{x^2+1}\,y'=1$; differentiate: $\sqrt{x^2+1}\,y''+\dfrac{x}{\sqrt{x^2+1}}y'=0$; multiply by $\sqrt{x^2+1}$:
+$(x^2+1)y''+xy'=0$, the case $n=0$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Base case. \\
+Assume the result for $n$; differentiate (product rule):
+$(x^2+1)y^{(n+3)}+2xy^{(n+2)}+(2n+1)xy^{(n+2)}+(2n+1)y^{(n+1)}+n^2y^{(n+1)}=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(x^2+1)y^{(n+3)}+(2n+3)xy^{(n+2)}+(n+1)^2y^{(n+1)}=0$, which is the case $n+1$.
+& \mk{A}{1}\mk{E}{1} & $n^2+2n+1=(n+1)^2$. \\
+Hence true for all $n\ge0$ by induction.
+& \mk{E}{1} & \\
+\mpart{The series}
+At $x=0$: $y^{(n+2)}(0)=-n^2y^{(n)}(0)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y(0)=\ln1=0$, so every even derivative vanishes at $0$.
+& \mk{B}{1} & \\
+$y'(0)=1$, $y'''(0)=-1$, $y^{(5)}(0)=-9\times(-1)=9$.
+& \mk{A}{1}\mk{A}{1} & \\
+$y=x-\dfrac{x^3}{3!}+\dfrac{9x^5}{5!}+\cdots=x-\dfrac{x^3}6+\dfrac{3x^5}{40}+\cdots$
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$y^{(7)}(0)=-25\times9=-225$; next term $-\dfrac{225}{7!}x^7=\boxed{-\dfrac{5x^7}{112}}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Otherwise'': integrating the binomial series of $(1+x^2)^{-1/2}=1-\frac12x^2+\frac38x^4-\frac5{16}x^6+\cdots$ term by term gives the
+same series; full marks for the series part, but the induction marks need the induction.
+\item An induction that only checks $n=0$ and $n=1$ earns the base-case marks only.
+\end{examnotes}
+\verified{$y'$; the recurrence for $n=0,\dots,6$ by direct differentiation; the inductive step as an identity in symbols; the derivatives at
+$0$; the series to $x^8$ (sympy) (\texttt{verify\_2001\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Area between two hyperbolas}
+\provenance{self}{Written for this project.}
+\qsummary{Show $\cosh^{-1}x=\ln(x+\sqrt{x^2-1})$. Show that the region $y^2\ge x^2-8$, $x^2\ge25y^2-16$ has area $\frac{72}5\ln2$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=4.4cm,axis lines=middle,xmin=-4.6,xmax=4.6,ymin=-2,ymax=2,
+  xtick={-3,3},ytick={-1,1},xlabel={$x$},ylabel={$y$},axis equal image]
+\addplot[fill=gray!35,draw=none] coordinates {(-3.000,1.000) (-2.850,0.982) (-2.700,0.965) (-2.550,0.949) (-2.400,0.933) (-2.250,0.918) (-2.100,0.904) (-1.950,0.890) (-1.800,0.877) (-1.650,0.865) (-1.500,0.854) (-1.350,0.844) (-1.200,0.835) (-1.050,0.827) (-0.900,0.820) (-0.750,0.814) (-0.600,0.809) (-0.450,0.805) (-0.300,0.802) (-0.150,0.801) (0.000,0.800) (0.150,0.801) (0.300,0.802) (0.450,0.805) (0.600,0.809) (0.750,0.814) (0.900,0.820) (1.050,0.827) (1.200,0.835) (1.350,0.844) (1.500,0.854) (1.650,0.865) (1.800,0.877) (1.950,0.890) (2.100,0.904) (2.250,0.918) (2.400,0.933) (2.550,0.949) (2.700,0.965) (2.850,0.982) (3.000,1.000) (2.968,0.900) (2.939,0.800) (2.914,0.700) (2.891,0.600) (2.872,0.500) (2.857,0.400) (2.844,0.300) (2.835,0.200) (2.830,0.100) (2.828,0.000) (2.830,-0.100) (2.835,-0.200) (2.844,-0.300) (2.857,-0.400) (2.872,-0.500) (2.891,-0.600) (2.914,-0.700) (2.939,-0.800) (2.968,-0.900) (3.000,-1.000) (2.850,-0.982) (2.700,-0.965) (2.550,-0.949) (2.400,-0.933) (2.250,-0.918) (2.100,-0.904) (1.950,-0.890) (1.800,-0.877) (1.650,-0.865) (1.500,-0.854) (1.350,-0.844) (1.200,-0.835) (1.050,-0.827) (0.900,-0.820) (0.750,-0.814) (0.600,-0.809) (0.450,-0.805) (0.300,-0.802) (0.150,-0.801) (0.000,-0.800) (-0.150,-0.801) (-0.300,-0.802) (-0.450,-0.805) (-0.600,-0.809) (-0.750,-0.814) (-0.900,-0.820) (-1.050,-0.827) (-1.200,-0.835) (-1.350,-0.844) (-1.500,-0.854) (-1.650,-0.865) (-1.800,-0.877) (-1.950,-0.890) (-2.100,-0.904) (-2.250,-0.918) (-2.400,-0.933) (-2.550,-0.949) (-2.700,-0.965) (-2.850,-0.982) (-3.000,-1.000) (-2.968,-0.900) (-2.939,-0.800) (-2.914,-0.700) (-2.891,-0.600) (-2.872,-0.500) (-2.857,-0.400) (-2.844,-0.300) (-2.835,-0.200) (-2.830,-0.100) (-2.828,0.000) (-2.830,0.100) (-2.835,0.200) (-2.844,0.300) (-2.857,0.400) (-2.872,0.500) (-2.891,0.600) (-2.914,0.700) (-2.939,0.800) (-2.968,0.900)} --cycle;
+\addplot[red,thick,domain=-1.5:1.5,samples=80]({sqrt(x^2+8)},{x});
+\addplot[red,thick,domain=-1.5:1.5,samples=80]({-sqrt(x^2+8)},{x});
+\addplot[blue,thick,domain=-4.5:4.5,samples=120]{sqrt(x^2+16)/5};
+\addplot[blue,thick,domain=-4.5:4.5,samples=120]{-sqrt(x^2+16)/5};
+\node[red,font=\scriptsize] at (axis cs:3.9,1.7){$x^2-y^2=8$};
+\node[blue,font=\scriptsize] at (axis cs:0,1.45){$25y^2-x^2=16$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{The logarithmic form}
+$y=\cosh^{-1}x\ge0$, $x=\frac12(\ee^y+\ee^{-y})$, so $\ee^{2y}-2x\ee^y+1=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\ee^y=x\pm\sqrt{x^2-1}$; the two roots have product 1, and $y\ge0$ needs $\ee^y\ge1$, so take $+$.
+& \mk{A}{1}\mk{E}{1} & E1 for the choice of sign. \\
+$\cosh^{-1}x=\ln\bigl(x+\sqrt{x^2-1}\bigr)$.
+& \mk{A}{1} & AG. \\
+\mpart{The region}
+$x^2-y^2\le8$: between the branches of a hyperbola with vertices $(\pm2\sqrt2,0)$; $25y^2-x^2\le16$: between the branches of one with
+vertices $(0,\pm\frac45)$.
+& \mk{B}{1}\mk{B}{1} & Sketch or clear description. \\
+They meet where $y^2+8=25y^2-16$: $y=\pm1$, $x=\pm3$. The region is bounded, symmetric in both axes.
+& \mk{M}{1}\mk{A}{1} & \\
+Area $=4\Bigl[\displaystyle\int_0^1\sqrt{y^2+8}\,\dd y-\int_{4/5}^1\sqrt{25y^2-16}\,\dd y\Bigr]$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: for $|y|\le\frac45$ the second inequality holds automatically. \\
+\mpart{The integrals}
+$y=\sqrt8\sinh u$: $\displaystyle\int_0^1\sqrt{y^2+8}\,\dd y=\Bigl[\tfrac12y\sqrt{y^2+8}+4\sinh^{-1}\tfrac y{\sqrt8}\Bigr]_0^1=\tfrac32+4\ln\tfrac4{\sqrt8}=\tfrac32+2\ln2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$y=\frac45\cosh u$: $\displaystyle\int_{4/5}^1\sqrt{25y^2-16}\,\dd y=\Bigl[\tfrac12y\sqrt{25y^2-16}-\tfrac85\cosh^{-1}\tfrac{5y}4\Bigr]_{4/5}^1=\tfrac32-\tfrac85\ln2$,
+using $\cosh^{-1}\frac54=\ln\bigl(\frac54+\frac34\bigr)=\ln2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & The first part is used here. \\
+Area $=4\bigl(2+\frac85\bigr)\ln2=\frac{72}5\ln2$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Integrating with respect to $x$ instead is possible but needs the strips split at $x=2\sqrt2$ and $x=3$; full credit for a correct route.
+\item The area is about $9.98$; a candidate who gets a negative or larger-than-$24$ answer has the region wrong (the bounding box is $6\times2$).
+\end{examnotes}
+\verified{the logarithmic form; both integrals symbolically and the area; an independent numerical integration and a Monte Carlo estimate
+of the region (\texttt{verify\_2001\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Roots of a quadratic and the $(b,c)$ plane}
+\provenance{self}{Written for this project.}
+\qsummary{For $x^2-bx+c=0$ ($b,c$ real): (i) show the roots are real and positive iff $b>0$ and $b^2\ge4c>0$, and sketch this region of the
+$(b,c)$ plane; (ii) sketch the region where the roots are real and less than 1 in modulus.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=5.6cm,height=4.3cm,axis lines=middle,xmin=-0.5,xmax=3.2,ymin=-0.5,ymax=2.4,ticks=none,
+  xlabel={$b$},ylabel={$c$},title={\small (i)}]
+\addplot[fill=gray!35,draw=none,domain=0:3,samples=60]{x^2/4}\closedcycle;
+\addplot[blue,thick,domain=0:3,samples=60]{x^2/4};
+\node[blue,font=\scriptsize] at (axis cs:2.1,1.9){$c=\frac14b^2$};
+\end{axis}
+\end{tikzpicture}\qquad
+\begin{tikzpicture}
+\begin{axis}[width=5.6cm,height=4.3cm,axis lines=middle,xmin=-2.8,xmax=2.8,ymin=-1.5,ymax=1.8,
+  xtick={-2,2},ytick={-1,1},xlabel={$b$},ylabel={$c$},title={\small (ii)}]
+\addplot[fill=gray!35,draw=none,domain=-2:2,samples=60]{x^2/4}--(axis cs:2,1)--(axis cs:0,-1)--(axis cs:-2,1)--cycle;
+\addplot[blue,thick,domain=-2.6:2.6,samples=60]{x^2/4};
+\addplot[red,dashed,domain=-2.6:0]{-x-1};\addplot[red,dashed,domain=0:2.6]{x-1};
+\node[red,font=\scriptsize] at (axis cs:2.2,0.6){$c=b-1$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+Real roots $\alpha,\beta$ $\iff$ $b^2\ge4c$; and $\alpha+\beta=b$, $\alpha\beta=c$.
+& \mk{B}{1}\mk{M}{1} & \\
+($\Rightarrow$) $\alpha,\beta>0$ gives $b>0$ and $c>0$.
+& \mk{A}{1}\mk{A}{1} & \\
+($\Leftarrow$) $b^2\ge4c$: real; $c>0$: same sign; $b>0$: positive sum, so both positive.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & Both directions needed for ``if and only if''. \\
+Sketch: the region between $c=0$ (excluded) and the parabola $c=\frac14b^2$ (included), for $b>0$.
+& \mk{B}{1}\mk{B}{1} & B1 region; B1 boundaries correctly included/excluded. \\
+\mpart{(ii)}
+Need $b^2\ge4c$ (real roots).
+& \mk{B}{1} & \\
+Let $\p(x)=x^2-bx+c$. Both roots in $(-1,1)$ $\iff$ $\p(1)>0$, $\p(-1)>0$ and the vertex $\frac b2\in(-1,1)$ (with $b^2\ge4c$).
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: why these conditions suffice (upward parabola with both roots between $\pm1$). \\
+$\p(1)=1-b+c>0\iff c>b-1$; \ $\p(-1)=1+b+c>0\iff c>-b-1$; \ $|b|<2$.
+& \mk{A}{1}\mk{A}{1} & \\
+The lines $c=\pm b-1$ touch the parabola $c=\frac14b^2$ at $(\pm2,1)$ (since $\frac14b^2-b+1=\frac14(b-2)^2$).
+& \mk{M}{1}\mk{A}{1} & \\
+Region: below or on the parabola and strictly above both lines, between $b=-2$ and $b=2$; vertex $(0,-1)$ and the points $(\pm2,1)$
+excluded.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 shape (curvilinear triangle); B1 tangency at $(\pm2,1)$; B1 boundaries (parabola included, lines
+excluded). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The condition $|b|<2$ is automatically implied by the other two except at the tangency points; candidates need not notice this.
+\item Alternative for (ii): roots $\frac12\bigl(b\pm\sqrt{b^2-4c}\bigr)$; $\frac12(b+\sqrt{b^2-4c})<1\iff\sqrt{b^2-4c}<2-b$ \dots; full credit if
+the squaring is justified.
+\end{examnotes}
+\verified{both characterisations against direct root computation for $20000$ random $(b,c)$; the tangency points (sympy)
+(\texttt{verify\_2001\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{The function $\sin^{-1}\frac{2x}{1+x^2}$}
+\provenance{self}{Written for this project.}
+\qsummary{(Principal values: $\sin^{-1}$ in $[-\frac\pi2,\frac\pi2]$, $\tan^{-1}$ in $(-\frac\pi2,\frac\pi2)$.) (i) Sketch $\g(x)=\frac{2x}{1+x^2}$ and state its
+range. (ii) For $\f(x)=\sin^{-1}\g(x)$ show $\f=2\tan^{-1}x$ on $[-1,1]$ and $\f=\pi-2\tan^{-1}x$ for $x\ge1$, and sketch $\f$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=3.7cm,axis lines=middle,xmin=-6,xmax=6,ymin=-1.3,ymax=1.3,
+  xtick={-1,1},ytick={-1,1},xlabel={$x$},ylabel={$\g$},title={\small $\g(x)=\frac{2x}{1+x^2}$}]
+\addplot[blue,thick,domain=-6:6,samples=200]{2*x/(1+x^2)};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=3.7cm,axis lines=middle,xmin=-6,xmax=6,ymin=-1.9,ymax=1.9,
+  xtick={-1,1},ytick={-1.5708,1.5708},yticklabels={$-\frac\pi2$,$\frac\pi2$},xlabel={$x$},ylabel={$\f$},
+  title={\small $\f(x)=\sin^{-1}\g(x)$}]
+\addplot[red,thick,domain=-1:1,samples=60]{2*rad(atan(x))};
+\addplot[red,thick,domain=1:6,samples=60]{pi-2*rad(atan(x))};
+\addplot[red,thick,domain=-6:-1,samples=60]{-pi-2*rad(atan(x))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+$\g$ is odd, $\g(0)=0$, $\g\to0$ as $|x|\to\infty$; $\g'(x)=\dfrac{2(1-x^2)}{(1+x^2)^2}$, zero at $x=\pm1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Maximum $\g(1)=1$, minimum $\g(-1)=-1$ (or $1+x^2-2|x|=(1-|x|)^2\ge0$).
+& \mk{B}{1} & \\
+Range $[-1,1]$.
+& \mk{A}{1} & \\
+Sketch: odd, through $O$ with gradient 2, turning points $(\pm1,\pm1)$, asymptote $y=0$.
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{(ii)}
+$|\g|\le1$ so $\f$ is defined for all $x$.
+& \mk{E}{1} & \\
+Put $x=\tan\theta$, $\theta=\tan^{-1}x\in(-\frac\pi2,\frac\pi2)$: $\g=\dfrac{2\tan\theta}{1+\tan^2\theta}=\sin2\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$-1\le x\le1\Rightarrow2\theta\in[-\frac\pi2,\frac\pi2]$, the principal range, so $\f=\sin^{-1}(\sin2\theta)=2\theta=2\tan^{-1}x$.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+$x\ge1\Rightarrow2\theta\in[\frac\pi2,\pi)$; $\sin2\theta=\sin(\pi-2\theta)$ with $\pi-2\theta\in(0,\frac\pi2]$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+So $\f=\pi-2\theta=\pi-2\tan^{-1}x$.
+& \mk{A}{1} & AG. \\
+Sketch: odd, so $\f=-\pi-2\tan^{-1}x$ for $x\le-1$.
+& \mk{B}{1} & \\
+Rises from $0$ with gradient 2; corners at $(\pm1,\pm\frac\pi2)$ (one-sided gradients $\pm1$); tends to $0$ as $|x|\to\infty$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 each feature. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A sketch that is smooth at $x=\pm1$ loses one B mark: the one-sided derivatives there are $+1$ and $-1$ (from $\frac{\pm2}{1+x^2}$).
+\item ``Show'' by differentiating ($\f'=\frac{2}{1+x^2}$ for $|x|<1$, $-\frac2{1+x^2}$ for $|x|>1$) and fixing constants at $x=0$, $x=1$ is
+an equally good method if the sign of $\sqrt{1-\g^2}=\frac{|1-x^2|}{1+x^2}$ is handled.
+\end{examnotes}
+\verified{the range of $\g$; all three formulae for $\f$ on a grid of $6001$ points in $[-30,30]$; the one-sided gradients
+(\texttt{verify\_2001\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Normals to a parabola}
+\provenance{self}{Written for this project.}
+\qsummary{Show $x^3+px+q=0$ has exactly one real root if $p\ge0$. For the parabola $x=at^2$, $y=2at$ ($a>0$), find the equation for the
+parameters of points whose normal passes through $(h,k)$; show exactly one normal passes through $(h,k)$ if $h\le2a$; find and sketch the
+locus of points from which exactly two normals can be drawn.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=4.3cm,axis lines=middle,xmin=-0.5,xmax=6.5,ymin=-4,ymax=4,
+  xtick={2},xticklabels={$2a$},ytick=\empty,xlabel={$x$},ylabel={$y$}]
+\addplot[gray,thick,domain=-3.9:3.9,samples=80]({x^2/4},{x});
+\addplot[blue,thick,domain=0:1.25,samples=80]({2+3*x^2},{2*x^3});
+\addplot[blue,thick,domain=0:1.25,samples=80]({2+3*x^2},{-2*x^3});
+\end{axis}
+\end{tikzpicture}
+\\[-2pt]{\scriptsize grey: the parabola $y^2=4ax$; \ blue: the locus $27ay^2=4(x-2a)^3$ (drawn for $a=1$)}
+\end{center}
+
+\begin{marktable}
+\mpart{The cubic}
+$\frac{\dd}{\dd x}(x^3+px+q)=3x^2+p\ge0$, zero at most at one point: the cubic is strictly increasing.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+It tends to $\pm\infty$ as $x\to\pm\infty$, so it has exactly one real root.
+& \mk{E}{1} & \\
+\mpart{The normal}
+$\dfrac{\dd y}{\dd x}=\dfrac{2a}{2at}=\dfrac1t$, so the normal at $t$ has gradient $-t$: $y-2at=-t(x-at^2)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Through $(h,k)$: $\boxed{at^3+(2a-h)t-k=0}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Divide by $a$: $p=\frac{2a-h}a\ge0\iff h\le2a$, so exactly one real $t$, i.e.\ exactly one normal.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: distinct $t$ give distinct normals (different gradients $-t$). \\
+\mpart{Exactly two normals}
+The cubic needs a repeated root $r$ and one other: $3r^2+p=0$ and $r^3+pr+q=0$.
+& \mk{M}{1}\mk{A}{1} & Or quote the discriminant condition $4p^3+27q^2=0$. \\
+Eliminating $r$ ($r=-\frac{3q}{2p}$, $r^2=-\frac p3$): $4p^3+27q^2=0$.
+& \mk{A}{1} & \\
+With $p=\frac{2a-h}a$, $q=-\frac ka$: $\boxed{27ak^2=4(h-2a)^3}$.
+& \mk{A}{1} & \\
+At $(2a,0)$ the root is triple ($t^3=0$): only one normal, so this point is excluded; the locus is the curve with $h>2a$.
+& \mk{E}{1} & \\
+Sketch: semicubical parabola, cusp at $(2a,0)$, symmetric about the $x$-axis, opening to the right.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 cusp at $(2a,0)$; B1 symmetry; B1 shape ($|y|\propto(x-2a)^{3/2}$). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The locus is the evolute of the parabola; candidates need not say so. Inside it (to the right) three normals pass through each point,
+outside it one.
+\item Not excluding $(2a,0)$ loses the E mark only.
+\end{examnotes}
+\verified{the normal equation and the discriminant identity (sympy); exactly one real root for $3000$ random points with $h\le2a$;
+exactly two distinct roots at sample points of the locus and one at the cusp (\texttt{verify\_2001\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Orthocentre, centroid and circumcentre}
+\provenance{self}{Written for this project.}
+\qsummary{The plane $\frac xa+\frac yb+\frac zc=1$ meets the axes at $A,B,C$; $M=(\frac a2,\frac b2,\frac c2)$. Show $OM$ meets the plane at the
+centroid $(\frac a3,\frac b3,\frac c3)$ of $ABC$; show the perpendiculars from $O$ and from $M$ meet the plane at the orthocentre and the
+circumcentre; deduce that the centroid lies on the segment joining them and divides it in the ratio $2:1$.}
+
+\begin{marktable}
+\mpart{The centroid}
+Points of $OM$: $\mu(\frac a2,\frac b2,\frac c2)$; on the plane when $\frac32\mu=1$, $\mu=\frac23$: the point $(\frac a3,\frac b3,\frac c3)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+This is $\frac13(A+B+C)$, the centroid $G$.
+& \mk{B}{1} & \\
+\mpart{The orthocentre}
+Normal to the plane $\vect n=(\frac1a,\frac1b,\frac1c)$; note $\vect n\cdot\vect a=\vect n\cdot\vect b=\vect n\cdot\vect c=1$.
+& \mk{B}{1} & \\
+Foot from $O$: $\vect h=\lambda\vect n$ with $\lambda|\vect n|^2=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(\vect h-\vect a)\cdot(\vect c-\vect b)=\lambda(\vect n\cdot\vect c-\vect n\cdot\vect b)-\vect a\cdot\vect c+\vect a\cdot\vect b=0-0+0=0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & Uses $OA\perp OB$, $OA\perp OC$. \\
+Similarly $BH\perp CA$ and $CH\perp AB$: $H$ lies on all three altitudes, so it is the orthocentre.
+& \mk{E}{1} & Two altitudes suffice. \\
+\mpart{The circumcentre}
+$|\vect m|^2=\frac14(a^2+b^2+c^2)=|\vect m-\vect a|^2=|\vect m-\vect b|^2=|\vect m-\vect c|^2$: $M$ is equidistant from $O,A,B,C$.
+& \mk{M}{1}\mk{A}{1} & \\
+With $K$ the foot from $M$: $KA^2=MA^2-MK^2$ (Pythagoras), and likewise $KB^2$, $KC^2$; these are equal, so $K$ is the circumcentre.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+\mpart{The ratio}
+Orthogonal projection onto the plane maps $O\mapsto H$, $M\mapsto K$ and fixes $G$; it preserves ratios along lines.
+& \mk{M}{1}\mk{E}{1} & Or explicitly: $\vect k=\vect m-\mu\vect n$, then $\vect h+\frac23(\vect k-\vect h)=\frac23\vect m=\vect g$. \\
+$G$ is $\frac23$ of the way from $O$ to $M$, so $\vect g=\vect h+\frac23(\vect k-\vect h)$.
+& \mk{A}{1} & \\
+So $G$ lies on $HK$ with $HG:GK=2:1$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item This is a proof of the existence of the Euler line for any acute triangle (the triangle cut off by a plane meeting the positive axes
+is always acute).
+\item A coordinate computation is acceptable: $\vect h=\dfrac{\vect n}{|\vect n|^2}$ and, since $\vect n\cdot\vect m=\frac32$,
+$\vect k=\vect m-\dfrac{\vect n}{2|\vect n|^2}$; then $\vect h+\frac23(\vect k-\vect h)=\frac23\vect m$ directly. Full marks for a correct,
+complete computation.
+\end{examnotes}
+\verified{for symbolic $a,b,c$ (sympy): the centroid on $OM$; $H$ on the plane and the three perpendicularity conditions; $M$
+equidistant from $O,A,B,C$; $K$ equidistant from $A,B,C$; $G=H+\frac23(K-H)$ (\texttt{verify\_2001\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Orthogonal trajectories}
+\provenance{self}{Written for this project.}
+\qsummary{Sketch $\ln x-\frac12x^2$. Show $y'=\frac{2xy}{x^2-1}$ describes parabolas through $(\pm1,0)$ with vertices on the $y$-axis; find and
+sketch the curve through $(1,1)$ that cuts every one of them at right angles.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=5cm,axis lines=middle,xmin=-0.2,xmax=3,ymin=-3.5,ymax=0.6,
+  xtick={1},ytick={-0.5},yticklabels={$-\frac12$},xlabel={$x$},title={\small $\ln x-\frac12x^2$}]
+\addplot[blue,thick,domain=0.03:2.9,samples=150]{ln(x)-x^2/2};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=5.6cm,axis lines=middle,xmin=-2.3,xmax=2.6,ymin=-1.7,ymax=1.7,
+  xtick={-1,1},ytick={-1,1},xlabel={$x$},ylabel={$y$},axis equal image]
+\foreach \C in {-1,-0.5,0.5,1}{\addplot[gray,domain=-2.2:2.2,samples=60]{\C*(x^2-1)};}
+\addplot[red,thick,domain=0.22906:2.12255,samples=200]{sqrt(max(ln(x)-x^2/2+1.5,0))};
+\addplot[red,thick,domain=0.22906:2.12255,samples=200]{-sqrt(max(ln(x)-x^2/2+1.5,0))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{The sketch}
+Defined for $x>0$; $\to-\infty$ as $x\to0^+$ and as $x\to\infty$.
+& \mk{B}{1}\mk{B}{1} & \\
+Derivative $\frac1x-x=0$ at $x=1$: maximum $-\frac12$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The family}
+Separate: $\dfrac{\dd y}y=\dfrac{2x\,\dd x}{x^2-1}$, so $\ln|y|=\ln|x^2-1|+\text{const}$, i.e.\ $y=C(x^2-1)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Each is a parabola through $(\pm1,0)$, with $y'=2Cx=0$ at $x=0$: vertex $(0,-C)$ on the $y$-axis.
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{The orthogonal curve}
+Perpendicular gradients: the trajectory has $\dfrac{\dd y}{\dd x}=-\dfrac{x^2-1}{2xy}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$2y\,\dd y=\Bigl(\dfrac1x-x\Bigr)\dd x\Rightarrow y^2=\ln x-\tfrac12x^2+C'$ ($x>0$ as the curve passes through $(1,1)$).
+& \mk{M}{1}\mk{A}{1} & \\
+$(1,1)$: $1=-\frac12+C'$, so $\boxed{y^2=\ln x-\tfrac12x^2+\tfrac32}$.
+& \mk{A}{1} & \\
+$y^2$ is the sketched function raised by $\frac32$: at most $1$ (at $x=1$), zero at $x\approx0.23$ and $x\approx2.12$.
+& \mk{M}{1}\mk{A}{1} & Uses the first sketch, as the question intends. \\
+So the curve is a closed oval, symmetric about the $x$-axis, through $(1,\pm1)$, crossing the $x$-axis vertically at those two points.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1}\mk{E}{1} & B1 closed; B1 symmetric; B1 extreme points $(1,\pm1)$; E1 vertical tangents where $y=0$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using $\ln|x|$ gives the mirror-image oval in $x<0$ as another solution of the differential equation; it does not pass through $(1,1)$
+and is not required.
+\item The roots of $\ln x-\frac12x^2=-\frac32$ need not be found numerically; ``one root in $(0,1)$ and one in $(1,\infty)$'' suffices.
+\end{examnotes}
+\verified{the family satisfies the differential equation; the trajectory satisfies the orthogonal equation and passes through $(1,1)$;
+product of gradients $-1$; the two $x$-intercepts $0.2291$, $2.1226$ (\texttt{verify\_2001\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Loci and an inversion}
+\provenance{self}{Written for this project.}
+\qsummary{(i) Show $|z-(1+\ii)|^2=2$ $(*)$ and $|z-(1-\ii)|^2=2|z-1|^2$ are the same locus; sketch it. (ii) Show $\arg\frac{z-2}z=\frac\pi4$ $(**)$
+is part of it and mark which part. (iii) With $w=\frac2z$, find and sketch the locus of $w$ when $z$ satisfies $(*)$, marking the part from $(**)$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=4.2cm,height=4.2cm,axis lines=middle,xmin=-1,xmax=3.2,ymin=-1,ymax=3.2,
+  xtick={2},ytick={2},xlabel={$x$},ylabel={$y$},axis equal image,title={\small $z$-plane}]
+\addplot[gray,thick,domain=225:315,samples=30]({1+sqrt(2)*cos(x)},{1+sqrt(2)*sin(x)});
+\addplot[red,very thick,domain=-45:225,samples=90]({1+sqrt(2)*cos(x)},{1+sqrt(2)*sin(x)});
+\node[circle,draw,fill=white,inner sep=1.2pt] at (axis cs:0,0){};\node[circle,draw,fill=white,inner sep=1.2pt] at (axis cs:2,0){};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=4.2cm,height=4.2cm,axis lines=middle,xmin=-2,xmax=3,ymin=-3,ymax=2,
+  xtick={1},ytick={-1},xlabel={$u$},ylabel={$v$},axis equal image,title={\small $w$-plane}]
+\addplot[gray,thick,domain=1:3]{x-1};
+\addplot[red,very thick,domain=-2:1]{x-1};
+\node[circle,draw,fill=white,inner sep=1.2pt] at (axis cs:1,0){};
+\end{axis}
+\end{tikzpicture}
+\\[-2pt]{\scriptsize Red: the arc $(**)$ ($0$, $2$ excluded) and its image on the line $u-v=1$.}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+$z=x+\ii y$: $(*)$ is $(x-1)^2+(y-1)^2=2$, i.e.\ $x^2+y^2-2x-2y=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+The second: $(x-1)^2+(y+1)^2=2\bigl((x-1)^2+y^2\bigr)\iff x^2+y^2-2x-2y=0$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+The same equation, so the same locus.
+& \mk{E}{1} & \\
+Sketch: circle centre $1+\ii$, radius $\sqrt2$, through $0$, $2$ and $2\ii$.
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{(ii)}
+$\arg(z-2)-\arg z=\frac\pi4$: the segment from $0$ to $2$ subtends $\frac\pi4$ at $z$, so $z$ lies on an arc of a circle through $0$ and $2$.
+& \mk{M}{1}\mk{A}{1} & Or substitute $z=x+\ii y$: $\frac{z-2}z$ has argument $\frac\pi4$ iff real and imaginary parts equal and positive. \\
+Angle at the centre $\frac\pi2$, so centre $1+\ii$, radius $\sqrt2$: the same circle.
+& \mk{A}{1}\mk{E}{1} & \\
+Only the arc with $\operatorname{Im}z>0$ (excluding $0$ and $2$); on the other arc the argument is $-\frac{3\pi}4$.
+& \mk{A}{1}\mk{B}{1} & Check: $z=2+2\ii$ gives $\frac{2\ii}{2+2\ii}=\frac{1+\ii}2$, argument $\frac\pi4$. \\
+\mpart{(iii)}
+$z=\frac2w$; $(*)$ is $z\bar z=(1-\ii)z+(1+\ii)\bar z$. Substituting: $\frac4{w\bar w}=\frac{2(1-\ii)}w+\frac{2(1+\ii)}{\bar w}$, i.e.\
+$2=(1-\ii)\bar w+(1+\ii)w$.
+& \mk{M}{1}\mk{A}{1} & \\
+With $w=u+\ii v$: $2u-2v=2$, the line $\boxed{u-v=1}$ (the point $z=0$ has no image).
+& \mk{A}{1}\mk{E}{1} & E1: a circle through the origin maps to a line. \\
+$w=\frac{2\bar z}{|z|^2}$, so $\operatorname{Im}w<0\iff\operatorname{Im}z>0$: $(**)$ maps to the half-line $u-v=1$, $v<0$ (end $w=1$ excluded).
+& \mk{A}{1}\mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (ii) a candidate who gives the whole circle loses the last two marks of (ii).
+\end{examnotes}
+\verified{both equations reduce to $x^2+y^2-2x-2y=0$ (sympy); on $400$ points of the circle the argument is $\frac\pi4$ exactly when
+$\operatorname{Im}z>0$; the images satisfy $u-v=1$ and the $(**)$ part has $v<0$ (\texttt{verify\_2001\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A plank slipping over two beams}
+\provenance{self}{Written for this project.}
+\qsummary{Fixed horizontal beams $B_1$, $B_2$, with $B_1$ a height $d\sin\alpha$ above and horizontal distance $d\cos\alpha$ from $B_2$. A long
+heavy plank rests across them with its centre of gravity at $B_1$; friction coefficients $\mu_1<\mu_2$ with $\mu_1+\mu_2=2\tan\alpha$, and
+the resistances equal their limiting values. Show the plank comes to rest with its centre of gravity over $B_2$ after time
+$\pi\sqrt{d/(g(\mu_2-\mu_1)\cos\alpha)}$.}
+
+\begin{marktable}
+\mpart{Forces}
+Let $s$ be the distance of $G$ from $B_1$ down the plank (inclined at $\alpha$, length between beams $d$), mass $m$.
+& \mk{B}{1} & \\
+Perpendicular to the plank: $R_1+R_2=mg\cos\alpha$.
+& \mk{M}{1}\mk{A}{1} & \\
+Moments about $G$: $R_1s=R_2(d-s)$, so $R_1=mg\cos\alpha\dfrac{d-s}d$, $R_2=mg\cos\alpha\dfrac sd$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & No rotation: plank stays on both beams. \\
+\mpart{Motion}
+Down the plank: $m\ddot s=mg\sin\alpha-\mu_1R_1-\mu_2R_2$.
+& \mk{M}{1}\mk{A}{1} & Friction opposes the motion, i.e.\ acts up the plank while $\dot s>0$. \\
+$\ddot s=g\cos\alpha\Bigl(\tan\alpha-\mu_1-(\mu_2-\mu_1)\dfrac sd\Bigr)$, and $\tan\alpha-\mu_1=\frac12(\mu_2-\mu_1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\ddot s=-\omega^2\bigl(s-\tfrac d2\bigr)$, \ $\omega^2=\dfrac{g(\mu_2-\mu_1)\cos\alpha}d>0$: SHM about $s=\frac d2$.
+& \mk{A}{1}\mk{E}{1}\mk{A}{1} & \\
+From rest at $s=0$: $s=\frac d2(1-\cos\omega t)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dot s=\frac12d\omega\sin\omega t>0$ for $0<t<\frac\pi\omega$, so friction keeps its direction and the equation stays valid.
+& \mk{E}{1} & \\
+At $t=\frac\pi\omega$: $s=d$, $\dot s=0$: $G$ is over $B_2$, at rest, after $\pi\sqrt{\dfrac d{g(\mu_2-\mu_1)\cos\alpha}}$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{Consistency}
+It starts to slip: at $s=0$ all the weight is on $B_1$ and $\mu_1<\frac12(\mu_1+\mu_2)=\tan\alpha$.
+& \mk{E}{1} & \\
+It stays at rest at $s=d$: all the weight is on $B_2$ and $\mu_2>\tan\alpha$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Long'' plank: both ends extend beyond the beams throughout, so the plank is always supported by both.
+\item The two consistency checks are what ``comes to rest'' needs; they are often omitted. Without them the maximum is 18.
+\end{examnotes}
+\verified{the equation of motion (sympy); numerical integration for three parameter sets confirms the plank stops with $s=d$ at exactly
+$\pi/\omega$ (\texttt{verify\_2001\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Relative velocity of three ships}
+\provenance{self}{Written for this project.}
+\qsummary{Ships $A,B,C$ have velocities $\vect v_1,\vect v_2,\vect u$; the velocities of $A$ and $B$ relative to $C$ are equal in magnitude and
+perpendicular. Write down the conditions and show $|\vect u-\frac12(\vect v_1+\vect v_2)|^2=|\frac12(\vect v_1-\vect v_2)|^2$ and
+$(\vect u-\frac12(\vect v_1+\vect v_2))\cdot(\vect v_1-\vect v_2)=0$; explain why there are two possible $\vect u$ when $\vect v_1\neq\vect v_2$;
+show that if $\vect v_1,\vect v_2$ are perpendicular and equal in magnitude then $\vect u=\vect v_1+\vect v_2$ (for $\vect u\neq\vect 0$).}
+
+\begin{marktable}
+\mpart{The conditions}
+Relative velocities $\vect v_1-\vect u$, $\vect v_2-\vect u$; conditions $|\vect v_1-\vect u|=|\vect v_2-\vect u|$ and
+$(\vect v_1-\vect u)\cdot(\vect v_2-\vect u)=0$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & \\
+\mpart{The identities}
+Write $\vect m=\frac12(\vect v_1+\vect v_2)$, $\vect h=\frac12(\vect v_1-\vect v_2)$, so $\vect v_1=\vect m+\vect h$, $\vect v_2=\vect m-\vect h$.
+& \mk{M}{1} & \\
+$(\vect v_1-\vect u)\cdot(\vect v_2-\vect u)=(\vect m-\vect u)^2-\vect h^2$, so the second condition gives $|\vect u-\vect m|^2=|\vect h|^2$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+$|\vect v_1-\vect u|^2-|\vect v_2-\vect u|^2=4\vect h\cdot(\vect m-\vect u)$, so the first gives $(\vect u-\vect m)\cdot(\vect v_1-\vect v_2)=0$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{Two solutions}
+The first says $\vect u$ lies on the circle centre $\vect m$, radius $|\vect h|>0$ (as $\vect v_1\neq\vect v_2$).
+& \mk{E}{1}\mk{B}{1} & \\
+The second says $\vect u$ lies on the line through $\vect m$ perpendicular to $\vect v_1-\vect v_2$.
+& \mk{E}{1} & \\
+The ships move in a plane, so this line, through the centre, meets the circle in exactly two points: two possible velocities.
+& \mk{E}{1}\mk{E}{1} & E1 two-dimensional; E1 the steps are reversible (the identities are equivalent to the conditions). \\
+\mpart{The special case}
+$|\vect v_1|=|\vect v_2|$ and $\vect v_1\perp\vect v_2$ give $\vect m\cdot\vect h=\frac14(|\vect v_1|^2-|\vect v_2|^2)=0$ and
+$|\vect m|=|\vect h|$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\vect m$ itself is perpendicular to $\vect v_1-\vect v_2$ and has length $|\vect h|$: the two solutions are $\vect u=\vect m\pm\vect m$.
+& \mk{A}{1}\mk{A}{1} & \\
+$\vect u=\vect 0$ or $\vect u=2\vect m=\vect v_1+\vect v_2$; since $\vect u\neq\vect0$, $\vect u=\vect v_1+\vect v_2$.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Coordinates ($\vect v_1=V\vect i$, $\vect v_2=V\vect j$) are acceptable for the last part if the choice is justified as general (rotate axes).
+\item Explicitly, $\vect u=\vect m\pm J\vect h$ where $J$ is rotation by a right angle.
+\end{examnotes}
+\verified{both identities hold for symbolic vectors (sympy); the two solutions satisfy the conditions for $500$ random pairs; the special case
+gives $\vect u\in\{\vect0,\vect v_1+\vect v_2\}$ (\texttt{verify\_2001\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A cylinder with a particle and a hanging weight}
+\provenance{self}{Written for this project.}
+\qsummary{A cylinder (radius $a$, moment of inertia $I$) turns freely on a horizontal axis; a string wound on it carries a hanging mass $m$, and
+a particle of mass $M$ is fixed on its surface, initially vertically below the axis. Released from rest, find the angular velocity after
+turning through $\theta$; show it never stops if $m/M>\sin\alpha$, where $\alpha=\tan\frac12\alpha$, $0<\alpha<\pi$.}
+
+\begin{marktable}
+\mpart{Energy}
+KE: $\frac12I\omega^2+\frac12m(a\omega)^2+\frac12M(a\omega)^2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Both masses move with speed $a\omega$. \\
+PE: $m$ falls $a\theta$; $M$ rises $a(1-\cos\theta)$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\omega^2=\dfrac{2ga\bigl(m\theta-M(1-\cos\theta)\bigr)}{I+(m+M)a^2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{Never stopping}
+It keeps turning iff $\omega^2>0$ for all $\theta>0$, i.e.\ $\dfrac mM>h(\theta)=\dfrac{1-\cos\theta}\theta$ for all $\theta>0$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: if $\omega=0$ at some $\theta$ it stops (momentarily at least). \\
+$h'(\theta)=0\iff\theta\sin\theta=1-\cos\theta\iff2\theta\sin\frac\theta2\cos\frac\theta2=2\sin^2\frac\theta2\iff\theta=\tan\frac\theta2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & ($\sin\frac\theta2\neq0$ for $0<\theta<2\pi$.) \\
+At $\theta=\alpha$: $1-\cos\alpha=\alpha\sin\alpha$, so $h(\alpha)=\sin\alpha$.
+& \mk{A}{1} & \\
+$\tan\frac\theta2-\theta$ decreases then increases on $(0,\pi)$ (derivative $\frac12\sec^2\frac\theta2-1$), so $\alpha$ is its only zero there; $h(0^+)=0$,
+$h(\pi)=\frac2\pi$, so $\max_{(0,\pi]}h=h(\alpha)$.
+& \mk{M}{1}\mk{E}{1} & \\
+For $\theta>\pi$: $h(\theta)\le\frac2\theta<\frac2\pi=h(\pi)\le h(\alpha)$. So $h(\theta)\le\sin\alpha$ for all $\theta>0$.
+& \mk{M}{1}\mk{A}{1} & M1 bounding $h$ by $\frac2\theta$. \\
+Hence $\frac mM>\sin\alpha\ge h(\theta)$ gives $\omega^2>0$ always: the cylinder never stops.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Numerically $\alpha\approx2.331$ and $\sin\alpha\approx0.725$.
+\item The global-maximum argument is required for full marks; a candidate who finds the stationary point and asserts it is the maximum
+loses the M1 E1 A1 for that step.
+\item Equations of motion (torques) instead of energy give $(I+(m+M)a^2)\ddot\theta=mga-Mga\sin\theta$, which integrates to the same
+$\omega^2$.
+\end{examnotes}
+\verified{$\alpha=2.33112$; $h(\alpha)=\sin\alpha$; the maximum of $h$ on $(0,200]$; the torque equation from the energy equation (sympy);
+numerical integration: with $m/M=1.01\sin\alpha$ it keeps turning, with $0.99\sin\alpha$ it stops, and $\omega^2$ matches the formula
+(\texttt{verify\_2001\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Drawing balls from a bag}
+\provenance{self}{Written for this project.}
+\qsummary{A bag has $b$ black and $w$ white balls; balls are drawn at random and whites are set aside. (i) If blacks are also set aside, find
+the expected number of blacks drawn when the last white is removed. (ii) If blacks are returned, prove the expected number of black draws
+before the first white is $b/w$, and hence write as a sum the expected number before the last white.}
+
+\begin{marktable}
+\mpart{(i)}
+Let $I_j=1$ if black ball $j$ is drawn before the last white. Expected number $=\sum_j\E I_j$.
+& \mk{M}{1} & Linearity of expectation (no independence needed). \\
+All orders of the $b+w$ balls are equally likely, so ball $j$ is equally likely to be in each of the $w+1$ gaps between the whites.
+& \mk{E}{1}\mk{E}{1} & \\
+It is drawn after the last white only if in the last gap: $\Prob(I_j=1)=\dfrac w{w+1}$.
+& \mk{A}{1} & \\
+Expected number $=\boxed{\dfrac{bw}{w+1}}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Check: $b=w=1$ gives $\frac12$ (the black is first with probability $\frac12$).
+& \mk{B}{1} & Any sensible check or special case. \\
+\mpart{(ii) First white}
+Until the first white, the bag always holds $b$ black and $w$ white: each draw is white with probability $\frac w{b+w}$, independently.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(N=r)=\Bigl(\dfrac b{b+w}\Bigr)^r\dfrac w{b+w}$; $\E N=\dfrac{b/(b+w)}{w/(b+w)}=\dfrac bw$.
+& \mk{A}{1}\mk{M}{1}\mk{A}{1} & AG. Or $E=\frac b{b+w}(1+E)$. \\
+\mpart{(ii) Last white}
+After $j$ whites have gone, the bag holds $b$ black and $w-j$ white, so by the first result the expected number of black draws before
+the next white is $\dfrac b{w-j}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: the process ``restarts'' after each white. \\
+Sum over the $w$ stages: $\displaystyle\sum_{j=0}^{w-1}\frac b{w-j}=\boxed{b\sum_{r=1}^w\frac1r}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Check: $w=1$ gives $b$, agreeing with $\frac bw$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (i) can also be done by summing over the position of the last white; full credit for a correct sum evaluated to $\frac{bw}{w+1}$.
+\item In (ii) the sum is the requested answer; no closed form is expected ($b\ln w$ for large $w$).
+\end{examnotes}
+\verified{(i) by exact enumeration of all arrangements for $b,w\le6$; (ii) both expectations by simulation for $b=5$, $w=3$
+(\texttt{verify\_2001\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Races between coin sequences}
+\provenance{self}{Written for this project.}
+\qsummary{A fair coin is tossed until one player's sequence appears; $A$: TTH, $B$: THH, $C$: HHT, $D$: HTT. (i) $A$ v.\ $B$: with
+$p_{XY}$ the probability $A$ wins given the first two tosses $XY$, explain $p_{TT}=1$ and $p_{HT}=\frac12p_{TH}+\frac12p_{TT}$; show
+$p_{HH}=p_{HT}=\frac23$, $p_{TH}=\frac13$; deduce $\Prob(A\text{ wins})=\frac23$. (ii) Find $\Prob(B\text{ beats }C)$. (iii) Show $C$ is more
+likely to beat $D$, and $D$ more likely to beat $A$.}
+
+\begin{marktable}
+\mpart{(i)}
+After TT, the first H completes TTH; until then only T's are added, so THH cannot appear first: $p_{TT}=1$.
+& \mk{E}{1}\mk{E}{1} & \\
+After HT: next H gives last two TH; next T gives TT; neither completes a sequence. So $p_{HT}=\frac12p_{TH}+\frac12p_{TT}$.
+& \mk{M}{1}\mk{E}{1} & \\
+Similarly $p_{TH}=\frac12\cdot0+\frac12p_{HT}$ (THH wins for $B$) and $p_{HH}=\frac12p_{HH}+\frac12p_{HT}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$p_{HT}=\frac14p_{HT}+\frac12$: $p_{HT}=\frac23$, $p_{TH}=\frac13$, $p_{HH}=p_{HT}=\frac23$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+$\Prob(A)=\frac14\bigl(\frac23+\frac23+\frac13+1\bigr)=\frac23$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(ii)}
+$C$ (HHT) wins only if the first two tosses are HH: then the first T completes HHT.
+& \mk{M}{1}\mk{E}{1} & \\
+Otherwise a T comes before the first HH, so the first HH is preceded by T and THH appears first.
+& \mk{E}{1} & \\
+$\Prob(B\text{ wins})=1-\frac14=\boxed{\frac34}$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+$C$ v.\ $D$: leading T's are irrelevant; from H, $q_H=\frac12\cdot1+\frac12q_{HT}$ (HH wins for $C$) and $q_{HT}=\frac12q_H+\frac12\cdot0$;
+so $\Prob(C)=q_H=\frac23>\frac12$.
+& \mk{M}{1}\mk{A}{1} & \\
+$D$ v.\ $A$: $A$ (TTH) wins only if the game opens TT (any earlier H makes the first TT complete HTT); $\Prob(D)=\frac34>\frac12$.
+& \mk{E}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The four results form a non-transitive cycle: $A$ beats $B$, $B$ beats $C$, $C$ beats $D$, $D$ beats $A$ (Penney's game).
+\item Any correct method for (ii) and (iii) (state equations, or Conway's leading numbers) earns full marks.
+\end{examnotes}
+\verified{all four games solved exactly as Markov chains (sympy rational arithmetic), including every conditional probability in (i); each
+game also simulated $40000$ times (\texttt{verify\_2001\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Sample variance of two uniform values}
+\provenance{self}{Written for this project.}
+\qsummary{$X\sim\mathrm U[0,a]$: show $\Var X=\frac{a^2}{12}$. For independent $X_1,X_2$ with sample variance $V$, show $V=\frac14(X_1-X_2)^2$ and that
+$2V$ is unbiased for $\Var X$. Find $\Prob(V<\frac{a^2}{12})$ exactly and to 1 s.f.}
+
+\begin{marktable}
+\mpart{Variance}
+$\E X=\frac a2$, $\E X^2=\frac1a\int_0^ax^2\dd x=\frac{a^2}3$, $\Var X=\frac{a^2}3-\frac{a^2}4=\frac{a^2}{12}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{$V$ and unbiasedness}
+$V=\frac12\bigl((X_1-\bar X)^2+(X_2-\bar X)^2\bigr)$, with $X_1-\bar X=\frac12(X_1-X_2)=-(X_2-\bar X)$.
+& \mk{M}{1}\mk{A}{1} & Divisor $n=2$, as the given form requires. \\
+So $V=\frac14(X_1-X_2)^2$.
+& \mk{A}{1} & AG. \\
+$\E(2V)=\frac12\E(X_1-X_2)^2=\frac12\bigl(\E X_1^2-2\E X_1\E X_2+\E X_2^2\bigr)$
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: independence used for $\E(X_1X_2)$. \\
+$=\frac12\cdot2\Var X=\frac{a^2}{12}$: $2V$ is unbiased.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{The probability}
+$V<\frac{a^2}{12}\iff|X_1-X_2|<\frac a{\sqrt3}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(X_1,X_2)$ is uniform on the square $[0,a]^2$; the complement is two triangles with legs $a\bigl(1-\frac1{\sqrt3}\bigr)$, total area
+$a^2\bigl(1-\frac1{\sqrt3}\bigr)^2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Diagram helps. \\
+$\Prob=1-\bigl(1-\frac1{\sqrt3}\bigr)^2=\boxed{\dfrac2{\sqrt3}-\dfrac13}$.
+& \mk{A}{1}\mk{A}{1} & \\
+$\approx1.155-0.333=0.821\approx\boxed{0.8}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Some candidates define the sample variance with divisor $n-1$, giving $\frac12(X_1-X_2)^2$; the question's formula fixes the divisor
+$n$. Do not penalise a remark that $2V$ is the $(n-1)$ version.
+\item $\Prob(V<\Var X)\approx0.8$ illustrates that the estimator $2V$ is skewed: it is usually below its mean.
+\end{examnotes}
+\verified{$\Var X$, $V$ and $\E(2V)$ symbolically (sympy); the exact probability; a simulation of $10^6$ pairs
+(\texttt{verify\_2001\_S3.py}, Q14).}
+
+\end{document}
