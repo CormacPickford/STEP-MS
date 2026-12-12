@@ -98,6 +98,10 @@ summary table of key answers, any transcription errata, and a contents list.
   With no browser either (as for 1990), a web-reading tool pointed at the `.tex` URL will not return the whole
   file, but gives each question's mathematics verbatim if asked for every expression verbatim, in short fragments,
   and verbatim sentences if asked for them one at a time. Cross-check anything that looks wrong this way.
+  (1991: the most reliable request was "quote only the formulas (the content between $ signs or in displayed
+  equations), verbatim as LaTeX, one per bullet" for two or three questions at a time; long displays come back
+  if asked for in consecutive fragments of at most 80 characters.) Diagrams are not in the `.tex` files: when a
+  question depends on one, infer the geometry from the given answers and say so in the errata.
 - **2019 onwards:** not in that database (checked Dec 2026). Use the OCR / Cambridge Assessment STEP
   pages, which also publish official mark schemes and examiner reports for recent years.
 - **Expert solutions:** S. Siklos, *Advanced Problems in Mathematics: Preparing for University*
