@@ -21,12 +21,17 @@ Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbque
 (\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
 
 \textbf{Provenance.} No official mark scheme for 2000 has been published, and no Freedom of Information release of
-one was found. Question~6 is solved as Problem~48 (``Solving a quartic'', 2000 Paper~III) of S.~Siklos,
-\emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY); our scheme was written independently and
-its answers agree with that solution. No other 2000 Paper~III question is in the book. Every scheme in this document is
-\textbf{self-generated}: the solutions were worked from first principles and every final answer and key intermediate
-result was checked by computer algebra, exact arithmetic, simulation or numerical integration
-(\texttt{2000/verify/verify\_2000\_S3.py}, 78 checks, all pass). Each question carries its own provenance label.
+one was found. UCLES/OCR did issue \emph{Hints and Answers} for the 2000 papers, written by S.~Siklos (dated 8~February 2001):
+final answers and brief hints, but \textbf{no mark allocations}. A scanned copy is in the STEP Support Programme's public folder
+of past papers (\url{https://drive.google.com/file/d/1yfBCHjJNebDkBiNNNc2_v_Jg7y-yWFLi/view}, file \texttt{2000.docx}, from
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). These schemes were first written independently;
+the booklet was found later, read from the page images, and every answer compared with it. \textbf{Every answer agrees}, but one
+remark in the booklet is wrong: for Q7 it says the limit of the product is $\ee$, whereas it is $2.3842\ldots$ (the scheme keeps
+the correct value; see the Q7 notes). Q6 is labelled \textbf{adapted} (the booklet adds an alternative argument and a quick route
+to the factorisation); the other thirteen are \textbf{self-generated}, with the agreement noted. Q6 is also Problem~48 of S.~Siklos,
+\emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY), whose answers agree. Every final answer and key
+intermediate result, including each point taken from the booklet, was checked by computer algebra, exact arithmetic, simulation or
+numerical integration (\texttt{2000/verify/verify\_2000\_S3.py}, 83 checks, all pass). Each question carries its own provenance label.
 
 \textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
 mark schemes; they are the author's judgement, not Cambridge Assessment's.
@@ -81,7 +86,7 @@ stages. Where the question gives an answer (AG), the final A or E mark needs a c
 
 %% =====================================================================
 \question{1}{Two hyperbolas and a square}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Sketch $xy=1$ and $x^2-y^2=2$, which meet at $P(a,b)$ and $Q$; give $Q$. With $M$ the meet of the tangent to the
 first curve at $P$ and the tangent to the second at $Q$, and $N$ the meet of the tangent to the second at $P$ and the
 tangent to the first at $Q$, show $M=(-b,a)$, find $N$, and show $PMQN$ is a square.}
@@ -145,7 +150,7 @@ equal sides and diagonals, and the $90^\circ$ rotation property (\texttt{verify\
 
 %% =====================================================================
 \question{2}{An integral by substitution}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Use $x=2-\cos\theta$ to evaluate $\int_{3/2}^2\sqrt{(x-1)/(3-x)}\,\dd x$. Show that for $a<b$,
 $\int_p^q\sqrt{(x-a)/(b-x)}\,\dd x=\frac{(b-a)(\pi+3\sqrt3-6)}{12}$ with $p=\frac{3a+b}4$, $q=\frac{a+b}2$.}
 
@@ -185,7 +190,7 @@ $=\dfrac{b-a}2\cdot\dfrac{\pi+3\sqrt3-6}6=\dfrac{(b-a)(\pi+3\sqrt3-6)}{12}$; con
 
 %% =====================================================================
 \question{3}{Equilateral triangles on a triangle}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{With $\alpha=\ee^{\ii\pi/3}$, prove $1+\alpha^2=\alpha$. Triangle $ABC$ has vertices $p$, $q\alpha^2$, $-r\alpha$
 ($p,q,r>0$). Equilateral triangles $ABL$, $BCM$, $CAN$ (each lettered clockwise) are erected on the sides. Show
 $N=(1-\alpha)p-\alpha^2r$, find $L$ and $M$, and show $LC$, $MA$, $NB$ all pass through $O$ and have common length $p+q+r$.}
@@ -243,7 +248,7 @@ with $O$ and the common length for 50 random triangles (\texttt{verify\_2000\_S3
 
 %% =====================================================================
 \question{4}{Lines meeting a rational curve}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which, like the question, passes over the exceptional values $a=\pm1$ (see the notes).}
 \qsummary{For $\f(x)=\frac{x(x-2)(x-a)}{x^2-1}$, prove algebraically that $y=x+c$ meets $y=\f(x)$ whenever $|a|\ge1$, but
 that for $|a|<1$ some values of $c$ give no intersection. Find the oblique asymptote and sketch the curve for
 (i) $a<-1$ and (ii) $-1<a<-\frac12$.}
@@ -321,7 +326,7 @@ $a=-\frac34,0,\frac12$; the four lines missing the curve at $a=\pm1$; sign patte
 
 %% =====================================================================
 \question{5}{Images under a $2\times2$ matrix}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{With $\Delta(\vect a,\vect b)=a_1b_2-a_2b_1$, and $\vect a,\vect b,\vect c$ (and $\vect p,\vect q,\vect r$) pairwise
 non-parallel: (i) show some $2\times2$ matrix $\vect M$ maps $A,B$ to $P,Q$; (ii) prove
 $\Delta(\vect a,\vect b)\vect c+\Delta(\vect c,\vect a)\vect b+\Delta(\vect b,\vect c)\vect a=\vect0$, and that $P,Q,R$ are
@@ -362,7 +367,7 @@ construction of $\vect M$ and both directions of the criterion for 200 random co
 
 %% =====================================================================
 \question{6}{Factorising a quartic}
-\provenance{self}{Written for this project. Siklos, Problem~48 (``Solving a quartic, 2000 Paper~III''), solves this question;
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2000 \emph{Hints and Answers} (S.~Siklos), which reaches the same answers. Taken from it: a second argument for the non-negative root and a quick check of the final factorisation (note below). The booklet gives no marks; the allocation is ours. Siklos, Problem~48 (``Solving a quartic, 2000 Paper~III''), solves this question;
 our answers agree with it.}
 \qsummary{If $x^4+px^2+qx+r=(x^2-ax+b)(x^2+ax+c)$, express $p,q,r$ in terms of $a,b,c$; show $a^2$ is a root of
 $u^3+2pu^2+(p^2-4r)u-q^2=0$; explain why this cubic has a non-negative root and verify $u=9$ when $p=-1$, $q=-6$, $r=15$.
@@ -403,13 +408,15 @@ $=\bigl((y-2)^2-3(y-2)+3\bigr)\bigl((y-2)^2+3(y-2)+5\bigr)=(y^2-7y+13)(y^2-y+3)$
 (complex) roots of the quartic, with $a$ imaginary.
 \item ``Hence, or otherwise'': a correct factorisation found by comparing coefficients directly earns the last 4 marks only if
 the shift (or equivalent) is shown.
+\item \emph{Hints and Answers} alternative for the non-negative root: the product of the roots of the cubic is $q^2\ge0$; if all three are real, one or three of them are non-negative, and if two are complex conjugates their product is positive, so the real root is non-negative. Full credit for the M1 E1.
+\item \emph{Hints and Answers}: the final factorisation can be found quickly `otherwise' by trying $(y^2+ay+13)(y^2+by+3)$ and comparing coefficients ($a=-7$, $b=-1$). The question says `hence', so this route loses the M1 A1 for the shift $y=x+2$; the other marks for the factorisation are available.
 \end{examnotes}
 \verified{the expansion, the resolvent cubic identity, $g(9)=0$ and the other roots, both factorisations and the shift
 (\texttt{verify\_2000\_S3.py}, Q6).}
 
 %% =====================================================================
 \question{7}{$(1+\frac1n)^n$ and a product}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project. Every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos) except its closing remark that the limit is $\ee$, which is false: the limit is $2.3842\ldots$ (note below).}
 \qsummary{Using the series for $\ee$ and the binomial theorem, show $(1+\frac1n)^n<\ee$. For
 $\mathrm P(n)=\frac32\cdot\frac54\cdot\frac98\cdots\frac{2^n+1}{2^n}$, use the AM--GM inequality to show $\mathrm P(n)<\ee$; explain
 why $\mathrm P(n)$ has a limit $L$ and show $2<L\le\ee$.}
@@ -441,13 +448,14 @@ $\mathrm P(3)=\frac32\cdot\frac54\cdot\frac98=\frac{135}{64}>2$, and $\mathrm P$
 \begin{examnotes}
 \item In fact $L\approx2.3842$; the bound $L<\ee$ is true but the question asks only for $L\le\ee$.
 \item For $n=1$ the binomial argument reads $2<\ee$; no separate case is needed if the strict inequality is justified as above.
+\item \emph{Hints and Answers} ends ``(The limit is in fact $\ee$.)'' That is \textbf{wrong}: $\prod_{k\ge1}(1+2^{-k})=2.38423\ldots<\ee$ (checked in exact arithmetic). Do not credit a claim that $L=\ee$.
 \end{examnotes}
 \verified{$(1+\frac1n)^n<\ee$ for $n\le200$; the term-by-term bound in exact arithmetic; the AM--GM chain for $n\le59$ in exact
 rationals; $\mathrm P(1),\mathrm P(2),\mathrm P(3)$; monotonicity and the limit $2.38423\ldots$ (\texttt{verify\_2000\_S3.py}, Q7).}
 
 %% =====================================================================
 \question{8}{A nonlinear recurrence}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{With $a_0=a_1=1$ and $a_n=(1+a_{n-1}^2)/a_{n-2}$ ($n\ge2$), prove by induction that $a_n=3a_{n-1}-a_{n-2}$, and
 hence that $a_n=(\alpha^{2n-1}+\alpha^{-(2n-1)})/\sqrt5$ for $n\ge1$, where $\alpha=\frac{1+\sqrt5}2$.}
 
@@ -488,7 +496,7 @@ form for $n\le39$; the auxiliary roots (\texttt{verify\_2000\_S3.py}, Q8).}
 
 %% =====================================================================
 \question{9}{An elastic collision of discs}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{A disc of mass $m$ moving with velocity $\vect u$ strikes a stationary disc of mass $\mu m$, which moves off along the
 unit vector $\vect n$; the collision is perfectly elastic. (i) Show the second disc's speed is $2\vect u\cdot\vect n/(1+\mu)$.
 (ii) If the discs then have equal kinetic energies, find the cosine of the angle between $\vect n$ and $\vect u$ and show
@@ -527,7 +535,7 @@ angle for 40 values of $\mu$; the inequality solved exactly (\texttt{verify\_200
 
 %% =====================================================================
 \question{10}{A beam resting on a sphere}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{A sphere (radius $a$, weight $W$) rests on the ground. A uniform beam (length $2a$, weight $3\sqrt3W$) is hinged to the
 ground at $X$, a distance $\sqrt3a$ from the sphere's point of contact with the ground, and rests on the sphere in the plane of
 its centre. If the sphere is about to slip at both contacts, find the friction coefficients $\mu_1$ (beam--sphere) and $\mu_2$
@@ -589,7 +597,7 @@ giving $F=G=\frac{\sqrt3}2W$, $R=\frac52W$, $\mu_1=\frac1{\sqrt3}$, $\mu_2=\frac
 
 %% =====================================================================
 \question{11}{A rod tipping over a beam}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{A uniform rod $ACB$ (length $9a$, mass $m$, $AC=3a$) rests horizontally on a fixed beam at $C$, at height $2a$, and
 is released. Find the least coefficient of friction $\mu$ for which $B$ hits the ground before the rod slips at $C$.}
 
@@ -638,7 +646,7 @@ of the rotation showing $F/R$ increases to exactly $\frac1{\sqrt2}$ at impact wi
 
 %% =====================================================================
 \question{12}{Sharing a lottery prize}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Each of $2N$ players gets one of $N$ numbers at random; one number wins. Given that you hold a winning ticket, write
 the exact probability of three or fewer winners and show it is about $\frac23$ for large $N$. Discuss the effect of players
 choosing their own numbers. Show the expected number of winners, given you win, is $3-N^{-1}$.}
@@ -679,7 +687,7 @@ the algebra $1+\frac{2N-1}N=3-\frac1N$; a non-uniform example (\texttt{verify\_2
 
 %% =====================================================================
 \question{13}{First and last dice to show a six}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{$n$ dice are rolled repeatedly; each shows a six with probability $p$ ($q=1-p$). Show the first six (among all
 dice) comes on roll $r$ with probability $q^{nr}(q^{-n}-1)$; find the pgf and $\E(R)$, and show $\E(R)=\frac{36}{11}$ when $n=2$,
 $p=\frac16$. Show the last die to show a six does so on roll $r$ with probability $(1-q^r)^n-(1-q^{r-1})^n$; for $n=2$ find
@@ -723,7 +731,7 @@ distribution of $S$ sums to 1; a simulation of $R$ and $S$ (\texttt{verify\_2000
 
 %% =====================================================================
 \question{14}{Uncorrelated but dependent}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{$X$ takes values $x_1\ne x_2$ and $Y$ takes $y_1\ne y_2$, with $\Prob(x_1,y_1)=a$, $\Prob(x_1,y_2)=q-a$,
 $\Prob(x_2,y_1)=p-a$. Show that $\E(XY)=\E(X)\E(Y)$ implies $(a-pq)(x_1-x_2)(y_1-y_2)=0$, and hence that two-valued variables
 with $\E(XY)=\E(X)\E(Y)$ are independent. Give a joint distribution for $A$, $B$, each uniform on $\{-1,0,1\}$, with

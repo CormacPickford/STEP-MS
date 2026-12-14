@@ -399,6 +399,25 @@ check("Q14 example: marginals all 1/3, E(AB) = 0 = E(A)E(B), but P(0,0) = 1/3 !=
       all(v == Fr(1, 3) for v in mA.values()) and all(v == Fr(1, 3) for v in mB.values())
       and EAB == 0 and tab[(0, 0)] != mA[0] * mB[0])
 
+# ---------------------------------------------------------------- cross-checks: 2000 Hints and Answers (S. Siklos)
+hy, ha, hb = sp.symbols("hy ha hb")
+sol_ab = sp.solve(sp.Poly(sp.expand((hy**2 + ha * hy + 13) * (hy**2 + hb * hy + 3) - (hy**4 - 8 * hy**3 + 23 * hy**2 - 34 * hy + 39)), hy).coeffs(), [ha, hb], dict=True)
+check("H&A Q6 trying (y^2+ay+13)(y^2+by+3) gives a = -7, b = -1 only", sol_ab == [{ha: -7, hb: -1}])
+uu = sp.symbols("uu")
+cub = uu**3 + 2 * (-1) * uu**2 + ((-1)**2 - 4 * 15) * uu - (-6)**2
+rts = sp.Poly(cub, uu).nroots()
+check("H&A Q6 product of the cubic's roots is q^2 = 36 >= 0; real roots 9 and two negatives",
+      abs(complex(sp.prod(rts)) - 36) < 1e-9 and sorted(round(float(sp.re(r)), 9) for r in rts)[-1] == 9)
+P_ = Fr(1)
+for k_ in range(1, 80):
+    P_ *= 1 + Fr(1, 2**k_)
+check("H&A Q7 remark 'the limit is e' is false: prod(1+2^-k) = 2.38423... (k <= 79), well below e",
+      abs(float(P_) - 2.384231029031371) < 1e-12 and math.e - float(P_) > 0.33)
+check("H&A Q11 mu_min = 2 tan(alpha) with tan(alpha) = 2a/sqrt(36a^2 - 4a^2) = 1/sqrt8, i.e. 1/sqrt2",
+      sp.simplify(2 * (2 / sp.sqrt(36 - 4)) - 1 / sp.sqrt(2)) == 0)
+qq = sp.Rational(5, 6)
+check("H&A Q13 E(S) = 2/(1-q) - 1/(1-q^2) = 96/11 at q = 5/6", 2 / (1 - qq) - 1 / (1 - qq**2) == sp.Rational(96, 11))
+
 print()
 if FAILS:
     print(f"{len(FAILS)} check(s) FAILED")
