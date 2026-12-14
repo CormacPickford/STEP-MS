@@ -144,20 +144,24 @@ rule or by induction. \\
 \mpart{The sextic}
 $\p'''(x)=120x^3+240x^2-120x-240=120(x+2)(x+1)(x-1)$; since $\p'''(a)=0$, $a\in\{-2,-1,1\}$.
 & \mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{E}{1} & E1: $a$ must be a root of $\p'''$. M1 differentiating three times; A1 cubic; A1 roots. \\
-$\p''(x)=30x^4+80x^3-60x^2-240x-80$: \ $\p''(-2)=0$, $\p''(1)=-270$, $\p''(-1)=50$.
-& \mk{M}{1}\mk{A}{1} & Testing candidates. \\
-So $a=-2$; check $\p'(-2)=-192+320+160-480+160+32=0$.
-& \mk{A}{1}\mk{B}{1} & B1 for checking $\p'(-2)=0$. \\
+$\p''(x)=30x^4+80x^3-60x^2-240x-80$: \ $\p''(1)=-270\ne0$ and $\p''(-1)=50\ne0$, so $a\ne\pm1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 testing the candidates in a further necessary condition; A1 each rejection with a
+correct value. Testing $\p'$ instead is equally good: $\p'(1)=-162$, $\p'(-1)=26$. \\
+$\p''(-2)=0$ \ (or, by the $\p'$ route, $\p'(-2)=-192+320+160-480+160+32=0$).
+& \mk{A}{1} & \\
+So $a=-2$: it is the only candidate left, and the question gives that a factor $(x-a)^4$ exists, so that factor is $(x+2)^4$.
+& \mk{A}{1}\mk{E}{1} & E1 for this logic: necessary conditions plus the given existence. No expansion is needed. \\
 $\p(-2)=64-128-80+320-160-64+k=k-48=0$, so $\boxed{k=48}$.
-& \mk{M}{1}\mk{A}{2} & \\
-Check: $(x+2)^4(x^2-4x+3)=(x+2)^4(x-1)(x-3)$ expands to the given sextic with $k=48$.
-& \mk{B}{2} & Comparing coefficients of $x^5$, $x^4$ gives the quadratic; constant $16\times3=48$. \\
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 using $\p(a)=0$ with the found $a$. \\
 \end{marktable}
 \qtotal
 \begin{examnotes}
 \item Alternative: write $\p=(x-a)^4(x^2+\beta x+\gamma)$ and compare coefficients: $\beta-4a=4$,
 $6a^2-4a\beta+\gamma=-5$, \dots\ leading to $a=-2$, $\beta=-4$, $\gamma=3$, $k=48$. Full marks for a complete solution;
 the first part's marks are still for the general results.
+\item Verifying by expansion, $(x+2)^4(x-1)(x-3)$ with $k=48$ (from comparing the $x^5$ and $x^4$ coefficients), earns
+no marks: existence of the factor is given, so the answer is complete without it. It is still good practice, as it catches
+slips such as taking $a=2$ after showing $\p'(-2)=0$.
 \item The ``corresponding result'' must include $\p'''(a)=0$; ``$\p'(a)=0$'' alone gets B0.
 \end{examnotes}
 \verified{the derivative results with a general $\q$; $\p'''$ factorisation; values of $\p''$, $\p'$; $k=48$; the
