@@ -324,6 +324,35 @@ acc = rng.poisson(2 - reg / NN)
 check("Q14 simulation: mean recorded accidents ~ 2 - (1/6)(4/3)(11/3) = 104/54", abs(acc.mean() - (2 - 4 / 3 * 11 / 3 / 6)) < 0.01)
 check("Q14 simulation: P(R2 | X = 2) ~ 0.373", abs((reg[acc == 2] == 2).mean() - float(post)) < 0.01)
 
+# ---------------------------------------------------------------- cross-checks: 2002 Hints and Answers (R. Norden)
+hw, hT, ht, hm, ha_ = sp.symbols("hw hT ht hm ha_")
+I1 = sp.Rational(1, 2) * (sp.cot(sp.pi / 6) - sp.cot(sp.pi / 4))
+check("H&A Q1 I1 = (sqrt3-1)/2 and I2 = -2(pi/12) + 2 I1 = sqrt3 - 1 - pi/6",
+      sp.simplify(I1 - (sp.sqrt(3) - 1) / 2) == 0 and sp.simplify(-2 * sp.pi / 12 + 2 * I1 - (sp.sqrt(3) - 1 - sp.pi / 6)) == 0)
+check("H&A Q2 2w^4 - 3w^3 - 4w^2 + 3w + 2 has roots 1, -1, 2, -1/2",
+      sp.expand(2 * (hw - 1) * (hw + 1) * (hw - 2) * (hw + sp.Rational(1, 2)) - (2 * hw**4 - 3 * hw**3 - 4 * hw**2 + 3 * hw + 2)) == 0)
+aa = sp.Rational(3, 10)
+kH = [1 / (2 * aa) + s_ * sp.sqrt(1 + 2 * aa - 3 * aa**2) / (2 * aa * (1 - aa)) for s_ in (1, -1)]
+kO = [(1 + s_ * sp.sqrt((1 + 3 * aa) / (1 - aa))) / (2 * aa) for s_ in (1, -1)]
+check("H&A Q5 k = 1/(2a) +- sqrt(1+2a-3a^2)/(2a(1-a)) equals (1 +- sqrt((1+3a)/(1-a)))/(2a) (a = 0.3)",
+      all(abs(float(x - y)) < 1e-14 for x, y in zip(kH, kO)))
+tt = (3 + sp.sqrt(13)) / 2
+check("H&A Q6 tan^2 theta = (3+sqrt13)/2 solves tan^2 + 3cos^2 = 4 and gives sin^2 phi = (3/4)cos^2 theta = (5 - sqrt13)/8",
+      sp.simplify(tt + 3 / (1 + tt) - 4) == 0 and sp.simplify(sp.Rational(3, 4) / (1 + tt) - (5 - sp.sqrt(13)) / 8) == 0)
+lam_ = sp.symbols("lam_")
+check("H&A Q7 (1/3 - l)(1 - l) - 2l/3 = 0 gives l = 1 +- sqrt(2/3)",
+      set(sp.solve((sp.Rational(1, 3) - lam_) * (1 - lam_) - sp.Rational(2, 3) * lam_, lam_)) == {1 + sp.sqrt(sp.Rational(2, 3)), 1 - sp.sqrt(sp.Rational(2, 3))})
+check("H&A Q10 discriminant of 2t^2 - tT + (42.375T - 14T^2) is 113T(T-3)",
+      sp.expand(hT**2 - 8 * (sp.Rational(339, 8) * hT - 14 * hT**2) - 113 * hT * (hT - 3)) == 0)
+mu_ = sp.symbols("mu_")
+check("H&A Q11 3mu^2 + 5mu - 2 = (3mu - 1)(mu + 2), so mu <= 1/3", sp.expand((3 * mu_ - 1) * (mu_ + 2) - (3 * mu_**2 + 5 * mu_ - 2)) == 0)
+check("H&A Q12 h = 500 Phi(-25/sqrt96) ~ 2.7 < 500 Phi(-2.5) ~ 3.1, far below 20",
+      500 * stats.norm.cdf(-25 / math.sqrt(96)) < 500 * stats.norm.cdf(-2.5) < 3.11)
+num = sp.Rational(8, 27) * sp.exp(-sp.Rational(4, 3))
+den = sp.Rational(25, 162) * sp.exp(-sp.Rational(5, 3)) + num + sp.Rational(5, 18) * sp.exp(-1)
+check("H&A Q14 (8/27)e^{-4/3} / (...) = 48/(48 + 45e^{1/3} + 25e^{-1/3})",
+      abs(float(num / den - 48 / (48 + 45 * sp.exp(sp.Rational(1, 3)) + 25 * sp.exp(-sp.Rational(1, 3))))) < 1e-15)
+
 print()
 print(f"{'ALL PASS' if not FAILS else 'FAILURES: ' + str(len(FAILS))}")
 sys.exit(1 if FAILS else 0)

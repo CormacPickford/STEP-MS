@@ -22,14 +22,18 @@ Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbque
 \end{tabular}}\\[2pt]
 (\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
 
-\textbf{Provenance.} No official mark scheme for 2002 has been published (the earliest Cambridge solutions
-material that is publicly available is for 2004), and no Freedom of Information release of one was found. Two of the
-fourteen questions are solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY):
-Q3 (Problem~28, ``Fermat numbers'') and Q11 (P59, ``Equilibrium of rod of non-uniform density''). Our schemes were written
-independently and their answers agree with those solutions; the book was used only as a cross-check. Every scheme in this
-document is therefore \textbf{self-generated}: the solutions were worked from first principles and every final answer and
-key intermediate result was checked by computer algebra, exact arithmetic, simulation or numerical integration
-(\texttt{2002/verify/verify\_2002\_S2.py}, 84 checks, all pass). Each question carries its own provenance label.
+\textbf{Provenance.} No official mark scheme for 2002 has been published, and no Freedom of Information release of
+one was found. UCLES/OCR did issue \emph{Hints and Answers} for the 2002 papers (Paper~II by R.~Norden, Paper~III by M.~Davies,
+both dated 27~October 2002): final answers and brief hints, but \textbf{no mark allocations}. A scanned copy is in the STEP Support
+Programme's public folder of past papers (\url{https://drive.google.com/file/d/12iJJtyba0iOocj2oxQqK4eCq8bptpxX7/view}, file
+\texttt{2002.docx}, from \url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). These schemes were first
+written independently; the booklet was found later, read from the page images, and every answer compared with it. \textbf{All fourteen agree}. The booklet's guidance on the Q8 sketch (no zero gradient at =0$, and no assumption that
+=b$ before continuity is imposed) changes how that sketch is marked, so it has been adopted and Q8 is labelled \textbf{adapted};
+the other thirteen are \textbf{self-generated}, with the agreement noted. Two questions are also solved in S.~Siklos,
+\emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY): Q3 (Problem~28) and Q11 (P59); their answers agree
+too. Every final answer and key intermediate result, including the booklet's own key steps, was checked by computer algebra,
+exact arithmetic, simulation or numerical integration (\texttt{2002/verify/verify\_2002\_S2.py}, 93 checks, all pass). Each
+question carries its own provenance label.
 
 \textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
 mark schemes; they are the author's judgement, not Cambridge Assessment's.
@@ -86,7 +90,7 @@ stages. Where the question gives an answer (AG), the final A or E mark needs a c
 
 %% =====================================================================
 \question{1}{Three related integrals}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{Show $\int_{\pi/6}^{\pi/4}\frac{\dd\theta}{1-\cos2\theta}=\frac{\sqrt3}2-\frac12$; by $x=\sin2\theta$ (or otherwise)
 show $\int_{\sqrt3/2}^1\frac{\dd x}{1-\sqrt{1-x^2}}=\sqrt3-1-\frac\pi6$; hence evaluate
 $\int_1^{2/\sqrt3}\frac{\dd y}{y(y-\sqrt{y^2-1})}$.}
@@ -129,7 +133,7 @@ used in the substitution (\texttt{verify\_2002\_S2.py}, Q1).}
 
 %% =====================================================================
 \question{2}{Equations reduced by $w=z-z^{-1}$}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{Show that $w=z-z^{-1}$ turns $z^4+5z^3+4z^2-5z+1=0$ into $w^2+5w+6=0$ and solve; then solve
 $2z^8-3z^7-12z^6+12z^5+22z^4-12z^3-12z^2+3z+2=0$ similarly.}
 
@@ -170,7 +174,7 @@ earn full marks.
 
 %% =====================================================================
 \question{3}{Fermat numbers}
-\provenance{self}{Written for this project. The question is Siklos, \emph{Advanced Problems in Mathematics}, Problem~28
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme. The question is Siklos, \emph{Advanced Problems in Mathematics}, Problem~28
 (``Fermat numbers''); our solution was written independently and agrees with the book's.}
 \qsummary{With $\F_n=2^{2^n}+1$, compute $\F_0,\dots,\F_3$; check $\F_0\F_1\cdots\F_{k-1}=\F_k-2$ for $k=1,2,3$ and prove it for all
 $k\ge1$; deduce that distinct Fermat numbers are coprime, and hence that there are infinitely many primes.}
@@ -214,7 +218,7 @@ $\F_0,\dots,\F_{11}$ (\texttt{verify\_2002\_S2.py}, Q3).}
 
 %% =====================================================================
 \question{4}{Inequalities from positive integrands}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which integrates over $[0,\pi]$ in (ii) and reaches the same inequality.}
 \qsummary{Sketch why $\f>0$ on $(p,q)$ gives $\int_p^q\f>0$. With $a>0$, $b^2<4ac$, show (i) $3b<2a+6c$ (using
 $\f(x)=ax^2-bx+c$); (ii) $4b<(a+2c)\pi$ (using $a\sin^2x-b\sin x+c$); (iii) for $q>p>0$,
 $b\ln(q/p)<a(\frac1p-\frac1q)+c(q-p)$.}
@@ -270,7 +274,7 @@ works is fine.
 
 %% =====================================================================
 \question{5}{The logistic map}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{For $x_{n+1}=kx_n(1-x_n)$: prove $0<x_n<1$ for all $n$ if $0<k<4$, $0<x_0<1$; if every $x_n=a$ ($a\neq0,1$) find $k$;
 if $x_0=x_2=x_4=\dots=a$ show $ab^3-b^2+(1-a)=0$ with $b=k(1-a)$, and, given $x_1\ne a$, find the possible $k$.}
 
@@ -315,7 +319,7 @@ factorisation, both roots for six values of $a$ including negative ones, and the
 
 %% =====================================================================
 \question{6}{Lines in an inclined plane}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{In an inclined plane through $A$: $l_2$ is a line of greatest slope, $l_1\perp l_3$, the acute angle between $l_1$ and
 $l_2$ is $\alpha$, and $l_1,l_2,l_3$ make angles $\frac\pi6,\beta,\frac\pi4$ with the horizontal. Show $\cos\alpha\sin\beta=\frac12$,
 find $\sin\alpha\sin\beta$, deduce $\beta=\frac\pi3$. After $l_1,l_3$ are rotated in the plane (still perpendicular) to make angles
@@ -362,7 +366,7 @@ $\tan^2\theta$; numerical check of both angle relations (\texttt{verify\_2002\_S
 
 %% =====================================================================
 \question{7}{Lines at $45^\circ$ to two given lines}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{$m_1,m_2$ through $O$ have directions $\vect i+\vect j$, $\vect i+\vect k$. Find the directions of the lines $m_3,m_4$ through $O$
 at $\frac\pi4$ to both, and the cosine of the acute angle between them. $A,B$ on $m_1,m_2$ at distance $\lambda\sqrt2$ from $O$; $P,Q$
 on $m_3,m_4$ at distance 1; all coordinates non-negative. Prove that exactly two values of $\lambda$ make $AQ\perp BP$, and no
@@ -410,17 +414,17 @@ labellings; parallelism and distinctness at $\lambda=\frac23$ (\texttt{verify\_2
 
 %% =====================================================================
 \question{8}{A differential equation with $|\ee^x-1|$}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2002 \emph{Hints and Answers} (R.~Norden), which reaches the same answers. Taken from it: its guidance on the sketch, which changes the sketch marks (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{Solve $y'=-y$ ($x<0$, $y(-1)=a$) and $y'=y$ ($x>0$, $y(1)=b$); sketch a solution curve and find the condition for
 continuity at $x=0$. Solve $y'=|\ee^x-1|\,y$ with $y(1)=\ee^\ee$ and $y$ continuous at 0. Write down
 $\lim_{x\to+\infty}y\exp(-\ee^x)$ and $\lim_{x\to-\infty}y\ee^{-x}$.}
 
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[width=6.5cm,height=4cm,axis lines=middle,xmin=-2.2,xmax=2.2,ymin=0,ymax=3.2,xlabel=$x$,ylabel=$y$,
-  xtick={-1,1},ytick={1},yticklabels={$a/\ee$},every axis plot/.style={thick,blue,samples=60}]
-\addplot[domain=-2.2:0] {exp(-(x+1))*2.7183};
-\addplot[domain=0:1.1] {exp(x-1)*2.7183};
+\begin{axis}[width=6.5cm,height=4cm,axis lines=middle,xmin=-1.5,xmax=2.2,ymin=0,ymax=4,xlabel=$x$,ylabel=$y$,
+  xtick={-1,1},ytick={0.5,1.4},yticklabels={$b/\ee$,$a/\ee$},every axis plot/.style={thick,blue,samples=60}]
+\addplot[domain=-1.05:0] {1.4*exp(-x)};
+\addplot[domain=0:2] {0.5*exp(x)};
 \end{axis}
 \end{tikzpicture}
 \end{center}
@@ -429,8 +433,8 @@ $\lim_{x\to+\infty}y\exp(-\ee^x)$ and $\lim_{x\to-\infty}y\ee^{-x}$.}
 \mpart{First equation}
 $x<0$: $y=a\ee^{-(x+1)}$; \ $x>0$: $y=b\ee^{x-1}$.
 & \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 separating variables or quoting the exponential solution. \\
-Sketch: decreasing exponential for $x<0$, increasing for $x>0$, a V-like shape with minimum at $x=0$ (when continuous).
-& \mk{B}{1}\mk{B}{1} & B1 each side. Sketch with $a=b>0$ expected; any correct sketch. \\
+Sketch: decreasing exponential for $x<0$, increasing for $x>0$; the branches meet the $y$-axis at $a/\ee$ and $b/\ee$, in general different.
+& \mk{B}{1}\mk{B}{1} & B1 each side, for the correct exponential shape with non-zero gradient at $x=0$. Continuity is not yet given, so a sketch with $a\ne b$ is expected; one that assumes $a=b$ loses the second B1 (see notes). \\
 Limits at 0: $a/\ee$ and $b/\ee$; continuous iff $a=b$.
 & \mk{M}{1}\mk{A}{1} & \\
 \mpart{Second equation}
@@ -455,13 +459,14 @@ $y\ee^{-x}=\exp(3-\ee^x)\to\boxed{\ee^3}$ as $x\to-\infty$.
 \item Both pieces equal $\ee^2$ at $x=0$, and $y'=0$ there from both sides, so the solution is smooth at 0.
 \item The limits show that $y$ grows like $\exp(\ee^x)$ (times $\ee^{1-x}$) for large $x$ and decays like $\ee^{x+3}$ for large
 negative $x$.
+\item \emph{Hints and Answers}: it is an error to draw either branch with zero gradient at $x=0$, and also incorrect to draw a sketch that implies $a=b$, since that is not given at this stage; only afterwards must it be stated that continuity at $x=0$ needs $a=b$. (Earlier versions of this scheme expected a sketch with $a=b$; this follows the booklet.)
 \end{examnotes}
 \verified{both pieces satisfy their equations and conditions, continuity at 0, and both limits (sympy)
 (\texttt{verify\_2002\_S2.py}, Q8).}
 
 %% =====================================================================
 \question{9}{A projectile over two walls}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{A particle projected from $O$ (speed $V$, elevation $\alpha$) just clears two walls of height $h$ at distances $a$, $b$.
 Find $\tan\alpha$ and show $\frac{2V^2}g=\frac{ab}h+\frac{(a+b)^2h}{ab}$. If both walls are raised by small $\delta h$ and the new
 projection is $(V+\delta V,\alpha+\delta\alpha)$, show $\sec^2\alpha\,\delta\alpha\approx\frac{a+b}{ab}\delta h$, deduce $\delta\alpha>0$, and show
@@ -502,7 +507,7 @@ $\delta V$ changes sign there. Not required.
 
 %% =====================================================================
 \question{10}{Marathon runners}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which also gives the discriminant route ($2t^2-tT+(42.375T-14T^2)=0$ has discriminant $113T(T-3)$), already credited here.}
 \qsummary{A runner covers the $42\frac38$\,km course at 13\,km\,h$^{-1}$ for $t$ hours and then at $14+2t/T$\,km\,h$^{-1}$, where $T$ is
 the total time. Show the least possible $T$ is 3. A second runner's speed falls linearly from 16\,km\,h$^{-1}$; both take 3 hours.
 Find the greatest distance between them during the race.}
@@ -542,7 +547,7 @@ deceleration $\frac54$, and the maximum gap $2.025$\,km at $1.2$\,h on a fine gr
 
 %% =====================================================================
 \question{11}{A non-uniform beam against a wall}
-\provenance{self}{Written for this project. The question is Siklos, \emph{Advanced Problems in Mathematics}, Problem~59
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme. The question is Siklos, \emph{Advanced Problems in Mathematics}, Problem~59
 (``Equilibrium of rod of non-uniform density''); our solution was written independently and agrees with the book's ($\mu\le\frac13$).}
 \qsummary{A beam $AB$ (length $l$, weight $W$) has weight per unit length $\alpha Wl^{-1}(x/l)^{\alpha-1}$ at distance $x$ from $B$.
 Show its centre of mass is $\frac{\alpha l}{\alpha+1}$ from $B$. With $A$ on a rough floor and $B$ against a rough wall (both
@@ -586,7 +591,7 @@ the factorisation and $\mu=\frac13$; numerical root of $\tan\theta_c=1$ (\texttt
 
 %% =====================================================================
 \question{12}{Coins, days and normal approximations}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{On each of $K$ days, each of $L$ coins is thrown $M$ times ($\Prob(\text{head})=p$). Show that the probability that on
 exactly $k$ days more than $l$ coins each give fewer than $m$ heads is approximately $\binom Kkq^k(1-q)^{K-k}$, with
 $q=\Phi\bigl(\frac{2h-2l-1}{2\sqrt h}\bigr)$, $h=L\Phi\bigl(\frac{2m-1-2Mp}{2\sqrt{Mp(1-p)}}\bigr)$. Say whether this is accurate for
@@ -629,7 +634,7 @@ approximation's $0.0054$, $0.133$ and $0.18$. The Poisson approximation $\mathrm
 
 %% =====================================================================
 \question{13}{A transformed distribution function}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{$X$ has distribution function $\F$ with $\F(a)=0$, $\F(b)=1$, $a>0$. Let $\G=\F/(2-\F)$. Show $\G(a)=0$, $\G(b)=1$,
 $\G'\ge0$ and $\frac12\le\frac2{(2-\F)^2}\le2$. If $Y$ has distribution function $\G$, show $\frac12\E X\le\E Y\le2\E X$ and
 $\Var Y\le2\Var X+\frac74(\E X)^2$.}
@@ -671,7 +676,7 @@ test distributions (\texttt{verify\_2002\_S2.py}, Q13).}
 
 %% =====================================================================
 \question{14}{Accidents on a circular island}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{An island is divided into annuli $R_1,\dots,R_N$ ($R_n$ between radii $n-1$ and $n$ km) with Poisson accident counts of
 mean $2-n/N$ per day. Each day one region is chosen with probability proportional to area and its accidents $X$ recorded. Show
 $\E X=2-\frac16(1+\frac1N)(4-\frac1N)$, find $\Prob(X=k)$ in the given form, and for $N=3$ show
