@@ -398,6 +398,24 @@ check("Q14 value %.4f ~ 0.8 (1 s.f.)" % float(pex), round(float(pex), 1) == 0.8)
 Xs = rng.random((2, 10**6))
 check("Q14 simulation of P(V < 1/12) with a = 1", abs(np.mean((Xs[0] - Xs[1]) ** 2 / 4 < 1 / 12) - float(pex)) < 0.002)
 
+# ---------------------------------------------------------------- cross-checks: 2001 Hints and Answers (S. Siklos)
+hx, hy, ha = sp.symbols("hx hy ha", positive=True)
+d = {1: 1}
+for n_ in (1, 3, 5):
+    d[n_ + 2] = -n_**2 * d[n_]
+check("H&A Q1 y^(n+2)(0) = -n^2 y^(n)(0): y'''(0) = -1, y^(5)(0) = 9, y^(7)(0) = -225, giving -5/112 x^7",
+      (d[3], d[5], d[7]) == (-1, 9, -225) and Fr(d[7], math.factorial(7)) == Fr(-5, 112))
+check("H&A Q2 arccosh(3/(2sqrt2)) = (1/2)ln2 and arccosh(5/4) = ln2",
+      abs(mp.acosh(3 / (2 * mp.sqrt(2))) - mp.log(2) / 2) < 1e-30 and abs(mp.acosh(mp.mpf(5) / 4) - mp.log(2)) < 1e-30)
+check("H&A Q5 27(y/a)^2 + 4(2 - x/a)^3 = 0 is 27 a y^2 = 4(x - 2a)^3 (times a^3)",
+      sp.expand(ha**3 * (27 * (hy / ha)**2 + 4 * (2 - hx / ha)**3) - (27 * ha * hy**2 - 4 * (hx - 2 * ha)**3)) == 0)
+pHT, pTH, pHH = sp.symbols("pHT pTH pHH")
+s1 = sp.solve([pHT - (pTH / 2 + sp.Rational(1, 2)), pTH - pHT / 2, pHH - (pHT / 2 + pHH / 2)], [pHT, pTH, pHH])
+check("H&A Q13(i) p_HT = 2/3, p_TH = 1/3, p_HH = 2/3; P(A wins) = (1 + 2/3 + 2/3 + 1/3)/4 = 2/3",
+      s1 == {pHT: sp.Rational(2, 3), pTH: sp.Rational(1, 3), pHH: sp.Rational(2, 3)}
+      and (1 + s1[pHT] + s1[pHH] + s1[pTH]) / 4 == sp.Rational(2, 3))
+check("H&A Q14 (2sqrt3 - 1)/3 = 2/sqrt3 - 1/3 ~ 0.82", abs((2 * math.sqrt(3) - 1) / 3 - (2 / math.sqrt(3) - 1 / 3)) < 1e-15)
+
 print()
 print("%d checks failed" % len(FAILS) if FAILS else "All checks passed")
 sys.exit(1 if FAILS else 0)

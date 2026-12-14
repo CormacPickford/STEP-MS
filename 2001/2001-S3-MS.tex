@@ -22,12 +22,17 @@ Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbque
 \end{tabular}}\\[2pt]
 (\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
 
-\textbf{Provenance.} No official mark scheme for 2001 has been published (the earliest Cambridge solutions
-material that is publicly available is for 2004), and no Freedom of Information release of one was found. No 2001
-Paper~III question is solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY).
-Every scheme in this document is therefore \textbf{self-generated}: the solutions were worked from first principles and every
-final answer and key intermediate result was checked by computer algebra, exact enumeration, simulation or numerical
-integration (\texttt{2001/verify/verify\_2001\_S3.py}, 72 checks, all pass). Each question carries its own provenance label.
+\textbf{Provenance.} No official mark scheme for 2001 has been published, and no Freedom of Information release of
+one was found. UCLES/OCR did issue \emph{Hints and Answers} for the 2001 papers, written by S.~Siklos (dated 11~November 2001):
+final answers and brief hints, but \textbf{no mark allocations}. A scanned copy is in the STEP Support Programme's public folder
+of past papers (\url{https://drive.google.com/file/d/1gFVD8Th4KksGw1f25NngwdDC14FUYzTi/view}, file \texttt{2001.docx}, from
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). These schemes were first written independently;
+the booklet was found later, read from the page images, and every answer compared with it. \textbf{All fourteen agree}, and the booklet
+adds no method that changes the marking, so every scheme in this document remains \textbf{self-generated}, with the agreement
+noted in each label. No 2001 Paper~III question is in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers,
+2016). Every final answer and key intermediate result, including checks of the booklet's own working, was checked by computer
+algebra, exact enumeration, simulation or numerical integration (\texttt{2001/verify/verify\_2001\_S3.py}, 77 checks, all pass).
+Each question carries its own provenance label.
 
 \textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
 mark schemes; they are the author's judgement, not Cambridge Assessment's.
@@ -79,7 +84,7 @@ stages. Where the question gives an answer (AG), the final A or E mark needs a c
 
 %% =====================================================================
 \question{1}{Maclaurin series of $\arsinh x$}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{For $y=\ln(x+\sqrt{x^2+1})$ show $y'=(x^2+1)^{-1/2}$; prove by induction that
 $(x^2+1)y^{(n+2)}+(2n+1)xy^{(n+1)}+n^2y^{(n)}=0$ for $n\ge0$; deduce the series $x-\frac{x^3}6+\frac{3x^5}{40}+\cdots$ and the next
 non-zero term.}
@@ -122,7 +127,7 @@ $0$; the series to $x^8$ (sympy) (\texttt{verify\_2001\_S3.py}, Q1).}
 
 %% =====================================================================
 \question{2}{Area between two hyperbolas}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Show $\cosh^{-1}x=\ln(x+\sqrt{x^2-1})$. Show that the region $y^2\ge x^2-8$, $x^2\ge25y^2-16$ has area $\frac{72}5\ln2$.}
 
 \begin{center}
@@ -175,7 +180,7 @@ of the region (\texttt{verify\_2001\_S3.py}, Q2).}
 
 %% =====================================================================
 \question{3}{Roots of a quadratic and the $(b,c)$ plane}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which reaches the same region (its `greater than 1 in magnitude' in (ii) is a slip for `less', corrected by hand in the scanned copy).}
 \qsummary{For $x^2-bx+c=0$ ($b,c$ real): (i) show the roots are real and positive iff $b>0$ and $b^2\ge4c>0$, and sketch this region of the
 $(b,c)$ plane; (ii) sketch the region where the roots are real and less than 1 in modulus.}
 
@@ -234,7 +239,7 @@ the squaring is justified.
 
 %% =====================================================================
 \question{4}{The function $\sin^{-1}\frac{2x}{1+x^2}$}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{(Principal values: $\sin^{-1}$ in $[-\frac\pi2,\frac\pi2]$, $\tan^{-1}$ in $(-\frac\pi2,\frac\pi2)$.) (i) Sketch $\g(x)=\frac{2x}{1+x^2}$ and state its
 range. (ii) For $\f(x)=\sin^{-1}\g(x)$ show $\f=2\tan^{-1}x$ on $[-1,1]$ and $\f=\pi-2\tan^{-1}x$ for $x\ge1$, and sketch $\f$.}
 
@@ -293,7 +298,7 @@ an equally good method if the sign of $\sqrt{1-\g^2}=\frac{|1-x^2|}{1+x^2}$ is h
 
 %% =====================================================================
 \question{5}{Normals to a parabola}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Show $x^3+px+q=0$ has exactly one real root if $p\ge0$. For the parabola $x=at^2$, $y=2at$ ($a>0$), find the equation for the
 parameters of points whose normal passes through $(h,k)$; show exactly one normal passes through $(h,k)$ if $h\le2a$; find and sketch the
 locus of points from which exactly two normals can be drawn.}
@@ -346,7 +351,7 @@ exactly two distinct roots at sample points of the locus and one at the cusp (\t
 
 %% =====================================================================
 \question{6}{Orthocentre, centroid and circumcentre}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{The plane $\frac xa+\frac yb+\frac zc=1$ meets the axes at $A,B,C$; $M=(\frac a2,\frac b2,\frac c2)$. Show $OM$ meets the plane at the
 centroid $(\frac a3,\frac b3,\frac c3)$ of $ABC$; show the perpendiculars from $O$ and from $M$ meet the plane at the orthocentre and the
 circumcentre; deduce that the centroid lies on the segment joining them and divides it in the ratio $2:1$.}
@@ -392,7 +397,7 @@ equidistant from $O,A,B,C$; $K$ equidistant from $A,B,C$; $G=H+\frac23(K-H)$ (\t
 
 %% =====================================================================
 \question{7}{Orthogonal trajectories}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Sketch $\ln x-\frac12x^2$. Show $y'=\frac{2xy}{x^2-1}$ describes parabolas through $(\pm1,0)$ with vertices on the $y$-axis; find and
 sketch the curve through $(1,1)$ that cuts every one of them at right angles.}
 
@@ -447,7 +452,7 @@ product of gradients $-1$; the two $x$-intercepts $0.2291$, $2.1226$ (\texttt{ve
 
 %% =====================================================================
 \question{8}{Loci and an inversion}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{(i) Show $|z-(1+\ii)|^2=2$ $(*)$ and $|z-(1-\ii)|^2=2|z-1|^2$ are the same locus; sketch it. (ii) Show $\arg\frac{z-2}z=\frac\pi4$ $(**)$
 is part of it and mark which part. (iii) With $w=\frac2z$, find and sketch the locus of $w$ when $z$ satisfies $(*)$, marking the part from $(**)$.}
 
@@ -506,7 +511,7 @@ $\operatorname{Im}z>0$; the images satisfy $u-v=1$ and the $(**)$ part has $v<0$
 
 %% =====================================================================
 \question{9}{A plank slipping over two beams}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Fixed horizontal beams $B_1$, $B_2$, with $B_1$ a height $d\sin\alpha$ above and horizontal distance $d\cos\alpha$ from $B_2$. A long
 heavy plank rests across them with its centre of gravity at $B_1$; friction coefficients $\mu_1<\mu_2$ with $\mu_1+\mu_2=2\tan\alpha$, and
 the resistances equal their limiting values. Show the plank comes to rest with its centre of gravity over $B_2$ after time
@@ -549,7 +554,7 @@ $\pi/\omega$ (\texttt{verify\_2001\_S3.py}, Q9).}
 
 %% =====================================================================
 \question{10}{Relative velocity of three ships}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which also lists $\vect u=\vect0$ as a solution of the two equations; the question excludes it.}
 \qsummary{Ships $A,B,C$ have velocities $\vect v_1,\vect v_2,\vect u$; the velocities of $A$ and $B$ relative to $C$ are equal in magnitude and
 perpendicular. Write down the conditions and show $|\vect u-\frac12(\vect v_1+\vect v_2)|^2=|\frac12(\vect v_1-\vect v_2)|^2$ and
 $(\vect u-\frac12(\vect v_1+\vect v_2))\cdot(\vect v_1-\vect v_2)=0$; explain why there are two possible $\vect u$ when $\vect v_1\neq\vect v_2$;
@@ -593,7 +598,7 @@ gives $\vect u\in\{\vect0,\vect v_1+\vect v_2\}$ (\texttt{verify\_2001\_S3.py}, 
 
 %% =====================================================================
 \question{11}{A cylinder with a particle and a hanging weight}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{A cylinder (radius $a$, moment of inertia $I$) turns freely on a horizontal axis; a string wound on it carries a hanging mass $m$, and
 a particle of mass $M$ is fixed on its surface, initially vertically below the axis. Released from rest, find the angular velocity after
 turning through $\theta$; show it never stops if $m/M>\sin\alpha$, where $\alpha=\tan\frac12\alpha$, $0<\alpha<\pi$.}
@@ -635,7 +640,7 @@ numerical integration: with $m/M=1.01\sin\alpha$ it keeps turning, with $0.99\si
 
 %% =====================================================================
 \question{12}{Drawing balls from a bag}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{A bag has $b$ black and $w$ white balls; balls are drawn at random and whites are set aside. (i) If blacks are also set aside, find
 the expected number of blacks drawn when the last white is removed. (ii) If blacks are returned, prove the expected number of black draws
 before the first white is $b/w$, and hence write as a sum the expected number before the last white.}
@@ -676,7 +681,7 @@ Check: $w=1$ gives $b$, agreeing with $\frac bw$.
 
 %% =====================================================================
 \question{13}{Races between coin sequences}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{A fair coin is tossed until one player's sequence appears; $A$: TTH, $B$: THH, $C$: HHT, $D$: HTT. (i) $A$ v.\ $B$: with
 $p_{XY}$ the probability $A$ wins given the first two tosses $XY$, explain $p_{TT}=1$ and $p_{HT}=\frac12p_{TH}+\frac12p_{TT}$; show
 $p_{HH}=p_{HT}=\frac23$, $p_{TH}=\frac13$; deduce $\Prob(A\text{ wins})=\frac23$. (ii) Find $\Prob(B\text{ beats }C)$. (iii) Show $C$ is more
@@ -718,7 +723,7 @@ game also simulated $40000$ times (\texttt{verify\_2001\_S3.py}, Q13).}
 
 %% =====================================================================
 \question{14}{Sample variance of two uniform values}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{$X\sim\mathrm U[0,a]$: show $\Var X=\frac{a^2}{12}$. For independent $X_1,X_2$ with sample variance $V$, show $V=\frac14(X_1-X_2)^2$ and that
 $2V$ is unbiased for $\Var X$. Find $\Prob(V<\frac{a^2}{12})$ exactly and to 1 s.f.}
 
