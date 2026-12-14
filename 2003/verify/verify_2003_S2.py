@@ -282,6 +282,55 @@ N = 400000
 Xs = rng.geometric(Bv_, N)
 check(f"Q14 simulation α = P(X > 3 | p=B) ≈ (1-B)^3", abs(np.mean(Xs > 3) - (1 - Bv_) ** 3) < 0.005)
 
+# ---------------------------------------------------------------- cross-checks: 2003 Hints and Answers (R. Norden)
+hl, hk, ht, hp, hV, hg, hal, hA, hB = sp.symbols("hl hk ht hp hV hg hal hA hB", real=True)
+check("H&A Q1 Q = (2+l)^2 + (1+l)^2 + l^2 = 3(l+1)^2 + 2, minimum 2 at l = -1 (x, y, z) = (1, 0, -1); Q'' = 6 > 0",
+      sp.expand((2 + hl)**2 + (1 + hl)**2 + hl**2 - 3 * (hl + 1)**2 - 2) == 0 and sp.diff(3 * hl**2 + 6 * hl + 5, hl, 2) == 6)
+check("H&A Q1(iv) a = 1e-6, (x, y, z) = (3e6, 1/2, -1/2) solves the system with b = 11 and y^2 + z^2 < 1",
+      all(e == 0 for e in [Fr(1, 10**6) * 3 * 10**6 - Fr(1, 2) + Fr(1, 2) - 3,
+                           2 * Fr(1, 10**6) * 3 * 10**6 - Fr(1, 2) + Fr(3, 2) - 7,
+                           3 * Fr(1, 10**6) * 3 * 10**6 - Fr(1, 2) + Fr(5, 2) - 11]) and Fr(1, 4) + Fr(1, 4) < 1)
+check("H&A Q2 theta = pi/3 solves 4cos + 2sqrt3 sin = 5; sqrt28 cos(pi/3 - a) = 5 with tan a = sqrt3/2",
+      sp.simplify(4 * sp.cos(sp.pi / 3) + 2 * sp.sqrt(3) * sp.sin(sp.pi / 3) - 5) == 0
+      and abs(math.sqrt(28) * math.cos(math.pi / 3 - math.atan(math.sqrt(3) / 2)) - 5) < 1e-12)
+check("H&A Q2 arctan(3/4) + pi/4 = arcsin(7 sqrt2/10)",
+      abs(math.atan(0.75) + math.pi / 4 - math.asin(7 * math.sqrt(2) / 10)) < 1e-12)
+mm = 3
+check("H&A Q3 v_n = 5^(1/3^n) + m - 1 -> m (m = 3, n = 40)", abs(5 ** (1 / 3**40) + mm - 1 - mm) < 1e-12)
+hX, hY, hm, hc = sp.symbols("hX hY hm hc")
+check("H&A Q4(iii) with X = x-a, Y = y-b the line y = mx + c becomes Y = mX + (am - b + c)",
+      sp.expand((hY + hB) - (hm * (hX + hA) + hc) - (hY - (hm * hX + hA * hm - hB + hc))) == 0)
+check("H&A Q5 lambda = mu = 1/2 satisfy the three component equations for EF and GH (l, m, n, a, b = 2, 3, 5, 7, 11)",
+      (lambda l, m, n, a, b: a / 2 + 0.5 * (l / 2 - a / 2) == 0.5 * (l / 2 + a / 2)
+       and 0.5 * (m / 2 + b / 2) == 0.5 * (m / 2 - b / 2) + b / 2 and 0.5 * n / 2 == 0.5 * n / 2)(2, 3, 5, 7, 11))
+check("H&A Q6 int_0^2 |sin(pi x/2)| dx = 4/pi",
+      abs(integrate.quad(lambda x: abs(math.sin(math.pi * x / 2)), 0, 2)[0] - 4 / math.pi) < 1e-10)
+check("H&A Q7 int_{e^{1/n}}^inf ln x / x^{n+1} dx = 2/(n^2 e) (n = 3)",
+      abs(integrate.quad(lambda x: math.log(x) / x**4, math.exp(1 / 3), np.inf)[0] - 2 / (9 * math.e)) < 1e-10)
+yH = (ht + 1)**(-6 * hk) * sp.exp(-hk * ht**2 / 2 + 4 * hk * ht)
+check("H&A Q8 y = A(t+1)^{-6k} exp(-kt^2/2 + 4kt) solves the DE; dy/dt = 0 at t = 1, 2 straight from the DE",
+      all(abs(float((sp.diff(yH, ht) + hk * (ht**2 - 3 * ht + 2) / (ht + 1) * yH).subs({hk: kv, ht: tv}))) < 1e-12
+          for kv in (0.7, -1.3) for tv in (0.2, 1.5, 3.4))
+      and set(sp.solve(ht**2 - 3 * ht + 2, ht)) == {1, 2})
+check("H&A Q8 y(1)/y(2) = (3/2)^{6k} e^{-5k/2} (k = 0.7)",
+      abs(float((yH.subs(ht, 1) / yH.subs(ht, 2)).subs(hk, 0.7)) - 1.5**4.2 * math.exp(-1.75)) < 1e-12)
+t2a, t2b = [hV / hg * (2 * sp.cos(hal) + s_ * sp.sqrt(4 * sp.cos(hal)**2 - sp.cos(2 * hal))) for s_ in (1, -1)]
+check("H&A Q11 t2^2 - (4V cos a/g) t2 + (V^2/g^2) cos 2a = 0 has the root (V/g)(2cos a + sqrt(sin^2 a + 3cos^2 a)) used here",
+      all(abs(float((x.subs({hV: 3.1, hg: 9.8, hal: 1.1}))**2 - 4 * 3.1 * math.cos(1.1) / 9.8 * float(x.subs({hV: 3.1, hg: 9.8, hal: 1.1}))
+                    + 3.1**2 / 9.8**2 * math.cos(2.2))) < 1e-12 for x in (t2a, t2b))
+      and abs(float(t2a.subs({hV: 3.1, hg: 9.8, hal: 1.1})) - 3.1 / 9.8 * (2 * math.cos(1.1) + math.sqrt(math.sin(1.1)**2 + 3 * math.cos(1.1)**2))) < 1e-12)
+check("H&A Q12 9/25 = 3pq/(1+3pq) gives 16p^2 - 16p + 3 = 0 (booklet misprints -3), roots 1/4 and 3/4",
+      set(sp.solve(sp.Rational(9, 25) * (1 + 3 * hp * (1 - hp)) - 3 * hp * (1 - hp), hp)) == {sp.Rational(1, 4), sp.Rational(3, 4)}
+      and set(sp.solve(16 * hp**2 - 16 * hp + 3, hp)) == {sp.Rational(1, 4), sp.Rational(3, 4)}
+      and not any(sp.Eq(16 * r**2 - 16 * r - 3, 0) for r in (sp.Rational(1, 4), sp.Rational(3, 4))))
+lm = 2.3
+mu_ = lm / (1 - math.exp(-lm))
+check("H&A Q13 zero-truncated Poisson: mean l/(1-e^-l), Var = mu(1 + l - mu) (l = 2.3)",
+      abs(sum(k * lm**k * math.exp(-lm) / math.factorial(k) for k in range(1, 80)) / (1 - math.exp(-lm)) - mu_) < 1e-12
+      and abs(sum(k * k * lm**k * math.exp(-lm) / math.factorial(k) for k in range(1, 80)) / (1 - math.exp(-lm)) - mu_**2 - mu_ * (1 + lm - mu_)) < 1e-12)
+Ka = math.log(1 - 0.2) / math.log(1 - 0.35)
+check("H&A Q14 beta = 1 - alpha^K: gradient -K at (1,0) (finite) and -> -inf at (0,1); beta'' > 0 on (0,1)",
+      abs(-Ka * 1**(Ka - 1) + Ka) < 1e-15 and -Ka * (1e-20)**(Ka - 1) < -1e6 and Ka * (1 - Ka) * 0.5**(Ka - 2) > 0)
 print()
 print(f"{len(FAILS)} failure(s)" if FAILS else "ALL CHECKS PASS")
 sys.exit(1 if FAILS else 0)

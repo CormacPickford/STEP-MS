@@ -21,12 +21,16 @@ Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbque
 \end{tabular}}\\[2pt]
 (\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
 
-\textbf{Provenance.} No official mark scheme for 2002 has been published (the earliest Cambridge solutions
-material that is publicly available is for 2004), and no Freedom of Information release of one was found. No 2002 Paper III
-question is solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (its 2002 problems are from Papers I and II). Every
-scheme in this document is therefore \textbf{self-generated}: the solutions were worked from first principles and every final
-answer and key intermediate result was checked by computer algebra, exact arithmetic, exhaustive search, simulation or numerical
-integration (\texttt{2002/verify/verify\_2002\_S3.py}, 70 checks, all pass). Each question carries its own provenance label.
+\textbf{Provenance.} No official mark scheme for 2002 has been published, and no Freedom of Information release of
+one was found. UCLES/OCR did issue \emph{Hints and Answers} for the 2002 papers (Paper~II by R.~Norden, Paper~III by M.~Davies,
+both dated 27~October 2002): final answers and brief hints, but \textbf{no mark allocations}. A scanned copy is in the STEP Support
+Programme's public folder of past papers (\url{https://drive.google.com/file/d/12iJJtyba0iOocj2oxQqK4eCq8bptpxX7/view}, file
+\texttt{2002.docx}, from \url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). These schemes were first
+written independently; the booklet was found later, read from the page images, and every answer compared with it. \textbf{All fourteen agree}, and the booklet adds no method that changes the marking, so every scheme in this document
+remains \textbf{self-generated}, with the agreement noted in each label. No 2002 Paper~III question is in S.~Siklos,
+\emph{Advanced Problems in Mathematics}. Every final answer and key intermediate result, including the booklet's own key steps,
+was checked by computer algebra, exact arithmetic, exhaustive search, simulation or numerical integration
+(\texttt{2002/verify/verify\_2002\_S3.py}, 79 checks, all pass). Each question carries its own provenance label.
 
 \textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
 mark schemes; they are the author's judgement, not Cambridge Assessment's.
@@ -83,7 +87,7 @@ $\bigl(x^2+(3-\sqrt2)x+1-2\sqrt2\bigr)\bigl(x^2+(3+\sqrt2)x+1+2\sqrt2\bigr)$.\\
 
 %% =====================================================================
 \question{1}{Area and volume for $y=\frac{\ln x}x$}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{Find the area between $y=\frac{\ln x}x$ and the $x$-axis for $1\le x\le a$ and its behaviour as $a\to\infty$; find the
 volume when this region is rotated through $2\pi$ about the $x$-axis and its behaviour as $a\to\infty$.}
 
@@ -121,7 +125,7 @@ So $V\to\boxed{2\pi}$: the volume stays finite although the area does not.
 
 %% =====================================================================
 \question{2}{Telescoping inverse tangents}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{Prove $\arctan a+\arctan b=\arctan\frac{a+b}{1-ab}$ for $0<a,b<1$. Prove by induction
 $\sum_{r=1}^n\arctan\frac1{r^2+r+1}=\arctan\frac n{n+2}$; hence find the infinite sum, and hence show
 $\sum_{r=1}^\infty\arctan\frac1{r^2-r+1}=\frac\pi2$.}
@@ -163,7 +167,7 @@ since $\arctan(n+1)-\frac\pi4=\arctan\frac n{n+2}$, full marks if the induction 
 
 %% =====================================================================
 \question{3}{Solutions of $a\sqrt x-\sqrt{x-b}=c$}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{Sketch $\f(x)=a\sqrt x-\sqrt{x-b}$ for $x\ge b>0$, $a>1$. Hence show $\f(x)=c$ ($c>0$) has no solution if $c^2<b(a^2-1)$, and
 find conditions on $c^2$ for exactly one and exactly two solutions. Solve $3\sqrt x-\sqrt{x-2}=4$ and $3\sqrt x-\sqrt{x-3}=5$.}
 
@@ -222,7 +226,7 @@ search for three $(a,b)$; both equations' roots (\texttt{verify\_2002\_S3.py}, Q
 
 %% =====================================================================
 \question{4}{Cubes differing by the sum of squares}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{Show that positive $x,y$ with $x^3+x^2=y^3-y^2$ have $x<y$; that $0<x\le y-1$ implies $x^3+x^2<y^3-y^2$; that no two positive
 integers have cubes differing by the sum of their squares; and find all pairs of integers whose cubes differ by the sum of their squares.}
 
@@ -263,7 +267,7 @@ second part for 3000 random cases (\texttt{verify\_2002\_S3.py}, Q4).}
 
 %% =====================================================================
 \question{5}{Factorising a quartic by completing the square}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{State a condition for $px^2+qx+r=p(x+h)^2$. Find (unsimplified) the equation in $t$ needed for
 $(x^2+\frac12bx+t)^2-(x^4+bx^3+cx^2+dx+e)$ to be of the form $k(x+h)^2$. Hence, or otherwise, factorise $x^4+6x^3+9x^2-2x-7$ into
 two quadratics.}
@@ -306,7 +310,7 @@ factorisation by expansion; irreducibility over $\mathbb Q$ (\texttt{verify\_200
 
 %% =====================================================================
 \question{6}{The differential equation $y^4(y')^4=(y^2-1)^2$}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{Find all solution curves of $y^4\bigl(\frac{\dd y}{\dd x}\bigr)^4=(y^2-1)^2$ through $(0,\frac12\sqrt3)$ and through
 $(0,\frac12\sqrt5)$; show $y=1$ and $y=-1$ are solutions; sketch all these curves on one diagram.}
 
@@ -368,7 +372,7 @@ them (\texttt{verify\_2002\_S3.py}, Q6).}
 
 %% =====================================================================
 \question{7}{A $\cos^2$ identity and a distance inequality}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{For acute $\alpha,\beta$ show $\alpha+\beta=\frac12\pi\iff\cos^2\alpha+\cos^2\beta=1$. With $A(0,s)$, $C(s,0)$ ($s>0$) and $B$ in the first
 quadrant, $AB=a$, $OB=b$, $CB=c$: show $(s^2+b^2-a^2)^2+(s^2+b^2-c^2)^2=4s^2b^2$, hence $(2s^2-a^2-c^2)^2+(2b^2-a^2-c^2)^2=4a^2c^2$,
 and deduce $(a-c)^2\le2b^2\le(a+c)^2$.}
@@ -410,7 +414,7 @@ configurations (\texttt{verify\_2002\_S3.py}, Q7).}
 
 %% =====================================================================
 \question{8}{Ptolemy's theorem by complex numbers}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{$u_1,\dots,u_4$ have modulus 1 and arguments $-\pi<\theta_1<\theta_2<\theta_3<\theta_4<\pi$. Show
 $\arg(u_1-u_2)=\frac12(\theta_1+\theta_2-\pi)+2n\pi$, $n=0$ or 1; deduce $\arg\bigl((u_1-u_2)(u_4-u_3)\bigr)=\arg\bigl((u_1-u_4)(u_3-u_2)\bigr)+2n\pi$
 for an integer $n$; prove $|(u_1-u_2)(u_4-u_3)|+|(u_1-u_4)(u_3-u_2)|=|(u_1-u_3)(u_4-u_2)|$.}
@@ -453,7 +457,7 @@ configurations; the algebraic identity (sympy) (\texttt{verify\_2002\_S3.py}, Q8
 
 %% =====================================================================
 \question{9}{Fluid in a tilted container}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{A light, thin, tall prism with square base of area $a^2$ holds fluid of volume $ka^3$ and stands on a rough plane inclined at
 $\theta$, two base edges horizontal. For $k>\frac12\tan\theta$ show the fluid's centre of mass is at $\frac xa=\frac12-\frac{\tan\theta}{12k}$
 from the lower side and $\frac ya=\frac k2+\frac{\tan^2\theta}{24k}$ from the base; find the coordinates when $k<\frac12\tan\theta$. Show that,
@@ -499,7 +503,7 @@ of $k<\frac12$ and angles either side of $45^\circ$; continuity at $k=\frac12\ta
 
 %% =====================================================================
 \question{10}{A cylinder with two particles}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{A light hollow cylinder (radius $a$) turns freely about its fixed horizontal axis. A particle of mass $m$ is fixed to it, initially
 level with the axis; a second particle of mass $m$ rests on the rough inner surface vertically below the axis. Released from rest: show
 $\ddot\theta=\frac g{2a}(\cos\theta-\sin\theta)$ while the second particle does not slip; with $\mu=\frac{3+\sqrt3}6$, show it starts to slip
@@ -539,7 +543,7 @@ $60^\circ$, is below it and increasing before; $R>0$ (\texttt{verify\_2002\_S3.p
 
 %% =====================================================================
 \question{11}{Bouncing into a $30^\circ$ corner}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{On a smooth horizontal triangle $AOB$ with $\angle AOB=30^\circ$ and walls along $OA$, $OB$ (restitution $e<1$), a particle from $P$
 with speed $u_1$ hits $OA$ at $M_1$ with $\angle PM_1A=\theta$, rebounds with speed $v_1$ and hits $OB$ at $N_1$ with $\angle M_1N_1B=\theta$.
 Find $e$ and $v_1/u_1$ in terms of $\theta$. Show that if $\theta<60^\circ$ the particle reaches $O$ in finite time.}
@@ -585,7 +589,7 @@ as stated, total time converging for $\theta=50^\circ$; the time ratio is below 
 
 %% =====================================================================
 \question{12}{Tossing until two tails}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{A coin ($\Prob(\text{head})=p$) is tossed until two successive tails; each head wins \pounds1. Explain why the expected number of
 tosses $E$ satisfies $E=p(1+E)+(1-p)p(2+E)+2(1-p)^2$; find $E$ and the expected winnings. If the game ends at $r$ successive tails, show
 the expected number of tosses is $\frac{1-q^r}{pq^r}$, $q=1-p$.}
@@ -630,7 +634,7 @@ simulations of $6\times10^4$ games for $(p,r)=(0.4,2)$ and $(0.5,3)$ (\texttt{ve
 
 %% =====================================================================
 \question{13}{The minimum of exponential variables}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{For independent exponential $X_1,X_2$ (parameters $\lambda_1,\lambda_2$) find the probability that either is less than $x$, and prove
 $\min(X_1,X_2)$ is exponential. Buses on routes A and B have exponentially distributed gaps with means 15 and 30 minutes. Having just seen
 one of each leave, show the median wait for the next bus is about 7 minutes.}
@@ -668,7 +672,7 @@ waits (\texttt{verify\_2002\_S3.py}, Q13).}
 
 %% =====================================================================
 \question{14}{Wins, losses and draws}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2002 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{Prove $\Var(X+Y)=\Var X+\Var Y+2\Cov(X,Y)$ for discrete $X,Y$. A player's $m$ games are independently equally likely to be won, lost or
 drawn ($W$, $L$, $D$ the counts). Justify briefly that $W+L+D$ has variance 0 and $W+L$ is binomial. Find $\frac{\Cov(W,L)}{\sqrt{\Var W\,\Var L}}$.}
 

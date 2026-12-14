@@ -350,6 +350,26 @@ pY = 2 * stats.norm.cdf(d * math.sqrt(8)) - 1
 pX = 2 * stats.norm.cdf(d * math.sqrt(24)) - 1
 check("Q14 limiting probabilities 2Phi(d sqrt8)-1 < 2Phi(d sqrt24)-1 (d = 0.3)", pY < pX)
 
+# ---------------------------------------------------------------- cross-checks: 2000 Hints and Answers (S. Siklos)
+hx, hn, hk, hT, ht = sp.symbols("hx hn hk hT ht", positive=True)
+I_ = sp.I
+check("H&A Q4 (5-i)^2(1+i) = 34+14i and (4+i)^3(20+i)(1-i) = (52+47i)(21-19i) = 1985 - i",
+      sp.expand((5 - I_)**2 * (1 + I_)) == 34 + 14 * I_ and sp.expand((4 + I_)**3 * (20 + I_)) == 993 + 992 * I_
+      and sp.expand((52 + 47 * I_) * (21 - 19 * I_)) == 1985 - I_ and sp.expand((4 + I_)**3 * (20 + I_) * (1 - I_)) == 1985 - I_)
+mp.mp.dps = 40
+check("H&A Q4 3atan(1/4) + atan(1/20) - pi/4 = -atan(1/1985)",
+      abs(3 * mp.atan(mp.mpf(1) / 4) + mp.atan(mp.mpf(1) / 20) - mp.pi / 4 + mp.atan(mp.mpf(1) / 1985)) < mp.mpf(10)**-35)
+check("H&A Q5 int_0^1 (pi x/n)^2 dx = pi^2/(3n^2) = (1/3) lambda^2 with lambda = pi/n, so R^2 ~ 0",
+      sp.simplify(sp.integrate((sp.pi * hx / hn)**2, (hx, 0, 1)) - sp.Rational(1, 3) * (sp.pi / hn)**2) == 0)
+check("H&A Q5 lambda/3 = -(n/pi)cos(pi/n) + (n/pi)^2 sin(pi/n) ~ pi/(3n) to leading order",
+      sp.limit((-(hn / sp.pi) * sp.cos(sp.pi / hn) + (hn / sp.pi)**2 * sp.sin(sp.pi / hn)) * hn, hn, sp.oo) == sp.pi / 3)
+check("H&A Q8 y = 1 + 4e^{-x^2} + e^{-2x^2} equals (e^{-x^2}+2)^2 - 3",
+      sp.expand(1 + 4 * sp.exp(-hx**2) + sp.exp(-2 * hx**2) - ((sp.exp(-hx**2) + 2)**2 - 3)) == 0)
+check("H&A Q9 Karen's fall time (2/(3k)) ln 2 = ln 4/(3k)", sp.simplify(2 * sp.log(2) / (3 * hk) - sp.log(4) / (3 * hk)) == 0)
+check("H&A Q10 3t^2 + 10Tt - 13T^2 = (t - T)(3t + 13T)", sp.expand((ht - hT) * (3 * ht + 13 * hT) - (3 * ht**2 + 10 * hT * ht - 13 * hT**2)) == 0)
+check("H&A Q11 height reached above start 5/6 m: 0.5 g h = 5g/12", abs(5 / 12 / 0.5 - 5 / 6) < 1e-15 and abs(2 - 5 / 6 - 7 / 6) < 1e-15)
+check("H&A Q14 var(Y) = 1/(8n+12) = 1/(4(2n+3))", sp.simplify(1 / (8 * hn + 12) - 1 / (4 * (2 * hn + 3))) == 0)
+
 print()
 if FAILS:
     print(f"{len(FAILS)} check(s) FAILED")

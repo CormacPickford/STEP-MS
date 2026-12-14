@@ -348,6 +348,41 @@ check("Q14 correlation = -1/2 (exact multinomial formula -sqrt(p1 p2/((1-p1)(1-p
 check("Q14 simulation (m = 30): correlation ~ -0.5", abs(corr + 0.5) < 0.01)
 check("Q14 simulation: Var(W + L + D) = 0", np.var(Wd.sum(axis=1)) == 0)
 
+# ---------------------------------------------------------------- cross-checks: 2002 Hints and Answers (M. Davies)
+hx, hu, hp, ht = sp.symbols("hx hu hp ht")
+A_ = sp.symbols("A_", positive=True)
+check("H&A Q1 V = pi(2 - (ln a)^2/a - 2ln a/a - 2/a) is pi * int_1^a (ln x/x)^2 dx",
+      sp.simplify(sp.integrate((sp.log(hx) / hx)**2, (hx, 1, A_)) - (2 - sp.log(A_)**2 / A_ - 2 * sp.log(A_) / A_ - 2 / A_)) == 0)
+check("H&A Q3 8u^2 - 10u + 2 = 0 gives u = 1, 1/4 and x = 3 + u^2 = 4, 49/16",
+      set(sp.solve(8 * hu**2 - 10 * hu + 2, hu)) == {1, sp.Rational(1, 4)} and {3 + u_**2 for u_ in (1, sp.Rational(1, 4))} == {4, sp.Rational(49, 16)})
+check("H&A Q5 (6t+2)^2 = 4(9 + 2t - 9)(t^2 + 7) reduces to 2t^3 - 9t^2 + 8t - 1 = 0, root t = 1",
+      sp.expand((6 * ht + 2)**2 - 8 * ht * (ht**2 + 7) + 4 * (2 * ht**3 - 9 * ht**2 + 8 * ht - 1)) == 0
+      and (2 * ht**3 - 9 * ht**2 + 8 * ht - 1).subs(ht, 1) == 0)
+q5 = (hx**2 + 3 * hx + 1)**2 - 2 * (hx + 2)**2
+check("H&A Q5 x^4+6x^3+9x^2-2x-7 = (x^2+3x+1)^2 - 2(x+2)^2", sp.expand(q5 - (hx**4 + 6 * hx**3 + 9 * hx**2 - 2 * hx - 7)) == 0)
+th = sp.symbols("th")
+FN = (sp.cos(th) + sp.sin(th)) / (2 * (2 * sp.cos(th) + sp.sin(th) - 1))
+check("H&A Q10 F/N = 1/2 at 0 and (3+sqrt3)/6 at 60 degrees; derivative numerator 1 + sin - cos > 0",
+      FN.subs(th, 0) == sp.Rational(1, 2) and sp.simplify(FN.subs(th, sp.pi / 3) - (3 + sp.sqrt(3)) / 6) == 0
+      and sp.simplify(sp.diff(FN, th) - (1 + sp.sin(th) - sp.cos(th)) / (2 * (2 * sp.cos(th) + sp.sin(th) - 1)**2)) == 0)
+W_ = sp.symbols("W_")
+check("H&A Q12 W = p(1+W) + (1-p)p(1+W) gives W = p(2-p)/(1-p)^2",
+      sp.simplify(sp.solve(W_ - hp * (1 + W_) - (1 - hp) * hp * (1 + W_), W_)[0] - hp * (2 - hp) / (1 - hp)**2) == 0)
+okE = True
+for p_ in (Fr(1, 3), Fr(1, 2)):
+    q_ = 1 - p_
+    for r_ in range(1, 6):
+        # game ends at the first run of r tails: E from first-step analysis over the first head
+        E_ = sum(i * p_ * q_**(i - 1) for i in range(1, r_ + 1)) + r_ * q_**r_
+        E_ = E_ / (1 - sum(p_ * q_**(i - 1) for i in range(1, r_ + 1)))
+        okE &= E_ == (1 - q_**r_) / (p_ * q_**r_)
+check("H&A Q12 second game: E = (1 - q^r)/(p q^r) from its renewal equation (p = 1/3, 1/2; r <= 5)", okE)
+check("H&A Q13 median of Exp(1/10) is 10 ln 2 ~ 6.93", abs(10 * math.log(2) - 6.931) < 1e-3)
+m_ = sp.symbols("m_", positive=True)
+V_ = sp.Rational(2, 9) * m_
+check("H&A Q14 Var(W+L) = 2m/9 = 2V + 2C with V = 2m/9 gives C = -m/9, ratio -1/2",
+      sp.solve(sp.Rational(2, 9) * m_ - (2 * V_ + 2 * sp.Symbol("C_")), sp.Symbol("C_"))[0] == -m_ / 9)
+
 print()
 print(f"{'ALL PASS' if not FAILS else 'FAILURES: ' + str(len(FAILS))}")
 sys.exit(1 if FAILS else 0)

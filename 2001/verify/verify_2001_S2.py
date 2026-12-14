@@ -299,6 +299,26 @@ emp = np.mean(np.abs(Tbar - pv) < b14)
 check("Q14 simulation (p=0.3, n=40, b=0.1): P(|Tbar-p|<b) = %.3f vs 2Phi(b/s)-1 = %.3f" % (emp, 2 * stats.norm.cdf(b14 / s) - 1),
       abs(emp - (2 * stats.norm.cdf(b14 / s) - 1)) < 0.02)
 
+# ---------------------------------------------------------------- cross-checks: 2001 Hints and Answers (S. Siklos)
+hk, hl, hp, hN = sp.symbols("hk hl hp hN", positive=True)
+check("H&A Q1 sqrt1111 ~ 266653333/8000000 is our 799959999/24000000", Fr(266653333, 8000000) == Fr(799959999, 24000000))
+check("H&A Q1 errors ~ (10/48)e-6 = 2e-7 (1 s.f.) and (100/48)e-12 = 2e-12; true errors agree to 2 s.f.",
+      abs(float(Fr(79599, 24000)) - math.sqrt(11) - 10 / 48 * 1e-6) < 0.01e-6
+      and abs(float(mp.mpf(799959999) / 24000000 - mp.sqrt(1111)) - 100 / 48 * 1e-12) < 0.05e-12)
+SN_HA = 1 - 2 / 2**(hN - 1) + 1 / 2**(2 * hN - 1) + 1 / 2**(2 * hN)
+check("H&A Q2 1 - 2^{1-N} - 2^{1-N} ... form equals 1 - 2^{2-N} + 3 2^{-2N}",
+      all(sp.simplify(SN_HA.subs(hN, n_) - (1 - sp.Integer(2)**(2 - n_) + 3 * sp.Integer(2)**(-2 * n_))) == 0 for n_ in range(1, 12)))
+check("H&A Q3 cos alpha = (l^2-3)/(l^2+5) >= 1/9 for l >= 2 (decreasing alpha)",
+      all((l_**2 - 3) / (l_**2 + 5) >= 1 / 9 - 1e-15 for l_ in np.linspace(2, 60, 2000)) and abs((4 - 3) / (4 + 5) - 1 / 9) < 1e-15)
+KE = sp.Rational(1, 2) * (4 * hk + (3 - hk)**2) / (9 * (1 + hk)**2)
+check("H&A Q10 d/dk KE is proportional to 4(k-5)/(1+k)^3 and KE(5) = 1/27 (units mu^2)",
+      sp.simplify(sp.diff(KE, hk) / (4 * (hk - 5) / (1 + hk)**3)).is_number and KE.subs(hk, 5) == sp.Rational(1, 27))
+check("H&A Q12 e^-2.8 (e^2.8 - 1)/2.8 = 5(1 - e^-2.8)/14", abs(math.exp(-2.8) * (math.exp(2.8) - 1) / 2.8 - 5 * (1 - math.exp(-2.8)) / 14) < 1e-15)
+lam = (1 - 2 * hp) / (3 - 4 * hp)
+sig2 = lam**2 * hp * (1 - hp) + sp.Rational(1, 2) * (1 - lam)**2 * hp * (1 - 2 * hp)
+check("H&A Q14 its minimum variance at lambda = (1-2p)/(3-4p) equals p(1-p)(1-2p)/(3-4p)",
+      sp.simplify(sig2 - hp * (1 - hp) * (1 - 2 * hp) / (3 - 4 * hp)) == 0)
+
 print()
 print("%d checks failed" % len(FAILS) if FAILS else "All checks passed")
 sys.exit(1 if FAILS else 0)

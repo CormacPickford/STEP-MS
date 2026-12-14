@@ -22,14 +22,17 @@ Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbque
 (\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
 
 \textbf{Provenance.} No official mark scheme for 2000 has been published, and no Freedom of Information release of
-one was found. Five of the fourteen questions are solved in S.~Siklos, \emph{Advanced Problems in Mathematics}
-(Open Book Publishers, 2016, CC BY): Q1 (Problem~11, ``Egyptian fractions''), Q6 (P43, ``The $t$ substitution''),
-Q7 (P47, ``Vector geometry''), Q12 (P72, ``Commuting by train'') and Q13 (P73, ``Collecting voles''). Our schemes were
-written independently and their answers agree with those solutions; the book was used only as a cross-check. Every
-scheme in this document is therefore \textbf{self-generated}: the solutions were worked from first principles and every
-final answer and key intermediate result was checked by computer algebra, exhaustive search, simulation or numerical
-integration (\texttt{2000/verify/verify\_2000\_S2.py}, 100 checks, all pass). Each question carries its own provenance
-label.
+one was found. UCLES/OCR did issue \emph{Hints and Answers} for the 2000 papers, written by S.~Siklos (dated 8~February 2001):
+final answers and brief hints, but \textbf{no mark allocations}. A scanned copy is in the STEP Support Programme's public folder
+of past papers (\url{https://drive.google.com/file/d/1yfBCHjJNebDkBiNNNc2_v_Jg7y-yWFLi/view}, file \texttt{2000.docx}, from
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). These schemes were first written independently;
+the booklet was found later, read from the page images, and every answer compared with it: \textbf{all fourteen agree}. Where it
+adds a method that changes the marking, that has been added to the question's notes and the question is labelled
+\textbf{adapted} (Q4, Q5); the other twelve are labelled \textbf{self-generated}, with the agreement noted. Five questions are also
+solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY): Q1 (Problem~11), Q6 (P43),
+Q7 (P47), Q12 (P72) and Q13 (P73); their answers agree too. Every final answer and key intermediate result, including each point
+taken from the booklet, was checked by computer algebra, exhaustive search, simulation or numerical integration
+(\texttt{2000/verify/verify\_2000\_S2.py}, 109 checks, all pass). Each question carries its own provenance label.
 
 \textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
 mark schemes; they are the author's judgement, not Cambridge Assessment's.
@@ -84,7 +87,7 @@ stages. Where the question gives an answer (AG), the final A or E mark needs a c
 
 %% =====================================================================
 \question{1}{Unit fractions}
-\provenance{self}{Written for this project. Siklos, \emph{Advanced Problems in Mathematics}, Problem~11
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme. Siklos, \emph{Advanced Problems in Mathematics}, Problem~11
 (``Egyptian fractions, 2000 Paper~II'') solves this question; our answers agree with it.}
 \qsummary{From $\frac12=\frac13+\frac16$ and $\frac13=\frac14+\frac1{12}$, guess $\frac1N=\frac1a+\frac1b$ and prove every unit
 fraction is a sum of two distinct unit fractions. Using $(a-N)(b-N)=N^2$, show the representation is unique when $N$ is
@@ -130,7 +133,7 @@ representation of $\frac1p$ and of $\frac2p$ for every prime $p<400$, several fo
 
 %% =====================================================================
 \question{2}{Repeated factors of a polynomial}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Show that $(x-a)^2\mid\p(x)$ implies $\p'(a)=0$; state and prove the analogue for $(x-a)^4$. Given that
 $x^6+4x^5-5x^4-40x^3-40x^2+32x+k$ has a factor $(x-a)^4$, find $k$.}
 
@@ -169,7 +172,7 @@ factorisation (\texttt{verify\_2000\_S2.py}, Q2).}
 
 %% =====================================================================
 \question{3}{Small errors in a triangle}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{With $b=8+\epsilon_1$, $c=3+\epsilon_2$, $A=\frac\pi3+\epsilon_3$ (small errors), show
 $a\approx7+\eta$ with $\eta=(13\epsilon_1-2\epsilon_2+24\sqrt3\,\epsilon_3)/14$; then, given bounds on the
 $|\epsilon_i|$, find the range of $\eta$.}
@@ -210,7 +213,7 @@ $0.196/14=0.014$ (\texttt{verify\_2000\_S2.py}, Q3).}
 
 %% =====================================================================
 \question{4}{De Moivre's theorem and $\arctan$ identities}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2000 \emph{Hints and Answers} (S.~Siklos), which reaches the same answers. Taken from it: a shorter product for the second identity (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{Prove the product formula for $\cos\theta+\ii\sin\theta$ and de Moivre's theorem for positive integers $n$.
 Using $(5-\ii)^2(1+\ii)$, prove $\arctan\frac7{17}+2\arctan\frac15=\frac\pi4$; prove also
 $3\arctan\frac14+\arctan\frac1{20}+\arctan\frac1{1985}=\frac\pi4$.}
@@ -247,13 +250,14 @@ is positive and $3\arctan\frac14<\frac34$, etc.), so $j=0$, which is the identit
 \begin{examnotes}
 \item An ``otherwise'' route via $\tan(A+B)$ formulae earns full marks if the range argument is made.
 \item Without any argument that the angles lie in the right interval, lose the two E marks only.
+\item \emph{Hints and Answers} route for the second identity: $(4+\ii)^3(20+\ii)(1-\ii)=(52+47\ii)(21-19\ii)=1985-\ii$, so $3\arctan\frac14+\arctan\frac1{20}-\frac\pi4=-\arctan\frac1{1985}$ (with the same range argument). The numbers are smaller than in the product used above; full credit, with the same marks.
 \end{examnotes}
 \verified{the products exactly (sympy); both identities to 45 decimal places (mpmath); de Moivre at random angles
 (\texttt{verify\_2000\_S2.py}, Q4).}
 
 %% =====================================================================
 \question{5}{Best linear approximation}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2000 \emph{Hints and Answers} (S.~Siklos), which reaches the same answers. Taken from it: the shortcut of approximating the integrand before integrating (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{Choosing $\lambda$ to minimise $\int_0^1(\f(x)-\lambda x)^2\,\dd x$, show $\lambda=3\int_0^1x\f(x)\,\dd x$ and
 $R^2=\int_0^1\f^2\,\dd x-\frac13\lambda^2$. For $\f(x)=\sin(\pi x/n)$ show $\lambda\approx\pi/n$ for large $n$ and
 $R\to0$; explain why these are expected.}
@@ -298,13 +302,14 @@ $\lambda=\kappa-\frac{\kappa^3}{10}+\dots$ and $R^2=\frac{\kappa^6}{1575}+\dots$
 after removing its component along $x$.
 \item ``$R\to0$ because $\f\to0$'' is a correct argument (it bounds $R^2$ by $\int\f^2$) and earns the E mark; the M and A
 marks for $\int\f^2$ are still needed for full credit.
+\item \emph{Hints and Answers}: it is acceptable, and much quicker, to approximate the integrand before integrating, e.g.\ $\int_0^1\sin^2(\pi x/n)\,\dd x\approx\int_0^1(\pi x/n)^2\,\dd x=\frac{\pi^2}{3n^2}$, so $R^2\approx\frac{\pi^2}{3n^2}-\frac{\pi^2}{3n^2}=0$. Full credit for the approximation marks by this route.
 \end{examnotes}
 \verified{stationarity and minimum of $J$; the $R^2$ identity; closed form and series of $\lambda$; $\int\f^2$ and its series;
 $R^2=\kappa^6/1575+O(\kappa^8)$; quadrature at $n=10$ (\texttt{verify\_2000\_S2.py}, Q5).}
 
 %% =====================================================================
 \question{6}{The $t$ substitution}
-\provenance{self}{Written for this project. Siklos, Problem~43 (``The $t$ substitution, 2000 Paper~II''), solves this
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme. Siklos, Problem~43 (``The $t$ substitution, 2000 Paper~II''), solves this
 question; our answers agree with it.}
 \qsummary{With $t=\tan\frac12\theta$, prove the formulae for $\sin\theta$, $\cos\theta$ and $(1+\cos\theta)/\sin\theta=
 \tan(\frac12\pi-\frac12\theta)$. Use the substitution to show $\int_0^{\pi/2}\frac{\dd\theta}{1+\cos\alpha\sin\theta}=
@@ -347,7 +352,7 @@ transformed $t$-integral (\texttt{verify\_2000\_S2.py}, Q6).}
 
 %% =====================================================================
 \question{7}{A line at a fixed angle}
-\provenance{self}{Written for this project. Siklos, Problem~47 (``Vector geometry, 2000 Paper~II''), solves this question;
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme. Siklos, Problem~47 (``Vector geometry, 2000 Paper~II''), solves this question;
 our answers agree with it.}
 \qsummary{The line $l$ is $\vect r=\lambda\vect s$ with $\vect s=(\cos\theta+\sqrt3)\vect i+\sqrt2\sin\theta\,\vect j+
 (\cos\theta-\sqrt3)\vect k$. Find the angle between $l$ and $\vect r=\mu(a\vect i+b\vect j+c\vect k)$; show there is a line
@@ -398,7 +403,7 @@ $CP\perp m$; the parametrisation of the full circle (\texttt{verify\_2000\_S2.py
 
 %% =====================================================================
 \question{8}{Separable differential equations}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{(i) Solve $y'+4x\ee^{-x^2}(y+3)^{1/2}=0$ ($x\ge0$) with $y(0)=6$ and show $y\to1$. (ii) For
 $y'-x\ee^{6x^2}(y+3)^{1-k}=0$, find $k$ such that $\ee^{-3x^2}y$ tends to a finite non-zero limit, and find the limit.}
 
@@ -444,7 +449,7 @@ paper and has no bearing on the question.
 
 %% =====================================================================
 \question{9}{Free fall with air resistance}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Jane falls with resistance $kv$ per unit mass, Karen with $kv+(2k^2/g)v^2$. Show Jane's speed never reaches
 $g/k$ and find Karen's analogue. Show Jane reaches $g/(3k)$ after time $k^{-1}\ln\frac32$; find Karen's time to the same speed.}
 
@@ -484,7 +489,7 @@ $\ln4/(3k)$ symbolically and by an event-located numerical solution; Karen's spe
 
 %% =====================================================================
 \question{10}{A double pulley system}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{A string over a fixed pulley carries a 4\,kg particle $A$ on one end and a light pulley on the other; over that
 pulley a string carries 2\,kg ($B$) and 1\,kg ($C$). With $A$ held, $B$ and $C$ are released from rest: find their
 accelerations. After $T$\,s $A$ is released: find all three accelerations, and the speed of $A$ when $B$ has moved a total
@@ -545,7 +550,7 @@ phase 2 and the string-length constraint (\texttt{verify\_2000\_S2.py}, Q10).}
 
 %% =====================================================================
 \question{11}{An elastic string that goes slack}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{A string of natural length 1.5\,m, modulus $5g$\,N, hangs from the ceiling (height 2.5\,m) with a 0.5\,kg
 particle $P$, released from rest 0.5\,m above the floor. Show the string becomes slack but $P$ does not reach the
 ceiling; show that while the string is taut the motion is SHM, and that $P$ returns to its start after the given time.}
@@ -588,7 +593,7 @@ elastic/slack) that returns $P$ to rest at its start at exactly the given time a
 
 %% =====================================================================
 \question{12}{Henry the commuter}
-\provenance{self}{Written for this project. Siklos, Problem~72 (``Commuting by train, 2000 Paper~II''), solves this
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme. Siklos, Problem~72 (``Commuting by train, 2000 Paper~II''), solves this
 question; our answers agree with it.}
 \qsummary{Henry takes the 07:15 to King's Cross (prob.\ $p$; journey $N(55,25)$, then $N(30,144)$ to work) or the 07:20 to
 Liverpool Street (journey $N(65,16)$, then $N(25,9)$); he starts at 09:00. Show the first route is more likely to make him
@@ -631,7 +636,7 @@ numerical value (\texttt{verify\_2000\_S2.py}, Q12).}
 
 %% =====================================================================
 \question{13}{Capture--recapture of voles}
-\provenance{self}{Written for this project. Siklos, Problem~73 (``Collecting voles, 2000 Paper~II''), solves this question;
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme. Siklos, Problem~73 (``Collecting voles, 2000 Paper~II''), solves this question;
 our answers agree with it.}
 \qsummary{200 voles are marked and released; a second sample of 200 contains 11 marked. Show the probability is
 $p_N=k\,((N-200)!)^2/(N!\,(N-389)!)$, and find the $N$ maximising $p_N$. After marking the second sample, write down the
@@ -671,7 +676,7 @@ These probabilities sum to 1 over $j=0,\dots,200$ (every possible number of mark
 
 %% =====================================================================
 \question{14}{The median of uniform variables}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2000 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{$Y$ is the median of $2n+1$ independent $U(0,1)$ variables, with density $ky^n(1-y)^n$ on $[0,1]$. Using the beta
 integral, show $k=(2n+1)!/(n!)^2$ and find $\E(Y)$ and $\Var(Y)$. Hence show that for any $d>0$,
 $\Prob(|Y-\frac12|<d/\sqrt n)<\Prob(|\bar X-\frac12|<d/\sqrt n)$ for large $n$ (both approximately normal).}

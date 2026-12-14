@@ -21,13 +21,19 @@ Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbque
 \end{tabular}}\\[2pt]
 (\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
 
-\textbf{Provenance.} No official mark scheme for 2003 has been published (the earliest Cambridge solutions
-material that is publicly available is for 2004), and no Freedom of Information release of one was found. None of the
-fourteen questions is among the problems solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book
-Publishers, 2016), whose sources stop at 2002 apart from one 2015 problem. Every scheme in this document is therefore
-\textbf{self-generated}: the solutions were worked from first principles and every final answer and key intermediate
-result was checked by computer algebra, exact arithmetic, simulation or numerical integration
-(\texttt{2003/verify/verify\_2003\_S2.py}, 82 checks, all pass). Each question carries its own provenance label.
+\textbf{Provenance.} No official mark scheme for 2003 has been published, and no Freedom of Information release of
+one was found. UCLES did issue \emph{Hints and Answers} for the 2003 papers (Paper~II by R.~Norden, dated 25~September 2003):
+brief hints, final answers and some marking guidance, but \textbf{no mark allocations}. A scanned copy is in the STEP Support
+Programme's public folder of past papers (\url{https://drive.google.com/file/d/1EYCLw_qsZ4TaiFB6N_E543IfcX1-0jJS/view}, file
+\texttt{2003.docx}, from \url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). These schemes were first
+written independently; the booklet was found later, read from the page images, and every answer compared with it. \textbf{All
+fourteen agree}. Its guidance changes the marking in two places, which have been adopted: a minimum found by calculus in Q1(iii)
+must be justified, and the Q14 sketch must show a vertical tangent at $(0,1)$ and a finite gradient at $(1,0)$. Those two questions
+are labelled \textbf{adapted}; the other twelve are \textbf{self-generated}, with the agreement noted. (The booklet misprints one
+step of Q12; see that label.) None of the fourteen questions is among the problems solved in S.~Siklos, \emph{Advanced Problems in
+Mathematics} (Open Book Publishers, 2016). Every final answer and key intermediate result, including the booklet's own key steps,
+was checked by computer algebra, exact arithmetic, simulation or numerical integration
+(\texttt{2003/verify/verify\_2003\_S2.py}, 97 checks, all pass). Each question carries its own provenance label.
 
 \textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
 mark schemes; they are the author's judgement, not Cambridge Assessment's.
@@ -87,7 +93,7 @@ $R=\frac73mg$; $|\vect a_P|=\frac g{18}$.\\
 
 %% =====================================================================
 \question{1}{Three linear equations}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2003 \emph{Hints and Answers} (R.~Norden), which reaches the same answers. Taken from it: its point that a minimum found by calculus must be justified (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{For the system $ax-y-z=3$, $2ax-y-3z=7$, $3ax-y-5z=b$: (i) if $a=0$, show there is a solution only when $b=11$;
 (ii) if $a\ne0$ and $b=11$, show there is a solution with $z=\lambda$ for every $\lambda$; (iii) for $a=2$, $b=11$ find the
 solution minimising $x^2+y^2+z^2$; (iv) find a value of $a$ for which there is a solution with $x>10^6$ and $y^2+z^2<1$.}
@@ -125,13 +131,14 @@ State $b=11$ (the system is inconsistent otherwise).
 \item The determinant of the coefficient matrix is $0$ for every $a$, so the system never has a unique solution; candidates
 who say ``$\det\ne0$, so unique'' lose the E marks.
 \item In (iv) the largest admissible $a$ is just under $4\times10^{-6}$ (with $\lambda\to0$); any correct example earns full marks.
+\item \emph{Hints and Answers}: completing the square, $3(\lambda+1)^2+2$, is the most expeditious route to (iii). A candidate who differentiates instead ($6\lambda+6=0$) earns the M1 and the first A1, but the second A1 needs the stationary point shown to be a minimum (e.g.\ $\frac{\dd^2}{\dd\lambda^2}=6>0$, or the positive $\lambda^2$ coefficient); an unjustified ``minimum'' loses it.
 \end{examnotes}
 \verified{the general solution substituted in all three equations; the minimum by calculus; the example in exact arithmetic
 (\texttt{verify\_2003\_S2.py}, Q1).}
 
 %% =====================================================================
 \question{2}{Two formulae for $\pi$}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{Write down a solution of $4\cos\theta+2\sqrt3\sin\theta=5$ with $\frac\pi4<\theta<\frac\pi2$; hence show
 $\pi=3\arccos(5/\sqrt{28})+3\arctan(\sqrt3/2)$. Show also that $\pi=4\arcsin(7\sqrt2/10)-4\arctan(3/4)$.}
 
@@ -176,7 +183,7 @@ the other root lies outside $(\frac\pi4,\frac\pi2)$ (\texttt{verify\_2003\_S2.py
 
 %% =====================================================================
 \question{3}{Irrational cube roots}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{Prove that the cube root of an irrational number is irrational. Given that $\sqrt[3]5$ is irrational, prove by
 induction that $u_n=5^{1/3^n}$ is irrational for every positive integer $n$. Hence give an infinite sequence of irrational
 numbers converging to a given integer $m$.}
@@ -225,7 +232,7 @@ separately loses the final B mark.
 
 %% =====================================================================
 \question{4}{Area of a minor segment}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), which also stresses the modulus in the distances, already marked here.}
 \qsummary{Show that the line $y=d$ ($d>0$) cuts off from the circle $x^2+y^2=R^2$ a minor segment of area
 $R^2\arccos(d/R)-d\sqrt{R^2-d^2}$ $(*)$. Say how $(*)$ must be changed for (i) the line $y=c$ and the circle
 $(x-a)^2+(y-b)^2=R^2$; (ii) $y=mx+c$ and $x^2+y^2=R^2$; (iii) $y=mx+c$ and $(x-a)^2+(y-b)^2=R^2$ (the line meeting the circle).}
@@ -268,7 +275,7 @@ area for four line/circle pairs (\texttt{verify\_2003\_S2.py}, Q4).}
 
 %% =====================================================================
 \question{5}{Midpoints in a tetrahedron}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{$A$, $B$, $P$ have position vectors $a\vect i$, $b\vect j$, $l\vect i+m\vect j+n\vect k$ ($a,b,n\ne0$); $E,F,G,H$ are the
 midpoints of $OA$, $BP$, $OB$, $AP$. Show that $EF$ and $GH$ meet, at $S$ say. $D$ is $d\vect k$ ($d\ne0$); find $T$ such that $S$
 is the midpoint of $DT$, and find $d$ in terms of $n$ if $T$ lies in the plane $OAB$.}
@@ -315,7 +322,7 @@ opposite edges all bisect each other there.
 
 %% =====================================================================
 \question{6}{Iterating $|x-1|$}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{With $\f(x)=|x-1|$ and $\g_n=\f^n$ ($n$-fold composition), sketch $\g_1,\dots,\g_4$. With
 $\h(x)=|\sin\frac{\pi x}2|$, show that for even $n$, $\int_0^n\bigl(\h(x)-\g_n(x)\bigr)\dd x=\frac{2n}\pi-\frac n2$.}
 
@@ -397,7 +404,7 @@ for $n=1,\dots,8$; $\h\ge\g_4$ on $[0,4]$ (\texttt{verify\_2003\_S2.py}, Q6).}
 
 %% =====================================================================
 \question{7}{An integral bound for $\sum 1/n^2$}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{Show that $\int_{\ee^{1/n}}^\infty\frac{\ln x}{x^{n+1}}\dd x=\frac2{n^2\ee}$ for $n>0$ (one may assume $\frac{\ln x}x\to0$).
 Explain why $\int_b^\infty\frac{\ln x}{x^{n+1}}\dd x<\int_a^\infty\frac{\ln x}{x^{n+1}}\dd x$ when $1<a<b$. Deduce that for any integer
 $N>1$, $\sum_{n=1}^N\frac1{n^2}<\frac\ee2\int_{\ee^{1/N}}^\infty\frac{1-x^{-N}}{x^2-x}\ln x\dd x$.}
@@ -438,7 +445,7 @@ numerically for $N=2,3,5,10$ (\texttt{verify\_2003\_S2.py}, Q7).}
 
 %% =====================================================================
 \question{8}{A separable differential equation}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), which also finds the stationary points directly from the differential equation, as here, and calls differentiating the solution an inferior route.}
 \qsummary{Solve $\frac{\dd y}{\dd t}+k\frac{t^2-3t+2}{t+1}y=0$ with $y=A>0$ at $t=0$. Show $y$ has two stationary values whose
 ratio is $(\frac32)^{6k}\ee^{-5k/2}$. Describe $y$ as $t\to+\infty$ for $k>0$ and $k<0$, and sketch $y$ for $t>0$ in each case.}
 
@@ -501,7 +508,7 @@ turning points and the limits for $k=\pm1$ (\texttt{verify\_2003\_S2.py}, Q8).}
 
 %% =====================================================================
 \question{9}{Rod against a fixed cylinder}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), which recommends the triangle of forces with the sine rule (already given full marks in the notes) over resolving.}
 \qsummary{A uniform rod $AB$ of weight $W$ rests with $A$ on a rough horizontal floor and touching, at a point $C$ with $AC>CB$,
 a rough cylinder fixed to the floor with horizontal axis perpendicular to the vertical plane of the rod. The rod makes angle $\alpha$
 with the horizontal; coefficients of friction are $\tan\lambda_1$ (floor) and $\tan\lambda_2$ (cylinder). Show that if friction is limiting
@@ -551,7 +558,7 @@ triangle-of-forces calculation (\texttt{verify\_2003\_S2.py}, Q9).}
 
 %% =====================================================================
 \question{10}{Bead, string and particle}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{A bead $B$ (mass $m$) on a rough horizontal wire is joined to a fixed point $A$ of the wire by a light inextensible string
 of length $2\ell$, at whose midpoint is a particle $P$ of mass $3m$. $B$ is held at distance $\ell$ from $A$ and released. With $a_1$, $a_2$
 the horizontal and vertical components of $P$'s initial acceleration, show $a_1=\sqrt3a_2$ and that $B$'s initial acceleration has magnitude
@@ -605,7 +612,7 @@ $B$; $a_1=\sqrt3a_2$ and $|\ddot{\vect r}_B|=2a_1$ (\texttt{verify\_2003\_S2.py}
 
 %% =====================================================================
 \question{11}{Projectile with a speed boost}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{$P_1$ is projected with speed $V$ at elevation $\alpha>45^\circ$ from a horizontal plane. Find its time of flight $T_1$, and show
 that its direction first makes $45^\circ$ with the horizontal at time $\frac12(1-\cot\alpha)T_1$. $P_2$ is projected in the same way, but
 its speed is instantaneously doubled when its direction first makes $45^\circ$ with the horizontal; with $T_2$ its time of flight, show
@@ -650,7 +657,7 @@ reached before the top), consistent with the formula.
 
 %% =====================================================================
 \question{12}{A branching process}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), whose quadratic for $p$ is misprinted as $16p^2-16p-3=0$ (it should read $16p^2-16p+3=0$; the roots $\frac14$, $\frac34$ it states are right).}
 \qsummary{Each particle lives $T$ seconds then splits into $X\sim\mathrm B(2,p)$ particles; one particle exists at $t=0$; $X_n$ is the
 number in $nT<t<(n+1)T$. Show $\Prob(X_1=2,X_2=2)=6p^4q^2$. Given $\Prob(X_1=2\mid X_2=2)=\frac9{25}$, find the possible $p$. Explain why
 $\E(X_n)=2p\,\E(X_{n-1})$, find $\E(X_n)$, and show that it tends to $0$ for one value of $p$ and to $+\infty$ for the other.}
@@ -692,7 +699,7 @@ $p=\frac34$: $\E(X_n)=(\frac32)^n\to+\infty$.
 
 %% =====================================================================
 \question{13}{Zero-truncated Poisson}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (R.~Norden), which adds nothing that changes the scheme.}
 \qsummary{$X$ takes values $1,2,\dots$ with $\Prob(X=k)=A\frac{\lambda^k\ee^{-\lambda}}{k!}$. Show $A=(1-\ee^{-\lambda})^{-1}$; find the mean
 $\mu$; show $\Var X=\mu(1-\mu+\lambda)$ and deduce $\lambda<\mu<1+\lambda$. Use a normal approximation to find $\Prob(X=\lambda)$ when
 $\lambda=100$, to 2 decimal places.}
@@ -735,7 +742,7 @@ against the exact $0.03986$ (\texttt{verify\_2003\_S2.py}, Q13).}
 
 %% =====================================================================
 \question{14}{Testing a die with a geometric count}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2003 \emph{Hints and Answers} (R.~Norden), which reaches the same answers. Taken from it: its requirement on the gradients at the ends of the sketched curve, which changes the third sketch mark (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{A die shows a six with probability $p$, which is either $A$ or $B$ ($0<A<B<1$). To test $H_0$: $p=B$ against $H_1$: $p=A$, the
 die is thrown until the first six; $X$ is the number of throws, and $H_0$ is accepted if $X\le M$. With $\alpha$ the probability of
 accepting $H_1$ when $H_0$ is true and $\beta$ the probability of accepting $H_0$ when $H_1$ is true, show $\beta=1-\alpha^K$ where $K$
@@ -770,7 +777,7 @@ $0<A<B<1\Rightarrow1>1-A>1-B>0\Rightarrow0<-\ln(1-A)<-\ln(1-B)$, so $0<K<1$.
 \addplot[black!40,dashed,domain=0:1]{1-x};
 \end{axis}
 \end{tikzpicture}
-& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 through $(0,1)$ and $(1,0)$; B1 decreasing; B1 convex, below the line $\beta=1-\alpha$ (as $0<K<1$). \\
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 through $(0,1)$ and $(1,0)$; B1 decreasing; B1 convex, below the line $\beta=1-\alpha$ (as $0<K<1$), with a vertical tangent at $(0,1)$ and finite gradient $-K$ at $(1,0)$ (see notes). \\
 Only the points with $\alpha=(1-B)^M$, $M=0,1,2,\dots$ are attainable.
 & \mk{B}{1} & \\
 Interpretation: increasing $M$ lowers $\alpha$ but raises $\beta$; there is a trade-off.
@@ -781,6 +788,7 @@ Interpretation: increasing $M$ lowers $\alpha$ but raises $\beta$; there is a tr
 \item Curve sketched for $K=\frac12$. A sketch that shows $\beta=1-\alpha^K$ as concave (above the chord) loses the third B1; with
 $0<K<1$, $\alpha^K>\alpha$ so $\beta<1-\alpha$.
 \item Interchanging $\alpha$ and $\beta$ (e.g.\ $\alpha=\Prob(X\le M\mid p=B)$) is a misreading; award at most the method marks.
+\item \emph{Hints and Answers}: the sketch must show a finite negative gradient at $(1,0)$ (it is $-K$) and a vertical tangent at $(0,1)$ ($\dd\beta/\dd\alpha=-K\alpha^{K-1}\to-\infty$ as $\alpha\to0$). Both are now needed for the third sketch B1.
 \end{examnotes}
 \verified{$\beta=1-\alpha^K$ for $M=1,2,5,10$ with $A=0.2$, $B=0.35$; $0<K<1$ for three pairs; $\alpha$ by simulation of $4\times10^5$
 geometric variables (\texttt{verify\_2003\_S2.py}, Q14).}

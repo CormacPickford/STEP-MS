@@ -21,14 +21,18 @@ Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbque
 \end{tabular}}\\[2pt]
 (\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
 
-\textbf{Provenance.} No official mark scheme for 2001 has been published (the earliest Cambridge solutions
-material that is publicly available is for 2004), and no Freedom of Information release of one was found. Two of the
-fourteen questions are solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY):
-Q5 (Problem~50, ``More curve sketching'') and Q12 (P69, ``Lottery''). Our schemes were written independently and their
-answers agree with those solutions; the book was used only as a cross-check. Every scheme in this document is therefore
-\textbf{self-generated}: the solutions were worked from first principles and every final answer and key intermediate
-result was checked by computer algebra, exact arithmetic, simulation or numerical integration
-(\texttt{2001/verify/verify\_2001\_S2.py}, 77 checks, all pass). Each question carries its own provenance label.
+\textbf{Provenance.} No official mark scheme for 2001 has been published, and no Freedom of Information release of
+one was found. UCLES/OCR did issue \emph{Hints and Answers} for the 2001 papers, written by S.~Siklos (dated 11~November 2001):
+final answers and brief hints, but \textbf{no mark allocations}. A scanned copy is in the STEP Support Programme's public folder
+of past papers (\url{https://drive.google.com/file/d/1gFVD8Th4KksGw1f25NngwdDC14FUYzTi/view}, file \texttt{2001.docx}, from
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). These schemes were first written independently;
+the booklet was found later, read from the page images, and every answer compared with it. \textbf{All fourteen agree} (the scan
+cuts off part of Q5, but what survives agrees). Its calculus route to the Q10 minimum has been added to that question's notes,
+and Q10 is labelled \textbf{adapted}; the other thirteen are labelled \textbf{self-generated}, with the agreement noted. Two
+questions are also solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016, CC BY): Q5
+(Problem~50) and Q12 (P69); their answers agree too. Every final answer and key intermediate result, including each point taken
+from the booklet, was checked by computer algebra, exact arithmetic, simulation or numerical integration
+(\texttt{2001/verify/verify\_2001\_S2.py}, 84 checks, all pass). Each question carries its own provenance label.
 
 \textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
 mark schemes; they are the author's judgement, not Cambridge Assessment's.
@@ -92,7 +96,7 @@ probability $\frac12$.\\
 
 %% =====================================================================
 \question{1}{Binomial approximations to surds}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Find the degree-2 binomial approximation to $\sqrt{1-x}$; with $x=\frac1{100}$ deduce $\sqrt{11}\approx\frac{79599}{24000}$ and
 estimate the error to 1 s.f.\ from the first neglected term. Find a rational approximation to $\sqrt{1111}$ with error about $2\times10^{-12}$.}
 
@@ -136,7 +140,7 @@ with mpmath (\texttt{verify\_2001\_S2.py}, Q1).}
 
 %% =====================================================================
 \question{2}{Sums with integer parts}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Sketch $[x/N]$ for $0<x<2N$. Prove $\sum_{k=1}^{2N}(-1)^{[k/N]}k=2N-N^2$; find $S_N=\sum_{k=1}^{2N}(-1)^{[k/N]}2^{-k}$ and its
 limit as $N\to\infty$.}
 
@@ -190,7 +194,7 @@ $1-2^{2-N}+2^{-2N}$ for $S_N$ (A0 for $S_N$, but the limit 1 earns M1 A1 ft).
 
 %% =====================================================================
 \question{3}{Diagonals of a cuboid}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{A cuboid has $AB=2$, $BC=1$, $AE=\lambda$. Show the acute angle $\alpha$ between diagonals $AG$ and $BH$ has
 $\cos\alpha=\bigl|\frac{3-\lambda^2}{5+\lambda^2}\bigr|$; show the volume-to-surface ratio $R$ is less than $\frac13$; prove
 $R\ge\frac14\Rightarrow\alpha\le\arccos\frac19$.}
@@ -233,7 +237,7 @@ a numerical sweep of $\lambda\in(0,50]$ checking the formula and $\alpha\le\arcc
 
 %% =====================================================================
 \question{4}{Zeros of trigonometric sums}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{For $\f(x)=P\sin x+Q\sin2x+R\sin3x$, show that if $Q^2<4R(P-R)$ then $\f(x)=0$ only at $x=m\pi$ (using
 $\sin3x=\sin x(4\cos^2x-1)$). Find the largest root of $\g(x)=\sin2nx+\sin4nx-\sin6nx$ in $0<x<\frac12\pi$, separately for $n$ even
 and $n$ odd.}
@@ -276,7 +280,7 @@ numerically (sign changes and root refinement) for $n=1,\dots,8$ agrees with bot
 
 %% =====================================================================
 \question{5}{Two curves from their gradients}
-\provenance{self}{Written for this project. Siklos, \emph{Advanced Problems in Mathematics}, Problem~50 (``More curve
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), as far as the scan goes (the bottom of its page~2, with part of the $C_1$ sketch, is cut off); it adds nothing that changes the scheme. Siklos, \emph{Advanced Problems in Mathematics}, Problem~50 (``More curve
 sketching'', 2001 Paper~II) solves this question; our answers agree with it.}
 \qsummary{$C_1$ passes through $O$ with gradient $x(1-x^2)\ee^{-x^2}$: show it has a minimum at $O$ and a maximum at
 $(1,\frac12\ee^{-1})$, find the other stationary point, and sketch it. $C_2$ passes through $O$ with gradient $x(1-x^2)\ee^{-x^3}$:
@@ -329,7 +333,7 @@ second derivatives of $C_2$; the limit $0.1537$ of $C_2$ (\texttt{verify\_2001\_
 
 %% =====================================================================
 \question{6}{Integrals with inverse tangents}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Show $\int_0^1\frac{x^4}{1+x^2}\dd x=\frac\pi4-\frac23$. Evaluate (i) $\int_0^1x^3\tan^{-1}\frac{1-x}{1+x}\dd x$ and (ii)
 $\int_0^1\frac{(1-y)^3}{(1+y)^5}\tan^{-1}y\,\dd y$.}
 
@@ -375,7 +379,7 @@ both answers by 30-digit quadrature; the substitution's Jacobian (\texttt{verify
 
 %% =====================================================================
 \question{7}{A regular 12-gon in the Argand diagram}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which uses the same rotation (its `i.e.\ $-\arctan(2+\sqrt3)$' is a slip for $\pi-\arctan(2+\sqrt3)=\frac{7\pi}{12}$, the angle it actually applies).}
 \qsummary{$O=0$, $P=2$, and $OP=PQ=QR=RS$ with angles $OPQ$, $PQR$, $QRS$ each $\frac{5\pi}6$, so that $O,P,Q,R,S$ are vertices of a
 regular 12-gon in the upper half-plane. Show $Q=2+\sqrt3+\ii$, find $S$, and, with $C$ the centre of the circle through $O,P,Q$,
 show that rotating the polygon anticlockwise about $O$ until $C$ first lies on the real axis takes $S$ to
@@ -434,7 +438,7 @@ negative real axis; all twelve vertices in $\operatorname{Im}z\ge0$ (\texttt{ver
 
 %% =====================================================================
 \question{8}{A differential equation with a periodic coefficient}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{$\f$ has period 1 and is positive: give an example. With $\F'=\f$, $\F(0)=0$, show $\F(n)=n\F(1)$ for positive integers $n$.
 If $y'+\f(x)y=0$ and $y(0)=1$, show $y(n)\to0$ as $n\to\infty$ through the integers.}
 
@@ -475,7 +479,7 @@ $\ee^{-n\F(1)}$ for $n\le6$ (\texttt{verify\_2001\_S2.py}, Q8).}
 
 %% =====================================================================
 \question{9}{Air resistance from an energy law}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{A unit mass projected up with speed $u$ feels total force (gravity plus resistance) $F=\alpha\ee^{-\beta x}$ on the way up.
 Find the energy expended in reaching height $x$; show $F=\frac12\beta v^2+\alpha-\frac12\beta u^2$; explain why $\alpha=\frac12\beta u^2+g$;
 find the air resistance on the way down at distance $y$ below the top.}
@@ -519,7 +523,7 @@ resistance $g(1-\ee^{-\beta y})$ (\texttt{verify\_2001\_S2.py}, Q9).}
 
 %% =====================================================================
 \question{10}{Two particles and a wall}
-\provenance{self}{Written for this project.}
+\provenance{adapted}{Written for this project, then checked against and supplemented from the 2001 \emph{Hints and Answers} (S.~Siklos), which reaches the same answers. Taken from it: the calculus route to the minimum (note below). The booklet gives no marks; the allocation is ours.}
 \qsummary{$A$ (mass $m$) moves at speed $u$ towards $B$ (mass $km$, at rest), beyond which is a wall perpendicular to $AB$; restitution $e_1$
 between the particles and $e_2$ at the wall. Show a second collision occurs if $k<\frac{1+e_2(1+e_1)}{e_1}$; with $e_1=\frac13$,
 $e_2=\frac12$, $k<5$, show the kinetic energy just after $B$ rebounds exceeds $\frac{mu^2}{27}$.}
@@ -555,13 +559,14 @@ This is positive because $k\neq5$ (indeed $k<5$).
 who reach $9k^2-90k+225>0$ and factorise it earn full marks.
 \item Sign conventions: any consistent convention. A candidate who omits the case $v_A<0$ (A rebounds) but writes the correct
 inequality earns the E mark only if the inequality is justified for both signs.
+\item \emph{Hints and Answers} route: differentiate the kinetic energy $\frac{mu^2}2\cdot\frac{4k+(3-k)^2}{9(1+k)^2}$ with respect to $k$; the derivative is proportional to $\frac{4(k-5)}{(1+k)^3}$, so the energy decreases for $0<k<5$ towards $\frac{mu^2}{27}$ at $k=5$. Full credit for the last four marks if the monotonicity on $0<k<5$ is stated (a bare `stationary point at $k=5$, so a minimum' earns M1 A1 only, as $k=5$ is excluded).
 \end{examnotes}
 \verified{momentum and restitution (sympy); the second-collision condition; the kinetic energy and the identity
 $\text{KE}-\frac{mu^2}{27}=\frac{mu^2(k-5)^2}{54(1+k)^2}$; the bound $5$ (\texttt{verify\_2001\_S2.py}, Q10).}
 
 %% =====================================================================
 \question{11}{A two-stage missile}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{A missile launched with velocity components $(u,v)$ splits at the top; fragment $P$ keeps horizontal speed $u$ and moves
 vertically up at $v_e$. Show $P$ lands at distance $R$ with $\frac{gR}u=v+v_e+\sqrt{v_e^2+v^2}$; with $D>\frac{2uv}g$, show $R>D$ if
 $v_e>\frac{gD}{2u}\cdot\frac{gD-2uv}{gD-uv}$.}
@@ -601,7 +606,7 @@ exactly when $v_e$ exceeds the threshold (\texttt{verify\_2001\_S2.py}, Q11).}
 
 %% =====================================================================
 \question{12}{A lottery syndicate}
-\provenance{self}{Written for this project. Siklos, \emph{Advanced Problems in Mathematics}, Problem~69 (``Lottery'', 2001
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme. Siklos, \emph{Advanced Problems in Mathematics}, Problem~69 (``Lottery'', 2001
 Paper~II) solves this question; our answers agree with it.}
 \qsummary{Numbers $1$ to $N$ ($N$ large), \pounds1 tickets, jackpot shared equally among holders of the winning number. A syndicate buys
 one ticket on every number; $3.8N$ tickets are sold in all, and the others choose at random. Find the most probable number of winning
@@ -641,7 +646,7 @@ $N=1000$ agrees to $10^{-3}$ (\texttt{verify\_2001\_S2.py}, Q12).}
 
 %% =====================================================================
 \question{13}{Lifetimes of light bulbs}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{$\Prob(T>t)=(1+kt)^{-\alpha}$ with $\alpha>1$: find the median $M$ and mean $m$. Nine bulbs are run to failure; the fifth
 fails at 1000 hours and the mean lifetime is 2400 hours. Show $\alpha\approx2$ and find $k$; estimate the probability that a bulb that has
 lasted $M$ hours lasts a further $m-M$ hours.}
@@ -680,7 +685,7 @@ probability for both estimates of $k$; a simulation of $10^6$ lifetimes (\texttt
 
 %% =====================================================================
 \question{14}{Combining two coins}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2001 \emph{Hints and Answers} (S.~Siklos), which adds nothing that changes the scheme.}
 \qsummary{Coins $A$, $B$ show heads with probabilities $p$, $2p$ ($0<p<\frac12$); $X,Y$ are the head indicators and
 $T=\lambda X+\frac12(1-\lambda)Y$. Show $\E T=p$, find $\Var T$, and show it is least at $\lambda=\frac{1-2p}{3-4p}$. With $\overline T$
 the mean of $n>30$ tosses, show the maximum over $\lambda$ of $\Prob(|\overline T-p|<b)$ is about $2\Phi(b/s)-1$,
