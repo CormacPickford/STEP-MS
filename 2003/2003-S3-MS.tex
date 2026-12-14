@@ -1,0 +1,730 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2003}{III}{https://step.maths.org/sites/default/files/stepdbquestions/03/03-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/03/03-S3.tex}
+
+\providecommand{\arcosh}{\operatorname{arcosh}}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2003}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/03/03-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 2003 has been published (the earliest Cambridge solutions
+material that is publicly available is for 2004), and no Freedom of Information release of one was found. No 2003 question
+is among the problems solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016). Every scheme
+in this document is therefore \textbf{self-generated}: the solutions were worked from first principles and every final answer
+and key intermediate result was checked by computer algebra, exact arithmetic, simulation, exhaustive search or numerical
+integration (\texttt{2003/verify/verify\_2003\_S3.py}, 81 checks, all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and notes on the questions}
+The build environment cannot reach the question database, so the questions were read from the database's \LaTeX{} source
+(\texttt{03-S3.tex}) through a web-reading tool: every formula verbatim, with the instructions closely paraphrased, and the key
+sentences of Q10, Q13 and Q14 verbatim. The key data of Q1, Q6, Q9, Q10 and Q12 were also compared with a text extraction of a
+copy of the original paper; they agree. The paper has fourteen questions (eight pure, three mechanics, three probability).
+No transcription error was found. Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q10(ii) asks for the limit ``in terms of $d$ and $U$'', but the limit is $-\sqrt{d^2-2U/k}$, which also involves $k$ (the
+original paper has the same wording). Full marks for the correct limit; do not expect a $k$-free answer.
+\item Q1: the conditions $x+a>0$, $x+b>0$ are stated for the arcsin derivative. Integral (ii) needs it with $a=-1$, $b=3$, where
+$x+a>0$ fails for $-1<x<1$; the derivative formula still holds there (only $x+b>0$ and $a+b+2x>0$ are used). See the notes.
+\item Q4 asks for ``a second value'' of $t_0$: there are two, $\tan\frac\pi{18}$ and $\tan\frac{5\pi}{18}$; either is enough.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Inverse sine and cosh integrals & $\frac{\dd}{\dd x}\arcosh\frac{x+b}{x+a}=-\frac{\sqrt{b-a}}{(x+a)\sqrt{a+b+2x}}$;
+(i) $-\frac1{\sqrt2}\arcosh\frac{x+5}{x+1}+C$; (ii) $\frac1{\sqrt2}\arcsin\frac{x-1}{x+3}+C$.\\
+2 & Central binomial series & $(1-p)^{-1/2}=1+\frac12p+\frac38p^2+\frac5{16}p^3+\dots=\sum\binom{2r}r(\frac p4)^r$; $p=\frac12$;
+$\sum(2r+1)\binom{2r}ru^r=(1-4u)^{-3/2}$.\\
+3 & A tanh-like rational function & $\f'(x)=\dfrac{4m(1-x^2)^{m-1}}{\bigl((1+x)^m+(1-x)^m\bigr)^2}$; $m=5$: asymptote $y=\frac x5$;
+$1/\f(x)=\f(1/x)$.\\
+4 & Repeated tangents to a cubic curve & $T=\frac{1-t^2}{2t}$; $t=\tan\phi\mapsto\tan(\frac\pi2-2\phi)$; $t_0=\tan\frac{5\pi}{18}$
+(or $\tan\frac\pi{18}$).\\
+5 & Conditions for positive roots & $|c|<2b^3$; three distinct positive roots iff $|c|<2b^3$, $a>b$, $c<a^3-3ab^2$;
+$a=\frac32$, $b^2=\frac{13}{12}$, $c=-2$.\\
+6 & Zeros of a cosine sum & $\theta=\frac{(2n+1)\pi}{a+b-1}$ or $\theta=\frac{2n\pi}{b-a}$ with $(b-a)\nmid n$.\\
+7 & The Simson line & $N$ as given; condition means $\angle APB=90^\circ$, $P$ on the circle $OAB$; $XNY$ is the Simson line.\\
+8 & Homogeneous equations by implicit curves & $(y-5x)^2(y-2x)=C$.\\
+9 & Elastic string on a vertical hoop & equilibrium $\cos\frac\theta2=\frac\alpha{2(\alpha-1)}$; $\ddot\phi\approx-\frac{g(\sqrt2+1)}{2a}\phi$;
+SHM, period $2\pi\sqrt{\frac{2a}{(\sqrt2+1)g}}$.\\
+10 & The equation $\ddot x=kx\dot x$ & (i) $x=d\tan(\frac\pi4+\frac12kdt)$; (ii) $x\to-\sqrt{d^2-2U/k}$.\\
+11 & Hitting an accelerating target & $s^2-2s\bigl(d\cos\beta+\frac{v^2}a\bigr)+d^2=0$ with $s=\frac12at^2$.\\
+12 & Waiting for a quiet half-hour & $F(t)=1-\ee^{-t/10}$; $\E(\text{number})=\ee^3-1$; $\E(T\mid T<30)=10-\frac{30}{\ee^3-1}$; wait $10\ee^3-40\approx161$ min.\\
+13 & A rabbit in a burrow & $p_A=\frac7{15}$; conditional probability $\frac{45}{49}$.\\
+14 & Relabelled dice & two four-faced solutions: standard pair, and $\{1,2,2,3\}$ with $\{1,3,3,5\}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Inverse sine and cosh integrals}
+\provenance{self}{Written for this project.}
+\qsummary{For $x+a>0$, $x+b>0$, $b>a$, show that $\frac{\dd}{\dd x}\arcsin\frac{x+a}{x+b}=\frac{\sqrt{b-a}}{(x+b)\sqrt{a+b+2x}}$ and find
+$\frac{\dd}{\dd x}\arcosh\frac{x+b}{x+a}$. Hence or otherwise find, for $x>-1$, (i) $\int\frac{\dd x}{(x+1)\sqrt{x+3}}$ and
+(ii) $\int\frac{\dd x}{(x+3)\sqrt{x+1}}$.}
+
+\begin{marktable}
+\mpart{The arcsin derivative}
+With $u=\frac{x+a}{x+b}$: $u'=\frac{(x+b)-(x+a)}{(x+b)^2}=\frac{b-a}{(x+b)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$1-u^2=\frac{(x+b)^2-(x+a)^2}{(x+b)^2}=\frac{(b-a)(a+b+2x)}{(x+b)^2}$, and $x+b>0$, so $\sqrt{1-u^2}=\frac{\sqrt{(b-a)(a+b+2x)}}{x+b}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & Factorising a difference of squares; E1 for using $x+b>0$ to take the root. \\
+$\frac{u'}{\sqrt{1-u^2}}=\frac{b-a}{(x+b)\sqrt{b-a}\sqrt{a+b+2x}}=\frac{\sqrt{b-a}}{(x+b)\sqrt{a+b+2x}}$.
+& \mk{A}{1} & AG. \\
+\mpart{The arcosh derivative}
+$v=\frac{x+b}{x+a}>1$; $v'=\frac{a-b}{(x+a)^2}$; $\sqrt{v^2-1}=\frac{\sqrt{(b-a)(a+b+2x)}}{x+a}$ (as $x+a>0$).
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & B1 for $v>1$ (so $\arcosh v$ is defined). \\
+$\frac{\dd}{\dd x}\arcosh v=\frac{v'}{\sqrt{v^2-1}}=-\dfrac{\sqrt{b-a}}{(x+a)\sqrt{a+b+2x}}$.
+& \mk{A}{1}\mk{A}{1} & A1 form; A1 sign. \\
+\mpart{(i)}
+$\frac1{(x+1)\sqrt{x+3}}=\frac{\sqrt2}{(x+1)\sqrt{2x+6}}$: the arcosh form with $a=1$, $b=5$ ($a+b=6$; $x+a>0$ for $x>-1$).
+& \mk{M}{1}\mk{A}{1} & M1 matching $\sqrt{a+b+2x}$ to a multiple of $\sqrt{x+3}$. \\
+$\sqrt{b-a}=2$: $\displaystyle\int\frac{\dd x}{(x+1)\sqrt{x+3}}=-\frac{\sqrt2}2\arcosh\frac{x+5}{x+1}+C=-\frac1{\sqrt2}\arcosh\frac{x+5}{x+1}+C$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+$\frac1{(x+3)\sqrt{x+1}}=\frac{\sqrt2}{(x+3)\sqrt{2x+2}}$: the arcsin form with $b=3$, $a=-1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Domain: the derivation used only $x+b>0$ and $a+b+2x>0$, both true for $x>-1$, and $\frac{x-1}{x+3}\in(-1,1)$ there.
+& \mk{E}{1} & E1 for addressing $x+a=x-1$, which is negative for $-1<x<1$. \\
+$\sqrt{b-a}=2$: $\displaystyle\int\frac{\dd x}{(x+3)\sqrt{x+1}}=\frac1{\sqrt2}\arcsin\frac{x-1}{x+3}+C$.
+& \mk{A}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Otherwise'': (i) with $u=\sqrt{x+3}$ gives $\frac1{\sqrt2}\ln\Bigl|\frac{\sqrt{x+3}-\sqrt2}{\sqrt{x+3}+\sqrt2}\Bigr|+C$; (ii) with
+$u=\sqrt{x+1}$ gives $\sqrt2\arctan\sqrt{\frac{x+1}2}+C$. These differ from the answers above by constants: full marks for the
+integrals (the marks for the derivatives are still needed).
+\item A candidate who uses the arcsin form for (ii) and quotes the stated condition $x+a>0$ (so restricts to $x>1$) without
+comment loses the E1 only.
+\end{examnotes}
+\verified{both derivative formulae numerically at four points (including one with $x+a<0$); the two antiderivatives by differentiation
+on $x>-1$; agreement with the $\ln$ and $\arctan$ forms up to constants (\texttt{verify\_2003\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Central binomial series}
+\provenance{self}{Written for this project.}
+\qsummary{Show $\binom{2r}r=\frac{1\times3\times\dots\times(2r-1)}{r!}2^r$ for $r\ge1$. (i) Give the first four terms of the binomial
+series for $(1-p)^{-1/2}$ and, by a suitable choice of $p$, show $\sum_{r\ge0}\binom{2r}r8^{-r}=\sqrt2$. (ii) Show
+$\sum_{r\ge0}(2r+1)\binom{2r}r5^{-r}=(\sqrt5)^3$.}
+
+\begin{marktable}
+\mpart{The identity}
+$\binom{2r}r=\frac{(2r)!}{r!\,r!}$, and $(2r)!=\bigl(1\cdot3\cdots(2r-1)\bigr)\bigl(2\cdot4\cdots2r\bigr)=\bigl(1\cdot3\cdots(2r-1)\bigr)2^rr!$.
+& \mk{M}{1}\mk{A}{1} & M1 separating odd and even factors. \\
+So $\binom{2r}r=\frac{1\cdot3\cdots(2r-1)}{r!}2^r$; the $r=0$ term of each sum is $\binom00=1$.
+& \mk{A}{1}\mk{B}{1} & AG. B1 for handling $r=0$ by the convention. \\
+\mpart{(i)}
+$(1-p)^{-1/2}=1+\frac12p+\frac{\frac12\cdot\frac32}{2!}p^2+\frac{\frac12\cdot\frac32\cdot\frac52}{3!}p^3+\dots=1+\frac12p+\frac38p^2+\frac5{16}p^3+\dots$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 for two correct terms beyond 1; A1 all. \\
+General term: $\frac{1\cdot3\cdots(2r-1)}{2^rr!}p^r=\binom{2r}r\Bigl(\frac p4\Bigr)^r$, valid for $|p|<1$.
+& \mk{M}{1}\mk{A}{1} & Uses the identity. \\
+Need $\frac p4=\frac18$: $p=\frac12$, so $\sum\binom{2r}r8^{-r}=(1-\frac12)^{-1/2}=\sqrt2$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(ii)}
+Let $\f(u)=\sum\binom{2r}ru^r=(1-4u)^{-1/2}$ for $|u|<\frac14$.
+& \mk{B}{1} & \\
+$\sum(2r+1)\binom{2r}ru^r=\f(u)+2u\f'(u)$.
+& \mk{M}{1}\mk{A}{1} & Term-by-term differentiation of a power series inside its interval. \\
+$\f'(u)=2(1-4u)^{-3/2}$, so $\f+2u\f'=(1-4u)^{-3/2}\bigl((1-4u)+4u\bigr)=(1-4u)^{-3/2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$u=\frac15$ (inside $|u|<\frac14$): $(1-\frac45)^{-3/2}=5^{3/2}=(\sqrt5)^3$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+Validity: $\frac15<\frac14$ and $\frac18<\frac14$, so both series converge.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An alternative for (ii): the coefficient of $p^r$ in $(1-p)^{-3/2}$ is $\frac{3\cdot5\cdots(2r+1)}{2^rr!}=(2r+1)\binom{2r}r4^{-r}$;
+then $p=\frac45$. Equally good (M1 for spotting $(1-p)^{-3/2}$).
+\end{examnotes}
+\verified{the identity for $r\le30$; the series to $p^{12}$; both sums to 30 digits; the derivative identity symbolically
+(\texttt{verify\_2003\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{A tanh-like rational function}
+\provenance{self}{Written for this project.}
+\qsummary{For positive integer $m$, show $(1+x)^m+(1-x)^m\ne0$ for real $x$. With
+$\f(x)=\frac{(1+x)^m-(1-x)^m}{(1+x)^m+(1-x)^m}$, find and simplify $\f'(x)$. For $m=5$, sketch $y=\f(x)$ and $y=1/\f(x)$.}
+
+\begin{marktable}
+\mpart{Denominator non-zero}
+If $|x|\le1$: both terms are $\ge0$ and they are not both $0$.
+& \mk{M}{1}\mk{A}{1} & \\
+If $|x|>1$: one of $1+x$, $1-x$ has modulus $|x|+1$ and the other $|x|-1<|x|+1$; so $|(1\pm x)^m|$ are unequal and the sum is non-zero
+(in fact positive).
+& \mk{A}{1}\mk{E}{1} & \\
+\mpart{The derivative}
+$u=(1+x)^m$, $v=(1-x)^m$: $\f=\frac{u-v}{u+v}$, $\f'=\frac{2(u'v-uv')}{(u+v)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$u'v-uv'=m(1+x)^{m-1}(1-x)^m+m(1+x)^m(1-x)^{m-1}=m(1+x)^{m-1}(1-x)^{m-1}\cdot2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\f'(x)=\dfrac{4m(1-x^2)^{m-1}}{\bigl((1+x)^m+(1-x)^m\bigr)^2}$.
+& \mk{A}{1}\mk{A}{1} & A1 numerator, A1 fully simplified. \\
+\mpart{$m=5$: features of $y=\f(x)$}
+$\f(x)=\dfrac{x(x^4+10x^2+5)}{5x^4+10x^2+1}$; odd; $\f(0)=0$, $\f(\pm1)=\pm1$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\f'\ge0$, zero only at $x=\pm1$ (stationary points of inflexion): $\f$ increasing everywhere.
+& \mk{B}{1} & \\
+Asymptote: $\f(x)-\frac x5=\frac{16x(3x^2+1)}{5(5x^4+10x^2+1)}\to0$, so $y=\frac x5$, approached from above for $x>0$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{$y=1/\f(x)$}
+$\f(1/x)=1/\f(x)$ (replace $x$ by $1/x$ and multiply through by $x^5$); vertical asymptote $x=0$; $1/\f\to0$ like $\frac5x$ as $|x|\to\infty$.
+& \mk{B}{1}\mk{B}{1} & \\
+Decreasing on each of $x<0$, $x>0$; passes through $(\pm1,\pm1)$ with zero gradient; the two curves meet only there.
+& \mk{B}{1}\mk{B}{1} & \\
+Sketch (below) showing all of these features.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=6.2cm,axis lines=middle,xmin=-5,xmax=5,ymin=-3.2,ymax=3.2,xtick={-1,1},ytick={-1,1},
+  xlabel={$x$},ylabel={$y$},tick label style={font=\footnotesize},legend style={font=\footnotesize,at={(0.98,0.02)},anchor=south east}]
+\addplot[provself,thick,domain=-5:5,samples=301]{x*(x^4+10*x^2+5)/(5*x^4+10*x^2+1)};
+\addlegendentry{$y=\f(x)$}
+\addplot[provadapted,thick,domain=0.06:5,samples=200,forget plot]{(5*x^4+10*x^2+1)/(x*(x^4+10*x^2+5))};
+\addplot[provadapted,thick,domain=-5:-0.06,samples=200]{(5*x^4+10*x^2+1)/(x*(x^4+10*x^2+5))};
+\addlegendentry{$y=1/\f(x)$}
+\addplot[black!40,dashed,domain=-5:5]{x/5};
+\addlegendentry{$y=x/5$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{examnotes}
+\item For $|x|<1$, $\f(x)=\tanh(m\operatorname{artanh}x)$: this explains the S-shape between $-1$ and $1$ but is not needed.
+\item Common error: claiming a horizontal asymptote $y=\pm1$ for $\f$ (true for even $m$, false for $m=5$). Withhold the asymptote A1.
+\end{examnotes}
+\verified{positivity of the denominator for $m\le9$; $\f'$ symbolically for $m\le7$; the $m=5$ formula, oddness, $\f(1/x)=1/\f(x)$, the
+asymptote and its side, and that $\f=\pm1$ only at $\pm1$ (\texttt{verify\_2003\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Repeated tangents to a cubic curve}
+\provenance{self}{Written for this project.}
+\qsummary{For the curve $x=t^2$, $y=t(1+t^2)$, show the tangent at the point with parameter $t\ne0$ meets the curve again at the point
+with parameter $T=\frac{1-t^2}{2t}$ (with $T\ne t$ provided $3t^2\ne1$). Points $P_0,P_1,\dots$ are defined by: the tangent at $P_i$ meets
+the curve again at $P_{i+1}$. Show that $t_0=\tan\frac{7\pi}{18}$ gives $P_3=P_0$ but $P_1\ne P_0$, and find a second $t_0>0$ with this
+property.}
+
+\begin{marktable}
+\mpart{The second intersection}
+Gradient at $t$: $\frac{\dd y}{\dd x}=\frac{1+3t^2}{2t}$.
+& \mk{B}{1} & \\
+Chord from $t$ to $T$: gradient $\dfrac{T+T^3-t-t^3}{T^2-t^2}=\dfrac{1+T^2+Tt+t^2}{T+t}$ ($T\ne\pm t$).
+& \mk{M}{1}\mk{A}{1} & Or substitute $(T^2,T+T^3)$ into the tangent's equation. \\
+Equating: $2t(1+T^2+Tt+t^2)=(1+3t^2)(T+t)$, i.e.\ $2tT^2-(1+t^2)T+t(1-t^2)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$T=t$ is a root (tangency), and the product of roots is $\frac{1-t^2}2$, so the other root is $T=\dfrac{1-t^2}{2t}$.
+& \mk{A}{1} & AG. \\
+$T=t\iff1-t^2=2t^2\iff3t^2=1$.
+& \mk{B}{1} & \\
+\mpart{The map in angles}
+Put $t=\tan\phi$: $T=\dfrac{1-\tan^2\phi}{2\tan\phi}=\cot2\phi=\tan\bigl(\tfrac\pi2-2\phi\bigr)$.
+& \mk{M}{1}\mk{A}{1} & The key idea. \\
+\mpart{$t_0=\tan\frac{7\pi}{18}$}
+$\phi_0=70^\circ$, $\phi_1=90^\circ-140^\circ=-50^\circ$, $\phi_2=90^\circ+100^\circ=190^\circ$, i.e.\ $t_2=\tan10^\circ$, $\phi_3=90^\circ-20^\circ=70^\circ$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & $\tan$ has period $180^\circ$. \\
+So $t_3=t_0$, $P_3=P_0$; $t_1=\tan(-50^\circ)<0<t_0$, so $P_1\ne P_0$ (distinct parameters give distinct points as $y$ is
+injective in $t$).
+& \mk{A}{1}\mk{E}{1} & AG. E1 for $P_1\ne P_0$ with a reason. \\
+\mpart{A second value}
+$P_3=P_0$ requires $\frac\pi2-2\bigl(\frac\pi2-2(\frac\pi2-2\phi)\bigr)=\frac{3\pi}2-8\phi\equiv\phi\pmod\pi$: $9\phi\equiv\frac\pi2\pmod\pi$,
+$\phi=\frac\pi{18}+\frac{k\pi}9$.
+& \mk{M}{1}\mk{A}{1} & \\
+Exclude $P_1=P_0$ ($3\phi\equiv\frac\pi2$, i.e.\ $\phi=\frac\pi6$, $t=\frac1{\sqrt3}$). For $t_0>0$, $0<\phi<\frac\pi2$:
+$\phi\in\{\frac\pi{18},\frac{5\pi}{18},\frac{7\pi}{18}\}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Second value: $t_0=\tan\frac{5\pi}{18}$ (cycle $50^\circ\to-10^\circ\to110^\circ\to50^\circ$) or $t_0=\tan\frac\pi{18}$ (in the same cycle as
+$70^\circ$).
+& \mk{A}{1}\mk{A}{1} & A1 value; A1 its cycle checked. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item No term of either cycle has $t=0$ or an infinite $t$, so the construction never breaks down; candidates need not say so.
+\item A candidate who finds a value by numerical search, verified exactly, earns the last A1 but not the two preceding M/A pairs
+unless the method is general.
+\end{examnotes}
+\verified{the quadratic in $T$ and its roots symbolically; the angle form; both cycles in 40-digit arithmetic; a numerical scan of
+$0.02<t_0<12$ that finds exactly $\phi=10^\circ,50^\circ,70^\circ$ and the fixed point $30^\circ$ (\texttt{verify\_2003\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Conditions for positive roots}
+\provenance{self}{Written for this project.}
+\qsummary{Find the turning point of $y=x^2-2bx+c$; sketch it when $x^2-2bx+c=0$ has two distinct real roots and find conditions for
+two distinct real roots and for two distinct positive roots. Find the turning points of $y=x^3-3b^2x+c$ ($b>0$) and hence conditions
+for three distinct real roots; find conditions on $a,b,c$ for $(x-a)^3-3b^2(x-a)+c=0$ to have three distinct positive roots. Show
+$2x^3-9x^2+7x-1=0$ has three distinct positive roots.}
+
+\begin{marktable}
+\mpart{Quadratic}
+$y=(x-b)^2+c-b^2$: turning point (minimum) $(b,\,c-b^2)$.
+& \mk{B}{1} & \\
+Sketch: upward parabola with vertex below the $x$-axis; two distinct real roots $\iff c-b^2<0\iff c<b^2$.
+& \mk{B}{1}\mk{A}{1} & B1 sketch; A1 condition. \\
+Two distinct positive roots: both roots positive $\iff$ vertex at $b>0$ and $y(0)=c>0$ (with $c<b^2$).
+& \mk{M}{1}\mk{A}{1} & Or: sum $2b>0$, product $c>0$. \\
+\mpart{Cubic}
+$y'=3x^2-3b^2=0$ at $x=\pm b$; $y(-b)=c+2b^3$ (maximum), $y(b)=c-2b^3$ (minimum).
+& \mk{M}{1}\mk{A}{1} & \\
+Three distinct real roots $\iff$ the maximum is above and the minimum below the axis: $c-2b^3<0<c+2b^3$, i.e.\ $|c|<2b^3$.
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & B1 sketch; necessity and sufficiency both by it. \\
+\mpart{Shifted cubic}
+The roots are those of the previous cubic plus $a$; three distinct real roots $\iff|c|<2b^3$.
+& \mk{B}{1} & \\
+All positive $\iff$ additionally the smallest root is positive. With $g(x)=(x-a)^3-3b^2(x-a)+c$: need $g(0)<0$ and $0<$ the
+maximum point $a-b$.
+& \mk{M}{1}\mk{A}{1} & M1 using $g(0)$ and the position of the turning point. \\
+$g(0)=-a^3+3ab^2+c<0\iff c<a^3-3ab^2$; and $a>b$.
+& \mk{A}{1}\mk{A}{1} & \\
+Justification: $g(0)<0$ puts $0$ left of the smallest root or between the middle and largest; $a-b>0$ (the middle root exceeds $a-b$)
+rules out the second.
+& \mk{E}{1} & \\
+\mpart{The example}
+$2x^3-9x^2+7x-1=2\bigl[(x-\frac32)^3-\frac{13}4(x-\frac32)-2\bigr]$: $a=\frac32$, $3b^2=\frac{13}4$, $b=\sqrt{13/12}$, $c=-2$.
+& \mk{M}{1}\mk{A}{1} & M1 completing the cube. \\
+$|c|<2b^3\iff4<4b^6=4\bigl(\frac{13}{12}\bigr)^3$, true; $a^2=\frac94>b^2=\frac{13}{12}$; $a^3-3ab^2=\frac{27}8-\frac{39}8=-\frac32>-2=c$.
+& \mk{A}{1}\mk{A}{1} & AG: all three conditions checked (roots $\approx0.185$, $0.760$, $3.555$). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question's ``necessary and sufficient'' requires both directions; a sketch argument that covers both is enough.
+\item Equivalent forms of the last condition (e.g.\ $g(0)<0$ written as $c<a(a^2-3b^2)$) are fine. Omitting $a>b$ loses an A1 and the E1:
+e.g.\ $a=0$, $b=1$, $c=-1$ satisfies the other two but has roots of both signs.
+\item Descartes' rule of signs shows there are no negative roots of the example, but distinctness and reality still need the cubic
+discriminant or the conditions; credit a complete alternative.
+\end{examnotes}
+\verified{the turning values; the three-condition criterion against $20\,000$ random $(a,b,c)$; the quadratic criterion against 5000 random
+cases; the shift of the example exactly and its roots numerically (\texttt{verify\_2003\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Zeros of a cosine sum}
+\provenance{self}{Written for this project.}
+\qsummary{Show $2\sin\frac12\theta\cos r\theta=\sin(r+\frac12)\theta-\sin(r-\frac12)\theta$. Hence or otherwise find all solutions of
+$\cos a\theta+\cos(a+1)\theta+\dots+\cos(b-1)\theta=0$, where $a,b$ are positive integers with $a<b-1$.}
+
+\begin{marktable}
+\mpart{The identity}
+$\sin(r+\frac12)\theta-\sin(r-\frac12)\theta=2\cos r\theta\sin\frac12\theta$ (expand both, or the sum-to-product formula).
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Telescoping}
+Let $S=\sum_{r=a}^{b-1}\cos r\theta$. Then $2\sin\frac12\theta\,S=\sum_{r=a}^{b-1}\bigl[\sin(r+\frac12)\theta-\sin(r-\frac12)\theta\bigr]$.
+& \mk{M}{1} & \\
+$=\sin(b-\frac12)\theta-\sin(a-\frac12)\theta$.
+& \mk{A}{1}\mk{A}{1} & A1 cancellation seen; A1 result. \\
+$=2\cos\frac{(a+b-1)\theta}2\sin\frac{(b-a)\theta}2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The case $\sin\frac12\theta=0$}
+$\theta=2k\pi$: every term is $1$ and $S=b-a\ne0$; no solutions.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Otherwise}
+$\sin\frac12\theta\ne0$, so we may divide: $S=0\iff\cos\frac{(a+b-1)\theta}2=0$ or $\sin\frac{(b-a)\theta}2=0$.
+& \mk{M}{1}\mk{B}{1} & \\
+First: $\frac{(a+b-1)\theta}2=(n+\frac12)\pi$, $\theta=\dfrac{(2n+1)\pi}{a+b-1}$, $n\in\mathbb Z$.
+& \mk{A}{1}\mk{A}{1} & \\
+These are never multiples of $2\pi$ (odd $\ne$ even multiple of $a+b-1$), so all are solutions.
+& \mk{E}{1} & \\
+Second: $\theta=\dfrac{2n\pi}{b-a}$, $n\in\mathbb Z$.
+& \mk{A}{1}\mk{A}{1} & \\
+Excluding multiples of $2\pi$: $n$ not a multiple of $b-a$.
+& \mk{A}{1}\mk{E}{1} & E1: these exclusions are essential. \\
+Since $b-a\ge2$, the second family is non-empty (e.g.\ $\theta=\frac{2\pi}{b-a}$); the condition $a<b-1$ ensures at least two terms.
+& \mk{B}{1}\mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Answers restricted to $0<\theta<2\pi$ (or $0\le\theta<2\pi$) with the general solution indicated are fine; the question
+states no range.
+\item The two families can overlap (e.g.\ $a=1$, $b=3$: $\theta=\pi$ is in both); no penalty for not noting this.
+\item A complex-exponential (geometric series) method gives the same factorisation; full marks.
+\end{examnotes}
+\verified{the identity; the closed form of the sum for five $(a,b)$ pairs on a grid; for six pairs, that every predicted value is a zero
+and every sign change of the sum in $(0,2\pi)$ is at a predicted value (\texttt{verify\_2003\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{The Simson line}
+\provenance{self}{Written for this project.}
+\qsummary{$A=(a,0)$, $B=(0,b)$ with $a,b>0$; $P=(s,t)$ is not $A$ or $B$; $X$, $Y$ are the feet of the perpendiculars from $P$ to the
+axes and $N$ the foot of the perpendicular to $AB$. Show $N=\bigl(\frac{ab^2-a(bt-as)}{a^2+b^2},\frac{a^2b+b(bt-as)}{a^2+b^2}\bigr)$, show that
+if $\frac{t-b}s\cdot\frac t{s-a}=-1$ then $N$ lies on $XY$, and interpret geometrically.}
+
+\begin{marktable}
+\mpart{The foot $N$}
+$AB$: $bx+ay=ab$, normal direction $(b,a)$; $N=(s,t)+\mu(b,a)$ with $b(s+\mu b)+a(t+\mu a)=ab$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 equation of $AB$. \\
+$\mu=\dfrac{ab-bs-at}{a^2+b^2}$.
+& \mk{A}{1} & \\
+$x_N=s+\mu b=\dfrac{s(a^2+b^2)+ab^2-b^2s-abt}{a^2+b^2}=\dfrac{ab^2-a(bt-as)}{a^2+b^2}$.
+& \mk{A}{1} & AG. \\
+$y_N=t+\mu a=\dfrac{a^2b+b(bt-as)}{a^2+b^2}$.
+& \mk{A}{1} & AG. \\
+\mpart{Collinearity}
+$X=(s,0)$, $Y=(0,t)$; line $XY$: $tx+sy=st$ (for $s,t\ne0$).
+& \mk{B}{1} & \\
+The condition: $(t-b)t=-s(s-a)$, i.e.\ $s^2+t^2-as-bt=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(a^2+b^2)(t\,x_N+s\,y_N-st)=t(ab^2-abt+a^2s)+s(a^2b+b^2t-abs)-st(a^2+b^2)$
+& \mk{M}{1} & \\
+$=ab^2t-abt^2+a^2bs-abs^2=ab\bigl(as+bt-s^2-t^2\bigr)$.
+& \mk{A}{1}\mk{A}{1} & Careful expansion; the $st$ terms cancel. \\
+This is $0$ by the condition, so $N$ lies on $XY$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+The condition needs $s\ne0$, $s\ne a$, and forces $t\ne0$ (else the product is $0$), so $X$, $Y$ differ from $O$ and $XY$ is the line
+$\frac xs+\frac yt=1$ used above.
+& \mk{B}{1} & \\
+\mpart{Interpretation}
+Gradients of $PB$ and $PA$ multiply to $-1$: $\angle APB=90^\circ$, so $P$ lies on the circle with diameter $AB$.
+& \mk{M}{1}\mk{A}{1} & \\
+This circle passes through $O$ (as $\angle AOB=90^\circ$), so it is the circumcircle of triangle $OAB$.
+& \mk{A}{1} & \\
+Result: the feet of the perpendiculars from a point on the circumcircle of a triangle to its three sides are collinear
+(the Simson line).
+& \mk{B}{1}\mk{B}{1} & B1 statement; B1 naming or describing it as a property of the circumcircle. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Showing that $N$ lies on $AB$ and that $PN\perp AB$ (i.e.\ verifying the given point) is an acceptable proof of the first part.
+\item The converse (feet collinear implies $P$ on the circumcircle) is true but not asked.
+\end{examnotes}
+\verified{$N$ on $AB$ and $PN\perp AB$ symbolically; the circle form of the condition; that $t\,x_N+s\,y_N-st$ vanishes modulo the circle
+equation; 200 random points on the circumcircle (\texttt{verify\_2003\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Homogeneous equations by implicit curves}
+\provenance{self}{Written for this project.}
+\qsummary{Show that the gradient at $(x,y)$ on $(y+2x)^3(y-4x)=c$ is $\frac{16x-y}{2y-5x}$. By considering the derivative of
+$(y+ax)^n(y+bx)$, or otherwise, find the general solution of $\frac{\dd y}{\dd x}=\frac{10x-4y}{3x-y}$.}
+
+\begin{marktable}
+\mpart{The given curve}
+Differentiate implicitly: $3(y+2x)^2(y'+2)(y-4x)+(y+2x)^3(y'-4)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Divide by $(y+2x)^2$: $3(y'+2)(y-4x)+(y+2x)(y'-4)=0$, so $y'(4y-10x)=32x-2y$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y'=\dfrac{16x-y}{2y-5x}$.
+& \mk{A}{1} & AG. \\
+\mpart{The general family}
+$n(y+ax)^{n-1}(y'+a)(y+bx)+(y+ax)^n(y'+b)=0$; divide by $(y+ax)^{n-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y'=-\dfrac{(na+b)y+(n+1)ab\,x}{(n+1)y+(nb+a)x}$.
+& \mk{A}{1}\mk{A}{1} & A1 numerator, A1 denominator. \\
+\mpart{Matching}
+Want $\dfrac{4y-10x}{y-3x}$: take numerator and denominator in proportion with factor $n+1$:
+$nb+a=-3(n+1)$, $na+b=-4(n+1)$, $ab=10$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Adding: $a+b=-7$; with $ab=10$: $\{a,b\}=\{-2,-5\}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Subtracting: $(n-1)(b-a)=n+1$. $a=-5$, $b=-2$: $3(n-1)=n+1$, $n=2$. (The other order gives $n=\frac12$, the same curves.)
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Solution}
+General solution: $(y-5x)^2(y-2x)=C$, $C$ an arbitrary constant.
+& \mk{A}{1}\mk{A}{1} & \\
+Check: implicit differentiation gives $\frac{10x-4y}{3x-y}$; the lines $y=2x$, $y=5x$ ($C=0$) are included.
+& \mk{B}{1}\mk{B}{1} & B1 check; B1 noting the line solutions are in the family. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Otherwise'': $y=vx$ gives $x\frac{\dd v}{\dd x}=\frac{(v-2)(v-5)}{3-v}$; partial fractions lead to $(v-5)^2(v-2)x^3=C$, the same
+answer (full marks).
+\item Leaving the answer as $(y-2x)^{1/2}(y-5x)=c$ is acceptable (it is the same family, up to sign of $c$ on the branch).
+\end{examnotes}
+\verified{both gradient formulae symbolically; the solution of the matching equations; a numerical solution of the differential
+equation keeping $(y-5x)^2(y-2x)$ constant to $10^{-6}$ (\texttt{verify\_2003\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Elastic string on a vertical hoop}
+\provenance{self}{Written for this project.}
+\qsummary{A particle $P$ of mass $m$ moves on a smooth vertical circular wire, radius $a$, centre $O$, lowest point $L$, highest point
+$H$; it is joined to $H$ by an elastic string of natural length $a$ and modulus $\alpha mg$ ($\alpha>1$). With $\angle LOP=\theta$: show that
+if $\alpha>2$ there is an equilibrium with $0<\theta<\pi$. For $\alpha=2+\sqrt2$ and $\theta=\frac\pi2+\phi$, show
+$\ddot\phi\approx-\frac{g(\sqrt2+1)}{2a}\phi$ for small $\phi$, and say what happens after a small displacement from $\theta=\frac\pi2$.}
+
+\begin{marktable}
+\mpart{Geometry and energy}
+$\angle HOP=\pi-\theta$, so $HP=2a\cos\frac\theta2$; extension $a(2\cos\frac\theta2-1)$ (string taut when $\cos\frac\theta2>\frac12$).
+& \mk{M}{1}\mk{A}{1} & \\
+$V(\theta)=-mga\cos\theta+\dfrac{\alpha mg}{2a}a^2\bigl(2\cos\tfrac\theta2-1\bigr)^2$.
+& \mk{M}{1}\mk{A}{1} & EPE $\frac{\lambda x^2}{2l}$. \\
+$V'(\theta)=mga\sin\tfrac\theta2\bigl[2\cos\tfrac\theta2-\alpha(2\cos\tfrac\theta2-1)\bigr]$.
+& \mk{M}{1}\mk{A}{1} & Resolving tangentially gives the same. \\
+\mpart{Equilibrium}
+For $0<\theta<\pi$, $\sin\frac\theta2\ne0$, so $\cos\frac\theta2=\dfrac\alpha{2(\alpha-1)}$.
+& \mk{A}{1} & \\
+This lies in $(0,1)$ iff $\alpha<2\alpha-2$, i.e.\ $\alpha>2$; it is $>\frac12$, so the string is taut. Hence an equilibrium exists.
+& \mk{M}{1}\mk{E}{1} & AG. E1 for checking the string is taut. \\
+\mpart{$\alpha=2+\sqrt2$}
+$\cos\frac\theta2=\frac{2+\sqrt2}{2(1+\sqrt2)}=\frac1{\sqrt2}$: equilibrium at $\theta=\frac\pi2$.
+& \mk{B}{1} & \\
+Equation of motion: $ma^2\ddot\theta=-V'(\theta)$ (energy, or tangential $\vect F=m\vect a$).
+& \mk{M}{1}\mk{A}{1} & \\
+$\theta=\frac\pi2+\phi$, so $\ddot\theta=\ddot\phi$.
+& \mk{B}{1} & \\
+Linearise about $\theta=\frac\pi2$: $V'(\frac\pi2+\phi)\approx V'(\frac\pi2)+V''(\frac\pi2)\phi=V''(\frac\pi2)\phi$.
+& \mk{M}{1}\mk{E}{1} & E1 for using $V'(\frac\pi2)=0$. \\
+$V''$ at $\frac\pi2$: write $V'=mga\,\sigma\,[2\kappa(1-\alpha)+\alpha]$ with $\sigma=\sin\frac\theta2$, $\kappa=\cos\frac\theta2$; the bracket is $0$
+there and has derivative $(\alpha-1)\sigma$, so $V''(\frac\pi2)=mga(\alpha-1)\sigma^2=\frac12mga(\alpha-1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\alpha-1=1+\sqrt2$: $\ddot\phi\approx-\dfrac{(1+\sqrt2)g}{2a}\phi$.
+& \mk{A}{1} & AG. \\
+\mpart{Interpretation}
+SHM about $\theta=\frac\pi2$: stable; small oscillations with period $2\pi\sqrt{\frac{2a}{(\sqrt2+1)g}}$.
+& \mk{B}{1}\mk{B}{1} & B1 stable/oscillates; B1 period (or $\omega$). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The string stays taut near $\theta=\frac\pi2$ ($HP\approx a\sqrt2>a$), so the linearised equation is valid; a candidate who notes
+this is not rewarded separately but it supports the B marks.
+\item There is a symmetric equilibrium at $-\theta$ (on the other side); not required.
+\end{examnotes}
+\verified{$V'$ symbolically; the equilibrium condition; $V''(\frac\pi2)/(ma^2)=\frac{g(\sqrt2+1)}{2a}$ exactly; a numerical integration of
+the full equation from $\phi=0.01$ matching SHM with this $\omega$ (\texttt{verify\_2003\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{The equation $\ddot x=kx\dot x$}
+\provenance{self}{Written for this project.}
+\qsummary{A particle on the $x$-axis has acceleration $kx\dot x$ ($k>0$); at $t=0$, $x=d>0$ and $\dot x=U$. (i) If $U=kd^2$, find $x(t)$ and
+show $x\to\infty$ as $t\to\frac\pi{2dk}$. (ii) If $U<0$, find $x(t)$ and show it tends to a limit as $t\to\infty$, to be stated in terms of
+$d$ and $U$.}
+
+\begin{marktable}
+\mpart{First integral}
+$\ddot x=kx\dot x=\frac{\dd}{\dd t}\bigl(\frac12kx^2\bigr)$, so $\dot x=\frac12kx^2+U-\frac12kd^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(i) $U=kd^2$}
+$\dot x=\frac12k(x^2+d^2)$.
+& \mk{A}{1} & \\
+$\displaystyle\int\frac{\dd x}{x^2+d^2}=\frac1d\arctan\frac xd=\frac12kt+C$, $C=\frac\pi{4d}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 integration; A1 constant. \\
+$x=d\tan\bigl(\frac\pi4+\frac12kdt\bigr)$.
+& \mk{A}{1} & \\
+$x\to\infty$ as $\frac\pi4+\frac12kdt\to\frac\pi2^-$, i.e.\ $t\to\dfrac\pi{2dk}$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii) $U<0$}
+$\dot x=\frac12k(x^2-c^2)$ with $c^2=d^2-\frac{2U}k>d^2$, $c>0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Initially $|x|<c$ and $\dot x<0$; $x$ cannot reach $\pm c$ (constant solutions), so $-c<x<c$ for all $t$ and $x$ decreases.
+& \mk{E}{1} & \\
+$\displaystyle\int\frac{\dd x}{c^2-x^2}=\frac1{2c}\ln\frac{c+x}{c-x}=-\frac12kt+\text{const}$.
+& \mk{M}{1}\mk{A}{1} & Partial fractions. \\
+$\dfrac{c-x}{c+x}=K\ee^{ckt}$, $K=\dfrac{c-d}{c+d}\in(0,1)$.
+& \mk{A}{1}\mk{B}{1} & B1 $0<K<1$ (from $c>d>0$). \\
+$x=c\,\dfrac{1-K\ee^{ckt}}{1+K\ee^{ckt}}$.
+& \mk{A}{1}\mk{A}{1} & \\
+As $t\to\infty$, $K\ee^{ckt}\to\infty$, so $x\to-c=-\sqrt{d^2-\dfrac{2U}k}$.
+& \mk{M}{1}\mk{A}{1} & \\
+The limit necessarily involves $k$ as well as $d$ and $U$ (or: in the units $k=1$ it is $-\sqrt{d^2-2U}$).
+& \mk{B}{1} & Credit any correct comment; do not penalise the presence of $k$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $x=-c\tanh\bigl(\frac12ckt-\operatorname{artanh}\frac dc\bigr)$ is an equivalent form.
+\item The question's ``in terms of $d$ and $U$'' cannot be met literally; the limit is $-\sqrt{d^2-2U/k}$. Award full marks for this.
+\end{examnotes}
+\verified{the solutions of (i) and (ii) satisfy the equation and initial conditions; the blow-up time; the limit for $k=0.7$, $d=1.3$,
+$U=-0.9$, also by numerical integration (\texttt{verify\_2003\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{Hitting an accelerating target}
+\provenance{self}{Written for this project.}
+\qsummary{$B$ is a distance $d$ due south of $A$ on a horizontal plane. At $t=0$, $P$ starts from rest at $B$ and moves with constant
+acceleration $a$ on a fixed bearing $\beta$; $Q$ is projected from $A$ at the same time with constant speed $v$ in a straight line. Show
+that if the direction of $Q$ can be chosen so that $Q$ hits $P$, then $v^2\ge ad(1-\cos\beta)$; and that if $v^2>ad(1-\cos\beta)$ the direction
+can be chosen so that $Q$ hits $P$ before $P$ has moved a distance $d$.}
+
+\begin{marktable}
+\mpart{Set-up}
+Origin $A$, $x$ east, $y$ north: $B=(0,-d)$; $P(t)=(s\sin\beta,\,-d+s\cos\beta)$ with $s=\frac12at^2$.
+& \mk{B}{1}\mk{B}{1} & \\
+$Q$ can be aimed at any point, so a hit at time $t>0$ is possible iff $|AP(t)|=vt$.
+& \mk{M}{1}\mk{E}{1} & E1 for this reduction. \\
+\mpart{The equation}
+$|AP|^2=s^2-2ds\cos\beta+d^2$ and $v^2t^2=\frac{2v^2s}a$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So $s^2-2s\bigl(d\cos\beta+\frac{v^2}a\bigr)+d^2=0$ must have a positive root $s$ (each $s>0$ gives one $t>0$).
+& \mk{A}{1}\mk{B}{1} & \\
+\mpart{Necessity}
+Real roots need $\bigl(d\cos\beta+\frac{v^2}a\bigr)^2\ge d^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Product of roots $d^2>0$, so the roots have the same sign, which is the sign of their sum $2(d\cos\beta+\frac{v^2}a)$; a positive root needs
+$d\cos\beta+\frac{v^2}a>0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Then $d\cos\beta+\frac{v^2}a\ge d$, i.e.\ $v^2\ge ad(1-\cos\beta)$.
+& \mk{A}{1} & AG. \\
+\mpart{Hitting early}
+If $v^2>ad(1-\cos\beta)$: $d\cos\beta+\frac{v^2}a>d>0$, so two distinct positive roots $s_1<s_2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$s_1s_2=d^2$ with $s_1<s_2$, so $s_1<d$.
+& \mk{M}{1}\mk{A}{1} & \\
+Aim $Q$ at $P$'s position at the time corresponding to $s_1$: $Q$ hits $P$ when $P$ has moved $s_1<d$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item If $v^2=ad(1-\cos\beta)$ the only hit is at $s=d$ exactly: consistent with the strict inequality in the last part.
+\item Candidates may measure the bearing differently if they say so; the conventional reading (clockwise from north) is used here.
+\end{examnotes}
+\verified{the quadratic in $s$ symbolically; for 3000 random $(d,a,\beta,v)$, a direct search for a hit agrees with the criterion, and when
+$v^2>ad(1-\cos\beta)$ the first hit has $s<d$ (\texttt{verify\_2003\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Waiting for a quiet half-hour}
+\provenance{self}{Written for this project.}
+\qsummary{Interruptions occur at random, on average every ten minutes, the number in any period being Poisson. Given one has just
+occurred, find the probability that less than $t$ minutes pass before the next, and the p.d.f.\ of that time $T$. Show that the expected
+number of interruptions before the first uninterrupted half-hour is $\ee^3-1$. Find the expected length of the gaps between interruptions
+less than half an hour apart, and hence the expected wait before the first uninterrupted half-hour.}
+
+\begin{marktable}
+\mpart{Distribution of $T$}
+Number in time $t$ is $\mathrm{Po}(t/10)$; $\Prob(T>t)=\Prob(\text{none in }t)=\ee^{-t/10}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(T<t)=1-\ee^{-t/10}$, $t\ge0$; p.d.f.\ $\frac1{10}\ee^{-t/10}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{Expected number}
+Gaps are independent; each is $\ge30$ with probability $q=\ee^{-3}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 independence (memoryless Poisson process). \\
+Number $N$ of short gaps (hence interruptions) before the first long gap: $\Prob(N=k)=(1-q)^kq$, $\E N=\frac{1-q}q=\ee^3-1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. Accept counting the interruption that starts the long gap differently if consistent and stated. \\
+\mpart{Mean short gap}
+$\E(T\mid T<30)=\dfrac{\int_0^{30}\frac t{10}\ee^{-t/10}\dd t}{1-\ee^{-3}}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\int_0^{30}\frac t{10}\ee^{-t/10}\dd t=\bigl[-t\ee^{-t/10}-10\ee^{-t/10}\bigr]_0^{30}=10-40\ee^{-3}$.
+& \mk{M}{1}\mk{A}{1} & By parts. \\
+$\E(T\mid T<30)=\dfrac{10-40\ee^{-3}}{1-\ee^{-3}}=10-\dfrac{30}{\ee^3-1}\approx8.43$ min.
+& \mk{A}{1} & \\
+\mpart{Expected wait}
+Wait $=$ sum of the $N$ short gaps; $\E=\E N\cdot\E(T\mid T<30)$ (the gaps are independent of $N$ given they are short).
+& \mk{M}{1}\mk{E}{1} & \\
+$=(\ee^3-1)\Bigl(10-\dfrac{30}{\ee^3-1}\Bigr)=10\ee^3-40$.
+& \mk{A}{1}\mk{A}{1} & \\
+$\approx160.9$ minutes, about $2\frac34$ hours.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Wait'' means the time until the start of the first quiet half-hour. If a candidate measures to its end, the answer is
+$10\ee^3-10\approx191$ min: accept with a clear statement.
+\item Using $\E(T)=10$ for the short gaps gives $10(\ee^3-1)$; withhold the last two A marks and the conditional-mean marks.
+\end{examnotes}
+\verified{$\E(T\mid T<30)$ by numerical integration; the product formula; a simulation of $2\times10^5$ sequences (mean count $19.1$, mean
+wait $161$ min) (\texttt{verify\_2003\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{A rabbit in a burrow}
+\provenance{self}{Written for this project.}
+\qsummary{A burrow has chambers $A,B,C,D$ at the corners of a square, joined $A$--$B$--$C$--$D$--$A$, each with a tunnel to the surface.
+From any chamber a rabbit goes to each neighbouring chamber or out of its tunnel, with probability $\frac13$ each. $p_X$ is the probability
+of leaving through $A$'s tunnel, given the rabbit is in $X$. (i) Explain why $p_A=\frac13+\frac13p_B+\frac13p_D$. (ii) Find $p_A$. (iii) Find
+the probability that a rabbit starting in $A$ does not visit $C$, given that it leaves through the tunnel in $A$.}
+
+\begin{marktable}
+\mpart{(i)}
+Condition on the first move from $A$: out through $A$'s tunnel (prob.\ $\frac13$, success), to $B$ (then succeed with prob.\ $p_B$, by the
+Markov property), or to $D$.
+& \mk{E}{1}\mk{E}{1} & E1 first-step conditioning; E1 the ``fresh start'' from $B$, $D$. \\
+\mpart{(ii)}
+$p_B=\frac13p_A+\frac13p_C$, $p_D=\frac13p_A+\frac13p_C$, $p_C=\frac13p_B+\frac13p_D$ (leaving from $B,C,D$ is not through $A$).
+& \mk{M}{1}\mk{A}{1} & \\
+Symmetry: $p_B=p_D$; then $p_C=\frac23p_B$ and $p_B=\frac13p_A+\frac29p_B$, so $p_B=\frac37p_A$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for justifying $p_B=p_D$ (reflection in the diagonal $AC$). \\
+$p_A=\frac13+\frac23\cdot\frac37p_A=\frac13+\frac27p_A$, so $p_A=\dfrac7{15}$.
+& \mk{M}{1}\mk{A}{1} & ($p_B=p_D=\frac15$, $p_C=\frac2{15}$.) \\
+\mpart{(iii)}
+Let $q_X$ = probability of leaving through $A$ without ever visiting $C$, starting in $X$ ($X=A,B,D$).
+& \mk{M}{1} & \\
+$q_A=\frac13+\frac13q_B+\frac13q_D$; $q_B=\frac13q_A$ (a move to $C$ fails, leaving via $B$ fails); $q_D=\frac13q_A$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$q_A=\frac13+\frac29q_A$, $q_A=\dfrac37$.
+& \mk{A}{1}\mk{A}{1} & \\
+Required $=\dfrac{\Prob(\text{no }C\text{ and leaves by }A)}{\Prob(\text{leaves by }A)}=\dfrac{q_A}{p_A}=\dfrac{3/7}{7/15}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{45}{49}$.
+& \mk{A}{1} & \\
+Sanity: $\frac{45}{49}<1$ and close to 1, since a visit to $C$ makes leaving by $A$ unlikely.
+& \mk{B}{1}\mk{B}{1} & B1 the event ``leaves by $A$'' correctly identified as the conditioning event; B1 the comment or an equivalent check. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The rabbit leaves eventually with probability 1 (each step has probability $\frac13$ of leaving), so the equations have a unique
+solution; candidates need not say so.
+\item A common error in (iii) is to give $q_A=\frac37$ as the answer (unconditioned): award up to the A1 for $q_A$.
+\end{examnotes}
+\verified{the linear system solved exactly ($p_A=\frac7{15}$, $q_A=\frac37$, ratio $\frac{45}{49}$); a simulation of $2\times10^5$ rabbits
+(\texttt{verify\_2003\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Relabelled dice}
+\provenance{self}{Written for this project.}
+\qsummary{Write down the p.g.f.\ of a standard fair die and show that the p.g.f.\ of the sum of two is
+$\frac1{36}t^2(1+t)^2(1-t+t^2)^2(1+t+t^2)^2$. Write down, factorised, the p.g.f.s of fair dice labelled $1,2,2,3,3,4$ and $1,3,4,5,6,8$, and
+show their sum has the same distribution. Find all ways of labelling two fair four-faced dice with positive integers so that the sum has
+the same distribution as for two standard four-faced dice ($1,2,3,4$).}
+
+\begin{marktable}
+\mpart{Standard die}
+$G(t)=\frac16(t+t^2+\dots+t^6)=\frac{t(1-t^6)}{6(1-t)}$.
+& \mk{B}{1} & \\
+$1-t^6=(1-t)(1+t)(1+t+t^2)(1-t+t^2)$, so $G(t)=\frac16t(1+t)(1+t+t^2)(1-t+t^2)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Sum of two independent: $G(t)^2=\frac1{36}t^2(1+t)^2(1-t+t^2)^2(1+t+t^2)^2$.
+& \mk{M}{1}\mk{A}{1} & AG. M1 product of p.g.f.s for independent scores. \\
+\mpart{The non-standard dice}
+$1,2,2,3,3,4$: $\frac16(t+2t^2+2t^3+t^4)=\frac16t(1+t)(1+t+t^2)$.
+& \mk{B}{1}\mk{B}{1} & \\
+$1,3,4,5,6,8$: $\frac16t(1+t)(1+t+t^2)(1-t+t^2)^2$.
+& \mk{B}{1}\mk{B}{1} & B1 recognising the factor $(1-t+t^2)^2$; B1 verified (expand). \\
+Product $=\frac1{36}t^2(1+t)^2(1+t+t^2)^2(1-t+t^2)^2=G(t)^2$; equal p.g.f.s give equal distributions.
+& \mk{A}{1}\mk{E}{1} & \\
+\mpart{Four-faced dice}
+Standard: $H(t)=\frac14t(1+t)(1+t^2)$, so the sum has p.g.f.\ $\frac1{16}t^2(1+t)^2(1+t^2)^2$.
+& \mk{B}{1} & \\
+Each die's p.g.f.\ is $\frac14\times$ a polynomial with non-negative integer coefficients, value $4$ at $t=1$ and no constant term
+(positive labels). The two polynomials multiply to $t^2(1+t)^2(1+t^2)^2$, and $t$, $1+t$, $1+t^2$ are irreducible.
+& \mk{M}{1}\mk{E}{1} & Unique factorisation. \\
+So each is $t\,(1+t)^i(1+t^2)^j$ (exactly one factor $t$ each), with value $2^{i+j}=4$ at $t=1$: $i+j=2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(i,j)=(1,1)$ for both: the standard pair.
+& \mk{A}{1} & \\
+$(2,0)$ and $(0,2)$: $t(1+t)^2=t+2t^2+t^3$, labels $1,2,2,3$; $t(1+t^2)^2=t+2t^3+t^5$, labels $1,3,3,5$.
+& \mk{A}{1}\mk{A}{1} & \\
+So there are exactly two ways: $\{1,2,3,4\}$ with $\{1,2,3,4\}$, and $\{1,2,2,3\}$ with $\{1,3,3,5\}$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Candidates who find the second pair by trial and error but do not show there are no others: at most 17 marks (lose the M1 E1 and
+one A1 in the last part).
+\item The six-faced pair is Sicherman's dice; the name is not needed.
+\end{examnotes}
+\verified{all factorisations by expansion; an exhaustive search over all pairs of four-faced dice with labels $1$ to $11$, which finds exactly
+the two solutions (\texttt{verify\_2003\_S3.py}, Q14).}
+
+\end{document}

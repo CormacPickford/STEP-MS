@@ -1,0 +1,709 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2002}{III}{https://step.maths.org/sites/default/files/stepdbquestions/02/02-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/02/02-S3.tex}
+
+\providecommand{\Cov}{\mathrm{Cov}}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2002}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/02/02-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 2002 has been published (the earliest Cambridge solutions
+material that is publicly available is for 2004), and no Freedom of Information release of one was found. No 2002 Paper III
+question is solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (its 2002 problems are from Papers I and II). Every
+scheme in this document is therefore \textbf{self-generated}: the solutions were worked from first principles and every final
+answer and key intermediate result was checked by computer algebra, exact arithmetic, exhaustive search, simulation or numerical
+integration (\texttt{2002/verify/verify\_2002\_S3.py}, 70 checks, all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and notes on the questions}
+The build environment cannot reach the question database, so the questions were read from the database's \LaTeX{} source
+(\texttt{02-S3.tex}) through a web-reading tool: every sentence of Q9 and Q10 verbatim, and for the other questions every
+formula verbatim with the instructions closely paraphrased. The key data of all fourteen questions were also compared with a text
+extraction of a copy of the original paper; they agree. The paper has fourteen questions (eight pure, three mechanics, three
+probability). No transcription error that affects the mathematics was found. Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q5: the quartic $x^4+6x^3+9x^2-2x-7$ has no factorisation into quadratics with rational coefficients; the expected answer
+has surd coefficients.
+\item Q6: as well as the arcs of circles and hyperbolas, curves made by joining an arc to the line $y=1$ where they touch are
+also solutions; credit is given for noticing this but it is not required.
+\item Q11: the question has no diagram in the source. The reading used here (each impact on a wall is at the same angle
+$\theta$, as the given angles $PM_1A$ and $M_1N_1B$ indicate) needs $30^\circ<\theta$ for the path to exist.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Area and volume for $\frac{\ln x}x$ & area $\frac12(\ln a)^2\to\infty$; volume $\pi\bigl(2-\frac{(\ln a)^2+2\ln a+2}a\bigr)\to2\pi$.\\
+2 & Telescoping inverse tangents & $\sum_1^\infty\arctan\frac1{r^2+r+1}=\frac\pi4$; second sum $\frac\pi4+\frac\pi4=\frac\pi2$.\\
+3 & Solutions of $a\sqrt x-\sqrt{x-b}=c$ & min $\sqrt{b(a^2-1)}$; one root iff $c^2=b(a^2-1)$ or $c^2>a^2b$; two iff $b(a^2-1)<c^2\le a^2b$;
+$x=\frac94$; $x=4,\frac{49}{16}$.\\
+4 & Cubes differing by the sum of squares & integer pairs $(x,y)=(0,0),(0,1),(-1,0),(-1,1)$ (with $y^3-x^3=x^2+y^2$).\\
+5 & Factorising a quartic & $(bt-d)^2=4(\frac14b^2+2t-c)(t^2-e)$; $t=1$;
+$\bigl(x^2+(3-\sqrt2)x+1-2\sqrt2\bigr)\bigl(x^2+(3+\sqrt2)x+1+2\sqrt2\bigr)$.\\
+6 & $y^4(y')^4=(y^2-1)^2$ & circles $(x\pm\frac12)^2+y^2=1$; hyperbolas $y^2-(x\pm\frac12)^2=1$; lines $y=\pm1$.\\
+7 & A $\cos^2$ identity and a distance inequality & cosine rule in triangles $OAB$, $OCB$; $(a-c)^2\le2b^2\le(a+c)^2$.\\
+8 & Ptolemy's theorem by complex numbers & the three products have the same argument; $(u_1-u_2)(u_4-u_3)+(u_1-u_4)(u_3-u_2)=(u_1-u_3)(u_4-u_2)$.\\
+9 & Fluid in a tilted container & $k<\frac12\tan\theta$: $\frac xa=\frac13\sqrt{\frac{2k}{\tan\theta}}$, $\frac ya=\frac13\sqrt{2k\tan\theta}$; topples iff $\tan^2\theta>1$.\\
+10 & A cylinder with two particles & $a\dot\theta^2=g(\sin\theta+\cos\theta-1)$; $F=\frac12mg(\sin\theta+\cos\theta)$, $R=mg(2\cos\theta+\sin\theta-1)$.\\
+11 & Bouncing into a $30^\circ$ corner & $e=\frac{\tan(\theta-30^\circ)}{\tan\theta}$, $\frac{v_1}{u_1}=\frac{\cos\theta}{\cos(\theta-30^\circ)}$; time ratio $\frac{\sin(2\theta-60^\circ)}{\sin2\theta}<1$.\\
+12 & Tossing until two tails & $E=\frac{2-p}{(1-p)^2}$; winnings $\frac{p(2-p)}{(1-p)^2}$; $r$ tails: $\frac{1-q^r}{pq^r}$.\\
+13 & Minimum of exponential variables & $1-\ee^{-(\lambda_1+\lambda_2)x}$; median wait $10\ln2\approx6.9$ min.\\
+14 & Wins, losses and draws & $\Cov(W,L)=-\frac m9$; ratio $-\frac12$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Area and volume for $y=\frac{\ln x}x$}
+\provenance{self}{Written for this project.}
+\qsummary{Find the area between $y=\frac{\ln x}x$ and the $x$-axis for $1\le x\le a$ and its behaviour as $a\to\infty$; find the
+volume when this region is rotated through $2\pi$ about the $x$-axis and its behaviour as $a\to\infty$.}
+
+\begin{marktable}
+\mpart{Area}
+For $x\ge1$, $\ln x\ge0$, so the area is $\displaystyle\int_1^a\frac{\ln x}x\,\dd x$.
+& \mk{B}{1} & \\
+$=\Bigl[\tfrac12(\ln x)^2\Bigr]_1^a=\tfrac12(\ln a)^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\to\infty$ as $a\to\infty$ (unbounded).
+& \mk{A}{1} & \\
+\mpart{Volume}
+$V=\pi\displaystyle\int_1^a\frac{(\ln x)^2}{x^2}\,\dd x$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 $\pi\int y^2\dd x$; A1 integrand; A1 limits. \\
+By parts with $u=(\ln x)^2$, $\dd v=x^{-2}\dd x$: $\displaystyle\int\frac{(\ln x)^2}{x^2}\dd x=-\frac{(\ln x)^2}x+2\int\frac{\ln x}{x^2}\dd x$.
+& \mk{M}{1}\mk{A}{1} & \\
+Again: $\displaystyle\int\frac{\ln x}{x^2}\dd x=-\frac{\ln x}x+\int\frac1{x^2}\dd x=-\frac{\ln x}x-\frac1x$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\displaystyle\int\frac{(\ln x)^2}{x^2}\dd x=-\frac{(\ln x)^2+2\ln x+2}x$.
+& \mk{A}{1}\mk{A}{1} & Or substitute $x=\ee^u$: $\int u^2\ee^{-u}\dd u$. \\
+$V=\pi\Bigl(2-\dfrac{(\ln a)^2+2\ln a+2}a\Bigr)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 limits; A1 the 2 from $x=1$. \\
+$\dfrac{(\ln a)^k}a\to0$ as $a\to\infty$ (for $k=0,1,2$).
+& \mk{M}{1}\mk{E}{1} & Standard limit; may be quoted, or justified by $a=\ee^u$. \\
+So $V\to\boxed{2\pi}$: the volume stays finite although the area does not.
+& \mk{A}{1}\mk{E}{1} & E1 for remarking on the contrast (or a clear statement of both limits). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The substitution $x=\ee^u$ makes the volume $\pi\int_0^{\ln a}u^2\ee^{-u}\dd u\to\pi\,\Gamma(3)=2\pi$; full marks.
+\item Forgetting $\pi$ in the volume loses only the final A marks (ft for the limit $2$).
+\end{examnotes}
+\verified{the area, the antiderivative, the volume formula and both limits (sympy); a numerical integral at $a=10$
+(\texttt{verify\_2002\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Telescoping inverse tangents}
+\provenance{self}{Written for this project.}
+\qsummary{Prove $\arctan a+\arctan b=\arctan\frac{a+b}{1-ab}$ for $0<a,b<1$. Prove by induction
+$\sum_{r=1}^n\arctan\frac1{r^2+r+1}=\arctan\frac n{n+2}$; hence find the infinite sum, and hence show
+$\sum_{r=1}^\infty\arctan\frac1{r^2-r+1}=\frac\pi2$.}
+
+\begin{marktable}
+\mpart{Addition formula}
+Let $A=\arctan a$, $B=\arctan b$; $\tan(A+B)=\dfrac{a+b}{1-ab}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$0<a,b<1\Rightarrow A,B\in(0,\frac\pi4)$, so $A+B\in(0,\frac\pi2)$, the range of the principal $\arctan$ on positive values
+(and $1-ab>0$).
+& \mk{E}{1}\mk{E}{1} & E1 range of $A+B$; E1 concluding $A+B=\arctan\frac{a+b}{1-ab}$. \\
+\mpart{Induction}
+$n=1$: $\arctan\frac13=\arctan\frac13$.
+& \mk{B}{1} & \\
+Assume true for $n$. Add $\arctan\frac1{(n+1)^2+(n+1)+1}=\arctan\frac1{n^2+3n+3}$; both arguments are in $(0,1)$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & A1 the new term; E1 for checking the conditions of the formula. \\
+$\dfrac{\frac n{n+2}+\frac1{n^2+3n+3}}{1-\frac n{(n+2)(n^2+3n+3)}}=\dfrac{n^3+3n^2+4n+2}{n^3+5n^2+8n+6}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{(n+1)(n^2+2n+2)}{(n+3)(n^2+2n+2)}=\dfrac{n+1}{n+3}$, as required for $n+1$.
+& \mk{A}{1}\mk{E}{1} & \\
+\mpart{Infinite sums}
+$\dfrac n{n+2}\to1$ and $\arctan$ is continuous: $\displaystyle\sum_{r=1}^\infty\arctan\frac1{r^2+r+1}=\arctan1=\frac\pi4$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 continuity (limit of partial sums). \\
+$r=1$ term of the second sum: $\arctan1=\frac\pi4$.
+& \mk{B}{1} & \\
+For $r\ge2$ put $r=s+1$: $(s+1)^2-(s+1)+1=s^2+s+1$.
+& \mk{M}{1}\mk{A}{1} & \\
+So the second sum is $\frac\pi4+\displaystyle\sum_{s=1}^\infty\arctan\frac1{s^2+s+1}=\frac\pi4+\frac\pi4=\frac\pi2$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for the finite sum: $\arctan\frac1{r^2+r+1}=\arctan(r+1)-\arctan r$, which telescopes to $\arctan(n+1)-\frac\pi4$;
+since $\arctan(n+1)-\frac\pi4=\arctan\frac n{n+2}$, full marks if the induction is also given (the question requires induction).
+\item The factorisation $n^3+3n^2+4n+2=(n+1)(n^2+2n+2)$ is the crux; cross-multiplication to verify the equality is fine.
+\end{examnotes}
+\verified{the inductive step (sympy); the finite sum for $n\le59$ to 25 digits; both infinite sums numerically
+(\texttt{verify\_2002\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Solutions of $a\sqrt x-\sqrt{x-b}=c$}
+\provenance{self}{Written for this project.}
+\qsummary{Sketch $\f(x)=a\sqrt x-\sqrt{x-b}$ for $x\ge b>0$, $a>1$. Hence show $\f(x)=c$ ($c>0$) has no solution if $c^2<b(a^2-1)$, and
+find conditions on $c^2$ for exactly one and exactly two solutions. Solve $3\sqrt x-\sqrt{x-2}=4$ and $3\sqrt x-\sqrt{x-3}=5$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=5cm,axis lines=left,xmin=0,xmax=30,ymin=3,ymax=6.2,xlabel=$x$,ylabel=$y$,
+  xtick={4},xticklabels={$b$},ytick=\empty,every axis plot/.style={thick,blue,samples=300}]
+\addplot[domain=4:29] {2*sqrt(x)-sqrt(x-4)};
+\addplot[dashed,gray,domain=0:30,samples=2] {3.4641};
+\addplot[dashed,gray,domain=0:30,samples=2] {4};
+\fill[blue] (axis cs:4,4) circle (1.5pt);
+\fill[blue] (axis cs:5.333,3.4641) circle (1.5pt);
+\node[font=\scriptsize,anchor=south west] at (axis cs:4,4){$(b,a\sqrt b)$};
+\node[font=\scriptsize,anchor=north west] at (axis cs:5.5,3.44){minimum $\sqrt{b(a^2-1)}$ at $x=\frac{a^2b}{a^2-1}$};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize Sketch for $a=2$, $b=4$ (dashed lines: $y=a\sqrt b$ and the minimum).}
+\end{center}
+
+\begin{marktable}
+\mpart{Sketch}
+$\f(b)=a\sqrt b$; \ $\f'(x)=\dfrac a{2\sqrt x}-\dfrac1{2\sqrt{x-b}}$, $\to-\infty$ as $x\to b^+$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\f'=0\iff a^2(x-b)=x\iff x=\dfrac{a^2b}{a^2-1}$ (which is $>b$); $\f$ decreases, then increases.
+& \mk{M}{1}\mk{A}{1} & \\
+Minimum value $a\sqrt{\frac{a^2b}{a^2-1}}-\sqrt{\frac b{a^2-1}}=\dfrac{\sqrt b\,(a^2-1)}{\sqrt{a^2-1}}=\sqrt{b(a^2-1)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\f(x)\ge(a-1)\sqrt x\to\infty$. Sketch: starts at $(b,a\sqrt b)$ with vertical tangent, dips to the minimum, then rises without bound.
+& \mk{B}{1}\mk{B}{1} & B1 shape; B1 key values marked. \\
+\mpart{Number of solutions}
+$c^2<b(a^2-1)$: $c$ is below the minimum, so no solution.
+& \mk{E}{1} & AG. \\
+Exactly one: $c^2=b(a^2-1)$ (the minimum) or $c>a\sqrt b$, i.e.\ $c^2>a^2b$ (only the rising branch).
+& \mk{A}{1}\mk{A}{1} & \\
+Exactly two: $b(a^2-1)<c^2\le a^2b$.
+& \mk{A}{1}\mk{A}{1} & A1 interval; A1 the end point $c^2=a^2b$ included (root at $x=b$). \\
+\mpart{The equations}
+$3\sqrt x-\sqrt{x-2}=4$: $a=3$, $b=2$, $c^2=16=b(a^2-1)$, so exactly one root, at the minimum $x=\frac{a^2b}{a^2-1}=\frac94$.
+& \mk{M}{1}\mk{A}{1} & Check: $\frac92-\frac12=4$. \\
+$3\sqrt x-\sqrt{x-3}=5$: $b(a^2-1)=24<25\le27=a^2b$: two roots.
+& \mk{B}{1} & \\
+Square $3\sqrt x-5=\sqrt{x-3}$: $9x-30\sqrt x+25=x-3$, i.e.\ $4x-15\sqrt x+14=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\sqrt x=2$ or $\frac74$: $x=4$ or $x=\frac{49}{16}$; both satisfy $3\sqrt x\ge5$, so neither is spurious.
+& \mk{A}{1}\mk{E}{1} & E1 for checking for spurious roots. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item For the first equation, squaring gives $8x-24\sqrt x+18=0$, i.e.\ $(2\sqrt x-3)^2=0$; the repeated root confirms tangency.
+\item A candidate who solves both equations correctly by squaring without reference to the sketch loses only the ``hence'' marks
+(the M1 and B1 for identifying the cases).
+\end{examnotes}
+\verified{the stationary point and minimum value symbolically and for 300 random $(a,b)$; root counts in each range by a sign-change
+search for three $(a,b)$; both equations' roots (\texttt{verify\_2002\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Cubes differing by the sum of squares}
+\provenance{self}{Written for this project.}
+\qsummary{Show that positive $x,y$ with $x^3+x^2=y^3-y^2$ have $x<y$; that $0<x\le y-1$ implies $x^3+x^2<y^3-y^2$; that no two positive
+integers have cubes differing by the sum of their squares; and find all pairs of integers whose cubes differ by the sum of their squares.}
+
+\begin{marktable}
+\mpart{First two parts}
+If $x\ge y>0$ then $x^3+x^2\ge y^3+y^2>y^3-y^2$: contradiction. So $x<y$.
+& \mk{M}{1}\mk{A}{1} & \\
+$0<x\le y-1$ (so $y>1$): $x^3+x^2\le(y-1)^3+(y-1)^2=y^3-2y^2+y$.
+& \mk{M}{1}\mk{A}{1} & Increasing function of $x$ for $x>0$. \\
+$(y^3-y^2)-(y^3-2y^2+y)=y(y-1)>0$, so $x^3+x^2<y^3-y^2$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Positive integers}
+Cubes differ by the sum of squares means (labelling so $y\ge x$) $y^3-x^3=x^2+y^2$, i.e.\ $x^3+x^2=y^3-y^2$.
+& \mk{B}{1} & \\
+By the first part $x<y$, so for integers $x\le y-1$, and then the second part gives strict inequality: no solutions.
+& \mk{M}{1}\mk{E}{1} & \\
+\mpart{All integers}
+Both negative: $x=-u$, $y=-v$ ($u,v\ge1$) gives $u^3-u^2=v^3+v^2$, the positive case with roles swapped: none.
+& \mk{M}{1}\mk{A}{1} & \\
+$x>0\ge y$: LHS $>0\ge y^2(y-1)=$ RHS: none.
+& \mk{B}{1}\mk{E}{1} & \\
+$x\le0<y$: LHS $=x^2(x+1)\le0$ (for integer $x\le0$) and RHS $=y^2(y-1)\ge0$, so both are 0: $x\in\{0,-1\}$, $y=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y=0$: $x^2(x+1)=0$, $x\in\{0,-1\}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Solutions $(x,y)=(0,0),(0,1),(-1,0),(-1,1)$.
+& \mk{A}{1}\mk{A}{1} & A1 for three, A2 for all four. \\
+i.e.\ the pairs $\{0,0\}$, $\{0,1\}$, $\{-1,0\}$, $\{-1,1\}$; check e.g.\ $1^3-(-1)^3=2=1^2+(-1)^2$.
+& \mk{E}{1} & Clear final statement, with a check. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Candidates who interpret ``differ by'' as $x^3-y^3=x^2+y^2$ get the same pairs with the roles swapped; full marks.
+\item Trial and error that finds all four pairs without proving there are no others earns at most the final A2 and E0.
+\end{examnotes}
+\verified{exhaustive search over $[-300,300]^2$ finds exactly the four pairs; the polynomial identities (sympy); the inequality of the
+second part for 3000 random cases (\texttt{verify\_2002\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Factorising a quartic by completing the square}
+\provenance{self}{Written for this project.}
+\qsummary{State a condition for $px^2+qx+r=p(x+h)^2$. Find (unsimplified) the equation in $t$ needed for
+$(x^2+\frac12bx+t)^2-(x^4+bx^3+cx^2+dx+e)$ to be of the form $k(x+h)^2$. Hence, or otherwise, factorise $x^4+6x^3+9x^2-2x-7$ into
+two quadratics.}
+
+\begin{marktable}
+\mpart{Perfect square}
+$px^2+qx+r=p(x+h)^2$ for some $h$ iff $q^2=4pr$ (with $p\ne0$; $h=\frac q{2p}$).
+& \mk{B}{1}\mk{B}{1} & B1 condition; B1 justification (e.g.\ compare coefficients). \\
+\mpart{The equation for $t$}
+$(x^2+\tfrac12bx+t)^2=x^4+bx^3+(\tfrac14b^2+2t)x^2+btx+t^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Difference $=(\tfrac14b^2+2t-c)x^2+(bt-d)x+(t^2-e)$.
+& \mk{A}{1} & \\
+Condition: $(bt-d)^2=4(\tfrac14b^2+2t-c)(t^2-e)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 applying the first part with $p=\frac14b^2+2t-c$. \\
+\mpart{The example}
+$b=6$, $c=9$, $d=-2$, $e=-7$: $(6t+2)^2=4\cdot2t\,(t^2+7)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$36t^2+24t+4=8t^3+56t$, i.e.\ $2t^3-9t^2+8t-1=0$.
+& \mk{A}{1} & \\
+$t=1$ is a root.
+& \mk{B}{1} & Others $\frac{7\pm\sqrt{41}}4$ also work but are messier. \\
+$t=1$: $(x^2+3x+1)^2-(x^4+6x^3+9x^2-2x-7)=2x^2+8x+8=2(x+2)^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $x^4+6x^3+9x^2-2x-7=(x^2+3x+1)^2-\bigl(\sqrt2(x+2)\bigr)^2$.
+& \mk{M}{1}\mk{A}{1} & Difference of two squares. \\
+$=\bigl(x^2+(3-\sqrt2)x+1-2\sqrt2\bigr)\bigl(x^2+(3+\sqrt2)x+1+2\sqrt2\bigr)$.
+& \mk{A}{1}\mk{A}{1} & \\
+Check by expanding (or the sum of the $x$ coefficients is 6 and the constant term $(1-2\sqrt2)(1+2\sqrt2)=-7$).
+& \mk{B}{1}\mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The quartic has no factorisation over the rationals; a candidate who tries rational factors $(x^2+\alpha x\pm1)(x^2+\beta x\mp7)$ and
+finds none, then uses the method, is fine.
+\item The equation for $t$ need not be simplified for the second part's marks.
+\end{examnotes}
+\verified{the expansion and the condition (sympy); the cubic in $t$ and its factorisation; the identity with $2(x+2)^2$; the final
+factorisation by expansion; irreducibility over $\mathbb Q$ (\texttt{verify\_2002\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{The differential equation $y^4(y')^4=(y^2-1)^2$}
+\provenance{self}{Written for this project.}
+\qsummary{Find all solution curves of $y^4\bigl(\frac{\dd y}{\dd x}\bigr)^4=(y^2-1)^2$ through $(0,\frac12\sqrt3)$ and through
+$(0,\frac12\sqrt5)$; show $y=1$ and $y=-1$ are solutions; sketch all these curves on one diagram.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[->] (-2.8,0)--(2.8,0) node[right]{$x$};
+\draw[->] (0,-1.4)--(0,2.6) node[above]{$y$};
+\draw[thick,blue] (1.5,0) arc (0:180:1);
+\draw[thick,blue] (0.5,0) arc (0:180:1);
+\draw[thick,red,domain=-1.25:1.25,smooth,variable=\u] plot ({0.5+sinh(\u)},{cosh(\u)});
+\draw[thick,red,domain=-1.25:1.25,smooth,variable=\u] plot ({-0.5+sinh(\u)},{cosh(\u)});
+\draw[thick,black!70] (-2.8,1)--(2.8,1) node[right]{$y=1$};
+\draw[thick,black!70] (-2.8,-1)--(2.8,-1) node[right]{$y=-1$};
+\fill (0,0.866) circle (1.2pt); \fill (0,1.118) circle (1.2pt);
+\node[blue,font=\scriptsize] at (2.0,0.55){circles};
+\node[red,font=\scriptsize] at (2.4,2.1){hyperbolas};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Reducing the equation}
+Taking positive fourth roots: $\bigl(y\,y'\bigr)^2=|y^2-1|$, so $y\,y'=\pm\sqrt{|y^2-1|}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Through $(0,\frac12\sqrt3)$: $y^2<1$}
+$\dfrac{y\,y'}{\sqrt{1-y^2}}=\pm1$, i.e.\ $\dfrac{\dd}{\dd x}\bigl(-\sqrt{1-y^2}\bigr)=\pm1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\sqrt{1-y^2}=C\mp x$; at $x=0$: $C=\frac12$.
+& \mk{A}{1} & \\
+$1-y^2=(x\mp\frac12)^2$: the circles $\boxed{(x-\tfrac12)^2+y^2=1}$ and $\boxed{(x+\tfrac12)^2+y^2=1}$ (upper halves, $y>0$).
+& \mk{A}{1}\mk{A}{1} & \\
+Check: on $(x-\frac12)^2+y^2=1$, $yy'=-(x-\frac12)$, so $(yy')^4=(x-\frac12)^4=(1-y^2)^2$.
+& \mk{B}{1} & \\
+\mpart{Through $(0,\frac12\sqrt5)$: $y^2>1$}
+$\dfrac{\dd}{\dd x}\sqrt{y^2-1}=\pm1$, $\sqrt{y^2-1}=\frac12\pm x$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y^2-(x\pm\frac12)^2=1$: the hyperbolas $\boxed{y^2-(x-\tfrac12)^2=1}$ and $\boxed{y^2-(x+\tfrac12)^2=1}$ (upper branches).
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{$y=\pm1$}
+$y'=0$ and $y^2-1=0$: both sides vanish.
+& \mk{B}{1}\mk{E}{1} & E1: these are missed by the separation, which divides by $\sqrt{|y^2-1|}$. \\
+\mpart{Sketch}
+Two unit semicircles centred $(\pm\frac12,0)$, crossing at $(0,\frac12\sqrt3)$, touching $y=1$ at $(\pm\frac12,1)$, meeting the $x$-axis
+vertically at $x=-\frac32,\frac12$ and $x=-\frac12,\frac32$.
+& \mk{B}{1}\mk{B}{1} & \\
+Upper hyperbola branches with vertices $(\pm\frac12,1)$, crossing at $(0,\frac12\sqrt5)$, asymptotes $y=\pm(x\mp\frac12)$.
+& \mk{B}{1}\mk{B}{1} & \\
+The lines $y=\pm1$; each circle and hyperbola touches $y=1$ at the same point $(\pm\frac12,1)$.
+& \mk{B}{1}\mk{E}{1} & E1 noting the common tangency. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Because the curves touch $y=1$, a solution may follow an arc to $(\pm\frac12,1)$, run along $y=1$, and leave along another arc;
+such composite curves are also differentiable solutions. Noticing this is credit-worthy (it can replace the final E1) but not required.
+\item The whole circles (including $y<0$) satisfy the equation as curves, but the points $(0,\frac12\sqrt3)$ and $(0,\frac12\sqrt5)$ lie on the
+upper halves; either description is accepted.
+\end{examnotes}
+\verified{the circles and hyperbolas satisfy the equation at sample points (implicit differentiation in sympy); the points lie on
+them (\texttt{verify\_2002\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{A $\cos^2$ identity and a distance inequality}
+\provenance{self}{Written for this project.}
+\qsummary{For acute $\alpha,\beta$ show $\alpha+\beta=\frac12\pi\iff\cos^2\alpha+\cos^2\beta=1$. With $A(0,s)$, $C(s,0)$ ($s>0$) and $B$ in the first
+quadrant, $AB=a$, $OB=b$, $CB=c$: show $(s^2+b^2-a^2)^2+(s^2+b^2-c^2)^2=4s^2b^2$, hence $(2s^2-a^2-c^2)^2+(2b^2-a^2-c^2)^2=4a^2c^2$,
+and deduce $(a-c)^2\le2b^2\le(a+c)^2$.}
+
+\begin{marktable}
+\mpart{The identity}
+If $\alpha+\beta=\frac\pi2$: $\cos\beta=\sin\alpha$, so $\cos^2\alpha+\cos^2\beta=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Conversely, $\cos^2\beta=\sin^2\alpha$; both acute so $\cos\beta=\sin\alpha=\cos(\frac\pi2-\alpha)$ with $\beta,\frac\pi2-\alpha\in(0,\frac\pi2)$, so $\beta=\frac\pi2-\alpha$.
+& \mk{M}{1}\mk{E}{1} & E1 the positivity/injectivity argument. \\
+\mpart{The first equation}
+Let $\alpha=\angle AOB$, $\beta=\angle BOC$; $B$ in the first quadrant so both are acute and $\alpha+\beta=\frac\pi2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Cosine rule: $a^2=s^2+b^2-2sb\cos\alpha$, $c^2=s^2+b^2-2sb\cos\beta$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\cos\alpha=\dfrac{s^2+b^2-a^2}{2sb}$, $\cos\beta=\dfrac{s^2+b^2-c^2}{2sb}$; square and add, using the identity.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The second equation}
+Let $P=s^2+b^2-a^2$, $Q=s^2+b^2-c^2$, $u=2s^2-a^2-c^2$, $v=2b^2-a^2-c^2$; compare $u^2+v^2-4a^2c^2$ with $P^2+Q^2-4s^2b^2$.
+& \mk{M}{1} & \\
+$u^2+v^2-4a^2c^2=2\bigl(P^2+Q^2-4s^2b^2\bigr)$ (an identity, verified by expanding both sides).
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+The right side is 0 by the first equation, so $(2s^2-a^2-c^2)^2+(2b^2-a^2-c^2)^2=4a^2c^2$.
+& \mk{A}{1} & AG. \\
+\mpart{The inequality}
+$(2b^2-a^2-c^2)^2\le4a^2c^2$, so $|2b^2-a^2-c^2|\le2ac$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 dropping the non-negative square $(2s^2-a^2-c^2)^2$. \\
+$a^2+c^2-2ac\le2b^2\le a^2+c^2+2ac$, i.e.\ $(a-c)^2\le2b^2\le(a+c)^2$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A neat route to the second equation: in terms of $\sigma=s^2+b^2$, $P=\sigma-a^2$, $Q=\sigma-c^2$; candidates who expand both
+sides in full earn the same marks.
+\item The final inequality does not involve $s$: it holds for every point $B$ in the first quadrant and every $s>0$.
+\end{examnotes}
+\verified{the polynomial identity $u^2+v^2-4a^2c^2=2(P^2+Q^2-4s^2b^2)$ (sympy); both equations and the inequality for 2000 random
+configurations (\texttt{verify\_2002\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Ptolemy's theorem by complex numbers}
+\provenance{self}{Written for this project.}
+\qsummary{$u_1,\dots,u_4$ have modulus 1 and arguments $-\pi<\theta_1<\theta_2<\theta_3<\theta_4<\pi$. Show
+$\arg(u_1-u_2)=\frac12(\theta_1+\theta_2-\pi)+2n\pi$, $n=0$ or 1; deduce $\arg\bigl((u_1-u_2)(u_4-u_3)\bigr)=\arg\bigl((u_1-u_4)(u_3-u_2)\bigr)+2n\pi$
+for an integer $n$; prove $|(u_1-u_2)(u_4-u_3)|+|(u_1-u_4)(u_3-u_2)|=|(u_1-u_3)(u_4-u_2)|$.}
+
+\begin{marktable}
+\mpart{$\arg(u_1-u_2)$}
+$u_1-u_2=\ee^{\ii(\theta_1+\theta_2)/2}\bigl(\ee^{\ii(\theta_1-\theta_2)/2}-\ee^{-\ii(\theta_1-\theta_2)/2}\bigr)=2\ii\sin\tfrac{\theta_1-\theta_2}2\,\ee^{\ii(\theta_1+\theta_2)/2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\theta_2-\theta_1\in(0,2\pi)$, so $\sin\frac{\theta_2-\theta_1}2>0$ and $u_1-u_2=2\sin\tfrac{\theta_2-\theta_1}2\,\ee^{\ii(\theta_1+\theta_2-\pi)/2}$.
+& \mk{M}{1}\mk{A}{1} & Uses $-\ii=\ee^{-\ii\pi/2}$. \\
+$\frac12(\theta_1+\theta_2-\pi)\in(-\frac32\pi,\frac12\pi)$, so the principal argument is this or this $+2\pi$: $n=0$ or $1$.
+& \mk{E}{1} & \\
+\mpart{The products}
+In general, for $\theta_j<\theta_k$, $u_j-u_k$ has argument $\frac12(\theta_j+\theta_k-\pi)$ and $u_k-u_j$ has $\frac12(\theta_j+\theta_k+\pi)$ (mod $2\pi$).
+& \mk{M}{1}\mk{A}{1} & \\
+$\arg\bigl((u_1-u_2)(u_4-u_3)\bigr)\equiv\frac12(\theta_1+\theta_2-\pi)+\frac12(\theta_3+\theta_4+\pi)=\frac12\textstyle\sum\theta_i$.
+& \mk{A}{1} & \\
+$\arg\bigl((u_1-u_4)(u_3-u_2)\bigr)\equiv\frac12(\theta_1+\theta_4-\pi)+\frac12(\theta_2+\theta_3+\pi)=\frac12\textstyle\sum\theta_i$.
+& \mk{A}{1} & \\
+So they differ by a multiple of $2\pi$.
+& \mk{A}{1}\mk{E}{1} & \\
+Similarly $\arg\bigl((u_1-u_3)(u_4-u_2)\bigr)\equiv\frac12(\theta_1+\theta_3-\pi)+\frac12(\theta_2+\theta_4+\pi)=\frac12\textstyle\sum\theta_i$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The modulus identity}
+Expanding: $(u_1-u_2)(u_4-u_3)+(u_1-u_4)(u_3-u_2)=u_1u_4+u_2u_3-u_1u_2-u_3u_4=(u_1-u_3)(u_4-u_2)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+If $z_1+z_2=z_3$ with $z_1,z_2$ non-zero and of the same argument, then $|z_1|+|z_2|=|z_3|$.
+& \mk{M}{1}\mk{E}{1} & Write $z_j=r_j\ee^{\ii\phi}$. \\
+The two products have the same argument, so the result follows.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item This is Ptolemy's theorem for the cyclic quadrilateral $u_1u_2u_3u_4$: $|u_1u_2|\,|u_3u_4|+|u_1u_4|\,|u_2u_3|=|u_1u_3|\,|u_2u_4|$.
+A candidate who quotes Ptolemy earns nothing for the last part: a proof is required.
+\item The products are non-zero because the $u_i$ are distinct.
+\end{examnotes}
+\verified{the argument formula with $n\in\{0,1\}$, the equality of the three arguments and the modulus identity for 3000 random
+configurations; the algebraic identity (sympy) (\texttt{verify\_2002\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Fluid in a tilted container}
+\provenance{self}{Written for this project.}
+\qsummary{A light, thin, tall prism with square base of area $a^2$ holds fluid of volume $ka^3$ and stands on a rough plane inclined at
+$\theta$, two base edges horizontal. For $k>\frac12\tan\theta$ show the fluid's centre of mass is at $\frac xa=\frac12-\frac{\tan\theta}{12k}$
+from the lower side and $\frac ya=\frac k2+\frac{\tan^2\theta}{24k}$ from the base; find the coordinates when $k<\frac12\tan\theta$. Show that,
+if $k<\frac12$, the released container topples if $\theta>45^\circ$.}
+
+\begin{marktable}
+\mpart{Case $k>\frac12\tan\theta$}
+The free surface is horizontal, so in the container's frame it slopes at $\theta$ to the base; work with the cross-section
+(uniform across the width $a$). Depth at distance $X$ from the lower side: $H(X)=ka+\tan\theta\,(\frac a2-X)$.
+& \mk{M}{1}\mk{A}{1} & Area $ka^2$ fixes the mean depth $ka$; positive at $X=a$ iff $k>\frac12\tan\theta$. \\
+$\bar x=\dfrac{\int_0^aX\,H\,\dd X}{ka^2}=\dfrac{\frac12ka^3+\frac14a^3\tan\theta-\frac13a^3\tan\theta}{ka^2}=a\Bigl(\frac12-\frac{\tan\theta}{12k}\Bigr)$.
+& \mk{M}{1}\mk{A}{1} & AG. Or: trapezium split into rectangle and triangle. \\
+$\bar y=\dfrac{\int_0^a\frac12H^2\,\dd X}{ka^2}=\dfrac{k^2a^3+\frac1{12}a^3\tan^2\theta}{2ka^2}=a\Bigl(\frac k2+\frac{\tan^2\theta}{24k}\Bigr)$.
+& \mk{M}{1}\mk{A}{1} & AG. Uses $\int_0^a(\frac a2-X)^2\dd X=\frac{a^3}{12}$. \\
+\mpart{Case $k<\frac12\tan\theta$}
+The fluid forms a triangular cross-section against the lower wall: length $L$ along the base, height $L\tan\theta$ up the wall.
+& \mk{M}{1} & \\
+$\frac12L^2\tan\theta=ka^2$, so $L=a\sqrt{2k/\tan\theta}$.
+& \mk{A}{1} & \\
+Centroid of the right triangle is one third of the way along each leg:
+$\dfrac xa=\dfrac13\sqrt{\dfrac{2k}{\tan\theta}}$, \ $\dfrac ya=\dfrac13\sqrt{2k\tan\theta}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{Toppling}
+The container is light, so only the fluid's weight acts; it topples about the lower edge of the base if the vertical through $G$
+passes outside the base, i.e.\ downhill of the lower edge.
+& \mk{M}{1}\mk{E}{1} & Friction is assumed sufficient to prevent sliding. \\
+In the container's frame the vertical makes angle $\theta$ with the walls; the vertical through $G$ meets the base plane at
+distance $x-y\tan\theta$ from the lower edge. Topples iff $x<y\tan\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$k<\frac12$ and $\theta>45^\circ$ give $\tan\theta>1>2k$, so the second case applies.
+& \mk{B}{1}\mk{E}{1} & \\
+$x<y\tan\theta\iff\frac13\sqrt{\frac{2k}{\tan\theta}}<\frac13\sqrt{2k\tan\theta}\tan\theta\iff1<\tan^2\theta$, true for $\theta>45^\circ$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In the second case the result is independent of $k$: the triangle's centroid is above the lower edge exactly when $\theta=45^\circ$.
+\item ``Tall'' ensures the fluid does not reach the top in the first case; candidates need not discuss it.
+\item The two formulas agree at $k=\frac12\tan\theta$ (both give $\frac xa=\frac13$, $\frac ya=\frac13\tan\theta$), a useful check.
+\end{examnotes}
+\verified{both centroid formulas by numerical integration of the fluid cross-section (seven cases); the toppling condition for a grid
+of $k<\frac12$ and angles either side of $45^\circ$; continuity at $k=\frac12\tan\theta$ (\texttt{verify\_2002\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{A cylinder with two particles}
+\provenance{self}{Written for this project.}
+\qsummary{A light hollow cylinder (radius $a$) turns freely about its fixed horizontal axis. A particle of mass $m$ is fixed to it, initially
+level with the axis; a second particle of mass $m$ rests on the rough inner surface vertically below the axis. Released from rest: show
+$\ddot\theta=\frac g{2a}(\cos\theta-\sin\theta)$ while the second particle does not slip; with $\mu=\frac{3+\sqrt3}6$, show it starts to slip
+when $\theta=60^\circ$.}
+
+\begin{marktable}
+\mpart{Equation of motion}
+While there is no slip both particles move with the cylinder: speeds $a\dot\theta$, KE $=\frac12(2m)a^2\dot\theta^2=ma^2\dot\theta^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+The fixed particle descends $a\sin\theta$; the free particle rises $a(1-\cos\theta)$.
+& \mk{B}{1}\mk{B}{1} & Positions measured from the start. \\
+Energy: $ma^2\dot\theta^2=mga\sin\theta-mga(1-\cos\theta)$, so $a\dot\theta^2=g(\sin\theta+\cos\theta-1)$.
+& \mk{M}{1}\mk{A}{1} & Friction does no work without slipping; the cylinder is light. \\
+Differentiate: $2a\dot\theta\ddot\theta=g(\cos\theta-\sin\theta)\dot\theta$, so $\ddot\theta=\dfrac g{2a}(\cos\theta-\sin\theta)$.
+& \mk{M}{1}\mk{A}{1} & AG. Or moments about the axis. \\
+\mpart{Forces on the free particle}
+Radial (towards the axis): $R-mg\cos\theta=ma\dot\theta^2$, so $R=mg(2\cos\theta+\sin\theta-1)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Tangential (direction of motion): $F-mg\sin\theta=ma\ddot\theta=\frac12mg(\cos\theta-\sin\theta)$, so $F=\frac12mg(\sin\theta+\cos\theta)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{Onset of slipping}
+Slipping starts when $F=\mu R$: $\dfrac{\sin\theta+\cos\theta}{2(2\cos\theta+\sin\theta-1)}=\mu$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $\theta=60^\circ$: $F/R=\dfrac{\frac12(\frac{\sqrt3}2+\frac12)}{\frac{\sqrt3}2}=\dfrac{1+\sqrt3}{2\sqrt3}=\dfrac{3+\sqrt3}6$.
+& \mk{M}{1}\mk{A}{1} & \\
+$F/R$ increases from $\frac12$ at $\theta=0$ (below $\mu$) to $\mu$ at $60^\circ$, so slipping does not occur earlier.
+& \mk{E}{1}\mk{E}{1} & E1 monotonicity; E1 that $60^\circ$ is reached ($\dot\theta^2>0$) with $R>0$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Monotonicity of $F/R$ on $[0,60^\circ]$ may be justified by derivative or by evaluating at a few points with a sentence of
+argument; a bare evaluation at $60^\circ$ earns the M1 A1 but not the E1.
+\item The direction of rotation: the fixed particle descends, so the free particle is carried up the opposite side.
+\end{examnotes}
+\verified{the energy integral against a numerical solution of $\ddot\theta=\frac g{2a}(\cos\theta-\sin\theta)$; the ratio $F/R$ equals $\mu$ at
+$60^\circ$, is below it and increasing before; $R>0$ (\texttt{verify\_2002\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{Bouncing into a $30^\circ$ corner}
+\provenance{self}{Written for this project.}
+\qsummary{On a smooth horizontal triangle $AOB$ with $\angle AOB=30^\circ$ and walls along $OA$, $OB$ (restitution $e<1$), a particle from $P$
+with speed $u_1$ hits $OA$ at $M_1$ with $\angle PM_1A=\theta$, rebounds with speed $v_1$ and hits $OB$ at $N_1$ with $\angle M_1N_1B=\theta$.
+Find $e$ and $v_1/u_1$ in terms of $\theta$. Show that if $\theta<60^\circ$ the particle reaches $O$ in finite time.}
+
+\begin{marktable}
+\mpart{The first impact}
+At $M_1$: velocity component along $OA$ unchanged ($u_1\cos\theta$), normal component reversed and scaled ($eu_1\sin\theta$).
+& \mk{M}{1}\mk{A}{1} & \\
+The rebound makes angle $\phi$ with $M_1O$, where $\tan\phi=e\tan\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Triangle $OM_1N_1$: angles $30^\circ$ at $O$, $\phi$ at $M_1$, so $\angle ON_1M_1=150^\circ-\phi$ and $\angle M_1N_1B=30^\circ+\phi$.
+& \mk{M}{1}\mk{A}{1} & \\
+$30^\circ+\phi=\theta$, so $\phi=\theta-30^\circ$ (requires $\theta>30^\circ$).
+& \mk{A}{1} & \\
+$e=\dfrac{\tan(\theta-30^\circ)}{\tan\theta}$.
+& \mk{A}{1} & \\
+$v_1=u_1\cos\theta/\cos\phi$ (tangential component conserved): $\dfrac{v_1}{u_1}=\dfrac{\cos\theta}{\cos(\theta-30^\circ)}$.
+& \mk{M}{1}\mk{A}{1} & Or $\sqrt{\cos^2\theta+e^2\sin^2\theta}$, simplified. \\
+\mpart{Subsequent motion}
+At $N_1$ the particle strikes $OB$ at angle $\theta$ with $N_1B$: the same situation as at $M_1$, so every impact is at angle $\theta$,
+and each rebound multiplies the speed by $\rho=\dfrac{\cos\theta}{\cos(\theta-30^\circ)}$.
+& \mk{M}{1}\mk{E}{1} & \\
+Sine rule in $OM_1N_1$: $\dfrac{ON_1}{OM_1}=\dfrac{\sin\phi}{\sin(150^\circ-\phi)}=\dfrac{\sin(\theta-30^\circ)}{\sin\theta}=:\sigma$; successive
+path segments scale by $\sigma$.
+& \mk{M}{1}\mk{A}{1} & \\
+Times of successive segments form a geometric progression with ratio $\dfrac\sigma\rho=\dfrac{\sin(\theta-30^\circ)\cos(\theta-30^\circ)}{\sin\theta\cos\theta}=\dfrac{\sin(2\theta-60^\circ)}{\sin2\theta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\sin2\theta-\sin(2\theta-60^\circ)=2\cos(2\theta-30^\circ)\sin30^\circ=\cos(2\theta-30^\circ)>0$ for $30^\circ<\theta<60^\circ$.
+& \mk{M}{1}\mk{A}{1} & \\
+So the ratio is in $(0,1)$: the total time is a convergent geometric series, finite; and the distances from $O$ tend to 0, so the
+particle reaches $O$ in finite time.
+& \mk{E}{1}\mk{E}{1} & E1 convergence; E1 that it reaches $O$ (distances $\to0$). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item For $\theta>60^\circ$ the ratio exceeds 1 and the total time diverges (infinitely many impacts in infinite time); not required.
+\item $e<1$ holds automatically since $\tan(\theta-30^\circ)<\tan\theta$; $e>0$ needs $\theta>30^\circ$.
+\item The time from $P$ to $M_1$ is finite and does not affect the argument.
+\end{examnotes}
+\verified{a simulation of 400 impacts in the wedge for $\theta=40^\circ,50^\circ,55^\circ$: every impact at angle $\theta$, speed ratio and $e$
+as stated, total time converging for $\theta=50^\circ$; the time ratio is below 1 exactly for $\theta<60^\circ$
+(\texttt{verify\_2002\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Tossing until two tails}
+\provenance{self}{Written for this project.}
+\qsummary{A coin ($\Prob(\text{head})=p$) is tossed until two successive tails; each head wins \pounds1. Explain why the expected number of
+tosses $E$ satisfies $E=p(1+E)+(1-p)p(2+E)+2(1-p)^2$; find $E$ and the expected winnings. If the game ends at $r$ successive tails, show
+the expected number of tosses is $\frac{1-q^r}{pq^r}$, $q=1-p$.}
+
+\begin{marktable}
+\mpart{The equation}
+Condition on the start: H (prob.\ $p$): one toss used, game restarts: $1+E$.
+& \mk{B}{1} & \\
+TH (prob.\ $(1-p)p$): two tosses, restart: $2+E$. \ TT (prob.\ $(1-p)^2$): game over after 2.
+& \mk{B}{1}\mk{B}{1} & \\
+These cases are exhaustive and exclusive, giving the equation.
+& \mk{E}{1} & \\
+\mpart{Solving}
+$E\bigl(1-p-p(1-p)\bigr)=p+2p(1-p)+2(1-p)^2$, i.e.\ $E(1-p)^2=2-p$.
+& \mk{M}{1}\mk{A}{1} & \\
+$E=\dfrac{2-p}{(1-p)^2}=\dfrac{1+q}{q^2}$.
+& \mk{A}{1}\mk{A}{1} & A1 numerator; A1 final form. \\
+\mpart{Winnings}
+$W=p(1+W)+(1-p)p(1+W)+0$, so $W(1-p)^2=p(2-p)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$W=\dfrac{p(2-p)}{(1-p)^2}$ \ (\pounds).
+& \mk{A}{1} & $=pE$. \\
+\mpart{$r$ successive tails}
+Condition on the first head: $j$ tails ($0\le j\le r-1$) then a head (prob.\ $q^jp$), restart after $j+1$ tosses; or $r$ tails first (prob.\ $q^r$).
+& \mk{M}{1}\mk{A}{1} & \\
+$E_r=\displaystyle\sum_{j=0}^{r-1}q^jp\,(j+1+E_r)+rq^r$.
+& \mk{A}{1} & \\
+$\sum_{j=0}^{r-1}q^jp=1-q^r$, so $q^rE_r=p\displaystyle\sum_{j=0}^{r-1}(j+1)q^j+rq^r$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\sum_{j=0}^{r-1}(j+1)q^j=\frac{1-(r+1)q^r+rq^{r+1}}{(1-q)^2}$.
+& \mk{M}{1}\mk{A}{1} & Differentiate the geometric series. \\
+$q^rE_r=\dfrac{1-(r+1)q^r+rq^{r+1}+rpq^r}p=\dfrac{1-q^r}p$ (as $q+p=1$), so $E_r=\dfrac{1-q^r}{pq^r}$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Check $r=2$: $\frac{1-q^2}{pq^2}=\frac{1+q}{q^2}$, as found.
+\item An alternative for winnings: by Wald's identity, expected heads $=pE$. Accept with a sentence of justification.
+\end{examnotes}
+\verified{$E$ and $W$ by solving the equations (sympy); the general first-step equation solved symbolically for $r=1,\dots,6$;
+simulations of $6\times10^4$ games for $(p,r)=(0.4,2)$ and $(0.5,3)$ (\texttt{verify\_2002\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{The minimum of exponential variables}
+\provenance{self}{Written for this project.}
+\qsummary{For independent exponential $X_1,X_2$ (parameters $\lambda_1,\lambda_2$) find the probability that either is less than $x$, and prove
+$\min(X_1,X_2)$ is exponential. Buses on routes A and B have exponentially distributed gaps with means 15 and 30 minutes. Having just seen
+one of each leave, show the median wait for the next bus is about 7 minutes.}
+
+\begin{marktable}
+\mpart{The minimum}
+$\Prob(X_i>x)=\displaystyle\int_x^\infty\lambda_i\ee^{-\lambda_it}\dd t=\ee^{-\lambda_ix}$ for $x\ge0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(X_1<x\text{ or }X_2<x)=1-\Prob(X_1\ge x)\Prob(X_2\ge x)=1-\ee^{-(\lambda_1+\lambda_2)x}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 complement and independence. \\
+This is $\Prob(X<x)$ for $X=\min(X_1,X_2)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Differentiating, $X$ has density $(\lambda_1+\lambda_2)\ee^{-(\lambda_1+\lambda_2)x}$: exponential with parameter $\lambda_1+\lambda_2$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+\mpart{Buses}
+Mean gap $1/\lambda$: $\lambda_A=\frac1{15}$, $\lambda_B=\frac1{30}$ per minute.
+& \mk{B}{1}\mk{B}{1} & \\
+The wait for the next bus is $\min$ of the two waits; just after both left, these are the full gaps, independent exponentials.
+& \mk{M}{1}\mk{E}{1} & \\
+So the wait is exponential with $\lambda=\frac1{15}+\frac1{30}=\frac1{10}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Median $m$: $1-\ee^{-m/10}=\frac12$, so $m=10\ln2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$10\ln2\approx6.93\approx7$ minutes.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item By the memoryless property, having just seen the buses leave does not matter: the answer would be the same at any time.
+A candidate who remarks on this is not penalised.
+\item $\ln2\approx0.693$ may be quoted.
+\end{examnotes}
+\verified{the formula for $\Prob(\min<x)$ by inclusion--exclusion (sympy); $\lambda=\frac1{10}$ and the median; a simulation of $4\times10^5$
+waits (\texttt{verify\_2002\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Wins, losses and draws}
+\provenance{self}{Written for this project.}
+\qsummary{Prove $\Var(X+Y)=\Var X+\Var Y+2\Cov(X,Y)$ for discrete $X,Y$. A player's $m$ games are independently equally likely to be won, lost or
+drawn ($W$, $L$, $D$ the counts). Justify briefly that $W+L+D$ has variance 0 and $W+L$ is binomial. Find $\frac{\Cov(W,L)}{\sqrt{\Var W\,\Var L}}$.}
+
+\begin{marktable}
+\mpart{The variance formula}
+$\Var(X+Y)=\E\bigl[(X+Y-\mu_X-\mu_Y)^2\bigr]$, since $\E(X+Y)=\mu_X+\mu_Y$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=\E[(X-\mu_X)^2]+\E[(Y-\mu_Y)^2]+2\E[(X-\mu_X)(Y-\mu_Y)]$ (linearity of expectation).
+& \mk{M}{1}\mk{A}{1} & \\
+$=\Var X+\Var Y+2\Cov(X,Y)$.
+& \mk{A}{1} & AG. \\
+\mpart{Justifications}
+(i) $W+L+D=m$ always, a constant, so its variance is 0.
+& \mk{B}{1}\mk{E}{1} & \\
+(ii) $W+L$ counts the games not drawn: $m$ independent trials each with probability $\frac23$: $W+L\sim\mathrm B(m,\frac23)$.
+& \mk{B}{1}\mk{E}{1} & \\
+\mpart{The correlation}
+$W\sim\mathrm B(m,\frac13)$: $\Var W=m\cdot\frac13\cdot\frac23=\frac{2m}9$; likewise $\Var L=\frac{2m}9$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\Var(W+L)=m\cdot\frac23\cdot\frac13=\frac{2m}9$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\frac{2m}9=\frac{2m}9+\frac{2m}9+2\Cov(W,L)$, so $\Cov(W,L)=-\frac m9$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\dfrac{\Cov(W,L)}{\sqrt{\Var W\Var L}}=\dfrac{-m/9}{2m/9}=\boxed{-\frac12}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Negative, as expected: more wins leave fewer games to be lost.
+& \mk{E}{1}\mk{E}{1} & E1 sign interpreted; E1 clear final answer independent of $m$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using (i) instead: $0=\Var(W+L+D)=3\cdot\frac{2m}9+2\bigl(\Cov(W,L)+\Cov(L,D)+\Cov(W,D)\bigr)$, and the three covariances are equal by
+symmetry, giving $-\frac m9$. Full marks.
+\item The ratio is the correlation coefficient; the question does not use that name.
+\end{examnotes}
+\verified{$\Cov(W,L)=-\frac m9$ and the ratio $-\frac12$ (sympy and the multinomial formula); a simulation of $4\times10^5$ sets of $m=30$
+games (\texttt{verify\_2002\_S3.py}, Q14).}
+
+\end{document}
