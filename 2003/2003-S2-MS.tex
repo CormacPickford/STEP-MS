@@ -1,0 +1,788 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2003}{II}{https://step.maths.org/sites/default/files/stepdbquestions/03/03-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/03/03-S2.tex}
+
+\providecommand{\h}{\mathrm{h}}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2003}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/03/03-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 2003 has been published (the earliest Cambridge solutions
+material that is publicly available is for 2004), and no Freedom of Information release of one was found. None of the
+fourteen questions is among the problems solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book
+Publishers, 2016), whose sources stop at 2002 apart from one 2015 problem. Every scheme in this document is therefore
+\textbf{self-generated}: the solutions were worked from first principles and every final answer and key intermediate
+result was checked by computer algebra, exact arithmetic, simulation or numerical integration
+(\texttt{2003/verify/verify\_2003\_S2.py}, 82 checks, all pass). Each question carries its own provenance label.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and notes on the questions}
+The build environment cannot reach the question database, so the questions were read from the database's \LaTeX{} source
+(\texttt{03-S2.tex}) through a web-reading tool: every formula verbatim, with the instructions closely paraphrased. The key
+data of Q1, Q3, Q6, Q9 and Q10 were also compared with a text extraction of a copy of the original paper; they agree. The paper
+has fourteen questions (eight pure, three mechanics, three probability). Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Q9: the database source contains a second result (a formula for a quantity $p$) that is \emph{commented out}, so it is
+not printed; the copy of the original paper also ends after the frictional force at $A$. This scheme marks only that result.
+\item Q6: the integrand is printed $\bigl(\h(x)-\g_n(x)\bigr)$ in round brackets. With round brackets the stated value is in
+fact true for odd $n$ as well; ``$n$ even'' is what makes $\h\ge\g_n$ on $[0,n]$, so that the integral is the area between the
+curves. If the original has modulus signs, nothing in the scheme changes for even $n$.
+\item Q10: the diagram is not in the source. We take $P$ hanging below the wire, so that $APB$ is equilateral with side $\ell$;
+the given answers confirm this.
+\item Q1(iv) asks for \emph{a} value of $a$; any $0<a<2\times10^{-6}$ with a suitable $\lambda$ works (see the scheme).
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Three linear equations & $a=0$: $y=-1$, $z=-2$, needs $b=11$; $a\ne0$: $(x,y,z)=\bigl(\frac{4+2\lambda}a,1+\lambda,\lambda\bigr)$;
+$a=2$: minimum at $(1,0,-1)$; e.g.\ $a=10^{-6}$, $\lambda=-\frac12$.\\
+2 & Two formulae for $\pi$ & $\theta=\frac\pi3$; $\frac\pi3=\arccos\frac5{\sqrt{28}}+\arctan\frac{\sqrt3}2$;
+$\sin\bigl(\frac\pi4+\arctan\frac34\bigr)=\frac{7\sqrt2}{10}$.\\
+3 & Irrational cube roots & contrapositive; induction on $u_{n+1}=\sqrt[3]{u_n}$; e.g.\ $m-1+u_n\to m$.\\
+4 & Area of a minor segment & replace $d$ by $|c-b|$, $\frac{|c|}{\sqrt{1+m^2}}$, $\frac{|ma-b+c|}{\sqrt{1+m^2}}$.\\
+5 & Midpoints in a tetrahedron & $S=\frac14(a+l,\,b+m,\,n)$; $T=\bigl(\frac{a+l}2,\frac{b+m}2,\frac n2-d\bigr)$; $d=\frac n2$.\\
+6 & Iterating $|x-1|$ & $\g_n$ is a zigzag on $[2-n,n]$; for even $n$, $\int_0^n\g_n=\frac n2$, $\int_0^n\h=\frac{2n}\pi$.\\
+7 & An integral bound for $\sum1/n^2$ & $\int_{\ee^{1/n}}^\infty\frac{\ln x}{x^{n+1}}\dd x=\frac2{n^2\ee}$;
+$\frac{1-x^{-N}}{x^2-x}=\sum_{n=1}^Nx^{-n-1}$.\\
+8 & A separable equation & $y=A(t+1)^{-6k}\ee^{-k(t^2/2-4t)}$; stationary at $t=1,2$; $y\to0$ ($k>0$), $y\to\infty$ ($k<0$).\\
+9 & Rod against a fixed cylinder & $F=\dfrac{W\sin\lambda_1\sin(\alpha-\lambda_2)}{\sin(\alpha+\lambda_1-\lambda_2)}$.\\
+10 & Bead, string and particle & $a_1=\sqrt3a_2$, $|\ddot x_B|=2a_1$; $T_{AP}=\frac{19\sqrt3}{18}mg$, $T_{BP}=\frac{8\sqrt3}9mg$,
+$R=\frac73mg$; $|\vect a_P|=\frac g{18}$.\\
+11 & Projectile with a speed boost & $T_1=\frac{2V\sin\alpha}g$; $t_{45}=\frac12(1-\cot\alpha)T_1$; $2T_2/T_1=1+\cot\alpha+\sqrt{1+3\cot^2\alpha}$.\\
+12 & A branching process & $\Prob(X_1=2\mid X_2=2)=\frac{3pq}{1+3pq}$; $p=\frac14$ or $\frac34$; $\E(X_n)=(2p)^n$.\\
+13 & Zero-truncated Poisson & $\mu=\frac\lambda{1-\ee^{-\lambda}}$; $\Var X=\mu(1-\mu+\lambda)$; $\Prob(X=100)\approx0.04$.\\
+14 & Testing a die with a geometric count & $\alpha=(1-B)^M$, $\beta=1-(1-A)^M$; $K=\dfrac{\ln(1-A)}{\ln(1-B)}\in(0,1)$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Three linear equations}
+\provenance{self}{Written for this project.}
+\qsummary{For the system $ax-y-z=3$, $2ax-y-3z=7$, $3ax-y-5z=b$: (i) if $a=0$, show there is a solution only when $b=11$;
+(ii) if $a\ne0$ and $b=11$, show there is a solution with $z=\lambda$ for every $\lambda$; (iii) for $a=2$, $b=11$ find the
+solution minimising $x^2+y^2+z^2$; (iv) find a value of $a$ for which there is a solution with $x>10^6$ and $y^2+z^2<1$.}
+
+\begin{marktable}
+\mpart{(i) $a=0$}
+The equations become $-y-z=3$, $-y-3z=7$, $-y-5z=b$. Subtracting the first from the second: $-2z=4$, so $z=-2$, $y=-1$.
+& \mk{M}{1}\mk{A}{1} & \\
+The third then needs $b=-y-5z=1+10=11$; so a solution exists only if $b=11$ (and then $x$ is arbitrary).
+& \mk{A}{1}\mk{E}{1} & AG. E1 for ``only when'': the first two equations force $y,z$. \\
+\mpart{(ii) $a\ne0$, $b=11$}
+(2)$-$(1): $ax-2z=4$; (3)$-$(2): $ax-2z=b-7=4$. So with $b=11$ only two independent equations remain.
+& \mk{M}{1}\mk{A}{1} & \\
+Put $z=\lambda$: $x=\dfrac{4+2\lambda}a$ (needs $a\ne0$), then $y=ax-z-3=1+\lambda$.
+& \mk{A}{1}\mk{A}{1} & \\
+Check in (3): $3(4+2\lambda)-(1+\lambda)-5\lambda=11$. So a solution exists for every $\lambda$.
+& \mk{E}{1} & AG. \\
+\mpart{(iii) $a=2$}
+$x^2+y^2+z^2=(2+\lambda)^2+(1+\lambda)^2+\lambda^2=3\lambda^2+6\lambda+5=3(\lambda+1)^2+2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Minimum when $\lambda=-1$: $(x,y,z)=(1,0,-1)$ (minimum value $2$).
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{(iv)}
+Every solution with $a\ne0$, $b=11$ has the form above, and $y^2+z^2=(1+\lambda)^2+\lambda^2<1\iff2\lambda(\lambda+1)<0\iff-1<\lambda<0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Then $4+2\lambda\in(2,4)$, so $x=\frac{4+2\lambda}a>10^6$ needs $a>0$ small; $a=0$ cannot work (then $y^2+z^2=5$).
+& \mk{M}{1}\mk{B}{1} & B1 for $a>0$ and excluding $a=0$. \\
+E.g.\ $\lambda=-\frac12$: $y=\frac12$, $z=-\frac12$, $y^2+z^2=\frac12<1$, $x=\frac3a$; take $a=10^{-6}$, so $x=3\times10^6>10^6$.
+& \mk{A}{1}\mk{A}{1} & Any $0<a<2\times10^{-6}$ with a valid $\lambda$, fully checked. \\
+State $b=11$ (the system is inconsistent otherwise).
+& \mk{B}{1} & Needed for a complete answer. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The determinant of the coefficient matrix is $0$ for every $a$, so the system never has a unique solution; candidates
+who say ``$\det\ne0$, so unique'' lose the E marks.
+\item In (iv) the largest admissible $a$ is just under $4\times10^{-6}$ (with $\lambda\to0$); any correct example earns full marks.
+\end{examnotes}
+\verified{the general solution substituted in all three equations; the minimum by calculus; the example in exact arithmetic
+(\texttt{verify\_2003\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Two formulae for $\pi$}
+\provenance{self}{Written for this project.}
+\qsummary{Write down a solution of $4\cos\theta+2\sqrt3\sin\theta=5$ with $\frac\pi4<\theta<\frac\pi2$; hence show
+$\pi=3\arccos(5/\sqrt{28})+3\arctan(\sqrt3/2)$. Show also that $\pi=4\arcsin(7\sqrt2/10)-4\arctan(3/4)$.}
+
+\begin{marktable}
+\mpart{Writing down a root}
+$\theta=\frac\pi3$: $4\cdot\frac12+2\sqrt3\cdot\frac{\sqrt3}2=2+3=5$, and $\frac\pi4<\frac\pi3<\frac\pi2$.
+& \mk{B}{1}\mk{B}{1} & B1 value, B1 check. \\
+\mpart{First formula}
+$4\cos\theta+2\sqrt3\sin\theta=\sqrt{28}\cos(\theta-\beta)$ with $\cos\beta=\frac4{\sqrt{28}}$, $\sin\beta=\frac{2\sqrt3}{\sqrt{28}}$,
+i.e.\ $\beta=\arctan\frac{\sqrt3}2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 harmonic form; A1 $\sqrt{28}$; A1 $\beta$. \\
+So the roots satisfy $\cos(\theta-\beta)=\frac5{\sqrt{28}}$, $\theta=\beta\pm\arccos\frac5{\sqrt{28}}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Which sign? $\arccos\frac5{\sqrt{28}}>0$, so the root with the minus sign is less than $\beta=\arctan\frac{\sqrt3}2<\arctan1=\frac\pi4$
+(it is about $0.380$). So the root $\frac\pi3\in(\frac\pi4,\frac\pi2)$ is the one with the plus sign:
+$\frac\pi3=\arccos\frac5{\sqrt{28}}+\arctan\frac{\sqrt3}2$.
+& \mk{M}{1}\mk{E}{1}\mk{A}{1} & M1 considering both roots; E1 for justifying the $+$ sign (a numerical check is acceptable). \\
+Multiply by 3: $\pi=3\arccos\frac5{\sqrt{28}}+3\arctan\frac{\sqrt3}2$.
+& \mk{A}{1} & AG. \\
+\mpart{Second formula}
+Required: $\frac\pi4=\arcsin\frac{7\sqrt2}{10}-\arctan\frac34$, i.e.\ $\arcsin\frac{7\sqrt2}{10}=\frac\pi4+\gamma$, $\gamma=\arctan\frac34$.
+& \mk{M}{1} & Any equivalent reformulation. \\
+$\sin\gamma=\frac35$, $\cos\gamma=\frac45$.
+& \mk{B}{1} & \\
+$\sin\bigl(\frac\pi4+\gamma\bigr)=\frac{\sqrt2}2(\cos\gamma+\sin\gamma)=\frac{\sqrt2}2\cdot\frac75=\frac{7\sqrt2}{10}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Range: $\gamma<\frac\pi4$ (as $\frac34<1$), equivalently $\cos(\frac\pi4+\gamma)=\frac{\sqrt2}2(\frac45-\frac35)=\frac{\sqrt2}{10}>0$.
+& \mk{A}{1} & \\
+So $\frac\pi4<\frac\pi4+\gamma<\frac\pi2$, inside the range of $\arcsin$; hence $\arcsin\frac{7\sqrt2}{10}=\frac\pi4+\gamma$.
+& \mk{E}{1}\mk{E}{1} & Both E marks need the range argument. \\
+Rearranging and multiplying by 4: $\pi=4\arcsin\frac{7\sqrt2}{10}-4\arctan\frac34$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A neat alternative for the first part: the equation is $\cos(\theta-\beta)=5/\sqrt{28}$; putting $\theta=\frac\pi3$ gives
+$\frac\pi3-\beta=\pm\arccos(5/\sqrt{28})$, and the sign is fixed because $\frac\pi3-\beta\approx0.333>0$.
+\item The second part can also be done by mirroring the first: $3\sin\theta+4\cos\theta=\dots$; any valid route earns full marks.
+\end{examnotes}
+\verified{both identities to 35 decimal places; the harmonic form; $\sin(\frac\pi4+\arctan\frac34)=\frac{7\sqrt2}{10}$ symbolically; that
+the other root lies outside $(\frac\pi4,\frac\pi2)$ (\texttt{verify\_2003\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Irrational cube roots}
+\provenance{self}{Written for this project.}
+\qsummary{Prove that the cube root of an irrational number is irrational. Given that $\sqrt[3]5$ is irrational, prove by
+induction that $u_n=5^{1/3^n}$ is irrational for every positive integer $n$. Hence give an infinite sequence of irrational
+numbers converging to a given integer $m$.}
+
+\begin{marktable}
+\mpart{Cube roots}
+Let $x$ be irrational and suppose $\sqrt[3]x$ is rational, $=\frac pq$ with $p,q$ integers, $q\ne0$.
+& \mk{M}{1} & M1 contradiction (or contrapositive) set-up. \\
+Then $x=\frac{p^3}{q^3}$, a ratio of integers with non-zero denominator, so $x$ is rational: a contradiction.
+& \mk{A}{1}\mk{E}{1} & E1 for the explicit contradiction. \\
+Hence $\sqrt[3]x$ is irrational.
+& \mk{A}{1} & \\
+\mpart{Induction}
+Base case $n=1$: $u_1=5^{1/3}=\sqrt[3]5$, irrational (given).
+& \mk{B}{1} & \\
+Inductive hypothesis: $u_k$ is irrational for some $k\ge1$.
+& \mk{B}{1} & Stated clearly. \\
+$u_{k+1}=5^{1/3^{k+1}}=\bigl(5^{1/3^k}\bigr)^{1/3}=\sqrt[3]{u_k}$.
+& \mk{M}{1}\mk{A}{1} & The key relation. \\
+So $u_{k+1}$, the cube root of an irrational number, is irrational by the first part.
+& \mk{M}{1}\mk{A}{1} & \\
+By induction $u_n$ is irrational for all $n\ge1$.
+& \mk{E}{1} & Proper conclusion. \\
+\mpart{A sequence converging to $m$}
+$u_n=\exp\bigl(\frac{\ln5}{3^n}\bigr)\to\ee^0=1$ as $n\to\infty$, since $\frac{\ln5}{3^n}\to0$ and $\exp$ is continuous.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for the reason. \\
+Take $v_n=m-1+u_n$.
+& \mk{B}{1} & \\
+$v_n$ is irrational: if $v_n=r$ were rational then $u_n=r-m+1$ would be rational.
+& \mk{M}{1}\mk{E}{1} & Must be justified: ``rational $+$ irrational is irrational'' with a reason. \\
+$v_n\to m-1+1=m$.
+& \mk{A}{1} & \\
+The terms are distinct ($u_n$ is strictly decreasing), so this is a genuine infinite sequence of irrationals.
+& \mk{E}{1} & \\
+The example works for every integer $m$, including $m=0$ and negative $m$.
+& \mk{B}{1} & E.g.\ $m\,u_n$ fails for $m=0$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The sequence $m\,u_n$ fails for $m=0$ (all terms $0$, rational); a candidate who uses it without treating $m=0$
+separately loses the final B mark.
+\item Other valid examples: $m+u_n-1$, $m+\frac1{u_n}-1$, $m+(u_n-1)/n$; check each claim of irrationality.
+\end{examnotes}
+\verified{$u_{n+1}^3=u_n$ to 35 digits for $n\le9$; $u_{60}-1<10^{-25}$; the rational-cube step on a grid
+(\texttt{verify\_2003\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Area of a minor segment}
+\provenance{self}{Written for this project.}
+\qsummary{Show that the line $y=d$ ($d>0$) cuts off from the circle $x^2+y^2=R^2$ a minor segment of area
+$R^2\arccos(d/R)-d\sqrt{R^2-d^2}$ $(*)$. Say how $(*)$ must be changed for (i) the line $y=c$ and the circle
+$(x-a)^2+(y-b)^2=R^2$; (ii) $y=mx+c$ and $x^2+y^2=R^2$; (iii) $y=mx+c$ and $(x-a)^2+(y-b)^2=R^2$ (the line meeting the circle).}
+
+\begin{marktable}
+\mpart{The basic segment}
+The chord $y=d$ meets the circle at $(\pm\sqrt{R^2-d^2},d)$; it subtends angle $2\phi$ at $O$, where $\cos\phi=\frac dR$.
+& \mk{M}{1}\mk{A}{1} & \\
+Sector area $\frac12R^2(2\phi)=R^2\arccos\frac dR$.
+& \mk{M}{1}\mk{A}{1} & \\
+Triangle with vertices $O$ and the chord's ends: $\frac12\cdot2\sqrt{R^2-d^2}\cdot d=d\sqrt{R^2-d^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Segment $=$ sector $-$ triangle $=R^2\arccos\frac dR-d\sqrt{R^2-d^2}$; it is the minor one as $d>0$ puts $O$ outside it.
+& \mk{A}{1}\mk{E}{1} & AG. Integration $\int_d^R2\sqrt{R^2-y^2}\dd y$ is equally good (M1 A1 for set-up, A1 A1 A1 for evaluation). \\
+\mpart{Principle}
+The area depends only on $R$ and the perpendicular distance $D$ from the centre to the line (rotate and translate); so replace
+$d$ by $D$ in $(*)$.
+& \mk{M}{1}\mk{E}{1} & E1 for the invariance argument. \\
+\mpart{(i)}
+$D=|c-b|$: replace $d$ by $|c-b|$.
+& \mk{B}{1}\mk{B}{1} & B1 $c-b$, B1 modulus. \\
+\mpart{(ii)}
+Distance from $(0,0)$ to $mx-y+c=0$ is $\dfrac{|c|}{\sqrt{1+m^2}}$: replace $d$ by this.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 perpendicular-distance formula. \\
+\mpart{(iii)}
+Distance from $(a,b)$ to $mx-y+c=0$ is $\dfrac{|ma-b+c|}{\sqrt{1+m^2}}$: replace $d$ by this.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+The line meets the circle when $D<R$ (so $\arccos$ and the square root are defined); if $D=0$ the line is a diameter and
+$(*)$ gives $\frac12\pi R^2$, still correct.
+& \mk{B}{1}\mk{B}{1} & B1 $D<R$; B1 the case $D=0$ (or $D\ge0$ by the modulus). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Forgetting the modulus sign (giving e.g.\ $c-b$) loses the second B1 in (i) and the final A1 in (ii) and (iii), once only
+if the omission is repeated.
+\item Candidates may write the answer as $R^2\arccos\frac DR-D\sqrt{R^2-D^2}$ with $D$ defined; that is fine.
+\end{examnotes}
+\verified{$\int_d^R2\sqrt{R^2-y^2}\dd y$ against $(*)$ at three points; the general formula against a $2001\times2001$ grid count of the
+area for four line/circle pairs (\texttt{verify\_2003\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Midpoints in a tetrahedron}
+\provenance{self}{Written for this project.}
+\qsummary{$A$, $B$, $P$ have position vectors $a\vect i$, $b\vect j$, $l\vect i+m\vect j+n\vect k$ ($a,b,n\ne0$); $E,F,G,H$ are the
+midpoints of $OA$, $BP$, $OB$, $AP$. Show that $EF$ and $GH$ meet, at $S$ say. $D$ is $d\vect k$ ($d\ne0$); find $T$ such that $S$
+is the midpoint of $DT$, and find $d$ in terms of $n$ if $T$ lies in the plane $OAB$.}
+
+\begin{marktable}
+\mpart{The midpoints}
+$\vect e=\frac12a\vect i$, $\vect f=\frac12\bigl(l\vect i+(b+m)\vect j+n\vect k\bigr)$, $\vect g=\frac12b\vect j$,
+$\vect h=\frac12\bigl((a+l)\vect i+m\vect j+n\vect k\bigr)$.
+& \mk{B}{1}\mk{B}{1} & B1 any two correct; B1 all four. \\
+\mpart{$EF$ and $GH$ meet}
+$EF$: $\vect r=\vect e+s(\vect f-\vect e)$; $GH$: $\vect r=\vect g+u(\vect h-\vect g)$.
+& \mk{M}{1} & \\
+Equating components: $\frac a2+\frac s2(l-a)=\frac u2(a+l)$, $\frac s2(b+m)=\frac b2+\frac u2(m-b)$, $\frac{sn}2=\frac{un}2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 the $\vect k$ equation; A1 the other two. \\
+$n\ne0$ gives $s=u$; then the first equation gives $a=2sa$, so $s=u=\frac12$ ($a\ne0$).
+& \mk{A}{1}\mk{A}{1} & \\
+The second equation is then satisfied: $\frac14(b+m)=\frac b2+\frac14(m-b)$.
+& \mk{E}{1} & All three equations must be checked. \\
+So they meet at $S$: $\vect s=\frac14\bigl((a+l)\vect i+(b+m)\vect j+n\vect k\bigr)$, the midpoint of both $EF$ and $GH$.
+& \mk{A}{1} & \\
+The lines are not parallel: $(\vect f-\vect e)\times(\vect h-\vect g)=\frac12\bigl(bn,\ an,\ -(am+bl)\bigr)\ne\vect0$ as $an\ne0$.
+& \mk{E}{1} & So the intersection is a single point. \\
+\mpart{The point $T$}
+$\vect s=\frac12(\vect d+\vect t)$, so $\vect t=2\vect s-\vect d$.
+& \mk{M}{1} & \\
+$\vect t=\frac12(a+l)\vect i+\frac12(b+m)\vect j+\bigl(\frac n2-d\bigr)\vect k$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{$T$ in the plane $OAB$}
+$O$, $A$, $B$ all have zero $\vect k$-component, and they are not collinear ($a,b\ne0$), so plane $OAB$ is $z=0$.
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & B1 for using $a,b\ne0$. \\
+$\frac n2-d=0$, so $d=\frac12n$.
+& \mk{M}{1}\mk{A}{1} & \\
+This is consistent with $d\ne0$, because $n\ne0$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The quickest route is to notice that both midpoints equal $\frac14(\vect a+\vect b+\vect p)$; this is a full proof of
+intersection if the candidate says so (a common point of the two lines), and earns all the marks for that part.
+\item $S$ is the centroid $\frac14(\vect o+\vect a+\vect b+\vect p)$ of the tetrahedron $OABP$: the three segments joining midpoints of
+opposite edges all bisect each other there.
+\end{examnotes}
+\verified{the common midpoint, the cross product, $T$, and $d=\frac n2$ symbolically (\texttt{verify\_2003\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Iterating $|x-1|$}
+\provenance{self}{Written for this project.}
+\qsummary{With $\f(x)=|x-1|$ and $\g_n=\f^n$ ($n$-fold composition), sketch $\g_1,\dots,\g_4$. With
+$\h(x)=|\sin\frac{\pi x}2|$, show that for even $n$, $\int_0^n\bigl(\h(x)-\g_n(x)\bigr)\dd x=\frac{2n}\pi-\frac n2$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=4.2cm,height=3.4cm,axis lines=middle,xmin=-3.3,xmax=5.3,ymin=-0.4,ymax=3.2,
+  xtick={-2,0,2,4},ytick={1,2},tick label style={font=\tiny},title={\small$\g_1$},title style={yshift=-6pt}]
+\addplot[provself,thick,domain=-3:5,samples=161]{abs(x-1)};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=4.2cm,height=3.4cm,axis lines=middle,xmin=-3.3,xmax=5.3,ymin=-0.4,ymax=3.2,
+  xtick={-2,0,2,4},ytick={1,2},tick label style={font=\tiny},title={\small$\g_2$},title style={yshift=-6pt}]
+\addplot[provself,thick,domain=-3:5,samples=161]{abs(abs(x-1)-1)};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=4.2cm,height=3.4cm,axis lines=middle,xmin=-3.3,xmax=5.3,ymin=-0.4,ymax=3.2,
+  xtick={-2,0,2,4},ytick={1,2},tick label style={font=\tiny},title={\small$\g_3$},title style={yshift=-6pt}]
+\addplot[provself,thick,domain=-3:5,samples=161]{abs(abs(abs(x-1)-1)-1)};
+\end{axis}
+\end{tikzpicture}
+\begin{tikzpicture}
+\begin{axis}[width=4.2cm,height=3.4cm,axis lines=middle,xmin=-3.3,xmax=5.3,ymin=-0.4,ymax=3.2,
+  xtick={-2,0,2,4},ytick={1,2},tick label style={font=\tiny},title={\small$\g_4$},title style={yshift=-6pt}]
+\addplot[provself,thick,domain=-3:5,samples=161]{abs(abs(abs(abs(x-1)-1)-1)-1)};
+\addplot[black!50,dashed,domain=0:4,samples=121]{abs(sin(deg(pi*x/2)))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\small\centering Each panel $-3\le x\le5$. Dashed in the last panel: $\h(x)=|\sin\frac{\pi x}2|$ on $[0,4]$.\par}
+
+\begin{marktable}
+\mpart{Sketches}
+$\g_1$: V-shape, vertex $(1,0)$, arms of gradient $\pm1$.
+& \mk{B}{1} & \\
+Arms of every $\g_n$ have gradient $\pm1$ and go to infinity; shown correctly on all four sketches.
+& \mk{B}{1} & \\
+$\g_2=|\g_1-1|$: reflect the part of $\g_1-1$ below the axis; zeros at $0$ and $2$, peak $(1,1)$, arms $y=-x$ ($x\le0$),
+$y=x-2$ ($x\ge2$).
+& \mk{M}{1}\mk{A}{1} & M1 the ``subtract 1 and reflect'' step. \\
+$\g_3$: zeros at $-1,1,3$, peaks of height 1 at $0$ and $2$, arms $y=-x-1$, $y=x-3$.
+& \mk{A}{1} & \\
+$\g_4$: zeros at $-2,0,2,4$, peaks of height 1 at $-1,1,3$, arms $y=-x-2$, $y=x-4$.
+& \mk{A}{1} & \\
+In general $\g_n$ is a zigzag of height 1 on $[2-n,n]$ with $\g_n(n)=0$, and $|x-n|$ / $|x-2+n|$ outside it.
+& \mk{B}{1} & Need not be proved; credit for a clear statement or correct sketches showing it. \\
+\mpart{The integral of $\h$}
+$\h$ has period 2 (as $|\sin(\frac\pi2x+\pi)|=|\sin\frac\pi2x|$) and $\int_0^2\h=\int_0^2\sin\frac{\pi x}2\dd x=\Bigl[-\frac2\pi\cos\frac{\pi x}2\Bigr]_0^2=\frac4\pi$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 period. \\
+So for even $n$, $\int_0^n\h=\frac n2\cdot\frac4\pi=\frac{2n}\pi$.
+& \mk{A}{1} & \\
+\mpart{The integral of $\g_n$, $n$ even}
+Claim: on $[0,n]$, $\g_n(x)$ is $0$ at even integers and $1$ at odd integers, linear in between.
+& \mk{M}{1} & \\
+Proof by induction ($n\ge2$): suppose $\g_n$ takes values in $[0,1]$ on $[2-n,n]$, zero at the integers of the same parity as $n$
+and 1 at the others, with $\g_n(x)=x-n$ for $x\ge n$ and $2-n-x$ for $x\le2-n$. Then $\g_{n+1}=|\g_n-1|=1-\g_n$ on $[2-n,n]$ (zeros
+and ones swap); for $x\ge n$, $\g_{n+1}=|x-(n+1)|$, which is $n+1-x\in[0,1]$ on $[n,n+1]$ and $x-(n+1)$ beyond; similarly on the
+left. So $\g_{n+1}$ has the same form on $[1-n,n+1]$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & A convincing argument from the sketches is acceptable for these marks if the pattern is clearly explained. \\
+Each unit interval contributes a triangle of area $\frac12$, so $\int_0^n\g_n=\frac n2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Result}
+$\displaystyle\int_0^n(\h-\g_n)\dd x=\frac{2n}\pi-\frac n2$.
+& \mk{A}{1} & AG. \\
+For $n$ even, $\h$ and $\g_n$ agree at every integer and $\h$ is concave on each $[k,k+1]$, so $\h\ge\g_n$: the integral is the area
+between the curves.
+& \mk{E}{1}\mk{B}{1} & E1 for this explanation (or for noting why $n$ even is used); B1 for a sketch or statement that $\frac{2n}\pi>\frac n2$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item With the integrand as printed (round brackets) the result also holds for odd $n$, because $\int_0^n\g_n=\frac n2$ for every
+$n$; ``$n$ even'' makes $\g_n$ and $\h$ share their zeros, so that $\h\ge\g_n$. Do not penalise a candidate who observes this.
+\item Common error: treating $\g_n$ as periodic on the whole line; the arms outside $[2-n,n]$ must appear on the sketches
+(withhold the A mark for the sketch concerned).
+\end{examnotes}
+\verified{$\g_n$ by direct iteration on a fine grid; the integral numerically for $n=2,4,6,8,10$ (error $<10^{-6}$); $\int_0^n\g_n=\frac n2$
+for $n=1,\dots,8$; $\h\ge\g_4$ on $[0,4]$ (\texttt{verify\_2003\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{An integral bound for $\sum 1/n^2$}
+\provenance{self}{Written for this project.}
+\qsummary{Show that $\int_{\ee^{1/n}}^\infty\frac{\ln x}{x^{n+1}}\dd x=\frac2{n^2\ee}$ for $n>0$ (one may assume $\frac{\ln x}x\to0$).
+Explain why $\int_b^\infty\frac{\ln x}{x^{n+1}}\dd x<\int_a^\infty\frac{\ln x}{x^{n+1}}\dd x$ when $1<a<b$. Deduce that for any integer
+$N>1$, $\sum_{n=1}^N\frac1{n^2}<\frac\ee2\int_{\ee^{1/N}}^\infty\frac{1-x^{-N}}{x^2-x}\ln x\dd x$.}
+
+\begin{marktable}
+\mpart{The integral}
+By parts with $u=\ln x$, $\dd v=x^{-n-1}\dd x$, $v=-\frac{x^{-n}}n$:
+$\displaystyle\int\frac{\ln x}{x^{n+1}}\dd x=-\frac{\ln x}{nx^n}+\frac1n\int x^{-n-1}\dd x=-\frac{\ln x}{nx^n}-\frac1{n^2x^n}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+As $x\to\infty$: $\frac{\ln x}{x^n}=\frac{\ln x}x\cdot x^{1-n}\to0$ for $n\ge1$, and $\frac1{x^n}\to0$.
+& \mk{E}{1} & Uses the given limit. For $0<n<1$: $\frac{\ln x}{x^n}=\frac1n\cdot\frac{\ln x^n}{x^n}\to0$; either justification. \\
+At $x=\ee^{1/n}$: $\ln x=\frac1n$, $x^n=\ee$; value $=\frac{1/n}{n\ee}+\frac1{n^2\ee}=\frac2{n^2\ee}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Comparison}
+For $x>1$ the integrand $\frac{\ln x}{x^{n+1}}>0$.
+& \mk{B}{1} & \\
+$\int_a^\infty=\int_a^b+\int_b^\infty$ (both convergent by the first part's working) and $\int_a^b>0$, so $\int_b^\infty<\int_a^\infty$.
+& \mk{E}{1}\mk{E}{1} & E1 splitting; E1 strict positivity of $\int_a^b$ (continuous positive integrand, $a<b$). \\
+\mpart{The deduction}
+$\dfrac{1-x^{-N}}{x^2-x}=\dfrac{x^{-2}(1-x^{-N})}{1-x^{-1}}=\displaystyle\sum_{n=1}^Nx^{-n-1}$ (geometric series), for $x>1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So RHS $=\dfrac\ee2\displaystyle\sum_{n=1}^N\int_{\ee^{1/N}}^\infty\frac{\ln x}{x^{n+1}}\dd x$.
+& \mk{M}{1}\mk{A}{1} & Splitting the integral of a finite sum. \\
+For $n<N$: $1<\ee^{1/N}<\ee^{1/n}$, so by the comparison $\int_{\ee^{1/N}}^\infty\frac{\ln x}{x^{n+1}}>\int_{\ee^{1/n}}^\infty\frac{\ln x}{x^{n+1}}=\frac2{n^2\ee}$.
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & B1 for checking $a=\ee^{1/N}>1$. \\
+For $n=N$ the two are equal.
+& \mk{B}{1} & \\
+Summing: RHS $>\dfrac\ee2\displaystyle\sum_{n=1}^N\frac2{n^2\ee}=\sum_{n=1}^N\frac1{n^2}$, strictly since $N>1$ gives at least one strict term.
+& \mk{A}{1}\mk{E}{1} & AG. E1 for explaining strictness (uses $N>1$). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The deduction fails if the candidate writes $\le$ throughout and never explains strict inequality: withhold the final E1.
+\item For $N=2,3,5,10$ the right-hand side is about $1.49$, $1.70$, $1.90$, $2.06$: the bound is weak, as expected.
+\end{examnotes}
+\verified{the integral symbolically for general $n>0$ and numerically for $n=3$; the geometric-series identity; the final inequality
+numerically for $N=2,3,5,10$ (\texttt{verify\_2003\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{A separable differential equation}
+\provenance{self}{Written for this project.}
+\qsummary{Solve $\frac{\dd y}{\dd t}+k\frac{t^2-3t+2}{t+1}y=0$ with $y=A>0$ at $t=0$. Show $y$ has two stationary values whose
+ratio is $(\frac32)^{6k}\ee^{-5k/2}$. Describe $y$ as $t\to+\infty$ for $k>0$ and $k<0$, and sketch $y$ for $t>0$ in each case.}
+
+\begin{marktable}
+\mpart{Solving}
+Separate: $\dfrac{\dd y}y=-k\,\dfrac{t^2-3t+2}{t+1}\dd t$, on $t>-1$, where $y$ stays positive.
+& \mk{M}{1}\mk{B}{1} & B1 for the domain $t>-1$ (or $|t+1|$ in the logarithm). \\
+$\dfrac{t^2-3t+2}{t+1}=t-4+\dfrac6{t+1}$.
+& \mk{M}{1}\mk{A}{1} & M1 division; A1 correct. \\
+$\ln y=-k\bigl(\frac12t^2-4t+6\ln(t+1)\bigr)+\ln A$.
+& \mk{A}{1}\mk{A}{1} & A1 integration; A1 constant from $y(0)=A$. \\
+$y=A(t+1)^{-6k}\exp\bigl(-k(\frac12t^2-4t)\bigr)$.
+& \mk{A}{1} & \\
+\mpart{Stationary values}
+$\dot y=-k\dfrac{(t-1)(t-2)}{t+1}y=0$ at $t=1$ and $t=2$ (for $k\ne0$).
+& \mk{M}{1}\mk{A}{1} & \\
+$y(1)=A\,2^{-6k}\ee^{7k/2}$, $y(2)=A\,3^{-6k}\ee^{6k}$.
+& \mk{A}{1}\mk{A}{1} & \\
+Ratio $\dfrac{y(1)}{y(2)}=\bigl(\tfrac32\bigr)^{6k}\ee^{-5k/2}$.
+& \mk{A}{1} & AG. \\
+\mpart{Behaviour as $t\to\infty$}
+$k>0$: $\exp(-\frac12kt^2+\dots)$ dominates, $y\to0$.
+& \mk{B}{1} & \\
+$k<0$: $y\to+\infty$ (the $\exp(\frac12|k|t^2)$ factor beats $(t+1)^{6|k|}$).
+& \mk{B}{1} & \\
+\mpart{Sketches}
+$k>0$: $\dot y<0$ on $(0,1)$, $>0$ on $(1,2)$, $<0$ for $t>2$: minimum at $t=1$, maximum at $t=2$, then decays to 0; starts at $(0,A)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 sign of $\dot y$; A1 each sketch with correct start, turning points, end behaviour. \\
+$k<0$: maximum at $t=1$, minimum at $t=2$, then increases without bound.
+& \mk{A}{1} & \\
+Relative heights: for $k>0$, $y(2)=A\ee^{6k(1-\ln3)}<A$, and $y(1)/y(2)=\ee^{-k(2.5-6\ln1.5)}<1$; for $k<0$ the reverse.
+& \mk{B}{1}\mk{B}{1} & B1 each for correct relative heights shown on the sketches. \\
+\end{marktable}
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=4.3cm,axis lines=middle,xmin=-0.2,xmax=6.5,ymin=0,ymax=1.15,
+  xtick={1,2},ytick={1},yticklabels={$A$},xlabel={$t$},ylabel={$y$},title={\small$k>0$ (shape for $k=1$)},
+  tick label style={font=\footnotesize},title style={yshift=-4pt}]
+\addplot[provself,thick,domain=0:6.3,samples=200]{(x+1)^(-6)*exp(-(x^2/2-4*x))};
+\end{axis}
+\end{tikzpicture}\qquad
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm,height=4.3cm,axis lines=middle,xmin=-0.2,xmax=4.2,ymin=0,ymax=4,
+  xtick={1,2},ytick={1},yticklabels={$A$},xlabel={$t$},ylabel={$y$},title={\small$k<0$ (shape for $k=-1$)},
+  tick label style={font=\footnotesize},title style={yshift=-4pt}]
+\addplot[provself,thick,domain=0:3.6,samples=200]{(x+1)^(6)*exp((x^2/2-4*x))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{examnotes}
+\item For $k=1$ the turning values are close ($0.517A$ and $0.553A$); a sketch that exaggerates them is fine, but the order
+(minimum then maximum, both below $A$) must be right.
+\item $k=0$ gives $y\equiv A$ with no isolated stationary values; candidates need not mention it.
+\end{examnotes}
+\verified{the solution satisfies the equation and $y(0)=A$; $y(1)$, $y(2)$ and their ratio for four values of $k$; the nature of the
+turning points and the limits for $k=\pm1$ (\texttt{verify\_2003\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Rod against a fixed cylinder}
+\provenance{self}{Written for this project.}
+\qsummary{A uniform rod $AB$ of weight $W$ rests with $A$ on a rough horizontal floor and touching, at a point $C$ with $AC>CB$,
+a rough cylinder fixed to the floor with horizontal axis perpendicular to the vertical plane of the rod. The rod makes angle $\alpha$
+with the horizontal; coefficients of friction are $\tan\lambda_1$ (floor) and $\tan\lambda_2$ (cylinder). Show that if friction is limiting
+at $A$ and $C$, and $\alpha\ne\lambda_2-\lambda_1$, the frictional force at $A$ has magnitude
+$W\sin\lambda_1\sin(\alpha-\lambda_2)/\sin(\alpha+\lambda_1-\lambda_2)$.}
+
+\begin{marktable}
+\mpart{Forces}
+At $A$: normal $R$ (up) and friction $F=R\tan\lambda_1$ towards the cylinder (the foot tends to slide away from it).
+& \mk{B}{1}\mk{B}{1} & B1 directions; B1 limiting $F=\mu_1R$. \\
+At $C$: normal $S$ perpendicular to the rod (making angle $\alpha$ with the vertical, pointing away from the cylinder), and friction
+$S\tan\lambda_2$ up the rod (the rod slides down over the cylinder).
+& \mk{B}{1}\mk{B}{1} & \\
+Weight $W$ at the midpoint.
+& \mk{B}{1} & \\
+\mpart{Resolving}
+Horizontally: $F-S\sin\alpha+S\tan\lambda_2\cos\alpha=0$, i.e.\ $F=\dfrac{S\sin(\alpha-\lambda_2)}{\cos\lambda_2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 resolving with all forces; A1 equation; A1 compound-angle form. \\
+Vertically: $R+S\cos\alpha+S\tan\lambda_2\sin\alpha=W$, i.e.\ $R=W-\dfrac{S\cos(\alpha-\lambda_2)}{\cos\lambda_2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{Eliminating}
+From the first, $\dfrac S{\cos\lambda_2}=\dfrac F{\sin(\alpha-\lambda_2)}$; with $F=R\tan\lambda_1$:
+$F=\tan\lambda_1\bigl(W-F\cot(\alpha-\lambda_2)\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Multiply by $\cos\lambda_1\sin(\alpha-\lambda_2)$:
+$F\bigl(\cos\lambda_1\sin(\alpha-\lambda_2)+\sin\lambda_1\cos(\alpha-\lambda_2)\bigr)=W\sin\lambda_1\sin(\alpha-\lambda_2)$.
+& \mk{M}{1}\mk{A}{1} & \\
+The bracket is $\sin(\alpha+\lambda_1-\lambda_2)$, non-zero since $\alpha\ne\lambda_2-\lambda_1$.
+& \mk{A}{1}\mk{E}{1} & E1 for using the given condition to divide. \\
+$F=\dfrac{W\sin\lambda_1\sin(\alpha-\lambda_2)}{\sin(\alpha+\lambda_1-\lambda_2)}$.
+& \mk{A}{1} & AG. \\
+\mpart{Directions of friction}
+Explanation: limiting friction at both points means the rod is about to slip; as the foot $A$ moves away from the cylinder the rod
+slides down over $C$, so the two frictional forces act towards the cylinder at $A$ and up the rod at $C$, as used.
+& \mk{E}{1}\mk{E}{1} & E1 each direction justified. (Moments about $A$, $S\cdot AC=\frac12W\cdot AB\cos\alpha$, only fix where $C$ is; they are not needed.) \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The triangle of forces is a quick alternative: the total reactions at $A$ and $C$ make angles $\lambda_1$ with the vertical and
+$\lambda_2$ with the normal to the rod; the sine rule in the triangle formed with $W$ gives the result (full marks).
+\item If the candidate takes friction at $A$ away from the cylinder (the other limiting case) the result has $\alpha+\lambda_2$ and
+$\alpha-\lambda_1+\lambda_2$; that is not what is asked, but award the M marks.
+\item The magnitude is positive only if $\alpha>\lambda_2$; candidates need not discuss this.
+\end{examnotes}
+\verified{solving the three equations symbolically and comparing with the formula at three sets of angles; an independent
+triangle-of-forces calculation (\texttt{verify\_2003\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Bead, string and particle}
+\provenance{self}{Written for this project.}
+\qsummary{A bead $B$ (mass $m$) on a rough horizontal wire is joined to a fixed point $A$ of the wire by a light inextensible string
+of length $2\ell$, at whose midpoint is a particle $P$ of mass $3m$. $B$ is held at distance $\ell$ from $A$ and released. With $a_1$, $a_2$
+the horizontal and vertical components of $P$'s initial acceleration, show $a_1=\sqrt3a_2$ and that $B$'s initial acceleration has magnitude
+$2a_1$. If the friction on $B$ is $\frac{\sqrt3}6R$, show that $P$'s initial acceleration has magnitude $\frac g{18}$.}
+
+\begin{marktable}
+\mpart{Geometry}
+$AP=PB=AB=\ell$: triangle $APB$ is equilateral, $P$ below the wire, $AP$ and $BP$ at $60^\circ$ to the horizontal.
+& \mk{B}{1} & \\
+\mpart{$a_1=\sqrt3a_2$}
+$AP$ stays taut, so $P$ moves on a circle about $A$; at release its speed is $0$, so the radial acceleration $v^2/\ell$ is $0$ and its
+acceleration is perpendicular to $AP$.
+& \mk{M}{1}\mk{E}{1} & \\
+$AP$ is at $60^\circ$ to the horizontal, so the acceleration is at $30^\circ$ to the horizontal: $a_2/a_1=\tan30^\circ$, i.e.\ $a_1=\sqrt3a_2$.
+& \mk{A}{1} & AG. \\
+\mpart{$B$'s acceleration}
+$PB=\ell$ is constant and all velocities are zero, so $(\vect r_B-\vect r_P)\cdot(\ddot{\vect r}_B-\ddot{\vect r}_P)=0$.
+& \mk{M}{1} & Or: components of acceleration along $PB$ equal (string taut, at rest). \\
+With $\vect r_B-\vect r_P=\ell(\frac12,\frac{\sqrt3}2)$, $\ddot{\vect r}_P=(-a_1,-a_2)$ ($P$ swings down towards $A$), $\ddot{\vect r}_B=(-f,0)$:
+$\frac12(a_1-f)+\frac{\sqrt3}2a_2=0$, so $f=a_1+\sqrt3a_2=2a_1$.
+& \mk{A}{1}\mk{A}{1} & AG; $B$ moves towards $A$. \\
+\mpart{Equations of motion}
+Let $s=|\ddot{\vect r}_P|$, so $a_1=\frac{\sqrt3}2s$, $a_2=\frac12s$; tensions $T_1$ in $AP$, $T_2$ in $PB$.
+& \mk{M}{1} & \\
+$P$ horizontally: $3m\cdot\frac{\sqrt3}2s=\frac12T_1-\frac12T_2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$P$ vertically: $3m\cdot\frac12s=3mg-\frac{\sqrt3}2(T_1+T_2)$.
+& \mk{A}{1} & \\
+$B$ vertically: $R=mg+\frac{\sqrt3}2T_2$.
+& \mk{M}{1}\mk{A}{1} & Tension pulls $B$ down towards $P$. \\
+$B$ moves towards $A$, so friction on $B$ acts away from $A$.
+& \mk{B}{1} & \\
+$B$ horizontally: $m\sqrt3s=\frac12T_2-\frac{\sqrt3}6R$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Solving}
+From $P$: $T_1=T_2+3\sqrt3ms$ and $\sqrt3T_2+\frac92ms=3mg-\frac32ms$, so $T_2=\sqrt3m(g-2s)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Then $R=mg+\frac32m(g-2s)=\frac52mg-3ms$, and $B$'s equation gives $\sqrt3ms=\frac{\sqrt3}2m(g-2s)-\frac{\sqrt3}6m(\frac52g-3s)$.
+& \mk{M}{1} & \\
+Divide by $\frac{\sqrt3}6m$: $6s=3g-6s-\frac52g+3s$, so $9s=\frac12g$, $s=\dfrac g{18}$.
+& \mk{A}{1} & AG. ($T_1=\frac{19\sqrt3}{18}mg$, $T_2=\frac{8\sqrt3}9mg$, $R=\frac73mg$, all positive.) \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Sign of the friction: $B$ moves towards $A$, so friction acts away from $A$. A candidate who reverses it gets
+$s=\frac{11g}{30}$ (after correct algebra): lose the A mark for $B$'s horizontal equation and the final A1.
+\item The diagram is not in the source; the scheme assumes $P$ hangs below the wire, which the given answers confirm.
+\end{examnotes}
+\verified{the four equations solved symbolically ($s=\frac g{18}$, positive tensions and reaction); the constraint conditions for $P$ and
+$B$; $a_1=\sqrt3a_2$ and $|\ddot{\vect r}_B|=2a_1$ (\texttt{verify\_2003\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{Projectile with a speed boost}
+\provenance{self}{Written for this project.}
+\qsummary{$P_1$ is projected with speed $V$ at elevation $\alpha>45^\circ$ from a horizontal plane. Find its time of flight $T_1$, and show
+that its direction first makes $45^\circ$ with the horizontal at time $\frac12(1-\cot\alpha)T_1$. $P_2$ is projected in the same way, but
+its speed is instantaneously doubled when its direction first makes $45^\circ$ with the horizontal; with $T_2$ its time of flight, show
+$\frac{2T_2}{T_1}=1+\cot\alpha+\sqrt{1+3\cot^2\alpha}$.}
+
+\begin{marktable}
+\mpart{Time of flight}
+$y=Vt\sin\alpha-\frac12gt^2=0$: $T_1=\dfrac{2V\sin\alpha}g$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{First $45^\circ$ moment}
+Velocity $(V\cos\alpha,\,V\sin\alpha-gt)$; first at $45^\circ$ (still rising) when $V\sin\alpha-gt=V\cos\alpha$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1: uses $\alpha>45^\circ$, so the upward $45^\circ$ moment comes first (and $t_1>0$). \\
+$t_1=\dfrac{V(\sin\alpha-\cos\alpha)}g=\dfrac12(1-\cot\alpha)\cdot\dfrac{2V\sin\alpha}g=\frac12(1-\cot\alpha)T_1$.
+& \mk{A}{1} & AG. \\
+\mpart{State of $P_2$ at $t_1$}
+Height $h=Vt_1\sin\alpha-\frac12gt_1^2=\dfrac{V^2(\sin^2\alpha-\cos^2\alpha)}{2g}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Velocity at $45^\circ$ with components $V\cos\alpha$ each; doubled: $2V\cos\alpha$ horizontally and vertically.
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{Remaining flight}
+$h+2V\cos\alpha\,t-\frac12gt^2=0$: $t_2=\dfrac{2V\cos\alpha+\sqrt{4V^2\cos^2\alpha+2gh}}g$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+The other root is negative (product of roots $-2h/g<0$ as $h>0$), so this is the time to land.
+& \mk{B}{1} & \\
+$4V^2\cos^2\alpha+2gh=V^2(\sin^2\alpha+3\cos^2\alpha)$.
+& \mk{A}{1} & \\
+So $t_2=\dfrac Vg\bigl(2\cos\alpha+\sqrt{\sin^2\alpha+3\cos^2\alpha}\bigr)$.
+& \mk{A}{1} & \\
+\mpart{Total}
+$T_2=t_1+t_2=\dfrac Vg\bigl(\sin\alpha+\cos\alpha+\sqrt{\sin^2\alpha+3\cos^2\alpha}\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{2T_2}{T_1}=\dfrac{\sin\alpha+\cos\alpha+\sqrt{\sin^2\alpha+3\cos^2\alpha}}{\sin\alpha}=1+\cot\alpha+\sqrt{1+3\cot^2\alpha}$.
+& \mk{M}{1}\mk{A}{1} & AG. M1 dividing by $\sin\alpha>0$ inside the root. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using $\frac12(1-\cot\alpha)T_1$ directly for $t_1$ is fine. Working in the variable $\cot\alpha$ throughout is equally good.
+\item As a check: $\alpha\to90^\circ$ gives $2T_2/T_1\to2$, i.e.\ $T_2=T_1$ (no horizontal speed, so the $45^\circ$ moment is never
+reached before the top), consistent with the formula.
+\end{examnotes}
+\verified{$t_1$ and $h$ symbolically; $2T_2/T_1$ for four angles in $(45^\circ,90^\circ)$ to $10^{-12}$ (\texttt{verify\_2003\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{A branching process}
+\provenance{self}{Written for this project.}
+\qsummary{Each particle lives $T$ seconds then splits into $X\sim\mathrm B(2,p)$ particles; one particle exists at $t=0$; $X_n$ is the
+number in $nT<t<(n+1)T$. Show $\Prob(X_1=2,X_2=2)=6p^4q^2$. Given $\Prob(X_1=2\mid X_2=2)=\frac9{25}$, find the possible $p$. Explain why
+$\E(X_n)=2p\,\E(X_{n-1})$, find $\E(X_n)$, and show that it tends to $0$ for one value of $p$ and to $+\infty$ for the other.}
+
+\begin{marktable}
+\mpart{Joint probability}
+$\Prob(X_1=2)=p^2$.
+& \mk{B}{1} & \\
+Given two particles, $X_2=2$ if the offspring counts are $(2,0)$, $(0,2)$ or $(1,1)$: $2p^2q^2+(2pq)^2=6p^2q^2$.
+& \mk{M}{1}\mk{A}{1} & M1 listing cases. \\
+$\Prob(X_1=2,X_2=2)=p^2\cdot6p^2q^2=6p^4q^2$.
+& \mk{A}{1} & AG. \\
+\mpart{Conditional probability}
+$\Prob(X_2=2)=\Prob(X_1=1)p^2+6p^4q^2=2p^3q+6p^4q^2$ ($X_1=0$ cannot give $X_2=2$).
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(X_1=2\mid X_2=2)=\dfrac{6p^4q^2}{2p^3q+6p^4q^2}=\dfrac{3pq}{1+3pq}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{3pq}{1+3pq}=\dfrac9{25}\Rightarrow48pq=9\Rightarrow pq=\dfrac3{16}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$p^2-p+\frac3{16}=0$: $p=\frac14$ or $p=\frac34$, both valid probabilities.
+& \mk{A}{1}\mk{A}{1}\mk{B}{1} & \\
+\mpart{Expectation}
+Given $X_{n-1}=j$, $X_n$ is a sum of $j$ independent $\mathrm B(2,p)$ variables, so $\E(X_n\mid X_{n-1})=2pX_{n-1}$; take expectations.
+& \mk{E}{1}\mk{E}{1} & E1 independence/each particle splits; E1 conditioning step. \\
+$\E(X_0)=1$ (or $\E X_1=2p$), so $\E(X_n)=(2p)^n$.
+& \mk{M}{1}\mk{A}{1} & \\
+$p=\frac14$: $\E(X_n)=2^{-n}\to0$.
+& \mk{A}{1} & \\
+$p=\frac34$: $\E(X_n)=(\frac32)^n\to+\infty$.
+& \mk{A}{1}\mk{E}{1} & E1 for a correct reason ($|2p|<1$ or $>1$). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The case $(1,1)$ has probability $(2pq)^2$, not $pq$; missing the factor 4 gives $4p^4q^2$ (lose the A mark for $6p^2q^2$).
+\item The same conditional probability for $p$ and $1-p$ is a useful check: the answer depends only on $pq$.
+\end{examnotes}
+\verified{the joint and conditional probabilities symbolically; the roots $p=\frac14,\frac34$; simulations of $2\times10^5$ histories
+($\Prob(X_1=2\mid X_2=2)\approx0.36$ for both $p$; $\E X_4\approx(\frac32)^4$) (\texttt{verify\_2003\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Zero-truncated Poisson}
+\provenance{self}{Written for this project.}
+\qsummary{$X$ takes values $1,2,\dots$ with $\Prob(X=k)=A\frac{\lambda^k\ee^{-\lambda}}{k!}$. Show $A=(1-\ee^{-\lambda})^{-1}$; find the mean
+$\mu$; show $\Var X=\mu(1-\mu+\lambda)$ and deduce $\lambda<\mu<1+\lambda$. Use a normal approximation to find $\Prob(X=\lambda)$ when
+$\lambda=100$, to 2 decimal places.}
+
+\begin{marktable}
+\mpart{The constant}
+$\displaystyle\sum_{k\ge1}\frac{\lambda^k\ee^{-\lambda}}{k!}=\ee^{-\lambda}(\ee^\lambda-1)=1-\ee^{-\lambda}$, and the probabilities sum to 1.
+& \mk{M}{1}\mk{A}{1} & \\
+So $A=(1-\ee^{-\lambda})^{-1}$.
+& \mk{A}{1} & AG. \\
+\mpart{Mean}
+$\mu=A\displaystyle\sum_{k\ge1}k\frac{\lambda^k\ee^{-\lambda}}{k!}=A\lambda\ee^{-\lambda}\sum_{k\ge1}\frac{\lambda^{k-1}}{(k-1)!}=A\lambda=\dfrac\lambda{1-\ee^{-\lambda}}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Variance}
+$\E\bigl(X(X-1)\bigr)=A\lambda^2\ee^{-\lambda}\displaystyle\sum_{k\ge2}\frac{\lambda^{k-2}}{(k-2)!}=A\lambda^2=\lambda\mu$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\E(X^2)=\lambda\mu+\mu$, so $\Var X=\lambda\mu+\mu-\mu^2=\mu(1-\mu+\lambda)$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Inequalities}
+$0<1-\ee^{-\lambda}<1$ so $\mu=\dfrac\lambda{1-\ee^{-\lambda}}>\lambda$.
+& \mk{M}{1}\mk{A}{1} & \\
+$X$ is not constant, so $\Var X>0$; $\mu>0$, so $1-\mu+\lambda>0$, i.e.\ $\mu<1+\lambda$.
+& \mk{M}{1}\mk{E}{1} & E1 for strict positivity of the variance. \\
+\mpart{Normal approximation, $\lambda=100$}
+$\ee^{-100}$ is negligible: $\mu=100(1+\ee^{-100}+\dots)\approx100$, so $\Var X=\mu(1-\mu+100)\approx100\times1=100$, $\sigma\approx10$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 $\mu\approx100$; the variance is $\approx100$ (the $\mu-\lambda$ term is tiny), not $\approx\mu$-something else. \\
+$X\approx\mathrm N(100,100)$; with continuity correction $\Prob(X=100)\approx\Prob(99.5<Y<100.5)$.
+& \mk{M}{1}\mk{A}{1} & M1 continuity correction. \\
+$=\Phi(0.05)-\Phi(-0.05)=2\times0.0199=0.0399\approx\boxed{0.04}$.
+& \mk{A}{1}\mk{A}{1} & (Exact value $0.0399$.) \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An alternative for the variance uses $\E(X^2)=A\sum k^2\dots=A(\lambda^2+\lambda)$ directly.
+\item Without a continuity correction the probability is $0$; with the density at the mean ($\frac1{10\sqrt{2\pi}}=0.0399$) the
+answer is also $0.04$: accept this with a clear statement that it approximates the interval of width 1.
+\end{examnotes}
+\verified{$A$, $\mu$ and $\Var X$ by symbolic summation; the inequalities at six values of $\lambda$; the normal approximation $0.03988$
+against the exact $0.03986$ (\texttt{verify\_2003\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Testing a die with a geometric count}
+\provenance{self}{Written for this project.}
+\qsummary{A die shows a six with probability $p$, which is either $A$ or $B$ ($0<A<B<1$). To test $H_0$: $p=B$ against $H_1$: $p=A$, the
+die is thrown until the first six; $X$ is the number of throws, and $H_0$ is accepted if $X\le M$. With $\alpha$ the probability of
+accepting $H_1$ when $H_0$ is true and $\beta$ the probability of accepting $H_0$ when $H_1$ is true, show $\beta=1-\alpha^K$ where $K$
+does not depend on $M$; find $K$ and sketch $\beta$ against $\alpha$.}
+
+\begin{marktable}
+\mpart{Distribution}
+$X$ is geometric: $\Prob(X=r)=(1-p)^{r-1}p$, $r\ge1$.
+& \mk{B}{1} & \\
+$\Prob(X>M)=(1-p)^M$ (the first $M$ throws are not sixes).
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The two errors}
+$\alpha=\Prob(X>M\mid p=B)=(1-B)^M$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\beta=\Prob(X\le M\mid p=A)=1-(1-A)^M$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Eliminating $M$}
+$M=\dfrac{\ln\alpha}{\ln(1-B)}$, so $(1-A)^M=\exp\Bigl(\dfrac{\ln(1-A)}{\ln(1-B)}\ln\alpha\Bigr)=\alpha^K$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\beta=1-\alpha^K$ with $K=\dfrac{\ln(1-A)}{\ln(1-B)}$.
+& \mk{A}{1}\mk{A}{1} & AG for the form; A1 for $K$. \\
+$K$ involves only $A$ and $B$, so it does not depend on $M$.
+& \mk{B}{1} & \\
+\mpart{Size of $K$}
+$0<A<B<1\Rightarrow1>1-A>1-B>0\Rightarrow0<-\ln(1-A)<-\ln(1-B)$, so $0<K<1$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Sketch}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=5cm,height=4.2cm,axis lines=left,xmin=0,xmax=1.05,ymin=0,ymax=1.05,xtick={0,1},ytick={0,1},
+  xlabel={$\alpha$},ylabel={$\beta$},tick label style={font=\footnotesize},label style={font=\footnotesize}]
+\addplot[provself,thick,domain=0:1,samples=200]{1-x^0.5};
+\addplot[black!40,dashed,domain=0:1]{1-x};
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 through $(0,1)$ and $(1,0)$; B1 decreasing; B1 convex, below the line $\beta=1-\alpha$ (as $0<K<1$). \\
+Only the points with $\alpha=(1-B)^M$, $M=0,1,2,\dots$ are attainable.
+& \mk{B}{1} & \\
+Interpretation: increasing $M$ lowers $\alpha$ but raises $\beta$; there is a trade-off.
+& \mk{E}{1}\mk{E}{1} & E1 the trade-off; E1 that both errors cannot be made small together with this test. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Curve sketched for $K=\frac12$. A sketch that shows $\beta=1-\alpha^K$ as concave (above the chord) loses the third B1; with
+$0<K<1$, $\alpha^K>\alpha$ so $\beta<1-\alpha$.
+\item Interchanging $\alpha$ and $\beta$ (e.g.\ $\alpha=\Prob(X\le M\mid p=B)$) is a misreading; award at most the method marks.
+\end{examnotes}
+\verified{$\beta=1-\alpha^K$ for $M=1,2,5,10$ with $A=0.2$, $B=0.35$; $0<K<1$ for three pairs; $\alpha$ by simulation of $4\times10^5$
+geometric variables (\texttt{verify\_2003\_S2.py}, Q14).}
+
+\end{document}
