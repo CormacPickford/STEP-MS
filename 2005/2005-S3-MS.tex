@@ -1,0 +1,704 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2005}{III}{https://step.maths.org/sites/default/files/stepdbquestions/05/05-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/05/05-S3.tex}
+\newcommand{\HA}{OCR, \emph{STEP Mathematics (9465, 9470, 9475) Hints and Answers}, June 2005}
+\DeclareMathOperator{\arcosh}{arcosh}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2005}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provadapted!4,colframe=provadapted!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/05/05-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official \emph{mark scheme} for 2005 Paper III has been found. The STEP Support Programme's public
+collection of past Cambridge mark schemes (\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}) has the
+2005 Paper II scheme (used for this project's Paper II) but none for Paper III, and no Freedom of Information release was found. Cambridge (OCR) did publish \emph{Hints and Answers} for the 2005 papers, together with the examiners' \emph{Report on the
+Components} (one 64-page booklet; Paper III on pp.~23--37 and 53--55). The copy used is a scanned image
+(\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2005\%20Hints\%20and\%20Answers.pdf}); it was
+read by OCR and checked against the page images where the OCR was unclear. The Paper III hints are full worked solutions, so every
+question below is labelled \textbf{adapted}: the method and answers agree with that booklet, while the presentation, the mark allocation
+and the marker guidance were written for this project, partly using the examiners' report. None of the fourteen questions is solved in
+S.~Siklos, \emph{Advanced Problems in Mathematics}. Every final answer and key intermediate result was also checked by computer
+algebra, simulation or numerical integration (\texttt{2005/verify/verify\_2005\_S3.py}, 67 checks, all pass).
+
+\textbf{Marking.} Each question is marked out of 20. The booklet gives no marks; the allocations follow the style of the official
+2005 Paper II scheme and later official STEP schemes, and are the author's judgement, not Cambridge Assessment's. In 2005 Paper III
+(9475) the grade boundaries, out of 120, were S\,80, 1\,59, 2\,47, 3\,35 (from the booklet, p.~56).
+\end{tcolorbox}
+
+\subsection*{How the paper was read, and notes on the questions}
+The questions were read from the database's \LaTeX{} source (\texttt{05-S3.tex}) through a web-reading tool: every formula verbatim,
+the instructions closely paraphrased, and the key sentences of Q2, Q10, Q11 and Q12 verbatim. The paper has fourteen questions (eight
+pure, three mechanics, three probability). The Hints and Answers confirm the reading of every question. Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q11} depends on a diagram that is not in the source. The scheme measures $\theta$ from the downward vertical with the
+rods $b$, $c$ at $\theta+\frac{2\pi}3$, $\theta+\frac{4\pi}3$; the booklet measures from the upward vertical with the opposite
+orientation. The equilibrium equation $\tan\theta=-\frac{(b-c)\sqrt3}{2a-b-c}$ is the same in every convention; which root is stable
+depends on the convention and is identified here by its $\sin\theta$, $\cos\theta$ (and physically: the heavier side hangs down).
+\item \textbf{Q12} asks to ``estimate an interval'' with no confidence level; the booklet takes $\pm k$ estimated standard errors with
+$k=2$ or $3$, giving $[219.7,220.5]$ for $k=2$. Any sensible stated $k$ is accepted.
+\item \textbf{Q3}: the booklet's sufficiency construction takes $p=0$, $s=\frac{4b-a^2}8$, $q=d-s^2$ (the OCR of its $s$ is garbled; the value
+here is checked).
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & $\sin(\sin x)=\cos(\cos x)$ & no solutions since $|\sin x\pm\cos x|\le\sqrt2<\frac\pi2$; $\sin(2\sin x)$ has a \emph{minimum} at $\frac\pi2$.\\
+2 & Nearest points to the origin & $y^2(x^2+a^2)=c^2$; (i) $(0,\pm\frac ca)$; (ii) $(\pm\sqrt{c-a^2},\pm\sqrt c)$.\\
+3 & Quartics of the form $\f(\g(x))$ & $a^3-4ab+8c=0$; roots $1\pm\sqrt{\sqrt5-2}$, $1\pm\ii\sqrt{\sqrt5+2}$.\\
+4 & A non-linear recurrence & $c=k-\frac ba$; geometric $ak=2b$; period 2 $a^2+b^2=kab$; period 4 $b^2-a^2=kab$.\\
+5 & Common tangents of parabolas & one common tangent iff touching ($a_1\ne a_2$); iff $b_1\ne b_2$ ($a_1=a_2$).\\
+6 & Cubics by $\cosh$ & roots $u+\frac bu$, $\omega u+\omega^2\frac bu$, $\omega^2u+\omega\frac bu$; $x^3-6x=6$: $2^{2/3}+2^{1/3}$, \dots\\
+7 & A substitution for integrals & $\frac1{n-1}\ln\bigl|\frac{x^{n-1}-1}{x^{n-1}}\bigr|$; $\frac1{n-2}\ln\frac{\sqrt{x^{n-2}+1}-1}{\sqrt{x^{n-2}+1}+1}$.\\
+8 & Complex numbers and circles & right angle at $A\iff2aa^*=ac^*+ca^*$; $ab$ and $a/b^*$ are inverse points.\\
+9 & Repeated collisions with a wall & after: $A$ $e(1-e)v$, $B$ $2ev$; $n$th collision at $de^{n-1}$; equal intervals $\frac d{ev}$.\\
+10 & Discs joined by an elastic band & $\frac23<\mu<1$; KE $\frac43mgr(2-3\mu)$; rest once if $\frac5{27}<\mu^2<\frac49$.\\
+11 & Three rods on a spindle & $\tan\theta=-\frac{(b-c)\sqrt3}{2a-b-c}$; $\omega\ge\sqrt{4gR/(a^2+b^2+c^2)}$.\\
+12 & Combining timers & $X=\frac15(4T+\sum T_i)$, $\Var X=\frac45\sigma^2$; $Y=\frac{T-\sum T_i}{\sqrt5}$; about $[219.7,220.5]$.\\
+13 & Drawing cards until zero & $\Prob(\pounds r)=\frac{w^r}{(w+1)^{r+1}}$, mean $w$; without replacement $\frac w2$.\\
+14 & Speeds and times of molecules & $C=\frac{(2a+1)!}{a!\,a!}$; median $k$; $\E V=\frac{k(a+1)}a$; $\E T\,\E V=s\frac{(a+1)^2}{a^2}>s$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{$\sin(\sin x)=\cos(\cos x)$}
+\provenance{adapted}{\HA, Paper III Q1 (pp.~24--25), including the sketches, and the examiners' report. Presentation and marks written
+for this project.}
+\qsummary{Show $\sin A=\cos B$ if and only if $A=(4n+1)\frac\pi2\pm B$ for some integer $n$. Show $|\sin x\pm\cos x|\le\sqrt2$ and deduce
+that $\sin(\sin x)=\cos(\cos x)$ has no solutions. Sketch $y=\sin(\sin x)$ and $y=\cos(\cos x)$ on one diagram, and $y=\sin(2\sin x)$ on
+another.}
+
+\begin{marktable}
+\mpart{$\sin A=\cos B$}
+$\cos B=\sin(\frac\pi2-B)$, and $\sin A=\sin Y\iff A=Y+2n\pi$ or $A=\pi-Y+2n\pi$.
+& \mk{M}{1}\mk{A}{1} & \\
+With $Y=\frac\pi2-B$: $A=2n\pi+\frac\pi2-B$ or $A=2n\pi+\frac\pi2+B$, i.e.\ $A=(4n+1)\frac\pi2\pm B$.
+& \mk{A}{1}\mk{E}{1} & E1 both directions (the report: almost all showed only sufficiency). \\
+\mpart{The bound}
+$\sin x\pm\cos x=\sqrt2\sin(x\pm\frac\pi4)$, so $|\sin x\pm\cos x|\le\sqrt2$.
+& \mk{M}{1}\mk{A}{1} & Calculus on $|\,\cdot\,|$ needs care: the report penalised assuming the maximum of $|f|$ is at the maximum of $f$. \\
+\mpart{No solutions}
+If $\sin(\sin x)=\cos(\cos x)$ then $\sin x=(4n+1)\frac\pi2\pm\cos x$, so $\sin x\mp\cos x=(4n+1)\frac\pi2$.
+& \mk{M}{1}\mk{A}{1} & \\
+But $|(4n+1)\frac\pi2|\ge\frac\pi2>\sqrt2$ (as $\pi>2\sqrt2$), a contradiction.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\mpart{First sketch}
+Both have period $2\pi$ (indeed $\cos(\cos x)$ has period $\pi$). $y=\sin(\sin x)$: odd, zero at $0,\pi,2\pi$, max $\sin1\approx0.84$ at
+$\frac\pi2$, min $-\sin1$ at $\frac{3\pi}2$.
+& \mk{B}{1}\mk{B}{1} & \\
+$y=\cos(\cos x)$: between $\cos1\approx0.54$ (at $0,\pi,2\pi$) and $1$ (at $\frac\pi2,\frac{3\pi}2$), smooth (no cusps); always above
+$\sin(\sin x)$, consistent with no intersections.
+& \mk{B}{1}\mk{B}{1} & \\
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=7cm,height=4.4cm,axis lines=middle,xmin=0,xmax=6.5,ymin=-1.1,ymax=1.2,xtick={1.5708,3.1416,4.7124,6.2832},
+  xticklabels={$\frac\pi2$,$\pi$,$\frac{3\pi}2$,$2\pi$},ytick={-0.84,0.54,0.84,1},yticklabels={,,,},tick label style={font=\footnotesize}]
+\addplot[provadapted,thick,domain=0:6.2832,samples=150]{sin(deg(sin(deg(x))))};
+\addplot[black,thick,dashed,domain=0:6.2832,samples=150]{cos(deg(cos(deg(x))))};
+\end{axis}
+\end{tikzpicture}
+& & Solid $\sin(\sin x)$; dashed $\cos(\cos x)$. \\
+\mpart{$y=\sin(2\sin x)$}
+Zero where $2\sin x$ is a multiple of $\pi$, i.e.\ only where $\sin x=0$ (as $|2\sin x|\le2<\pi$).
+& \mk{B}{1} & \\
+$y'=2\cos x\cos(2\sin x)=0$ when $\cos x=0$ or $\sin x=\pm\frac\pi4$.
+& \mk{M}{1}\mk{A}{1} & \\
+Maxima $y=1$ at $x=\arcsin\frac\pi4\approx0.90$ and $\pi-0.90$, with a local \emph{minimum} $\sin2\approx0.91$ at $\frac\pi2$; symmetric (odd)
+pattern below the axis on $(\pi,2\pi)$.
+\par\smallskip
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\begin{axis}[width=7cm,height=4.2cm,axis lines=middle,xmin=0,xmax=6.5,ymin=-1.15,ymax=1.2,xtick={1.5708,3.1416,4.7124,6.2832},
+  xticklabels={$\frac\pi2$,$\pi$,$\frac{3\pi}2$,$2\pi$},ytick={-1,1},tick label style={font=\footnotesize}]
+\addplot[provadapted,thick,domain=0:6.2832,samples=300]{sin(deg(2*sin(deg(x))))};
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 the minimum at $\frac\pi2$ (the report: usually drawn as a maximum); B1 maxima of height 1 either side;
+B1 the whole period correct. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: graph sketches in STEP need supporting working (turning points and their nature) even when not asked for explicitly.
+\item The first sketch may be drawn on $[0,2\pi]$ or $[-\pi,\pi]$; any full period is fine.
+\end{examnotes}
+\verified{both families solve $\sin A=\cos B$ and a grid search finds no others; the bound; $\cos(\cos x)-\sin(\sin x)>0.1$ everywhere;
+the ranges and periods; the turning points of $\sin(2\sin x)$ and the minimum at $\frac\pi2$ (\texttt{verify\_2005\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Nearest points to the origin}
+\provenance{adapted}{\HA, Paper III Q2 (pp.~25--26) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{Solve $\frac{\dd y}{\dd x}=-\frac{xy}{x^2+a^2}$ ($a\ne0$), showing the solution can be written $y^2(x^2+a^2)=c^2$; sketch it. Find
+$\frac{\dd}{\dd x}(x^2+y^2)$ and show the given formula for its second derivative. Find the points nearest the origin when (i) $0<c<a^2$,
+(ii) $c>a^2$.}
+
+\begin{marktable}
+\mpart{Solution and sketch}
+Separate: $\int\frac{\dd y}y=-\int\frac{x\,\dd x}{x^2+a^2}$, so $\ln|y|=-\frac12\ln(x^2+a^2)+\text{const}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Hence $y^2(x^2+a^2)=c^2$ for a constant $c$ (taking $c>0$).
+& \mk{A}{1}\mk{A}{1} & AG. \\
+Two branches $y=\pm\frac c{\sqrt{x^2+a^2}}$: even, maxima $(0,\pm\frac c{|a|})$ (in modulus), $y\to0$ as $|x|\to\infty$; the lower branch is the
+reflection of the upper in the $x$-axis.
+& \mk{B}{1}\mk{B}{1} & B1 shape; B1 both branches. \\
+\mpart{Derivatives of $D=x^2+y^2$}
+$D=x^2+\frac{c^2}{x^2+a^2}$, \ $\frac{\dd D}{\dd x}=2x\Bigl(1-\frac{c^2}{(x^2+a^2)^2}\Bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\frac{\dd^2D}{\dd x^2}=2\Bigl(1-\frac{c^2}{(x^2+a^2)^2}\Bigr)+2x\cdot\frac{4c^2x}{(x^2+a^2)^3}$, which is the given result.
+& \mk{M}{1}\mk{A}{1} & AG. The intermediate step must be shown (report). \\
+\mpart{(i) $0<c<a^2$}
+$D'=0$ at $x=0$, or where $(x^2+a^2)^2=c^2$, i.e.\ $x^2=c-a^2<0$: impossible.
+& \mk{M}{1}\mk{A}{1} & \\
+At $x=0$: $D''=2\bigl(1-\frac{c^2}{a^4}\bigr)>0$, a minimum; it is the only stationary point and $D\to\infty$, so it is the global minimum:
+the points $(0,\pm\frac ca)$.
+& \mk{A}{1}\mk{E}{1} & AG. E1 global, not just local. \\
+\mpart{(ii) $c>a^2$}
+Now $D''(0)<0$: $x=0$ is a local \emph{maximum} of $D$.
+& \mk{B}{1} & \\
+Other stationary points: $x^2=c-a^2$, $y^2=\frac{c^2}c=c$.
+& \mk{M}{1}\mk{A}{1} & \\
+There $D''=0+\frac{8c^2(c-a^2)}{c^3}=\frac{8(c-a^2)}c>0$: minima. $D=2c-a^2<\frac{c^2}{a^2}$ (difference $\frac{(c-a^2)^2}{a^2}$).
+& \mk{M}{1}\mk{A}{1} & \\
+Nearest points: $\bigl(\pm\sqrt{c-a^2},\ \pm\sqrt c\bigr)$ (four points), at distance $\sqrt{2c-a^2}$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item If $c$ is allowed to be negative, replace $c$ by $|c|$ throughout; the question intends $c>0$.
+\item Using $\frac{\dd^2}{\dd x^2}(x^2+y^2)=2+2y'^2+2yy''$ is valid but much harder (report).
+\end{examnotes}
+\verified{the solution of the equation; both derivatives symbolically; the minimum points and distances numerically for six $(a,c)$
+pairs; $D''$ at the minima (\texttt{verify\_2005\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Quartics of the form $\f(\g(x))$}
+\provenance{adapted}{\HA, Paper III Q3 (p.~26) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{For $\f(x)=x^2+px+q$, $\g(x)=x^2+rx+s$, find $\f(\g(x))$; hence find a necessary and sufficient condition on $a,b,c$ for
+$x^4+ax^3+bx^2+cx+d$ to be expressible as $\f(\g(x))$; show this holds iff the quartic can be written $(x^2+vx+w)^2-k$. Solve
+$x^4-4x^3+10x^2-12x+4=0$.}
+
+\begin{marktable}
+\mpart{$\f(\g(x))$}
+$(x^2+rx+s)^2+p(x^2+rx+s)+q=x^4+2rx^3+(r^2+2s+p)x^2+r(2s+p)x+(s^2+ps+q)$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Condition}
+Matching: $a=2r$, $b=r^2+2s+p$, $c=r(2s+p)$, $d=s^2+ps+q$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $r=\frac a2$, $2s+p=b-\frac{a^2}4$ and $c=\frac a2\bigl(b-\frac{a^2}4\bigr)$: the condition is $a^3-4ab+8c=0$ (necessary).
+& \mk{A}{1}\mk{A}{1} & A1 eliminating $p,r,s$; A1 condition in $a,b,c$ only (the report: many gave formulae in $p,r,s$). \\
+Sufficient: given it, take $r=\frac a2$, $p=0$, $s=\frac{4b-a^2}8$, $q=d-s^2$; then all four equations hold.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 explicit check that $c$ is matched (it is, by the condition). Almost nobody did this (report). \\
+\mpart{Equivalence with $(x^2+vx+w)^2-k$}
+$(x^2+vx+w)^2-k$ is $\f(\g(x))$ with $\g=x^2+vx+w$, $\f(u)=u^2-k$; so it satisfies the condition.
+& \mk{M}{1}\mk{A}{1} & \\
+Conversely, if the condition holds, the sufficiency construction has $p=0$, giving $(x^2+\frac a2x+s)^2+q$: the required form with $k=-q$.
+& \mk{E}{1} & (Or complete the square in $\f$: $\f(u)=(u+\frac p2)^2-(\frac{p^2}4-q)$.) \\
+\mpart{The quartic}
+$a=-4$, $b=10$, $c=-12$: $-64+160-96=0$, so the form exists. $v=-2$, $v^2+2w=10\Rightarrow w=3$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x^4-4x^3+10x^2-12x+4=(x^2-2x+3)^2-5$.
+& \mk{A}{1}\mk{A}{1} & \\
+$x^2-2x+3=\pm\sqrt5$: $(x-1)^2=\sqrt5-2$ or $-(\sqrt5+2)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x=1\pm\sqrt{\sqrt5-2}$, \ $x=1\pm\ii\sqrt{\sqrt5+2}$.
+& \mk{A}{1}\mk{A}{1} & A1 real pair; A1 complex pair. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The condition may be written $a^3+8c=4ab$ (as in the report).
+\item Real roots only, with the complex pair omitted, lose the last A mark unless the question is read as asking for real roots.
+\end{examnotes}
+\verified{the expansion; necessity symbolically; sufficiency on 50 random rational quartics; the form $(x^2-2x+3)^2-5$; all four roots
+to 25 digits (\texttt{verify\_2005\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{A non-linear recurrence}
+\provenance{adapted}{\HA, Paper III Q4 (p.~27) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{$u_{n+2}=\frac{u_{n+1}}{u_n}(ku_n-u_{n+1})$, $u_1=a$, $u_2=b$ ($a,b\ne0$, $b\ne ka$). Prove by induction that
+$u_{2n}=\frac ba u_{2n-1}$ and $u_{2n+1}=cu_{2n}$ for $n\ge1$, finding $c$; hence express $u_{2n}$, $u_{2n-1}$; find conditions for the
+sequence to be (i) geometric, (ii) of period 2, (iii) of period 4.}
+
+\begin{marktable}
+\mpart{Base case}
+$u_2=b=\frac ba u_1$; $u_3=\frac ba(ka-b)=\bigl(k-\frac ba\bigr)u_2$. So $c=k-\frac ba=\frac{ka-b}a$ (non-zero since $b\ne ka$).
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 first relation; M1A1 $c$. \\
+\mpart{Induction step}
+Suppose $u_{2N}=\frac bau_{2N-1}$ and $u_{2N+1}=cu_{2N}$ (all terms non-zero). Then
+$u_{2N+2}=\frac{u_{2N+1}}{u_{2N}}(ku_{2N}-u_{2N+1})=u_{2N+1}(k-c)=\frac bau_{2N+1}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 correct hypothesis; A1 $\frac{u_{2N+1}}{u_{2N}}=c$; A1 $k-c=\frac ba$. \\
+$u_{2N+3}=\frac{u_{2N+2}}{u_{2N+1}}(ku_{2N+1}-u_{2N+2})=u_{2N+2}\bigl(k-\frac ba\bigr)=cu_{2N+2}$, completing the induction.
+& \mk{A}{1}\mk{E}{1} & E1 clear statement of base, step and conclusion. \\
+\mpart{Closed forms}
+Each pair of steps multiplies by $\frac{bc}a$: $u_{2n-1}=a\bigl(\frac{bc}a\bigr)^{n-1}$, \ $u_{2n}=b\bigl(\frac{bc}a\bigr)^{n-1}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{(i) Geometric}
+Ratios alternate $\frac ba$, $c$: geometric iff $\frac ba=c=k-\frac ba$, i.e.\ $ak=2b$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{(ii) Period 2}
+$u_{n+2}=u_n$ for all $n$ iff $\frac{bc}a=1$: $b(ka-b)=a^2$, i.e.\ $a^2+b^2=kab$ (with $a\ne b$ to exclude period 1).
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{(iii) Period 4}
+Need $\bigl(\frac{bc}a\bigr)^2=1$ but $\frac{bc}a\ne1$, so $\frac{bc}a=-1$: $b^2-a^2=kab$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 excluding $+1$; A1 condition. Sequence $a,b,-a,-b,\dots$ \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Non-zero terms: $a,b\ne0$ and $c\ne0$ (from $b\ne ka$) guarantee no division by zero, by the closed forms.
+\item The report: weaker candidates were unclear what the induction hypothesis is; an ``induction'' that assumes the result for all $n$
+earns no E mark.
+\end{examnotes}
+\verified{the two relations and closed forms numerically for four $(a,b,k)$; $k-c=\frac ba$; examples of each case:
+$(2,3,3)$ geometric, $(2,3,\frac{13}6)$ period 2, $(2,3,\frac56)$ period 4 (\texttt{verify\_2005\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Common tangents of two parabolas}
+\provenance{adapted}{\HA, Paper III Q5 (p.~28) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{Show the tangent to $y=ax^2+bx+c$ with gradient $m$ is $y-mx=c-\frac{(m-b)^2}{4a}$. Show the curves $y=a_ix^2+b_ix+c_i$
+($a_i\ne0$) have a common tangent of gradient $m$ iff the given quadratic in $m$ holds. Show that for $a_1\ne a_2$ there is exactly one
+common tangent iff the curves touch; for $a_1=a_2$ find the condition for exactly one common tangent.}
+
+\begin{marktable}
+\mpart{Tangent}
+$2ax+b=m$ at $x_0=\frac{m-b}{2a}$; $y_0-mx_0=ax_0^2+(b-m)x_0+c=\frac{(m-b)^2}{4a}-\frac{(m-b)^2}{2a}+c$.
+& \mk{M}{1}\mk{A}{1} & \\
+So the tangent is $y-mx=c-\frac{(m-b)^2}{4a}$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{Common tangent}
+Lines of gradient $m$ coincide iff intercepts agree: $c_1-\frac{(m-b_1)^2}{4a_1}=c_2-\frac{(m-b_2)^2}{4a_2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Multiply by $4a_1a_2$ and collect: $(a_2-a_1)m^2+2(a_1b_2-a_2b_1)m+4a_1a_2(c_2-c_1)+a_2b_1^2-a_1b_2^2=0$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{$a_1\ne a_2$}
+Quadratic in $m$; distinct roots give distinct lines, so exactly one common tangent iff the discriminant is zero.
+& \mk{M}{1}\mk{E}{1} & \\
+Discriminant $/4=(a_1b_2-a_2b_1)^2-(a_2-a_1)\bigl(4a_1a_2(c_2-c_1)+a_2b_1^2-a_1b_2^2\bigr)=a_1a_2\bigl[(b_1-b_2)^2-4(a_1-a_2)(c_1-c_2)\bigr]$.
+& \mk{M}{1}\mk{A}{1} & \\
+Since $a_1a_2\ne0$: one common tangent iff $(b_1-b_2)^2=4(a_1-a_2)(c_1-c_2)$.
+& \mk{A}{1} & \\
+The curves touch iff $(a_1-a_2)x^2+(b_1-b_2)x+(c_1-c_2)=0$ has a repeated root, iff the same condition.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 the link made explicitly (the report: few did). \\
+\mpart{$a_1=a_2=a$}
+The condition becomes linear: $2a(b_2-b_1)m+a(b_1^2-b_2^2)+4a^2(c_2-c_1)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Exactly one solution iff the coefficient of $m$ is non-zero: $b_1\ne b_2$. (If $b_1=b_2$: none, or infinitely many if the curves coincide.)
+& \mk{A}{1}\mk{E}{1} & Using a discriminant here scores 0 for this part (report). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Touch'' means meet with a common tangent at the meeting point, which is the repeated root condition.
+\item Example: $y=x^2$ and $y=2x^2-2x+1$ touch at $(1,1)$; the quadratic in $m$ is $-(m-2)^2=0$.
+\end{examnotes}
+\verified{the tangent form; the quadratic in $m$ (times $-4a_1a_2$) and its factorised discriminant symbolically; the touching example;
+the $a_1=a_2$ linear case (\texttt{verify\_2005\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Solving cubics with $\cosh$}
+\provenance{adapted}{\HA, Paper III Q6 (p.~29) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{Using $4\cosh^3y-3\cosh y=\cosh3y$ and $\arcosh y=\ln(y+\sqrt{y^2-1})$: show $x=2a\cosh\frac T3$ solves
+$x^3-3a^2x=2a^3\cosh T$; hence if $c^2\ge b^3>0$ one root of $x^3-3bx=2c$ is $u+\frac bu$, $u=(c+\sqrt{c^2-b^3})^{1/3}$; show the other
+roots satisfy $x^2+(u+\frac bu)x+u^2+\frac{b^2}{u^2}-b=0$ and find them using $\omega$; solve $x^3-6x=6$.}
+
+\begin{marktable}
+\mpart{First result}
+$(2a\cosh\frac T3)^3-3a^2(2a\cosh\frac T3)=2a^3\bigl(4\cosh^3\frac T3-3\cosh\frac T3\bigr)=2a^3\cosh T$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The root $u+\frac bu$}
+Take $a^2=b$ with $a$ the same sign as $c$, and $\cosh T=\frac c{a^3}$; this needs $\frac c{a^3}\ge1$, true as $\frac c{a^3}>0$ and
+$c^2\ge b^3=a^6$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 the existence of $T$ justified. \\
+$T=\ln\Bigl(\frac c{a^3}+\sqrt{\frac{c^2}{a^6}-1}\Bigr)=\ln\frac{c+\sqrt{c^2-b^3}}{a^3}=3\ln\frac ua$ (for $c>0$).
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So $x=2a\cosh\frac T3=a\bigl(\frac ua+\frac au\bigr)=u+\frac{a^2}u=u+\frac bu$.
+& \mk{A}{1} & AG. (For $c<0$ the same formula holds with the real cube root: then $u=-b/v$ with $v=(-c+\sqrt{c^2-b^3})^{1/3}$.) \\
+\mpart{The other two roots}
+Since $u^3+\frac{b^3}{u^3}=2c$, write $x_1=u+\frac bu$; then $x^3-3bx-2c=(x-x_1)(x^2+x_1x+x_1^2-3b)$.
+& \mk{M}{1}\mk{A}{1} & M1 factor theorem / long division. \\
+$x_1^2-3b=u^2+2b+\frac{b^2}{u^2}-3b=u^2+\frac{b^2}{u^2}-b$: the given quadratic.
+& \mk{A}{1} & AG. \\
+Its roots: $x=\frac12\Bigl[-\bigl(u+\tfrac bu\bigr)\pm\ii\sqrt3\bigl(u-\tfrac bu\bigr)\Bigr]$ (discriminant $-3(u-\frac bu)^2$),
+& \mk{M}{1}\mk{A}{1} & \\
+i.e.\ $\omega u+\omega^2\frac bu$ and $\omega^2u+\omega\frac bu$, with $\omega=\frac12(-1+\ii\sqrt3)$.
+& \mk{A}{1}\mk{A}{1} & One A each; sign errors were common (report). \\
+\mpart{$x^3-6x=6$}
+$b=2$, $c=3$: $c^2=9\ge8=b^3$. $u=(3+1)^{1/3}=2^{2/3}$, $\frac bu=2^{1/3}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Roots: $2^{2/3}+2^{1/3}\ (\approx2.847)$, \ $\omega2^{2/3}+\omega^22^{1/3}$, \ $\omega^22^{2/3}+\omega2^{1/3}$.
+& \mk{A}{1}\mk{A}{1} & A1 real root; A1 complex pair. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Showing $u+\frac bu$ is a root by direct substitution ($u^3+b^3/u^3=2c$) is a valid alternative for the middle part, but the
+question says ``hence'': award at most 4 of its 6 marks.
+\item The complex roots may be left in the $\omega$ form or as $-\frac12(2^{2/3}+2^{1/3})\pm\frac{\sqrt3}2(2^{2/3}-2^{1/3})\ii$.
+\end{examnotes}
+\verified{the $\cosh$ identity; the three roots and the quadratic for five $(b,c)$ including $c<0$; the factorisation; the roots of
+$x^3-6x=6$ to 25 digits (\texttt{verify\_2005\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{A substitution for integrals}
+\provenance{adapted}{\HA, Paper III Q7 (p.~30) and the examiners' report (the substitution $u=v^2-1$). Presentation and marks written for
+this project.}
+\qsummary{Show that if $\int\frac{\dd u}{u\f(u)}=\mathrm F(u)+c$ then $\int\frac{m\,\dd x}{x\f(x^m)}=\mathrm F(x^m)+c$ ($m\ne0$). Find
+(i) $\int\frac{\dd x}{x^n-x}$ and (ii) $\int\frac{\dd x}{\sqrt{x^n+x^2}}$.}
+
+\begin{marktable}
+\mpart{General result}
+Put $u=x^m$: $\dd u=mx^{m-1}\dd x$, so $\frac{\dd u}{u\f(u)}=\frac{mx^{m-1}\dd x}{x^m\f(x^m)}=\frac{m\,\dd x}{x\f(x^m)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Hence $\int\frac{m\,\dd x}{x\f(x^m)}=\mathrm F(x^m)+c$.
+& \mk{A}{1}\mk{E}{1} & AG. (Or differentiate $\mathrm F(x^m)$ by the chain rule.) \\
+\mpart{(i)}
+$\frac1{x^n-x}=\frac1{x(x^{n-1}-1)}$: take $m=n-1$ ($n\ne1$), $\f(u)=u-1$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\int\frac{\dd u}{u(u-1)}=\int\Bigl(\frac1{u-1}-\frac1u\Bigr)\dd u=\ln\Bigl|\frac{u-1}u\Bigr|$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\int\frac{\dd x}{x^n-x}=\frac1{n-1}\ln\Bigl|\frac{x^{n-1}-1}{x^{n-1}}\Bigr|+c$.
+& \mk{A}{1}\mk{A}{1} & A1 the factor $\frac1{n-1}$; A1 answer. \\
+\mpart{(ii)}
+For $x>0$: $\frac1{\sqrt{x^n+x^2}}=\frac1{x\sqrt{x^{n-2}+1}}$: $m=n-2$ ($n\ne2$), $\f(u)=\sqrt{u+1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\int\frac{\dd u}{u\sqrt{u+1}}$: put $u=v^2-1$ ($v>0$), $\dd u=2v\,\dd v$: $\int\frac{2\,\dd v}{v^2-1}=\ln\Bigl|\frac{v-1}{v+1}\Bigr|$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 substitution; A1 integrand; A1 integral. \\
+So $\int\frac{\dd x}{\sqrt{x^n+x^2}}=\frac1{n-2}\ln\Bigl(\frac{\sqrt{x^{n-2}+1}-1}{\sqrt{x^{n-2}+1}+1}\Bigr)+c$ \ ($x>0$).
+& \mk{A}{1}\mk{A}{1} & \\
+Special cases: $n=2$ gives $\frac1{\sqrt2}\ln x+c$; $n=1$ in (i) has no integral (the integrand is undefined).
+& \mk{B}{1}\mk{B}{1} & B1 each case noted. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $u=\sinh^2t$ or $\tan^2t$ also work in (ii) but are harder (report); any correct antiderivative scores full marks.
+\item For $x<0$ in (ii) (when defined), $\sqrt{x^2}=|x|$ and the same working applies with $|x|$; not required.
+\item Answers may differ by constants, e.g.\ $\frac1{n-1}\ln|1-x^{1-n}|$ in (i).
+\end{examnotes}
+\verified{both antiderivatives by differentiation at several $x$ for $n=3,4,\frac52,7$ (and $n=1,5,\frac72$ in (ii)); the $n=2$ case;
+$\int\frac{\dd u}{u\sqrt{u+1}}$ symbolically (\texttt{verify\_2005\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Complex numbers and circles}
+\provenance{adapted}{\HA, Paper III Q8 (p.~31) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{For distinct non-zero complex $a$, $c$: show $|a-c|^2=aa^*+cc^*-ac^*-ca^*$; hence the triangle $O,a,c$ has a right angle at
+$A$ iff $2aa^*=ac^*+ca^*$. For the circle with centre $C$ through $A$ with $OA$ tangent, show $P=ab$ lies on it iff $P'=a/b^*$ does.
+Conversely, if both lie on such a circle (centre $C$, through $A$) with $bb^*\ne1$, show $OA$ is a tangent.}
+
+\begin{marktable}
+\mpart{Modulus}
+$|a-c|^2=(a-c)(a-c)^*=(a-c)(a^*-c^*)=aa^*+cc^*-ac^*-ca^*$.
+& \mk{B}{1}\mk{B}{1} & AG. \\
+\mpart{Right angle}
+By Pythagoras and its converse, angle $OAC=\frac\pi2$ iff $|a|^2+|a-c|^2=|c|^2$,
+& \mk{M}{1}\mk{E}{1} & E1 ``iff'' justified (converse of Pythagoras). \\
+i.e.\ $aa^*+aa^*+cc^*-ac^*-ca^*=cc^*$, i.e.\ $2aa^*=ac^*+ca^*$.
+& \mk{A}{1} & AG. \\
+\mpart{$P$ and $P'$}
+The circle: $|z-c|^2=|a-c|^2$, i.e.\ $zz^*-zc^*-cz^*=aa^*-ac^*-ca^*$. $OA$ tangent means $OA\perp CA$, so $2aa^*=ac^*+ca^*$
+and the circle is $zz^*-zc^*-cz^*+aa^*=0$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 radius $|a-c|$ (the report: few saw this); A1 equation; A1 simplified with tangency. \\
+$P$ on it: $aa^*bb^*-abc^*-a^*b^*c+aa^*=0$.
+& \mk{A}{1}\mk{A}{1} & \\
+$P'$ on it: $\frac{aa^*}{bb^*}-\frac{ac^*}{b^*}-\frac{a^*c}{b}+aa^*=0$; multiplying by $bb^*\ne0$ gives exactly the condition for $P$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 the equivalence stated (both directions, since $bb^*\ne0$). \\
+\mpart{Converse}
+Let the circle be $|z-c|^2=|a-c|^2$ (not assuming tangency), and $K=aa^*-ac^*-ca^*$. $P$: $aa^*bb^*-abc^*-a^*b^*c=K$.
+& \mk{M}{1}\mk{A}{1} & \\
+$P'$ (times $bb^*$): $aa^*-abc^*-a^*b^*c=bb^*K$.
+& \mk{A}{1} & \\
+Subtract: $aa^*(bb^*-1)=K(1-bb^*)$, so $(bb^*-1)(aa^*+K)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$bb^*\ne1$ gives $K=-aa^*$, i.e.\ $2aa^*=ac^*+ca^*$: angle $OAC$ is right, so $OA$ is a tangent.
+& \mk{A}{1}\mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Geometrically, $a/b^*=\frac{|a|^2}{(ab)^*}$ is the inverse of $ab$ in the circle $|z|=|a|$, and a circle through $A$ is orthogonal to that
+circle exactly when $OA$ is tangent to it. A correct inversion argument earns full credit.
+\item The report: almost nobody used $2aa^*=ac^*+ca^*$ to link the two conditions; the converse was very rarely attempted.
+\end{examnotes}
+\verified{the modulus identity and the right-angle criterion on random data; the equivalence on 500 random tangent circles; the converse
+by random search and by solving the two linear conditions (\texttt{verify\_2005\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Repeated collisions with a wall}
+\provenance{adapted}{\HA, Paper III Q9 (p.~32) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{On a smooth line perpendicular to a wall, $A$ (mass $4em$) moves towards the wall at $(1-e)v$ and $B$ (mass $(1-e)^2m$), nearer the
+wall, moves away from it at $2ev$; they collide at distance $d$ from the wall (restitution $e$ between the particles and with the wall).
+Find the speeds after the collision; show the second collision is at distance $de$; deduce further collisions, find where the $n$th
+occurs and show the times between collisions are equal.}
+
+\begin{marktable}
+\mpart{First collision}
+Take velocities towards the wall as positive; after the collision $A$, $B$ have $v_A$, $v_B$.
+Momentum: $4ev_A+(1-e)^2v_B=4e(1-e)v-2e(1-e)^2v=2e(1-e)(1+e)v$.
+& \mk{M}{1}\mk{A}{1} & \\
+Restitution: $v_B-v_A=e\bigl[(1-e)v+2ev\bigr]=e(1+e)v$.
+& \mk{M}{1}\mk{A}{1} & Sign conventions must be consistent (report). \\
+With $4e+(1-e)^2=(1+e)^2$: $v_A=e(1-e)v$, $v_B=2ev$, both towards the wall.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{Second collision}
+$B$ reaches the wall after $\frac d{2ev}$ and rebounds at $2e^2v$. Meanwhile $A$ has moved $\frac{(1-e)d}2$, so is at $\frac{(1+e)d}2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Closing speed $e(1-e)v+2e^2v=e(1+e)v$: they meet after a further $\frac{(1+e)d/2}{e(1+e)v}=\frac d{2ev}$, with $B$ at $2e^2v\cdot\frac d{2ev}=ed$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Further collisions}
+Just before the second collision $A$ moves towards the wall at $e(1-e)v=(1-e)(ev)$ and $B$ away at $2e^2v=2e(ev)$: the original situation with
+$v$ replaced by $ev$ and $d$ by $ed$.
+& \mk{M}{1}\mk{E}{1} & E1 the self-similarity stated. \\
+So the process repeats indefinitely: there are further collisions, the $n$th at distance $de^{n-1}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{Equal times}
+Time from the first to the second collision: $\frac d{2ev}+\frac d{2ev}=\frac d{ev}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+In the next cycle distances and speeds are both multiplied by $e$, so the time $\frac{ed}{e\cdot ev}=\frac d{ev}$ is unchanged; by induction all
+intervals equal $\frac d{ev}$.
+& \mk{E}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The booklet sets up the time equation $\frac{d-x}{e(1-e)v}=\frac d{2ev}+\frac x{2e^2v}$ directly; equivalent.
+\item A common slip (report) is copying $(1-e)^2$ as $(1-e^2)$; early errors make the rest inaccessible, so award method marks generously.
+\item Infinitely many collisions occur but over infinite total time, while the positions tend to the wall.
+\end{examnotes}
+\verified{the post-collision velocities symbolically; an event-driven simulation for $e=0.3,0.5,0.8$ giving collisions at $de^{n-1}$ at equal
+intervals $\frac d{ev}$ (\texttt{verify\_2005\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Discs joined by an elastic band}
+\provenance{adapted}{\HA, Paper III Q10 (p.~33) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{Two discs (radius $r$, mass $m$) on a rough plane, centres $6r$ apart, are surrounded by a light elastic band (natural length
+$2\pi r$, modulus $\frac{\pi mg}{12}$), smooth contact; static friction coefficient $\mu$, sliding friction $\mu mg$. Released together; a
+collision loses half the total KE. Show (i) they slide but stop before colliding iff $\frac23<\mu<1$; (ii) if they collide, the KE just
+before the first collision is $\frac43mgr(2-3\mu)$; (iii) if $\frac5{27}<\mu^2<\frac49$ they come to rest exactly once after the first
+collision.}
+
+\begin{marktable}
+\mpart{The band}
+With centres $D$ apart the band has length $2\pi r+2D$: extension $2D$. Tension $T=\frac{\pi mg}{12}\cdot\frac{2D}{2\pi r}=\frac{mgD}{12r}$.
+& \mk{M}{1}\mk{A}{1} & The extension is twice the distance between centres (report). \\
+Each disc is pulled towards the other by $2T=\frac{mgD}{6r}$; elastic energy $E=\frac{\lambda(2D)^2}{2\cdot2\pi r}=\frac{mgD^2}{12r}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{(i)}
+Initially $2T=mg$: they start to slide iff $mg>\mu mg$, i.e.\ $\mu<1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Energy from $D=6r$ to contact $D=2r$: elastic energy released $3mgr-\frac13mgr=\frac83mgr$; work against friction on \emph{both} discs
+$2\cdot\mu mg\cdot2r=4\mu mgr$.
+& \mk{M}{1}\mk{A}{1} & Friction on both discs, and $E\ne0$ at contact (both common errors). \\
+They stop before contact iff $\frac83mgr<4\mu mgr$, i.e.\ $\mu>\frac23$ (KE as a function of $D$ is $\frac{mg}{12r}(6r-D)(6r+D-12\mu r)$, first zero at
+$D=(12\mu-6)r$). Once stopped they stay: there $2T=mg(2\mu-1)\le\mu mg$ as $\mu\le1$.
+& \mk{E}{1}\mk{E}{1} & AG. E1 each direction / the ``stay at rest'' check. \\
+\mpart{(ii)}
+If they collide, KE just before $=\frac83mgr-4\mu mgr=\frac43mgr(2-3\mu)$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{(iii)}
+A collision needs $\mu<\frac23$, i.e.\ $\mu^2<\frac49$. After it they move apart from $D=2r$ with KE $\frac23mgr(2-3\mu)$.
+& \mk{B}{1}\mk{B}{1} & \\
+They stop at separation $D_1$: $\frac23mgr(2-3\mu)=\frac{mg(D_1^2-4r^2)}{12r}+\mu mg(D_1-2r)$, i.e.\ $D_1^2+12\mu rD_1-20r^2=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$D_1=r\bigl(\sqrt{36\mu^2+20}-6\mu\bigr)$.
+& \mk{A}{1} & \\
+They stay at rest iff the pull $\frac{mgD_1}{6r}\le\mu mg$, i.e.\ $D_1\le6\mu r\iff\sqrt{36\mu^2+20}\le12\mu\iff\mu^2\ge\frac5{27}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So for $\frac5{27}<\mu^2<\frac49$: collision, then rest at $D_1$, never moving again: exactly one rest after the first collision.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The booklet uses $2x$ for the gap between the discs (so $D=2x+2r$); the algebra is equivalent.
+\item At $\mu=\frac23$ they arrive in contact with zero speed; the strict inequality in (i) avoids that boundary case.
+\item For $\mu^2<\frac5{27}$ the discs move together again after stopping (verified by simulation); not required.
+\end{examnotes}
+\verified{tension, force and elastic energy; KE before collision; time-stepping simulations for nine values of $\mu$ confirming (i), (ii)
+and (iii), including the stopping separation $D_1$ (\texttt{verify\_2005\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{Three rods on a spindle}
+\provenance{adapted}{\HA, Paper III Q11 (p.~34) and the examiners' report. Presentation, the angle convention and marks written for
+this project.}
+\qsummary{Three light rods of lengths $a>b>c$, at $\frac{2\pi}3$ to each other, are fixed to a horizontal spindle and carry particles of
+mass $m$; $\theta$ is the angle between rod $a$ and the vertical. Find the energy; show equilibrium requires
+$\tan\theta=-\frac{(b-c)\sqrt3}{2a-b-c}$; deduce there are exactly two equilibria and find which is stable; show that complete revolutions
+need angular velocity at least $\sqrt{\frac{4gR}{a^2+b^2+c^2}}$ at the stable position, where $2R^2=(a-b)^2+(b-c)^2+(c-a)^2$.}
+
+\begin{marktable}
+\mpart{Energy}
+Measure $\theta$ from the downward vertical, rods $b$, $c$ at $\theta+\frac{2\pi}3$, $\theta+\frac{4\pi}3$. KE $=\frac12m(a^2+b^2+c^2)\dot\theta^2$.
+& \mk{B}{1} & \\
+PE (zero at the spindle) $V=-mg\bigl[a\cos\theta+b\cos(\theta+\tfrac{2\pi}3)+c\cos(\theta+\tfrac{4\pi}3)\bigr]$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$=-\frac12mg\bigl[(2a-b-c)\cos\theta-\sqrt3(b-c)\sin\theta\bigr]$.
+& \mk{A}{1} & \\
+\mpart{Equilibrium}
+$V'(\theta)=\frac12mg\bigl[(2a-b-c)\sin\theta+\sqrt3(b-c)\cos\theta\bigr]=0\iff\tan\theta=-\frac{(b-c)\sqrt3}{2a-b-c}$.
+& \mk{M}{1}\mk{A}{1} & AG. (Or moments about the spindle.) \\
+$2a-b-c>0$, so this has exactly two solutions in $[0,2\pi)$, differing by $\pi$.
+& \mk{E}{1}\mk{A}{1} & \\
+\mpart{Stability}
+$(2a-b-c)^2+3(b-c)^2=4(a^2+b^2+c^2-ab-bc-ca)=4R^2$, so $V=-mgR\cos(\theta+\delta)$ with $\cos\delta=\frac{2a-b-c}{2R}$,
+$\sin\delta=\frac{\sqrt3(b-c)}{2R}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Stable (minimum of $V$, $V=-mgR$): $\cos\theta=\frac{2a-b-c}{2R}$, $\sin\theta=-\frac{\sqrt3(b-c)}{2R}$.
+& \mk{A}{1}\mk{E}{1} & E1 minimum of PE $\Rightarrow$ stable. \\
+Unstable (maximum, $V=+mgR$): $\cos\theta=-\frac{2a-b-c}{2R}$, $\sin\theta=\frac{\sqrt3(b-c)}{2R}$.
+& \mk{A}{1} & \\
+\mpart{Complete revolutions}
+To go round, the system must pass the unstable position with $\dot\theta^2\ge0$. Energy: $\frac12m(a^2+b^2+c^2)\omega^2-mgR\ge mgR$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 energy conservation; A1 PE difference $2mgR$; A1 inequality. \\
+So $\omega^2\ge\frac{4gR}{a^2+b^2+c^2}$, $\omega\ge\sqrt{\frac{4gR}{a^2+b^2+c^2}}$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Convention.} The source has no diagram. The booklet measures $\theta$ from the upward vertical with the rods ordered the
+other way; its PE is then $\frac12mg[(2a-b-c)\cos\theta-(b-c)\sqrt3\sin\theta]$, its stable position has $\sin\theta=\frac{(b-c)\sqrt3}{2R}$,
+$\cos\theta=-\frac{2a-b-c}{2R}$, the same physical position as here. Accept either, consistently applied.
+\item Strictly, the system needs $\omega$ \emph{greater} than the bound to pass the top; ``at least'' is as printed.
+\item The report: distinguishing the equilibria (e.g.\ by $\sin\theta$, $\cos\theta$ at each) was the main difficulty.
+\end{examnotes}
+\verified{for $(a,b,c)=(5,3,1)$: the equilibrium angle, its $\sin$ and $\cos$, $V''>0$ there and $<0$ at the other; the amplitude identity
+symbolically; a simulation just above and below the critical $\omega$ (\texttt{verify\_2005\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Combining timers}
+\provenance{adapted}{\HA, Paper III Q12 (p.~35) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{Four timers measure lap times $T_1,\dots,T_4$, a fifth the race time $T$; each is unbiased with variance $\sigma^2$, independently, and
+the true race time is the sum of the true lap times. Find $X=aT+b\sum T_i$ unbiased with least variance, and $Y=cT+d\sum T_i$ with
+$\E(Y^2)=\sigma^2$ whatever the true times. With $T=220$, $\sum T_i=220.5$, use $X$ and $Y$ to estimate an interval for the true time.}
+
+\begin{marktable}
+\mpart{$X$}
+True times $t_i$, $t=\sum t_i$. $\E X=at+bt$, so unbiased for all $t$ iff $a+b=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Var X=a^2\sigma^2+4b^2\sigma^2=\bigl(a^2+4(1-a)^2\bigr)\sigma^2$ (independence).
+& \mk{M}{1}\mk{A}{1} & \\
+$a^2+4(1-a)^2=5\bigl(a-\frac45\bigr)^2+\frac45$: least at $a=\frac45$, $b=\frac15$: $X=\frac15\bigl(4T+\sum T_i\bigr)$, $\Var X=\frac45\sigma^2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{$Y$}
+$\E(Y^2)=\Var Y+(\E Y)^2=(c^2+4d^2)\sigma^2+(c+d)^2t^2$.
+& \mk{M}{1}\mk{A}{1} & M1 the identity $\E(Y^2)=\Var Y+(\E Y)^2$ (rarely seen, report). \\
+This equals $\sigma^2$ for all $t$ iff $c+d=0$ and $c^2+4d^2=1$: $c=\frac1{\sqrt5}$, $d=-\frac1{\sqrt5}$ (or both signs reversed).
+& \mk{M}{1}\mk{A}{1} & \\
+$Y=\frac1{\sqrt5}\bigl(T-\sum T_i\bigr)$, so $Y^2$ is an unbiased estimate of $\sigma^2$.
+& \mk{A}{1} & \\
+\mpart{Interval}
+$X=\frac15(880+220.5)=220.1$; $Y^2=\frac{0.25}5=0.05$ estimates $\sigma^2$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & \\
+Estimated standard error of $X$: $\sqrt{\frac45\cdot0.05}=0.2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+The true time is likely within $k$ standard errors of $X$; with $k=2$: $220.1\pm0.4$, i.e.\ about $[219.7,\,220.5]$ seconds.
+& \mk{M}{1}\mk{A}{1} & Accept any stated sensible $k$ (e.g.\ $k=3$: $[219.5,220.7]$). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The estimate of $\sigma^2$ rests on a single observation, so the interval is rough; a candidate who says so deserves credit, not
+penalty.
+\item Assuming normal errors to call $k=2$ ``about 95\%'' is fine but not required.
+\end{examnotes}
+\verified{the minimisation; $c^2+4d^2=1$; a simulation of a million races confirming $\E X=t$, $\Var X=0.8\sigma^2$, $\E(Y^2)=\sigma^2$; the numbers
+$220.1$, $0.05$, $0.2$ (\texttt{verify\_2005\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Drawing cards until zero}
+\provenance{adapted}{\HA, Paper III Q13 (p.~36) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{A pack has cards $0,1,\dots,n$; cards are drawn until $0$ appears; each card $1,\dots,w$ wins \pounds1, cards above $w$ win nothing.
+(i) With replacement: explain why $\Prob(\text{win exactly }\pounds3)$ is the probability that, of the first four draws showing $0,\dots,w$, the
+first three are non-zero and the fourth is zero; show it equals $\frac{w^3}{(w+1)^4}$; write down $\Prob(\pounds r)$ and find the expected
+win. (ii) Without replacement: show the expected win is half that in (i).}
+
+\begin{marktable}
+\mpart{(i)}
+Draws of cards $w+1,\dots,n$ neither win nor end the game, so they can be ignored: only draws showing $0,\dots,w$ matter.
+& \mk{E}{1}\mk{E}{1} & \\
+Each such relevant draw is independently equally likely to be any of the $w+1$ cards $0,\dots,w$.
+& \mk{E}{1}\mk{B}{1} & \\
+Winning exactly \pounds3 means the first three relevant draws are non-zero and the fourth is zero: $\bigl(\frac w{w+1}\bigr)^3\frac1{w+1}=\frac{w^3}{(w+1)^4}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+Similarly $\Prob(\pounds r)=\frac{w^r}{(w+1)^{r+1}}$, $r=0,1,2,\dots$ (geometric).
+& \mk{B}{1}\mk{B}{1} & \\
+$\E=\sum_{r\ge1}r\frac{w^r}{(w+1)^{r+1}}=\frac1{w+1}\cdot\frac{x}{(1-x)^2}$ with $x=\frac w{w+1}$,
+& \mk{M}{1}\mk{A}{1} & M1 summing $\sum rx^r$ (or using the geometric mean). \\
+$=\frac1{w+1}\cdot\frac w{w+1}\cdot(w+1)^2=w$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+Lay the cards out in the order they would be drawn; only cards $0,\dots,w$ matter, and the zero is equally likely to be in any of
+these $w+1$ relative positions.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+So $\Prob(\pounds r)=\frac1{w+1}$ for $r=0,\dots,w$ and $\E=\frac1{w+1}\sum_{r=0}^wr=\frac w2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+This is half of $w$.
+& \mk{E}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (ii): each card $j\in\{1,\dots,w\}$ is drawn before $0$ with probability $\frac12$ (only the relative order of
+$j$ and $0$ matters), so by linearity $\E=\frac w2$. This earns the same marks as the main method.
+\item The report: hardly anyone summed the series or spotted the geometric distribution.
+\end{examnotes}
+\verified{$\sum\Prob=1$ and the mean $w$ symbolically; simulations for $(n,w)=(6,3),(10,7),(4,4)$ of $\Prob(\pounds3)$, the mean $w$ with
+replacement and $\frac w2$ without (\texttt{verify\_2005\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Speeds and times of gas molecules}
+\provenance{adapted}{\HA, Paper III Q14 (p.~37) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{Given $\int_0^\infty\frac{t^m}{(t+k)^{n+2}}\dd t=\frac{m!(n-m)!}{(n+1)!\,k^{n-m+1}}$: $V$ has density $\frac{Ck^{a+1}x^a}{(x+k)^{2a+2}}$
+on $[0,\infty)$. Show $C=\frac{(2a+1)!}{a!\,a!}$; show the substitution identity; deduce the median of $V$ is $k$; find $\E V$. With
+$T=\frac sV$, show $\Prob(T<t)=\int_{s/t}^\infty(\text{density})\,\dd x$; find the density of $T$; show median$(T)\cdot$median$(V)=s$ and
+$\E T\cdot\E V>s$.}
+
+\begin{marktable}
+\mpart{$C$}
+Total probability with $m=a$, $n=2a$: $1=Ck^{a+1}\cdot\frac{a!\,a!}{(2a+1)!\,k^{a+1}}$, so $C=\frac{(2a+1)!}{a!\,a!}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Substitution and median}
+$x=\frac{k^2}u$: $\dd x=-\frac{k^2}{u^2}\dd u$, $x+k=\frac{k(u+k)}u$, so $\frac{x^a\,\dd x}{(x+k)^{2a+2}}=-\frac{u^a\,\dd u}{(u+k)^{2a+2}}$;
+limits $0\to v$ become $\infty\to\frac{k^2}v$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+With $v=k$: $\int_0^k=\int_k^\infty$, each half the total, so the median is $k$.
+& \mk{E}{1} & AG. \\
+\mpart{$\E V$}
+$\E V=Ck^{a+1}\int_0^\infty\frac{x^{a+1}}{(x+k)^{2a+2}}\dd x$ with $m=a+1$, $n=2a$ (needs $a\ge1$):
+& \mk{M}{1}\mk{B}{1} & \\
+$=\frac{(2a+1)!}{a!\,a!}k^{a+1}\cdot\frac{(a+1)!(a-1)!}{(2a+1)!\,k^a}=k\frac{a+1}a$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{Distribution of $T$}
+$T<t\iff V>\frac st$ (as $V>0$): $\Prob(T<t)=\int_{s/t}^\infty\frac{Ck^{a+1}x^a}{(x+k)^{2a+2}}\dd x$.
+& \mk{B}{1} & AG. \\
+$x=\frac su$: $\Prob(T<t)=\int_0^t\frac{Ck^{a+1}(s/u)^a}{(s/u+k)^{2a+2}}\frac s{u^2}\dd u=\int_0^t\frac{C\,(s/k)^{a+1}u^a}{(u+s/k)^{2a+2}}\dd u$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So $T$ has density $\frac{C(s/k)^{a+1}t^a}{(t+s/k)^{2a+2}}$: the same family with $k$ replaced by $\frac sk$.
+& \mk{A}{1}\mk{E}{1} & E1 the observation of the same form (it gives the rest at once). \\
+\mpart{Medians and means}
+Median of $T$ is $\frac sk$, so median$(T)\cdot$median$(V)=\frac sk\cdot k=s$.
+& \mk{A}{1} & AG. \\
+$\E T=\frac sk\cdot\frac{a+1}a$, so $\E T\,\E V=s\bigl(\frac{a+1}a\bigr)^2>s$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: most could find $\E V$ but not use $(*)$ to get the density of $T$; differentiating $(*)$ with respect to $t$
+(fundamental theorem) is an equally good method: $f_T(t)=f_V(s/t)\cdot\frac s{t^2}$.
+\item The inequality is an instance of Jensen: $\E(1/V)>1/\E V$.
+\end{examnotes}
+\verified{the given integral for four $(m,n,k)$; normalisation, the substitution identity, median $k$ and $\E V$ for $a=1,2,3$; the CDF of $T$
+against the new density; the products of medians and of means (\texttt{verify\_2005\_S3.py}, Q14).}
+
+\end{document}
