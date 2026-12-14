@@ -352,6 +352,75 @@ check(f"Q14 exhaustive search (labels 1..11): four-faced solutions {sorted(found
 check("Q14 t(1+t)² ↔ 1,2,2,3 and t(1+t²)² ↔ 1,3,3,5", sp.expand(tz * (1 + tz) ** 2 - (tz + 2 * tz**2 + tz**3)) == 0 and sp.expand(tz * (1 + tz**2) ** 2 - (tz + 2 * tz**3 + tz**5)) == 0)
 check("Q14 standard four-faced: (t(1+t)(1+t²))²/16", sp.expand((sum(tz**i for i in range(1, 5)) / 4) ** 2 - (tz * (1 + tz) * (1 + tz**2)) ** 2 / 16) == 0)
 
+# ---------------------------------------------------------------- cross-checks: 2003 Hints and Answers (M. Davies)
+hx, hy, hth, hp_, ht_ = sp.symbols("hx hy hth hp_ ht_", positive=True)
+F1 = -sp.acosh((hx + 5) / (hx + 1)) / sp.sqrt(2)
+F2 = sp.asin((hx - 1) / (hx + 3)) / sp.sqrt(2)
+check("H&A Q1 d/dx[-(1/sqrt2) arcosh((x+5)/(x+1))] = 1/((x+1)sqrt(x+3)) and d/dx[(1/sqrt2) arcsin((x-1)/(x+3))] = 1/((x+3)sqrt(x+1))",
+      all(abs(float(sp.diff(F1, hx).subs(hx, xv)) - 1 / ((xv + 1) * math.sqrt(xv + 3))) < 1e-12
+          and abs(float(sp.diff(F2, hx).subs(hx, xv)) - 1 / ((xv + 3) * math.sqrt(xv + 1))) < 1e-12 for xv in (0.3, 2.0, 7.5)))
+check("H&A Q2 sum C(2r,r) 8^-r = sqrt2 and sum (2r+1) C(2r,r) 5^-r = 5^(3/2)",
+      abs(sum(math.comb(2 * r, r) / 8**r for r in range(200)) - math.sqrt(2)) < 1e-12
+      and abs(sum((2 * r + 1) * math.comb(2 * r, r) / 5**r for r in range(400)) - 5**1.5) < 1e-9)
+m5 = 5
+fH = ((1 + hx)**m5 - (1 - hx)**m5) / ((1 + hx)**m5 + (1 - hx)**m5)
+check("H&A Q3 f'(x) = 4m(1-x^2)^{m-1}/((1+x)^m+(1-x)^m)^2 (m = 5); f ~ x/5 for large x; f(1) = 1",
+      sp.simplify(sp.diff(fH, hx) - 4 * m5 * (1 - hx**2)**(m5 - 1) / ((1 + hx)**m5 + (1 - hx)**m5)**2) == 0
+      and sp.limit(fH - hx / 5, hx, sp.oo) == 0 and fH.subs(hx, 1) == 1)
+Tn = lambda t: (1 - t * t) / (2 * t)
+t0 = math.tan(7 * math.pi / 18); t1 = Tn(t0)
+check("H&A Q4 T = (1-t^2)/(2t) = cot 2theta: tan(7pi/18) -> tan(pi/18)... P3 = P0, P1 != P0; tan(5pi/18) also returns after 3 steps",
+      abs(Tn(Tn(Tn(t0))) - t0) < 1e-9 and abs(t1 - t0) > 0.1
+      and abs(Tn(Tn(Tn(math.tan(5 * math.pi / 18)))) - math.tan(5 * math.pi / 18)) < 1e-9
+      and abs(Tn(math.tan(5 * math.pi / 18)) - math.tan(5 * math.pi / 18)) > 0.1)
+aH, bH, cH = 1.5, math.sqrt(13 / 12), -2.0
+check("H&A Q5 2x^3 - 9x^2 + 7x - 1 = 2[(x-3/2)^3 - 3(13/12)(x-3/2) - 2]: a = 3/2, b^2 = 13/12, c = -2 satisfy the four conditions",
+      sp.expand(2 * ((hx - sp.Rational(3, 2))**3 - 3 * sp.Rational(13, 12) * (hx - sp.Rational(3, 2)) - 2) - (2 * hx**3 - 9 * hx**2 + 7 * hx - 1)) == 0
+      and cH + 2 * bH**3 > 0 and cH - 2 * bH**3 < 0 and aH > bH and -aH**3 + 3 * bH**2 * aH + cH < 0)
+aa_, bb_ = 3, 8
+sols = [2 * n * math.pi / (bb_ - aa_) for n in range(1, 12) if n % (bb_ - aa_)] + [(2 * n + 1) * math.pi / (aa_ + bb_ - 1) for n in range(0, 12)]
+check("H&A Q6 theta = 2n pi/(b-a) (b-a not dividing n) and (2n+1)pi/(b+a-1) solve the cosine sum (a, b = 3, 8); theta = 2m pi does not",
+      all(abs(sum(math.cos(r * th) for r in range(aa_, bb_))) < 1e-9 for th in sols)
+      and abs(sum(math.cos(r * 2 * math.pi) for r in range(aa_, bb_))) > 1)
+sa, sb, ss = sp.symbols("sa sb ss", positive=True); st_ = sp.symbols("st_")
+Ny = (sa**2 * sb + sb * (sb * st_ - sa * ss)) / (sa**2 + sb**2); Nx = (sa * sb**2 - sa * (sb * st_ - sa * ss)) / (sa**2 + sb**2)
+check("H&A Q7 s*N_y + t*N_x - st = -ab(t(t-b) + s(s-a))/(a^2+b^2), so N is on XY when t(t-b) + s(s-a) = 0",
+      sp.simplify(ss * Ny + st_ * Nx - ss * st_ + sa * sb * (st_ * (st_ - sb) + ss * (ss - sa)) / (sa**2 + sb**2)) == 0)
+hn, ha8, hb8, hkk = sp.symbols("hn ha8 hb8 hkk")
+sol8 = sp.solve([-ha8 * hb8 * (hn + 1) - 10 * hkk, -(ha8 * hn + hb8) + 4 * hkk, ha8 + hb8 * hn - 3 * hkk, hn + 1 + hkk], [ha8, hb8, hn, hkk], dict=True)
+check("H&A Q8 matching gives (a, b, n) = (-5, -2, 2) or (-2, -5, 1/2); both give (y-2x)(y-5x)^2 = const",
+      {(d[ha8], d[hb8], d[hn]) for d in sol8 if d[hkk] != 0} == {(-5, -2, 2), (-2, -5, sp.Rational(1, 2))})
+al = 2 + math.sqrt(2)
+fdd = lambda th: (al * math.sin(th / 2) * (2 * math.cos(th / 2) - 1) - math.sin(th))   # theta'' a/g
+check("H&A Q9 theta'' = (g/a) sin(th/2)[2(al-1)cos(th/2) - al]: equilibrium cos(th/2) = al/(2(al-1)); al = 2+sqrt2 gives th = pi/2 and "
+      "omega^2 = g(sqrt2+1)/(2a)",
+      all(abs(fdd(th) - math.sin(th / 2) * (2 * (al - 1) * math.cos(th / 2) - al)) < 1e-12 for th in (0.4, 1.3, 2.9))
+      and abs(al / (2 * (al - 1)) - math.cos(math.pi / 4)) < 1e-12
+      and abs(-(fdd(math.pi / 2 + 1e-6) - fdd(math.pi / 2 - 1e-6)) / 2e-6 - (math.sqrt(2) + 1) / 2) < 1e-6)
+kk, dd = 0.7, 1.3
+xs = lambda t: dd * math.tan(dd * kk * t / 2 + math.pi / 4)
+check("H&A Q10(i) x = d tan(dkt/2 + pi/4) satisfies xdot = k(x^2 + d^2)/2, x(0) = d, and blows up at t = pi/(2dk)",
+      abs((xs(0.31 + 1e-6) - xs(0.31 - 1e-6)) / 2e-6 - kk * (xs(0.31)**2 + dd**2) / 2) < 1e-5 and abs(xs(0) - dd) < 1e-12
+      and abs((math.pi / 2 - math.pi / 4) * 2 / (dd * kk) - math.pi / (2 * dd * kk)) < 1e-12)
+U = -0.4; lam = math.sqrt(dd**2 - 2 * U / kk); A_ = (lam - dd) / (lam + dd)
+xu = lambda t: lam * (1 - A_ * math.exp(lam * kk * t)) / (1 + A_ * math.exp(lam * kk * t))
+check("H&A Q10(ii) x = lam(1 - A e^{lam k t})/(1 + A e^{lam k t}), A = (lam-d)/(lam+d): x(0) = d, xdot(0) = U, x -> -lam",
+      abs(xu(0) - dd) < 1e-12 and abs((xu(1e-6) - xu(-1e-6)) / 2e-6 - U) < 1e-6 and abs(xu(60) + lam) < 1e-9)
+vv, aa1, d1, be = 1.6, 0.8, 1.7, 2.0
+qq = aa1 * d1 * math.cos(be) + vv**2
+T2 = 2 / aa1**2 * (qq - math.sqrt(qq**2 - aa1**2 * d1**2))
+check("H&A Q11 (vT)^2 = d^2 + (aT^2/2)^2 - d aT^2 cos(beta) at the smaller root; BC = aT^2/2 <= d when ad cos(beta) + v^2 >= ad",
+      abs(vv**2 * T2 - (d1**2 + (aa1 * T2 / 2)**2 - d1 * aa1 * T2 * math.cos(be))) < 1e-12 and qq >= aa1 * d1 and aa1 * T2 / 2 <= d1)
+f12 = lambda t: math.exp(-t / 10) / 10
+num = integrate.quad(lambda t: t * f12(t), 0, 30)[0]; den = integrate.quad(f12, 0, 30)[0]
+check("H&A Q12 E[N] = e^3; mean short gap = 10(e^3-4)/(e^3-1); wait = 10(e^3-4) ~ 160.9 min",
+      abs(num / den - 10 * (math.e**3 - 4) / (math.e**3 - 1)) < 1e-10 and abs((math.e**3 - 1) * num / den - 10 * (math.e**3 - 4)) < 1e-9
+      and abs(10 * (math.e**3 - 4) - 160.855) < 1e-3)
+check("H&A Q13 p = (1/3)p_C + (1/3)p_A, p_C = (2/3)p: p_A = 7/15; P = 1/3 + (2/9)P = 3/7; (3/7)/(7/15) = 45/49",
+      Fr(1, 3) / (1 - Fr(2, 9)) == Fr(3, 7) and Fr(3, 7) / Fr(7, 15) == Fr(45, 49)
+      and (lambda pA: pA == Fr(1, 3) + Fr(2, 3) * Fr(3, 7) * pA)(Fr(7, 15)))
+check("H&A Q14 t(1+t)^2/4 * t(1+t^2)^2/4 = t^2(1+t)^2(1+t^2)^2/16, i.e. dice {1,2,2,3} and {1,3,3,5}",
+      sp.expand((ht_ + 2 * ht_**2 + ht_**3) * (ht_ + 2 * ht_**3 + ht_**5) - (ht_ + ht_**2 + ht_**3 + ht_**4)**2) == 0)
 print()
 print(f"{len(FAILS)} failure(s)" if FAILS else "ALL CHECKS PASS")
 sys.exit(1 if FAILS else 0)

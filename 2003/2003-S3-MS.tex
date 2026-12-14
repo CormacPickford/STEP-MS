@@ -21,12 +21,17 @@ Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbque
 \end{tabular}}\\[2pt]
 (\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
 
-\textbf{Provenance.} No official mark scheme for 2003 has been published (the earliest Cambridge solutions
-material that is publicly available is for 2004), and no Freedom of Information release of one was found. No 2003 question
-is among the problems solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book Publishers, 2016). Every scheme
-in this document is therefore \textbf{self-generated}: the solutions were worked from first principles and every final answer
-and key intermediate result was checked by computer algebra, exact arithmetic, simulation, exhaustive search or numerical
-integration (\texttt{2003/verify/verify\_2003\_S3.py}, 81 checks, all pass). Each question carries its own provenance label.
+\textbf{Provenance.} No official mark scheme for 2003 has been published, and no Freedom of Information release of
+one was found. UCLES did issue \emph{Hints and Answers} for the 2003 papers (Paper~III by M.~Davies, dated 25~September 2003):
+final answers and outline solutions, but \textbf{no mark allocations}. A scanned copy is in the STEP Support Programme's public
+folder of past papers (\url{https://drive.google.com/file/d/1EYCLw_qsZ4TaiFB6N_E543IfcX1-0jJS/view}, file \texttt{2003.docx}, from
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). These schemes were first written independently;
+the booklet was found later, read from the page images, and every answer compared with it. \textbf{All fourteen agree}, and the
+booklet adds no method that changes the marking, so every scheme in this document remains \textbf{self-generated}, with the
+agreement noted in each label. No 2003 question is in S.~Siklos, \emph{Advanced Problems in Mathematics}. Every final answer and
+key intermediate result, including the booklet's own key steps, was checked by computer algebra, exact arithmetic, simulation,
+exhaustive search or numerical integration (\texttt{2003/verify/verify\_2003\_S3.py}, 96 checks, all pass). Each question
+carries its own provenance label.
 
 \textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
 mark schemes; they are the author's judgement, not Cambridge Assessment's.
@@ -86,7 +91,7 @@ SHM, period $2\pi\sqrt{\frac{2a}{(\sqrt2+1)g}}$.\\
 
 %% =====================================================================
 \question{1}{Inverse sine and cosh integrals}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{For $x+a>0$, $x+b>0$, $b>a$, show that $\frac{\dd}{\dd x}\arcsin\frac{x+a}{x+b}=\frac{\sqrt{b-a}}{(x+b)\sqrt{a+b+2x}}$ and find
 $\frac{\dd}{\dd x}\arcosh\frac{x+b}{x+a}$. Hence or otherwise find, for $x>-1$, (i) $\int\frac{\dd x}{(x+1)\sqrt{x+3}}$ and
 (ii) $\int\frac{\dd x}{(x+3)\sqrt{x+1}}$.}
@@ -130,7 +135,7 @@ on $x>-1$; agreement with the $\ln$ and $\arctan$ forms up to constants (\texttt
 
 %% =====================================================================
 \question{2}{Central binomial series}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{Show $\binom{2r}r=\frac{1\times3\times\dots\times(2r-1)}{r!}2^r$ for $r\ge1$. (i) Give the first four terms of the binomial
 series for $(1-p)^{-1/2}$ and, by a suitable choice of $p$, show $\sum_{r\ge0}\binom{2r}r8^{-r}=\sqrt2$. (ii) Show
 $\sum_{r\ge0}(2r+1)\binom{2r}r5^{-r}=(\sqrt5)^3$.}
@@ -170,7 +175,7 @@ then $p=\frac45$. Equally good (M1 for spotting $(1-p)^{-3/2}$).
 
 %% =====================================================================
 \question{3}{A tanh-like rational function}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{For positive integer $m$, show $(1+x)^m+(1-x)^m\ne0$ for real $x$. With
 $\f(x)=\frac{(1+x)^m-(1-x)^m}{(1+x)^m+(1-x)^m}$, find and simplify $\f'(x)$. For $m=5$, sketch $y=\f(x)$ and $y=1/\f(x)$.}
 
@@ -229,7 +234,7 @@ asymptote and its side, and that $\f=\pm1$ only at $\pm1$ (\texttt{verify\_2003\
 
 %% =====================================================================
 \question{4}{Repeated tangents to a cubic curve}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{For the curve $x=t^2$, $y=t(1+t^2)$, show the tangent at the point with parameter $t\ne0$ meets the curve again at the point
 with parameter $T=\frac{1-t^2}{2t}$ (with $T\ne t$ provided $3t^2\ne1$). Points $P_0,P_1,\dots$ are defined by: the tangent at $P_i$ meets
 the curve again at $P_{i+1}$. Show that $t_0=\tan\frac{7\pi}{18}$ gives $P_3=P_0$ but $P_1\ne P_0$, and find a second $t_0>0$ with this
@@ -278,7 +283,7 @@ $0.02<t_0<12$ that finds exactly $\phi=10^\circ,50^\circ,70^\circ$ and the fixed
 
 %% =====================================================================
 \question{5}{Conditions for positive roots}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{Find the turning point of $y=x^2-2bx+c$; sketch it when $x^2-2bx+c=0$ has two distinct real roots and find conditions for
 two distinct real roots and for two distinct positive roots. Find the turning points of $y=x^3-3b^2x+c$ ($b>0$) and hence conditions
 for three distinct real roots; find conditions on $a,b,c$ for $(x-a)^3-3b^2(x-a)+c=0$ to have three distinct positive roots. Show
@@ -327,7 +332,7 @@ cases; the shift of the example exactly and its roots numerically (\texttt{verif
 
 %% =====================================================================
 \question{6}{Zeros of a cosine sum}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{Show $2\sin\frac12\theta\cos r\theta=\sin(r+\frac12)\theta-\sin(r-\frac12)\theta$. Hence or otherwise find all solutions of
 $\cos a\theta+\cos(a+1)\theta+\dots+\cos(b-1)\theta=0$, where $a,b$ are positive integers with $a<b-1$.}
 
@@ -371,7 +376,7 @@ and every sign change of the sum in $(0,2\pi)$ is at a predicted value (\texttt{
 
 %% =====================================================================
 \question{7}{The Simson line}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{$A=(a,0)$, $B=(0,b)$ with $a,b>0$; $P=(s,t)$ is not $A$ or $B$; $X$, $Y$ are the feet of the perpendiculars from $P$ to the
 axes and $N$ the foot of the perpendicular to $AB$. Show $N=\bigl(\frac{ab^2-a(bt-as)}{a^2+b^2},\frac{a^2b+b(bt-as)}{a^2+b^2}\bigr)$, show that
 if $\frac{t-b}s\cdot\frac t{s-a}=-1$ then $N$ lies on $XY$, and interpret geometrically.}
@@ -419,7 +424,7 @@ equation; 200 random points on the circumcircle (\texttt{verify\_2003\_S3.py}, Q
 
 %% =====================================================================
 \question{8}{Homogeneous equations by implicit curves}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which also notes that the other ordering gives $n=\frac12$ and the same family $(y-2x)(y-5x)^2=\text{const}$.}
 \qsummary{Show that the gradient at $(x,y)$ on $(y+2x)^3(y-4x)=c$ is $\frac{16x-y}{2y-5x}$. By considering the derivative of
 $(y+ax)^n(y+bx)$, or otherwise, find the general solution of $\frac{\dd y}{\dd x}=\frac{10x-4y}{3x-y}$.}
 
@@ -461,7 +466,7 @@ equation keeping $(y-5x)^2(y-2x)$ constant to $10^{-6}$ (\texttt{verify\_2003\_S
 
 %% =====================================================================
 \question{9}{Elastic string on a vertical hoop}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{A particle $P$ of mass $m$ moves on a smooth vertical circular wire, radius $a$, centre $O$, lowest point $L$, highest point
 $H$; it is joined to $H$ by an elastic string of natural length $a$ and modulus $\alpha mg$ ($\alpha>1$). With $\angle LOP=\theta$: show that
 if $\alpha>2$ there is an equilibrium with $0<\theta<\pi$. For $\alpha=2+\sqrt2$ and $\theta=\frac\pi2+\phi$, show
@@ -509,7 +514,7 @@ the full equation from $\phi=0.01$ matching SHM with this $\omega$ (\texttt{veri
 
 %% =====================================================================
 \question{10}{The equation $\ddot x=kx\dot x$}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{A particle on the $x$-axis has acceleration $kx\dot x$ ($k>0$); at $t=0$, $x=d>0$ and $\dot x=U$. (i) If $U=kd^2$, find $x(t)$ and
 show $x\to\infty$ as $t\to\frac\pi{2dk}$. (ii) If $U<0$, find $x(t)$ and show it tends to a limit as $t\to\infty$, to be stated in terms of
 $d$ and $U$.}
@@ -553,7 +558,7 @@ $U=-0.9$, also by numerical integration (\texttt{verify\_2003\_S3.py}, Q10).}
 
 %% =====================================================================
 \question{11}{Hitting an accelerating target}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{$B$ is a distance $d$ due south of $A$ on a horizontal plane. At $t=0$, $P$ starts from rest at $B$ and moves with constant
 acceleration $a$ on a fixed bearing $\beta$; $Q$ is projected from $A$ at the same time with constant speed $v$ in a straight line. Show
 that if the direction of $Q$ can be chosen so that $Q$ hits $P$, then $v^2\ge ad(1-\cos\beta)$; and that if $v^2>ad(1-\cos\beta)$ the direction
@@ -596,7 +601,7 @@ $v^2>ad(1-\cos\beta)$ the first hit has $s<d$ (\texttt{verify\_2003\_S3.py}, Q11
 
 %% =====================================================================
 \question{12}{Waiting for a quiet half-hour}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which quotes the wait as $10(\ee^3-4)\approx160$ minutes (160.9 to one decimal place).}
 \qsummary{Interruptions occur at random, on average every ten minutes, the number in any period being Poisson. Given one has just
 occurred, find the probability that less than $t$ minutes pass before the next, and the p.d.f.\ of that time $T$. Show that the expected
 number of interruptions before the first uninterrupted half-hour is $\ee^3-1$. Find the expected length of the gaps between interruptions
@@ -639,7 +644,7 @@ wait $161$ min) (\texttt{verify\_2003\_S3.py}, Q12).}
 
 %% =====================================================================
 \question{13}{A rabbit in a burrow}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{A burrow has chambers $A,B,C,D$ at the corners of a square, joined $A$--$B$--$C$--$D$--$A$, each with a tunnel to the surface.
 From any chamber a rabbit goes to each neighbouring chamber or out of its tunnel, with probability $\frac13$ each. $p_X$ is the probability
 of leaving through $A$'s tunnel, given the rabbit is in $X$. (i) Explain why $p_A=\frac13+\frac13p_B+\frac13p_D$. (ii) Find $p_A$. (iii) Find
@@ -682,7 +687,7 @@ solution; candidates need not say so.
 
 %% =====================================================================
 \question{14}{Relabelled dice}
-\provenance{self}{Written for this project.}
+\provenance{self}{Written for this project; every answer agrees with the 2003 \emph{Hints and Answers} (M.~Davies), which adds nothing that changes the scheme.}
 \qsummary{Write down the p.g.f.\ of a standard fair die and show that the p.g.f.\ of the sum of two is
 $\frac1{36}t^2(1+t)^2(1-t+t^2)^2(1+t+t^2)^2$. Write down, factorised, the p.g.f.s of fair dice labelled $1,2,2,3,3,4$ and $1,3,4,5,6,8$, and
 show their sum has the same distribution. Find all ways of labelling two fair four-faced dice with positive integers so that the sum has
