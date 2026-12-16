@@ -7,12 +7,16 @@
 
 Each 2005 paper has **14 questions** (8 pure, 3 mechanics, 3 probability and statistics).
 
-Grade boundaries (out of 120; from the 2005 booklet, p. 56):
+## Grade boundaries
 
-| Paper | S | 1 | 2 | 3 |
-|---|---|---|---|---|
-| II (9470) | 89 | 64 | 49 | 31 |
-| III (9475) | 80 | 59 | 47 | 35 |
+Minimum raw mark for each grade (out of 120: the six best answers count). Shown in each PDF too (box on the first page).
+
+| Paper | S | 1 | 2 | 3 | Cumulative % at S / 1 / 2 / 3 | Source |
+|---|---|---|---|---|---|---|
+| II (9470) | 89 | 64 | 49 | 31 | 15.0 / 45.0 / 65.5 / 86.9 | primary: OCR 2005 Hints and Answers booklet, p. 56 |
+| III (9475) | 80 | 59 | 47 | 35 | 14.7 / 40.5 / 61.9 / 81.6 | primary: OCR 2005 Hints and Answers booklet, p. 56 |
+
+See [GRADE-BOUNDARIES.md](../GRADE-BOUNDARIES.md) for caveats and `data/grade-boundaries.csv` for the data.
 
 ## Sources searched
 
