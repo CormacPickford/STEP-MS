@@ -5,6 +5,10 @@
 | STEP II | [PDF](https://step.maths.org/sites/default/files/stepdbquestions/88/88-S2.pdf) · [LaTeX](https://step.maths.org/sites/default/files/stepdbquestions/88/88-S2.tex) · [mirror PDF](https://maths.org/step/sites/maths.org.step/files/stepdbquestions/88/88-S2.pdf) | [1988-S2-MS.pdf](1988-S2-MS.pdf) ([source](1988-S2-MS.tex)) | [verify_1988_S2.py](verify/verify_1988_S2.py): 74 checks, all pass |
 | STEP III | [PDF](https://step.maths.org/sites/default/files/stepdbquestions/88/88-S3.pdf) · [LaTeX](https://step.maths.org/sites/default/files/stepdbquestions/88/88-S3.tex) · [mirror PDF](https://maths.org/step/sites/maths.org.step/files/stepdbquestions/88/88-S3.pdf) | [1988-S3-MS.pdf](1988-S3-MS.pdf) ([source](1988-S3-MS.tex)) | [verify_1988_S3.py](verify/verify_1988_S3.py): 54 checks, all pass |
 
+## Grade boundaries
+
+**Not published.** No grade boundaries for STEP II or III of this year were found in any official or secondary source searched (Cambridge Assessment / OCR documents, examiners' reports, the Hints and Answers booklets, Mathsaurus). None are invented here. See [GRADE-BOUNDARIES.md](../GRADE-BOUNDARIES.md); the CSV row says "not found".
+
 ## Sources searched
 
 - **Official mark schemes:** none published for 1988. A web search found no Freedom of Information release of

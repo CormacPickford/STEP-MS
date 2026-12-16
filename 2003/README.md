@@ -7,6 +7,17 @@
 
 Each 2003 paper has **14 questions** (8 pure, 3 mechanics, 3 probability and statistics).
 
+## Grade boundaries
+
+Minimum raw mark for each grade (out of 120: the six best answers count). Shown in each PDF too (box on the first page).
+
+| Paper | S | 1 | 2 | 3 | Cumulative % at S / 1 / 2 / 3 | Source |
+|---|---|---|---|---|---|---|
+| II (9470) | 95 | 70 | 55 | 37 | not found | **unverified**: secondary source only (Mathsaurus) |
+| III (9475) | 77 | 56 | 43 | 33 | not found | **unverified**: secondary source only (Mathsaurus) |
+
+No official document with these figures could be reached for this year, so they come from one secondary table and are not independently checked. See [GRADE-BOUNDARIES.md](../GRADE-BOUNDARIES.md) for the sources and caveats and `data/grade-boundaries.csv` for the data.
+
 ## Sources searched
 
 - **Official mark schemes:** none published for 2003, and no Freedom of Information release of them was found. The STEP

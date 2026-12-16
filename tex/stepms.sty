@@ -2,7 +2,7 @@
 %% Every year/paper file does \usepackage{../tex/stepms} and uses only the
 %% commands documented in CONVENTIONS.md, so all papers look the same.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{stepms}[2026/12/11 STEP mark scheme style v1.0]
+\ProvidesPackage{stepms}[2026/12/16 STEP mark scheme style v1.1]
 
 \RequirePackage[a4paper,margin=2cm,headheight=14pt]{geometry}
 \RequirePackage[T1]{fontenc}
@@ -130,6 +130,33 @@
 \newenvironment{examnotes}{%
   \par\smallskip\textbf{Notes for markers}\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]\small}
   {\end{itemize}}
+
+%% ---------------------------------------------------------------- grade boundaries box
+%% \gradeboundaries{max}{S}{1}{2}{3}{cumulative}{source}
+%%   max, S, 1, 2, 3 : raw-mark boundaries (leave all five empty when none was published)
+%%   cumulative      : "a&b&c&d" = cumulative % at S, 1, 2, 3 (or empty)
+%%   source          : one short sentence on where the figures come from, or why there are none
+%% Prints a box titled "Grade boundaries"; an empty S prints "Not published" instead of a table.
+%% The data for every year are in data/grade-boundaries.csv (see GRADE-BOUNDARIES.md).
+\newcommand{\gradeboundaries}[7]{%
+  \begin{tcolorbox}[colback=black!3,colframe=black!35,boxrule=0.5pt,arc=2pt,
+      left=4pt,right=4pt,top=2pt,bottom=2pt]
+  \small\textbf{Grade boundaries, STEP \steppaper\ \stepyear.}\ %
+  \ifx\relax#2\relax
+    \textbf{Not published.} #7\par
+  \else
+    Minimum raw mark needed for each grade (the six best answers count, so the maximum is #1):\par\smallskip
+    \begin{tabular}{@{}l@{\qquad}c@{\qquad}c@{\qquad}c@{\qquad}c@{}}
+    \toprule
+    \textbf{Grade} & \textbf{S} & \textbf{1} & \textbf{2} & \textbf{3}\\
+    \midrule
+    Raw mark (out of #1) & #2 & #3 & #4 & #5\\
+    \ifx\relax#6\relax\else Cumulative \% at this grade or higher & #6\\\fi
+    \bottomrule
+    \end{tabular}\par\smallskip
+    {\footnotesize #7}\par
+  \fi
+  \end{tcolorbox}}
 
 %% ---------------------------------------------------------------- legend for front matter
 \newcommand{\marklegend}{%

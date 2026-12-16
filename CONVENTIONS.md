@@ -13,6 +13,7 @@ and update this file (and the shared style) when you do.
 
 ```
 tex/stepms.sty                 shared LaTeX style: every mark scheme uses it
+data/grade-boundaries.csv        grade boundaries for every year and paper, 1987-2025 (sources and caveats in GRADE-BOUNDARIES.md)
 scripts/fetch_papers.py        downloads the official question papers into papers/ (git-ignored);
                                --combine also joins each paper to its mark scheme in one local PDF
 YYYY/
@@ -70,8 +71,17 @@ M), **B** independent, **E** explanation/proof step, with AG (answer given), ft,
 Allocate marks in the style of recent official STEP schemes: method marks for the key ideas, A marks for the
 results they lead to, E marks wherever the question says "show", "prove", "explain" or "justify".
 
-Every PDF starts with: links to the official paper, a provenance statement, the mark-type legend, a
+Every PDF starts with: links to the official paper, a provenance statement, a grade-boundaries box, the mark-type legend, a
 summary table of key answers, any transcription errata, and a contents list.
+
+### Grade boundaries
+
+Every scheme has a box from `\gradeboundaries{max}{S}{1}{2}{3}{cum}{source}` (in `tex/stepms.sty`) straight after the
+provenance box. Take the figures from `data/grade-boundaries.csv`, which already has a row for every year and paper. Use only
+figures from a document you can cite, and say in the source argument whether it is official or a secondary table. If the
+CSV row says nothing was found, leave the five numbers empty: the box then prints "Not published". Never estimate or
+interpolate a boundary. If you find a better source for a year, update the CSV, `GRADE-BOUNDARIES.md`, the year's README
+and the box together. The year's README has a "Grade boundaries" section too.
 
 ## Accuracy
 

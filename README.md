@@ -21,6 +21,10 @@ python3 scripts/fetch_papers.py 1987 --combine   # also paper + mark scheme in o
 questions first, then our mark scheme, with a bookmark at the start of each part. These files stay on
 your machine because `papers/` is git-ignored.
 
+Grade boundaries (S, 1, 2, 3, where published) for every STEP II and III paper from 1987 to 2025 are in
+[`data/grade-boundaries.csv`](data/grade-boundaries.csv); [GRADE-BOUNDARIES.md](GRADE-BOUNDARIES.md) lists the sources, gaps
+and caveats. Each PDF shows its own year's boundaries in a box on the first page.
+
 ## Status
 
 | Year | STEP II | STEP III | Provenance | Checks |
