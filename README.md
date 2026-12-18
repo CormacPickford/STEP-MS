@@ -44,6 +44,7 @@ and caveats. Each PDF shows its own year's boundaries in a box on the first page
 | 2003 | [PDF](2003/2003-S2-MS.pdf) | [PDF](2003/2003-S3-MS.pdf) | self-generated (no official scheme exists; no 2003 question in Siklos) | 163 checks, all pass |
 | 2004 | [PDF](2004/2004-S2-MS.pdf) | [PDF](2004/2004-S3-MS.pdf) | 16 adapted from the 2004 Hints and Answers (read by OCR; no marks in it), 12 self-generated; all answers agree with it except the direction in III Q9 | 177 checks, all pass |
 | 2005 | [PDF](2005/2005-S2-MS.pdf) | [PDF](2005/2005-S3-MS.pdf) | STEP II **official** (the 2005 Paper 2 mark scheme, with the examiners' amendments); STEP III adapted from the 2005 Hints and Answers (no official Paper III scheme found); every answer agrees with the Hints and Answers | 150 checks, all pass |
+| 2007 | [PDF](2007/2007-S2-MS.pdf) | [PDF](2007/2007-S3-MS.pdf) | STEP II **official** (the 2007 Paper II marking scheme, pure and applied parts); STEP III adapted from the official 2007 STEP Solutions booklet (no official Paper III scheme found); every answer agrees with the booklet | 152 checks, all pass |
 
 See each year's README ([1987](1987/README.md), [1988](1988/README.md), [1989](1989/README.md), [1990](1990/README.md), [1991](1991/README.md), [2000](2000/README.md), [2001](2001/README.md), [2002](2002/README.md), [2003](2003/README.md), [2004](2004/README.md)) for its per-question index, sources searched and errata.
 
@@ -51,7 +52,7 @@ Official *Hints and Answers* booklets (final answers and hints, no mark allocati
 and 2000 to 2003 (II, III); scans are in the STEP Support Programme's public
 ["Mark schemes etc" folder](https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt). Nothing official was
 found for 1987 to 1997.
-See each year's README ([1987](1987/README.md), [1988](1988/README.md), [1989](1989/README.md), [1990](1990/README.md), [1991](1991/README.md), [2000](2000/README.md), [2001](2001/README.md), [2002](2002/README.md), [2003](2003/README.md), [2004](2004/README.md), [2005](2005/README.md)) for its per-question index and errata.
+See each year's README ([1987](1987/README.md), [1988](1988/README.md), [1989](1989/README.md), [1990](1990/README.md), [1991](1991/README.md), [2000](2000/README.md), [2001](2001/README.md), [2002](2002/README.md), [2003](2003/README.md), [2004](2004/README.md), [2005](2005/README.md), [2007](2007/README.md)) for its per-question index and errata.
 
 ## Building and checking
 
