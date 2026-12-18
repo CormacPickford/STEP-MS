@@ -38,20 +38,16 @@ and caveats. Each PDF shows its own year's boundaries in a box on the first page
 | 2001 | [PDF](2001/2001-S2-MS.pdf) | [PDF](2001/2001-S3-MS.pdf) | no official scheme; checked against the official 2001 Hints and Answers: II Q10 adapted from it, the rest self-generated; all answers agree; II Q5, Q12 also agree with Siklos P50, P69 | 161 checks, all pass |
 | 2002 | [PDF](2002/2002-S2-MS.pdf) | [PDF](2002/2002-S3-MS.pdf) | no official scheme; checked against the official 2002 Hints and Answers: II Q8 adapted from it (sketch marks), the rest self-generated; all answers agree; II Q3 and Q11 also agree with Siklos P28, P59 | 172 checks, all pass |
 | 2003 | [PDF](2003/2003-S2-MS.pdf) | [PDF](2003/2003-S3-MS.pdf) | no official scheme; checked against the official 2003 Hints and Answers: II Q1 and Q14 adapted from it, the rest self-generated; all answers agree; no 2003 question in Siklos | 193 checks, all pass |
-| 2000 | [PDF](2000/2000-S2-MS.pdf) | [PDF](2000/2000-S3-MS.pdf) | self-generated (no official scheme exists; II Q1, Q6, Q7, Q12, Q13 and III Q6 agree with Siklos) | 178 checks, all pass |
-| 2001 | [PDF](2001/2001-S2-MS.pdf) | [PDF](2001/2001-S3-MS.pdf) | self-generated (no official scheme exists; II Q5, Q12 agree with Siklos P50, P69) | 149 checks, all pass |
-| 2002 | [PDF](2002/2002-S2-MS.pdf) | [PDF](2002/2002-S3-MS.pdf) | self-generated (no official scheme exists; II Q3 and Q11 agree with Siklos P28, P59) | 154 checks, all pass |
-| 2003 | [PDF](2003/2003-S2-MS.pdf) | [PDF](2003/2003-S3-MS.pdf) | self-generated (no official scheme exists; no 2003 question in Siklos) | 163 checks, all pass |
 | 2004 | [PDF](2004/2004-S2-MS.pdf) | [PDF](2004/2004-S3-MS.pdf) | 16 adapted from the 2004 Hints and Answers (read by OCR; no marks in it), 12 self-generated; all answers agree with it except the direction in III Q9 | 177 checks, all pass |
 | 2005 | [PDF](2005/2005-S2-MS.pdf) | [PDF](2005/2005-S3-MS.pdf) | STEP II **official** (the 2005 Paper 2 mark scheme, with the examiners' amendments); STEP III adapted from the 2005 Hints and Answers (no official Paper III scheme found); every answer agrees with the Hints and Answers | 150 checks, all pass |
+| 2008 | [PDF](2008/2008-S2-MS.pdf) | [PDF](2008/2008-S3-MS.pdf) | STEP II **official** (the 2008 Paper II mark scheme; one sign slip corrected); STEP III adapted from the official STEP Solutions 2008 booklet (no official Paper III scheme found); every answer agrees with the booklet | 137 checks, all pass |
 
-See each year's README ([1987](1987/README.md), [1988](1988/README.md), [1989](1989/README.md), [1990](1990/README.md), [1991](1991/README.md), [2000](2000/README.md), [2001](2001/README.md), [2002](2002/README.md), [2003](2003/README.md), [2004](2004/README.md)) for its per-question index, sources searched and errata.
+See each year's README ([1987](1987/README.md), [1988](1988/README.md), [1989](1989/README.md), [1990](1990/README.md), [1991](1991/README.md), [2000](2000/README.md), [2001](2001/README.md), [2002](2002/README.md), [2003](2003/README.md), [2004](2004/README.md), [2005](2005/README.md), [2008](2008/README.md)) for its per-question index, sources searched and errata.
 
 Official *Hints and Answers* booklets (final answers and hints, no mark allocations) exist for 1998 (II, III), 1999 (II only)
 and 2000 to 2003 (II, III); scans are in the STEP Support Programme's public
 ["Mark schemes etc" folder](https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt). Nothing official was
 found for 1987 to 1997.
-See each year's README ([1987](1987/README.md), [1988](1988/README.md), [1989](1989/README.md), [1990](1990/README.md), [1991](1991/README.md), [2000](2000/README.md), [2001](2001/README.md), [2002](2002/README.md), [2003](2003/README.md), [2004](2004/README.md), [2005](2005/README.md)) for its per-question index and errata.
 
 ## Building and checking
 
