@@ -44,7 +44,7 @@ Each PDF shows the figures for its own year (box on the first page, built by the
 | 2004 | 82 / 60 / 49 / 36 | 75 / 56 / 43 / 33 | secondary only |
 | 2005 | 89 / 64 / 49 / 31 | 80 / 59 / 47 / 35 | official (Cambridge Assessment / OCR) |
 | 2006 | 85 / 60 / 49 / 31 | 80 / 60 / 49 / 31 | official (Cambridge Assessment / OCR) |
-| 2007 | 95 / 67 / 56 / 35 | 86 / 64 / 52 / 35 | secondary only |
+| 2007 | 95 / 67 / 56 / 35 | 86 / 64 / 52 / 35 | official (Cambridge Assessment / OCR) |
 | 2008 | 94 / 69 / 58 / 35 | 82 / 63 / 52 / 34 | official (Cambridge Assessment / OCR) |
 | 2009 | 98 / 71 / 61 / 39 | 95 / 67 / 55 / 38 | official (Cambridge Assessment / OCR) |
 | 2010 | 105 / 79 / 64 / 40 | 78 / 56 / 46 / 29 | official (Cambridge Assessment / OCR) |
@@ -78,12 +78,13 @@ Each PDF shows the figures for its own year (box on the first page, built by the
    (`https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/YYYY%20Examiners'%20Report.pdf`;
    the same reports are in the STEP Support Programme's Drive folder). 2008 to 2011, 2015 and 2016 were also seen in the
    Drive copies. Identical to the Mathsaurus table in every case.
-3. **Official, 2005 and 2006:** the "Report on the Components" ("Unit Threshold Marks") at the end of OCR's *Hints and
-   Answers* booklet for 2005 (booklet p. 56) and 2006 (p. 15 of the report). 2005 was read from the page image, 2006 from the
-   text layer.
+3. **Official, 2005 to 2007:** the "Report on the Components" ("Unit Threshold Marks") at the end of OCR's *Hints and
+   Answers* booklet for 2005 (booklet p. 56) and 2006 (p. 15 of the report), and of OCR's *STEP Solutions, June 2007*
+   booklet (p. 53; `.../Solutions-and-Reports/2007%20Solutions.pdf` on Physics & Maths Tutor, and "2007 STEP Solutions.pdf"
+   in the Drive folder). 2005 and 2007 were read from the page images, 2006 from the text layer.
 4. **Secondary: Mathsaurus**, <https://mathsaurus.com/step-grade-boundaries/> (table of STEP I, II and III boundaries
    2000 to 2025, says it is compiled from the papers, mark schemes and reports; it does not say which document each figure
-   came from). Used **only** where no official document was found: 2000 to 2004, 2007, 2017, 2018. Everywhere an official
+   came from). Used **only** where no official document was found: 2000 to 2004, 2017, 2018. Everywhere an official
    document was found, it agrees with Mathsaurus except 2006 III (see below), which is evidence that the table is
    usually accurate, but these years are **unverified**. Another site (`maths.arijasad.com`) copies the Mathsaurus table
    and says so; it is not an independent source.
@@ -93,7 +94,7 @@ Each PDF shows the figures for its own year (box on the first page, built by the
    because no 1997 mark scheme exists yet.
 
 Checked and found to hold **no** boundaries: the official Hints and Answers for 1998 to 2003 and 2004 (read by OCR for
-2004), the 2007 Examiners' Report, the 2017 Examiners' Report (it gives only the grade 1 mark, 80, and the
+2004), the stand-alone 2007 Examiners' Report (the 2007 figures are in the Solutions booklet instead), the 2017 Examiners' Report (it gives only the grade 1 mark, 80, and the
 Paper II entry, 1330), the 2018 STEP 2 and STEP 3 reports and mark schemes, the Cambridge Maths Faculty STEP page, and
 Cambridge University Reporter Table 5 of 2000-01 (acceptances by STEP grade, no marks).
 
@@ -102,7 +103,7 @@ Cambridge University Reporter Table 5 of 2000-01 (acceptances by STEP grade, no 
 - **1987 to 1996, 1998, 1999: nothing found.** The earlier, scanned Hints and Answers (1998 to 2003) contain no grade
   tables, and no Cambridge document with 1980s or 1990s boundaries turned up (the OCR/Cambridge pages start at 2019).
   A Freedom of Information request on the same subject (2023 to 2024) gave only the method, not figures.
-- **2000 to 2004, 2007, 2017, 2018: secondary source only.** Shown as unverified in the CSV and in each PDF.
+- **2000 to 2004, 2017, 2018: secondary source only.** Shown as unverified in the CSV and in each PDF.
   Their maximum mark (120) is not stated by that source; it follows from the format (six best answers at 20 marks).
   The only independent check is 2017 Paper II grade 1 = 80, confirmed in the 2017 Examiners' Report.
 - **2002 Paper II grade 2 = 40** is odd (25 marks below grade 1; every other year it is 7 to 17 below). It is the only

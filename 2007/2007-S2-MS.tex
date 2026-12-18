@@ -1,0 +1,726 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2007}{II}{https://step.maths.org/sites/default/files/stepdbquestions/07/07-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/07/07-S2.tex}
+\newcommand{\MS}{Cambridge, \emph{STEP II 2007 Marking Scheme}}
+\newcommand{\HA}{OCR, \emph{STEP Mathematics (9465, 9470, 9475) STEP Solutions}, June 2007}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2007}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/07/07-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{}, which comes as two typed documents:
+Section~A (Q1--8, 12 pages) and Sections B and C (Q9--14, 12 pages). It is not on the Cambridge website; copies are in the STEP Support
+Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, files ``2007 SII MS pure.pdf'' and ``2007 SII MS
+applied.pdf''). Every page was read from the page images. Every mark, its type and every marker note below comes from that scheme;
+where the scheme offers an alternative method, its marks are given in the notes. The scheme's working is fairly full; gaps are filled
+in here. Everything was checked against the \emph{Hints and Answers} for Paper~II and the examiners' \emph{Report} in Cambridge
+(OCR)'s 56-page scanned booklet \HA{} (Paper~II hints on pp.~22--27, report on pp.~45--49; same Drive folder, file ``2007 STEP
+Solutions.pdf'', and
+\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2007\%20Solutions.pdf}). Every final answer
+agrees with both. Where the official scheme has a slip, the correction is noted. Notes marked ``project note'' are this project's
+additions, not Cambridge's. None of the fourteen questions is solved in S.~Siklos, \emph{Advanced Problems in Mathematics}. Every final
+answer and key intermediate result was also checked by computer algebra, exact arithmetic, simulation or numerical integration
+(\texttt{2007/verify/verify\_2007\_S2.py}, 81 checks, all pass).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{95}{67}{56}{35}{12.89&38.10&53.50&83.19}{Source: OCR 2007 STEP Solutions booklet, ``Unit Threshold Marks'' (booklet p.~53), official. Full reference and URL: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and notes on the questions}
+The questions were read from the database's \LaTeX{} source (\texttt{07-S2.tex}), downloaded directly. The paper has fourteen questions
+(eight pure, three mechanics, three probability). The official scheme and the Hints and Answers confirm the reading of every question.
+Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q2.} The region $R$ is ambiguous: there are two regions bounded by the curve, $x=p$ and $y=n$. The examiners apologised in
+their report; candidates were not penalised for taking the left-hand region (area $\frac{11}{32}(q-p)^4$, verified), and the scheme gives
+marks for it.
+\item \textbf{Q5(iii).} \emph{Project note.} Neither the question nor the official answers are fully right. Since $\sqrt{1-t^2}=|\cos\theta|$,
+the formula $\g^n(t)=\sin(\arcsin t+\frac16n\pi)$ holds only while $\arcsin t+\frac16n\pi\le\frac23\pi$; after that, $\g^n=\g^{n-2}$ (for
+example $\g^5(0)=1$, not $\sin\frac{5\pi}6=\frac12$). The official alternative ``$\g^2(t)=t$'' holds only for $\frac{\sqrt3}2\le t\le1$. The
+examiners knew about this (scheme and report: ``$\g$ is even weirder than that'') and gave full marks for either approach carried out
+correctly, with no credit for noticing the problem. The full answer is given with Q5 and verified.
+\item \textbf{Q10.} The force $P$ can act either way; the official scheme gives 4 of the 20 marks for the second case. The report says the
+modulus in the given answer was ``mostly fiddled''.
+\item \textbf{Slips in the official scheme}, corrected here: Q11(iii) writes the speed at $P$ as $5\sqrt5\sqrt{1^2+3^2}$ (it means
+$5\sqrt5\sqrt{1+3}=10\sqrt5$, which is the value used). In Q4 the scheme heads the coefficient comparison ``for noting this is of the
+form'' without a mark letter; the two A marks shown are those printed.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Binomial approximations to surds & $1+\frac k{200}-\frac{k^2}{80\,000}+\frac{k^3}{16\,000\,000}$; $\sqrt3\approx1.73205$ ($k=8$); $\sqrt6\approx2.44949$ ($k=-4$); $k=29$ gives $\frac{3029}{2100}$.\\
+2 & A cubic and its symmetry & $b=3(p+q)$, $c=6pq$; rotational symmetry of order 2 about the point of inflection; area $\frac12(q-p)^4$.\\
+3 & Integrals by $t=\tan\frac12x$ & $I=\frac\pi4$; $\int_0^1\frac{1-t^2}{1+14t^2+t^4}\,\dd t=\frac{\pi}{6\sqrt3}$.\\
+4 & A factorised trigonometric equation & $m=-\frac{\gamma+\alpha}\beta$, $n=\frac{\alpha-\gamma}\beta$; (i) $\frac{2\pi}3,\frac{5\pi}3$; (ii) all $x$; (iii) $\frac\pi4,\frac{3\pi}4,\frac{5\pi}4,\frac{7\pi}4,\frac\pi3,\frac{4\pi}3$.\\
+5 & Iterated functions & $\f^2(x)=\frac{x-\sqrt3}{1+\sqrt3x}$, $\f^3(x)=x$, $\f^{2007}(x)=x$; $\g^n(t)=\sin(\arcsin t+\frac{n\pi}6)$ (see note).\\
+6 & $\int\sqrt{3+x^2}$ and a quadratic ODE & $\frac12x\sqrt{3+x^2}+\frac32\ln(x+\sqrt{3+x^2})$; $y=\pm\bigl(\frac16x\sqrt{3+x^2}+\frac12\ln(x+\sqrt{3+x^2})\bigr)-\frac16x^2+C$.\\
+7 & Jensen's inequality & $\sin A+\sin B+\sin C\le\frac{3\sqrt3}2$; AM--GM; minimum of $x^5+y^5+z^5-5xyz$ is $-2$.\\
+8 & Ceva's theorem by vectors & $BD:DC=\gamma:\beta$; $\frac{AF}{FB}\cdot\frac{BD}{DC}\cdot\frac{CE}{EA}=1$.\\
+9 & A particle hits a cone & (i) $w=\frac{mu(1+e)\cos\alpha}{M+m\cos^2\alpha}$; (ii) $u\to u\sin\alpha$; greatest at $\cos\alpha=\sqrt{\frac M{2M+m}}$.\\
+10 & Cylinder and hemisphere on a rough plane & centre of mass $\frac94r$ from the base; $\mu\ge\bigl|\frac98-\frac12\cot\alpha\bigr|$.\\
+11 & Projectile and marksman & $\vect r=(50-5\sqrt5t)\vect i+5\sqrt{15}t\,\vect j+(5\sqrt5t-5t^2)\vect k$; $P=(\frac{75}2,\frac{25\sqrt3}2,\frac{25}4)$, bearing $060^\circ$; miss by about 3\,m.\\
+12 & Throwing two dice until both show 6 & $\E=\frac{2q+1}{p(1+q)}=\frac{3-2p}{p(2-p)}$; $p\approx\frac{m+1-\sqrt{m^2-m+1}}m$.\\
+13 & The birthday problem & $k=23$; host: $253$ guests.\\
+14 & A piecewise density & $k=\ee^{1/3}$, $a=\frac23$, $b=\frac16\ee^{-1/3}$; median $3\ee^{1/3}-\frac32\approx2.687$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Binomial approximations to surds}
+\provenance{official}{\MS, Q1 (Section A p.~1): mark allocation and marker guidance. Answers checked against \HA, Paper II Q1 (p.~22).}
+\qsummary{(i) Expand $(1+\frac k{100})^{1/2}$ up to $k^3$. (a) Use $k=8$ to approximate $\sqrt3$ to 5 d.p. (b) Choose an integer $k$ to
+approximate $\sqrt6$ to 5 d.p. (ii) From two terms of $(1+\frac k{1000})^{1/3}$, show that $\frac{3029}{2100}$ approximates $\sqrt[3]3$.
+Accuracy of the approximations need not be justified.}
+
+\begin{marktable}
+\mpart{(i) The expansion}
+$\bigl(1+\frac k{100}\bigr)^{1/2}=1+\frac12\cdot\frac k{100}+\frac{\frac12(-\frac12)}{2!}\cdot\frac{k^2}{10^4}+\frac{\frac12(-\frac12)(-\frac32)}{3!}\cdot\frac{k^3}{10^6}+\cdots$
+& \mk{M}{1} & Clear attempt at the binomial expansion. \\
+$=1+\dfrac k{200}-\dfrac{k^2}{80\,000}+\dfrac{k^3}{16\,000\,000}+\cdots$
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & One for each coefficient. Fine if left factorised or in standard form, or with $\frac3{48}$ not cancelled.
+If left in the first-line form, give the A1 for the coefficient of $k$ (the others may be earned later). \\
+\mpart{(i)(a) $k=8$}
+LHS: $\sqrt{1.08}=\sqrt{\dfrac{3\times36}{100}}=\dfrac6{10}\sqrt3$.
+& \mk{M}{1}\mk{A}{1} & M1 extracting a multiple of $\sqrt3$; A1 the correct multiple. \\
+RHS: $1+\frac8{200}-\frac{64}{80\,000}+\frac{512}{16\,000\,000}=1+0.04-0.0008+0.000032=1.039\,232$.
+& \mk{M}{1}\mk{A}{1} & M1 substituting $k=8$ on the right; A1 $1.039232$ or equivalent. \\
+$\sqrt3\approx1.039\,232\times\frac{10}6=1.732\,05$ (5 d.p.).
+& \mk{M}{1}\mk{A}{1} & M1 converting to decimals and the arithmetic, including $\times10$ and $\div6$; A1 exactly this. \\
+\mpart{(i)(b) $\sqrt6$}
+Choose $k=-4$: $\sqrt{0.96}=\sqrt{\dfrac{6\times16}{100}}=\dfrac4{10}\sqrt6$.
+& \mk{B}{1}\mk{M}{1} & B1 choosing $k=-4$; M1 showing the LHS is a rational multiple of $\sqrt6$. \\
+$\frac4{10}\sqrt6\approx1-0.02-0.0002-0.000\,004=0.979\,796$, so $\sqrt6\approx0.979\,796\times\frac{10}4=2.449\,49$.
+& \mk{M}{1}\mk{A}{1} & M1 substituting and the arithmetic (including $\times10$, $\div4$); A1 exactly $2.44949$. \\
+\mpart{(ii) The cube root}
+$\bigl(1+\frac k{1000}\bigr)^{1/3}\approx1+\frac13\cdot\frac k{1000}=1+\frac k{3000}$.
+& \mk{M}{1}\mk{A}{1} & M1 clear attempt at the expansion; A1 the coefficient of $k$. \\
+Choose $k=29$: $\sqrt[3]{1.029}=\sqrt[3]{\dfrac{3\times343}{1000}}=\dfrac7{10}\sqrt[3]3$.
+& \mk{B}{1}\mk{M}{1} & B1 choosing $k=29$; M1 showing the LHS is a multiple of $\sqrt[3]3$. \\
+$\frac7{10}\sqrt[3]3\approx1+\frac{29}{3000}=\frac{3029}{3000}$, so $\sqrt[3]3\approx\dfrac{3029}{2100}$.
+& \mk{M}{1}\mk{A}{1} & M1 substituting and the arithmetic (including $\times10$, $\div7$); A1 exactly this (AG). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (b) with $k=50$: $\sqrt{1.5}=\frac12\sqrt6$ (B1 M1), $1+\frac14-\frac1{32}+\frac1{128}=1.2265625$ and doubling (M1) gives
+$\sqrt6\approx2.453125$: A0. Total 3 of 4.
+\item Examiners' report: a value of $k$ with $|k|>100$ scores 0 of the 4 marks in (b), since the series then does not converge.
+\item \emph{Project note.} The integers $|k|<100$ that make $100+k$ six times a square are $-94,-76,-46,-4,50$; $k=-4$ has the smallest
+$|k|$ and so gives the best approximation. $\frac{3029}{2100}=1.442381$ against $\sqrt[3]3=1.442250$.
+\end{examnotes}
+\verified{the expansion; both decimal values and their rounding against the true surds; $k=50$ value; the list of usable $k$; $\frac{3029}{2100}$ exactly.}
+
+%% =====================================================================
+\question{2}{A cubic and its symmetry}
+\provenance{official}{\MS, Q2 (Section A pp.~2--3), including its marks for the ``left-hand'' region. Checked against \HA, Paper II Q2 (pp.~22--23) and the report.}
+\qsummary{$y=2x^3-bx^2+cx$ has a maximum at $(p,m)$ and a minimum at $(q,n)$ with $p>0$, $n>0$; $R$ is the region enclosed by the curve,
+$x=p$ and $y=n$. (i) Find $b$, $c$ in terms of $p$, $q$. (ii) Sketch, marking the point of inflection and $R$; describe the symmetry.
+(iii) Show $m-n=(q-p)^3$. (iv) Show the area of $R$ is $\frac12(q-p)^4$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\frac{\dd y}{\dd x}=6x^2-2bx+c$.
+& \mk{B}{1} & \\
+This has roots $p$, $q$, so $6x^2-2bx+c\equiv6(x-p)(x-q)=6x^2-6(p+q)x+6pq$; hence $b=3(p+q)$, $c=6pq$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 equating to the quadratic with roots $p$ and $q$; A1 each. \\
+\mpart{(ii) Sketch}
+A positive cubic through $O$ with a maximum at $x=p$ and a minimum at $x=q$, both in the first quadrant ($0<p<q$); $R$ lies between
+$x=p$ and $x=q$, above $y=n$ and below the curve; the point of inflection is at $x=\frac12(p+q)$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 a good cubic with two turning points through $O$; B1 region $R$ correctly identified (the question is
+ambiguous: give it also for the region to the left, see notes); B1 point of inflection indicated; B1 ``rotational symmetry (of order 2) about the point
+of inflection''. \\
+\mpart{(iii)}
+$y=2x^3-3(p+q)x^2+6pqx$. $x=p$: $m=2p^3-3(p+q)p^2+6p^2q=(3q-p)p^2$.
+& \mk{M}{1}\mk{A}{1} & M1 substituting $p$ and $q$ into their equation (with $p$s and $q$s in it). \\
+$x=q$: $n=(3p-q)q^2$. So $m-n=q^3-3q^2p+3qp^2-p^3=(q-p)^3$.
+& \mk{A}{1}\mk{A}{1} & A1 $n$; A1 cao (AG). \\
+\mpart{(iv) Area (by integration)}
+Area under the curve from $p$ to $q$: $\displaystyle\int_p^q\bigl(2x^3-3(p+q)x^2+6pqx\bigr)\dd x=\Bigl[\tfrac12x^4-(p+q)x^3+3pqx^2\Bigr]_p^q$
+& \mk{M}{1}\mk{A}{1} & M1 attempt; A1 correct integration (just the ``$y$'' part for now). \\
+$=\frac12(q^4-p^4)-(p+q)(q^3-p^3)+3pq(q^2-p^2)=\frac12(q-p)(q+p)\{4pq-q^2-p^2\}$.
+& \mk{M}{1}\mk{M}{1}\mk{A}{1} & M1 correct substitution of limits; M1 attempt at factorising; A1 correct. \\
+Area of $R$ $=$ area under curve $-\,n(q-p)=\frac12(q-p)\{4pq^2+4p^2q-q^3-q^2p-qp^2-p^3-2q^2(3p-q)\}$
+& \mk{M}{1}\mk{M}{1} & M1 area under curve minus rectangle $n(q-p)$; M1 using their $n$ and attempting to tidy up. \\
+$=\frac12(q-p)^4$.
+& \mk{A}{1} & From completely correct working (AG). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Short method} (8 marks): the cubic is rotationally symmetric about the point of inflection, which is the centre of the rectangle
+$p\le x\le q$, $n\le y\le m$; so $R$ is half the rectangle (M5), area $\frac12(q-p)(m-n)$ (A1); using (iii) (M1), $=\frac12(q-p)^4$ (A1, AG).
+\item \textbf{Left-hand region} (official): $y=n$ meets the curve again where $2x^3-3(p+q)x^2+6pqx-q^2(3p-q)=2(x-q)^2(x-a)=0$, so
+$a=\frac12(3p-q)$ (M1 A1 for this extra work). Then $A=\int_a^p y\,\dd x-n(p-a)$: M1 A1 integration of the $y$ part, M1 limits, M1
+difference of areas, M1 using their $n$ and tidying, A1 $\frac{11}{32}(q-p)^4$. The report: about 25 candidates took this region; none was
+penalised, and those who got near the end scored 7 of 8.
+\item The report: many sketches failed to pass through $O$ or had extra bumps; many omitted the point of inflection or the symmetry.
+\end{examnotes}
+\verified{$b$, $c$; $m$, $n$, $m-n$; the area $\frac12(q-p)^4$ by integration; the point of inflection and the half-turn symmetry; the
+left-hand region's endpoint and area $\frac{11}{32}(q-p)^4$.}
+
+%% =====================================================================
+\question{3}{Integrals by $t=\tan\frac12x$}
+\provenance{official}{\MS, Q3 (Section A pp.~4--5). Checked against \HA, Paper II Q3 (p.~23).}
+\qsummary{Show $\int\frac{\dd x}{a^2+x^2}=\frac1a\arctan\frac xa+C$ by $x=a\tan\theta$. (i) For $I=\int_0^{\pi/2}\frac{\cos x}{1+\sin^2x}\dd x$:
+(a) evaluate $I$; (b) by $t=\tan\frac12x$ show $\int_0^1\frac{1-t^2}{1+6t^2+t^4}\dd t=\frac12I$. (ii) Evaluate $\int_0^1\frac{1-t^2}{1+14t^2+t^4}\dd t$.}
+
+\begin{marktable}
+\mpart{The standard integral}
+$x=a\tan\theta$, $\dd x=a\sec^2\theta\,\dd\theta$: $\displaystyle\int\frac{a\sec^2\theta\,\dd\theta}{a^2(1+\tan^2\theta)}=\int\frac{\dd\theta}a=\frac\theta a=\frac1a\arctan\frac xa+C$.
+& \mk{M}{1}\mk{A}{1} & M1 full substitution; A1 (AG). \\
+\mpart{(i)(a)}
+$s=\sin x$, $\dd s=\cos x\,\dd x$, $(0,\frac\pi2)\to(0,1)$: $I=\displaystyle\int_0^1\frac{\dd s}{1+s^2}=\bigl[\arctan s\bigr]_0^1=\frac\pi4$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{A}{1} & M1 $s=\sin x$ (or equivalent); A1 the $s$-integral (ignore incorrect limits here); A1 $[\arctan s]$; A1 cao. \\
+\mpart{(i)(b) (forwards)}
+$t=\tan\frac12x$: $\dd x=\dfrac{2\,\dd t}{1+t^2}$, limits $0$, $1$.
+& \mk{B}{1}\mk{B}{1} & B1 $\dd x$; B1 limits $(0,1)$. \\
+$\cos x=\dfrac{1-t^2}{1+t^2}$, $\sin x=\dfrac{2t}{1+t^2}$; \ $I=\displaystyle\int_0^1\frac{\frac{1-t^2}{1+t^2}}{\frac{(1+t^2)^2+4t^2}{(1+t^2)^2}}\cdot\frac{2\,\dd t}{1+t^2}$
+& \mk{M}{1}\mk{B}{1}\mk{B}{1} & M1 full substitution; B1 B1 one each for $\cos x$ and $\sin x$ in terms of $t$. \\
+$=2\displaystyle\int_0^1\frac{1-t^2}{1+6t^2+t^4}\,\dd t$, so the $t$-integral is $\frac12I$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Working backwards: $\displaystyle\int_0^1\frac{1-t^2}{1+14t^2+t^4}\dd t=\frac12\int_0^1\frac{\frac{1-t^2}{1+t^2}}{\bigl(\frac{1+t^2}{1+t^2}\bigr)^2+3\bigl(\frac{2t}{1+t^2}\bigr)^2}\cdot\frac{2\,\dd t}{1+t^2}$
+& \mk{M}{1}\mk{A}{1} & M1 working backwards to something of this form; A1 correct unsimplified. \\
+$=\displaystyle\frac12\int_0^{\pi/2}\frac{\cos x}{1+3\sin^2x}\,\dd x$.
+& \mk{A}{1} & \\
+$s=\sqrt3\sin x$, $\dd s=\sqrt3\cos x\,\dd x$, $(0,\frac\pi2)\to(0,\sqrt3)$: $=\displaystyle\frac1{2\sqrt3}\int_0^{\sqrt3}\frac{\dd s}{1+s^2}$
+& \mk{M}{1}\mk{B}{1}\mk{A}{1} & M1 the substitution (or equivalent); B1 $\dd s$ and the limits; A1 (ignore limits here). \\
+$=\dfrac1{2\sqrt3}\bigl[\arctan s\bigr]_0^{\sqrt3}=\dfrac\pi{6\sqrt3}$.
+& \mk{A}{1}\mk{A}{1} & A1 A1 (or exact equivalent, e.g.\ $\frac{\pi\sqrt3}{18}$). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (i)(b) \textbf{backwards} (same marks): start from the $t$-integral, put $t=\tan\frac12x$ (B1 $\dd t$, B1 limits $(0,\frac\pi2)$, M1 full
+substitution), and simplify $\frac12\int\frac{\cos^4\frac x2-\sin^4\frac x2}{\cos^4\frac x2+6\sin^2\frac x2\cos^2\frac x2+\sin^4\frac x2}\dd x$
+using $(c^2-s^2)(c^2+s^2)$ over $(c^2+s^2)^2+4s^2c^2$ to $\frac12\int\frac{\cos x}{1+\sin^2x}\dd x$ (B1 B1 for $\cos x$ and $\sin x$, A1).
+\item The report: the $\tan\frac12x$ substitution has fallen into disuse; most errors were in constants, so correct final answers were rarer than
+good methods.
+\end{examnotes}
+\verified{the derivative of $\frac1a\arctan\frac xa$; $I=\frac\pi4$; the $t$-integrand identity and $\frac12I$; the identity behind (ii); the value $\frac\pi{6\sqrt3}$ by quadrature.}
+
+%% =====================================================================
+\question{4}{A factorised trigonometric equation}
+\provenance{official}{\MS, Q4 (Section A pp.~6--7), including its alternative for (iii). Answers checked against \HA, Paper II Q4 (p.~24).}
+\qsummary{Given $\cos A$, $\cos B$, $\beta\ne0$, show that $\alpha\sin(A-B)+\beta\cos(A+B)=\gamma\sin(A+B)$ reduces to $(\tan A-m)(\tan B-n)=0$
+with $m$, $n$ independent of $A$, $B$ if and only if $\alpha^2=\beta^2+\gamma^2$. Solve three equations for $0\le x<2\pi$:
+(i) $2\sin(x-\frac\pi4)+\sqrt3\cos(x+\frac\pi4)=\sin(x+\frac\pi4)$; (ii) the same with $\frac\pi6$; (iii) $2\sin(x+\frac\pi3)+\sqrt3\cos3x=\sin3x$.}
+
+\begin{marktable}
+\mpart{The general result}
+$\alpha[\sin A\cos B-\cos A\sin B]+\beta[\cos A\cos B-\sin A\sin B]=\gamma[\sin A\cos B+\cos A\sin B]$.
+& \mk{M}{1}\mk{A}{1} & M1 the three compound-angle formulae; A1 all correct, unsimplified. \\
+Divide by $\cos A\cos B$: $\alpha\tan A-\alpha\tan B+\beta-\beta\tan A\tan B=\gamma\tan A+\gamma\tan B$.
+& \mk{M}{1}\mk{A}{1} & \\
+$0=\tan A\tan B+\Bigl(\dfrac{\gamma-\alpha}\beta\Bigr)\tan A+\Bigl(\dfrac{\gamma+\alpha}\beta\Bigr)\tan B-1$
+& \mk{M}{1} & Collecting into this form. \\
+$0=\Bigl[\tan A+\dfrac{\gamma+\alpha}\beta\Bigr]\Bigl[\tan B-\dfrac{\alpha-\gamma}\beta\Bigr]+\dfrac{\alpha^2-\gamma^2}{\beta^2}-1$.
+& \mk{M}{1} & Factorisation attempt. \\
+This is $(\tan A-m)(\tan B-n)=0$ exactly when the constant vanishes: $m=-\dfrac{\gamma+\alpha}\beta$, $n=\dfrac{\alpha-\gamma}\beta$ and
+$\dfrac{\alpha^2-\gamma^2}{\beta^2}=1$, i.e.\ $\alpha^2=\beta^2+\gamma^2$.
+& \mk{A}{1}\mk{A}{1} & A1 both $m$, $n$; A1 the condition. Ignore lack of ``$\Leftrightarrow$'' being established. \\
+\mpart{(i)}
+$\alpha=2$, $\beta=\sqrt3$, $\gamma=1$ satisfy $\alpha^2=\beta^2+\gamma^2$.
+& \mk{B}{1} & Must be noted (the report: many lost this mark). \\
+With $A=x$, $B=\frac\pi4$: $0=\bigl[\tan x+\sqrt3\bigr]\bigl[\tan\frac\pi4-\frac1{\sqrt3}\bigr]$; the second bracket is not zero, so $\tan x=-\sqrt3$:
+$x=\dfrac{2\pi}3,\ \dfrac{5\pi}3$.
+& \mk{M}{1}\mk{A}{1} & A1 both answers. \\
+\mpart{(ii)}
+$0=\bigl[\tan x+\sqrt3\bigr]\bigl[\tan\frac\pi6-\frac1{\sqrt3}\bigr]$, and the second bracket is identically zero,
+& \mk{M}{1}\mk{B}{1} & B1 noting the second bracket $\equiv0$. \\
+so the statement is true for all $x\in[0,2\pi)$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+Take $A=2x+\frac\pi6$, $B=x-\frac\pi6$ (so $A-B=x+\frac\pi3$, $A+B=3x$): $0=\bigl[\tan A+\sqrt3\bigr]\bigl[\tan B-\frac1{\sqrt3}\bigr]$.
+& \mk{M}{1}\mk{A}{1} & M1 noting $A$ and $B$. \\
+$\tan(2x+\frac\pi6)=\tan\frac{2\pi}3,\ \tan\frac{5\pi}3,\ \tan\frac{8\pi}3,\ \tan\frac{11\pi}3$: \ $x=\dfrac\pi4,\ \dfrac{3\pi}4,\ \dfrac{5\pi}4,\ \dfrac{7\pi}4$.
+& \mk{M}{1}\mk{A}{1} & A1 all, no extras (ignore correct answers outside the range). \\
+$\tan(x-\frac\pi6)=\tan\frac\pi6,\ \tan\frac{7\pi}6$: \ $x=\dfrac\pi3,\ \dfrac{4\pi}3$.
+& \mk{M}{1}\mk{A}{1} & A1 both, no extras (ignore correct out-of-range answers). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for (iii)} (official): $\sin3x-\sqrt3\cos3x=2\sin(3x-\frac\pi3)$, so $\sin(x+\frac\pi3)=\sin(3x-\frac\pi3)$ (M1 A1);
+$x+\frac\pi3=3x-\frac\pi3-2k\pi$ or $x+\frac\pi3=(2k+1)\pi-(3x-\frac\pi3)$ (M1 general approach, either case); $x=\frac\pi3,\frac{4\pi}3$ or
+$\frac\pi4,\frac{3\pi}4,\frac{5\pi}4,\frac{7\pi}4$: A1 any two correct, A1 a further two, A1 all six with no extras.
+\item (ii) is an identity (``the statement looks like an equation, but is actually an identity''): repeating (i)'s two answers scores M1 B0 A0.
+\item \emph{Project note.} Dividing by $\cos A\cos B$ loses nothing here: the six roots of (iii) are confirmed by a direct numerical search,
+and (ii) holds also at $x=\frac\pi2,\frac{3\pi}2$ where $\cos A=0$.
+\end{examnotes}
+\verified{the reduction and the constant $\beta\bigl(1-\frac{\alpha^2-\gamma^2}{\beta^2}\bigr)$; $m$, $n$ for $(2,\sqrt3,1)$; roots of (i) and (iii) by a fine
+numerical search (no others); (ii) identically true.}
+
+%% =====================================================================
+\question{5}{Iterated functions}
+\provenance{official}{\MS, Q5 (Section A pp.~8--9), including its alternative for (iii) and its note on the domain of $\g$. Checked against \HA,
+Paper II Q5 (p.~24) and the report.}
+\qsummary{(i) For $\f(x)=\frac{x+\sqrt3}{1-\sqrt3x}$ find $\f^2$, $\f^3$ and $\f^{2007}$. (ii) Show $\f^n(x)=\tan(\theta+\frac13n\pi)$ where $x=\tan\theta$.
+(iii) For $\g(t)=\frac{\sqrt3}2t+\frac12\sqrt{1-t^2}$ ($|t|\le1$), find $\g^n(t)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\f(\f(x))=\dfrac{\frac{x+\sqrt3}{1-\sqrt3x}+\sqrt3}{1-\sqrt3\,\frac{x+\sqrt3}{1-\sqrt3x}}=\dfrac{x+\sqrt3+\sqrt3-3x}{1-\sqrt3x-\sqrt3x-3}=\dfrac{x-\sqrt3}{1+\sqrt3x}$.
+& \mk{M}{1}\mk{dM}{1}\mk{A}{1} & M1 genuine attempt at $\f^2$; dM1 simplifying the fraction. \\
+$\f^3(x)=\f(\f^2(x))=\dfrac{\frac{x-\sqrt3}{1+\sqrt3x}+\sqrt3}{1-\sqrt3\,\frac{x-\sqrt3}{1+\sqrt3x}}=\dfrac{x-\sqrt3+\sqrt3+3x}{1+\sqrt3x-\sqrt3x+3}=x$ \ (or via $\f^2(\f(x))$).
+& \mk{M}{1}\mk{A}{1} & M1 genuinely attempted (ft their $\f^2$); A1 cao. \\
+Since $\f^3(x)=x$, the sequence $\f,\f^2,\f^3,\dots$ is periodic with period 3; $2007=3\times669$, so $\f^{2007}(x)=x$.
+& \mk{B}{1}\mk{B}{1} & B1 explanation; B1 answer. \\
+\mpart{(ii)}
+$x=\tan\theta$: $\f(x)=\dfrac{\tan\theta+\tan\frac\pi3}{1-\tan\theta\tan\frac\pi3}=\tan(\theta+\frac\pi3)$.
+& \mk{M}{1}\mk{A}{1} & Showing the case $n=1$. \\
+Assume $\f^k(x)=\tan(\theta+\frac13k\pi)$ for some $k\ge1$.
+& \mk{B}{1} & \\
+Then $\f^{k+1}(x)=\f(\f^k(x))=\dfrac{\tan(\theta+\frac{k\pi}3)+\sqrt3}{1-\sqrt3\tan(\theta+\frac{k\pi}3)}=\dfrac{\tan(\theta+\frac{k\pi}3)+\tan\frac\pi3}{1-\tan(\theta+\frac{k\pi}3)\tan\frac\pi3}$
+& \mk{M}{1}\mk{dM}{1} & M1 attempt at the inductive step; dM1 correct use of composition with $\f^k$. \\
+$=\tan\bigl(\theta+\frac{(k+1)\pi}3\bigr)$, which completes the induction.
+& \mk{A}{1} & Fully correct proof. \\
+\mpart{(iii)}
+Let $t=\sin\theta$; then $\sqrt{1-t^2}=\cos\theta$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $\g(t)=\sin\theta\cos\frac\pi6+\cos\theta\sin\frac\pi6=\sin(\theta+\frac\pi6)=\sin(\arcsin t+\frac\pi6)$.
+& \mk{B}{1} & \\
+Claim: $\g^n(t)=\sin(\arcsin t+\frac{n\pi}6)$.
+& \mk{B}{1} & Identifying the correct result. \\
+Assuming $\g^k(t)=\sin(\arcsin t+\frac{k\pi}6)$: $\g^{k+1}(t)=\sin\bigl[\arcsin\{\sin(\arcsin t+\frac{k\pi}6)\}+\frac\pi6\bigr]=\sin\bigl[\arcsin t+\frac{(k+1)\pi}6\bigr]$; hence by induction for all $n$.
+& \mk{M}{1}\mk{dM}{1}\mk{A}{1} & M1 induction attempt; dM1; A1. (See the notes: this step is only valid while the angle stays in $[-\frac\pi2,\frac\pi2]$.) \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (ii) \textbf{alternative} (official): $\f^2(x)=\frac{\tan\theta-\sqrt3}{1+\sqrt3\tan\theta}=\tan(\theta+\frac{2\pi}3)$ (M1 A1), $\f^3(x)=\tan\theta=\tan(\theta+\frac{3\pi}3)$
+(B1), and $\tan(A+\pi)=\tan A$ gives all $n$ (B1). Informal induction was also accepted.
+\item (iii) \textbf{alternative} (official): $\g(t)=\sin\theta\sin\frac\pi3+\cos\theta\cos\frac\pi3=\cos(\theta-\frac\pi3)$ (M1 A1 B1); ``then
+$\g^2(t)=\sin\theta=t$'' (M1 A1), so the powers of $\g$ are periodic with period 2 (M1 A1): $\g^n=\g$ for $n$ odd, $t$ for $n$ even.
+The official scheme adds: strictly $\sqrt{1-t^2}=|\cos\theta|$, so different parts of the domain give different composite functions;
+``candidates should receive full marks for either approach correctly implemented, but gain no extra credit for spotting the dichotomy.''
+\item \emph{Project note (the full answer, verified numerically).} Put $\theta=\arcsin t\in[-\frac\pi2,\frac\pi2]$. Then
+$\g^n(t)=\sin(\theta+\frac{n\pi}6)$ for every $n$ with $\theta+\frac{n\pi}6\le\frac{2\pi}3$, and after that $\g^n=\g^{n-2}$ (period 2). The
+reason: $\g(\sin\phi)=\sin(\phi+\frac\pi6)$ only for $\phi\le\frac\pi3$; for $\frac\pi3<\phi\le\frac\pi2$, $\g(\sin\phi)=\sin(\frac{5\pi}6-\phi)$,
+and $\phi\mapsto\frac{5\pi}6-\phi$ swaps two angles in $[\frac\pi3,\frac\pi2]$. So the main official answer is right only for small $n$
+(e.g.\ $\g^5(0)=\g^3(0)=1$, not $\sin\frac{5\pi}6=\frac12$), and the alternative's $\g^2(t)=t$ is right only for $\frac{\sqrt3}2\le t\le1$
+($\g^2(0)=\frac{\sqrt3}2$). Every orbit is 2-periodic after at most seven steps. Mark by the official scheme; this note is for
+information.
+\end{examnotes}
+\verified{$\f^2$, $\f^3=x$; $\f^n(\tan\theta)=\tan(\theta+\frac{n\pi}3)$ for $n\le12$; the true form of $\g^n$ on 401 values of $t$ for $n\le15$; the counterexamples to both official forms.}
+
+%% =====================================================================
+\question{6}{$\int\sqrt{3+x^2}\,\dd x$ and a quadratic differential equation}
+\provenance{official}{\MS, Q6 (Section A p.~10). Checked against \HA, Paper II Q6 (pp.~24--25).}
+\qsummary{(i) Differentiate $\ln(x+\sqrt{3+x^2})$ and $x\sqrt{3+x^2}$; hence find $\int\sqrt{3+x^2}\,\dd x$. (ii) Find the two solutions of
+$3(y')^2+2xy'=1$ with $y=0$ at $x=1$.}
+
+\begin{marktable}
+\mpart{(i) The derivatives}
+$\dfrac{\dd}{\dd x}\ln\bigl(x+\sqrt{3+x^2}\bigr)=\dfrac1{x+\sqrt{3+x^2}}\Bigl(1+\dfrac x{\sqrt{3+x^2}}\Bigr)$
+& \mk{M}{1}\mk{A}{1} & M1 chain rule; A1 correct unsimplified. \\
+$=\dfrac1{x+\sqrt{3+x^2}}\cdot\dfrac{\sqrt{3+x^2}+x}{\sqrt{3+x^2}}=\dfrac1{\sqrt{3+x^2}}$.
+& \mk{dM}{1}\mk{A}{1} & dM1 simplifying attempt; A1 correct. \\
+$\dfrac{\dd}{\dd x}\bigl(x\sqrt{3+x^2}\bigr)=\dfrac{x^2}{\sqrt{3+x^2}}+\sqrt{3+x^2}=\dfrac{2x^2+3}{\sqrt{3+x^2}}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 product rule; A1 unsimplified; A1 simplified. \\
+\mpart{(i) Hence the integral}
+$\sqrt{3+x^2}=\dfrac{3+x^2}{\sqrt{3+x^2}}=\dfrac12\cdot\dfrac{2x^2+3}{\sqrt{3+x^2}}+\dfrac32\cdot\dfrac1{\sqrt{3+x^2}}$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 writing it as a linear combination of the two derivatives (it MUST be a ``hence'' approach); A1 each coefficient. \\
+$\displaystyle\int\sqrt{3+x^2}\,\dd x=\frac12x\sqrt{3+x^2}+\frac32\ln\bigl(x+\sqrt{3+x^2}\bigr)+C$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+As a quadratic in $y'$: $3y'^2+2xy'-1=0$, so $y'=\frac13\bigl(\sqrt{3+x^2}-x\bigr)$ or $-\frac13\bigl(\sqrt{3+x^2}+x\bigr)$.
+& \mk{M}{1}\mk{A}{1}\mk{dM}{1} & M1 treating as a quadratic in $y'$; A1 both; dM1 quadratic formula or completing the square. \\
+Integrating with (i):
+$y=\frac16x\sqrt{3+x^2}+\frac12\ln\bigl(x+\sqrt{3+x^2}\bigr)-\frac16x^2+C_1$,
+& \mk{M}{1}\mk{A}{1} & M1 good integration attempt at either (using previous results). \\
+$y=-\frac16x\sqrt{3+x^2}-\frac12\ln\bigl(x+\sqrt{3+x^2}\bigr)-\frac16x^2+C_2$.
+& \mk{A}{1} & These A marks can follow through from \emph{constant} errors. \\
+$x=1$, $y=0$: $C_1=-\frac16-\frac12\ln3$, $C_2=\frac12+\frac12\ln3$, giving \\
+\quad $y=\frac16x\sqrt{3+x^2}+\frac12\ln\bigl(x+\sqrt{3+x^2}\bigr)-\frac16x^2-\frac16-\frac12\ln3$ and
+& \mk{M}{1}\mk{A}{1} & M1 substituting $x=1$, $y=0$ to find the constants; A1 cao. \\
+\quad $y=-\frac16x\sqrt{3+x^2}-\frac12\ln\bigl(x+\sqrt{3+x^2}\bigr)-\frac16x^2+\frac12+\frac12\ln3$.
+& \mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: candidates who integrated $\sqrt{3+x^2}$ ``otherwise'' (ignoring the ``hence'') got no marks for that part.
+\item Equivalent forms, e.g.\ $\frac12\ln\frac{x+\sqrt{3+x^2}}3$, are fine.
+\end{examnotes}
+\verified{both derivatives and the integral; both solutions satisfy the differential equation at five points and $y(1)=0$.}
+
+%% =====================================================================
+\question{7}{Jensen's inequality}
+\provenance{official}{\MS, Q7 (Section A p.~11). Checked against \HA, Paper II Q7 (p.~25).}
+\qsummary{Show $\sin x$ (on $(0,\pi)$) and $\ln x$ ($x>0$) are concave. Using Jensen's inequality (given): (i) for a triangle,
+$\sin A+\sin B+\sin C\le\frac{3\sqrt3}2$; (ii) prove AM--GM; hence (a) $x^4+y^4+z^4+16\ge8xyz$, (b) find the minimum of
+$x^5+y^5+z^5-5xyz$ for positive $x$, $y$, $z$.}
+
+\begin{marktable}
+\mpart{Concavity}
+$\f(x)=\sin x$: $\f''(x)=-\sin x<0$ on $(0,\pi)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\f(x)=\ln x$: $\f''(x)=-\dfrac1{x^2}<0$ on $(0,\infty)$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(i)}
+Using $\sin$ on $(0,\pi)$: $\frac13(\sin A+\sin B+\sin C)\le\sin\frac{A+B+C}3$.
+& \mk{M}{1}\mk{A}{1} & A1 to this stage. \\
+$A+B+C=\pi$, so $\sin A+\sin B+\sin C\le3\sin\frac\pi3=\frac{3\sqrt3}2$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(ii) AM--GM}
+Using $\ln$ on $(0,\infty)$: $\frac1n(\ln t_1+\dots+\ln t_n)\le\ln\frac{t_1+\dots+t_n}n$.
+& \mk{M}{1}\mk{A}{1} & A1 to this stage. \\
+$\ln(t_1t_2\cdots t_n)^{1/n}\le\ln\frac{t_1+\dots+t_n}n$, and $\ln$ is increasing, so $\sqrt[n]{t_1\cdots t_n}\le\frac{t_1+\dots+t_n}n$.
+& \mk{M}{1}\mk{A}{1} & M1 log laws on the left; A1 AG. \\
+\mpart{(ii)(a)}
+AM--GM on $x^4,y^4,z^4,2^4$: $\dfrac{x^4+y^4+z^4+2^4}4\ge\sqrt[4]{x^4y^4z^4\,2^4}$,
+& \mk{M}{1}\mk{A}{1} & M1 attempt; A1 correct unsimplified. \\
+i.e.\ $x^4+y^4+z^4+16\ge8xyz$.
+& \mk{A}{1} & \\
+\mpart{(ii)(b)}
+AM--GM on $x^5,y^5,z^5,1^5,1^5$: $\dfrac{x^5+y^5+z^5+1+1}5\ge\sqrt[5]{x^5y^5z^5}$,
+& \mk{M}{1}\mk{A}{1} & M1 attempt; A1 correct unsimplified. \\
+i.e.\ $x^5+y^5+z^5+2\ge5xyz$, so $x^5+y^5+z^5-5xyz\ge-2$,
+& \mk{A}{1}\mk{A}{1} & \\
+and equality holds (all five terms equal) at $x=y=z=1$, so the minimum is $-2$.
+& \mk{B}{1} & The crucial observation that the minimum is attained. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: most who chose this did well; the last part (spotting the two extra 1s, and that the bound is attained) lost the most marks.
+\end{examnotes}
+\verified{the second derivatives; the triangle bound by random search; (a) on $10^5$ random triples with equality at $(2,2,2)$; the minimum $-2$ at $(1,1,1)$ by numerical minimisation.}
+
+%% =====================================================================
+\question{8}{Ceva's theorem by vectors}
+\provenance{official}{\MS, Q8 (Section A p.~12). Checked against \HA, Paper II Q8 (p.~25).}
+\qsummary{$B$, $C$ have position vectors $\vect b$, $\vect c$ relative to $A$ (not collinear). (i) Describe the locus of $s\vect b+t\vect c$
+with $s+t=1$. (ii) $P=\beta\vect b+\gamma\vect c$ ($\beta,\gamma\ne0$, $\beta+\gamma\ne1$); $AP$ meets $BC$ at $D$: show $BD:DC=\gamma:\beta$.
+(iii) With $E=BP\cap CA$, $F=CP\cap AB$, show $\frac{AF}{FB}\cdot\frac{BD}{DC}\cdot\frac{CE}{EA}=1$.}
+
+\begin{marktable}
+\mpart{(i)}
+When $s+t=1$ the locus of $X$ is the straight line through $B$ and $C$.
+& \mk{M}{1}\mk{A}{1} & M1 straight line; A1 through $B$ and $C$. \\
+\mpart{(ii)}
+$AP$: $\vect r=\lambda(\beta\vect b+\gamma\vect c)$. \quad $BC$: $\vect r=\vect b+\mu(\vect c-\vect b)=(1-\mu)\vect b+\mu\vect c$.
+& \mk{B}{1}\mk{B}{1} & \\
+They meet at $D$ when $\lambda\beta=1-\mu$ and $\lambda\gamma=\mu$ ($\vect b$, $\vect c$ independent).
+& \mk{M}{1} & \\
+$\lambda=\dfrac1{\beta+\gamma}$, \quad $\mu=\dfrac\gamma{\beta+\gamma}$ (or $1-\mu=\dfrac\beta{\beta+\gamma}$).
+& \mk{dM}{1}\mk{A}{1}\mk{A}{1} & dM1 solving. \\
+So $D$ divides $BC$ in the ratio $\mu:(1-\mu)=\gamma:\beta$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(iii) The point $E$}
+$BP$: $\vect r=\vect b+\lambda(\vect p-\vect b)=(1-\lambda+\lambda\beta)\vect b+\lambda\gamma\vect c$. \quad $AC$: $\vect r=\mu\vect c$.
+& \mk{B}{1}\mk{B}{1} & \\
+Meet when $1-\lambda+\lambda\beta=0$ and $\lambda\gamma=\mu$: $\lambda=\dfrac1{1-\beta}$, $\mu=\dfrac\gamma{1-\beta}$, $1-\mu=\dfrac{1-\beta-\gamma}{1-\beta}$.
+& \mk{M}{1} & Including the attempt to solve for $\lambda$, $\mu$. \\
+So $CE:EA=(1-\mu):\mu=(1-\beta-\gamma):\gamma$.
+& \mk{A}{1} & \\
+\mpart{(iii) The point $F$}
+$CP$: $\vect r=\vect c+\lambda(\vect p-\vect c)=(1-\lambda+\lambda\gamma)\vect c+\lambda\beta\vect b$. \quad $AB$: $\vect r=\mu\vect b$.
+& \mk{B}{1}\mk{B}{1} & \\
+Meet when $1-\lambda+\lambda\gamma=0$ and $\lambda\beta=\mu$: $\lambda=\dfrac1{1-\gamma}$, $\mu=\dfrac\beta{1-\gamma}$, $1-\mu=\dfrac{1-\beta-\gamma}{1-\gamma}$.
+& \mk{M}{1} & Including the attempt to solve. \\
+So $AF:FB=\mu:(1-\mu)=\beta:(1-\beta-\gamma)$.
+& \mk{A}{1} & \\
+\mpart{The product}
+$\dfrac{AF}{FB}\times\dfrac{BD}{DC}\times\dfrac{CE}{EA}=\dfrac\beta{1-\beta-\gamma}\times\dfrac\gamma\beta\times\dfrac{1-\beta-\gamma}\gamma=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The ratios are signed (directed segments); with $P$ outside the triangle some are negative and the product is still 1.
+\item The report: this is half of Ceva's theorem; errors were mostly careless signs and changing notation between stages.
+\end{examnotes}
+\verified{all three ratios and the product for 200 random $(\vect b,\vect c,\beta,\gamma)$, using signed ratios.}
+
+%% =====================================================================
+\question{9}{A particle strikes a smooth cone}
+\provenance{official}{\MS, Q9 (Sections B and C pp.~1--2), with its long and short methods for (ii). Checked against \HA, Paper II Q9 (p.~26).}
+\qsummary{A smooth cone (mass $M$, semi-vertical angle $\alpha$) stands on a smooth table; a particle (mass $m$) strikes its curved surface
+at speed $u$, restitution $e$; the cone does not rotate or rise. (i) Impact along the normal: explain why the particle rebounds along the
+normal; find the cone's speed. (ii) Vertical impact: show $w=\frac{mu(1+e)\sin\alpha\cos\alpha}{M+m\cos^2\alpha}$, and that $w$ is greatest when
+$\cos\alpha=\sqrt{\frac M{2M+m}}$.}
+
+\begin{marktable}
+\mpart{(i)}
+The surface is smooth, so the impulse on the particle is along the normal: its velocity component parallel to the surface (zero) is
+unchanged, so it moves off along the normal ($v\parallel u$).
+& \mk{E}{1} & By conservation of momentum of the particle parallel to the surface. \\
+The normal makes angle $\alpha$ with the horizontal. Horizontal momentum (system): $mu\cos\alpha=Mw-mv\cos\alpha$.
+& \mk{M}{1}\mk{A}{1} & \\
+Newton's law along the normal: $eu=v+w\cos\alpha$.
+& \mk{M}{1}\mk{A}{1} & \\
+$mu\cos\alpha=Mw-m(eu-w\cos\alpha)\cos\alpha\ \Rightarrow\ w=\dfrac{mu(1+e)\cos\alpha}{M+m\cos^2\alpha}$.
+& \mk{M}{1}\mk{A}{1} & M1 substituting back and a good attempt at isolating $w$. \\
+\mpart{(ii) (long method)}
+Let the particle leave with speed $v$ at angle $\beta$ to the surface. Horizontal momentum (system): $Mw=mv\sin(\alpha+\beta)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Newton's law perpendicular to the surface: $eu\sin\alpha=v\sin\beta+w\cos\alpha$.
+& \mk{M}{1}\mk{A}{1} & \\
+Momentum of the particle parallel to the slope: $mu\cos\alpha=mv\cos\beta$.
+& \mk{M}{1}\mk{A}{1} & \\
+With $\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$, $v\cos\beta=u\cos\alpha$, $v\sin\beta=eu\sin\alpha-w\cos\alpha$:
+$Mw=m\bigl[u\sin\alpha\cos\alpha+\cos\alpha(eu\sin\alpha-w\cos\alpha)\bigr]$, so $w=\dfrac{mu(1+e)\sin\alpha\cos\alpha}{M+m\cos^2\alpha}$.
+& \mk{M}{1}\mk{A}{1} & M1 the compound-angle formula and eliminating $\beta$; A1 AG. \\
+\mpart{(ii) Greatest $w$}
+$w=k\,\dfrac{\sin2\alpha}{M+m\cos^2\alpha}$; \ $\dfrac{\dd w}{\dd\alpha}=k\,\dfrac{(M+m\cos^2\alpha)2\cos2\alpha-\sin2\alpha(-2m\sin\alpha\cos\alpha)}{(M+m\cos^2\alpha)^2}$.
+& \mk{M}{1}\mk{dM}{1} & M1 differentiation attempt (quotient rule); dM1 equating the numerator to zero. \\
+With $c=\cos\alpha$: $(M+mc^2)(2c^2-1)+2mc^2(1-c^2)=0$
+& \mk{B}{1}\mk{A}{1} & B1 appropriate identities to get all in terms of $\cos\alpha$; A1 correct to here. \\
+$\Rightarrow0=2Mc^2+2mc^4-M-mc^2+2mc^2-2mc^4$, so $M=(2M+m)c^2$ and $\cos\alpha=\sqrt{\dfrac M{2M+m}}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Short method for (ii)} (official, 8 marks): the particle's velocity component parallel to the slope does not affect the cone, so
+$w$ is as in (i) with $u$ replaced by its normal component $u\sin\alpha$: M7 A1.
+\item The report: little attempted; diagrams and statements of the principles used (momentum, Newton's law) were usually missing.
+\item \emph{Project note.} That the stationary value is a maximum is clear: $w=0$ at $\alpha=0$ and at $\alpha=\frac\pi2$ and $w>0$ between.
+\end{examnotes}
+\verified{(i) by solving the momentum and restitution equations; (ii) by a vector impulse model (smooth normal impulse, table taking the
+vertical impulse); the maximising $\alpha$ for four $(M,m)$ pairs.}
+
+%% =====================================================================
+\question{10}{A composite solid held on a rough plane}
+\provenance{official}{\MS, Q10 (Sections B and C pp.~3--4). Checked against \HA, Paper II Q10 (p.~26) and the report.}
+\qsummary{A solid cylinder (density $\rho$, radius $r$, height $3r$) with a hemisphere (density $3\rho$, radius $r$) on one end is held with
+one point of its flat base on a rough horizontal plane, base inclined at $\alpha$, by a horizontal force $P$ through the highest point of the
+base. Show $\mu\ge\bigl|\frac98-\frac12\cot\alpha\bigr|$.}
+
+\begin{marktable}
+\mpart{Centre of mass}
+Take $O$ at the centre of the free (flat) end, $OG=x$ along the axis.
+$\bigl(\pi r^2\cdot3r\cdot\rho+\tfrac23\pi r^3\cdot3\rho\bigr)x=3\pi r^3\rho\cdot\dfrac{3r}2+2\pi r^3\rho\Bigl(3r+\dfrac{3r}8\Bigr)$
+& \mk{M}{1}\mk{dM}{1}\mk{B}{1}\mk{B}{1}\mk{B}{1}\mk{B}{1} & M1 finding the position of the centre of mass; dM1 $(\sum m_i)x=\sum m_ix_i$; B1 mass of the
+figure; B1 B1 the two moments; B1 centre of mass of the solid hemisphere ($\frac38r$ from its flat face). May include $g$ throughout, or have cancelled $\rho$. \\
+Dividing by $\pi r^3\rho$: $5x=\dfrac{9r}2+6r+\dfrac{3r}4$, so $x=\dfrac{9r}4$.
+& \mk{M}{1}\mk{A}{1} & Must be the correct distance from their point of reference. \\
+\mpart{Equilibrium, $P$ towards the base side}
+The contact point $A$ is the lowest point of the base. Resolving: $R=mg$, $P=F$; for equilibrium $F\le\mu R$, so at the limit $P=\mu mg$.
+& \mk{M}{1}\mk{A}{1} & (``Assuming no tilting''.) \\
+Moments about $A$ ($P$ acts at height $2r\sin\alpha$; $G$ is $\frac{9r}4\sin\alpha-r\cos\alpha$ horizontally from $A$):
+$P\cdot2r\sin\alpha=mg\Bigl(\dfrac{9r}4\sin\alpha-r\cos\alpha\Bigr)$
+& \mk{M}{1}\mk{B}{1}\mk{dM}{1}\mk{A}{1} & M1 moments; B1 a correct moment arm; dM1 A1. \\
+$\Rightarrow P=mg\Bigl(\dfrac98-\dfrac12\cot\alpha\Bigr)$,
+& \mk{A}{1} & \\
+and the figure is in equilibrium without slipping provided $\dfrac98-\dfrac12\cot\alpha\le\mu$.
+& \mk{B}{1} & Correct conclusion. \\
+\mpart{$P$ in the other direction}
+If $G$ is on the other side of $A$ ($\tan\alpha<\frac49$), $P$ must act the other way: again $R=mg$, $P=F$, limiting $P=\mu mg$,
+& \mk{M}{1}\mk{A}{1} & M1 considering $P$ in the other direction; A1 with $G$ to the left of $A$. \\
+$P\cdot2r\sin\alpha=mg\Bigl(r\cos\alpha-\dfrac{9r}4\sin\alpha\Bigr)$,
+& \mk{A}{1} & \\
+leading to $\mu\ge\dfrac12\cot\alpha-\dfrac98$. Together: $\mu\ge\bigl|\frac98-\frac12\cot\alpha\bigr|$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: very few saw that $P$ could act either way; the modulus in the given answer was ``mostly fiddled''. No credit for simply
+putting modulus signs round a one-case answer.
+\item The official wording ``the figure tilts before it slides provided\dots'' is loose; the requirement is $F\le\mu R$, i.e.\ $|P|\le\mu mg$.
+\end{examnotes}
+\verified{the centre of mass $\frac94r$ (masses $3\pi r^3\rho$ and $2\pi r^3\rho$); $P=mg(\frac98-\frac12\cot\alpha)$ from moments for 60 values of $\alpha$; the change of sign at $\tan\alpha=\frac49$.}
+
+%% =====================================================================
+\question{11}{A projectile and a marksman}
+\provenance{official}{\MS, Q11 (Sections B and C pp.~5--6), with its two methods for (iii). Checked against \HA, Paper II Q11 (p.~26).}
+\qsummary{$g=10$. $B$ is 50\,m east of $O$; a particle is projected from $B$ at 25\,m\,s$^{-1}$, elevation $\arctan\frac12$, horizontally at $60^\circ$ to
+$BO$, passing north of $O$. (i) Find its position vector and show its distance from $O$ is $5(t^2-\sqrt5t+10)$; find the nearest point $P$ and
+its bearing. (ii) Show $P$ is the highest point. (iii) A bullet fired from $O$ at $P$ at 350\,m\,s$^{-1}$ (no gravity): show that it misses the
+particle by about 3\,m.}
+
+\begin{marktable}
+\mpart{(i) Position}
+$\tan\theta=\frac12\Rightarrow\sin\theta=\frac1{\sqrt5}$, $\cos\theta=\frac2{\sqrt5}$.
+& \mk{B}{1} & \\
+Horizontal distance travelled: $vt\cos\theta=10\sqrt5\,t$.
+& \mk{B}{1} & \\
+$\vect i$: $50-10\sqrt5\,t\cos60^\circ=50-5\sqrt5\,t$; \quad $\vect j$: $10\sqrt5\,t\sin60^\circ=5\sqrt{15}\,t$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 for either component. \\
+$\vect k$: $vt\sin\theta-\frac12gt^2=5\sqrt5\,t-5t^2$. So $\vect r=(50-5\sqrt5t)\vect i+5\sqrt{15}t\,\vect j+(5\sqrt5t-5t^2)\vect k$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(i) Distance}
+$OP=5\sqrt{(10-\sqrt5t)^2+15t^2+(\sqrt5t-t^2)^2}=5\sqrt{t^4-2\sqrt5t^3+25t^2-20\sqrt5t+100}=5(t^2-\sqrt5t+10)$.
+& \mk{M}{1}\mk{A}{1} & M1 decent squaring attempt; A1 from fully correct working (AG). \\
+\mpart{(i) Nearest point}
+$OP=5\Bigl(\bigl[t-\tfrac12\sqrt5\bigr]^2-\tfrac54+10\Bigr)$, least when $t=\frac12\sqrt5$.
+& \mk{M}{1}\mk{dM}{1} & M1 differentiating or completing the square; dM1 the time. \\
+$\vect p=\dfrac{75}2\vect i+\dfrac{25\sqrt3}2\vect j+\dfrac{25}4\vect k$; bearing $\arctan\dfrac{75/2}{25\sqrt3/2}=\arctan\sqrt3$: $060^\circ$.
+& \mk{B}{1}\mk{A}{1} & B1 ft; A1 cao. \\
+\mpart{(ii)}
+$\frac{\dd}{\dd t}(5\sqrt5t-5t^2)=5\sqrt5-10t=0$ at $t=\frac12\sqrt5$, the same instant: the particle is at its highest point at $P$.
+& \mk{M}{1}\mk{A}{1} & M1 differentiating their $\vect k$-component (or equivalent). \\
+\mpart{(iii)}
+At $t=\frac12\sqrt5$, $OP=\frac{175}4=43\frac34$.
+& \mk{M}{1} & \\
+The bullet takes $\dfrac{175/4}{350}=\dfrac18$\,s to reach $P$.
+& \mk{dM}{1} & \\
+At $P$ the particle's velocity is $-5\sqrt5\,\vect i+5\sqrt{15}\,\vect j+0\,\vect k$, speed $5\sqrt5\sqrt{1+3}=10\sqrt5$.
+& \mk{M}{1} & Attempt at the speed. (The scheme prints $\sqrt{1^2+3^2}$, a slip for $\sqrt{1+3}$.) \\
+In $\frac18$\,s it moves about $10\sqrt5\times\frac18\approx\frac{22}8\approx3$\,m.
+& \mk{M}{1}\mk{A}{1} & M1 the distance; A1 cao from sensible approximation work (AG). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for (iii)} (official): M1 $OP_{\min}$ and $\vect r_0$; dM1 time $\frac18$; at $t=\frac12\sqrt5+\frac18$,
+$\vect r_1=\bigl(\frac{75}2-\frac{5\sqrt5}8\bigr)\vect i+\bigl(\frac{25\sqrt3}2+\frac{5\sqrt{15}}8\bigr)\vect j+\bigl(\frac{25}4-\frac5{64}\bigr)\vect k$ (M1);
+difference and magnitude $\frac5{64}\sqrt{320+960+1}=\frac5{64}\sqrt{1281}\approx2\frac{13}{16}\approx3$ (M1 A1).
+\item The report: many could not write $\sin$ and $\cos$ of $\arctan\frac12$ exactly, and fiddled the given distance.
+\end{examnotes}
+\verified{the position vector (initial speed 25, components); $|OP|^2=25(t^2-\sqrt5t+10)^2$; $P$, $OP=\frac{175}4$, bearing $60^\circ$; maximum height at the same instant; the exact miss distance $\frac5{64}\sqrt{1281}=2.796$\,m.}
+
+%% =====================================================================
+\question{12}{Two dice thrown until both have shown a six}
+\provenance{official}{\MS, Q12 (Sections B and C pp.~7--8). Checked against \HA, Paper II Q12 (p.~27).}
+\qsummary{Two dice each show 6 with probability $p$ ($q=1-p$). Both are thrown until at least one shows 6; if only one did, the other is
+thrown until it does. (i) Show $\Prob(\text{stop after }r\text{ throws})=pq^{r-1}(2-q^{r-1}-q^r)$ and find the expected number of throws.
+(ii) If the mean over many experiments is $m$, estimate $p$.}
+
+\begin{marktable}
+\mpart{(i) The probability}
+$\Prob(\text{one die gives at least one 6 in the first }r\text{ throws})=1-\Prob(\text{no 6 in }r\text{ throws})=1-q^r$.
+& \mk{M}{2}\mk{A}{1} & Or B1 for $p+qp+\dots+q^{r-1}p=\frac{p(1-q^r)}{1-q}$, M1 A1 $=1-q^r$. \\
+$\Prob(\text{stop at the }r\text{th throw})=\Prob(\text{both have had a 6 by throw }r)-\Prob(\text{both by throw }r-1)$
+& \mk{M}{1} & \\
+$=(1-q^r)^2-(1-q^{r-1})^2$
+& \mk{B}{1} & Use of independence. \\
+$=(q^{r-1}-q^r)(2-q^r-q^{r-1})=pq^{r-1}(2-q^{r-1}-q^r)$ (difference of two squares).
+& \mk{A}{1} & AG. \\
+\mpart{(i) Expectation}
+$\E=\displaystyle\sum_{r=1}^\infty r\,pq^{r-1}(2-q^{r-1}-q^r)$
+& \mk{M}{1} & \\
+$=2p(1+2q+3q^2+\cdots)-p(1+2q^2+3q^4+\cdots)-pq(1+2q^2+3q^4+\cdots)$
+& \mk{A}{1}\mk{A}{1} & Correct series identified (one of each kind). \\
+$=2p\cdot\dfrac1{(1-q)^2}-p(1+q)\cdot\dfrac1{(1-q^2)^2}$
+& \mk{B}{1}\mk{B}{1} & Correct use of the given result (twice). \\
+$=\dfrac2p-\dfrac{p(1+q)}{p^2(1+q)^2}=\dfrac{2(1+q)-1}{p(1+q)}=\dfrac{2q+1}{p(1+q)}=\dfrac{3-2p}{p(2-p)}$.
+& \mk{A}{1} & Any correct form in $p$ and/or $q$. \\
+\mpart{(ii)}
+$m=\dfrac{3-2p}{p(2-p)}$
+& \mk{M}{1} & Equating their answer (in terms of $p$ only) to $m$. \\
+$\Rightarrow0=mp^2-2(1+m)p+3$.
+& \mk{dM}{1}\mk{A}{1} & dM1 forming a quadratic in $p$; A1 correct. \\
+$p=\dfrac{2(m+1)\pm\sqrt{4(m^2+2m+1)-12m}}{2m}=\dfrac1m\Bigl\{m+1\pm\sqrt{m^2-m+1}\Bigr\}$.
+& \mk{dM}{1}\mk{A}{1} & dM1 the quadratic formula; A1 correct, simplified. \\
+$p=\dfrac1m\Bigl\{m+1-\sqrt{m^2-m+1}\Bigr\}$,
+& \mk{A}{1} & Choosing the correct answer. \\
+since with the $+$ sign $p=1+\frac1m+(\text{something positive})>1$.
+& \mk{M}{1}\mk{A}{1} & Explaining the rejection. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for the probability} (official): M2 for the approach ``$P_r=\Prob$(neither die gives a 6 in the first $r-1$
+throws, then both give a 6 on the $r$th) $+$ $\Prob$(one die gives a 6 before the $r$th throw, then the second die first gives a 6 on the
+$r$th)''; $P_r=(q^2)^{r-1}p^2+2(1-q^{r-1})q^{r-1}p$ (B1 independence, A1 A1
+correct unsimplified probabilities); $=pq^{r-1}[(1-q)q^{r-1}+2-2q^{r-1}]=pq^{r-1}(2-q^{r-1}-q^r)$ (A1 AG).
+\item The report: few attempts; much unexplained fiddling to the given result. With a given answer the method must be clear.
+\item For a fair die ($p=\frac16$) the expectation is $\frac{96}{11}\approx8.73$.
+\end{examnotes}
+\verified{the difference of squares for $r\le8$; the probabilities sum to 1; $\E=\frac{96}{11}$ for $p=\frac16$, also by simulation; the root
+formula inverts $m(p)$; the $+$ root exceeds 1.}
+
+%% =====================================================================
+\question{13}{The birthday problem}
+\provenance{official}{\MS, Q13 (Sections B and C pp.~9--10). Checked against \HA, Paper II Q13 (p.~27).}
+\qsummary{Show $\frac{n-r}n\approx\ee^{-r/n}$ for $r\ll n$. With $k$ guests and 365 equally likely birthdays, show
+$\Prob(\text{a shared birthday})\approx1-\ee^{-k(k-1)/730}$. Using $\frac{253}{365}\approx\ln2$, find the least $k$ making this at least
+$\frac12$; and how many guests make $\Prob(\text{someone shares the host's birthday})\ge\frac12$?}
+
+\begin{marktable}
+\mpart{The approximation}
+$\ee^{-x}\approx1-x$ for small $x$, applied to $\frac{n-r}n=1-\frac rn$: $\frac{n-r}n\approx\ee^{-r/n}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Shared birthdays}
+$\Prob(\text{at least one matching pair})=1-\Prob(\text{no matching pairs})$
+& \mk{M}{1} & \\
+$=1-\dfrac{365}{365}\times\dfrac{364}{365}\times\cdots\times\dfrac{365-(k-1)}{365}$
+& \mk{A}{1} & \\
+$=1-1\times\Bigl(1-\dfrac1{365}\Bigr)\Bigl(1-\dfrac2{365}\Bigr)\cdots\Bigl(1-\dfrac{k-1}{365}\Bigr)\approx1-\ee^{-1/365}\ee^{-2/365}\cdots\ee^{-(k-1)/365}$
+& \mk{M}{1}\mk{A}{1} & M1 attempt to use the result above. \\
+$=1-\exp\Bigl\{-\dfrac1{365}\bigl(1+2+\cdots+[k-1]\bigr)\Bigr\}=1-\exp\Bigl\{-\dfrac1{365}\cdot\dfrac{k(k-1)}2\Bigr\}=1-\ee^{-k(k-1)/730}$.
+& \mk{M}{1}\mk{dM}{1}\mk{A}{1} & M1 law of indices; dM1 arithmetic-series sum; A1 AG. \\
+\mpart{Least $k$}
+Require $1-\ee^{-k(k-1)/730}\ge\frac12$,
+& \mk{M}{1} & \\
+i.e.\ $\ee^{-k(k-1)/730}\le\frac12$; taking logs, $k(k-1)\ge730\ln2\approx730\times\frac{253}{365}=506$.
+& \mk{dM}{1}\mk{B}{1} & dM1 the inequality and taking logs; B1 using the given approximation. \\
+$k^2-k-506\ge0$: $(k-23)(k+22)\ge0$ (or $(2k-1)^2\ge45^2$, or the formula), so $k\ge23$.
+& \mk{M}{1}\mk{A}{1} & M1 solving the quadratic inequality; A1 $k\ge23$ (smallest $k=23$). \\
+\mpart{The host's birthday ($N=365$)}
+$P_H=1-\Bigl(\dfrac{N-1}N\Bigr)^k=1-\Bigl(1-\dfrac1N\Bigr)^k$
+& \mk{M}{1}\mk{A}{1} & \\
+$\approx1-\bigl(\ee^{-1/N}\bigr)^k=1-\ee^{-k/N}$.
+& \mk{M}{1}\mk{A}{1} & M1 attempt at the exponential form. \\
+$P_H\ge\frac12\Rightarrow\ee^{-k/N}\le\frac12\Rightarrow\frac kN\ge\ln2\Rightarrow k\ge N\ln2=253$.
+& \mk{M}{1}\mk{A}{1} & M1 solving, including taking logs; A1 253 guests. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: many reached the quadratic but could not solve it; the approximations caused the most trouble.
+\item \emph{Project note.} Both answers agree with the exact calculation: 23 is the least $k$ for which the exact probability reaches $\frac12$
+($0.5073$), and $1-(\frac{364}{365})^k\ge\frac12$ first at $k=253$.
+\end{examnotes}
+\verified{$730\times\frac{253}{365}=506$ and the factorisation; least $k=23$ both by the inequality and exactly; host answer 253 exactly; $\frac{253}{365}$ vs $\ln2$.}
+
+%% =====================================================================
+\question{14}{A piecewise probability density}
+\provenance{official}{\MS, Q14 (Sections B and C pp.~11--12). Checked against \HA, Paper II Q14 (p.~27) and the report.}
+\qsummary{A continuous density is $0$ for $x\le1$, $\ln x$ on $[1,k]$, $\ln k$ on $[k,2k]$, $a-bx$ on $[2k,4k]$, $0$ for $x\ge4k$.
+(i) Sketch it. (ii) Find $a$, $b$ in terms of $k$, then the values of $k$, $a$, $b$. (iii) Find the median.}
+
+\begin{marktable}
+\mpart{(i) Sketch}
+Zero up to $x=1$; rising concave curve $\ln x$ to height $\ln k$ at $x=k$; level to $x=2k$; straight line down to $0$ at $x=4k$; zero after.
+& \mk{M}{1}\mk{M}{1}\mk{B}{1}\mk{A}{1} & M1 a continuous graph; M1 three (five) pieces; B1 correct vertices; A1 all correct (else). \\
+\mpart{(ii) $a$ and $b$}
+Continuity: $\f(2k)=a-2kb=\ln k$, $\f(4k)=a-4kb=0$, so $a=4kb$, $b=\dfrac{\ln k}{2k}$, $a=2\ln k$.
+& \mk{M}{1}\mk{A}{1} & M1 substitution and solving attempt; A1 both. \\
+Total probability: $1=\displaystyle\int_1^k\ln x\,\dd x+k\ln k+\int_{2k}^{4k}(a-bx)\,\dd x$
+& \mk{M}{1}\mk{M}{1} & M1 total probability 1; M1 the three integrals/areas. \\
+$1=\bigl[x\ln x-x\bigr]_1^k+k\ln k+\bigl[ax-\tfrac12bx^2\bigr]_{2k}^{4k}$
+& \mk{M}{1}\mk{A}{1} & M1 A1 integration by parts. \\
+$1=(k\ln k-k+1)+k\ln k+(2ak-6bk^2)$.
+& \mk{A}{1} & Both of these. \\
+$0=k\ln k-k+k\ln k+4k\ln k-3k\ln k=3k\ln k-k$; $k\ne0$, so $k=\ee^{1/3}$, $a=\frac23$, $b=\frac16\ee^{-1/3}$.
+& \mk{M}{1}\mk{M}{1}\mk{A}{1} & M1 substituting limits and their $a$, $b$ in terms of $k$; M1 obtaining numerical values; A1 all correct. \\
+\mpart{(iii) Median}
+$\displaystyle\int_1^k\ln x\,\dd x=k\ln k-k+1=1-\tfrac23\ee^{1/3}$,
+& \mk{B}{1} & From earlier. \\
+and $1-\frac23\ee^{1/3}<\frac12\Leftarrow\ee^{1/3}>\frac34$, which is true since $\ee^{1/3}>1$: the median is not in the first region.
+& \mk{B}{1} & \\
+$\displaystyle\int_1^k\ln x\,\dd x+k\ln k=1-\tfrac13\ee^{1/3}$, and $1-\frac13\ee^{1/3}>\frac12\Leftarrow\ee^{1/3}<\frac32\Leftarrow\ee<\frac{27}8$, true since $\ee<3$:
+& \mk{B}{1}\mk{B}{1} & B1 the cumulative value; B1 showing the median \emph{is} in the second region. \\
+the median $M$ satisfies $1-\frac23\ee^{1/3}+(M-k)\ln k=\frac12$, so $M=3\ee^{1/3}-\frac32$.
+& \mk{M}{1}\mk{A}{1} & ($\approx2.687$.) \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: many did not justify which region contains the median; the B marks require it.
+\item The density is continuous at $x=1$ since $\ln1=0$; $\ln k=\frac13$, so the level section has height $\frac13$ on $[1.396,2.791]$ and the
+density is zero beyond $4k\approx5.58$.
+\end{examnotes}
+\verified{continuity; total probability 1 by quadrature; the equation $3k\ln k=k$; the two cumulative values; the median by root-finding.}
+
+\end{document}

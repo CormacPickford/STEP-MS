@@ -1,0 +1,746 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2007}{III}{https://step.maths.org/sites/default/files/stepdbquestions/07/07-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/07/07-S3.tex}
+\newcommand{\HA}{OCR, \emph{STEP Mathematics (9465, 9470, 9475) STEP Solutions}, June 2007}
+\newcommand{\cosech}{\operatorname{cosech}}
+\usepackage{needspace}
+\newcommand{\Tfn}{\mathrm{t}}
+\newcommand{\Sfn}{\mathrm{s}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2007}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provadapted!4,colframe=provadapted!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/07/07-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official \emph{mark scheme} for 2007 Paper III has been found. The STEP Support Programme's public collection of
+past Cambridge mark schemes (\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}) has the 2007 Paper II scheme
+(used for this project's Paper II) but none for Paper III, and no Freedom of Information release was found. Cambridge (OCR) did publish
+worked solutions for the 2007 papers, with the examiners' \emph{Report}, in one 56-page scanned booklet, \HA{} (Paper III solutions on
+pp.~30--40, report on pp.~50--51; same Drive folder, file ``2007 STEP Solutions.pdf'', and
+\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2007\%20Solutions.pdf}). It was read from the page
+images. The Paper III solutions are full worked solutions, so every question below is labelled \textbf{adapted}: the method and answers
+agree with that booklet, while the presentation, the mark allocation and the marker guidance were written for this project, partly using
+the examiners' report. None of the fourteen questions is solved in S.~Siklos, \emph{Advanced Problems in Mathematics}. Every final answer
+and key intermediate result was also checked by computer algebra, simulation or numerical integration
+(\texttt{2007/verify/verify\_2007\_S3.py}, 71 checks, all pass).
+
+\textbf{Marking.} Each question is marked out of 20. The booklet gives no marks; the allocations follow the style of the official 2007
+Paper II scheme and later official STEP schemes, and are this project's judgement, not Cambridge Assessment's. The grade boundaries are in
+the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{86}{64}{52}{35}{12.63&38.30&57.56&85.09}{Source: OCR 2007 STEP Solutions booklet, ``Unit Threshold Marks'' (booklet p.~53), official. Full reference and URL: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and notes on the questions}
+The questions were read from the database's \LaTeX{} source (\texttt{07-S3.tex}), downloaded directly. The paper has fourteen questions
+(eight pure, three mechanics, three probability). The booklet's solutions confirm the reading of every question. Points a marker should
+know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q9.} For $\beta<2\alpha-\frac\pi2$ the beads pass through diametrically opposite positions and on to the mirror-image
+configuration before returning. The booklet's period, $\frac4k\arccos\frac{\frac\pi2-\alpha}{\beta-\alpha}$, is the period of the beads' motion;
+the acute angle $\theta$ itself repeats twice as often. At the boundary value $\beta=2\alpha-\frac\pi2$ the beads arrive at opposite ends of a
+diameter with zero speed, where the spring force is radial: they stay there. Verified by integrating the equations of motion.
+\item \textbf{Q14(iii)} asks for a conclusion ``without detailed calculations''. The booklet argues with a single dart; a cleaner argument
+(each dart's distance from the centre is stochastically larger on the square board) is given in the scheme. Monte Carlo confirms the
+conclusion for $n=2,3,7$.
+\item \textbf{Slips in the booklet}, corrected here: Q3(i) writes ``$F_6=5$'' for $F_5=5$; Q8(ii) writes ``$A=B$'' for the constants it has
+called $C$, $D$; Q13(iii) gives the mean jump as ``$q+2p$'' (it is $p+2q$, which its formula uses).
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & $\tan$ of a sum of four angles & $\frac{s_1-s_3}{1-s_2+s_4}=\frac{d-b}{a-c+e}$; quartic $t^4\sin^2\alpha+t^3\sin2\alpha+t^2+t\sin2\alpha+\cos^2\alpha-4p^2=0$ gives $\tan(\sum\theta_i)=0$.\\
+2 & Series from $(1-4x)^{-1/2}$ & differentiate at $x=\frac6{25}$: 60; integrate, $c=-\frac12$, $x=\frac29$: 1.\\
+3 & Fibonacci identities & $2,3,5,8,13,21$; $F_{2n+1}F_{2n-1}-F_{2n}^2=1$; $F_{2n-1}^2+1=F_{2n+1}(F_{2n+1}-2F_{2n}+F_{2n-1})$.\\
+4 & The tractrix & $\frac{\dd y}{\dd x}=\tan t$; $Q=(a\ln\tan\frac t2,0)$, $PQ=a$; $\rho=a\cot t$; $C=(a\ln\tan\frac t2,\,a\cosec t)$.\\
+5 & Higher derivatives of $\ln(x^2-1)$ & $\frac{\dd^ny}{\dd x^n}=\frac{2(-1)^{n-1}(n-1)!\cosh n\theta}{r^n}$; $n=3$: $\frac{4\cosh3\theta}{r^3}$.\\
+6 & Perpendicular chords in a circle & $pq+rs=0$; $n=3$ (and odd $n$): two choices $b_1=\pm\ii a_1$; $n=4$ (and even $n$): any $B_1$.\\
+7 & $\pi$ without $\pi$ & $\Tfn(x)+\Tfn(1/x)=\frac p2$, $\Tfn(1)=\frac p4$; $\Tfn(x)=\Sfn\bigl(\frac x{\sqrt{1+x^2}}\bigr)$; $3\Tfn(\frac1{\sqrt3})=\frac p2$.\\
+8 & Riccati equations via linear ones & $a=\frac x{1+x}$, $b=-\frac1{1+x}$, $u=Ax+B\ee^{-x}$; (ii) $y=\frac{1+\ee^x}{x+\ee^x}$.\\
+9 & Two beads and a spring on a hoop & $\theta=\alpha+(\beta-\alpha)\cos kt$; period $\frac{2\pi}k$ if $\beta>2\alpha-\frac\pi2$, $\frac4k\arccos\frac{\frac\pi2-\alpha}{\beta-\alpha}$ if $\beta<2\alpha-\frac\pi2$; none if $\beta=2\alpha-\frac\pi2$.\\
+10 & Bouncing back along the same path & $2\tan\phi\tan\theta=1$; $R=\frac{V^2\cos^2\theta}{2g\sin\phi}$; $R_{\max}=\frac{V^2}{\sqrt3g}$.\\
+11 & A wheel and a hoop rolling off a table & (i) $F=0$, drop $\frac{ag-u^2}{3g}$; (ii) $F=\frac12mg\sin\theta\ne0$, so it slips first.\\
+12 & A random number of experiments & $\E(N)=n$, $\E(N^2)=\frac{n(4n-1)}3$; $\E(Y)=n\mu$; $\Var(Y)=n\sigma^2+\frac{n(n-1)}3\mu^2$.\\
+13 & A frog jumping into a pond & $u_2=2-q$, $u_3=3-2q+q^2$; $A=\frac{q^2}{(1+q)^2}$, $B=\frac q{(1+q)^2}$, $C=\frac1{1+q}$; $u_n\approx\frac n{p+2q}$.\\
+14 & Darts and enclosing circles & $\frac{n\pi}{n+1}$; $\frac{(n-1)\pi}{n+1}$; square $\frac{4n}{n+1}$; (iii) larger on the square board.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{$\tan$ of a sum of four angles}
+\provenance{adapted}{\HA, Paper III Q1 (p.~30) and the examiners' report. Presentation and marks written for this project.}
+\qsummary{Express $\tan(\theta_1+\theta_2+\theta_3+\theta_4)$ in terms of $t_i=\tan\theta_i$; if the $t_i$ are the roots of $at^4+bt^3+ct^2+dt+e=0$,
+express it in $a,\dots,e$. If $\theta_1,\dots,\theta_4\in[0,2\pi)$ satisfy $p\cos2\theta+\cos(\theta-\alpha)+p=0$, show their sum is $n\pi$. (Ignore
+zero denominators.)}
+
+\begin{marktable}
+\mpart{The tangent formula}
+$\tan\bigl((\theta_1+\theta_2)+(\theta_3+\theta_4)\bigr)=\dfrac{T_{12}+T_{34}}{1-T_{12}T_{34}}$ with $T_{12}=\dfrac{t_1+t_2}{1-t_1t_2}$, $T_{34}=\dfrac{t_3+t_4}{1-t_3t_4}$.
+& \mk{M}{1}\mk{M}{1} & M1 compound angle on the pair sums; M1 substituting for $T_{12}$, $T_{34}$. \\
+Multiplying through by $(1-t_1t_2)(1-t_3t_4)$: $\tan\Bigl(\sum\theta_i\Bigr)=\dfrac{s_1-s_3}{1-s_2+s_4}$, where $s_1=\sum t_i$, $s_2=\sum_{i<j}t_it_j$,
+$s_3=\sum_{i<j<k}t_it_jt_k$, $s_4=t_1t_2t_3t_4$.
+& \mk{A}{1}\mk{A}{1} & A1 numerator; A1 denominator, in a symmetric form. \\
+\mpart{In terms of the coefficients}
+$at^4+bt^3+ct^2+dt+e\equiv a(t-t_1)(t-t_2)(t-t_3)(t-t_4)$ gives $s_1=-\frac ba$, $s_2=\frac ca$, $s_3=-\frac da$, $s_4=\frac ea$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\tan\Bigl(\sum\theta_i\Bigr)=\dfrac{-b+d}{a-c+e}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The equation}
+$\cos2\theta=2\cos^2\theta-1$: $2p\cos^2\theta+\cos\theta\cos\alpha+\sin\theta\sin\alpha=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Dividing by $\cos\theta$: $\cos\alpha+t\sin\alpha=-2p\cos\theta$, where $t=\tan\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Squaring, with $\cos^2\theta=\frac1{1+t^2}$: $(\cos\alpha+t\sin\alpha)^2(1+t^2)=4p^2$, i.e.
+& \mk{M}{1}\mk{A}{1} & M1 squaring and eliminating $\cos\theta$. \\
+$t^4\sin^2\alpha+t^3\sin2\alpha+t^2+t\sin2\alpha+(\cos^2\alpha-4p^2)=0$.
+& \mk{A}{1}\mk{A}{1} & A1 coefficients of $t^3$ and $t$ (equal); A1 the others. \\
+Each $\theta_i$ satisfies the equation, so each $\tan\theta_i$ is a root of this quartic, and they are its four roots.
+& \mk{E}{1} & \\
+So $\tan\bigl(\sum\theta_i\bigr)=\dfrac{-\sin2\alpha+\sin2\alpha}{\sin^2\alpha-1+\cos^2\alpha-4p^2}=\dfrac0{-4p^2}=0$ ($p\ne0$, since for $p=0$ there are only two $\theta$ in range),
+& \mk{M}{1}\mk{A}{1} & M1 substituting the coefficients into the earlier result. \\
+hence $\theta_1+\theta_2+\theta_3+\theta_4=n\pi$ for some integer $n$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: many did not put the first expression into the symmetric form, which hid the link with the roots; a common slip was
+taking $a=1$ by default; many could not produce a quartic in $t=\tan\theta$ (some tried a quartic in $\cos\theta$).
+\item Squaring also admits solutions of $p\cos2\theta-\cos(\theta-\alpha)+p=0$ (i.e.\ $\theta+\pi$), but these have the same tangent, so the
+quartic's roots are still the $\tan\theta_i$. Two of the $\theta_i$ could share a tangent only if $\cos\theta=0$, a case the question excludes.
+\item Equivalent forms of the first result, e.g.\ with the sums written out, are fine.
+\end{examnotes}
+\verified{the $\tan$ formula on 20 random angle sets; Vieta's formulae; the quartic's coefficients; for 1500 random $(p,\alpha)$, every case
+with four roots in $[0,2\pi)$ has root sum a multiple of $\pi$.}
+
+%% =====================================================================
+\question{2}{Series from $(1-4x)^{-1/2}$}
+\provenance{adapted}{\HA, Paper III Q2 (p.~31) and the report. Presentation and marks written for this project.}
+\qsummary{(i) Show $1\cdot3\cdot5\cdots(2n-1)=\frac{(2n)!}{2^nn!}$ and $(1-4x)^{-1/2}=1+\sum_{n\ge1}\frac{(2n)!}{(n!)^2}x^n$ for $|x|<\frac14$.
+(ii) By differentiating, show $\sum_{n\ge1}\frac{(2n)!}{n!(n-1)!}\bigl(\frac6{25}\bigr)^n=60$. (iii) Show $\sum_{n\ge1}\frac{2^{n+1}(2n)!}{3^{2n}(n+1)!\,n!}=1$.}
+
+\begin{marktable}
+\mpart{(i)}
+$1\cdot3\cdot5\cdots(2n-1)=\dfrac{1\cdot2\cdot3\cdots(2n)}{2\cdot4\cdot6\cdots(2n)}=\dfrac{(2n)!}{2^n(1\cdot2\cdots n)}=\dfrac{(2n)!}{2^nn!}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & M1 inserting the even factors; A1 $2\cdot4\cdots2n=2^nn!$; E1 complete (AG). \\
+For $|4x|<1$, i.e.\ $|x|<\frac14$, the binomial series converges:
+& \mk{B}{1} & \\
+$(1-4x)^{-1/2}=1+\displaystyle\sum_{n\ge1}\frac{(-\frac12)(-\frac32)\cdots(-\frac{2n-1}2)}{n!}(-4x)^n=1+\sum_{n\ge1}\frac{1\cdot3\cdots(2n-1)}{n!}(2x)^n$
+& \mk{M}{1}\mk{A}{1} & M1 general term; A1 signs cancel to give this. \\
+$=1+\displaystyle\sum_{n\ge1}\frac{(2n)!}{2^nn!}\cdot\frac{2^nx^n}{n!}=1+\sum_{n\ge1}\frac{(2n)!}{(n!)^2}x^n$.
+& \mk{M}{1}\mk{A}{1} & M1 using the first result; A1 AG. \\
+\mpart{(ii)}
+Differentiating (valid inside the interval of convergence): $2(1-4x)^{-3/2}=\displaystyle\sum_{n\ge1}\frac{(2n)!\,n}{(n!)^2}x^{n-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Multiplying by $x$, with $\frac n{(n!)^2}=\frac1{n!(n-1)!}$: $\dfrac{2x}{(1-4x)^{3/2}}=\displaystyle\sum_{n\ge1}\frac{(2n)!}{n!(n-1)!}x^n$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x=\frac6{25}<\frac14$: $\dfrac{12/25}{(1/25)^{3/2}}=\dfrac{12}{25}\times125=60$.
+& \mk{B}{1}\mk{A}{1} & B1 $x$ in range; A1 AG. \\
+\mpart{(iii)}
+Integrating from $0$: $-\frac12(1-4x)^{1/2}=x+\displaystyle\sum_{n\ge1}\frac{(2n)!\,x^{n+1}}{(n+1)!\,n!}+c$,
+& \mk{M}{1}\mk{A}{1} & M1 integrating term by term; A1 including $\frac1{(n!)^2(n+1)}=\frac1{(n+1)!n!}$. \\
+and $x=0$ gives $c=-\frac12$.
+& \mk{B}{1} & \\
+$x=\frac29=\frac2{3^2}<\frac14$: $-\frac12\cdot\frac13=\frac29+\displaystyle\sum_{n\ge1}\frac{(2n)!\,2^{n+1}}{(n+1)!\,n!\,3^{2n+2}}-\frac12$,
+& \mk{M}{1}\mk{A}{1} & M1 choosing $x=\frac29$. \\
+so $\displaystyle\sum_{n\ge1}\frac{2^{n+1}(2n)!}{3^{2n}(n+1)!\,n!}=9\Bigl(\frac12-\frac16-\frac29\Bigr)=9\times\frac19=1$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: (i) was often unconvincing; (iii) was weaker, with some not thinking of integrating, mishandling ``$+c$'' or not finding the
+value of $x$.
+\item In (iii) the extra factor $3^{-2}$ from $x^{n+1}$ is easily lost; the final A1 needs it.
+\end{examnotes}
+\verified{the product identity for $n\le30$; the series to $x^8$; both sums numerically (2999 and 399 terms); the arithmetic $-\frac16+\frac12-\frac29=\frac19$.}
+
+%% =====================================================================
+\question{3}{Fibonacci identities}
+\provenance{adapted}{\HA, Paper III Q3 (pp.~31--32) and the report. Presentation and marks written for this project.}
+\qsummary{$F_1=F_2=1$, $F_n=F_{n-1}+F_{n-2}$. (i) Write down $F_3,\dots,F_8$. (ii) Prove
+$F_{2k+3}F_{2k+1}-F_{2k+2}^2=-F_{2k+2}F_{2k}+F_{2k+1}^2$. (iii) Prove $F_{2n+1}F_{2n-1}-F_{2n}^2=1$; deduce $F_{2n+1}\mid F_{2n}^2+1$. (iv) Prove
+$F_{2n+1}\mid F_{2n-1}^2+1$.}
+
+\begin{marktable}
+\mpart{(i)}
+$F_3,\dots,F_8=2,\ 3,\ 5,\ 8,\ 13,\ 21$.
+& \mk{B}{2} & B1 for four correct. \\
+\mpart{(ii)}
+$F_{2k+3}F_{2k+1}-F_{2k+2}^2=(F_{2k+2}+F_{2k+1})F_{2k+1}-F_{2k+2}^2$
+& \mk{M}{1}\mk{A}{1} & M1 removing $F_{2k+3}$ (nothing beyond $F_{2k+2}$ may remain). \\
+$=(F_{2k+1}-F_{2k+2})F_{2k+2}+F_{2k+1}^2=-F_{2k}F_{2k+2}+F_{2k+1}^2$, since $F_{2k+2}-F_{2k+1}=F_{2k}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(iii)}
+$n=1$: $F_3F_1-F_2^2=2-1=1$.
+& \mk{B}{1} & \\
+Suppose $F_{2k+1}F_{2k-1}-F_{2k}^2=1$. Then by (ii), $F_{2k+3}F_{2k+1}-F_{2k+2}^2=-F_{2k}F_{2k+2}+F_{2k+1}^2$
+& \mk{B}{1}\mk{M}{1} & B1 hypothesis stated; M1 using (ii). \\
+$=-F_{2k}(F_{2k+1}+F_{2k})+F_{2k+1}^2=F_{2k+1}(F_{2k+1}-F_{2k})-F_{2k}^2=F_{2k+1}F_{2k-1}-F_{2k}^2=1$,
+& \mk{M}{1}\mk{A}{1} & M1 the same kind of rearrangement again. \\
+so the result holds for $n=k+1$, and by induction for all $n\ge1$.
+& \mk{E}{1} & \\
+Adding $F_{2n}^2$: $F_{2n}^2+1=F_{2n+1}F_{2n-1}$, a multiple of $F_{2n+1}$ since $F_{2n-1}$ is an integer.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(iv)}
+This does not follow directly (the subscripts have the other parity). Write $F_{2n-1}=F_{2n+1}-F_{2n}$:
+& \mk{M}{1} & \\
+$F_{2n-1}^2+1=F_{2n+1}^2-2F_{2n+1}F_{2n}+F_{2n}^2+1$
+& \mk{A}{1} & \\
+$=F_{2n+1}^2-2F_{2n+1}F_{2n}+F_{2n-1}F_{2n+1}$, by (iii),
+& \mk{M}{1}\mk{A}{1} & \\
+$=F_{2n+1}\bigl(F_{2n+1}-2F_{2n}+F_{2n-1}\bigr)$, and the bracket is an integer (in fact $F_{2n-3}$),
+& \mk{A}{1} & \\
+so $F_{2n+1}$ divides $F_{2n-1}^2+1$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: (ii) was often correct but rambling; the induction in (iii) was often mishandled (a common error was replacing $n$ by $k/2$);
+(iv) caused difficulty.
+\item In (iii) an induction that only reproduces (ii) without returning to the hypothesis earns at most B1 B1 M1.
+\end{examnotes}
+\verified{(i); the identity in (ii) for $k\le35$; (iii) and both divisibilities for $n\le38$; the quotient $F_{2n+1}-2F_{2n}+F_{2n-1}=F_{2n-3}$.}
+
+%% =====================================================================
+\question{4}{The tractrix}
+\provenance{adapted}{\HA, Paper III Q4 (pp.~32--33) and the report. Presentation and marks written for this project.}
+\qsummary{$x=a(\cos t+\ln\tan\frac12t)$, $y=a\sin t$, $0<t<\frac\pi2$. Show $\frac{\dd y}{\dd x}=\tan t$ and sketch. The tangent at $P$ meets the
+$x$-axis at $Q$: show $PQ=a$. Show the radius of curvature (formula given) is $a\cot t$, and that the centre of curvature $C$ lies vertically
+above $Q$.}
+
+\begin{marktable}
+\mpart{Gradient}
+$\dot y=a\cos t$; \ $\dot x=a\Bigl(-\sin t+\dfrac{\frac12\sec^2\frac t2}{\tan\frac t2}\Bigr)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=a(-\sin t+\cosec t)=\dfrac{a\cos^2t}{\sin t}=a\cos t\cot t$ \ (as $\frac{\frac12\sec^2\frac t2}{\tan\frac t2}=\frac1{2\sin\frac t2\cos\frac t2}=\cosec t$),
+& \mk{A}{1} & \\
+so $\dfrac{\dd y}{\dd x}=\dfrac{a\cos t}{a\cos t\cot t}=\tan t$.
+& \mk{A}{1} & AG. \\
+\mpart{Sketch}
+As $t\to0$: $x\to-\infty$, $y\to0$ (the $x$-axis is an asymptote); as $t\to\frac\pi2$: $(x,y)\to(0,a)$ with the tangent vertical.
+& \mk{B}{1}\mk{B}{1} & B1 asymptote; B1 the end point $(0,a)$ on the $y$-axis, with the $y$-axis tangent there. \\
+$x$ and $y$ both increase with $t$; increasing, concave-up curve in the second quadrant.
+& \mk{B}{1} & Shape. \\
+\mpart{$PQ=a$}
+Tangent: $y-a\sin t=\tan t\bigl(x-a(\cos t+\ln\tan\frac t2)\bigr)$; \ $y=0$ gives $x=a\ln\tan\frac t2$, so $Q=(a\ln\tan\frac t2,0)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$PQ^2=(a\cos t)^2+(a\sin t)^2=a^2$, so $PQ=a$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Radius of curvature}
+$\ddot y=-a\sin t$; \ $\ddot x=a(-\cos t-\cosec t\cot t)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dot x^2+\dot y^2=a^2\cos^2t(\cot^2t+1)=a^2\cot^2t$.
+& \mk{A}{1} & \\
+$\dot x\ddot y-\dot y\ddot x=-a^2\cos^2t+a^2\cos^2t+a^2\cot^2t=a^2\cot^2t$.
+& \mk{A}{1} & \\
+$\rho=\dfrac{(a^2\cot^2t)^{3/2}}{a^2\cot^2t}=a\cot t$ (positive for $0<t<\frac\pi2$).
+& \mk{A}{1} & AG. \\
+\mpart{The centre of curvature}
+The unit normal pointing above the curve is $(-\sin t,\cos t)$ (the tangent direction is $(\cos t,\sin t)$).
+& \mk{M}{1} & \\
+$C=\bigl(x-\rho\sin t,\ y+\rho\cos t\bigr)=\bigl(a\cos t+a\ln\tan\tfrac t2-a\cos t,\ a\sin t+a\cot t\cos t\bigr)=\bigl(a\ln\tan\tfrac t2,\ a\cosec t\bigr)$.
+& \mk{A}{1}\mk{A}{1} & \\
+$C$ and $Q$ have the same $x$-coordinate, so $CQ$ is parallel to the $y$-axis.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: few spotted the standard derivative of $\ln\tan\frac t2$; the sketch was often omitted or wrong; many used long routes
+(e.g.\ the equation of the normal) to find $C$.
+\item The curve is a tractrix: $PQ$, the tangent segment to the asymptote, has constant length $a$.
+\end{examnotes}
+\verified{$\dot x$ and $\frac{\dd y}{\dd x}$ at four values of $t$; $Q$ and $PQ=a$; $\rho=a\cot t$ at four values; $C=(a\ln\tan\frac t2,a\cosec t)$; monotonicity for the sketch.}
+
+%% =====================================================================
+\question{5}{Higher derivatives of $\ln(x^2-1)$}
+\provenance{adapted}{\HA, Paper III Q5 (p.~33) and the report. Presentation and marks written for this project.}
+\qsummary{$y=\ln(x^2-1)$, $x>1$, $r=\sqrt{x^2-1}$, $\coth\theta=x$. Show $\frac{\dd y}{\dd x}=\frac{2\cosh\theta}r$ and
+$\frac{\dd^2y}{\dd x^2}=-\frac{2\cosh2\theta}{r^2}$; find $\frac{\dd^3y}{\dd x^3}$; find and prove the formula for $\frac{\dd^ny}{\dd x^n}$.}
+
+\begin{marktable}
+\mpart{First derivative}
+$\theta>0$ and $r=\sqrt{\coth^2\theta-1}=\cosech\theta$.
+& \mk{B}{1} & \\
+$\dfrac{\dd r}{\dd x}=\dfrac x{\sqrt{x^2-1}}=\coth\theta\sinh\theta=\cosh\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y=2\ln r$, so $\dfrac{\dd y}{\dd x}=\dfrac2r\dfrac{\dd r}{\dd x}=\dfrac{2\cosh\theta}r$.
+& \mk{A}{1} & AG. \\
+\mpart{$\dd\theta/\dd x$}
+$\dfrac{\dd x}{\dd\theta}=-\cosech^2\theta$, so $\dfrac{\dd\theta}{\dd x}=-\sinh^2\theta=-\dfrac1{r^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Second and third derivatives}
+$\dfrac{\dd^2y}{\dd x^2}=\dfrac{2r\sinh\theta\frac{\dd\theta}{\dd x}-2\cosh\theta\frac{\dd r}{\dd x}}{r^2}=\dfrac{2(\cosech\theta\sinh\theta\cdot(-\sinh^2\theta)-\cosh^2\theta)}{r^2}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=-\dfrac{2(\sinh^2\theta+\cosh^2\theta)}{r^2}=-\dfrac{2\cosh2\theta}{r^2}$.
+& \mk{A}{1} & AG. \\
+$\dfrac{\dd^3y}{\dd x^3}=-\dfrac{r^2\cdot4\sinh2\theta\frac{\dd\theta}{\dd x}-2\cosh2\theta\cdot2r\frac{\dd r}{\dd x}}{r^4}=\dfrac4{r^4}\bigl(\sinh2\theta+r\cosh2\theta\cosh\theta\bigr)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac4{r^3}(\sinh2\theta\sinh\theta+\cosh2\theta\cosh\theta)=\dfrac{4\cosh3\theta}{r^3}$.
+& \mk{A}{1} & \\
+\mpart{General formula}
+Conjecture: $\dfrac{\dd^ny}{\dd x^n}=\dfrac{2(-1)^{n-1}(n-1)!\cosh n\theta}{r^n}$.
+& \mk{B}{1}\mk{B}{1} & B1 $\frac{\cosh n\theta}{r^n}$; B1 the constant $2(-1)^{n-1}(n-1)!$. \\
+True for $n=1$ (shown above). Since $\frac1{r^n}=\sinh^n\theta$ and $\frac{\dd}{\dd x}=-\sinh^2\theta\frac{\dd}{\dd\theta}$:
+& \mk{B}{1}\mk{M}{1} & B1 base case; M1 differentiating the $n$th derivative. \\
+$\dfrac{\dd}{\dd\theta}\bigl(\cosh n\theta\sinh^n\theta\bigr)=n\sinh^{n-1}\theta(\sinh n\theta\sinh\theta+\cosh n\theta\cosh\theta)=n\sinh^{n-1}\theta\cosh(n+1)\theta$,
+& \mk{A}{1} & \\
+so $\dfrac{\dd}{\dd x}\Bigl(\dfrac{\cosh n\theta}{r^n}\Bigr)=-n\sinh^{n+1}\theta\cosh(n+1)\theta=-\dfrac{n\cosh(n+1)\theta}{r^{n+1}}$.
+& \mk{A}{1} & \\
+Hence $\dfrac{\dd^{n+1}y}{\dd x^{n+1}}=2(-1)^{n-1}(n-1)!\cdot(-n)\dfrac{\cosh(n+1)\theta}{r^{n+1}}=\dfrac{2(-1)^nn!\cosh(n+1)\theta}{r^{n+1}}$; true for all $n$ by induction.
+& \mk{A}{1}\mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: weak handling of hyperbolic functions meant few got past the second derivative, and unmethodical working hid the
+factorial.
+\item Working in $\theta$ throughout (with $\frac{\dd}{\dd x}=-\sinh^2\theta\frac{\dd}{\dd\theta}$) is the cleanest route and is fully acceptable.
+\end{examnotes}
+\verified{$r=\cosech\theta$; $\frac{\dd r}{\dd x}$, $\frac{\dd\theta}{\dd x}$; the formula for $n=1,\dots,7$ against direct differentiation at three values of $\theta$; the inductive step for $n\le5$.}
+
+%% =====================================================================
+\question{6}{Perpendicular chords in a circle}
+\provenance{adapted}{\HA, Paper III Q6 (pp.~33--34) and the report. Presentation and marks written for this project.}
+\qsummary{$P,Q,R,S$ on $|z|=a$. Show $pq=-a^2\frac{p-q}{p^*-q^*}$; deduce $PQ\perp RS\Rightarrow pq+rs=0$. Points $A_1,\dots,A_n$ ($n\ge3$) and
+$B_1,\dots,B_n$ lie on a circle with $B_iB_{i+1}\perp A_iA_{i+1}$ (indices mod $n$). Show there are only two choices of $B_1$ for $n=3$; give
+the result for $n=4$; state the results for $n>4$.}
+
+\begin{marktable}
+\mpart{The identity}
+$pp^*=qq^*=a^2$.
+& \mk{B}{1} & \\
+$a^2(p-q)=qq^*p-pp^*q=pq(q^*-p^*)=-pq(p^*-q^*)$, so $pq=-a^2\dfrac{p-q}{p^*-q^*}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{Perpendicular chords}
+$PQ\perp RS$: $p-q=k\ii(r-s)$ for some real $k$, so $p^*-q^*=-k\ii(r^*-s^*)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$pq=-a^2\dfrac{k\ii(r-s)}{-k\ii(r^*-s^*)}=a^2\dfrac{r-s}{r^*-s^*}=-rs$, so $pq+rs=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{$n=3$}
+Write $a_i$, $b_i$ for the points. The conditions are $a_1a_2+b_1b_2=0$, $a_2a_3+b_2b_3=0$, $a_3a_1+b_3b_1=0$.
+& \mk{M}{1} & \\
+$b_1^2=\dfrac{(b_1b_2)(b_3b_1)}{b_2b_3}=\dfrac{(-a_1a_2)(-a_3a_1)}{-a_2a_3}=-a_1^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $b_1=\pm\ii a_1$: only two choices of $B_1$ (the ends of the diameter perpendicular to $OA_1$).
+& \mk{A}{1} & \\
+Each works: $b_2=-\frac{a_1a_2}{b_1}$ and $b_3=-\frac{a_2a_3}{b_2}$ lie on the circle and the third condition then holds.
+& \mk{E}{1} & \\
+\mpart{$n=4$}
+The conditions give $b_2=-\dfrac{a_1a_2}{b_1}$, $b_3=-\dfrac{a_2a_3}{b_2}=\dfrac{a_3b_1}{a_1}$, $b_4=-\dfrac{a_3a_4}{b_3}=-\dfrac{a_1a_4}{b_1}$,
+& \mk{M}{1}\mk{A}{1} & \\
+and then $a_4a_1+b_4b_1=a_4a_1-a_1a_4=0$ automatically: only three of the four equations are independent.
+& \mk{A}{1} & \\
+So every point of the circle is a possible $B_1$ (infinitely many choices).
+& \mk{E}{1} & \\
+\mpart{$n>4$}
+Odd $n$: as for $n=3$, exactly two choices ($b_1=\pm\ii a_1$). Even $n$: as for $n=4$, any $B_1$.
+& \mk{B}{1}\mk{B}{1} & \\
+(The chain gives $b_k=\pm\frac{a_kb_1}{a_1}$ or $\pm\frac{a_1a_k}{b_1}$ alternately; closing up forces $b_1^2=-a_1^2$ only when $n$ is odd.)
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the least popular pure question, with little success; the first result was often found using exponential form, but the
+perpendicularity was the stumbling block.
+\item Using $a=1$ (or any radius) throughout is fine, since the conditions are homogeneous.
+\end{examnotes}
+\verified{the identity on 200 random pairs; $s=-\frac{pq}r$ lies on the circle and gives perpendicular chords; for random configurations,
+$n=3$ and $n=5$ work exactly for $b_1=\pm\ii a_1$, and $n=4$, $n=6$ work for every $b_1$.}
+
+%% =====================================================================
+\question{7}{$\pi$ without $\pi$}
+\provenance{adapted}{\HA, Paper III Q7 (pp.~34--35) and the report. Presentation and marks written for this project.}
+\qsummary{$\Sfn(x)=\int_0^x\frac{\dd u}{\sqrt{1-u^2}}$, $\Tfn(x)=\int_0^x\frac{\dd u}{1+u^2}$, $p=2\int_0^\infty\frac{\dd u}{1+u^2}$; no inverse trig functions or $\pi$.
+(i) By $u=\frac1v$ show $\Tfn(x)=\int_{1/x}^\infty\frac{\dd v}{1+v^2}$; find $\Tfn(\frac1x)+\Tfn(x)$; deduce $2\Tfn(1)=\frac p2$. (ii) With $y=\frac u{\sqrt{1+u^2}}$
+show $\frac{\dd u}{\dd y}=(1-y^2)^{-3/2}$, $\Tfn(x)=\Sfn\bigl(\frac x{\sqrt{1+x^2}}\bigr)$ and $\Sfn(\frac1{\sqrt2})=\frac p4$. (iii) With
+$z=\frac{u+1/\sqrt3}{1-u/\sqrt3}$ show $\Tfn(\frac1{\sqrt3})=\int_{1/\sqrt3}^{\sqrt3}\frac{\dd z}{1+z^2}$ and $3\Tfn(\frac1{\sqrt3})=\frac p2$.}
+
+\begin{marktable}
+\mpart{(i)}
+$u=v^{-1}$, $\dd u=-v^{-2}\dd v$, $u=0\mapsto v=\infty$, $u=x\mapsto v=\frac1x$:
+$\Tfn(x)=\displaystyle\int_\infty^{1/x}\frac{-v^{-2}}{1+v^{-2}}\dd v=\int_{1/x}^\infty\frac{\dd v}{v^2+1}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$\Tfn(\frac1x)+\Tfn(x)=\displaystyle\int_0^{1/x}\frac{\dd u}{1+u^2}+\int_{1/x}^\infty\frac{\dd v}{1+v^2}=\int_0^\infty\frac{\dd u}{1+u^2}=\frac12p$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x=1$: $2\Tfn(1)=\frac12p$.
+& \mk{B}{1} & \\
+\mpart{(ii)}
+$y^2(1+u^2)=u^2$, so $u^2=\dfrac{y^2}{1-y^2}$ and $u=\dfrac y{\sqrt{1-y^2}}$ ($u$, $y$ have the same sign).
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd u}{\dd y}=\dfrac{(1-y^2)^{1/2}+y^2(1-y^2)^{-1/2}}{1-y^2}=\dfrac{(1-y^2)+y^2}{(1-y^2)^{3/2}}=\dfrac1{\sqrt{(1-y^2)^3}}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+In $\Tfn(x)$: $1+u^2=\frac1{1-y^2}$, limits $0\mapsto0$, $x\mapsto\frac x{\sqrt{1+x^2}}$:
+& \mk{M}{1} & \\
+$\Tfn(x)=\displaystyle\int_0^{x/\sqrt{1+x^2}}(1-y^2)\cdot\frac{\dd y}{(1-y^2)^{3/2}}=\int_0^{x/\sqrt{1+x^2}}\frac{\dd y}{\sqrt{1-y^2}}=\Sfn\Bigl(\frac x{\sqrt{1+x^2}}\Bigr)$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+$x=1$: $\Sfn(\frac1{\sqrt2})=\Tfn(1)=\frac14p$ by (i).
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(iii)}
+$u=\dfrac{z-\frac1{\sqrt3}}{1+\frac1{\sqrt3}z}$, \ $\dfrac{\dd u}{\dd z}=\dfrac{\frac43}{(1+\frac1{\sqrt3}z)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$1+u^2=\dfrac{(1+\frac z{\sqrt3})^2+(z-\frac1{\sqrt3})^2}{(1+\frac z{\sqrt3})^2}=\dfrac{\frac43(1+z^2)}{(1+\frac z{\sqrt3})^2}$, so $\dfrac{\dd u}{1+u^2}=\dfrac{\dd z}{1+z^2}$; limits $u=0\mapsto z=\frac1{\sqrt3}$, $u=\frac1{\sqrt3}\mapsto z=\sqrt3$:
+$\Tfn(\frac1{\sqrt3})=\displaystyle\int_{1/\sqrt3}^{\sqrt3}\frac{\dd z}{1+z^2}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+Also $\Tfn(\frac1{\sqrt3})=\int_0^{1/\sqrt3}\frac{\dd u}{1+u^2}$ (definition) and $=\int_{\sqrt3}^\infty\frac{\dd v}{1+v^2}$ (part (i)). Adding the three:
+$3\Tfn(\frac1{\sqrt3})=\displaystyle\int_0^\infty\frac{\dd u}{1+u^2}=\frac12p$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\needspace{6\baselineskip}
+\begin{examnotes}
+\item The report: very popular; there were many unconvincing steps in the given results, but it was reasonably well handled.
+\item Any use of $\arctan$, $\arcsin$ or $\pi$ breaks the rules of the question: no credit for that step.
+\end{examnotes}
+\verified{each substitution symbolically or numerically; $\Tfn(x)+\Tfn(\frac1x)=\frac p2$; $\Tfn(x)=\Sfn\bigl(\frac x{\sqrt{1+x^2}}\bigr)$ at three points; the three-piece identity in (iii), by quadrature.}
+
+%% =====================================================================
+\question{8}{Riccati equations via linear ones}
+\provenance{adapted}{\HA, Paper III Q8 (p.~35) and the report. Presentation and marks written for this project.}
+\qsummary{(i) Find $\mathrm a(x)$, $\mathrm b(x)$ so that $u=x$ and $u=\ee^{-x}$ solve $u''+\mathrm a u'+\mathrm b u=0$; give the general
+solution. Show $y=\frac1{3u}\frac{\dd u}{\dd x}$ turns $y'+3y^2+\frac x{1+x}y=\frac1{3(1+x)}$ into that equation, and that the solution with $y(0)=0$ is
+$\frac{1-\ee^{-x}}{3(x+\ee^{-x})}$. (ii) Solve $y'+y^2+\frac x{1-x}y=\frac1{1-x}$ with $y(0)=2$.}
+
+\begin{marktable}
+\mpart{(i) $\mathrm a$ and $\mathrm b$}
+$u=x$: $\mathrm a+x\mathrm b=0$. \ $u=\ee^{-x}$: $\ee^{-x}(1-\mathrm a+\mathrm b)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\mathrm a(x)=\dfrac x{1+x}$, \ $\mathrm b(x)=-\dfrac1{1+x}$.
+& \mk{A}{1}\mk{A}{1} & \\
+General solution $u=Ax+B\ee^{-x}$.
+& \mk{B}{1} & \\
+\mpart{(i) The substitution}
+$y=\dfrac{u'}{3u}\Rightarrow y'=-\dfrac{u'^2}{3u^2}+\dfrac{u''}{3u}$.
+& \mk{M}{1}\mk{A}{1} & \\
+In $(*)$: $3y^2=\frac{u'^2}{3u^2}$ cancels the first term; multiplying by $3u$: $u''+\dfrac x{1+x}u'-\dfrac1{1+x}u=0$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(i) The solution}
+$u=Ax+B\ee^{-x}$, $u'=A-B\ee^{-x}$, so $y=\dfrac{A-B\ee^{-x}}{3(Ax+B\ee^{-x})}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y(0)=0\Rightarrow A=B$ (and $A\ne0$), so $y=\dfrac{1-\ee^{-x}}{3(x+\ee^{-x})}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(ii)}
+Put $y=\dfrac1u\dfrac{\dd u}{\dd x}$: $y'=-\frac{u'^2}{u^2}+\frac{u''}u$, and multiplying by $u$: $u''+\dfrac x{1-x}u'-\dfrac1{1-x}u=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$u=x$: $\frac x{1-x}-\frac x{1-x}=0$ \checkmark; \ $u=\ee^x$: $\ee^x\bigl(1+\frac x{1-x}-\frac1{1-x}\bigr)=0$ \checkmark{} (this is the first equation with $x\to-x$).
+& \mk{B}{1}\mk{B}{1} & \\
+General solution $u=Cx+D\ee^x$; \ $y=\dfrac{C+D\ee^x}{Cx+D\ee^x}$.
+& \mk{A}{1} & \\
+$y(0)=\dfrac{C+D}D=2\Rightarrow C=D$, so $y=\dfrac{1+\ee^x}{x+\ee^x}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: as popular and successful as Q5; arithmetic slips spoilt (i), and the two differences in (ii) (the factor $\frac13$ and the sign
+of $x$) threw most candidates.
+\item In (ii), the substitution $y=\frac{u'}u$ (factor 1, not $\frac13$) is needed because the $y^2$ coefficient is 1.
+\end{examnotes}
+\verified{$\mathrm a$, $\mathrm b$; the transformed equation symbolically; both final solutions satisfy their equations and initial conditions; $u=x$, $\ee^x$ solve the equation in (ii).}
+
+%% =====================================================================
+\question{9}{Two beads and a spring on a hoop}
+\provenance{adapted}{\HA, Paper III Q9 (pp.~35--36) and the report. Presentation and marks written for this project.}
+\qsummary{Beads $A$, $B$ (mass $m$ each) on a smooth horizontal hoop (radius $a$, centre $O$), $2\theta=\angle AOB$ ($\theta$ acute), joined by a
+straight spring with energy $mk^2a^2(\theta-\alpha)^2$ ($\frac\pi4<\alpha<\frac\pi2$). Released from rest with $\theta=\beta$ (compressed). Find
+the period in the two cases depending on $\beta$, and the $\beta$ for which oscillations do not occur.}
+
+\begin{marktable}
+\mpart{Equation of motion}
+The spring forces on the beads are equal and opposite and the system starts at rest, so the beads move symmetrically, each with speed
+$a\dot\theta$.
+& \mk{B}{1} & \\
+Energy: $2\cdot\frac12m(a\dot\theta)^2+mk^2a^2(\theta-\alpha)^2=mk^2a^2(\beta-\alpha)^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\dot\theta^2=k^2\bigl[(\beta-\alpha)^2-(\theta-\alpha)^2\bigr]$.
+& \mk{A}{1} & \\
+Separating (or differentiating: $\ddot\theta=-k^2(\theta-\alpha)$): $\theta-\alpha=(\beta-\alpha)\sin(kt+\phi)$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $\theta=\beta$, $\dot\theta=0$ at $t=0$ give $\theta=\alpha+(\beta-\alpha)\cos kt$.
+& \mk{A}{1} & \\
+\mpart{The cases}
+The largest value of $\theta$ in this motion would be $\alpha-(\beta-\alpha)=2\alpha-\beta$.
+& \mk{B}{1} & \\
+If $2\alpha-\beta<\frac\pi2$, i.e.\ $\beta>2\alpha-\frac\pi2$: simple harmonic motion with period $\dfrac{2\pi}k$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 condition; A1 period. \\
+If $\beta<2\alpha-\frac\pi2$:
+& \mk{B}{1} & \\
+$\theta$ reaches $\frac\pi2$ (beads at opposite ends of a diameter) while still moving; they pass through,
+& \mk{E}{1} & \\
+and the motion is then reflected: the beads continue to the mirror-image position and return, so the motion is SHM until $\theta=\frac\pi2$ in
+each quarter of the cycle.
+& \mk{E}{1} & \\
+A quarter period $t_1$: $\frac\pi2=\alpha+(\beta-\alpha)\cos kt_1$, so the period is $\dfrac4k\arccos\Bigl(\dfrac{\frac\pi2-\alpha}{\beta-\alpha}\Bigr)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{No oscillation}
+If $\beta=2\alpha-\frac\pi2$: $\theta=\frac\pi2$ is reached when $\cos kt=-1$, where $\dot\theta=0$ (and not $\cos kt=1$, the start).
+& \mk{M}{1}\mk{A}{1} & \\
+There the spring lies along a diameter, so its forces are normal to the hoop: the beads remain at rest and oscillations do not occur.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: little attempted; some solved the differential equation, but the three cases eluded candidates.
+\item \emph{Project note.} The booklet's period in the second case is that of the beads' positions (release, opposite, mirror image, opposite,
+release). The acute angle $\theta$ repeats with half this period, $\frac2k\arccos(\cdot)$. Accept that answer only if it is clearly stated
+to be the period of $\theta$; otherwise A0 for the last mark of that case. As $\beta\to2\alpha-\frac\pi2$ from below the period tends to
+$\frac{4\pi}k$, twice the SHM period, because the beads go to the mirror position and back.
+\item $\beta=\alpha$ (spring at natural length) also gives no motion, but the spring is ``held in compression'', so $\beta<\alpha$.
+\end{examnotes}
+\verified{the two periods by integrating the two-bead equations of motion numerically ($\alpha=1.2$, $k=1$; $\beta=1.1$ and $\beta=0.5$); the limit $\frac{4\pi}k$; the boundary case.}
+
+%% =====================================================================
+\question{10}{Bouncing back along the same path}
+\provenance{adapted}{\HA, Paper III Q10 (p.~36) and the report. Presentation and marks written for this project.}
+\qsummary{A particle is projected from a plane inclined at $\phi$ with velocity $(V\cos\theta,V\sin\theta)$ along/perpendicular to the plane
+($\phi+\theta<\frac\pi2$). Write down $x$, $y$. It bounces and returns along the same path: show $2\tan\phi\tan\theta=1$ and
+$R=\frac{V^2\cos^2\theta}{2g\sin\phi}$; then $\frac{2V^2}{gR}=3\sin\phi+\cosec\phi$, so $R_{\max}=\frac{V^2}{\sqrt3g}$.}
+
+\begin{marktable}
+\mpart{Position}
+$(\ddot x,\ddot y)=(-g\sin\phi,-g\cos\phi)$, so
+& \mk{B}{1} & \\
+$x=Vt\cos\theta-\frac12gt^2\sin\phi$, \quad $y=Vt\sin\theta-\frac12gt^2\cos\phi$.
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{Returning along the same path}
+To retrace its path after the bounce the particle must hit the plane at right angles: $\dot x=0$ when $y=0$.
+& \mk{M}{1}\mk{E}{1} & \\
+$y=0$: $t=\dfrac{2V\sin\theta}{g\cos\phi}$. \ $\dot x=0$: $t=\dfrac{V\cos\theta}{g\sin\phi}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Equating: $2\sin\theta\sin\phi=\cos\theta\cos\phi$, i.e.\ $2\tan\phi\tan\theta=1$.
+& \mk{A}{1} & AG. \\
+\mpart{The range}
+Along the plane, $v^2=u^2+2as$ with final $\dot x=0$: $0=V^2\cos^2\theta-2gR\sin\phi$, so $R=\dfrac{V^2\cos^2\theta}{2g\sin\phi}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The identity}
+$\dfrac{2V^2}{gR}=\dfrac{4\sin\phi}{\cos^2\theta}=4\sin\phi(1+\tan^2\theta)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=4\sin\phi\bigl(1+\tfrac14\cot^2\phi\bigr)=4\sin\phi\bigl(1+\tfrac14(\cosec^2\phi-1)\bigr)=3\sin\phi+\cosec\phi$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Largest $R$}
+$R$ is largest when $3s+\frac1s$ is least, $s=\sin\phi\in(0,1)$. By calculus (or AM--GM), the least value is at $s=\frac1{\sqrt3}$,
+& \mk{M}{1}\mk{A}{1} & \\
+which is $<1$ (so attainable), giving $3s+\frac1s=2\sqrt3$;
+& \mk{A}{1} & \\
+so $R_{\max}=\dfrac{2V^2}{2\sqrt3g}=\dfrac{V^2}{\sqrt3g}$.
+& \mk{A}{1} & AG. \\
+The corresponding $\theta$ has $\tan\theta=\frac12\cot\phi$; $\tan\phi\tan\theta=\frac12<1$, so $\phi+\theta<\frac\pi2$ as required.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the most popular mechanics question; most got the first two results but struggled with the identity, and rarely spotted
+the quick deduction of $R_{\max}$ (unwieldy calculus instead).
+\end{examnotes}
+\verified{for 14 values of $\phi$: with $2\tan\phi\tan\theta=1$, $\dot x=0$ on landing, $R$ and the identity; the minimum of $3s+\frac1s$.}
+
+%% =====================================================================
+\question{11}{A wheel and a hoop rolling off a table}
+\provenance{adapted}{\HA, Paper III Q11 (pp.~37--38) and the report. Presentation and marks written for this project.}
+\qsummary{(i) A light wheel (radius $a$) with a hub of mass $m$ rolls at speed $u$ ($u^2<ag$) to the edge of a table. Show that while it
+pivots on the edge the friction is zero, and the hub falls $\frac{ag-u^2}{3g}$ before the rim leaves the table. (ii) A light hoop with masses
+$\frac m2$ at the ends of a diameter (vertical when the centre is above the edge, speed $u$): show the friction is non-zero and the hoop slips before
+losing contact.}
+
+\begin{marktable}
+\mpart{(i) Motion about the edge}
+While in contact (no slipping) the wheel turns about the edge; let $\theta$ be the angle of the edge-to-hub line from the vertical. The hub
+moves on a circle of radius $a$, speed $a\dot\theta$, with $a\dot\theta=u$ at $\theta=0$.
+& \mk{B}{1} & \\
+Energy: $\frac12mu^2+mga=\frac12ma^2\dot\theta^2+mga\cos\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Differentiating (or moments about the edge): $a\ddot\theta=g\sin\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Perpendicular to the edge-to-hub line: $mg\sin\theta-F=ma\ddot\theta$, so $F=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(i) Losing contact}
+Along the line: $mg\cos\theta-N=ma\dot\theta^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$N=0$: $a\dot\theta^2=g\cos\theta$; with the energy equation, $u^2+2ag=3ag\cos\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Hub falls $a-a\cos\theta=a-\dfrac{u^2+2ag}{3g}=\dfrac{ag-u^2}{3g}$ ($>0$ since $u^2<ag$).
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+The lower particle is at the edge and, as the hoop rolls about the edge, stays there at rest; the upper particle (speed $2u$ initially) moves
+on a circle of radius $2a$ about it.
+& \mk{B}{1} & \\
+Energy: $\frac12\cdot\frac m2(2u)^2+\frac m2g(2a)=\frac12\cdot\frac m2(2a)^2\dot\theta^2+\frac m2g(2a)\cos\theta$, i.e.\ $u^2+ag=a^2\dot\theta^2+ag\cos\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Hence (or by moments about the edge) $2a\ddot\theta=g\sin\theta$.
+& \mk{A}{1} & \\
+Perpendicular to the diameter (total weight $mg$; only the upper particle accelerates): $mg\sin\theta-F=\frac m2(2a)\ddot\theta$, so $F=\frac12mg\sin\theta\ne0$ for $\theta>0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Along it: $mg\cos\theta-N=\frac m2(2a)\dot\theta^2$; $N=0$ when $u^2+ag=2ag\cos\theta$, which happens at some $\theta>0$ since $u^2<ag$.
+& \mk{E}{1} & \\
+As $N\to0$, $F\to\frac12mg\sin\theta>0$, but no slipping needs $F\le\mu N\to0$: the hoop slips before it loses contact.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: very few attempts.
+\item In (ii) the drop before $N$ would reach zero is $\frac{ag-u^2}{2g}$ (the booklet notes it); the question asks only for the deduction.
+\item Candidates may treat the wheel/hoop as a rigid body about the edge; the light rim and spokes mean only the particles contribute
+inertia, and the moment of the edge force about the edge is zero.
+\end{examnotes}
+\verified{$a\ddot\theta=g\sin\theta$ and $F=0$ from the energy equation; the contact-loss angle and drop $\frac{ag-u^2}{3g}$; for (ii), $2a\ddot\theta=g\sin\theta$, $F=\frac12mg\sin\theta$ and $\cos\theta=\frac{u^2+ag}{2ag}$ at $N=0$.}
+
+%% =====================================================================
+\question{12}{A random number of experiments}
+\provenance{adapted}{\HA, Paper III Q12 (p.~38) and the report. Presentation and marks written for this project.}
+\qsummary{$N$ is uniform on $\{1,\dots,2n-1\}$: find $\E(N)$, $\E(N^2)$. $Y=\sum_{i=1}^NX_i$ with the $X_i$ independent (of each other and of
+$N$), mean $\mu$, variance $\sigma^2$. Show $\E(Y)=n\mu$, $\mathrm{Cov}(Y,N)=\frac13n(n-1)\mu$; find $\Var(Y)$.}
+
+\begin{marktable}
+\mpart{$N$}
+$\Prob(N=i)=\frac1{2n-1}$; \ $\E(N)=\dfrac1{2n-1}\cdot\dfrac{(2n-1)2n}2=n$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & \\
+$\E(N^2)=\dfrac1{2n-1}\cdot\dfrac{(2n-1)2n(4n-1)}6=\dfrac{n(4n-1)}3$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{$\E(Y)$}
+Given $N=r$: $\E(Y\mid N=r)=r\mu$ (the $X_i$ are independent of $N$).
+& \mk{M}{1}\mk{A}{1} & \\
+$\E(Y)=\dfrac1{2n-1}(\mu+2\mu+\dots+(2n-1)\mu)=\mu\E(N)=n\mu$.
+& \mk{A}{1} & AG. \\
+\mpart{Covariance}
+$\E(YN\mid N=r)=r\E(Y\mid N=r)=r^2\mu$,
+& \mk{B}{1} & \\
+so $\E(YN)=\mu\E(N^2)=\dfrac{n(4n-1)}3\mu$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\mathrm{Cov}(Y,N)=\E(YN)-\E(Y)\E(N)=\dfrac{n(4n-1)}3\mu-n^2\mu=\dfrac13n(n-1)\mu$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Variance}
+$\E(X_i^2)=\sigma^2+\mu^2$, and $(X_1+\dots+X_r)^2=\sum X_i^2+2\sum_{i<j}X_iX_j$
+& \mk{M}{1} & \\
+with $\E(X_iX_j)=\mu^2$ for $i\ne j$ (independence):
+& \mk{B}{1} & \\
+$\E(Y^2\mid N=r)=r(\sigma^2+\mu^2)+r(r-1)\mu^2$.
+& \mk{A}{1} & \\
+$\E(Y^2)=(\sigma^2+\mu^2)\E(N)+\mu^2(\E(N^2)-\E(N))=n\sigma^2+\dfrac{n(4n-1)}3\mu^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Var(Y)=n\sigma^2+\dfrac{n(4n-1)}3\mu^2-n^2\mu^2=n\sigma^2+\dfrac{n(n-1)}3\mu^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: attempts faltered at $\E(Y)$; some ``obtained'' the given results by false logic, which earns no A or E marks.
+\item Equivalent: $\Var(Y)=\E(\Var(Y\mid N))+\Var(\E(Y\mid N))=\sigma^2\E(N)+\mu^2\Var(N)$ with $\Var(N)=\frac{n(n-1)}3$; full marks.
+\end{examnotes}
+\verified{$\E(N)$, $\E(N^2)$, $\E(Y)$, the covariance and $\Var(Y)$ symbolically; and by simulation for $n=4$, $\mu=1.5$, $\sigma=0.7$.}
+
+%% =====================================================================
+\question{13}{A frog jumping into a pond}
+\provenance{adapted}{\HA, Paper III Q13 (pp.~38--39) and the report. Presentation and marks written for this project.}
+\qsummary{Each jump is 1\,m (probability $p$) or 2\,m ($q$). Starting $(n-\frac12)$\,m from the pond: (i) show $p_2(2)=p$; (ii) give $u_1$, find
+$u_2$ and show $u_3=3-2q+q^2$; (iii) given $u_n=A(-q)^{n-1}+B+Cn$, show $C=\frac1{1+q}$, find $A$, $B$, show $u_n\approx\frac n{p+2q}$ for large $n$,
+and explain why.}
+
+\begin{marktable}
+\mpart{(i)}
+From 1.5\,m a 2\,m first jump lands in the pond at once. The first landing is on the 2nd jump exactly when the first jump is 1\,m (to 0.5\,m,
+after which any jump lands): $p_2(2)=p$.
+& \mk{B}{1}\mk{E}{1} & \\
+\mpart{(ii)}
+$u_1=1$.
+& \mk{B}{1} & \\
+$p_2(1)=q$, $p_2(2)=p$,
+& \mk{B}{1} & \\
+so $u_2=q+2p=2-q$.
+& \mk{M}{1}\mk{A}{1} & \\
+From 2.5\,m: $p_3(1)=0$; $p_3(3)=p^2$ (two 1\,m jumps first); $p_3(2)=1-p^2=2q-q^2$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$u_3=2(2q-q^2)+3(1-2q+q^2)=3-2q+q^2$.
+& \mk{A}{1} & AG. \\
+\mpart{(iii) The constants}
+$n=1,2,3$: $A+B+C=1$, \ $-Aq+B+2C=2-q$, \ $Aq^2+B+3C=3-2q+q^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(3)-2(2)+(1)$: $A(q^2+2q+1)=q^2$, so $A=\dfrac{q^2}{(1+q)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(2)-(1)$: $-A(q+1)+C=1-q$, so $C=\dfrac1{1+q}$; then $B=\dfrac q{(1+q)^2}$.
+& \mk{A}{1}\mk{A}{1} & A1 $C$ (AG); A1 $B$. \\
+\mpart{(iii) Large $n$}
+$0<q<1$, so $(-q)^{n-1}\to0$ and $B$ is fixed while $Cn$ grows: $u_n\approx\dfrac n{1+q}=\dfrac n{p+2q}$ (as $p+q=1$).
+& \mk{M}{1}\mk{A}{1} & \\
+The mean length of a jump is $p\cdot1+q\cdot2=p+2q$. Jumps are whole metres, so from $(n-\frac12)$\,m the frog must cover $n$ or $n+1$\,m, i.e.\ about
+$n$\,m; the expected number of jumps is about $\dfrac n{p+2q}$.
+& \mk{E}{1}\mk{E}{1} & E1 mean jump; E1 distance $\approx n$ and the ratio. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the most popular probability question; (i) and (ii) were handled competently, but most got bogged down in (iii) for
+want of a clear strategy for the three equations.
+\item The form of $u_n$ comes from $u_n=1+pu_{n-1}+qu_{n-2}$ (with $u_0=u_{-1}=0$), whose auxiliary equation has roots $1$, $-q$; candidates
+need not derive it.
+\end{examnotes}
+\verified{$u_1,\dots,u_{12}$ from the recurrence against the closed form with these $A$, $B$, $C$; $p_3(2)=2q-q^2$; $C=\frac1{p+2q}$; simulation for $n=40$, $q=0.35$.}
+
+%% =====================================================================
+\question{14}{Darts and enclosing circles}
+\provenance{adapted}{\HA, Paper III Q14 (pp.~39--40) and the report. Presentation and marks written for this project.}
+\qsummary{(i) $n$ darts uniform on a unit disc, centre $O$: expected area of the smallest circle centre $O$ enclosing all the holes; and
+enclosing the $n-1$ holes nearest $O$. (ii) Uniform on a square of side 2, centre $Q$: expected area of the smallest square centre $Q$
+enclosing all holes. (iii) Without detailed calculation: on the square board, is the expected area of the smallest enclosing circle centre $Q$
+larger or smaller than for the disc?}
+
+\begin{marktable}
+\mpart{(i) All $n$ holes}
+For one dart, the smallest circle centre $O$ through the hole has area $W=\pi R^2$; $\Prob(W\le w)=\Prob(R^2\le\frac w\pi)=\frac w\pi$: $W$ is uniform on $[0,\pi]$.
+& \mk{M}{1}\mk{A}{1} & \\
+$X=\max W_i$: $\Prob(X\le x)=(x/\pi)^n$, density $\dfrac n\pi\Bigl(\dfrac x\pi\Bigr)^{n-1}$ on $[0,\pi]$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\E(X)=\displaystyle\int_0^\pi x\cdot\frac n\pi\Bigl(\frac x\pi\Bigr)^{n-1}\dd x=\frac{n\pi}{n+1}$.
+& \mk{A}{1} & \\
+\mpart{(i) The $n-1$ nearest}
+$Y$ is the second-largest $W_i$: $\Prob(x<Y<x+\delta x)\approx n(n-1)\Bigl(\dfrac x\pi\Bigr)^{n-2}\Bigl(1-\dfrac x\pi\Bigr)\dfrac{\delta x}\pi$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\E(Y)=\displaystyle\int_0^\pi x\,n(n-1)\Bigl[\Bigl(\frac x\pi\Bigr)^{n-2}-\Bigl(\frac x\pi\Bigr)^{n-1}\Bigr]\frac{\dd x}\pi=\frac{(n-1)\pi}{n+1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+The smallest square centre $Q$ through a hole at $(x,y)$ (axes along the sides) has half-side $\max(|x|,|y|)$;
+& \mk{B}{1} & \\
+$\Prob(\max(|x|,|y|)\le s)=s^2$, so its area $4s^2$ is uniform on $[0,4]$.
+& \mk{M}{1}\mk{A}{1} & \\
+As in (i), $\E(Z)=\displaystyle\int_0^4 x\cdot\frac n4\Bigl(\frac x4\Bigr)^{n-1}\dd x=\frac{4n}{n+1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(iii)}
+The circle centre $Q$ must reach the farthest hole, so its area is $\pi\max R_i^2$, as on the disc.
+& \mk{B}{1} & \\
+On the square board, $\Prob(R\le r)=\frac{\pi r^2}4<r^2$ for $0<r\le1$ (and $<1$ for $1<r<\sqrt2$), whereas on the disc $\Prob(R\le r)=r^2$:
+& \mk{M}{1}\mk{A}{1} & \\
+each dart's distance from the centre is stochastically larger on the square board (it lands outside the unit circle with probability
+$1-\frac\pi4>0$), so the largest distance is too,
+& \mk{B}{1}\mk{E}{1} & \\
+and the expected area is \textbf{larger} for the square board.
+& \mk{E}{1} & \\
+\end{marktable}
+\enlargethispage{3\baselineskip}
+\qtotal
+\begin{examnotes}
+\item The booklet argues with a single dart: if it lands inside the inscribed unit circle the answer is as for the disc, otherwise larger,
+so the expectation is $\frac\pi4\E(X)+\bigl(1-\frac\pi4\bigr)S>\E(X)$. Accept this or the argument above; a bare statement scores B1 only.
+\item The report: few answers of any substance.
+\end{examnotes}
+\verified{all three expectations exactly (for $n=2,\dots,6$) and by Monte Carlo ($n=2,3,7$); the comparison in (iii) by Monte Carlo.}
+
+\end{document}
