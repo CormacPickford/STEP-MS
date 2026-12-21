@@ -4,7 +4,7 @@
 \newcommand{\MS}{UCLES, \emph{STEP Mathematics Paper II (9470), June 2006: mark scheme} (three files, ``2006 SII MS1--MS3'')}
 \newcommand{\HA}{OCR, \emph{STEP Hints and Answers, June 2006} (9465, 9470, 9475)}
 
-%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter, Q1-Q8.
+%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter, Q1-Q9.
 %% Sources: MS1 = Q1, Q2, Q9-Q13; MS2 = Q14, Q6, Q8, Q7, Q5, Q4; MS3 = Q3. Text extraction drops
 %% relation symbols (neq, geq): read the page images (pdftoppm) for every inequality.
 
@@ -325,5 +325,47 @@ $OH:HA=2:3$. & \mk{B}{1} & \\
 \item Part totals in the official scheme: 2, 2, 2, 4, 4, 5, 1.
 \end{examnotes}
 \verified{$\vect d$, $\vect g$, $\vect h$ by solving the line intersections symbolically in $\lambda$ with $\vect a,\vect c$ independent; $OH:HA=2:3$; numeric check with random trapezia.}
+
+%% =====================================================================
+\question{9}{A ladder standing on a table}
+\provenance{official}{\MS, MS1 Q9 (pp.~3--4): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{A uniform ladder (weight $W$, length $6a$, at $\arctan2$ to the horizontal) stands at the centre of the top of a table (weight
+$2W$, top side $\frac12a$, legs of length $a$) against a smooth wall; friction coefficient $\frac12$ at the foot. A painter of weight $kW$
+climbs. (i) Table fixed: show the ladder never slips. (ii) $k=9$, friction $\frac13$ at the legs: does the table tilt or slip first?}
+
+\begin{marktable}
+\mpart{Notation}
+\multicolumn{3}{@{}p{0.97\linewidth}@{}}{\small Painter at distance $\lambda a$ up the ladder ($0\le\lambda\le6$); $\tan\theta=2$, so
+$\sin\theta=\frac2{\sqrt5}$, $\cos\theta=\frac1{\sqrt5}$. $R_A$, $F_A$: reaction and friction at the foot $A$; $R_B$: wall reaction;
+$G$, $H$: the table legs nearer to and further from the wall, each $\frac14a$ horizontally from $A$; table height $a$. Markers: ignore
+an extra $g$ in the weights; moment equations must actually be equations at some stage and contain the correct number of forces.}\\
+\mpart{(i)}
+Vertically (ladder): $R_A=(k+1)W$. & \mk{B}{1} & \\
+Horizontally (ladder): $R_B=F_A\le\frac12(k+1)W$. & \mk{B}{1}\mk{B}{1} & B1 $R_B=F_A$; B1 friction law (inequality form). \\
+Moments about $A$ (ladder): $W\cdot3a\cos\theta+kW\cdot\lambda a\cos\theta=R_B\cdot6a\sin\theta$, & \mk{M}{1}\mk{A}{1} & M1 must have 3 forces, each times a distance; $\sin\theta$, $\cos\theta$ need not be right yet. A1 correct, unsimplified. \\
+so $R_B=\frac1{12}(3+\lambda k)W$. & \mk{A}{1} & Correct, simplified. \\
+Equilibrium breaks when $\frac1{12}(3+\lambda k)W=\frac12(k+1)W$, & \mk{M}{1} & \\
+i.e.\ $\lambda=6+\dfrac3k$. & \mk{A}{1} & In a useful form. \\
+But $\lambda\le6<6+\frac3k$ for all $k>0$, so the ladder does not slip on the table. & \mk{B}{1} & A good explanation of the result. \\
+\mpart{(ii) $k=9$}
+Vertically (table): $R_G+R_H=R_A+2W=12W$. & \mk{B}{1} & \\
+Horizontally (table): $F_A=F_G+F_H\le\frac13(R_G+R_H)=4W$. & \mk{B}{1}\mk{B}{1} & B1 equation; B1 friction law. \\
+The table slips when $\frac1{12}(3+9\lambda)W=4W$, & \mk{M}{1} & \\
+i.e.\ $\lambda=5$. & \mk{A}{1} & \\
+Moments about $H$ (table): $12W\cdot\frac14a=F_A\cdot a+R_G\cdot\frac12a$. & \mk{M}{1}\mk{A}{1} & M1 correct 3 forces, each times a distance; A1 correct, simplified. \\
+The table turns about $H$ when $R_G=0$: & \mk{M}{1} & \\
+$3W=\frac14W(1+3\lambda)$, so $\lambda=\frac{11}3$. & \mk{A}{1} & \\
+$\frac{11}3<5$, so equilibrium is broken by the table turning about $H$ & \mk{B}{1} & Correct conclusion, with reasons. \\
+when the painter is $\frac{11}3a$ up the ladder. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for (i)} (official): take the painter at the top. $R_A=(k+1)W$ (B1); $R_B=F_A\le\frac12(k+1)W$ (B1 + B1 for
+the friction law, $\ne$ form); moments about $A$: $W\cdot3a\cos\theta+kW\cdot6a\cos\theta=R_B\cdot6a\sin\theta$ (M1 A1, correct unsimplified),
+$R_B=\frac14(1+2k)W$ (A1); $F_{\max}=\frac12(k+1)W$ (M1); a convincing explanation that $R_B$ is always less than this, so the ladder does not
+slip (B2). Total 9.
+\item Part totals in the official scheme: 9, 11.
+\end{examnotes}
+\verified{$R_B$ from the moment equation; $\lambda=6+\frac3k$; slipping at $\lambda=5$, tilting at $\lambda=\frac{11}3$ for $k=9$; a full force balance of ladder and table at both critical points.}
 
 \end{document}

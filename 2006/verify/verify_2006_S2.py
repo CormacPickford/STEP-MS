@@ -179,6 +179,22 @@ sol = sp.solve(list(s1 * av - ((1 - s2) * dv + s2 * gv)), [s1, s2], dict=True)[0
 check("Q8 alpha6 = (2+3lambda)/(5lambda), alpha5 = 2/5: h = (2/5) a, OH:HA = 2:3",
       sp.simplify(sol[s2] - (2 + 3 * lam) / (5 * lam)) == 0 and sp.simplify(sol[s1] - sp.Rational(2, 5)) == 0)
 
+# ---------------------------------------------------------------- Q9
+Wq, aq, kk9, ll = sp.symbols("W a k lambda", positive=True)
+th = sp.atan(2)
+RB = sp.solve(Wq * 3 * aq * sp.cos(th) + kk9 * Wq * ll * aq * sp.cos(th) - sp.Symbol("R") * 6 * aq * sp.sin(th), sp.Symbol("R"))[0]
+check("Q9(i) R_B = (3 + lambda k) W / 12", sp.simplify(RB - (3 + ll * kk9) * Wq / 12) == 0)
+lam_crit = sp.solve(RB - (kk9 + 1) * Wq / 2, ll)[0]
+check("Q9(i) slipping would need lambda = 6 + 3/k > 6 (ladder length 6a)", sp.simplify(lam_crit - (6 + 3 / kk9)) == 0)
+RB9 = RB.subs(kk9, 9)
+lam_slip = sp.solve(RB9 - 4 * Wq, ll)[0]
+# table: moments about H (far leg): weights 12W at 1/4 a, F_A at height a, R_G at 1/2 a
+RG = sp.solve(12 * Wq * aq / 4 - RB9 * aq - sp.Symbol("G") * aq / 2, sp.Symbol("G"))[0]
+lam_tilt = sp.solve(RG, ll)[0]
+check("Q9(ii) k = 9: table slips at lambda = 5, tilts at lambda = 11/3, so it tilts first",
+      lam_slip == 5 and lam_tilt == sp.Rational(11, 3) and lam_tilt < lam_slip)
+check("Q9(ii) 3W = (1/4) W (1 + 3 lambda) at lambda = 11/3", sp.Rational(1, 4) * (1 + 3 * sp.Rational(11, 3)) == 3)
+
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")
     sys.exit(1)
