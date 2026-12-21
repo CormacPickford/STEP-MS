@@ -1,0 +1,565 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2013}{III}{https://step.maths.org/sites/default/files/stepdbquestions/13/13-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/13/13-S3.tex}
+\newcommand{\MS}{the official 2013 STEP~3 mark scheme (Cambridge Assessment)}
+\newcommand{\SOL}{Cambridge Assessment, \emph{STEP Solutions 2013}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2013}}
+\addtolength{\textheight}{1cm}\addtolength{\topmargin}{-0.5cm}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2013}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/13/13-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme (20 pages; file
+``STEP3 2013 - MSfinal.pdf'' in the STEP Support Programme's public Google Drive folder of past mark schemes,
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). Every page was read. The mark values,
+mark types and notes to markers come from that scheme. The working shown here has been rewritten and filled out for this
+project and checked against the scheme, against the official \SOL{} and by computer
+(\texttt{2013/verify/verify\_2013\_S3.py}). Notes marked ``project note'' are this project's additions, not Cambridge's.
+Every final answer in the scheme is correct; the slips found in its working are listed below.
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{85}{63}{48}{27}{12.3&36.6&56.7&85.4}{Source: official \ER. The report prints the same cumulative \% (85.4) for grade~3 on Papers II and III, which may be a slip. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and slips in the official scheme}
+The questions were read from the database's \LaTeX{} source (\texttt{13-S3.tex}), downloaded directly. No transcription
+slip was found. The official scheme has these slips in its working (none changes a final answer):
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q2:} the last series line has a stray $x^4$.
+\item \textbf{Q5(ii):} it concludes ``$p=1$'' for a prime $p$; the correct conclusion is that $d$ has no prime factor, so $b=1$.
+\item \textbf{Q10:} in the ``two rods'' alternative the second term should be $\frac13\cdot\frac{a+x}{2a}M(a+x)^2$.
+\item \textbf{Q11:} one intermediate line of the energy calculation drops a term $+4\sqrt3$; the next line is right.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+Mark types are as printed in the official scheme.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & The $t$-substitution & $I_3=\bigl(\frac94-\frac{8}{3\sqrt3}\bigr)\pi-2$.\\
+2 & A Maclaurin series & Odd terms $\frac{2^{2r}(r!)^2}{(2r+1)!}x^{2r+1}$; sum $\frac{2\pi}{3\sqrt3}$.\\
+3 & A tetrahedron in a sphere & $P_{3,4}=\bigl(-\frac{\sqrt2}3,\pm\sqrt{\frac23},-\frac13\bigr)$; $\sum(XP_i)^4=\frac{64}3$.\\
+4 & Factorising $z^{2n}+1$ & Two cosine product identities.\\
+5 & Irrationality proofs & $\sqrt[n]N$ is an integer or irrational; $r^r$ rational forces $r$ integral.\\
+6 & A complex-number inequality & Holds for $|z|,|w|>1$ and also for $|z|,|w|<1$.\\
+7 & Bounds from an energy function & $|y|\le1$, $\cosh v\le\frac53$, $\cosh w\le\frac54$.\\
+8 & Focal chords of an ellipse & $\sum1/l_j=\frac{(2-k^2)n}{4kd}$.\\
+9 & A floating sphere & $\rho_{\text s}=\frac5{32}\rho$; period $\frac\pi3\sqrt{10R/g}$.\\
+10 & A rod struck by a particle & $x=-\frac a3$ maximises $\omega$, giving $u(1+e)/a$.\\
+11 & A triangle on three springs & $k=4\sqrt3+6$; $V^2=\frac43ag(6+\sqrt3)$.\\
+12 & Counting BA pairs & $\E(S)=\frac{a(b+1)}n$, $\Var(S)=\frac{a(a-1)b(b+1)}{n^2(n-1)}$.\\
+13 & Moment inequalities & $k=2$; $\mu_n\ge\frac{n}{(n+1)M}-\frac{n-1}{n+1}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{The $t$-substitution and a reduction relation}
+\provenance{official}{\MS, Q1 (pp.~1--2). Working written out from the scheme.}
+\qsummary{With $t=\tan\frac x2$ derive $\dd t/\dd x$ and $\sin x$; hence show
+$\int_0^{\pi/2}\frac{\dd x}{1+a\sin x}=\frac{2}{\sqrt{1-a^2}}\arctan\sqrt{\frac{1-a}{1+a}}$ for $0<a<1$. With
+$I_n=\int_0^{\pi/2}\frac{\sin^nx}{2+\sin x}\dd x$, evaluate $I_3$ using $I_{n+1}+2I_n$.}
+
+\begin{marktable}
+$\dfrac{\dd t}{\dd x}=\tfrac12\sec^2\tfrac x2=\tfrac12\bigl(1+\tan^2\tfrac x2\bigr)=\tfrac12(1+t^2)$. & \mk{M}{1}\mk{M}{1} & M1 $\sec^2$; M1 $1+\tan^2$. AG.\\
+$\sin x=2\sin\tfrac x2\cos\tfrac x2=2\tan\tfrac x2\cos^2\tfrac x2=\dfrac{2\tan\frac x2}{\sec^2\frac x2}=\dfrac{2t}{1+t^2}$. & \mk{M}{1}\mk{M}{1}\mk{A}{1} & M1 double angle; M1 $\cos^2=1/\sec^2$; A1 both results correct.\\
+\mpart{The integral}
+$\displaystyle\int_0^{\pi/2}\frac{\dd x}{1+a\sin x}=\int_0^1\frac{1}{1+\frac{2at}{1+t^2}}\cdot\frac{2\,\dd t}{1+t^2}$ & \mk{M}{1} & Full substitution for $x$ and $\dd x$.\\
+$=2\displaystyle\int_0^1\frac{\dd t}{1+2at+t^2}$ & \mk{A}{1} & Fully simplified (condone wrong limits).\\
+$=2\displaystyle\int_0^1\frac{\dd t}{(t+a)^2+(1-a^2)}$; \ put $t+a=\sqrt{1-a^2}\tan u$. & \mk{M}{1} & Complete the square and substitute, with limits (or quote the $\arctan$ form).\\
+$=\dfrac{2}{\sqrt{1-a^2}}\Bigl[\arctan\dfrac{t+a}{\sqrt{1-a^2}}\Bigr]_0^1$ & \mk{M}{1} & Integration and evaluation.\\
+$=\dfrac{2}{\sqrt{1-a^2}}\Bigl(\arctan\dfrac{1+a}{\sqrt{1-a^2}}-\arctan\dfrac{a}{\sqrt{1-a^2}}\Bigr)$. & \mk{A}{1} & \\
+The difference of the two angles lies in $(0,\frac\pi2)$ and its tangent is
+$\dfrac{\frac{1}{\sqrt{1-a^2}}}{1+\frac{a(1+a)}{1-a^2}}$ & \mk{M}{1} & Compound-angle formula.\\
+$=\dfrac{(1-a)}{\sqrt{1-a^2}}=\dfrac{\sqrt{1-a}}{\sqrt{1+a}}$, giving the result. & \mk{A}{1} & AG.\\
+\mpart{$I_3$}
+$I_{n+1}+2I_n=\displaystyle\int_0^{\pi/2}\frac{\sin^nx(\sin x+2)}{2+\sin x}\dd x=\int_0^{\pi/2}\sin^nx\,\dd x$. & \mk{B}{1} & \\
+$I_3+2I_2=\displaystyle\int_0^{\pi/2}\sin^2x\,\dd x=\int_0^{\pi/2}\tfrac12(1-\cos2x)\,\dd x$ & \mk{M}{1} & Using $\cos2x$.\\
+$=\dfrac\pi4$. & \mk{A}{1} & \\
+$I_2+2I_1=\int_0^{\pi/2}\sin x\,\dd x=1$, \ $I_1+2I_0=\dfrac\pi2$. & \mk{B}{1} & Both.\\
+$I_0=\dfrac12\displaystyle\int_0^{\pi/2}\frac{\dd x}{1+\frac12\sin x}=\frac12\cdot\frac{2}{\sqrt{3/4}}\arctan\frac{1}{\sqrt3}$ & \mk{M}{1} & Using the earlier result with $a=\frac12$.\\
+$=\dfrac{\pi}{3\sqrt3}$. & \mk{A}{1} & \\
+$I_3=\dfrac\pi4-2I_2=\dfrac\pi4-2\bigl(1-2I_1\bigr)=\dfrac\pi4-2+4\Bigl(\dfrac\pi2-2I_0\Bigr)$ & \mk{M}{1} & Combining.\\
+$=\Bigl(\dfrac94-\dfrac{8}{3\sqrt3}\Bigr)\pi-2$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the most popular and most successful question (mean about two thirds). Some could not reduce to a single
+$\arctan$; common faults in the last part were failing to reduce to $I_0$, confusing the index, and algebraic slips.
+\end{examnotes}
+\verified{the integral formula for several $a$ and $I_3$, by quadrature.}
+
+%% =====================================================================
+\question{2}{The series for $\arcsin x/\sqrt{1-x^2}$}
+\provenance{official}{\MS, Q2 (pp.~3--4). Working written out from the scheme.}
+\qsummary{For $y=\arcsin x/\sqrt{1-x^2}$ show $(1-x^2)y'-xy-1=0$ and a three-term relation between $y^{(n+2)}$,
+$y^{(n+1)}$ and $y^{(n)}$; find the Maclaurin series with general terms, and sum
+$1+\frac1{3!}+\frac{2^2}{5!}+\frac{2^2\cdot3^2}{7!}+\cdots$. Convergence may be ignored.}
+
+\begin{marktable}
+$\sqrt{1-x^2}\,y=\arcsin x$; differentiate: $\sqrt{1-x^2}\,y'-\dfrac{x}{\sqrt{1-x^2}}y=\dfrac1{\sqrt{1-x^2}}$, & \mk{M}{1}\mk{A}{1} & Product (or quotient) rule.\\
+so $(1-x^2)y'-xy-1=0$. & \mk{M}{1}\mk{A}{1} & Simplification. AG.\\
+\mpart{The general relation, by induction}
+Suppose $(1-x^2)y^{(k+2)}-(2k+3)xy^{(k+1)}-(k+1)^2y^{(k)}=0$ for some $k$. & \mk{E}{1} & \\
+Differentiate: $(1-x^2)y^{(k+3)}-2xy^{(k+2)}-(2k+3)xy^{(k+2)}-(2k+3)y^{(k+1)}-(k+1)^2y^{(k+1)}=0$, & \mk{M}{1} & \\
+i.e.\ $(1-x^2)y^{(k+3)}-(2k+5)xy^{(k+2)}-(k+2)^2y^{(k+1)}=0$: the result for $k+1$. & \mk{A}{1} & \\
+Differentiate the first relation: $(1-x^2)y''-2xy'-xy'-y=0$, & \mk{M}{1} & \\
+i.e.\ $(1-x^2)y''-3xy'-y=0$, the case $n=0$. & \mk{A}{1} & \\
+So by induction it holds for all $n\ge0$, hence for every positive integer $n$. & \mk{E}{1} & Leibniz on the first relation, $n+1$ times, earns M1 A4 A1 for these six marks.\\
+\mpart{Maclaurin series}
+$y(0)=0$; the first relation gives $y'(0)=1$. & \mk{M}{1} & \\
+At $x=0$: $y^{(n+2)}(0)=(n+1)^2y^{(n)}(0)$, so $y''(0)=0$, $y'''(0)=2^2$, $y^{(5)}(0)=4^2\cdot2^2$, \dots & \mk{M}{1} & \\
+$y^{(2r)}(0)=0$, & \mk{A}{1} & \\
+$y^{(2r+1)}(0)=2^{2r}(r!)^2$. & \mk{A}{1} & \\
+So every even power has coefficient zero, and the general odd term is & \mk{M}{1} & \\
+$\dfrac{2^{2r}(r!)^2}{(2r+1)!}x^{2r+1}$. & \mk{A}{1} & \\
+\mpart{The sum}
+$\dfrac yx=1+\dfrac{2^2}{3!}x^2+\dfrac{4^22^2}{5!}x^4+\cdots=\displaystyle\sum_{r\ge0}\frac{(r!)^2}{(2r+1)!}(2x)^{2r}$ & \mk{M}{1} & \\
+Take $x=\frac12$. & \mk{M}{1} & \\
+$y=\dfrac{\pi/6}{\sqrt3/2}=\dfrac{\pi}{3\sqrt3}$, & \mk{A}{1} & \\
+so the sum is $\dfrac{2\pi}{3\sqrt3}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: attempted by six in seven. Trouble arose with the initial case of the induction and with the odd-power
+coefficients; few reached the sum, e.g.\ forgetting to divide by $x$ or using $x=1$.
+\end{examnotes}
+\verified{the differential relations symbolically for $n\le6$, the series coefficients to $x^{13}$, and the sum numerically.}
+
+%% =====================================================================
+\question{3}{A regular tetrahedron in the unit sphere}
+\provenance{official}{\MS, Q3 (p.~5). Working written out from the scheme.}
+\qsummary{$\vect p_1,\dots,\vect p_4$ are the vertices of a regular tetrahedron on the unit sphere, summing to $\vect0$.
+Show $\vect p_i\cdot\vect p_j=-\frac13$. For $X$ on the sphere: (i) $\sum(XP_i)^2=8$; (ii) find the vertices for a given
+placement; (iii) show $\sum(XP_i)^4$ does not depend on $X$.}
+
+\begin{marktable}
+$\vect p_i\cdot\sum_r\vect p_r=0$. & \mk{M}{1} & \\
+By symmetry the three products $\vect p_i\cdot\vect p_j$ ($j\ne i$) are equal, & \mk{M}{1} & \\
+and $\vect p_i\cdot\vect p_i=1$, & \mk{B}{1} & \\
+so $1+3\vect p_i\cdot\vect p_j=0$: $\vect p_i\cdot\vect p_j=-\frac13$. & \mk{A}{1} & AG.\\
+\mpart{(i)}
+$\sum(XP_i)^2=\sum(\vect p_i-\vect x)\cdot(\vect p_i-\vect x)$ & \mk{M}{1} & \\
+$=\sum(\vect p_i\cdot\vect p_i-2\vect x\cdot\vect p_i+\vect x\cdot\vect x)$, & \mk{A}{1} & \\
+$=\sum(2-2\vect x\cdot\vect p_i)=8-2\vect x\cdot\sum\vect p_i$ & \mk{M}{1} & Using $|\vect x|=1$.\\
+$=8$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\vect p_1\cdot\vect p_2=b=-\frac13$, and $a^2+b^2=1$ gives $a^2=\frac89$, & \mk{M}{1} & \\
+so, as $a>0$, $a=\frac{2\sqrt2}3$. & \mk{A}{1} & AG (both $a$ and $b$).\\
+$\vect p_1\cdot\vect p_j=-\frac13$ gives $z=-\frac13$ for $P_3$ and $P_4$. & \mk{B}{1} & \\
+$\vect p_2\cdot\vect p_3=-\frac13$: $\frac{2\sqrt2}3c+\frac19=-\frac13$; & \mk{M}{1} & \\
+$c=-\frac{\sqrt2}3$, & \mk{A}{1} & \\
+and $|\vect p_3|=1$ gives $d=\pm\sqrt{\frac23}$: \ $P_3,P_4=\Bigl(-\frac{\sqrt2}3,\pm\sqrt{\frac23},-\frac13\Bigr)$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$\sum(XP_i)^4=\sum\bigl((\vect p_i-\vect x)\cdot(\vect p_i-\vect x)\bigr)^2=\sum(2-2\vect x\cdot\vect p_i)^2$ & \mk{M}{1} & \\
+$=4\sum(1-\vect x\cdot\vect p_i)^2$. & \mk{A}{1} & AG.\\
+$=16-8\vect x\cdot\sum\vect p_i+4\sum(\vect x\cdot\vect p_i)^2=16+4\sum(\vect x\cdot\vect p_i)^2$ & \mk{M}{1} & \\
+$=16+4\Bigl[z^2+\bigl(\tfrac{2\sqrt2}3x-\tfrac13z\bigr)^2+\bigl(-\tfrac{\sqrt2}3x+\sqrt{\tfrac23}y-\tfrac13z\bigr)^2
++\bigl(-\tfrac{\sqrt2}3x-\sqrt{\tfrac23}y-\tfrac13z\bigr)^2\Bigr]$ & \mk{M}{1} & Substituting the coordinates.\\
+$=16+\tfrac{16}3(x^2+y^2+z^2)$, & \mk{A}{1} & \\
+$=\tfrac{64}3$ since $x^2+y^2+z^2=1$: independent of $X$. & \mk{A}{1} & The value itself is not required.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: attempted by about a seventh, with half marks on average; some errors with signs in (ii); the last part
+discriminated.
+\end{examnotes}
+\verified{the coordinates (unit length and all six products), and both sums at random points of the sphere.}
+
+%% =====================================================================
+\question{4}{Factorising $z^{2n}+1$}
+\provenance{official}{\MS, Q4 (pp.~6--7). Working written out from the scheme.}
+\qsummary{Verify $(z-\ee^{\ii\theta})(z-\ee^{-\ii\theta})=z^2-2z\cos\theta+1$; list the $2n$th roots of $-1$ and factorise
+$z^{2n}+1$ into real quadratics. (i) Put $z=\ii$, $n$ even; (ii) deduce a product of squared cosines for $n$ odd, using a given
+factor $1+z^2$.}
+
+\begin{marktable}
+$(z-\ee^{\ii\theta})(z-\ee^{-\ii\theta})=z^2-z(\ee^{\ii\theta}+\ee^{-\ii\theta})+1$ & \mk{M}{1} & Expanding.\\
+$=z^2-z(\cos\theta+\ii\sin\theta+\cos\theta-\ii\sin\theta)+1$ & \mk{M}{1} & \\
+$=z^2-2z\cos\theta+1$. & \mk{A}{1} & AG.\\
+$\ee^{2n\ii\theta}=-1=\ee^{(2m+1)\pi\ii}$, so the roots are $\ee^{\ii(2m+1)\pi/2n}$, & \mk{B}{1} & \\
+$-n\le m\le n-1$. & \mk{B}{1} & The correct range.\\
+So $z^{2n}+1$ is the product of the $2n$ factors $z-\ee^{\ii(2m+1)\pi/2n}$. & \mk{M}{1} & \\
+Pair the conjugates $\pm\frac{(2k-1)\pi}{2n}$, $k=1,\dots,n$, & \mk{M}{1} & \\
+to get $z^{2n}+1=\displaystyle\prod_{k=1}^n\Bigl(z^2-2z\cos\tfrac{(2k-1)\pi}{2n}+1\Bigr)$. & \mk{A}{1} & AG.\\
+\mpart{(i)}
+$z=\ii$, $n$ even: LHS $=(-1)^n+1=2$. & \mk{B}{1} & \\
+Each factor is $-2\ii\cos\tfrac{(2k-1)\pi}{2n}$, so RHS $=(-2\ii)^n\prod\cos\tfrac{(2k-1)\pi}{2n}$, & \mk{B}{1} & \\
+and $(-2\ii)^n=2^n(-1)^{n/2}$, & \mk{M}{1} & \\
+so $\displaystyle\prod_{k=1}^n\cos\tfrac{(2k-1)\pi}{2n}=(-1)^{n/2}2^{1-n}$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+For $n$ odd the factor with $k=\frac{n+1}2$ is $z^2+1$; cancelling it with $1+z^2$ leaves
+$1-z^2+z^4-\cdots+z^{2n-2}=\prod_{k\ne(n+1)/2}\bigl(z^2-2z\cos\tfrac{(2k-1)\pi}{2n}+1\bigr)$. & \mk{B}{1} & The cancellation must happen before $z=\ii$.\\
+At $z=\ii$ the left side is $1+1+\cdots+1=n$. & \mk{B}{1} & \\
+The right side is $\prod_{k\ne(n+1)/2}\bigl(-2\ii\cos\tfrac{(2k-1)\pi}{2n}\bigr)$, & \mk{M}{1} & \\
+and $\cos\tfrac{(2n-2k+1)\pi}{2n}=-\cos\tfrac{(2k-1)\pi}{2n}$, so the later cosines repeat the earlier ones with a sign change. & \mk{M}{1} & \\
+RHS $=(-2\ii)^{n-1}(-1)^{\frac{n-1}2}\cos^2\tfrac{\pi}{2n}\cdots\cos^2\tfrac{(n-2)\pi}{2n}$ & \mk{A}{1} & \\
+$(-2\ii)^{n-1}=2^{n-1}(-1)^{\frac{n-1}2}$, & \mk{A}{1} & \\
+so RHS $=2^{n-1}\cos^2\tfrac{\pi}{2n}\cos^2\tfrac{3\pi}{2n}\cdots\cos^2\tfrac{(n-2)\pi}{2n}$, & \mk{A}{1} & \\
+and hence the product of squares is $n\,2^{1-n}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: attempted by just over two thirds, about a third of the marks on average. Few gave all the roots in the
+stated range or explained the link to the factors; (ii) usually failed through not cancelling $1+z^2$.
+\end{examnotes}
+\verified{the factorisation at random complex points and both cosine products for $n\le14$.}
+
+%% =====================================================================
+\question{5}{Irrational roots and rational powers}
+\provenance{official}{\MS, Q5 (p.~8). Working written out from the scheme.}
+\qsummary{Using only that $a\mid bc$ with $\gcd(a,b)=1$ implies $a\mid c$: (i) if $q^nN=p^n$ with $\gcd(p,q)=1$, show
+$N=kp^n$, find $q$ and deduce that $\sqrt[n]N$ is an integer or irrational; (ii) from $a^ad^b=b^ac^b$ prove that $r^r$
+rational with $r$ a positive rational forces $r$ to be an integer.}
+
+\begin{marktable}
+\mpart{(i)}
+$p$ divides $p^n=q\cdot q^{n-1}N$, & \mk{E}{1} & \\
+and $\gcd(p,q)=1$, so $p$ divides $q^{n-1}N$. & \mk{E}{1} & \\
+Repeating the argument, $p$ divides $N$: write $N=pQ_1$. & \mk{E}{1} & \\
+Then $q^nQ_1=p^{n-1}$, and the same argument gives $p\mid Q_1$, & \mk{E}{1} & \\
+and so on, until $N=kp^n$ with $k$ a positive integer. & \mk{E}{1} & \\
+Then $q^nkp^n=p^n$, so $q^nk=1$ and $q=1$. & \mk{E}{1} & \\
+If $\sqrt[n]N=p/q$ in lowest terms then $q^nN=p^n$, so $q=1$ and $\sqrt[n]N=p$ is an integer. & \mk{E}{1} & \\
+Otherwise it cannot be written in this form: it is irrational. & \mk{E}{1} & \\
+\mpart{(ii)}
+$b^a$ divides $a^ad^b$ and is coprime to $a^a$, so (as in (i)) $b^a\mid d^b$: $d^b=kb^a$. & \mk{E}{1} & \\
+Substituting, $a^akb^a=b^ac^b$, so $a^ak=c^b$. & \mk{E}{1} & \\
+$c^b$ divides $a^ad^b$ and is coprime to $d^b$, so $c^b\mid a^a$: $a^a=k'c^b$. & \mk{E}{1} & \\
+Then $k'c^bk=c^b$, & \mk{E}{1} & \\
+so $k'k=1$, $k=1$ and $d^b=b^a$. & \mk{E}{1} & AG.\\
+If a prime $p$ divides $d$ then $p\mid d^b=b^a$. & \mk{E}{1} & \\
+If $p\nmid b$ then by the assumed result $p\mid b^{a-1}$, and repeating gives a contradiction; so $p\mid b$. & \mk{E}{1} & \\
+With $p^m\,\|\,d$ and $p^n\,\|\,b$, the powers of $p$ in $d^b=b^a$ give $mb=na$, & \mk{E}{1} & \\
+so $b=\dfrac{na}m$. & \mk{B}{1} & \\
+$p^n\mid b$, so $p^n\mid bm=na$; as $p\mid b$ and $\gcd(a,b)=1$, $p^n\mid n$, hence $p^n\le n$. & \mk{E}{1} & AG.\\
+But $p^n>n$ (given, $y^x>x$) when $n\ge1$. So no prime divides $d$: $d=1$, and then $b^a=1$, giving $b=1$. & \mk{E}{1} & \\
+If $r=\frac ab$ and $r^r=\frac cd$ (both in lowest terms) then $\frac{a^a}{b^a}=\frac{c^b}{d^b}$, i.e.\ $a^ad^b=b^ac^b$; so $b=1$ and $r$ is a positive integer. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the least successfully answered question (about a quarter of the marks). Almost all missed that only the
+stated divisibility property is needed, and argued in ways valid only for primes.
+\end{examnotes}
+\verified{(i) and the conclusion of (ii) by exhaustive search over small values.}
+
+%% =====================================================================
+\question{6}{An inequality for complex numbers}
+\provenance{official}{\MS, Q6 (pp.~9--10). Working written out from the scheme.}
+\qsummary{Show $|z-w|\le|z|+|w|$ by a diagram. With $E=zw^*+z^*w+2|zw|$: (i) $|z-w|^2=(|z|+|w|)^2-E$, so $E$ is real and
+non-negative; (ii) $|1-zw^*|^2=(1+|zw|)^2-E$. Hence bound $\frac{|z-w|}{|1-zw^*|}$ when $|z|,|w|>1$; does it hold when both
+are less than 1?}
+
+\begin{marktable}
+\begin{tikzpicture}[scale=0.9,>=Stealth]
+\coordinate (O) at (0,0); \coordinate (A) at (3.2,0.9); \coordinate (B) at (1.2,1.8);
+\draw[->] (O)--(A) node[midway,below]{\footnotesize$z$}; \draw[->] (O)--(B) node[midway,left]{\footnotesize$w$};
+\draw[->] (B)--(A) node[midway,above]{\footnotesize$z-w$};
+\node[below] at (O) {\footnotesize$O$}; \node[right] at (A) {\footnotesize$A$}; \node[above] at (B) {\footnotesize$B$};
+\end{tikzpicture}
+& \mk{B}{1} & Triangle with $z$, $w$, $z-w$.\\
+$BA\le OA+OB$ (triangle inequality), & \mk{B}{1} & \\
+so $|z-w|\le|z|+|w|$. & \mk{B}{1} & AG.\\
+\mpart{(i)}
+$|z-w|^2=(z-w)(z^*-w^*)$ & \mk{M}{1} & Conjugates.\\
+$=|z|^2+|w|^2-(E-2|zw|)$ & \mk{M}{1} & Algebra and substitution.\\
+$=(|z|+|w|)^2-E$. & \mk{A}{1} & AG.\\
+$|z-w|^2$ and $(|z|+|w|)^2$ are real, so $E$ is real; & \mk{E}{1} & \\
+and $|z-w|\le|z|+|w|$ gives $E\ge0$. & \mk{E}{1} & AG.\\
+\mpart{(ii)}
+$|1-zw^*|^2=(1-zw^*)(1-z^*w)$ & \mk{M}{1} & \\
+$=1+|z|^2|w|^2-(E-2|zw|)$ & \mk{M}{1} & \\
+$=(1+|zw|)^2-E$. & \mk{A}{1} & AG.\\
+\mpart{The inequality}
+For $|z|,|w|>1$: $E(1-|z|^2)(1-|w|^2)\ge0$, & \mk{M}{1} & \\
+i.e.\ $E\bigl(1+2|zw|+|zw|^2-|z|^2-2|zw|-|w|^2\bigr)\ge0$, & \mk{M}{1} & \\
+so $E\bigl[(1+|zw|)^2-(|z|+|w|)^2\bigr]\ge0$, & \mk{M}{1} & \\
+whence $-E(|z|+|w|)^2\ge-E(1+|zw|)^2$. & \mk{M}{1} & \\
+Add $(1+|zw|)^2(|z|+|w|)^2$: \ $(|z|+|w|)^2\bigl[(1+|zw|)^2-E\bigr]\ge(1+|zw|)^2\bigl[(|z|+|w|)^2-E\bigr]$, & \mk{M}{1} & \\
+so $\dfrac{(|z|+|w|)^2}{(1+|zw|)^2}\ge\dfrac{(|z|+|w|)^2-E}{(1+|zw|)^2-E}=\dfrac{|z-w|^2}{|1-zw^*|^2}$. & \mk{A}{1} & \\
+All quantities are non-negative, so taking square roots preserves the inequality: the bound holds. & \mk{E}{1} & \\
+$|zw^*|>1$, so $1-zw^*\ne0$ and the division is legitimate. & \mk{E}{1} & \\
+If $|z|,|w|<1$ then again $(1-|z|^2)(1-|w|^2)>0$ and $|zw^*|<1$, so the same working applies: yes, it still holds. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scheme: the last part (apart from the final mark) may be written in reverse with $\iff$ signs; then check that the
+two E marks are earned and that each implication really is two-way.
+\item The report: expanding with $z=x+\ii y$ made far more work than using conjugates; many mishandled inequalities, and
+even correct solutions often omitted that the roots are positive and the denominator non-zero.
+\end{examnotes}
+\verified{both identities symbolically and the inequality on 20\,000 random pairs inside and outside the unit circle.}
+
+%% =====================================================================
+\question{7}{Bounding solutions of differential equations}
+\provenance{official}{\MS, Q7 (p.~11). Working written out from the scheme.}
+\qsummary{Use an energy-like function $E$ to bound solutions of three initial-value problems: (i) $y''+y^3=0$, show
+$|y|\le1$; (ii) $v''+xv'+\sinh v=0$, show $\cosh v\le\frac53$; (iii) $w''+(5\cosh x-4\sinh x-3)w'+w\cosh w+2\sinh w=0$,
+show $\cosh w\le\frac54$, for $x\ge0$ in (ii) and (iii).}
+
+\begin{marktable}
+\mpart{(i)}
+$E=y'^2+\frac12y^4$: \ $E'=2y'y''+2y^3y'$ & \mk{M}{1} & \\
+$=2y'(y''+y^3)=0$ for all $x$. & \mk{A}{1} & \\
+So $E$ is constant, equal to $E(0)=\frac12$. & \mk{A}{1} & \\
+$\frac12y^4=\frac12-y'^2\le\frac12$, & \mk{M}{1} & \\
+so $|y(x)|\le1$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$E=v'^2+2\cosh v$: \ $E'=2v'(v''+\sinh v)$ & \mk{M}{1} & \\
+$=-2xv'^2$, & \mk{A}{1} & \\
+which is $\le0$ for $x\ge0$. & \mk{A}{1} & AG.\\
+$E(0)=0+2\cosh\ln3=\frac{10}3$. & \mk{B}{1} & \\
+So $E(x)\le\frac{10}3$ for $x\ge0$, & \mk{B}{1} & \\
+and $2\cosh v\le\frac{10}3-v'^2\le\frac{10}3$: $\cosh v\le\frac53$. & \mk{B}{1} & AG.\\
+\mpart{(iii)}
+$E=w'^2+2(w\sinh w+\cosh w)$ & \mk{B}{1}\mk{B}{1} & The second term is the point: its derivative is $2(w\cosh w+2\sinh w)w'$.\\
+$E'=2w'(w''+w\cosh w+2\sinh w)$ & \mk{M}{1} & \\
+$=-2w'^2(5\cosh x-4\sinh x-3)$. & \mk{A}{1} & \\
+$5\cosh x-4\sinh x-3=\frac12(\ee^x+9\ee^{-x}-6)=\frac12\ee^{-x}(\ee^x-3)^2$ & \mk{M}{1} & \\
+$\ge0$, so $E'\le0$ for $x\ge0$. & \mk{A}{1} & \\
+$E(0)=\frac12+2=\frac52$. & \mk{B}{1} & \\
+So $2\cosh w\le\frac52-w'^2-2w\sinh w$, & \mk{B}{1} & \\
+and $w'^2\ge0$, $w\sinh w\ge0$, so $\cosh w\le\frac54$ for $x\ge0$. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: attempted by three quarters. Common faults were wrong derivatives of $E$, arguing only from stationary
+points, and in (iii) assuming rather than proving that $5\cosh x-4\sinh x-3\ge0$.
+\end{examnotes}
+\verified{the three expressions for $E'$ symbolically and the bounds along numerical solutions.}
+
+%% =====================================================================
+\question{8}{Focal chords of an ellipse}
+\provenance{official}{\MS, Q8 (p.~12). Working written out from the scheme.}
+\qsummary{Evaluate $\sum_{r=0}^{n-1}\ee^{2\ii(\alpha+r\pi/n)}$ ($n\ge2$). A curve is defined by $r=ks$ ($0<k<1$), with $r$ the
+distance from $O$ and $s$ from a line at distance $d$. For $n$ lines through $O$ at angles $\pi/n$ apart, with chord lengths
+$l_j$, show $\sum1/l_j=\frac{(2-k^2)n}{4kd}$.}
+
+\begin{marktable}
+The sum is $\ee^{2\ii\alpha}\bigl(1+\ee^{2\ii\pi/n}+\ee^{4\ii\pi/n}+\dots+\ee^{2\ii(n-1)\pi/n}\bigr)$ & \mk{B}{1} & \\
+$=\ee^{2\ii\alpha}\,\dfrac{1-\ee^{2\pi\ii}}{1-\ee^{2\ii\pi/n}}$ & \mk{M}{1}\mk{A}{1} & Geometric series.\\
+$=0$, & \mk{A}{1} & \\
+the denominator being non-zero since $n\ge2$. & \mk{E}{1} & \\
+From the diagram $d=r\cos\theta+s$, so $s=d-r\cos\theta$. & \mk{M}{1}\mk{A}{1} & May be written down.\\
+$r=ks=k(d-r\cos\theta)$, & \mk{M}{1} & \\
+so $r=\dfrac{kd}{1+k\cos\theta}$. & \mk{M}{1}\mk{A}{1} & \\
+The chord along $L_j$ has length $r(\theta)+r(\theta+\pi)$ with $\theta=\alpha+(j-1)\pi/n$: & \mk{M}{1} & \\
+$l_j=\dfrac{kd}{1+k\cos\theta}+\dfrac{kd}{1-k\cos\theta}$ & \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{2kd}{1-k^2\cos^2\theta}$. & \mk{B}{1} & \\
+$\displaystyle\sum_{j=1}^n\frac1{l_j}=\sum_{j=1}^n\frac{1-k^2\cos^2(\alpha+(j-1)\pi/n)}{2kd}$ & \mk{M}{1} & \\
+using $\cos^2\theta=\frac12(1+\cos2\theta)$, & \mk{B}{1} & \\
+$=\dfrac1{2kd}\Bigl(n-\dfrac{k^2}2\displaystyle\sum_{j=0}^{n-1}\bigl(1+\cos2(\alpha+j\pi/n)\bigr)\Bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac1{2kd}\Bigl(n-\dfrac{nk^2}2-\dfrac{k^2}2\,\mathrm{Re}\displaystyle\sum_{j=0}^{n-1}\ee^{2\ii(\alpha+j\pi/n)}\Bigr)$ & \mk{M}{1} & Using the first result.\\
+$=\dfrac{(2-k^2)n}{4kd}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: attempted by about a seventh, a third of the marks on average. Many did not recognise the geometric
+progression; the polar equation was usually the one success.
+\end{examnotes}
+\verified{the complex sum and the chord-length identity for many random $n$, $\alpha$, $k$, $d$.}
+
+%% =====================================================================
+\question{9}{A floating sphere}
+\provenance{official}{\MS, Q9 (p.~13). Working written out from the scheme.}
+\qsummary{A sphere (radius $R$, density $\rho_{\text s}$) floats in liquid of density $\rho$ with its centre $x<R$ above the
+surface. Find the displaced volume, derive the equation of motion, find $\rho_{\text s}$ given equilibrium at $x=\frac R2$,
+and the period of small oscillations.}
+
+\begin{marktable}
+Measuring $t$ downwards from the centre, $V=\displaystyle\int_x^R\pi(R^2-t^2)\,\dd t$ & \mk{M}{1}\mk{A}{1} & Slicing.\\
+$=\pi\bigl[R^2t-\tfrac13t^3\bigr]_x^R$ & \mk{A}{1} & \\
+$=\dfrac\pi3(2R^3-3R^2x+x^3)$. & \mk{A}{1} & AG.\\
+Newton's second law (upwards): & \mk{M}{1} & All three terms needed.\\
+$\tfrac43\pi R^3\rho_{\text s}\ddot x=\tfrac\pi3(2R^3-3R^2x+x^3)\rho g-\tfrac43\pi R^3\rho_{\text s}g$, & \mk{A}{2} & A1 if one error.\\
+so $4R^3\rho_{\text s}(g+\ddot x)=(2R^3-3R^2x+x^3)\rho g$. & \mk{A}{1} & AG.\\
+At equilibrium $x=\frac R2$, $\ddot x=0$: & \mk{M}{1} & \\
+$4R^3\rho_{\text s}=\bigl(2-\tfrac32+\tfrac18\bigr)R^3\rho=\tfrac58R^3\rho$, & \mk{A}{1} & \\
+so $\rho_{\text s}=\tfrac5{32}\rho$. & \mk{A}{1} & \\
+\mpart{Small oscillations}
+Let $x=\frac R2+y$. & \mk{M}{1} & \\
+$\tfrac58R^3(\ddot y+g)=\Bigl(2R^3-3R^2\bigl(\tfrac R2+y\bigr)+\bigl(\tfrac R2+y\bigr)^3\Bigr)g$ & \mk{M}{1}\mk{A}{1} & \\
+$\tfrac58R^3\ddot y=g\bigl(\tfrac58R^3-\tfrac94R^2y+\tfrac32Ry^2+y^3-\tfrac58R^3\bigr)$ & \mk{M}{1}\mk{A}{1} & Expand.\\
+$\tfrac58R^3\ddot y=g\bigl(-\tfrac94R^2y+\tfrac32Ry^2+y^3\bigr)$ & \mk{A}{1} & ft, but there must be no constant term.\\
+For small $y$, $\ddot y\approx-\dfrac{18g}{5R}y$: & \mk{A}{1} & ft.\\
+simple harmonic, with period $2\pi\sqrt{\dfrac{5R}{18g}}$ & \mk{M}{1} & \\
+$=\dfrac\pi3\sqrt{\dfrac{10R}g}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: attempted by about a fifth. Common faults were building the volume from hemispheres and cones, and
+linearising for small $x$ instead of small $y$; many reached equilibrium but not the oscillations.
+\end{examnotes}
+\verified{the volume integral, the density, the linearisation and the period (against numerical integration of a small oscillation).}
+
+%% =====================================================================
+\question{10}{A pivoted rod struck by a particle}
+\provenance{official}{\MS, Q10 (pp.~14--15). Working written out from the scheme.}
+\qsummary{Find the moment of inertia of a rod (mass $M$, length $2a$) about $P$, distance $a-x$ from $A$. Free to turn about $P$,
+it is struck at $B$ by a mass $m$ at speed $u$, restitution $e$; find $\omega$. For $m=2M$ find the $x$ maximising $\omega$.}
+
+\begin{marktable}
+By the parallel axes rule, & \mk{M}{1} & Or integration, or two rods of lengths $a-x$ and $a+x$.\\
+$I=\tfrac13Ma^2+Mx^2$ & \mk{A}{1} & \\
+$=\tfrac13M(a^2+3x^2)$. & \mk{A}{1} & AG.\\
+Angular momentum about $P$ is conserved ($PB=a+x$; $v$ is the particle's velocity afterwards): & \mk{M}{1} & \\
+$mu(a+x)=mv(a+x)+\tfrac13M(a^2+3x^2)\omega$. & \mk{A}{1}\mk{A}{1}\mk{A}{1} & One per correct term.\\
+Restitution: & \mk{M}{1} & \\
+$(a+x)\omega-v=eu$. & \mk{A}{1} & \\
+Substitute for $v$: & \mk{M}{1} & \\
+$mu(a+x)=m\bigl((a+x)\omega-eu\bigr)(a+x)+\tfrac13M(a^2+3x^2)\omega$, & \mk{A}{1} & \\
+so $\omega=\dfrac{3mu(1+e)(a+x)}{M(a^2+3x^2)+3m(a+x)^2}$. & \mk{A}{1} & AG.\\
+\mpart{$m=2M$}
+$\omega=\dfrac{6u(1+e)(a+x)}{a^2+3x^2+6(a+x)^2}$. & \mk{B}{1} & \\
+$\dfrac{\dd\omega}{\dd x}=\dfrac{6u(1+e)\bigl[a^2+3x^2+6(a+x)^2-(a+x)(6x+12(a+x))\bigr]}{\bigl(a^2+3x^2+6(a+x)^2\bigr)^2}$ & \mk{M}{1}\mk{A}{1} & \\
+Set $\dfrac{\dd\omega}{\dd x}=0$: & \mk{M}{1} & \\
+$5a^2+18ax+9x^2=0$, $(a+3x)(5a+3x)=0$, so $x=-\frac a3$ (as $x=-\frac{5a}3$ is off the rod). & \mk{A}{1} & \\
+$\dfrac{\dd\omega}{\dd x}$ has the sign of $-(a+3x)(5a+3x)$: positive for $-a\le x<-\frac a3$, negative for $x>-\frac a3$, so this is the maximum. & \mk{E}{1} & \\
+$\omega=\dfrac{6u(1+e)\cdot\frac23a}{\frac43a^2+\frac{24}9a^2}$ & \mk{M}{1} & \\
+$=\dfrac{u(1+e)}a$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: most found the moment of inertia and many the angular velocity; some wrongly conserved linear momentum;
+many algebra slips when differentiating, and very few showed the value is a maximum.
+\end{examnotes}
+\verified{the moment of inertia, the solution of the impact equations and the maximisation.}
+
+%% =====================================================================
+\question{11}{A triangle suspended by three springs}
+\provenance{official}{\MS, Q11 (p.~16). Working written out from the scheme.}
+\qsummary{Three masses $m$ at the corners of a light triangle of side $\sqrt3a$ hang from a point by three springs (natural
+length $a$, modulus $kmg$). Find the tension when the springs are at $\theta$ to the horizontal; given equilibrium at
+$\theta=\frac\pi6$ find $k$; released from $\theta=\frac\pi3$, find the speed through equilibrium.}
+
+\begin{marktable}
+Each vertex is $\frac23\cdot\sqrt3a\sin\frac\pi3=a$ from the centre, & \mk{B}{1} & \\
+so each spring has length $\dfrac{a}{\cos\theta}$. & \mk{M}{1}\mk{A}{1} & \\
+$T=\dfrac{kmg\bigl(\frac{a}{\cos\theta}-a\bigr)}a=\dfrac{kmg(1-\cos\theta)}{\cos\theta}$. & \mk{M}{1}\mk{A}{1} & AG.\\
+Resolving vertically: $3T\sin\theta=3mg$, so $T\sin\theta=mg$. & \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{kmg(1-\cos\theta)}{\cos\theta}\sin\theta=mg$ & \mk{M}{1}\mk{A}{1} & \\
+so $k=\dfrac{\cos\theta}{(1-\cos\theta)\sin\theta}$. & \mk{B}{1} & \\
+At $\theta=\frac\pi6$: $k=\dfrac{\sqrt3/2}{(1-\sqrt3/2)\cdot\frac12}=\dfrac{2\sqrt3}{2-\sqrt3}$ & \mk{M}{1} & \\
+$=4\sqrt3+6$. & \mk{A}{1} & AG.\\
+\mpart{Energy}
+The masses are $a\tan\theta$ below the point: gravitational energy $-3mga\tan\frac\pi3$ at release, $-3mga\tan\frac\pi6$ at equilibrium. & \mk{B}{1} & Both.\\
+Elastic energy $\tfrac32kmga\Bigl(\dfrac1{\cos\theta}-1\Bigr)^2$ for the three springs. & \mk{B}{1} & At least one correct (or one third of these, for one spring).\\
+Conserve energy: & \mk{M}{1} & \\
+$-3mga\sqrt3+\tfrac32kmga=-3mga\tfrac1{\sqrt3}+\tfrac32kmga\bigl(\tfrac2{\sqrt3}-1\bigr)^2+\tfrac32mV^2$. & \mk{A}{1}\mk{A}{1} & A1 surds; A1 completely correct.\\
+$V^2=-2\sqrt3ag+(4\sqrt3+6)ag+\tfrac2{\sqrt3}ag-(4\sqrt3+6)\bigl(\tfrac2{\sqrt3}-1\bigr)^2ag$ & \mk{M}{1}\mk{A}{1} & ft.\\
+Since $(4\sqrt3+6)\bigl(\tfrac2{\sqrt3}-1\bigr)^2=\tfrac{4\sqrt3}3-2$, \ $V^2=ag\Bigl(8+\dfrac{4\sqrt3}3\Bigr)=\dfrac{4ag}3(6+\sqrt3)$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: attempted by about a fifth. Most got the first two results; in the last, some omitted gravitational
+energy or used a wrong elastic energy, and surds caused many errors.
+\end{examnotes}
+\verified{the tension, $k$ and $V^2$ exactly.}
+
+%% =====================================================================
+\question{12}{Counting BA pairs in a random arrangement}
+\provenance{official}{\MS, Q12 (pp.~17--18). Working written out from the scheme.}
+\qsummary{$a$ letters A and $b$ letters B are arranged at random ($a,b\ge2$, $n=a+b$). $X_1$ indicates A first, $X_k$
+indicates BA ending at place $k$, and $S=\sum X_i$. (i) Find $\E(X_i)$ and $\E(S)$. (ii) Find $\E(X_1X_j)$, the double sum
+of $\E(X_iX_j)$ over $j\ge i+2\ge4$, and $\Var(S)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(X_1=1)=\dfrac an$. & \mk{B}{1} & \\
+There are $\dfrac{n!}{a!\,b!}$ arrangements, & \mk{B}{1} & \\
+of which $\dfrac{(n-2)!}{(a-1)!\,(b-1)!}$ have B in place $k-1$ and A in place $k$, & \mk{B}{1} & \\
+so $\Prob(X_k=1)=\dfrac{ab}{n(n-1)}$ for $2\le k\le n$. & \mk{B}{1} & \\
+$\E(X_1)=\dfrac an$, & \mk{B}{1} & \\
+$\E(X_i)=\dfrac{ab}{n(n-1)}$ for $i\ne1$. & \mk{B}{1} & \\
+$\E(S)=\dfrac an+(n-1)\dfrac{ab}{n(n-1)}=\dfrac{a(b+1)}n$. & \mk{B}{1} & AG.\\
+\mpart{(ii)(a)}
+$X_1X_j=1$ only if the letters in places $1,j-1,j$ are A, B, A. & \mk{E}{1} & \\
+Probability $\dfrac{(n-3)!}{(a-2)!\,(b-1)!}\Big/\dfrac{n!}{a!\,b!}=\dfrac{a(a-1)b}{n(n-1)(n-2)}$, & \mk{B}{1} & \\
+which is $\E(X_1X_j)$. & \mk{B}{1} & AG.\\
+\mpart{(ii)(b)}
+For $j\ge i+2$, $X_iX_j=1$ needs B, A in places $i-1,i$ and B, A in places $j-1,j$. & \mk{E}{1} & \\
+Probability $\dfrac{(n-4)!}{(a-2)!\,(b-2)!}\Big/\dfrac{n!}{a!\,b!}=\dfrac{a(a-1)b(b-1)}{n(n-1)(n-2)(n-3)}$. & \mk{B}{1} & \\
+So $\displaystyle\sum_{j=i+2}^n\E(X_iX_j)=(n-i-1)\frac{a(a-1)b(b-1)}{n(n-1)(n-2)(n-3)}$, & \mk{B}{1} & \\
+and $\displaystyle\sum_{i=2}^{n-2}(n-i-1)=\frac{(n-3)(n-2)}2$, & \mk{B}{1} & \\
+giving $\dfrac{a(a-1)b(b-1)}{2n(n-1)}$. & \mk{B}{1} & AG.\\
+\mpart{(ii)(c)}
+$S^2=\sum X_i^2+2\sum_{i<j}X_iX_j$, with $X_i^2=X_i$ and $X_iX_{i+1}=0$. & \mk{B}{1} & \\
+$\E(S^2)=\dfrac{a(b+1)}n+2(n-2)\dfrac{a(a-1)b}{n(n-1)(n-2)}+\dfrac{a(a-1)b(b-1)}{n(n-1)}
+=\dfrac{a(b+1)}n+\dfrac{a(a-1)b(b+1)}{n(n-1)}$. & \mk{B}{1} & \\
+$\Var(S)=\E(S^2)-\dfrac{a^2(b+1)^2}{n^2}$ & \mk{M}{1} & \\
+$=\dfrac{a(b+1)\bigl(n-a(b+1)\bigr)}{n^2}+\dfrac{a(a-1)b(b+1)}{n(n-1)}$, and $n-a(b+1)=-b(a-1)$, & \mk{A}{1} & \\
+so $\Var(S)=\dfrac{a(a-1)b(b+1)}{n^2}\Bigl(\dfrac n{n-1}-1\Bigr)=\dfrac{a(a-1)b(b+1)}{n^2(n-1)}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scheme: many marks can be implied by later correct expressions, but beware ``reasoned methods'' that work round
+the given answers.
+\item The report: the least popular question. Many never wrote a probability, treated the variables as independent, or had
+errors that cancelled to give the printed result.
+\end{examnotes}
+\verified{all the results by enumerating every arrangement for $a,b\le7$.}
+
+%% =====================================================================
+\question{13}{Bounds on moments from a bounded density}
+\provenance{official}{\MS, Q13 (pp.~19--20). Working written out from the scheme.}
+\qsummary{$X$ on $[0,1]$ has density $\f\le M$ and distribution function $F$. (a) Show $0\le F(x)\le Mx$ and an integration
+identity for $\int_0^12gF\f$. (b) $Y$ has density $kF\f$: find $k$, bound $\E(Y^n)$ by $\mu_{n+1}=\E(X^{n+1})$ on both
+sides, and deduce a lower bound for $\mu_n$.}
+
+\begin{marktable}
+\mpart{(a)(i)}
+$0\le\f(t)\le M$, so $\int_0^x0\,\dd t\le\int_0^x\f(t)\,\dd t\le\int_0^xM\,\dd t$, & \mk{M}{1} & \\
+i.e.\ $0\le\bigl[F(t)\bigr]_0^x\le\bigl[Mt\bigr]_0^x$, & \mk{M}{1} & \\
+and $F(0)=0$, so $0\le F(x)\le Mx$. & \mk{A}{1} & AG.\\
+\mpart{(a)(ii)}
+By parts with $u=g$, $v'=2F\f$, $v=F^2$: & \mk{M}{1}\mk{A}{1} & \\
+$\int_0^12gF\f\,\dd x=\bigl[gF^2\bigr]_0^1-\int_0^1g'F^2\,\dd x$, & \mk{M}{1} & \\
+and $F(1)=1$, $F(0)=0$, so the bracket is $g(1)$: & \mk{A}{1} & \\
+$\int_0^12gF\f\,\dd x=g(1)-\int_0^1g'F^2\,\dd x$. & \mk{A}{1} & AG.\\
+\mpart{(b)(i)}
+$\int_0^1kF(y)\f(y)\,\dd y=1$. & \mk{M}{1} & \\
+Use (a)(ii) with $g$ constant $=\frac k2$: $\frac k2=1$, & \mk{M}{1} & \\
+$k=2$. & \mk{A}{1} & \\
+\mpart{(b)(ii)}
+$\E(Y^n)=\int_0^12y^nF\f\,\dd y\le\int_0^12My^{n+1}\f\,\dd y$ & \mk{M}{1} & \\
+$=2M\mu_{n+1}$. & \mk{A}{1} & AG.\\
+By (a)(ii) with $g=y^n$: $\E(Y^n)=1-n\int_0^1y^{n-1}F^2\,\dd y$. & \mk{M}{1} & \\
+$\int_0^1y^{n-1}F^2\,\dd y\le M\int_0^1y^nF\,\dd y$, & \mk{M}{1} & \\
+and by parts $\int_0^1y^nF\,\dd y=\Bigl[\dfrac{y^{n+1}}{n+1}F\Bigr]_0^1-\int_0^1\dfrac{y^{n+1}}{n+1}\f\,\dd y=\dfrac{1-\mu_{n+1}}{n+1}$. & \mk{M}{1} & \\
+So $\E(Y^n)\ge1+\dfrac{nM}{n+1}\mu_{n+1}-\dfrac{nM}{n+1}$. & \mk{A}{1} & AG.\\
+\mpart{(b)(iii)}
+Hence $1+\dfrac{nM}{n+1}\mu_{n+1}-\dfrac{nM}{n+1}\le2M\mu_{n+1}$. & \mk{M}{1} & \\
+$M(n+2)\mu_{n+1}\ge(n+1)-nM$, so $\mu_{n+1}\ge\dfrac{n+1}{(n+2)M}-\dfrac n{n+2}$. & \mk{A}{1} & \\
+Replacing $n$ by $n-1$ ($n\ge1$): $\mu_n\ge\dfrac{n}{(n+1)M}-\dfrac{n-1}{n+1}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scheme: in (b)(i) candidates may use $g(x)=\lambda k$ for any constant $\lambda$.
+\item The report: (a) and (b)(i) were generally correct; many stopped at (b)(ii), though some did (iii) without it.
+\end{examnotes}
+\verified{every result for several bounded densities.}
+
+\end{document}
