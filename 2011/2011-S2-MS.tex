@@ -1,0 +1,911 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2011}{II}{https://step.maths.org/sites/default/files/stepdbquestions/11/11-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/11/11-S2.tex}
+\newcommand{\MS}{Cambridge Assessment, official mark scheme for STEP Mathematics Paper II, 2011 (``STEP 2 2011 Mark Scheme'')}
+\newcommand{\SOL}{Cambridge Assessment, \emph{STEP Solutions 2011, Mathematics STEP 9465/9470/9475}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2011}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2011}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/11/11-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (14 typed pages). A copy is in the STEP
+Support Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). Every page was read. Every mark, its type and every
+marker note below come from that scheme. The scheme gives outline working, so the full working shown here was written for this project
+and checked against the scheme, the official \SOL{} (62 pages; Paper II on pp.~46--55) and the \ER{} (Paper II on pp.~15--18), both at
+\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/}. Every final answer agrees with the scheme.
+Slips in the scheme's working are corrected and listed below. Notes marked ``project note'' are this project's additions, not
+Cambridge's. Every final answer and key intermediate result was also checked by computer algebra, exact arithmetic or numerical
+computation (\texttt{2011/verify/verify\_2011\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{83}{62}{49}{29}{10.0&30.9&52.8&85.3}{Source: official \ER, ``Explanation of Results''. Full reference and URL: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{Slips in the official scheme, and notes on the questions}
+The questions were read from the database's \LaTeX{} source (\texttt{11-S2.tex}), downloaded directly. Paper II has thirteen
+questions (eight pure, three mechanics, two probability and statistics); the six best answers count. No transcription slip that
+matters was found.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q2(i).} The scheme lists the values of $\frac{4z^3-k^2}3$ for $z=5,6,7$ as ``$\frac{100}3$, $88$, $324=18^2$''. For
+$z=6$ the value is $\frac{464}3$, not $88$. The conclusion is unaffected.
+\item \textbf{Q4(iii).} The scheme gives $\alpha=6^\circ$ and $66^\circ$ (and notes $45^\circ$). \emph{Project note:} $42^\circ$ and
+$78^\circ$ also satisfy the equation and follow from the same ``hence'' argument, so any two of $6^\circ,42^\circ,66^\circ,78^\circ$
+should earn the marks. The complete set of solutions in $(0^\circ,90^\circ)$ is $6^\circ,42^\circ,45^\circ,66^\circ,78^\circ$.
+\item \textbf{Q5.} In its alternative for the last part the scheme writes $2ab\cos\theta=-3a^2$; it should be $-3b^2$. Its
+conclusion $a=b\sqrt6$ is right.
+\item \textbf{Q8.} The scheme's final sum adds $\bigl(-\frac{\pi^3}{48}+\frac\pi4\bigr)$, which would give
+$\frac{\pi^3}8+\frac\pi2$. That quantity is the area under the lower arc and must be \emph{subtracted}; the final answer
+$\frac{\pi^3}6$ is right. One intermediate integration by parts also has a sign slip in a term that vanishes at both limits. The
+question asks for a sketch, but the scheme gives no marks for it.
+\item \textbf{Q9.} The scheme's case $\frac12<e<1$ omits $e=1$; the same argument covers it.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages (\ER: ``a candidate
+reaching the correct answer will receive full marks, regardless of the method used''). Where the question gives an answer (AG), the
+final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Graphs and surd equations & (i) $x=1$; (ii) one root, $x=-\frac25(1+\sqrt{11})$.\\
+2 & Sums of two cubes & $20=(\frac17)^3+(\frac{19}7)^3$; $19=(\frac13)^3+(\frac83)^3=(\frac32)^3+(\frac52)^3$.\\
+3 & Increasing functions & $\sin x\ge x\cos x$; $\frac{\arcsin x}x\ge\frac x{\sin x}$; $\tan x\arctan x\ge x^2$.\\
+4 & Trigonometric equations & $\theta=18^\circ,30^\circ,90^\circ,150^\circ,162^\circ$; $\sin x=\pm\frac14\pm\frac14\sqrt5$; $\alpha=6^\circ,66^\circ$ (also $42^\circ,78^\circ$).\\
+5 & Reflections with vectors & $\lambda=\frac{2\vect a\cdot\vect b}{\vect a\cdot\vect a}$, $\mu=\frac{4(\vect a\cdot\vect b)^2}{a^2b^2}-1$; $\mu=\lambda+1$; $\cos\angle AOB=-\sqrt{3/8}$, $D$ mid-point of $AB$.\\
+6 & A family of integrals & $I=\frac{\f'\f^{n+1}}{n+1}-\frac{k\f^{n+3}}{(n+1)(n+3)}$; $\frac{\sec^2x\tan^5x}5-\frac{2\tan^7x}{35}$; $\frac{\sec x(\sec x+\tan x)^6}5-\frac{(\sec x+\tan x)^7}{35}$.\\
+7 & Sequences $\lambda^n\pm\mu^n$ & $\sum a_r=b_{n+1}/\sqrt2$; double sum $\frac12b_{n+1}^2$ ($n$ odd), $\frac12b_{n+1}^2-2$ ($n$ even); difference $2$ ($n$ even), $0$ ($n$ odd).\\
+8 & The involute of a circle & $t_0=\frac\pi2$; area above axis $\frac{7\pi^3}{48}+\frac{3\pi}4$; area swept $\frac{\pi^3}6$.\\
+9 & Collisions with a wall & $v_A=(1-e)u$, $v_B=(1+2e)u$.\\
+10 & Two linked projectiles & $H=\frac{u^2\sin^2\theta}{2g}$; $D=\frac{u^2\sin\theta\cos\theta}g$; $\tan\theta=2$.\\
+11 & A particle on three strings & $T=\frac{W}{\sqrt3}$, $U=\frac{\sqrt6\,W}5$, $V=\frac W5$.\\
+12 & A match of three-point games & $w=\frac{1-p^2}{2-p}$; not monotonic (turns at $p=2-\sqrt3$); $k=\frac75$; $p=0$: never ends.\\
+13 & Measures of skewness & $\gamma=-\frac{2\sqrt2}5$, $D=2-\sqrt5$, $P=6\sqrt2-9$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Graphs and surd equations}
+\provenance{official}{\MS, Q1 (p.~1). Working written out in full here.}
+\qsummary{(i) Sketch $y=\sqrt{1-x}+\sqrt{3+x}$ and use it to show that $\sqrt{1-x}+\sqrt{3+x}=x+1$ has one real root; find it. (ii)
+Find graphically how many real roots $2\sqrt{1-x}=\sqrt{3+x}+\sqrt{3-x}$ has, and solve it.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.4cm,height=5.4cm,axis lines=middle,xmin=-3.8,xmax=2,ymin=-0.6,ymax=3.6,xtick={-3,-1,1},ytick={1,2},
+  xlabel={$x$},ylabel={$y$},title={\small (i)},clip=true]
+\addplot[domain=-90:90,samples=121,thick,blue] ({-1+2*sin(x)},{sqrt(2-2*sin(x))+sqrt(2+2*sin(x))});
+\addplot[domain=-1.6:1.8,thick,red] {x+1};
+\addplot[only marks,mark=*] coordinates {(-3,2) (1,2)};
+\node[font=\scriptsize] at (axis cs:-1,3.15) {$(-1,2\sqrt2)$};
+\node[font=\scriptsize] at (axis cs:1.45,1.75) {$(1,2)$};
+\node[font=\scriptsize] at (axis cs:-3,1.7) {$(-3,2)$};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=7.4cm,height=5.4cm,axis lines=middle,xmin=-4,xmax=4,ymin=-0.6,ymax=5,xtick={-3,1,3},ytick={2,4},
+  xlabel={$x$},ylabel={$y$},title={\small (ii)},clip=true]
+\addplot[domain=0:2.3,samples=101,thick,blue] ({1-x^2},{2*x});
+\addplot[domain=-90:90,samples=121,thick,red] ({3*sin(x)},{sqrt(3+3*sin(x))+sqrt(3-3*sin(x))});
+\node[font=\scriptsize,blue] at (axis cs:-2.6,4.6) {$y=2\sqrt{1-x}$};
+\node[font=\scriptsize,red] at (axis cs:2.1,4.1) {$y=\sqrt{3+x}+\sqrt{3-x}$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i) The sketch}
+The domain is $-3\le x\le1$.
+& \mk{B}{1} & \\
+The end points $(-3,2)$ and $(1,2)$ lie on the graph.
+& \mk{B}{1} & \\
+The $y$-intercept is $(0,\,1+\sqrt3)$.
+& \mk{B}{1} & \\
+$x\mapsto-2-x$ swaps the two surds, so the graph is symmetric in the line $x=-1$.
+& \mk{B}{1} & \\
+Correct shape: an arch with a smooth, rounded top.
+& \mk{B}{1} & Ignore the gradient at the end points, but no vertex at the peak. \\
+Maximum at $(-1,\,2\sqrt2)$.
+& \mk{B}{1} & \\
+The line $y=x+1$ drawn correctly on the same diagram.
+& \mk{B}{1} & It passes through $(-1,0)$ and $(1,2)$. \\
+The line and the curve cross only once, so the equation has only one real root:
+& \mk{E}{1} & \\
+$x=1$.
+& \mk{B}{1} & $\sqrt0+\sqrt4=2$. \\
+\mpart{(ii) Graphs}
+$y=2\sqrt{1-x}$ is the upper half of a parabola, starting at $(1,0)$.
+& \mk{B}{1} & \\
+$y=\sqrt{3+x}+\sqrt{3-x}$ is an arch on $[-3,3]$.
+& \mk{B}{1} & \\
+The curves meet exactly once, so there is one real root.
+& \mk{E}{1} & \\
+\mpart{(ii) Solution}
+Squaring: $4-4x=(3+x)+(3-x)+2\sqrt{9-x^2}$,
+& \mk{M}{1} & \\
+so $\sqrt{9-x^2}=-(2x+1)$.
+& \mk{A}{1} & \\
+Squaring again: $9-x^2=4x^2+4x+1$,
+& \mk{M}{1} & After suitable rearrangement. \\
+so $5x^2+4x-8=0$.
+& \mk{A}{1} & \\
+Solving the quadratic:
+& \mk{M}{1} & \\
+$x=\dfrac{-4\pm\sqrt{16+160}}{10}=-\tfrac25\bigl(1\pm\sqrt{11}\bigr)$.
+& \mk{A}{1} & \\
+The root is $x=-\tfrac25\bigl(1+\sqrt{11}\bigr)$.
+& \mk{A}{1} & Or an exact equivalent. \\
+A valid reason for this choice: e.g.\ the graphs meet at negative $x$ (or $\sqrt{9-x^2}=-(2x+1)$ needs $x\le-\frac12$).
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: popular and high-scoring. Common weaknesses: drawing a corner at the top of the arch, drawing the line so that it
+misses the end point $(1,2)$, and misreading what $\sqrt{\ }$ means when sketching $y=2\sqrt{1-x}$.
+\item The booklet: the infinite gradient at the end points was neither rewarded nor penalised.
+\end{examnotes}
+\verified{the end points, intercept, symmetry and maximum; both equations solved numerically (one root each); the quadratic and the
+rejected root.}
+
+%% =====================================================================
+\question{2}{Sums of two cubes}
+\provenance{official}{\MS, Q2 (pp.~2--3). Working written out in full here.}
+\qsummary{Positive integers with $x<y$ satisfy $x^3+y^3=kz^3$. (List the first ten cubes.) (i) If $x+y=k$, show that
+$z^3=k^2-3kx+3x^2$, deduce that $(4z^3-k^2)/3$ is a square and $\frac14k^2\le z^3<k^2$, and find a solution for $k=20$. (ii) Using
+$x+y=z^2$, find two solutions for $k=19$.}
+
+The cubes are $1,8,27,64,125,216,343,512,729,1000$. \emph{The scheme awards no marks for the list.}
+
+\begin{marktable}
+\mpart{(i) $x+y=k$}
+$x^3+y^3=(x+y)(x^2-xy+y^2)$, so $k(x^2-xy+y^2)=kz^3$ with $y=k-x$.
+& \mk{M}{1} & Substituting in. \\
+$z^3=x^2-x(k-x)+(k-x)^2=k^2-3kx+3x^2$, i.e.\ $3x^2-3kx+k^2-z^3=0$.
+& \mk{A}{1} & Correct, identifiable quadratic (AG). \\
+$x=\dfrac{3k\pm\sqrt{9k^2-12(k^2-z^3)}}6=\tfrac12\Bigl(k\pm\sqrt{\dfrac{4z^3-k^2}3}\Bigr)$; \ $x$ real needs
+$4z^3-k^2\ge0$,
+& \mk{M}{1} & Considering the discriminant. \\
+i.e.\ $z^3\ge\frac14k^2$.
+& \mk{A}{1} & AG. \\
+$x$ is an integer, so $\dfrac{4z^3-k^2}3=(k-2x)^2$ is a perfect square.
+& \mk{E}{1} & AG, explained. \\
+The roots are $x$ and $y$, both positive: the smaller needs $k-\sqrt{\frac{4z^3-k^2}3}>0$, i.e.\ $3k^2>4z^3-k^2$,
+& \mk{M}{1} & Or: $z^3=k^2-3xy<k^2$ since $x,y>0$. \\
+i.e.\ $z^3<k^2$.
+& \mk{A}{1} & AG. \\
+\mpart{(i) $k=20$}
+$100\le z^3<400$, so $z=5,6,7$.
+& \mk{M}{1} & Using the given results for a small set of $z$. \\
+$\dfrac{4z^3-400}3=\dfrac{100}3,\ \dfrac{464}3,\ 324=18^2$.
+& \mk{M}{1} & Testing with the other condition. \\
+So $z=7$, $(x,y)=(1,19)$: \ $20=\bigl(\tfrac17\bigr)^3+\bigl(\tfrac{19}7\bigr)^3$.
+& \mk{A}{1} & \\
+\mpart{(ii) $x+y=z^2$, $k=19$}
+$(x+y)(x^2-xy+y^2)=kz\cdot z^2$, so $x^2-x(z^2-x)+(z^2-x)^2=kz$.
+& \mk{M}{1} & Substituting in. \\
+$3x^2-3z^2x+z^4-kz=0$.
+& \mk{A}{1} & Correct, identifiable quadratic. \\
+$x=\tfrac12\Bigl(z^2\pm\sqrt{\dfrac{4kz-z^4}3}\Bigr)$; \ $x$ real needs $4kz-z^4\ge0$,
+& \mk{M}{1} & Considering the discriminant. \\
+i.e.\ $z^3\le4k$.
+& \mk{A}{1} & \\
+and $\dfrac{4kz-z^4}3$ is a perfect square,
+& \mk{E}{1} & Noted. \\
+and $z^2>\sqrt{\frac{4kz-z^4}3}$, i.e.\ $3z^4>4kz-z^4$, i.e.\ $z^3>k$.
+& \mk{B}{1} & Or by ``squares'' methods as in (i). \\
+With $k=19$: $19<z^3\le76$, so $z=3$ or $4$.
+& \mk{M}{1} & A small set of values of $z$. \\
+$\dfrac{z(76-z^3)}3=49=7^2$ \ or \ $16=4^2$.
+& \mk{M}{1} & Testing with the other condition. \\
+$z=3$: $(x,y)=(1,8)$, so $19=\bigl(\tfrac13\bigr)^3+\bigl(\tfrac83\bigr)^3$.
+& \mk{A}{1} & \\
+$z=4$: $(x,y)=(6,10)$, so $19=\bigl(\tfrac32\bigr)^3+\bigl(\tfrac52\bigr)^3$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Scheme's shortcut: $\dfrac{4z^3-k^2}3=(k-2x)^2=(y-x)^2$ gives two of the given results at once (M1 A1 E1), and $(y-x)^2<k^2$
+gives the third (M1 A1).
+\item The report: the most popular question (mean about 10). Many ``proved'' the given results by showing that they implied something
+true; such reversed logic received little credit.
+\item Additional note in the scheme (no marks): $x+y=kz$ leads to $x=\frac z6\bigl(3k\pm\sqrt{12-3k^2}\bigr)$, so only $k=1,2$; $k=1$ has
+no solutions (Fermat) and $k=2$ has the trivial ones $x=y=z$.
+\end{examnotes}
+\verified{the identities; the only admissible $z$ for $k=20$ and $k=19$; an exhaustive search; the three representations as sums of
+rational cubes in exact fractions.}
+
+%% =====================================================================
+\question{3}{Increasing functions and inequalities}
+\provenance{official}{\MS, Q3 (p.~4). Working written out in full here.}
+\qsummary{Using ``$\f'\ge0$ implies increasing'': (i)(a) show $\sin x-x\cos x$ is increasing and non-negative on $[0,\frac\pi2]$; (b) use
+the derivative of $\arcsin x$ to show $\arcsin x\ge x$ on $[0,1)$; (c) show $x\cosec x$ is increasing on $(0,\frac\pi2)$ and deduce
+$\frac{\arcsin x}x\ge x\cosec x$ on $(0,1)$. (ii) Using $\frac\dd{\dd x}\arctan x\le1$ and $x^{-1}\tan x$, show $\tan x\arctan x\ge x^2$
+on $(0,\frac\pi2)$.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+$\f'(x)=\cos x-(\cos x-x\sin x)=x\sin x$.
+& \mk{M}{1}\mk{A}{1} & M1 product rule. \\
+$x\sin x\ge0$ on $[0,\frac\pi2]$, so $\f$ is increasing there.
+& \mk{B}{1} & A larger interval is acceptable. \\
+$\f(0)=0$ and $\f$ increasing, so $\f(x)\ge0$ on $[0,\frac\pi2]$.
+& \mk{E}{1} & Fully explained. \\
+\mpart{(i)(b)}
+For $0\le x<1$: $\dfrac\dd{\dd x}(\arcsin x)\ge1=\dfrac\dd{\dd x}(x)$,
+& \mk{M}{1} & For using $1=\frac\dd{\dd x}x$. \\
+so $\dfrac\dd{\dd x}(\arcsin x-x)\ge0$.
+& \mk{M}{1} & Combining the two sides. \\
+Hence $\arcsin x-x$ is increasing.
+& \mk{E}{1} & \\
+It is $0$ at $x=0$, so $\arcsin x-x\ge0$ on $[0,1)$,
+& \mk{M}{1} & \\
+i.e.\ $\arcsin x\ge x$.
+& \mk{E}{1} & Fully explained. \\
+\mpart{(i)(c)}
+$\g(x)=\dfrac x{\sin x}$, \ $\g'(x)=\dfrac{\sin x-x\cos x}{\sin^2x}$.
+& \mk{B}{1} & \\
+By (a) the numerator is positive on $(0,\frac\pi2)$, so $\g$ is increasing.
+& \mk{E}{1} & \\
+Let $u=\arcsin x$. By (b), $u\ge x$ for $0<x<1$.
+& \mk{M}{1} & \\
+$\g$ increasing, so $\g(u)\ge\g(x)$.
+& \mk{M}{1} & $u$ and $x$ both lie in $(0,\frac\pi2)$. \\
+$\dfrac u{\sin u}=\dfrac{\arcsin x}x\ge\dfrac x{\sin x}=x\cosec x$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$\g(x)=\dfrac{\tan x}x$, \ $\g'(x)=\dfrac{x\sec^2x-\tan x}{x^2}=\dfrac{2x-\sin2x}{2x^2\cos^2x}$.
+& \mk{M}{1} & \\
+Let $\f(x)=2x-\sin2x$: $\f'(x)=2-2\cos2x\ge0$, so $\f$ is increasing on $[0,\frac\pi2]$.
+& \mk{M}{1} & \\
+$\f(0)=0$, so $\f\ge0$, so $\g'\ge0$ and $\g$ is increasing on $(0,\frac\pi2)$.
+& \mk{E}{1} & Ignore $\g(0)$, which is not defined. \\
+$\dfrac\dd{\dd x}(\arctan x)\le\dfrac\dd{\dd x}(x)$, so $x-\arctan x$ is increasing and, being $0$ at $0$, is $\ge0$.
+& \mk{M}{1} & For using $1=\frac\dd{\dd x}x$. \\
+With $u=\arctan x\le x$: $\g(x)\ge\g(u)$.
+& \mk{M}{1} & \\
+$\dfrac{\tan x}x\ge\dfrac x{\arctan x}$, i.e.\ $\tan x\,\arctan x\ge x^2$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: popular and generally well handled. Frequent omission: having shown a function increasing, not stating its value at
+$0$. Some thought that $\f'$ increasing implies $\f$ increasing.
+\end{examnotes}
+\verified{the three derivatives symbolically; all four inequalities on fine grids.}
+
+%% =====================================================================
+\question{4}{Trigonometric equations}
+\provenance{official}{\MS, Q4 (p.~5). Working written out in full here.}
+\qsummary{(i) Solve $\cos\theta=\sin4\theta$ for $0^\circ<\theta<180^\circ$ and hence show $\sin18^\circ=\frac14(\sqrt5-1)$. (ii) Given
+$4\sin^2x+1=4\sin^22x$, find all possible $\sin x$ in the form $p+q\sqrt5$. (iii) Hence find two acute $\alpha$ with
+$\sin^23\alpha+\sin^25\alpha=\sin^26\alpha$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\sin A=\cos(90^\circ-A)$, so $\cos\theta=\cos(90^\circ-4\theta)$ and $\theta=360^\circ n\pm(90^\circ-4\theta)$.
+& \mk{M}{1} & Or the general solution for sine. \\
+$5\theta=360^\circ n+90^\circ$ or $3\theta=360^\circ n+90^\circ$.
+& \mk{M}{1} & Either case. \\
+$\theta=72^\circ n+18^\circ$: \ $\theta=18^\circ,\ 90^\circ,\ 162^\circ$.
+& \mk{A}{1} & \\
+$\theta=120^\circ n+30^\circ$: \ $\theta=30^\circ,\ 150^\circ$.
+& \mk{A}{1} & \\
+With $s=\sin\theta$, $c=\cos\theta$: $\sin4\theta=2\sin2\theta\cos2\theta$, so $c=2\cdot2sc\,(1-2s^2)$.
+& \mk{M}{1} & Double-angle formulae, twice. \\
+At $\theta=18^\circ$, $c\ne0$, so $1=4s(1-2s^2)$, i.e.\ $8s^3-4s+1=0$.
+& \mk{M}{1} & Cubic formed. \\
+$(2s-1)(4s^2+2s-1)=0$.
+& \mk{M}{1} & Factorisation attempted. \\
+$s\ne\frac12$ at $18^\circ$, so $s=\dfrac{-2\pm\sqrt{20}}8=\dfrac{-1\pm\sqrt5}4$.
+& \mk{M}{1} & Quadratic solved. \\
+$18^\circ$ is acute, so $s>0$: \ $\sin18^\circ=\frac14(\sqrt5-1)$.
+& \mk{A}{1} & AG, legitimately obtained. \\
+The reasons $c\ne0$, $s\ne\frac12$ and $s>0$ all given.
+& \mk{E}{1} & All three must appear somewhere. \\
+\mpart{(ii)}
+$4s^2+1=16s^2(1-s^2)$,
+& \mk{M}{1} & Double angle. \\
+so $16s^4-12s^2+1=0$.
+& \mk{A}{1} & Correct quartic. \\
+$s^2=\dfrac{12\pm\sqrt{80}}{32}=\dfrac{3\pm\sqrt5}8$.
+& \mk{M}{1} & \\
+$s^2=\dfrac{6\pm2\sqrt5}{16}=\Bigl(\dfrac{\sqrt5\pm1}4\Bigr)^{2}$.
+& \mk{M}{1} & Method for an exact square root. \\
+$\sin x=\pm\Bigl(\dfrac{\sqrt5\pm1}4\Bigr)$: \ $\pm\frac14+\frac14\sqrt5$ and $\pm\frac14-\frac14\sqrt5$.
+& \mk{A}{1} & All four. \\
+\mpart{(iii)}
+Divide (ii) by 4: $\sin^2x+\frac14=\sin^22x$. With $x=3\alpha$ the required equation follows if $\sin^25\alpha=\frac14$.
+$x=18^\circ$ works with $5\alpha=30^\circ$:
+& \mk{M}{1} & \\
+$\alpha=6^\circ$.
+& \mk{A}{1} & \\
+Also $\sin x=-\frac14(\sqrt5-1)$ with $3\alpha=180^\circ+18^\circ=198^\circ$
+& \mk{M}{1} & \\
+works, since $5\alpha=330^\circ$ has $\sin5\alpha=-\frac12$, so $\sin^25\alpha=\frac14$.
+& \mk{E}{1} & Must be mentioned explicitly. \\
+$\alpha=66^\circ$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scheme: $\alpha=45^\circ$ also works but does not follow from a ``hence'' argument.
+\item \emph{Project note:} $\alpha=42^\circ$ ($3\alpha=126^\circ$, $5\alpha=210^\circ$) and $\alpha=78^\circ$ ($3\alpha=234^\circ$,
+$5\alpha=390^\circ$) come from the same argument with the other value $\pm\frac14(\sqrt5+1)$ of $\sin x$. Give the marks for any two of
+$6^\circ$, $42^\circ$, $66^\circ$, $78^\circ$, with the check of $\sin5\alpha$ stated.
+\item The report: most candidates went straight to double angles in (i) and then could not justify the value of $\sin18^\circ$.
+\end{examnotes}
+\verified{the five solutions of (i) by a scan of the whole interval; the quartic and its four roots; all solutions of (iii) in
+$(0^\circ,90^\circ)$ (exactly $6,42,45,66,78$).}
+
+%% =====================================================================
+\question{5}{Reflections with vectors}
+\provenance{official}{\MS, Q5 (p.~6). Working written out in full here.}
+\qsummary{$C$ is the reflection of $B$ in line $OA$ and $D$ is the reflection of $C$ in line $OB$. Show $\vect c=\lambda\vect a-\vect b$
+with $\lambda=2\vect a\cdot\vect b/\vect a\cdot\vect a$ and $\vect d=\mu\vect b-\lambda\vect a$; find $\mu$. If $A,B,D$ are collinear,
+relate $\lambda$ and $\mu$; when $\lambda=-\frac12$ find $\cos\angle AOB$ and describe $A$, $B$, $D$.}
+
+\begin{marktable}
+\mpart{The point $C$}
+Let $M$, with $\vect m=m\vect a$, be the foot of the perpendicular from $B$ to $OA$.
+& \mk{M}{1} & \\
+$\overrightarrow{BM}=m\vect a-\vect b$.
+& \mk{A}{1} & \\
+$(m\vect a-\vect b)\cdot\vect a=0$, so $m=\dfrac{\vect a\cdot\vect b}{\vect a\cdot\vect a}$.
+& \mk{M}{1} & \\
+$\vect c=\vect b+2\overrightarrow{BM}=\vect b+2m\vect a-2\vect b$,
+& \mk{M}{1} & \\
+$\vect c=\lambda\vect a-\vect b$ with $\lambda=2m=\dfrac{2\vect a\cdot\vect b}{\vect a\cdot\vect a}$.
+& \mk{A}{1} & AG. \\
+\mpart{The point $D$}
+Replace $\vect a$ by $\vect b$ and $\vect b$ by $\vect c$ in the first result:
+& \mk{M}{1} & \\
+$\vect d=k\vect b-\vect c$, where $k=\dfrac{2\,\vect b\cdot\vect c}{\vect b\cdot\vect b}$.
+& \mk{M}{1} & \\
+$k=\dfrac{2\,\vect b\cdot(\lambda\vect a-\vect b)}{\vect b\cdot\vect b}=2\lambda\dfrac{\vect a\cdot\vect b}{\vect b\cdot\vect b}-2$.
+& \mk{M}{1} & \\
+$\vect d=\Bigl(2\lambda\dfrac{\vect a\cdot\vect b}{\vect b\cdot\vect b}-2\Bigr)\vect b-(\lambda\vect a-\vect b)$,
+& \mk{M}{1} & \\
+$=\mu\vect b-\lambda\vect a$ with
+$\mu=2\lambda\dfrac{\vect a\cdot\vect b}{\vect b\cdot\vect b}-1=\dfrac{4(\vect a\cdot\vect b)^2}{(\vect a\cdot\vect a)(\vect b\cdot\vect b)}-1$.
+& \mk{A}{1} & Either form. \\
+\mpart{$A$, $B$, $D$ collinear}
+$\overrightarrow{AD}=\mu\vect b-(\lambda+1)\vect a$ is a multiple of $\overrightarrow{AB}=\vect b-\vect a$:
+$t(\vect b-\vect a)=\mu\vect b-(\lambda+1)\vect a$.
+& \mk{M}{1} & \\
+$\vect a$, $\vect b$ are not parallel, so compare coefficients:
+& \mk{M}{1} & \\
+$t=\mu=\lambda+1$.
+& \mk{A}{1} & \\
+\mpart{$\lambda=-\frac12$}
+$\mu=\frac12$,
+& \mk{B}{1} & \\
+so $\vect d=\frac12(\vect a+\vect b)$: $D$ is the mid-point of $AB$.
+& \mk{B}{1} & ``Between $A$ and $B$'' is not enough. \\
+$\dfrac12=4\dfrac{(\vect a\cdot\vect b)^2}{a^2b^2}-1$,
+& \mk{M}{1}\mk{M}{1} & \\
+$=4\cos^2\theta-1$, so $\cos^2\theta=\frac38$.
+& \mk{A}{1} & \\
+$\cos\theta=\dfrac{\vect a\cdot\vect b}{ab}$ has the sign of $\lambda$,
+& \mk{M}{1} & \\
+$\cos\angle AOB=-\sqrt{\dfrac38}$.
+& \mk{A}{1} & The negative sign is essential. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Scheme's alternative for $C$: $OA$ bisects $\angle BOC$ and $OB=OC$, so $\vect b+\vect c=\lambda\vect a$ (M1 M1 A1);
+$BC\perp OA$ gives $(\vect b-\vect c)\cdot\vect a=0$ (M1), so $(2\vect b-\lambda\vect a)\cdot\vect a=0$ and $\lambda$ follows (A1).
+\item Scheme's alternative for the last part, with $a=|\vect a|$, $b=|\vect b|$: $4ab\cos\theta=-a^2$ and $2ab\cos\theta=-3b^2$ give
+$a=b\sqrt6$ and $\cos\theta=-\sqrt{3/8}$ (M1 A1 A1 M1 A1). (The scheme prints $-3a^2$ for $-3b^2$.)
+\item The report: neither popular nor successful; many missed that $D$ is the mid-point, or the sign of $\cos\theta$.
+\end{examnotes}
+\verified{both reflection formulae and $\mu$ symbolically in coordinates; the collinearity condition; a numerical configuration with
+$\lambda=-\frac12$.}
+
+%% =====================================================================
+\question{6}{A family of integrals}
+\provenance{official}{\MS, Q6 (p.~7). Working written out in full here.}
+\qsummary{$I=\int[\f'(x)]^2[\f(x)]^n\,\dd x$. If $\f''=k\f\f'$, integrate $I$. (i) Verify for $\f=\tan x$ and find
+$\int\sin^4x/\cos^8x\,\dd x$. (ii) Find $\int\sec^2x(\sec x+\tan x)^6\,\dd x$.}
+
+\begin{marktable}
+\mpart{The general result}
+$I=\int\f'\cdot\bigl\{\f'\f^n\bigr\}\dd x$,
+& \mk{M}{1} & Splitting the integrand. \\
+integrate by parts, differentiating $\f'$ and integrating $\f'\f^n$:
+& \mk{M}{1} & \\
+$I=\f'\,\dfrac{\f^{n+1}}{n+1}-\displaystyle\int\f''\,\dfrac{\f^{n+1}}{n+1}\,\dd x$.
+& \mk{A}{1} & \\
+With $\f''=k\f\f'$: $I=\dfrac{\f'\f^{n+1}}{n+1}-\displaystyle\int k\f'\,\dfrac{\f^{n+2}}{n+1}\,\dd x$,
+& \mk{M}{1} & \\
+$I=\dfrac{\f'\f^{n+1}}{n+1}-\dfrac{k\,\f^{n+3}}{(n+1)(n+3)}\ (+C)$.
+& \mk{A}{1} & \\
+\mpart{(i) Verification}
+$\f=\tan x$: $\f'=\sec^2x$, $\f''=2\sec^2x\tan x$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\f''=k\f\f'$ with $k=2$.
+& \mk{E}{1} & \\
+The formula gives $I=\dfrac{\sec^2x\tan^{n+1}x}{n+1}-\dfrac{2\tan^{n+3}x}{(n+1)(n+3)}$.
+& \mk{B}{1} & \\
+Differentiate:
+& \mk{M}{1} & \\
+$\dfrac{\dd I}{\dd x}=\dfrac{(n+1)\sec^4x\tan^nx+2\sec^2x\tan^{n+2}x}{n+1}-\dfrac{2\sec^2x\tan^{n+2}x}{n+1}$
+$=\sec^4x\tan^nx$,
+& \mk{A}{1} & \\
+which is $(\f')^2\f^n$, as required.
+& \mk{E}{1} & These four marks may be earned by integrating instead. \\
+$\dfrac{\sin^4x}{\cos^8x}=\sec^4x\tan^4x$, so $n=4$:
+& \mk{M}{1} & \\
+$\displaystyle\int\dfrac{\sin^4x}{\cos^8x}\,\dd x=\dfrac{\sec^2x\tan^5x}5-\dfrac{2\tan^7x}{35}+C$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+Take $\f=\sec x+\tan x$: $\f'=\sec x\tan x+\sec^2x=\sec x\,\f$.
+& \mk{M}{1} & \\
+$\f''=\sec x\tan x\,\f+\sec^2x\,\f=\sec x\,\f^2$,
+& \mk{A}{1} & \\
+$=\f\f'$, so $k=1$.
+& \mk{E}{1} & \\
+$\sec^2x\,\f^6=(\sec x\,\f)^2\f^4=(\f')^2\f^4$, so $n=4$:
+& \mk{M}{1} & \\
+$\displaystyle\int\sec^2x(\sec x+\tan x)^6\dd x=\dfrac{\sec x(\sec x+\tan x)^6}5-\dfrac{(\sec x+\tan x)^7}{35}+C$.
+& \mk{A}{1}\mk{A}{1} & One for each term. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scheme: a missing $+C$ is not penalised anywhere.
+\item The report: popular but poorly scored. Common errors: $\int\f^n\dd x=\f^{n+1}/(n+1)$ or $\f^{n+1}/\bigl((n+1)\f'\bigr)$; substituting
+$\f\f'$ before splitting the integrand; not verifying the $\tan x$ case.
+\end{examnotes}
+\verified{the general antiderivative under $\f''=k\f\f'$ and both particular integrals by differentiation, numerically and symbolically.}
+
+%% =====================================================================
+\question{7}{Sequences built from $1\pm\sqrt2$}
+\provenance{official}{\MS, Q7 (p.~8). Working written out in full here.}
+\qsummary{$a_n=\lambda^n+\mu^n$, $b_n=\lambda^n-\mu^n$ with $\lambda=1+\sqrt2$, $\mu=1-\sqrt2$. (i) Find $\sum_0^nb_r$ (given) and
+$\sum_0^na_r$. (ii) Find $\sum_{m=0}^{2n}\sum_{r=0}^ma_r$ for $n$ odd and even. (iii) Find
+$\bigl(\sum_0^na_r\bigr)^2-\sum_0^na_{2r+1}$ for $n$ even and odd.}
+
+\begin{marktable}
+\mpart{(i)}
+$\sum_{r=0}^nb_r=(1+\lambda+\dots+\lambda^n)-(1+\mu+\dots+\mu^n)$,
+& \mk{M}{1} & \\
+$=\dfrac{\lambda^{n+1}-1}{\lambda-1}-\dfrac{\mu^{n+1}-1}{\mu-1}$,
+& \mk{M}{1} & Sum of a finite GP used at least once. \\
+with $\lambda-1=\sqrt2$, $\mu-1=-\sqrt2$: \ $\dfrac1{\sqrt2}\bigl(\lambda^{n+1}-1+\mu^{n+1}-1\bigr)$,
+& \mk{M}{1} & \\
+$=-\sqrt2+\dfrac1{\sqrt2}a_{n+1}$.
+& \mk{A}{1} & AG. \\
+Similarly $\displaystyle\sum_{r=0}^na_r=\dfrac{\lambda^{n+1}-1}{\sqrt2}-\dfrac{\mu^{n+1}-1}{\sqrt2}=\dfrac1{\sqrt2}b_{n+1}$.
+& \mk{B}{1} & May be stated. \\
+\mpart{(ii)}
+$\displaystyle\sum_{m=0}^{2n}\sum_{r=0}^ma_r=\sum_{m=0}^{2n}\dfrac{b_{m+1}}{\sqrt2}=\dfrac1{\sqrt2}\sum_{m=0}^{2n+1}b_m$ \ (as $b_0=0$),
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac1{\sqrt2}\Bigl(\dfrac1{\sqrt2}a_{2n+2}-\sqrt2\Bigr)$,
+& \mk{M}{1} & Using (i) again. \\
+$=\tfrac12\bigl(\lambda^{2n+2}+\mu^{2n+2}-2\bigr)$.
+& \mk{M}{1} & \\
+$\lambda\mu=-1$ and $n+1$ is even when $n$ is odd, so this is
+$\tfrac12\bigl[(\lambda^{n+1})^2-2(\lambda\mu)^{n+1}+(\mu^{n+1})^2\bigr]$,
+& \mk{E}{1} & \\
+$=\tfrac12\bigl(b_{n+1}\bigr)^2$ when $n$ is odd.
+& \mk{A}{1} & AG. \\
+When $n$ is even: $\tfrac12b_{n+1}^2-2$, or equivalently $\tfrac12a_{n+1}^2$.
+& \mk{B}{1} & \\
+\mpart{(iii)}
+By (i), $\bigl(\sum_0^na_r\bigr)^2=\tfrac12b_{n+1}^2$, and
+$\sum_{r=0}^na_{2r+1}=(\lambda+\lambda^3+\dots+\lambda^{2n+1})+(\mu+\mu^3+\dots+\mu^{2n+1})$,
+& \mk{M}{1} & \\
+$=\dfrac{\lambda(\lambda^{2n+2}-1)}{\lambda^2-1}+\dfrac{\mu(\mu^{2n+2}-1)}{\mu^2-1}$.
+& \mk{M}{1} & Finite GP with ratio $\lambda^2$ or $\mu^2$. \\
+$\lambda^2-1=2+2\sqrt2=2\lambda$ and $\mu^2-1=2\mu$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\sum a_{2r+1}=\tfrac12\bigl(\lambda^{2n+2}+\mu^{2n+2}-2\bigr)=\tfrac12b_{n+1}^2$ when $n$ is odd,
+& \mk{M}{1} & \\
+and $=\tfrac12b_{n+1}^2-2$ when $n$ is even.
+& \mk{M}{1} & \\
+Hence the difference is $2$ when $n$ is even (AG),
+& \mk{A}{1} & \\
+and $0$ when $n$ is odd.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: about half attempted it but the mean was just over $5/20$. Many did not split into two geometric series, or used (i)
+only once in (ii), or did not see that the odd terms are again geometric.
+\end{examnotes}
+\verified{all four identities exactly (in $\mathbb Z[\sqrt2]$) for $0\le n\le40$.}
+
+%% =====================================================================
+\question{8}{The involute of a circle}
+\provenance{official}{\MS, Q8 (p.~9). Working written out in full here.}
+\qsummary{A string of length $\pi$ fixed at $A(-1,0)$ on the unit circle is wrapped round it. Show that its free end $B$ follows
+$x=\cos t+t\sin t$, $y=\sin t-t\cos t$; find $t_0$ where $x$ is greatest and sketch the curve; find the area between the curve and the
+$x$-axis for $\pi\ge t\ge t_0$; find the area swept out by the string.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\draw[->] (-1.8,0)--(2.2,0) node[right]{$x$};
+\draw[->] (0,-0.4)--(0,3.5) node[above]{$y$};
+\draw (1,0) arc (0:180:1);
+\draw[very thick,blue,domain=0:180,samples=121,variable=\t] plot ({cos(\t)+\t*pi/180*sin(\t)},{sin(\t)-\t*pi/180*cos(\t)});
+\coordinate (C) at (120:1);
+\coordinate (B) at ({cos(60*2)+2.0944*sin(120)},{sin(120)-2.0944*cos(120)});
+\draw[red] (0,0)--(C)--(B);
+\draw (0.3,0) arc (0:120:0.3); \node at (0.3,0.33) {$t$};
+\fill (B) circle (1.3pt) node[above right]{$B$};
+\fill (-1,0) circle (1.3pt) node[below]{$A$};
+\fill (1,0) circle (1.3pt) node[below]{$t=0$};
+\fill ({pi/2},1) circle (1.3pt) node[right]{$(\frac\pi2,1),\ t=\frac\pi2$};
+\fill (-1,pi) circle (1.3pt) node[left]{$(-1,\pi),\ t=\pi$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{The curve}
+The string leaves the circle at $C(\cos t,\sin t)$, where the radius $OC$ makes angle $t$ with the $x$-axis.
+& \mk{B}{1} & Scheme writes $C(-\cos\theta,\sin\theta)$ with $\theta=\pi-t$. \\
+The wrapped arc is $AC=\pi-t$, so the straight part $CB$ has length $t$,
+& \mk{M}{1} & \\
+and is tangent at $C$: $B=(\cos t,\sin t)+t(\sin t,-\cos t)$, giving $x=\cos t+t\sin t$, $y=\sin t-t\cos t$.
+& \mk{A}{1} & AG. \\
+\mpart{Greatest $x$}
+$\dfrac{\dd x}{\dd t}=-\sin t+\sin t+t\cos t=t\cos t$.
+& \mk{M}{1}\mk{A}{1} & Product rule. \\
+Zero when $t=0$, at $(1,0)$, or $t=\frac\pi2$, at $(\frac\pi2,1)$;
+& \mk{M}{1} & \\
+the latter is the maximum, so $t_0=\frac\pi2$.
+& \mk{A}{1} & (Sketch above: not marked by the scheme.) \\
+\mpart{Area under the upper part, $\pi\ge t\ge\frac\pi2$}
+$A=\displaystyle\int_\pi^{\pi/2}y\,\dfrac{\dd x}{\dd t}\,\dd t$ \ ($x$ increases as $t$ decreases).
+& \mk{B}{1} & Including the limits. \\[5pt]
+$=\displaystyle\int_\pi^{\pi/2}(\sin t-t\cos t)\,t\cos t\,\dd t$,
+& \mk{M}{1} & \\[5pt]
+$=\displaystyle\int_{\pi/2}^{\pi}\Bigl(-\tfrac12t\sin2t\Bigr)\dd t+\int_{\pi/2}^{\pi}\tfrac12t^2(1+\cos2t)\,\dd t$.
+& \mk{M}{1} & Double-angle formulae. \\[5pt]
+$\displaystyle\int_{\pi/2}^\pi-\tfrac12t\sin2t\,\dd t=\Bigl[\tfrac14t\cos2t-\tfrac18\sin2t\Bigr]_{\pi/2}^{\pi}=\dfrac{3\pi}8$.
+& \mk{M}{1}\mk{M}{1}\mk{A}{1} & By parts. \\[5pt]
+$\displaystyle\int_{\pi/2}^\pi\tfrac12t^2\,\dd t=\dfrac{7\pi^3}{48}$.
+& \mk{B}{1} & \\
+$\displaystyle\int_{\pi/2}^\pi\tfrac12t^2\cos2t\,\dd t=\Bigl[\tfrac14t^2\sin2t\Bigr]_{\pi/2}^\pi-\int_{\pi/2}^\pi\tfrac12t\sin2t\,\dd t
+=\dfrac{3\pi}8$.
+& \mk{M}{1}\mk{A}{1} & Uses the previous integral. \\
+$A=\dfrac{7\pi^3}{48}+\dfrac{3\pi}4$.
+& \mk{A}{1} & \\
+\mpart{Area swept out by the string}
+Under the lower arc, from $t=0$ to $\frac\pi2$: $\displaystyle\int_0^{\pi/2}y\,\dfrac{\dd x}{\dd t}\,\dd t=\dfrac\pi4-\dfrac{\pi^3}{48}$.
+& \mk{B}{1} & Scheme quotes it as $-\frac{\pi^3}{48}+\frac\pi4$. \\
+Swept area $=A-\Bigl(\dfrac\pi4-\dfrac{\pi^3}{48}\Bigr)-\dfrac\pi2$ \ (the last term is the semicircle),
+& \mk{M}{1} & See the note on the scheme's sign. \\
+$=\dfrac{\pi^3}6$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \emph{Project note:} the swept area is also $\int_0^\pi\frac12t^2\,\dd t=\frac{\pi^3}6$ (the string turns through $\dd t$ with straight
+length $t$). This is a correct method and earns the final marks.
+\item The report: the least popular pure question. Limits and signs caused most trouble; few integrated from $0$ to $\frac\pi2$ as well.
+\end{examnotes}
+\verified{the parametrisation; $\dd x/\dd t$; each integral by quadrature and symbolically; the swept area two ways.}
+
+%% =====================================================================
+\question{9}{Two particles and a wall}
+\provenance{official}{\MS, Q9 (p.~10). Working written out in full here.}
+\qsummary{$A$ (mass $2m$, speed $2u$) and $B$ (mass $m$, speed $u$) collide head on with restitution $e$; find the speeds. $B$ then hits a
+wall (restitution $f$) and collides with $A$ again. Show that $B$'s velocity towards the wall is then
+$\frac23(1-e^2)u-\frac13(1-4e^2)fu$, and that it is always towards the wall.}
+
+\begin{marktable}
+\mpart{First collision (positive = towards the wall)}
+Momentum: $4mu-mu=3mu=2mv_A+mv_B$.
+& \mk{B}{1} & \\
+Restitution: $v_B-v_A=3eu$.
+& \mk{B}{1} & \\
+Solve simultaneously:
+& \mk{M}{1} & \\
+$v_A=u(1-e)$, \quad $v_B=u(1+2e)$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{Wall and second collision}
+After the wall, $B$ moves away from it with speed $fv_B$.
+& \mk{B}{1} & \\
+Let $w_A$ (away from the wall) and $w_B$ (towards the wall) be the final velocities. Momentum, away from the wall:
+$fmv_B-2mv_A=2mw_A-mw_B$.
+& \mk{M}{1}\mk{A}{1} & \\
+Restitution: $w_A+w_B=e(v_A+fv_B)$.
+& \mk{B}{1} & \\
+Substitute for $v_A$, $v_B$ in \emph{both} equations:
+& \mk{M}{1} & \\
+$2w_A-w_B=u\{f(1+2e)-2(1-e)\}$,
+& \mk{A}{1} & \\
+$w_A+w_B=eu\{(1-e)+f(1+2e)\}$.
+& \mk{A}{1} & \\
+Solve for $w_B$:
+& \mk{M}{1} & $w_A$ is not required. \\
+$w_B=\tfrac13u\{2(1-e^2)-f(1-4e^2)\}$.
+& \mk{A}{1} & AG. \\
+\mpart{$B$ moves towards the wall}
+An attempt to show $w_B>0$ for some values of $e$, $f$,
+& \mk{M}{1} & \\
+splitting into suitable cases.
+& \mk{M}{1} & \\
+$e=\frac12$: $w_B=\tfrac13u\{2\cdot\tfrac34-0\}=\tfrac12u>0$.
+& \mk{B}{1} & May be merged with another case. \\
+$\frac12<e\le1$: $w_B=\tfrac13u\{2(1-e^2)+f(4e^2-1)\}>0$ (first term $\ge0$, second $>0$).
+& \mk{B}{1} & The scheme says $e<1$; $e=1$ works too. \\
+$0<e<\frac12$: $1-e^2>\frac34$ and $f(1-4e^2)\le1$,
+& \mk{M}{1} & \\
+so $w_B>\tfrac13u\{\tfrac32-1\}>0$. So $B$ moves towards the wall for all $e$, $f$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scheme: the last six marks (M1, M1, B1, B1, M1 A1) are given ``however done''.
+\item \emph{Project note:} a neat alternative: $w_B$ is linear in $f$, equals $\frac23(1-e^2)u\ge0$ at $f=0$ and $\frac13(1+2e^2)u>0$ at
+$f=1$, so it is positive for $0<f\le1$.
+\item The report: averaged over $12/20$; the usual difficulty was that $1-4e^2$ can have either sign.
+\end{examnotes}
+\verified{both collisions solved symbolically; $w_B$; positivity on a fine grid of $(e,f)$ including $e=1$.}
+
+%% =====================================================================
+\question{10}{Two linked projectiles}
+\provenance{official}{\MS, Q10 (p.~11). Working written out in full here.}
+\qsummary{Derive the greatest height $H$. $P$ is projected at $(u,\theta)$ and $R$ slides along the smooth plane directly below it, joined
+by a string of length $\frac12H$. Show the string tautens after $(\sqrt2-1)\sqrt{H/g}$. $P$ and $R$ have equal masses: find the total
+horizontal distance $D$ until $R$ lands, and $\tan\theta$ if $D=H$.}
+
+\begin{marktable}
+\mpart{Greatest height}
+$\dot y=u\sin\theta-gt=0$ at $t=u\sin\theta/g$; substitute in $y=ut\sin\theta-\tfrac12gt^2$:
+& \mk{M}{1} & \\
+$H=\dfrac{u^2\sin^2\theta}{2g}$.
+& \mk{A}{1} & May be quoted. \\
+\mpart{String becomes taut}
+$R$ keeps the horizontal speed $u\cos\theta$, so the separation is $P$'s height; taut when it equals $\frac12H$.
+& \mk{B}{1} & Length $\frac12H$. \\
+$\tfrac12H=ut\sin\theta-\tfrac12gt^2$,
+& \mk{M}{1} & Vertical distance expression. \\
+$gt^2-(2u\sin\theta)t+H=0$,
+& \mk{M}{1} & Quadratic in $t$. \\
+$t=\dfrac{2u\sin\theta\pm\sqrt{4u^2\sin^2\theta-4gH}}{2g}$,
+& \mk{M}{1} & Good attempt to solve. \\
+and $u\sin\theta=\sqrt{2gH}$,
+& \mk{M}{1} & \\
+so $t=\dfrac1g\bigl(\sqrt{2gH}\pm\sqrt{gH}\bigr)$; the required time is $(\sqrt2-1)\sqrt{H/g}$.
+& \mk{A}{1} & AG. \\
+We want the first time at which an unimpeded $P$ is at this height.
+& \mk{E}{1} & Justifying the smaller root. \\
+\mpart{After the jerk}
+Just before, $P$'s vertical speed is $u\sin\theta-g(\sqrt2-1)\sqrt{H/g}$
+& \mk{M}{1} & \\
+$=\sqrt{gH}=\dfrac{u\sin\theta}{\sqrt2}$.
+& \mk{A}{1} & \\
+The jerk is vertical and the masses equal, so by conservation of momentum
+& \mk{M}{1} & \\
+the common vertical speed is $\tfrac12\sqrt{gH}=\dfrac{u\sin\theta}{2\sqrt2}$.
+& \mk{A}{1} & \\
+$R$ now moves as a projectile with velocity $u\cos\theta$ horizontally and $\dfrac{u\sin\theta}{2\sqrt2}$ upwards,
+& \mk{M}{1} & Both particles have this velocity, so the string does no more work. \\
+and returns to the plane when $\dfrac{u\sin\theta}{2\sqrt2}t-\dfrac g2t^2=0$,
+& \mk{M}{1} & \\
+$t=\dfrac{u\sin\theta}{g\sqrt2}$.
+& \mk{A}{1} & \\
+$D=x_1+x_2$ with $x_1=u\cos\theta\,\dfrac{u\sin\theta}{g\sqrt2}(\sqrt2-1)$, \ $x_2=u\cos\theta\,\dfrac{u\sin\theta}{g\sqrt2}$,
+& \mk{M}{1} & Two distances. \\
+$D=\dfrac{u^2\sin\theta\cos\theta}g$.
+& \mk{A}{1} & \\
+\mpart{$D=H$}
+$\dfrac{u^2\sin\theta\cos\theta}g=\dfrac{u^2\sin^2\theta}{2g}$, cancelling to
+& \mk{M}{1} & Must involve cancelling the trigonometric terms. \\
+$\tan\theta=2$.
+& \mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scheme: results may be given in terms of $g$ and $H$ instead of $u$ and $\theta$.
+\item The report: many could not handle the quadratic with literal coefficients; very few reached the right $\tan\theta$.
+\end{examnotes}
+\verified{the quadratic and its smaller root; a numerical simulation of both stages; $\tan\theta=2$ gives $D=H$.}
+
+%% =====================================================================
+\question{11}{A particle suspended by three strings}
+\provenance{official}{\MS, Q11 (p.~12). Working written out in full here.}
+\qsummary{$P$, weight $W$, hangs from ceiling points $A$, $B$, $C$; $O$ is above $P$, $\angle AOB=90^\circ+\theta$,
+$\angle AOC=90^\circ+\phi$ with $\tan\theta=\sqrt2$, $\tan\phi=\frac14\sqrt2$; $AP$, $BP$, $CP$ make $30^\circ$, $90^\circ-\theta$,
+$60^\circ$ with the vertical. With $\vect j\parallel OA$: show the unit vector along $PB$; write the forces as vectors; show
+$U=\sqrt6\,V$ and find $T$, $U$, $V$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=Stealth]
+\draw[->] (0,0)--(0,1.9) node[above]{$A$ \ ($\vect j$)};
+\draw[->] (0,0)--(234.7:2.2) node[left]{$B$};
+\draw[->] (0,0)--(340.5:2.2) node[right]{$C$};
+\draw[dashed] (-2.2,0)--(2.2,0) node[right]{$\vect i$};
+\draw (-0.5,0) arc (180:234.7:0.5); \node at (-0.72,-0.4) {$\theta$};
+\draw (0.8,0) arc (0:-19.5:0.8); \node at (1.05,-0.17) {$\phi$};
+\node[above left] at (0,0) {$O$};
+\node at (0,-2.2) {\footnotesize plan view, seen from above};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+$\tan\theta=\sqrt2$, so $\sin\theta=\dfrac{\sqrt2}{\sqrt3}$ and $\cos\theta=\dfrac1{\sqrt3}$.
+& \mk{B}{1} & \\
+$\tan\phi=\frac{\sqrt2}4$, so $\sin\phi=\frac13$ and $\cos\phi=\frac{2\sqrt2}3$.
+& \mk{B}{1} & \\
+$PB$ makes $90^\circ-\theta$ with the vertical, and $OB$ points along $(-\cos\theta,-\sin\theta)$, so the unit vector is
+$-\cos^2\theta\,\vect i-\cos\theta\sin\theta\,\vect j+\sin\theta\,\vect k$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{A}{1} & A1 per component. \\
+$=-\dfrac13\vect i-\dfrac{\sqrt2}3\vect j+\dfrac{\sqrt2}{\sqrt3}\vect k$, and $\frac19+\frac29+\frac23=1$.
+& \mk{A}{1} & AG. The magnitude must be verified explicitly. \\
+\mpart{(ii) Forces on $P$}
+$\vect T_A=T(\sin30^\circ\,\vect j+\cos30^\circ\,\vect k)=\tfrac12T(\vect j+\sqrt3\,\vect k)$.
+& \mk{B}{1} & \\
+$\vect T_C=V(\sin60^\circ\cos\phi\,\vect i-\sin60^\circ\sin\phi\,\vect j+\cos60^\circ\,\vect k)$
+$=\tfrac12V\Bigl(\dfrac{2\sqrt2}{\sqrt3}\vect i-\dfrac1{\sqrt3}\vect j+\vect k\Bigr)$.
+& \mk{B}{1}\mk{B}{1} & \\
+Weight $=-W\vect k$, \ and $\vect T_B=U\bigl(-\frac13\vect i-\frac{\sqrt2}3\vect j+\frac{\sqrt2}{\sqrt3}\vect k\bigr)$.
+& \mk{B}{1} & \\
+\mpart{(iii)}
+Equilibrium: $\vect T_A+\vect T_B+\vect T_C-W\vect k=\vect0$.
+& \mk{M}{1} & May be implied by the components. \\
+$\vect i$: $-\frac13U+\frac{\sqrt6}3V=0$,
+& \mk{M}{1} & Comparing components. \\
+$U=\sqrt6\,V$.
+& \mk{A}{1} & AG. \\
+$\vect j$: $\frac12T-\frac{\sqrt2}3U-\frac{\sqrt3}6V=0$.
+& \mk{A}{1} & \\
+With $U=\sqrt6V$: \ $T=\dfrac{5\sqrt3}3V$.
+& \mk{A}{1} & \\
+$\vect k$: $\frac{\sqrt3}2T+\frac{\sqrt6}3U+\frac12V=W$.
+& \mk{A}{1} & \\
+So $5V=W$ and $T=\dfrac{\sqrt3}3W$,
+& \mk{A}{1} & \\
+$U=\dfrac{\sqrt6}5W$,
+& \mk{A}{1} & \\
+$V=\dfrac15W$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the least popular question (under 40 attempts). Errors came from confusing angles to the vertical with angles to the
+horizontal; almost no one checked that the given vector has length 1.
+\end{examnotes}
+\verified{the trigonometric values; the three unit vectors from the stated angles; the linear system solved symbolically.}
+
+%% =====================================================================
+\question{12}{A match of three-point games}
+\provenance{official}{\MS, Q12 (p.~13). Working written out in full here.}
+\qsummary{Each game has three points; $X$ wins the first with probability $p$; later points go to the previous winner with probability
+$p$. Two consecutive points win the match, else a new game. (i) Show $\Prob(Y\text{ wins})=w=\frac{1-p^2}{2-p}$, compare with $\frac12$,
+and decide whether $w$ increases whenever $p$ decreases. (ii) Find the fair stake $k$ when $p=\frac23$. (iii) What happens if $p=0$?}
+
+\begin{marktable}
+\mpart{(i) The formula}
+A new game follows only $XYX$ or $YXY$: $p(1-p)^2+(1-p)^3=(1-p)^2$.
+& \mk{B}{1} & \\
+$Y$ wins in this game by $YY$ or $XYY$: $(1-p)p+p(1-p)p=p(1-p^2)$.
+& \mk{B}{1} & \\
+$w=p(1-p^2)+(1-p)^2w$.
+& \mk{M}{1} & Or a sum to infinity of a GP. \\
+$w=\dfrac{p(1-p^2)}{1-(1-p)^2}=\dfrac{p(1-p^2)}{p(2-p)}$,
+& \mk{M}{1} & Rearranging for $w$. \\
+$=\dfrac{1-p^2}{2-p}$ \ for $p\ne0$.
+& \mk{A}{1} & AG. \\
+\mpart{Comparing with $\frac12$}
+$w-\dfrac12=\dfrac{2(1-p^2)-(2-p)}{2(2-p)}=\dfrac{p(1-2p)}{2(2-p)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$2-p>0$ and $p>0$, so $w-\frac12$ has the sign of $\frac12-p$.
+& \mk{M}{1} & \\
+Hence $w>\frac12$ if $p<\frac12$ and $w<\frac12$ if $p>\frac12$.
+& \mk{E}{1} & Both conclusions. By calculus: M1 A1 then M1 E1. \\
+\mpart{Does $w$ increase whenever $p$ decreases?}
+$\dfrac{\dd w}{\dd p}=\dfrac{(2-p)(-2p)-(1-p^2)(-1)}{(2-p)^2}$
+& \mk{M}{1}\mk{A}{1} & Correct, unsimplified. \\
+$=\dfrac{p^2-4p+1}{(2-p)^2}=\dfrac{(2-p)^2-3}{(2-p)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd w}{\dd p}>0$ for $0<p<2-\sqrt3$ and $<0$ for $2-\sqrt3<p\le1$.
+& \mk{M}{1}\mk{A}{1} & Considering the sign. \\
+So \textbf{no}: for $p<2-\sqrt3$, decreasing $p$ decreases $w$.
+& \mk{E}{1} & Justified conclusion. \\
+\mpart{(ii)}
+$p=\frac23$: $w=\frac5{12}$, $1-w=\frac7{12}$. Fair: $\frac7{12}\cdot1=\frac5{12}k$,
+& \mk{M}{1} & Or an ``expected gain'' equation. \\
+$k=\frac75$ \ (\pounds1.40).
+& \mk{A}{1} & \\
+\mpart{(iii)}
+With $p=0$ every point goes to the loser of the previous one (and $Y$ wins the first), so each game is $YXY$,
+& \mk{E}{1} & \\
+and the match never ends.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: (ii) and (iii) were manageable; the difficulty was the recursive event in (i), often after misreading the rules.
+\end{examnotes}
+\verified{$w$ from the recursion and by summing the tree exactly; the factorisations; the turning point $2-\sqrt3$; $k$; a simulation at
+$p=\frac23$.}
+
+%% =====================================================================
+\question{13}{Measures of skewness}
+\provenance{official}{\MS, Q13 (p.~14). Working written out in full here.}
+\qsummary{Say what skewness measures. (i) Show $\gamma=\E(X-\mu)^3/\sigma^3$ equals $(\E X^3-3\mu\sigma^2-\mu^3)/\sigma^3$, and that
+$\gamma=-2\sqrt2/5$ for $\f(x)=2x$ on $[0,1]$. (ii) Show the decile skewness $D=2-\sqrt5$; find Pearson's $P$ and show $D>P>\gamma$.}
+
+\begin{marktable}
+Skewness measures a distribution's lack of symmetry.
+& \mk{B}{1} & \\
+\mpart{(i) The identity}
+$\E[(X-\mu)^3]=\E[X^3-3\mu X^2+3\mu^2X-\mu^3]$
+& \mk{B}{1} & Correct binomial expansion. \\
+$=\E[X^3]-3\mu\E[X^2]+3\mu^2\E[X]-\mu^3$
+& \mk{M}{1} & Linearity. \\
+$=\E[X^3]-3\mu(\sigma^2+\mu^2)+3\mu^3-\mu^3$
+& \mk{M}{1} & Uses $\E X=\mu$ and $\E X^2=\sigma^2+\mu^2$. \\
+$=\E[X^3]-3\mu\sigma^2-\mu^3$; divide by $\sigma^3$.
+& \mk{A}{1} & AG. \\
+\mpart{(i) For $\f(x)=2x$}
+$\mu=\int_0^12x^2\,\dd x=\frac23$.
+& \mk{B}{1} & \\
+$\E X^2=\int_0^12x^3\,\dd x=\frac12$, so $\sigma^2=\frac1{18}$.
+& \mk{B}{1} & \\
+$\E X^3=\int_0^12x^4\,\dd x=\frac25$.
+& \mk{B}{1} & \\
+$\gamma=\dfrac{\frac25-3\cdot\frac23\cdot\frac1{18}-\frac8{27}}{1/(18\sqrt{18})}$
+& \mk{M}{1} & \\
+$=-\dfrac{2\sqrt2}5$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii) Decile skewness}
+$\mathrm F(x)=x^2$ for $0\le x\le1$,
+& \mk{B}{1} & \\
+so $\mathrm F^{-1}(y)=\sqrt y$ for $0\le y\le1$.
+& \mk{B}{1}\mk{B}{1} & \\
+$D=\dfrac{\frac3{\sqrt{10}}-\frac2{\sqrt2}+\frac1{\sqrt{10}}}{\frac3{\sqrt{10}}-\frac1{\sqrt{10}}}$
+& \mk{M}{1} & All correctly substituted. \\
+$=\dfrac{4-2\sqrt5}2=2-\sqrt5$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii) Pearson skewness}
+Median: $\int_0^M2x\,\dd x=\frac12$,
+& \mk{M}{1} & Or $M=\mathrm F^{-1}(\frac12)$. \\
+$M=\dfrac1{\sqrt2}$.
+& \mk{A}{1} & \\
+$P=\dfrac{3(\frac23-\frac1{\sqrt2})}{1/(3\sqrt2)}=6\sqrt2-9$.
+& \mk{B}{1} & \\
+$D>P$: \ $2-\sqrt5>6\sqrt2-9\iff11>6\sqrt2+\sqrt5$, true since $6\sqrt2<8.5$ and $\sqrt5<2.3$.
+& \mk{B}{1} & Be strict about rounding. \\
+$P>\gamma$: \ $6\sqrt2-9>-\frac25\sqrt2\iff32\sqrt2>45\iff2048>2025$.
+& \mk{B}{1} & So $D>P>\gamma$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scheme: the last two B marks are one for $D>P$ and one for $P>\gamma$; squaring arguments or approximations to $\sqrt2$,
+$\sqrt5$ are both fine.
+\item The report: fewer than 70 attempts, but those who handled expectations scored well.
+\item \emph{Project note:} $P-\gamma\approx0.05$, so rough decimals are not enough: $\sqrt2$ is needed to three figures.
+\end{examnotes}
+\verified{the identity; $\mu$, $\sigma^2$, $\E X^3$, $\gamma$, $D$, $M$, $P$ exactly; the ordering.}
+
+\end{document}
