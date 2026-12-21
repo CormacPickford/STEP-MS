@@ -1,0 +1,131 @@
+"""Independent checks of every numerical/algebraic answer in the 2006 STEP II mark scheme.
+
+Run:  python3 2006/verify/verify_2006_S2.py
+Each check prints PASS/FAIL; the script exits non-zero if any check fails.
+"""
+import math
+import sys
+from fractions import Fraction as Fr
+
+import mpmath as mp
+import sympy as sp
+
+FAILS = []
+
+
+def check(name, cond):
+    print(("PASS  " if cond else "FAIL  ") + name)
+    if not cond:
+        FAILS.append(name)
+
+
+mp.mp.dps = 30
+x, y, t, c, k, n, N = sp.symbols("x y t c k n N", real=True)
+pi = sp.pi
+
+# ---------------------------------------------------------------- Q1
+u = [None, sp.Integer(2)]
+for _ in range(4):
+    u.append(sp.cancel(k - 36 / u[-1]))
+check("Q1(a) u2 = k - 18 = 2 iff k = 20", sp.solve(u[2] - 2, k) == [20])
+check("Q1(b) u3 = (k^2-18k-36)/(k-18)", sp.simplify(u[3] - (k**2 - 18 * k - 36) / (k - 18)) == 0)
+check("Q1(b) u3 = 2 iff k(k-20) = 0", sp.factor(sp.numer(sp.together(u[3] - 2))) in (k * (k - 20), -k * (20 - k)))
+check("Q1(c) u4 = (k^3-18k^2-72k+648)/(k^2-18k-36)",
+      sp.simplify(u[4] - (k**3 - 18 * k**2 - 72 * k + 648) / (k**2 - 18 * k - 36)) == 0)
+check("Q1(c) u5 = (k^4-18k^3-108k^2+1296k+1296)/(k^3-18k^2-72k+648)",
+      sp.simplify(u[5] - (k**4 - 18 * k**3 - 108 * k**2 + 1296 * k + 1296) / (k**3 - 18 * k**2 - 72 * k + 648)) == 0)
+q = sp.expand(sp.numer(sp.together(u[5] - 2)))
+check("Q1(c) u5 = 2 gives k^4 - 20k^3 - 72k^2 + 1440k = 0 = k(k-20)(k^2-72)",
+      sp.expand(q - (k**4 - 20 * k**3 - 72 * k**2 + 1440 * k)) == 0
+      and sp.expand(k * (k - 20) * (k**2 - 72) - q) == 0)
+for kv in (6 * sp.sqrt(2), -6 * sp.sqrt(2)):
+    seq = [sp.Integer(2)]
+    for _ in range(8):
+        seq.append(sp.nsimplify(sp.simplify(kv - 36 / seq[-1])))
+    check(f"Q1(c) k = {kv}: exact period 4 (u2, u3 != 2; u5 = u1)",
+          sp.simplify(seq[4] - 2) == 0 and sp.simplify(seq[1] - 2) != 0 and sp.simplify(seq[2] - 2) != 0
+          and sp.simplify(seq[8] - 2) == 0)
+v = 2.0
+ok = True
+for _ in range(200):
+    v = 37 - 36 / v
+    ok = ok and v >= 2
+check("Q1(ii) k = 37: all terms >= 2 and the sequence tends to 36", ok and abs(v - 36) < 1e-9)
+check("Q1(ii) l^2 - 37l + 36 = (l-1)(l-36)", sp.expand((t - 1) * (t - 36)) == t**2 - 37 * t + 36)
+
+# ---------------------------------------------------------------- Q2
+check("Q2 1+1+1/2+1/6 = 8/3 < e", Fr(8, 3) == 1 + 1 + Fr(1, 2) + Fr(1, 6) and math.e > 8 / 3)
+check("Q2 n! > 2^n for 4 <= n <= 40", all(math.factorial(m) > 2**m for m in range(4, 41)))
+check("Q2 sum_{n>=4} 2^-n = 1/8 and 8/3 + 1/8 = 67/24 > e",
+      sp.summation(sp.Rational(1, 2)**n, (n, 4, sp.oo)) == sp.Rational(1, 8) and Fr(8, 3) + Fr(1, 8) == Fr(67, 24)
+      and math.e < 67 / 24)
+yp = lambda xv: 6 * mp.e**(2 * xv) - 14 / (mp.mpf(4) / 3 - xv)
+check("Q2 y'(1/2) = 6e - 84/5 < 0, and 6*67/24 = 16.75 < 16.8", yp(mp.mpf(1) / 2) < 0 and Fr(6 * 67, 24) == Fr(67, 4))
+check("Q2 y'(1) = 6e^2 - 42 > 0, and 6*64/9 = 42 2/3", yp(1) > 0 and Fr(6 * 64, 9) == 42 + Fr(2, 3))
+check("Q2 y'(5/4) = 6e^2.5 - 168 < 0, and e^2.5 < 9*sqrt3 < 18", yp(mp.mpf(5) / 4) < 0 and mp.e**2.5 < 9 * mp.sqrt(3) < 18)
+r1 = mp.findroot(yp, (0.5, 1), solver="bisect")
+r2 = mp.findroot(yp, (1, 1.25), solver="bisect")
+check(f"Q2 y' = 0 at x = {float(r1):.4f} in (1/2, 1) (min) and {float(r2):.4f} in (1, 5/4) (max)",
+      0.5 < r1 < 1 < r2 < 1.25 and mp.diff(yp, r1) > 0 and mp.diff(yp, r2) < 0)
+
+# ---------------------------------------------------------------- Q3
+s24 = sp.sqrt(24)
+check("Q3(i) 1/(5+sqrt24) = 5 - sqrt24", sp.simplify(1 / (5 + s24) - (5 - s24)) == 0)
+check("Q3(i) (5+sqrt24)^4 + (5-sqrt24)^4 = 9602 = 98^2 - 2, 98 = 10^2 - 2",
+      sp.expand((5 + s24)**4 + (5 - s24)**4) == 9602 and 98**2 - 2 == 9602)
+check("Q3(i) 0.1 < 1/(5+sqrt24) < 2/19 < 0.11 (and 200 < 209)",
+      0.1 < float(1 / (5 + s24)) < 2 / 19 < 0.11 and 2 * 100 < 11 * 19)
+check("Q3(i) 0.11^4 = 0.00014641", Fr(11, 100)**4 == Fr(14641, 10**8))
+val = sp.N((5 + s24)**4, 20)
+check(f"Q3(i) (5+sqrt24)^4 = {val} rounds to 9601.9999", round(float(val), 4) == 9601.9999 and 9601.99985 < val < 9601.9999)
+mp.mp.dps = 80
+ok = True
+for Nv in range(2, 21):
+    r = mp.sqrt(Nv**2 - 1)
+    for kv in range(1, 11):
+        z = (Nv + r)**kv
+        M = round(z)
+        ok = ok and abs(z - M) < (2 * Nv - mp.mpf(1) / 2)**(-kv) and M == round((Nv + r)**kv + (Nv - r)**kv)
+check("Q3(ii) |(N+sqrt(N^2-1))^k - nearest integer| < (2N-1/2)^-k, nearest integer = M, 2<=N<=20, 1<=k<=10", ok)
+mp.mp.dps = 30
+check("Q3(ii) 2N - 1/2 < N + sqrt(N^2-1) < 2N for N = 2..50",
+      all(2 * Nv - 0.5 < Nv + math.sqrt(Nv * Nv - 1) < 2 * Nv for Nv in range(2, 51)))
+
+# ---------------------------------------------------------------- Q4
+quad = lambda f, a, b: mp.quad(f, mp.linspace(a, b, 9))
+I1 = quad(lambda s: s * mp.sin(s) / (3 + mp.sin(s)**2), 0, mp.pi)
+check("Q4(i) = (1/4) pi ln 3", abs(I1 - mp.pi * mp.log(3) / 4) < 1e-20)
+check("Q4(i) int_0^pi sin/(3+sin^2) = (1/2) ln 3",
+      abs(quad(lambda s: mp.sin(s) / (3 + mp.sin(s)**2), 0, mp.pi) - mp.log(3) / 2) < 1e-20)
+I2 = quad(lambda s: s * mp.sin(s) / (3 + mp.sin(s)**2), 0, 2 * mp.pi)
+check("Q4(ii) = -(1/2) pi ln 3", abs(I2 + mp.pi * mp.log(3) / 2) < 1e-20)
+I3 = quad(lambda s: s * abs(mp.sin(2 * s)) / (3 + mp.sin(s)**2), 0, mp.pi)
+check("Q4(iii) = pi ln(4/3)", abs(I3 - mp.pi * mp.log(mp.mpf(4) / 3)) < 1e-20)
+ok = True
+for f in (lambda s: s**2, lambda s: mp.exp(s), lambda s: 1 / (2 + s)):
+    ok = ok and abs(quad(lambda s: s * f(mp.sin(s)), 0, mp.pi) - mp.pi / 2 * quad(lambda s: f(mp.sin(s)), 0, mp.pi)) < 1e-20
+check("Q4 int_0^pi x f(sin x) = (pi/2) int_0^pi f(sin x) for three test f", ok)
+
+# ---------------------------------------------------------------- Q5
+ok1 = ok2 = okA = okB = True
+for nv in range(1, 13):
+    A_par = sp.integrate(x**2 + 3 * x - 1, (x, 1, nv))
+    A_i = sum(sp.integrate(x**2 + 3 * j - 1, (x, j, j + 1)) for j in range(1, nv))
+    A_ii = sum(j**2 + 3 * j - 1 for j in range(1, nv))
+    ok1 = ok1 and A_par - A_i == sp.Rational(3, 2) * (nv - 1)
+    ok2 = ok2 and A_par - A_ii == sp.Rational(1, 6) * (nv - 1) * (3 * nv + 11)
+    okA = okA and A_par == sp.Rational(1, 6) * (nv - 1) * (2 * nv**2 + 11 * nv + 5) \
+        and A_i == sp.Rational(1, 6) * (nv - 1) * (2 * nv**2 + 11 * nv - 4)
+    okB = okB and A_ii == sp.Rational(1, 6) * (nv - 1) * (2 * nv**2 + 8 * nv - 6)
+check("Q5(i) area between curves = (3/2)(n-1), n = 1..12", ok1)
+check("Q5(i) areas (n-1)(2n^2+11n+5)/6 and (n-1)(2n^2+11n-4)/6", okA)
+check("Q5(ii) area between curves = (n-1)(3n+11)/6, n = 1..12", ok2)
+check("Q5(ii) step-function area (n-1)(2n^2+8n-6)/6", okB)
+kk = sp.symbols("kk", integer=True, positive=True)
+strip = sp.integrate(x**2 + 3 * x - 1, (x, kk, kk + 1)) - (kk**2 + 3 * kk - 1)
+check("Q5(ii) Method III strip = (6k+11)/6", sp.simplify(strip - (6 * kk + 11) / sp.Integer(6)) == 0)
+
+if FAILS:
+    print(f"\n{len(FAILS)} FAILED")
+    sys.exit(1)
+print("\nAll checks passed.")
