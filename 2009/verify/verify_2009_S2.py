@@ -1,0 +1,58 @@
+"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1).
+
+Run:  python3 2009/verify/verify_2009_S2.py
+Each check prints PASS/FAIL; the script exits non-zero if any check fails.
+"""
+import math
+import sys
+
+import numpy as np
+
+FAILS = []
+rng = np.random.default_rng(2009)
+
+
+def check(name, cond):
+    print(("PASS  " if cond else "FAIL  ") + name)
+    if not cond:
+        FAILS.append(name)
+
+
+# ---------------- Q1 ----------------
+def corners(u, v):
+    # x^8 - u x^4 + v^4 = 0
+    a4 = (u + math.sqrt(u * u - 4 * v ** 4)) / 2
+    b4 = (u - math.sqrt(u * u - 4 * v ** 4)) / 2
+    return a4 ** 0.25, b4 ** 0.25
+
+
+al, be = corners(81, 4)
+check("Q1 A on both curves (u=81, v=4)", abs(al ** 4 + be ** 4 - 81) < 1e-9 and abs(al * be - 4) < 1e-9)
+A, B, C, D = (al, be), (be, al), (-al, -be), (-be, -al)
+for P in (B, C, D):
+    check(f"Q1 {P} on both curves", abs(P[0] ** 4 + P[1] ** 4 - 81) < 1e-9 and abs(P[0] * P[1] - 4) < 1e-9)
+angs = [math.atan2(P[1], P[0]) % (2 * math.pi) for P in (A, B, C, D)]
+check("Q1 A,B,C,D anticlockwise", angs == sorted(angs))
+
+
+def grad(P, Q):
+    return (Q[1] - P[1]) / (Q[0] - P[0])
+
+
+check("Q1 gradients CB = DA = 1", abs(grad(C, B) - 1) < 1e-12 and abs(grad(D, A) - 1) < 1e-12)
+check("Q1 gradients BA = DC = -1", abs(grad(B, A) + 1) < 1e-12 and abs(grad(D, C) + 1) < 1e-12)
+area = math.dist(C, B) * math.dist(B, A)
+check("Q1 lengths", abs(math.dist(C, B) - (al + be) * math.sqrt(2)) < 1e-12 and abs(math.dist(B, A) - (al - be) * math.sqrt(2)) < 1e-12)
+check("Q1 area = 2(a^2-b^2) = 14", abs(area - 2 * (al ** 2 - be ** 2)) < 1e-9 and abs(area - 14) < 1e-9)
+ok = True
+for _ in range(200):
+    v = rng.uniform(0.1, 3)
+    u = 2 * v * v + rng.uniform(0.01, 50)
+    a_, b_ = corners(u, v)
+    ok &= abs(2 * (a_ ** 2 - b_ ** 2) - 2 * math.sqrt(u - 2 * v * v)) < 1e-7
+check("Q1 area = 2 sqrt(u - 2v^2) for 200 random u > 2v^2", ok)
+
+if FAILS:
+    print(f"\n{len(FAILS)} FAILED")
+    sys.exit(1)
+print("\nall checks pass")
