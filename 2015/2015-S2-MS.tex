@@ -1,0 +1,608 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}} % keep each question's table on as few pages as possible
+\setpaper{2015}{II}{https://step.maths.org/sites/default/files/stepdbquestions/15/15-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/15/15-S2.tex}
+\newcommand{\MS}{UCLES, \emph{STEP Mark Scheme 2015: Mathematics, STEP 9465/9470/9475} (October 2015)}
+\newcommand{\HS}{Cambridge Assessment, \emph{STEP Solutions 2015}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiner's Report 2015}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2015}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/15/15-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (71 pages; Paper II on PDF
+pp.~18--44). A copy is in the STEP Support Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file ``STEP 2015 Mark Scheme.pdf'').
+Every Paper II page was read. Every mark and mark type comes from that scheme; the guidance column condenses its marker notes.
+The working has been written out in full for this project and checked against the scheme, the official \HS{} and the
+\ER{} (files ``HINTS AND SOLUTIONS 2015.pdf'' and ``EXAMINERS REPORT 2015.pdf'' in the same folder).
+Notes marked ``project note'' are this project's additions, not Cambridge's. Every final answer and key intermediate
+result was also checked by computer algebra, exact arithmetic, enumeration or numerical computation
+(\texttt{2015/verify/verify\_2015\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{94}{68}{60}{30}{7.9&27.9&37.9&85.5}{Source: official \ER, ``Explanation of Results'' (Cambridge Assessment).
+The report prints 85.5\% at grade 3 for both Paper II and Paper III. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and errata}
+The questions were read from the database's \LaTeX{} source (\texttt{15-S2.tex}). Paper II has \textbf{thirteen} questions
+(eight pure, three mechanics, two probability and statistics); the six best answers count. Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q11(ii), slip in the database question.} The database's \LaTeX{} has $3\dot x+2a\dot\theta\sin\theta=v$ and
+$\dot\theta^2=v^2/(a^2(3-2\sin^2\theta))$. The right-hand sides must use the \emph{initial speed $u$} of $B$, not $v$ (the velocity
+of $B$ at time $t$, so that $\dot x=v$). The official scheme uses $u$.
+\item \textbf{Slips in the official scheme}, corrected below: Q2 guidance says $DE$ is ``independent of $x$'' (it is $\frac x2$,
+independent of $\alpha$); Q4 guidance says ``section for $x>-1$'' where $x<-1$ is meant; Q5(ii) prints the quadratic with
+$4n^2$ where $4n^4$ is needed; Q9(i) has the coefficients 3 and 5 swapped in one line; Q10 guidance says the tension ``is equal to the
+mass'' (its vertical component equals the weight); Q13(ii) writes $\Var(C^2)$ for $\Var(C)$.
+\item \textbf{Q1(ii), gap in the official scheme.} Letting $n\to\infty$ in a strict inequality gives only $\le$. A project note shows
+how to keep the inequality strict.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where the question
+gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Logarithm inequalities and series & $\sum_1^n\frac1k>\ln(n+1)$; $\sum_1^\infty\frac1{k^2}<1+\ln2$.\\
+2 & A triangle with angles $\alpha$, $2\alpha$ & $AB=(3-4\sin^2\alpha)x$; $DE=\frac x2$; $\angle ACF=\frac13\angle ACB$.\\
+3 & Counting triangles of rods & $T_8-T_6=21$; $T_{2m}-T_{2m-1}=m(m-1)$; $T_{2m}-T_{2m-2}=(m-1)(2m-1)$; $T_{2m-1}=\frac16m(m-1)(4m-5)$.\\
+4 & Continuous branches of arctangent & $\f(x)=\pi+\arctan x$; $\g$ has turning points $(\pm1,\pi\pm\arctan\frac12)$; $\mathrm h$ rises from $0$ to $2\pi$.\\
+5 & A sum of arctangents & $\tan S_n=\frac n{n+1}$; $\sum\alpha_n=\frac\pi4$.\\
+6 & Integrals with $1+\sin x$ & $\int\frac{\dd x}{1+\sin x}=-\tan(\frac\pi4-\frac x2)+c$; $\int_0^\pi\frac{x}{1+\sin x}=\pi$; last integral $-\frac{2\pi^3}3$.\\
+7 & Circles bisecting circles & centre $\bigl(\frac{a_2^2-a_1^2}{4d},\ \pm\sqrt{r^2-\frac{a_1^2+a_2^2}2-d^2-\bigl(\frac{a_2^2-a_1^2}{4d}\bigr)^2}\bigr)$.\\
+8 & Foci of pairs of circles & $P,Q,R$ collinear; $Q$ is the midpoint of $PR$ when $r_1r_2+r_2r_3=2r_1r_3$.\\
+9 & A rotating triangle of rods & $\sin\theta=\frac17$; $v_0=\sqrt{7ga/2}$.\\
+10 & A particle pulled by a string & speed $V\cosec\theta$; acceleration $\frac{V^2}{h}\cot^3\theta$; $T=\frac{mV^2}{h}\cot^3\theta\cosec\theta$.\\
+11 & Three particles on a string & second collision at $\theta=\pi$; $v=0$ only if $\theta=\frac\pi4,\frac{3\pi}4$, and not at every such time.\\
+12 & Coin-tossing sequences & each of the four wins with probability $\frac14$; in the $B$--$C$ game $C$ wins with probability $\frac23$.\\
+13 & The cost of flood defence & $y=\max\bigl(0,\frac1\lambda\ln\frac ak\bigr)$; $\Var C=\frac{a^2}{\lambda^2}\bigl(2\ee^{-\lambda y}-\ee^{-2\lambda y}\bigr)$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Logarithm inequalities and series}
+\provenance{official}{\MS, Paper II Q1 (PDF pp.~18--19). Working written out here; project note on strictness added.}
+\qsummary{(i) Use calculus to show $x-\ln(1+x)>0$ for $x>0$, and use this to bound $\sum_{k\le n}\frac1k$ below by $\ln(n+1)$.
+(ii) By considering $x+\ln(1-x)$, show $\sum_{k\ge1}\frac1{k^2}<1+\ln2$. Both parts require this method.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{\dd}{\dd x}\bigl(x-\ln(1+x)\bigr)=1-\dfrac1{1+x}$. & \mk{B}{1} & Correct differentiation. \\
+For $x>0$, $\dfrac1{1+x}<1$. & \mk{M}{1} & Sign of derivative for $x>0$ considered. \\
+So the derivative is positive for all $x>0$. & \mk{A}{1} & \\
+The expression is $0$ at $x=0$, so $x-\ln(1+x)>0$ for all $x>0$. & \mk{B}{1} & AG. The value at $x=0$ must be used. \\
+Put $x=\frac1k$ and sum: $\displaystyle\sum_{k=1}^n\frac1k>\sum_{k=1}^n\ln\Bigl(1+\frac1k\Bigr)$. & \mk{B}{1} & \\
+$\ln\bigl(1+\frac1k\bigr)=\ln(k+1)-\ln k$. & \mk{M}{1} & Written as a difference. \\
+The sum telescopes: $\ln(n+1)-\ln1$. & \mk{M}{1} & Some pairs cancelled. \\
+$\displaystyle\therefore\ \sum_{k=1}^n\frac1k>\ln(n+1)$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$\dfrac{\dd}{\dd x}\bigl(x+\ln(1-x)\bigr)=1-\dfrac1{1-x}$. & \mk{B}{1} & \\
+For $0<x<1$, $\dfrac1{1-x}>1$. & \mk{M}{1} & \\
+So the derivative is negative on $0<x<1$. & \mk{A}{1} & \\
+It is $0$ at $x=0$, so $x+\ln(1-x)<0$ on $0<x<1$. & \mk{B}{1} & \\
+Put $x=\frac1{k^2}$ (valid for $k\ge2$) and sum: $\displaystyle\sum_{k=2}^n\frac1{k^2}<\sum_{k=2}^n-\ln\Bigl(1-\frac1{k^2}\Bigr)$. & \mk{B}{1} & \\
+$-\ln\dfrac{k^2-1}{k^2}$ & \mk{M}{1} & Single fraction, numerator simplified. \\
+$=-\ln(k-1)+2\ln k-\ln(k+1)$. & \mk{M}{1}\mk{A}{1} & M1 splitting the logarithm; A1 complete split. \\
+Summing by differences: $\ln2+\ln n-\ln(n+1)$. & \mk{M}{1}\mk{A}{1} & A1 for the $\ln2$. \\
+As $n\to\infty$, $\ln n-\ln(n+1)\to0$. & \mk{B}{1} & Limit handled correctly; an $\infty$ upper limit from the start needs justification. \\
+Adding the $k=1$ term: $\displaystyle\sum_{k=1}^\infty\frac1{k^2}<1+\ln2$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Project note (strictness).} For $k\ge2$ each difference $d_k=-\ln(1-k^{-2})-k^{-2}$ is positive. Hence
+$\sum_{2}^{n}k^{-2}\le\ln2+\ln\frac n{n+1}-d_2$ for every $n\ge2$, and the limit gives $\sum_2^\infty k^{-2}\le\ln2-d_2<\ln2$.
+\item The report: many did not check the value at $x=0$, or ignored the instruction to use $x+\ln(1-x)$. A graphical argument in place
+of the stated method does not earn the method marks.
+\end{examnotes}
+\verified{both derivatives; the telescoping identities for many $n$; both inequalities numerically; $\sum k^{-2}=\pi^2/6<1+\ln2$.}
+
+%% =====================================================================
+\question{2}{A triangle with angles $\alpha$ and $2\alpha$}
+\provenance{official}{\MS, Paper II Q2 (PDF pp.~20--21). Working written out here.}
+\qsummary{In triangle $ABC$, $\angle A=\alpha$, $\angle B=2\alpha$ (with $2\alpha$ acute) and $BC=x$. Show $AB=(3-4\sin^2\alpha)x$. With $D$ the
+midpoint of $AB$ and $E$ the foot of the perpendicular from $C$, find $DE$. A point $F$ on the perpendicular bisector of $AB$, with $CF=x$ and on
+the same side of $AC$ as $B$: show $FC$ trisects angle $ACB$.}
+
+\begin{marktable}
+\mpart{The length $AB$}
+$\angle ACB=\pi-3\alpha$. & \mk{B}{1} & May be implied. \\
+Sine rule: $\dfrac{AB}{\sin(\pi-3\alpha)}=\dfrac x{\sin\alpha}$. & \mk{M}{1}\mk{A}{1} & \\
+$\sin(\pi-3\alpha)=\sin3\alpha$. & \mk{B}{1} & May be implied. \\
+$AB=\dfrac{x(\sin\alpha\cos2\alpha+\cos\alpha\sin2\alpha)}{\sin\alpha}$ & \mk{M}{1} & Addition formula. \\
+$=\dfrac{x\bigl(\sin\alpha(1-2\sin^2\alpha)+\cos\alpha\cdot2\sin\alpha\cos\alpha\bigr)}{\sin\alpha}$ & \mk{M}{1}\mk{M}{1} & Double-angle formulae for $\cos$ and $\sin$. \\
+$AB=(3-4\sin^2\alpha)x$. & \mk{A}{1} & AG. \\
+\mpart{The length $DE$}
+$DE=DB-BE$. & \mk{B}{1} & \\
+$DB=\frac12AB=\frac x2(3-4\sin^2\alpha)$ & \mk{B}{1} & \\
+$BE=x\cos2\alpha$. & \mk{B}{1} & \\
+$DE=\frac x2\bigl((3-4\sin^2\alpha)-2(1-2\sin^2\alpha)\bigr)$ & \mk{M}{1}\mk{M}{1} & Double angle; simplification. \\
+$DE=\dfrac x2$. & \mk{A}{1} & Independent of $\alpha$. \\
+\mpart{Trisection}
+The distance from $C$ to the perpendicular bisector is $DE$; consider the right-angled triangle with hypotenuse $CF$. & \mk{B}{1} & \\
+$\sin\angle FCE=\dfrac{DE}{CF}=\dfrac{x/2}x$, & \mk{M}{1} & \\
+so $\angle FCE=\dfrac\pi6$. & \mk{A}{1} & Degrees or radians. \\
+$\angle BCE=\dfrac\pi2-2\alpha$. & \mk{M}{1} & \\
+$\angle ACF=\angle ACB-\angle BCE-\angle ECF=\pi-3\alpha-\bigl(\frac\pi2-2\alpha\bigr)-\frac\pi6=\frac\pi3-\alpha$. & \mk{M}{1} & \\
+$\angle ACF=\frac13(\pi-3\alpha)=\frac13\angle ACB$, so $FC$ trisects angle $ACB$. & \mk{A}{1} & Conclusion stated. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Project note (which $F$).} There are two points on the bisector with $CF=x$. The one with $F$ on the far side of $C$ from $AB$
+lies on the other side of line $AC$ from $B$, so the condition picks the point ``below'' $C$, whose direction is inside angle $ACB$.
+\item The report: a large, clear diagram helps; some candidates swapped the angles $\alpha$ and $2\alpha$. Many correct methods exist
+(for example coordinates) and earn equivalent marks.
+\end{examnotes}
+\verified{coordinate construction for many values of $\alpha$: $AB$, $DE$, which $F$ is on $B$'s side of $AC$, and $\angle ACF$.}
+
+%% =====================================================================
+\question{3}{Counting triangles made from rods}
+\provenance{official}{\MS, Paper II Q3 (PDF pp.~22--23). Working written out here.}
+\qsummary{$T_n$ counts the sets of three rods, chosen from lengths $1,\dots,n$, that make a triangle (zero area allowed: $a+b\ge c$). Show
+$T_8-T_7=2+4+6$, find $T_8-T_6$, give $T_{2m}-T_{2m-1}$ and $T_{2m}-T_{2m-2}$, prove $T_{2m}=\frac16m(m-1)(4m+1)$ by induction and find the
+result for an odd number of rods.}
+
+\begin{marktable}
+$T_8-T_7$ counts the triangles whose longest rod is 8. & \mk{M}{1} & Meaning of the difference. \\
+Middle rod 7: the third rod is 1, 2, \dots, 6 (6 ways). & \mk{M}{1} & One case counted. \\
+Middle rod 6: third 2--5 (4 ways); middle rod 5: third 3--4 (2 ways). & \mk{M}{1} & Complete set of cases. \\
+$T_8-T_7=2+4+6$. & \mk{A}{1} & AG. \\
+$T_7-T_6$ counts longest rod 7: & \mk{M}{1} & \\
+middle 6: third 1--5 (5 ways); & \mk{M}{1} & \\
+middle 5: third 2--4 (3 ways); middle 4: third 3 (1 way). & \mk{M}{1} & Complete cases. \\
+$T_7-T_6=1+3+5$, & \mk{A}{1} & \\
+so $T_8-T_6=1+2+3+4+5+6=21$. & \mk{A}{1} & \\
+$T_{2m}-T_{2m-1}=2+4+\dots+2(m-1)$ & \mk{B}{1} & No justification needed. $=m(m-1)$. \\
+$T_{2m}-T_{2m-2}=1+2+3+\dots+2(m-1)$ & \mk{B}{1} & $=(m-1)(2m-1)$. \\
+\mpart{Induction}
+$T_4=3$: the sets are $\{1,2,3\},\{1,3,4\},\{2,3,4\}$. & \mk{B}{1} & The sets (or other justification) seen. \\
+The formula gives $\frac16\cdot2\cdot1\cdot9=3$, so it holds for $m=2$. & \mk{B}{1} & Base case checked ($m=1$, $T_2=0$, accepted). \\
+Assume it for $m=k$. Then $T_{2k+2}=T_{2k}+\displaystyle\sum_{r=1}^{2k}r$ & \mk{M}{1} & Uses the difference found above. \\
+$=\frac16k(k-1)(4k+1)+k(2k+1)$ & \mk{M}{1} & \\
+$=\frac k6\bigl[4k^2+9k+5\bigr]=\frac{(k+1)}6\,k\,\bigl(4(k+1)+1\bigr)$, & \mk{M}{1} & Common factor taken. \\
+which is the formula with $m=k+1$; so it holds for all $m$ by induction. & \mk{A}{1} & Conclusion stated. \\
+\mpart{Odd numbers of rods}
+$T_{2m-1}=T_{2m}-\bigl(2+4+\dots+2(m-1)\bigr)$ & \mk{M}{1} & \\
+$=\frac16m(m-1)(4m+1)-m(m-1)$ & \mk{A}{1} & Sum correct. \\
+$=\frac16m(m-1)(4m-5)$ \quad (equivalently $T_{2m+1}=\frac16m(m+1)(4m-1)$). & \mk{A}{1} & Any equivalent form. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: listing every case for the differences is acceptable if complete. The base case must be justified, for example by listing
+the triangles. Using the difference result is far easier than a second induction for the odd case.
+\end{examnotes}
+\verified{$T_n$ by brute force for $n\le40$: both differences, $T_8-T_6=21$ and both closed forms.}
+
+%% =====================================================================
+\question{4}{Continuous branches of the arctangent}
+\provenance{official}{\MS, Paper II Q4 (PDF pp.~24--25). Working and sketches redrawn here; one guidance slip corrected.}
+\qsummary{Sketch $y=\f(x)$, where $\f$ is continuous, $\tan\f(x)=x$ and $\f(0)=\pi$. Then, for the continuous $\g$ and $\mathrm h$ with value $\pi$ at
+$0$ and $\tan\g(x)=\frac x{1+x^2}$, $\tan\mathrm h(x)=\frac x{1-x^2}$, sketch $\frac x{1+x^2}$ with $\g$, and $\frac x{1-x^2}$ with $\mathrm h$.}
+
+\begin{marktable}
+\mpart{(i) $\f(x)=\pi+\arctan x$}
+Increasing S-shaped curve through $(0,\pi)$. & \mk{B}{1} & Correct shape. \\
+Horizontal asymptotes $y=\frac\pi2$ and $y=\frac{3\pi}2$. & \mk{B}{1} & Both shown. \\
+\mpart{(ii) $y=\dfrac x{1+x^2}$}
+Rotational symmetry about $(0,0)$. & \mk{B}{1} & \\
+Correct shape, tending to $0$ as $x\to\pm\infty$. & \mk{B}{1} & \\
+$\dfrac{\dd y}{\dd x}=\dfrac{1-x^2}{(1+x^2)^2}$, zero at $x=\pm1$. & \mk{M}{1} & Differentiation for stationary points. \\
+Stationary points at $x=\pm1$, & \mk{A}{1} & \\
+with $y=\pm\frac12$. & \mk{A}{1} & \\
+\mpart{$y=\g(x)=\pi+\arctan\dfrac x{1+x^2}$}
+Rotational symmetry about $(0,\pi)$. & \mk{B}{1} & \\
+Correct shape, tending to $\pi$. & \mk{B}{1} & \\
+Stationary points at the same $x$ as above (since $\tan$ is increasing on the branch). & \mk{B}{1} & ft from the previous graph. \\
+$\bigl(\pm1,\ \pi\pm\arctan\frac12\bigr)$. & \mk{B}{1} & \\
+\mpart{(iii) $y=\dfrac x{1-x^2}$}
+Vertical asymptotes $x=\pm1$. & \mk{B}{1} & \\
+The $x$-axis is an asymptote. & \mk{B}{1} & \\
+Middle section: increasing through $O$. & \mk{B}{1} & \\
+Outer sections: increasing, above the axis for $x<-1$, below for $x>1$. & \mk{B}{1} & \\
+\mpart{$y=\mathrm h(x)$}
+Section $-1<x<1$: increasing through $(0,\pi)$. & \mk{B}{1} & \\
+$\mathrm h(-1)=\frac\pi2$. & \mk{B}{1} & \\
+$\mathrm h(1)=\frac{3\pi}2$. & \mk{B}{1} & \\
+Section $x>1$: increasing from $\frac{3\pi}2$ with asymptote $y=2\pi$. & \mk{B}{1} & \\
+Section $x<-1$: asymptote $y=0$ (the rotation of the $x>1$ section about $(0,\pi)$). & \mk{B}{1} & Scheme prints ``$x>-1$''. \\
+\end{marktable}
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=0.34\linewidth,axis lines=middle,xmin=-6,xmax=6,ymin=0,ymax=5.6,
+  ytick={1.5708,3.1416,4.7124},yticklabels={$\frac\pi2$,$\pi$,$\frac{3\pi}2$},title={(i) $y=\f(x)$},samples=200]
+\addplot[thick,blue,domain=-6:6]{pi+rad(atan(x))};
+\addplot[dashed,domain=-6:6]{pi/2};\addplot[dashed,domain=-6:6]{3*pi/2};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=0.42\linewidth,axis lines=middle,xmin=-6,xmax=6,ymin=-1,ymax=4.4,
+  xtick={-4,4},ytick={-0.5,0.5,3.1416},yticklabels={$-\frac12$,$\frac12$,$\pi$},title={(ii) $\frac{x}{1+x^2}$ (dashed), $\g$ (solid)},samples=300]
+\addplot[thick,dashed,domain=-6:6]{x/(1+x^2)};
+\addplot[thick,blue,domain=-6:6]{pi+rad(atan(x/(1+x^2)))};
+\end{axis}
+\end{tikzpicture}\\[6pt]
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=0.45\linewidth,axis lines=middle,xmin=-5,xmax=5,ymin=-4,ymax=4,xtick={-1,1},ytick=\empty,
+  title={(iii) $y=\frac{x}{1-x^2}$},samples=200,restrict y to domain=-6:6]
+\addplot[thick,blue,domain=-5:-1.02]{x/(1-x^2)};
+\addplot[thick,blue,domain=-0.98:0.98]{x/(1-x^2)};
+\addplot[thick,blue,domain=1.02:5]{x/(1-x^2)};
+\draw[dashed](axis cs:-1,-4)--(axis cs:-1,4);\draw[dashed](axis cs:1,-4)--(axis cs:1,4);
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=0.45\linewidth,axis lines=middle,xmin=-6,xmax=6,ymin=0,ymax=7,xtick={-1,1},
+  ytick={1.5708,3.1416,4.7124,6.2832},yticklabels={$\frac\pi2$,$\pi$,$\frac{3\pi}2$,$2\pi$},title={$y=\mathrm h(x)$},samples=200]
+\addplot[thick,blue,domain=-6:-1.001]{rad(atan(x/(1-x^2)))};
+\addplot[thick,blue,domain=-0.999:0.999]{pi+rad(atan(x/(1-x^2)))};
+\addplot[thick,blue,domain=1.001:6]{2*pi+rad(atan(x/(1-x^2)))};
+\addplot[dashed,domain=-6:6]{2*pi};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{examnotes}
+\item Additional sections (vertical translates by $\pm\pi$) are penalised only the first time, provided the correct section appears later.
+\item \textbf{Project note.} $\mathrm h'(x)=\dfrac{1+x^2}{(1-x^2)^2+x^2}>0$, so $\mathrm h$ is increasing everywhere, with slope 1 at $0$ and 2 at $x=\pm1$.
+\item The report: a common error was a graph that was not continuous.
+\end{examnotes}
+\verified{the stationary points of $x/(1+x^2)$ and of $\g$; continuity of the three pieces of $\mathrm h$, $\tan\mathrm h=x/(1-x^2)$, $\mathrm h'>0$ and its limits.}
+
+%% =====================================================================
+\question{5}{A sum of arctangents}
+\provenance{official}{\MS, Paper II Q5 (PDF pp.~26--27). Working written out here; one misprint corrected.}
+\qsummary{(i) With $S_n=\sum_{m=1}^n\arctan\frac1{2m^2}$, prove by induction that $\tan S_n=\frac n{n+1}$, and prove $S_n=\arctan\frac n{n+1}$.
+(ii) A right-angled triangle has legs $AB=4n^2$, $BC=4n^4-1$ and $\angle BCA=2\alpha_n$. Show $\sum\alpha_n=\frac\pi4$.}
+
+\begin{marktable}
+\mpart{(i) $\tan S_n$}
+$\tan S_1=\frac12=\frac1{1+1}$, so true for $n=1$. & \mk{B}{1} & \\
+Assume $\tan S_k=\frac k{k+1}$. $S_{k+1}=S_k+\arctan\dfrac1{2(k+1)^2}$. & \mk{M}{1} & \\
+$\tan S_{k+1}=\dfrac{\frac k{k+1}+\frac1{2(k+1)^2}}{1-\frac k{k+1}\cdot\frac1{2(k+1)^2}}$ & \mk{M}{1} & $\tan(A+B)$. \\
+$=\dfrac{2k(k+1)^2+(k+1)}{2(k+1)^3-k}$ & \mk{M}{1} & Simplifying. \\
+$=\dfrac{(k+1)(2k^2+2k+1)}{(k+2)(2k^2+2k+1)}=\dfrac{k+1}{k+2}$, & \mk{A}{1} & \\
+so by induction $\tan S_n=\frac n{n+1}$. & \mk{A}{1} & Conclusion stated. \\
+\mpart{$S_n=\arctan\frac n{n+1}$}
+$S_1=\arctan\frac12$. & \mk{B}{1} & \\
+Suppose the statement fails, and let $k$ be the first failure. $S_k-S_{k-1}>0$, & \mk{M}{1} & \\
+while $\tan S_k=\frac k{k+1}$ with $S_k\ne\arctan\frac k{k+1}$ means $S_k$ differs from the principal value by a multiple of $\pi$, so $S_k-S_{k-1}>\pi$. & \mk{M}{1} & Values with equal $\tan$ differ by multiples of $\pi$. \\
+But $S_k-S_{k-1}=\arctan\frac1{2k^2}<\frac\pi2$, which is impossible. & \mk{A}{1} & \\
+Hence $S_n=\arctan\frac n{n+1}$ for all $n$. & \mk{A}{1} & Clear justification. \\
+\mpart{(ii)}
+$\tan2\alpha_n=\dfrac{AB}{BC}=\dfrac{4n^2}{4n^4-1}$. & \mk{M}{1}\mk{A}{1} & A diagram suffices for M1. \\
+$\dfrac{2t}{1-t^2}=\dfrac{4n^2}{4n^4-1}$ with $t=\tan\alpha_n$. & \mk{B}{1} & Double angle. \\
+$2n^2t^2+(4n^4-1)t-2n^2=0$. & \mk{M}{1}\mk{A}{1} & Scheme prints $-(1-4n^2)t$; it should be $-(1-4n^4)t$. \\
+$(t+2n^2)(2n^2t-1)=0$. & \mk{A}{1} & \\
+$\alpha_n$ is acute, so $t\ne-2n^2$; hence $\alpha_n=\arctan\dfrac1{2n^2}$. & \mk{B}{1} & Rejection justified. \\
+$\displaystyle\sum_{n=1}^\infty\alpha_n=\lim_{N\to\infty}S_N=\lim_{N\to\infty}\arctan\frac N{N+1}$ & \mk{M}{1} & Sum as a limit of $S_N$. \\
+$=\arctan1=\dfrac\pi4$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The second proof may equally be an induction: if $S_k=\arctan\frac k{k+1}<\frac\pi4$ and the next term is below $\frac\pi2$, then
+$S_{k+1}<\frac{3\pi}4<\pi$, and a positive angle below $\pi$ with positive tangent is acute.
+\item The report: most candidates proved $\tan S_n$ but did not realise that $S_n=\arctan(\cdot)$ needs a further argument.
+\end{examnotes}
+\verified{the induction step symbolically; $S_n=\arctan\frac n{n+1}$ numerically for $n\le200$; the quadratic, its factors and the angle of the triangle.}
+
+%% =====================================================================
+\question{6}{Integrals involving $1+\sin x$}
+\provenance{official}{\MS, Paper II Q6 (PDF pp.~28--29). Working written out here.}
+\qsummary{(i) Show $\sec^2(\frac\pi4-\frac x2)=\frac2{1+\sin x}$ and integrate $\frac1{1+\sin x}$. (ii) Show $\int_0^\pi x\f(\sin x)\,\dd x=\frac\pi2\int_0^\pi\f(\sin x)\,\dd x$
+and evaluate $\int_0^\pi\frac x{1+\sin x}\,\dd x$. (iii) Evaluate $\int_0^\pi\frac{2x^3-3\pi x^2}{(1+\sin x)^2}\,\dd x$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\sec^2\bigl(\frac\pi4-\frac x2\bigr)=\dfrac1{\cos^2(\frac\pi4-\frac x2)}$ & \mk{B}{1} & \\
+$=\dfrac1{\bigl(\cos\frac\pi4\cos\frac x2+\sin\frac\pi4\sin\frac x2\bigr)^2}=\dfrac2{(\cos\frac x2+\sin\frac x2)^2}$. & \mk{B}{1} & Addition formula. \\
+$(\cos\frac x2+\sin\frac x2)^2=\cos^2\frac x2+2\sin\frac x2\cos\frac x2+\sin^2\frac x2$ & \mk{M}{1} & Expanding. \\
+$=1+\sin x$, so $\sec^2\bigl(\frac\pi4-\frac x2\bigr)=\dfrac2{1+\sin x}$. & \mk{M}{1}\mk{A}{1} & M1 identities; A1 AG. \\
+$\displaystyle\int\frac{\dd x}{1+\sin x}=-\tan\Bigl(\frac\pi4-\frac x2\Bigr)+c$. & \mk{M}{1}\mk{A}{1} & M1 any multiple of the $\tan$. \\
+\mpart{(ii)}
+$y=\pi-x$: limits $\pi\to0$ and $\dfrac{\dd y}{\dd x}=-1$. & \mk{B}{1} & Limits \emph{and} change of variable both seen. \\
+$\sin(\pi-y)=\sin y$, so $\int_0^\pi x\f(\sin x)\,\dd x=\int_0^\pi(\pi-x)\f(\sin x)\,\dd x$. & \mk{B}{1} & \\
+$2\int_0^\pi x\f(\sin x)\,\dd x=\pi\int_0^\pi\f(\sin x)\,\dd x$, & \mk{M}{1} & Like integrals collected. \\
+giving the result. & \mk{A}{1} & AG. \\
+$\displaystyle\int_0^\pi\frac{\dd x}{1+\sin x}=\Bigl[-\tan\Bigl(\frac\pi4-\frac x2\Bigr)\Bigr]_0^\pi=1+1=2$. & \mk{B}{1} & \\
+$\displaystyle\int_0^\pi\frac{x\,\dd x}{1+\sin x}=\frac\pi2\cdot2=\pi$. & \mk{B}{1} & \\
+\mpart{(iii)}
+Consider $\int_0^\pi x^3\f(\sin x)\,\dd x$ and substitute $y=\pi-x$. & \mk{M}{1} & \\
+$\int_0^\pi x^3\f(\sin x)\,\dd x=\int_0^\pi(\pi-x)^3\f(\sin x)\,\dd x$. & \mk{A}{1} & \\
+Expanding, $\int_0^\pi(2x^3-3\pi x^2)\f(\sin x)\,\dd x=\int_0^\pi(\pi^3-3\pi^2x)\f(\sin x)\,\dd x$. & \mk{B}{1} & Rearranged. \\
+$\displaystyle\int_0^\pi\frac{\dd x}{(1+\sin x)^2}=\frac14\int_0^\pi\sec^4u\,\dd x$, $u=\frac\pi4-\frac x2$, using $\sec^4u=\sec^2u+\tan^2u\sec^2u$. & \mk{M}{1} & \\
+$=\dfrac14\Bigl[-2\tan u-\dfrac23\tan^3u\Bigr]_0^\pi=\dfrac43$. & \mk{A}{1} & \\
+By (ii), $\displaystyle\int_0^\pi\frac{x\,\dd x}{(1+\sin x)^2}=\frac\pi2\cdot\frac43=\frac{2\pi}3$. & \mk{B}{1} & \\
+Integral $=\pi^3\cdot\frac43-3\pi^2\cdot\frac{2\pi}3=-\dfrac{2\pi^3}3$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The Solutions booklet: (ii) cannot simply be applied twice, because that would need a function $g$ with $g(\sin x)=x$ on the whole interval.
+\item The report: common errors were in the factor when integrating, and not changing the variable everywhere in (ii).
+\end{examnotes}
+\verified{the identity, the antiderivative and all four definite integrals (symbolically and numerically).}
+
+%% =====================================================================
+\question{7}{Circles that bisect circles}
+\provenance{official}{\MS, Paper II Q7 (PDF pp.~30--31). Working written out here.}
+\qsummary{A curve bisects a circle if it meets it in exactly two, diametrically opposite, points. (i) Show a circle of radius $r$ can bisect the circle $C$
+(centre $O$, radius $a$) if $r>a$ and not if $r\le a$. (ii) For circles of radii $a_1,a_2<d$ centred at $(\mp d,0)$, find the centre of a circle of
+radius $r$ bisecting both, and deduce a condition on $r$.}
+
+\begin{marktable}
+\mpart{(i)}
+The centres must be $\sqrt{r^2-a^2}$ apart (the common chord is a diameter of $C$, perpendicular to the line of centres). & \mk{M}{1} & \\
+e.g.\ $x^2+\bigl(y-\sqrt{r^2-a^2}\bigr)^2=r^2$, which meets $C$ only at $(\pm a,0)$. & \mk{M}{1}\mk{A}{1} & A1: works for all $r>a$. \\
+If $r<a$: the two points of intersection would be $2a$ apart, more than the diameter $2r$. & \mk{B}{1} & \\
+If $r=a$: the circle would have to have the same diameter and centre, so be $C$ itself, with infinitely many common points. & \mk{B}{1} & \\
+\mpart{(ii) the $x$-coordinate}
+For $C_1$, the line of centres, the radius $a_1$ to an intersection point and the radius $r$ form a right-angled triangle, & \mk{M}{1} & One case. \\
+so the centres are $\sqrt{r^2-a_1^2}$ apart. & \mk{A}{1} & \\
+Similarly $\sqrt{r^2-a_2^2}$ from the centre of $C_2$. & \mk{B}{1} & \\
+With centre $(x,y)$: $r^2-a_1^2=y^2+(x+d)^2$ & \mk{B}{1} & \\
+and $r^2-a_2^2=y^2+(x-d)^2$. & \mk{B}{1} & \\
+Subtract: $(d+x)^2-(d-x)^2=a_2^2-a_1^2$. & \mk{M}{1} & $y$ eliminated. \\
+$4dx=a_2^2-a_1^2$ & \mk{M}{1} & Expanding, or difference of squares. \\
+$x=\dfrac{a_2^2-a_1^2}{4d}$. & \mk{A}{1} & AG. \\
+\mpart{The $y$-coordinate and the condition}
+Adding the two equations, $y^2=r^2-\dfrac{a_1^2+a_2^2}2-d^2-x^2$, so
+$y=\pm\sqrt{r^2-\frac{a_1^2+a_2^2}2-d^2-\bigl(\frac{a_2^2-a_1^2}{4d}\bigr)^{\!2}}$.
+& \mk{B}{1} & Must be given as $y=\dots$, not $y^2=\dots$. \\
+$y^2\ge0$ is needed. & \mk{B}{1} & \\
+Multiply by $16d^2$: $16r^2d^2\ge16d^4+8d^2(a_1^2+a_2^2)+(a_2^2-a_1^2)^2$. & \mk{M}{1} & $16r^2d^2$ on the left. \\
+$=(4d^2+a_1^2+a_2^2)^2-(a_1^2+a_2^2)^2+(a_2^2-a_1^2)^2$ & \mk{M}{1} & A form symmetric in $a_1,a_2$. \\
+$=(4d^2+a_1^2+a_2^2)^2-4a_1^2a_2^2$ & \mk{M}{1} & Difference of squares form. \\
+$=(4d^2+a_1^2+a_2^2-2a_1a_2)(4d^2+a_1^2+a_2^2+2a_1a_2)$ & \mk{M}{1} & Factorising. \\
+$\therefore\ 16r^2d^2\ge\bigl(4d^2+(a_2-a_1)^2\bigr)\bigl(4d^2+(a_2+a_1)^2\bigr)$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scheme prints only the positive root for $y$; by symmetry in the $x$-axis both signs occur (project note).
+\item The report: many omitted the equation of the circle in (i), or assumed the three centres are collinear in (ii).
+\end{examnotes}
+\verified{the construction in (i); the centre in (ii) for sample data, including that both chords are diameters; the factorisation.}
+
+%% =====================================================================
+\question{8}{The foci of pairs of circles}
+\provenance{official}{\MS, Paper II Q8 (PDF pp.~32--33). Working written out here.}
+\qsummary{The focus of two non-overlapping circles of different radii is where their two external common tangents meet. (i) Show the focus $P$ of
+circles with centres $\vect x_1,\vect x_2$ and radii $r_1,r_2$ is $\frac{r_1\vect x_2-r_2\vect x_1}{r_1-r_2}$. (ii) With a third circle, show the three foci
+$P,Q,R$ are collinear. (iii) When is $Q$ halfway between $P$ and $R$?}
+
+\begin{marktable}
+\mpart{(i)}
+Let $\vect a$ be the vector from the centre of $C_2$ to $P$. By similar triangles (radii to a common tangent), the vector from the centre of $C_1$ to $P$ is $\frac{r_1}{r_2}\vect a$. & \mk{M}{1}\mk{A}{1} & \\
+So $\frac{r_1}{r_2}\vect a-\vect a=\vect x_2-\vect x_1$, & \mk{M}{1} & Two expressions for centre-to-centre vector. \\
+giving $\vect a=\dfrac{r_2}{r_1-r_2}(\vect x_2-\vect x_1)$. & \mk{A}{1} & \\
+$\overrightarrow{OP}=\vect x_2+\vect a$ & \mk{M}{1} & \\
+$=\dfrac{r_1\vect x_2-r_2\vect x_1}{r_1-r_2}$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$\vect q=\dfrac{r_3\vect x_1-r_1\vect x_3}{r_3-r_1}$, \ $\vect r=\dfrac{r_2\vect x_3-r_3\vect x_2}{r_2-r_3}$. & \mk{B}{1} & \\
+Let $\vect w=(r_3-r_2)\vect x_1+(r_1-r_3)\vect x_2+(r_2-r_1)\vect x_3$. Form $\overrightarrow{PQ}=\vect q-\vect p$ over the common denominator $(r_3-r_1)(r_1-r_2)$. & \mk{M}{1} & Vector joining two foci. \\
+Group terms in $\vect x_1,\vect x_2,\vect x_3$. & \mk{A}{1} & \\
+Simplify the grouped coefficients. & \mk{M}{1} & \\
+$\overrightarrow{PQ}=\dfrac{r_1}{(r_3-r_1)(r_1-r_2)}\,\vect w$. & \mk{A}{1} & Common factor extracted. \\
+Similarly $\overrightarrow{QR}=\dfrac{r_3}{(r_2-r_3)(r_3-r_1)}\,\vect w$. & \mk{M}{1}\mk{A}{1}\mk{M}{1}\mk{A}{1} & All four for the correct result obtained by cycling $1,2,3$. \\
+$\overrightarrow{PQ}$ and $\overrightarrow{QR}$ are parallel with a common point, so $P,Q,R$ are collinear. & \mk{B}{1} & \\
+\mpart{(iii)}
+$Q$ is halfway if $\overrightarrow{PQ}=\overrightarrow{QR}$. & \mk{B}{1} & \\
+$\dfrac{r_1}{(r_3-r_1)(r_1-r_2)}=\dfrac{r_3}{(r_2-r_3)(r_3-r_1)}$, so $r_1(r_2-r_3)=r_3(r_1-r_2)$. & \mk{M}{1} & Only the radii remain. \\
+$r_1r_2+r_2r_3=2r_1r_3$. & \mk{M}{1}\mk{A}{1} & Any simplified form. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Project note.} The condition is $\dfrac2{r_2}=\dfrac1{r_1}+\dfrac1{r_3}$: $r_2$ is the harmonic mean of $r_1$ and $r_3$. If
+$\vect w=\vect 0$ the three foci coincide and the question of ``halfway'' is trivial.
+\item The report: compare direction vectors rather than finding the equation of a line, and never ``divide'' vectors.
+\end{examnotes}
+\verified{the focus by intersecting tangent geometry; $\overrightarrow{PQ}$ and $\overrightarrow{QR}$ symbolically; the midpoint condition on examples.}
+
+%% =====================================================================
+\question{9}{An equilateral triangle of rods swinging}
+\provenance{official}{\MS, Paper II Q9 (PDF pp.~34--36), including the alternative for (i). One line of the scheme corrected.}
+\qsummary{A light equilateral triangle of side $a$ hinged at $A$ carries masses $3m$ at $B$ and $5m$ at $C$, hanging with $BC$ below $A$. (i) Show $BC$ is
+inclined at $\theta$ with $\sin\theta=\frac17$. (ii) An impulse gives $B$ speed $v$: find the least speed $v_0$ for complete rotations when $v>v_0$.}
+
+\begin{marktable}
+\mpart{(i) moments about $A$ ($AB$, $AC$ make $30^\circ\pm\theta$ with the downward vertical)}
+Moment of the weight at $B$: $3mga\sin(30^\circ+\theta)$. & \mk{M}{1}\mk{A}{1} & \\
+Moment of the weight at $C$: $5mga\sin(30^\circ-\theta)$. & \mk{M}{1}\mk{A}{1} & \\
+In equilibrium these are equal. & \mk{B}{1} & \\
+$3(\sin30^\circ\cos\theta+\cos30^\circ\sin\theta)=5(\sin30^\circ\cos\theta-\cos30^\circ\sin\theta)$ & \mk{M}{1} & Scheme prints 3 and 5 swapped here. \\
+$3\Bigl(\dfrac12\cos\theta+\dfrac{\sqrt3}2\sin\theta\Bigr)=5\Bigl(\dfrac12\cos\theta-\dfrac{\sqrt3}2\sin\theta\Bigr)$ & \mk{A}{1} & Exact values. \\
+$4\sqrt3\sin\theta=\cos\theta$. & \mk{A}{1} & \\
+So $\tan\theta=\frac1{4\sqrt3}$; hypotenuse $\sqrt{1+48}=7$ (or use $\sin^2\theta+\cos^2\theta=1$, choosing the positive root), & \mk{M}{1} & \\
+$\sin\theta=\frac17$. & \mk{A}{1} & AG. With $\sin^2+\cos^2$, the sign choice must be stated. \\
+\mpart{(ii) depths below $A$ ($\cos\theta=\frac{4\sqrt3}7$)}
+$h_1=a\sin\bigl(\frac\pi3-\theta\bigr)$ for $B$ & \mk{M}{1}\mk{M}{1} & Finding $h_1$; handling the trig term. \\
+$h_1=\frac{11}{14}a$. & \mk{A}{1} & \\
+$h_2=a\sin\bigl(\frac\pi3+\theta\bigr)$ for $C$ & \mk{M}{1} & \\
+$h_2=\frac{13}{14}a$. & \mk{A}{1} & \\
+Centre of mass: depth $h=\dfrac{3h_1+5h_2}8$ & \mk{M}{1} & \\
+$h=\frac78a$. & \mk{A}{1} & \\
+Both particles are distance $a$ from $A$, so initially KE $=4mv^2$. Energy: & \mk{M}{1} & \\
+for complete revolutions $4mv^2\ge8mg\cdot2h=14mga$. & \mk{A}{1} & \\
+$v_0=\sqrt{\dfrac{7ga}2}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Official alternative for (i)} (10 marks): moments about the centre of mass $X$ on $BC$, $5mgd\cos\theta=3mg(a-d)\cos\theta$ (M1 A1), so
+$CX=d=\frac38a$ (A1); $X$ lies vertically below $A$ with $\angle XAC=30^\circ-\theta$ (B1); $\sin(30^\circ-\theta)=\frac38\cos\theta$ (M1); expand (M1);
+$\frac18\cos\theta=\frac{\sqrt3}2\sin\theta$ (A1); square (M1); use $\sin^2+\cos^2=1$ (M1); $\sin\theta=\frac17$, justifying the sign (A1).
+\item The report: draw a clear diagram; the kinetic energy was often miscalculated.
+\end{examnotes}
+\verified{the equilibrium angle (moments and centre-of-mass position in coordinates), both depths, and the energy condition.}
+
+%% =====================================================================
+\question{10}{A particle pulled by a string through the ceiling}
+\provenance{official}{\MS, Paper II Q10 (PDF pp.~37--38). Working written out here.}
+\qsummary{A particle of mass $m$ on a smooth floor is pulled by a string drawn at constant speed $V$ through a hole in the ceiling, height $h$. In terms
+of the string's angle $\theta$ to the vertical find its speed, acceleration and the tension, and show it leaves the floor when $\tan^4\theta=\frac{V^2}{gh}$.}
+
+\begin{marktable}
+\mpart{Speed}
+With $l$ the string length in the room, $\dfrac{\dd l}{\dd t}=-V$. & \mk{B}{1} & $V$ interpreted. \\
+If $x$ is the distance from the point below the hole, $x^2+h^2=l^2$. & \mk{B}{1} & Any valid relation. \\
+$\dfrac{\dd x}{\dd t}=\dfrac{\dd}{\dd t}(l^2-h^2)^{1/2}=l(l^2-h^2)^{-1/2}\dfrac{\dd l}{\dd t}$ & \mk{M}{1}\mk{A}{1} & \\
+$=-V\,\dfrac lx$, with $\dfrac lx=\cosec\theta$. & \mk{M}{1} & Extra variables eliminated. \\
+Speed $=V\cosec\theta$. & \mk{A}{1} & Or: the velocity component along the string is $V$. \\
+\mpart{Acceleration}
+$\dfrac{\dd}{\dd t}(V\cosec\theta)=-V\cosec\theta\cot\theta\,\dfrac{\dd\theta}{\dd t}$. & \mk{M}{1}\mk{A}{1} & \\
+From $\sin\theta=x/l$: $\cos\theta\,\dot\theta=\dfrac{l\dot x-x\dot l}{l^2}=\dfrac{V(\sin^2\theta-1)}{l\sin\theta}$, & \mk{M}{1} & \\
+so $\dot\theta=-\dfrac Vl\cot\theta$. & \mk{A}{1} & \\
+Acceleration $=\dfrac{V^2}{l\sin\theta}\cot^2\theta$, & \mk{M}{1} & \\
+with $l=h\sec\theta$: & \mk{M}{1} & Extra variables related to $h,\theta$. \\
+$\dfrac{V^2}h\cot^3\theta$, directed towards the point below the hole. & \mk{A}{1} & \\
+\mpart{Tension and leaving the floor}
+Horizontally, $T\sin\theta$ is the only force, & \mk{M}{1} & \\
+$T\sin\theta=\dfrac{mV^2}h\cot^3\theta$, & \mk{M}{1} & Newton's second law. \\
+$T=\dfrac{mV^2}h\cot^3\theta\cosec\theta$. & \mk{A}{1} & \\
+Vertical component of tension is $T\cos\theta$. & \mk{M}{1} & \\
+It leaves the floor when $T\cos\theta=mg$. & \mk{A}{1} & Vertical component equals the \emph{weight}. \\
+$\dfrac{mV^2}h\cot^4\theta=mg$, & \mk{M}{1} & Their $T$ substituted. \\
+so $\tan^4\theta=\dfrac{V^2}{gh}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: most attempts failed to get the speed $V\cosec\theta$, which limited everything after it. A common wrong answer is $V\sin\theta$.
+\end{examnotes}
+\verified{speed, $\dot\theta$, acceleration and the leaving condition by differentiating $x(t)$ directly.}
+
+%% =====================================================================
+\question{11}{Three particles on a string}
+\provenance{official}{\MS, Paper II Q11 (PDF pp.~39--40). Working written out here, with $u$ for the initial speed of $B$.}
+\qsummary{$A$, $B$, $C$ (mass $m$ each) lie at $(0,a)$, $O$, $(0,-a)$, with $B$ at the middle of a string of length $2a$ joining $A$ and $C$. $B$ is given
+speed $u$ along $Ox$; $\theta$ is the angle $BA$ makes with the negative $x$-direction and $B$ is at $(x,0)$. Find $A$'s position and velocity, show the
+conservation equations, find $\theta$ at the second collision of $A$ and $C$ (elastic), and discuss $v=\dot x=0$.}
+
+\begin{marktable}
+\mpart{(i)}
+$A$ is at $(x-a\cos\theta,\ a\sin\theta)$. & \mk{B}{1}\mk{B}{1} & One per component. \\
+Differentiate: $(\dot x+a\dot\theta\sin\theta,\ a\dot\theta\cos\theta)$ & \mk{M}{1} & \\
+and since $B$ has velocity $(v,0)$, $\dot x=v$. & \mk{A}{1} & AG; $\dot x=v$ explained. \\
+\mpart{(ii)}
+No external horizontal force: momentum is conserved, initially $mu$. & \mk{M}{1} & \\
+$C$ has the same horizontal velocity as $A$: momentum $m\dot x+2m(\dot x+a\dot\theta\sin\theta)$. & \mk{M}{1} & \\
+$3\dot x+2a\dot\theta\sin\theta=u$. & \mk{A}{1} & AG (database prints $v$). \\
+Energy is conserved, initially $\frac12mu^2$. & \mk{M}{1} & \\
+$\frac12mu^2=\frac12m\dot x^2+2\cdot\frac12m\bigl[(\dot x+a\dot\theta\sin\theta)^2+a^2\dot\theta^2\cos^2\theta\bigr]$ & \mk{M}{1}\mk{A}{1} & Symmetry used for $C$. \\
+$u^2=3\dot x^2+4a\dot x\dot\theta\sin\theta+2a^2\dot\theta^2$. & \mk{M}{1} & $\sin^2+\cos^2=1$. \\
+Substitute $\dot x=\frac13(u-2a\dot\theta\sin\theta)$: $3u^2=(u-2a\dot\theta\sin\theta)^2+4a\dot\theta\sin\theta(u-2a\dot\theta\sin\theta)+6a^2\dot\theta^2$. & \mk{M}{1} & \\
+$\dot\theta^2=\dfrac{u^2}{a^2(3-2\sin^2\theta)}$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$\dot\theta^2>0$ always, so $\dot\theta$ only changes sign at a collision. The first collision is at $\theta=0$; & \mk{B}{1} & \\
+the collision reverses $\dot\theta$, and $\theta$ then increases to the next collision, at $\theta=\pi$. & \mk{B}{1} & Justified. \\
+\mpart{(iv)}
+$v=0$: momentum gives $2a\dot\theta\sin\theta=u$. & \mk{B}{1} & \\
+By symmetry $A$ then has KE $\frac14mu^2$: $\frac12ma^2\dot\theta^2=\frac14mu^2$. & \mk{B}{1} & \\
+So $\frac12ma^2\dot\theta^2=ma^2\dot\theta^2\sin^2\theta$, $\sin^2\theta=\frac12$, & \mk{M}{1} & \\
+$\theta=\dfrac\pi4$ or $\dfrac{3\pi}4$. & \mk{A}{1} & \\
+No: $v=0$ at these angles only when $\dot\theta>0$. When $\dot\theta<0$ (e.g.\ before the first collision), $3\dot x=u-2a\dot\theta\sin\theta>u$. & \mk{B}{1} & Justified answer. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: ``conservation of velocity'' or similar statements without a valid principle earn nothing; constant-acceleration formulae do not apply.
+\end{examnotes}
+\verified{the velocity of $A$, both conservation laws, $\dot\theta^2$, the solutions of $\dot x=0$ and the value $\dot x=2u/3$ at $\theta=\pi/4$ with $\dot\theta<0$.}
+
+%% =====================================================================
+\question{12}{Competing sequences of coin tosses}
+\provenance{official}{\MS, Paper II Q12 (PDF pp.~41--42). Working written out here.}
+\qsummary{Players choose HHT ($A$), THH ($B$), TTH ($C$), HTT ($D$); a fair coin is tossed until one sequence appears. (i) With only $A$, $B$, show
+$\Prob(A)=\frac14$. (ii) Find each probability with all four. (iii) With only $B$, $C$: find $C$'s chance after TT; with $p,q,r$ its chances after HT,
+TH, HH, show $p=\frac12+\frac12q$; find $\Prob(C\text{ wins})$.}
+
+\begin{marktable}
+\mpart{(i)}
+Once a T appears, $A$ cannot win: any later HH completes THH for $B$ first. & \mk{B}{1} & \\
+If the first two tosses are HH, the first T completes HHT, so $A$ wins. & \mk{B}{1} & \\
+$\Prob(A)=\frac12\times\frac12=\frac14$. & \mk{B}{1} & AG. \\
+\mpart{(ii)}
+After HH only $A$ can win, & \mk{B}{1} & \\
+and after TT only $C$ can win. & \mk{B}{1} & \\
+In every other case only $B$ or $D$ can win, & \mk{M}{1} & \\
+and by swapping H and T, $\Prob(B)=\Prob(D)$. & \mk{M}{1} & \\
+So each of $A,B,C,D$ wins with probability $\frac14$. & \mk{A}{1} & \\
+\mpart{(iii)}
+After TT, $C$ wins as soon as an H appears: probability $1$. & \mk{B}{1} & \\
+After HT: a T gives TT, so $C$ wins (probability 1); & \mk{M}{1} & or tree diagram \\
+an H gives last two TH, probability $q$. & \mk{M}{1} & or tree diagram \\
+$p=\frac12+\frac12q$. & \mk{A}{1} & AG. \\
+After HH: H leaves HH ($r$), T gives HT ($p$). & \mk{M}{1} & \\
+$r=\frac12r+\frac12p$, so $r=p$. & \mk{A}{1} & \\
+After TH: H completes THH and $B$ wins; T gives HT. & \mk{M}{1} & \\
+$q=\frac12p$. & \mk{A}{1} & \\
+Solve $p=\frac12+\frac12q$, $q=\frac12p$. & \mk{M}{1} & \\
+$p=\frac23$, $q=\frac13$, $r=\frac23$. & \mk{A}{1} & \\
+The first two tosses are equally likely: $\Prob(C)=\frac14(1+p+q+r)$ & \mk{M}{1} & \\
+$=\frac23$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (ii): if no marks are available by this route, award one mark for each probability correctly calculated with working; all four score 5.
+\item Sequences that alternate H, T for ever have probability zero, so a winner is certain (Solutions booklet).
+\item The report: ``$\frac12\times\frac12$'' or ``by symmetry'' without explanation earns little; $p+q+r=1$ is a false assumption.
+\end{examnotes}
+\verified{all winning probabilities by solving the exact Markov chain on the last two tosses.}
+
+%% =====================================================================
+\question{13}{The cost of preparing for floods}
+\provenance{official}{\MS, Paper II Q13 (PDF pp.~43--44). Working written out here; $\Var(C^2)$ misprint corrected.}
+\qsummary{Flood height $X$ has density $\lambda\ee^{-\lambda x}$. Preparing for height $y$ costs $ky$; damage costs $a(X-y)$ if $X>y$. (i) Show
+$\E(C)=ky+\frac a\lambda\ee^{-\lambda y}$ and choose $y$ to minimise it. (ii) Find $\Var C$ and show it decreases as more is spent.}
+
+\begin{marktable}
+\mpart{(i)}
+$C=ky+a(X-y)$ if $X>y$, and $C=ky$ if $X\le y$. & \mk{B}{1} & \\
+$\E(C)=ky+a\displaystyle\int_y^\infty(x-y)\lambda\ee^{-\lambda x}\,\dd x$ & \mk{M}{1}\mk{M}{1}\mk{A}{1} & M1 a correct term; M1 correct integral ($-y$ may be missing); A1 all. \\
+With $u=x-y$: integral $=\ee^{-\lambda y}\displaystyle\int_0^\infty u\lambda\ee^{-\lambda u}\,\dd u$. & \mk{B}{1} & \\
+By parts, $\displaystyle\int_0^\infty u\lambda\ee^{-\lambda u}\,\dd u=\frac1\lambda$. & \mk{M}{1} & \\
+$\E(C)=ky+\dfrac a\lambda\ee^{-\lambda y}$. & \mk{A}{1} & AG. \\
+$\dfrac{\dd}{\dd y}\E(C)=k-a\ee^{-\lambda y}=0$ & \mk{M}{1} & \\
+at $y=\dfrac1\lambda\ln\dfrac ak$. & \mk{A}{1} & \\
+If $a>k$ take this $y$; if $a\le k$ take $y=0$ (the turning point is not at positive $y$). & \mk{B}{1} & Both cases. \\
+\mpart{(ii)}
+$\E(C^2)=k^2y^2+\displaystyle\int_y^\infty\bigl[2aky(x-y)+a^2(x-y)^2\bigr]\lambda\ee^{-\lambda x}\,\dd x$ & \mk{M}{1}\mk{A}{1} & M1: at least two terms correct. \\
+$u=x-y$: integral $=\ee^{-\lambda y}\displaystyle\int_0^\infty(2akyu+a^2u^2)\lambda\ee^{-\lambda u}\,\dd u$. & \mk{B}{1} & \\
+$\displaystyle\int_0^\infty a^2u^2\lambda\ee^{-\lambda u}\,\dd u=\int_0^\infty 2a^2u\,\ee^{-\lambda u}\,\dd u$ (by parts) & \mk{M}{1} & \\
+$=\dfrac{2a^2}{\lambda^2}$. & \mk{A}{1} & \\
+$\E(C^2)=k^2y^2+\dfrac{2aky}\lambda\ee^{-\lambda y}+\dfrac{2a^2}{\lambda^2}\ee^{-\lambda y}$. & \mk{A}{1} & \\
+$\Var C=\E(C^2)-\bigl(\E C\bigr)^2$ & \mk{M}{1} & \\
+$=\dfrac{a^2}{\lambda^2}\bigl(2\ee^{-\lambda y}-\ee^{-2\lambda y}\bigr)$. & \mk{A}{1} & \\
+$\dfrac{\dd}{\dd y}\Var C=\dfrac{2a^2}\lambda\ee^{-\lambda y}\bigl(\ee^{-\lambda y}-1\bigr)$ & \mk{M}{1} & \\
+which is negative for $y>0$: the more spent ($ky$), the smaller the variance. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: few attempted (ii), and integration was often weak.
+\end{examnotes}
+\verified{$\E(C)$, $\E(C^2)$, $\Var C$ by symbolic integration and Monte Carlo; the minimiser in both cases; monotonicity of the variance.}
+
+\end{document}

@@ -1,0 +1,608 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}} % keep each question's table on as few pages as possible
+\setpaper{2015}{III}{https://step.maths.org/sites/default/files/stepdbquestions/15/15-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/15/15-S3.tex}
+\newcommand{\MS}{UCLES, \emph{STEP Mark Scheme 2015: Mathematics, STEP 9465/9470/9475} (October 2015)}
+\newcommand{\HS}{Cambridge Assessment, \emph{STEP Solutions 2015}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiner's Report 2015}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2015}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/15/15-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (71 pages; Paper III on PDF
+pp.~45--70). A copy is in the STEP Support Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file ``STEP 2015 Mark Scheme.pdf'').
+Every Paper III page was read. Every mark and mark type comes from that scheme. The working follows the scheme, written out for
+this project and checked against it, the official \HS{} and the \ER{} (files ``HINTS AND SOLUTIONS 2015.pdf'' and
+``EXAMINERS REPORT 2015.pdf'' in the same folder). The scheme gives few marker notes for Paper III: the guidance column and the
+notes below that are not attributed to Cambridge are this project's. Every final answer and key intermediate result was also
+checked by computer algebra, exact arithmetic, enumeration or numerical computation (\texttt{2015/verify/verify\_2015\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{88}{65}{54}{29}{11.8&37.3&51.4&85.5}{Source: official \ER, ``Explanation of Results'' (Cambridge Assessment).
+The report prints 85.5\% at grade 3 for both Paper II and Paper III. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and notes on the questions}
+The questions were read from the database's \LaTeX{} source (\texttt{15-S3.tex}). Paper III has \textbf{thirteen} questions
+(eight pure, three mechanics, two probability and statistics); the six best answers count. No transcription slip that matters was
+found. One slip in the official scheme is corrected: in Q11(ii) the force $X_i$ is described as exerted by $m_i$ \emph{on the rod}
+towards the axis, but the equations of motion that follow need $X_i$ to be the force on the rod directed \emph{away} from the axis
+(equivalently, the force on $m_i$ towards it).
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+\textbf{G} (used in this paper's official scheme) is a graph or sketch mark; it counts like a B mark. General principles: a correct
+method other than the one shown earns full credit, with marks for equivalent stages. Where the question gives the answer (AG), the
+final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & A reduction formula and a substitution & $I_{n+1}=\frac{(2n)!\,\pi}{2^{2n+1}(n!)^2}$; final integral $=I_n=\frac{(2n-2)!\,\pi}{2^{2n-1}((n-1)!)^2}$.\\
+2 & Eventual inequality of sequences & (i) true, $m=1000$; (ii) false; (iii) true, $m=\max(m_1,m_2)$; (iv) true, $m=4$.\\
+3 & Conchoids of Nicomedes & $L$: $x=a$, $d=b$, $A=O$; loop area $\frac{4\pi}3+\sqrt3-4\ln(2+\sqrt3)$.\\
+4 & Cubic equations and power sums & $a=-S_1$, $b=\frac12(S_1^2-S_2)$; some $\theta_k=0$, and then $\theta_2=-\theta_3$.\\
+5 & Irrationality by least element & $\sqrt2$, $2^{1/3}$ and $2^{2/3}$ are irrational.\\
+6 & Complex numbers and reality & $u=1$ or $\frac{-1\pm\sqrt{1+4\lambda}}2$; exceptional $\lambda=2$; $w,z$ need not be real.\\
+7 & The operator $x\frac{\dd}{\dd x}$ & $\sum_{r=0}^m(-1)^r\binom mr r^n=0$ for $n<m$.\\
+8 & Differential equations in polar form & $r=k\ee^{-\theta}$; $r^2=1/(1+A\ee^{2\theta})$.\\
+9 & A particle on a rail with an elastic string & $x_0=\sqrt{v^2/k^2+2av/k}$; $\ddot x=-\frac{kv\sqrt{v^2+2akv}}{v+ak}$ at $x_0$.\\
+10 & A rotating rod with two particles & $\ddot x=0$, $\ddot y=-g$, $\ddot\theta=0$; $2hu^2=\pi^2a^2g-2\pi uva$.\\
+11 & A rod hinged on a rotating disc & $r\cot\alpha=a+d\cos\alpha$; hinge force $mg\sec\alpha$; $b=\frac{m_1d_1^2+m_2d_2^2}{m_1d_1+m_2d_2}$.\\
+12 & Dice sums modulo 6 and 5 & $\Prob(6\mid S_n)=\frac16$; $\Prob(5\mid S_n)=\frac15(1-6^{-n})$, or $\frac15(1+4\cdot6^{-n})$ if $5\mid n$.\\
+13 & Functions of two uniform variables & $\E\bigl(\frac1{X+Y}\bigr)=2\ln2$; $\E\bigl(\frac X{X+Y}\bigr)=\frac12$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{A reduction formula and a substitution}
+\provenance{official}{\MS, Paper III Q1 (PDF pp.~45--46).}
+\qsummary{(i) For $I_n=\int_0^\infty(1+u^2)^{-n}\dd u$, show $I_n-I_{n+1}=\frac1{2n}I_n$ and find $I_{n+1}$. (ii) Show a chain of identities turning
+$\int_0^\infty\f\bigl((x-x^{-1})^2\bigr)\dd x$ into $\int_0^\infty\f(u^2)\,\dd u$. (iii) Evaluate $\int_0^\infty\frac{x^{2n-2}}{(x^4-x^2+1)^n}\dd x$.}
+
+\begin{marktable}
+\mpart{(i)}
+$I_n-I_{n+1}=\displaystyle\int_0^\infty\frac{u^2}{(1+u^2)^{n+1}}\dd u=\int_0^\infty u\cdot\frac{u}{(1+u^2)^{n+1}}\dd u$ & \mk{B}{1} & \\
+$=\Bigl[\dfrac{-u}{2n(1+u^2)^n}\Bigr]_0^\infty+\displaystyle\int_0^\infty\frac{\dd u}{2n(1+u^2)^n}$ & \mk{M}{1}\mk{A}{1} & By parts. \\
+$=0+\dfrac1{2n}I_n$. & \mk{A}{1} & AG. \\
+$I_{n+1}=\dfrac{2n-1}{2n}I_n$ & \mk{M}{1} & \\
+$=\dfrac{(2n-1)(2n-3)\cdots1}{(2n)(2n-2)\cdots2}\,I_1$ & \mk{M}{1} & Iterated. \\
+$I_1=\bigl[\arctan u\bigr]_0^\infty=\dfrac\pi2$. & \mk{B}{1} & \\
+The fraction is $\dfrac{(2n)!}{\bigl[(2n)(2n-2)\cdots2\bigr]^2}=\dfrac{(2n)!}{2^{2n}(n!)^2}$, & \mk{M}{1} & \\
+so $I_{n+1}=\dfrac{(2n)!\,\pi}{2^{2n+1}(n!)^2}$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Put $u=x^{-1}$, $\dd u=-x^{-2}\dd x$: $J=\displaystyle\int_\infty^0\f\bigl((u^{-1}-u)^2\bigr)(-u^{-2})\dd u=\int_0^\infty x^{-2}\f\bigl((x-x^{-1})^2\bigr)\dd x$. & \mk{M}{1}\mk{A}{1} & AG. \\
+Adding the two forms, $2J=\displaystyle\int_0^\infty(1+x^{-2})\,\f\bigl((x-x^{-1})^2\bigr)\dd x$. & \mk{M}{1}\mk{A}{1} & AG (halve). \\
+Put $u=x-x^{-1}$, $\dd u=(1+x^{-2})\dd x$, $u:-\infty\to\infty$: $J=\frac12\displaystyle\int_{-\infty}^\infty\f(u^2)\dd u=\int_0^\infty\f(u^2)\dd u$. & \mk{M}{1}\mk{A}{1} & AG; limits and evenness. \\
+\mpart{(iii)}
+$\dfrac{x^{2n-2}}{(x^4-x^2+1)^n}=\dfrac{x^{-2}}{(x^2-1+x^{-2})^n}=\dfrac{x^{-2}}{\bigl((x-x^{-1})^2+1\bigr)^n}$ & \mk{M}{1}\mk{A}{1} & \\
+By (ii) with $\f(t)=(1+t)^{-n}$: & \mk{M}{1} & \\
+the integral equals $\displaystyle\int_0^\infty\frac{\dd u}{(u^2+1)^n}=I_n$ & \mk{M}{1} & \\
+$=\dfrac{(2n-2)!\,\pi}{2^{2n-1}\bigl((n-1)!\bigr)^2}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: many lost marks by not substantiating the simplified form in (i), by not changing limits in (ii), or by stopping at $I_n$
+without evaluating it. Trigonometric substitutions in (i) usually led nowhere.
+\end{examnotes}
+\verified{$I_n-I_{n+1}$ and the closed form for $n\le8$; the chain in (ii) for two test functions; the final integral numerically for $n\le6$.}
+
+%% =====================================================================
+\question{2}{Eventual inequality of sequences}
+\provenance{official}{\MS, Paper III Q2 (PDF p.~47).}
+\qsummary{$(s_n)\le(t_n)$ means $s_n\le t_n$ for all $n$ beyond some $m$ (positive sequences). Decide, with proof and an explicit $m$ or a
+counterexample: (i) $(1000n)\le(n^2)$; (ii) if not $(s_n)\le(t_n)$ then $(t_n)\le(s_n)$; (iii) transitivity; (iv) $(n^2)\le(2^n)$.}
+
+\begin{marktable}
+\mpart{(i)}
+True. & \mk{B}{1} & \\
+Take $m=1000$. & \mk{B}{1} & \\
+If $n\ge1000$ then $1000\le n$, so $1000n\le n^2$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+False. & \mk{B}{1} & \\
+e.g.\ $s_n=1,t_n=2$ for $n$ odd; $s_n=2,t_n=1$ for $n$ even. & \mk{B}{1} & Positive sequences. \\
+There is no $m$ with $s_n\le t_n$ for all $n\ge m$, nor with $t_n\le s_n$. & \mk{M}{1} & \\
+So neither statement holds. & \mk{A}{1} & \\
+\mpart{(iii)}
+True. & \mk{B}{1} & \\
+There is $m_1$ with $s_n\le t_n$ for $n\ge m_1$, & \mk{E}{1} & Definition used. \\
+and $m_2$ with $t_n\le u_n$ for $n\ge m_2$. & \mk{E}{1} & \\
+Let $m=\max(m_1,m_2)$. & \mk{B}{1} & \\
+For $n\ge m$, $s_n\le t_n\le u_n$, so $(s_n)\le(u_n)$. & \mk{A}{1} & \\
+\mpart{(iv)}
+True. & \mk{B}{1} & \\
+$m=4$. & \mk{B}{1} & \\
+Induction hypothesis: $k^2\le2^k$ for some $k\ge4$. & \mk{B}{1} & \\
+$(k+1)^2=\bigl(1+\tfrac1k\bigr)^2k^2\le\bigl(1+\tfrac14\bigr)^2k^2=\tfrac{25}{16}k^2<2k^2\le2^{k+1}$. & \mk{M}{1}\mk{A}{1} & \\
+Base case $4^2=2^4$. & \mk{B}{1} & \\
+So $n^2\le2^n$ for all $n\ge4$, i.e.\ $(n^2)\le(2^n)$. & \mk{A}{1} & Conclusion. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Any valid larger $m$ is acceptable in (i) and (iv) if the proof works for it (project note).
+\item The report: proof was often cavalier or written backwards, and in (iv) graphical or calculus arguments frequently failed.
+\end{examnotes}
+\verified{$m=1000$ and $m=4$ are valid (and least) over a large range; the counterexample.}
+
+%% =====================================================================
+\question{3}{Conchoids of Nicomedes}
+\provenance{official}{\MS, Paper III Q3 (PDF pp.~48--49). Sketches redrawn here.}
+\qsummary{In polar coordinates, (i) for $a>b>0$ show $|r-a\sec\theta|=b$ forces $\sec\theta>0$, identify the locus as a conchoid of a line $L$ from a
+point $A$ at distance $d$, and sketch it. (ii) For $a<b$ sketch it, including the loop with $\sec\theta<0$, and find the loop's area when $a=1$, $b=2$.}
+
+\begin{marktable}
+\mpart{(i) sketch}
+Symmetric about the initial line. & \mk{G}{1} & \\
+Two branches. & \mk{G}{1} & \\
+Correct shape and labelling ($x=a$ asymptote, distances $b$). & \mk{G}{1} & \\
+$r-a\sec\theta=\pm b$, so $r=a\sec\theta+b$ or $r=a\sec\theta-b$. & \mk{M}{1}\mk{A}{1} & \\
+If $\sec\theta<0$: $a\sec\theta+b\le-a+b<0$ and $a\sec\theta-b<0$, so $r<0$, not permitted. & \mk{B}{1} & \\
+If $\sec\theta>0$: $a\sec\theta\pm b\ge a-b>0$. So $\sec\theta>0$. & \mk{B}{1} & AG. \\
+$A$ is the pole, & \mk{B}{1} & \\
+$d=b$, & \mk{B}{1} & \\
+and $L$ is the line $r=a\sec\theta$ (that is, $x=a$). & \mk{B}{1} & \\
+\mpart{(ii) sketch}
+Symmetric about the initial line. & \mk{G}{1} & \\
+Two branches. & \mk{G}{1} & \\
+Loop, shape and labelling. & \mk{G}{1} & \\
+The loop is $r=a\sec\theta+b$ with $\sec\theta<0$; it starts and ends at the pole, where $\sec\theta=-\dfrac ba$. & \mk{B}{1} & \\
+\mpart{(ii) area, $a=1$, $b=2$}
+$\sec\theta=-2$ gives $\theta=\pm\frac{2\pi}3$. Area $=2\times\frac12\displaystyle\int_{2\pi/3}^{\pi}(\sec\theta+2)^2\dd\theta$ & \mk{M}{1}\mk{A}{1} & Factor 2 and limits. \\
+$=\bigl[\tan\theta+4\ln|\sec\theta+\tan\theta|+4\theta\bigr]_{2\pi/3}^{\pi}$ & \mk{M}{1}\mk{A}{1} & \\
+$=4\pi-\Bigl(-\sqrt3+4\ln\bigl|-2-\sqrt3\bigr|+\dfrac{8\pi}3\Bigr)=\dfrac{4\pi}3+\sqrt3-4\ln(2+\sqrt3)$. & \mk{M}{1}\mk{A}{1} & $\approx0.653$. \\
+\end{marktable}
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.45\linewidth,height=0.55\linewidth,axis lines=middle,xmin=-0.5,xmax=3.6,ymin=-4,ymax=4,xtick={1,2,3},xticklabels={$a-b$,$a$,$a+b$},
+  ytick=\empty,title={(i) $a>b$ (drawn with $a=2$, $b=1$)},samples=200,clip=true]
+\addplot[thick,blue,variable=\t,domain=-70:70]({2+1*cos(t)},{2*tan(t)+1*sin(t)});
+\addplot[thick,blue,variable=\t,domain=-70:70]({2-1*cos(t)},{2*tan(t)-1*sin(t)});
+\draw[dashed](axis cs:2,-4)--(axis cs:2,4);
+\node[above left] at (axis cs:0,0){$O$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.45\linewidth,height=0.55\linewidth,axis lines=middle,xmin=-1.6,xmax=3.6,ymin=-4,ymax=4,xtick={-1,1,3},xticklabels={$a-b$,$a$,$a+b$},
+  ytick=\empty,title={(ii) $a<b$ (drawn with $a=1$, $b=2$)},samples=200,clip=true]
+\addplot[thick,blue,variable=\t,domain=-75:75]({1+2*cos(t)},{tan(t)+2*sin(t)});
+\addplot[thick,blue,variable=\t,domain=60:80]({1-2*cos(t)},{tan(t)-2*sin(t)});
+\addplot[thick,blue,variable=\t,domain=-80:-60]({1-2*cos(t)},{tan(t)-2*sin(t)});
+\addplot[thick,red,variable=\t,domain=-60:60]({1-2*cos(t)},{tan(t)-2*sin(t)});
+\draw[dashed](axis cs:1,-4)--(axis cs:1,4);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{examnotes}
+\item In the sketch of (ii) the loop (red) passes through $(a-b,0)$ and the pole, where it meets the branch $r=a\sec\theta-b$ $(\sec\theta\ge b/a)$.
+\item The report: many did not see what was needed to show $\sec\theta>0$; in the area a factor of 2 was often lost and the limit wrong.
+\end{examnotes}
+\verified{the sign analysis on a grid; the loop area exactly and by numerical integration, and by the shoelace formula on the loop.}
+
+%% =====================================================================
+\question{4}{Cubic equations and power sums}
+\provenance{official}{\MS, Paper III Q4 (PDF pp.~50--51).}
+\qsummary{(i) Show a real cubic $z^3+az^2+bz+c=0$ has a real root. (ii) With $S_k$ the sum of the $k$th powers of the roots, express $a,b$ in terms of $S_1,S_2$
+and show $6c=-S_1^3+3S_1S_2-2S_3$. (iii) Given $\sum r_k^n\sin n\theta_k=0$ for $n=1,2,3$ $(r_k>0,\ |\theta_k|<\pi)$, show some $\theta_k=0$, and that if $\theta_1=0$ then $\theta_2=-\theta_3$.}
+
+\begin{marktable}
+\mpart{(i)}
+$y=z^3+az^2+bz+c$ is continuous, with $y\to-\infty$ as $z\to-\infty$ and $y\to\infty$ as $z\to\infty$. & \mk{B}{1} & \\
+Its graph therefore passes from below the axis to above it (sketch of the possible shapes). & \mk{B}{1} & \\
+So it crosses the axis at least once: there is a real root. & \mk{B}{1} & \\
+\mpart{(ii)}
+$z^3+az^2+bz+c=(z-z_1)(z-z_2)(z-z_3)$ & \mk{M}{1} & \\
+$a=-(z_1+z_2+z_3)=-S_1$. & \mk{A}{1} & \\
+$b=z_1z_2+z_2z_3+z_3z_1=\frac12(S_1^2-S_2)$. & \mk{A}{1} & \\
+Add $z_k^3+az_k^2+bz_k+c=0$ over $k$: $S_3+aS_2+bS_1+3c=0$. & \mk{M}{1} & Or expand $S_1^3$ and $S_1S_2$. \\
+$S_3-S_1S_2+\frac12(S_1^2-S_2)S_1+3c=0$, & \mk{M}{1} & \\
+so $6c=3S_1S_2-S_1^3-2S_3$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+Let $z_k=r_k(\cos\theta_k+\ii\sin\theta_k)$. & \mk{M}{1} & \\
+By de Moivre, $z_k^n=r_k^n(\cos n\theta_k+\ii\sin n\theta_k)$. & \mk{M}{1} & \\
+The three conditions say $\operatorname{Im}S_1=\operatorname{Im}S_2=\operatorname{Im}S_3=0$: $S_1,S_2,S_3$ are real, & \mk{M}{1} & \\
+so $a,b,c$ are real. & \mk{A}{1} & \\
+$z_1,z_2,z_3$ are the roots of a real cubic, so by (i) at least one is real: & \mk{M}{1} & \\
+then $\sin\theta_k=0$, and since $|\theta_k|<\pi$, $\theta_k=0$. & \mk{A}{1} & AG. \\
+If $\theta_1=0$, $z_2,z_3$ are roots of $z^2+pz+q=0$ with $p=-z_2-z_3=a+z_1$ and $q=z_2z_3=-c/z_1$ real ($z_1\ne0$). & \mk{B}{1} & \\
+If $p^2-4q<0$ the roots are conjugates: $r_2=r_3$, $\cos\theta_2=\cos\theta_3$, & \mk{M}{1} & \\
+and $\sin\theta_2=-\sin\theta_3$, so $\theta_2=-\theta_3$. & \mk{M}{1}\mk{A}{1} & \\
+If $p^2-4q\ge0$, $z_2,z_3$ are real, so $\theta_2=\theta_3=0$ (positive, as $|\theta_k|<\pi$), and again $\theta_2=-\theta_3$. & \mk{B}{1} & Real case not to be omitted. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: (i) was often not argued properly; arguments in (iii) suffered from poor logical structure.
+\end{examnotes}
+\verified{the expressions for $a,b,c$ symbolically; the conditions on random examples with a positive root and a conjugate pair.}
+
+%% =====================================================================
+\question{5}{Irrationality by a least element}
+\provenance{official}{\MS, Paper III Q5 (PDF pp.~53--54).}
+\qsummary{(i) An argument that $\sqrt2$ is irrational takes the least positive integer $k$ with $k\sqrt2$ an integer; justify the steps (the set is
+non-empty; $(\sqrt2-1)k$ is in it; contradiction). (ii) Show $2^{1/3}$ is rational iff $2^{2/3}$ is, and adapt (i) to prove both irrational.}
+
+\begin{marktable}
+\mpart{(i) step 3}
+$\sqrt2=p/q$ with $p,q$ integers, $q\ne0$ (take $p,q>0$). & \mk{B}{1} & \\
+Then $q\sqrt2=p$ is an integer, so $q\in S$. & \mk{B}{1} & \\
+\mpart{Step 5}
+If $k\in S$, then $k$ and $k\sqrt2$ are integers. & \mk{B}{1} & \\
+So $(\sqrt2-1)k=k\sqrt2-k$ is an integer, & \mk{B}{1} & \\
+and $(\sqrt2-1)k\sqrt2=2k-k\sqrt2$ is an integer: $(\sqrt2-1)k\in S$. & \mk{B}{1} & \\
+\mpart{Step 6}
+$1<\sqrt2<2$, & \mk{M}{1} & \\
+so $0<\sqrt2-1<1$ and $0<(\sqrt2-1)k<k$: & \mk{A}{1} & Positivity needed. \\
+a smaller positive member of $S$, contradicting step 4. & \mk{A}{1} & \\
+\mpart{(ii) equivalence}
+If $2^{2/3}=p/q$, squaring: $2\cdot2^{1/3}=p^2/q^2$, & \mk{M}{1} & \\
+so $2^{1/3}=p^2/(2q^2)$ is rational. & \mk{A}{1} & \\
+If $2^{1/3}=p/q$, then $2^{2/3}=p^2/q^2$ & \mk{M}{1} & \\
+is rational. Hence each is rational iff the other is. & \mk{A}{1} & Both directions. \\
+\mpart{Irrationality}
+Suppose $2^{1/3}=p/q$. Let $T$ be the positive integers $n$ with $n2^{1/3}$ and $n2^{2/3}$ both integers. & \mk{B}{1} & \\
+$q^2\cdot2^{1/3}=pq$ and $q^2\cdot2^{2/3}=p^2$, so $q^2\in T$: $T$ is non-empty. & \mk{M}{1}\mk{A}{1} & \\
+Let $t$ be the least member of $T$. & \mk{B}{1} & \\
+$u=t(2^{2/3}-1)=t2^{2/3}-t$ is an integer; $u2^{1/3}=2t-t2^{1/3}$ and $u2^{2/3}=2\cdot t2^{1/3}-t2^{2/3}$ are integers, so $u\in T$. & \mk{M}{1}\mk{A}{1} & \\
+$1<2^{2/3}<2$, so $0<u<t$: contradiction. Hence $2^{1/3}$, and so $2^{2/3}$, is irrational. & \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question asks for an argument like that of (i): the usual ``lowest terms'' proof does not follow the specified argument.
+\item The report: step 5 often had omissions, $0<\sqrt2-1<1$ was often neither stated nor justified, and few could define a suitable set in (ii).
+\end{examnotes}
+\verified{the algebraic identities for $u$, $u2^{1/3}$, $u2^{2/3}$; the bounds on $\sqrt2-1$ and $2^{2/3}-1$.}
+
+%% =====================================================================
+\question{6}{Complex numbers and reality}
+\provenance{official}{\MS, Paper III Q6 (PDF p.~55).}
+\qsummary{(i) With $u=w+z$, $v=w^2+z^2$: show $w,z$ are real iff $u,v$ are real and $u^2\le2v$. (ii) Given $w+z=u$, $w^2+z^2-u^2=-\frac23$,
+$w^3+z^3-\lambda u=-\lambda$ $(\lambda>0)$: show that for all $\lambda$ but one there are three real values of $u$. Must $w,z$ be real?}
+
+\begin{marktable}
+\mpart{(i)}
+If $w,z$ are real then so are $u,v$. & \mk{B}{1} & \\
+Solve $w+z=u$, $w^2+z^2=v$: \ $w^2+(u-w)^2=v$, i.e.\ $2w^2-2uw+u^2-v=0$. & \mk{M}{1} & \\
+$w=\dfrac{u\pm\sqrt{2v-u^2}}2$, \ $z=\dfrac{u\mp\sqrt{2v-u^2}}2$. & \mk{M}{1}\mk{A}{1} & \\
+So, with $u,v$ real, $w,z$ are real iff $2v-u^2\ge0$, i.e.\ $u^2\le2v$. & \mk{B}{1} & AG; both directions. \\
+\mpart{(ii)}
+$u^2=w^2+z^2+2wz$, so $-2wz=-\frac23$: & \mk{M}{1} & \\
+$3wz=1$. & \mk{A}{1} & \\
+$w^3+z^3=(w+z)(w^2+z^2-wz)=u(u^2-3wz)$ & \mk{M}{1} & \\
+$=u(u^2-1)$. & \mk{A}{1} & \\
+So $u(u^2-1)-\lambda u=-\lambda$, & \mk{M}{1} & \\
+i.e.\ $u(u^2-1)=\lambda(u-1)$. & \mk{A}{1} & \\
+$(u-1)\bigl(u(u+1)-\lambda\bigr)=0$. & \mk{M}{1} & \\
+$(u-1)(u^2+u-\lambda)=0$, & \mk{M}{1}\mk{A}{1} & \\
+$u=1$ or $u=\dfrac{-1\pm\sqrt{1+4\lambda}}2$, all real since $\lambda>0$. & \mk{B}{1} & \\
+Three distinct values unless $\dfrac{-1\pm\sqrt{1+4\lambda}}2=1$, i.e.\ $\sqrt{1+4\lambda}=3$: the exception is $\lambda=2$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{Must $w,z$ be real?}
+$v=u^2-\frac23$; for real $w,z$ need $u^2\le2(u^2-\frac23)$, i.e.\ $u^2\ge\frac43$. & \mk{M}{1} & Using (i). \\
+No: take $u=1$ (a root for every $\lambda$). & \mk{B}{1} & \\
+Then $w+z=1$, $w^2+z^2=\frac13$: $2w^2-2w+\frac23=0$ has discriminant $-\frac43<0$, so $w\notin\mathbb R$. & \mk{B}{1} & Counterexample verified. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the ``if and only if'' tripped up many; some counterexamples were never shown to be counterexamples.
+\end{examnotes}
+\verified{the factorisation; roots for sample $\lambda$; the double root at $\lambda=2$; the non-real pair for $u=1$.}
+
+%% =====================================================================
+\question{7}{The operator $x\,\dd/\dd x$}
+\provenance{official}{\MS, Paper III Q7 (PDF p.~56).}
+\qsummary{$\mathrm D\f=x\f'$. Show $\mathrm D^2x^a=a^2x^a$; (i) $\mathrm D^n$ preserves the degree $r\ge1$ of a polynomial; (ii) for $n<m$, $\mathrm D^n(1-x)^m$
+is divisible by $(1-x)^{m-n}$; (iii) deduce $\sum_{r=0}^m(-1)^r\binom mr r^n=0$.}
+
+\begin{marktable}
+$\mathrm D^2x^a=\mathrm D(x\cdot ax^{a-1})$ & \mk{M}{1} & \\
+$=\mathrm D(ax^a)=a^2x^a$. & \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(i)}
+Suppose $\mathrm D^k\mathrm P(x)$ is a polynomial of degree $r$, say $a_rx^r+\dots+a_0$ $(a_r\ne0)$. & \mk{B}{1} & Hypothesis. \\
+Then $\mathrm D^{k+1}\mathrm P=ra_rx^r+(r-1)a_{r-1}x^{r-1}+\dots+a_1x$, of degree $r$. & \mk{M}{1}\mk{A}{1} & \\
+For $n=1$: if $\mathrm P=b_rx^r+\dots+b_0$, $\mathrm D\mathrm P=rb_rx^r+\dots+b_1x$, of degree $r$. & \mk{M}{1}\mk{A}{1} & $rb_r\ne0$. \\
+By induction it holds for all positive integers $n$. & \mk{B}{1} & Conclusion. \\
+\mpart{(ii)}
+Suppose $\mathrm D^k(1-x)^m=\f(x)(1-x)^{m-k}$ with $\f$ a polynomial and $k<m-1$. & \mk{B}{1} & Hypothesis. \\
+$\mathrm D^{k+1}(1-x)^m=x\bigl(\f'(x)(1-x)^{m-k}-(m-k)\f(x)(1-x)^{m-k-1}\bigr)$ & \mk{M}{1} & \\
+$=x(1-x)^{m-k-1}\bigl(\f'(x)(1-x)-(m-k)\f(x)\bigr)$, divisible by $(1-x)^{m-(k+1)}$. & \mk{A}{1} & \\
+$\mathrm D(1-x)^m=-mx(1-x)^{m-1}$, so true for $n=1$. & \mk{M}{1}\mk{A}{1} & Base case. \\
+By induction it holds for every positive integer $n<m$. & \mk{B}{1} & Conclusion. \\
+\mpart{(iii)}
+$(1-x)^m=\displaystyle\sum_{r=0}^m(-1)^r\binom mr x^r$, & \mk{M}{1} & \\
+so $\mathrm D^n(1-x)^m=\displaystyle\sum_{r=0}^m(-1)^r\binom mr r^nx^r$. & \mk{M}{1}\mk{A}{1} & \\
+By (ii) this is $(1-x)^{m-n}\g(x)$ with $m-n\ge1$, so it vanishes at $x=1$: & \mk{M}{1} & \\
+$\displaystyle\sum_{r=0}^m(-1)^r\binom mr r^n=0$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Substituting $x=1$ \emph{before} applying $\mathrm D^n$ is invalid and earns nothing for (iii).
+\item The report: formal induction was often weak; some assumed $\mathrm D$ commutes with multiplication.
+\end{examnotes}
+\verified{$\mathrm D^n$ applied symbolically to polynomials and to $(1-x)^m$ for $m\le9$; the binomial sum exhaustively for $m\le30$.}
+
+%% =====================================================================
+\question{8}{Differential equations in polar form}
+\provenance{official}{\MS, Paper III Q8 (PDF pp.~57--58). Sketches redrawn here.}
+\qsummary{(i) Show $(y+x)\frac{\dd y}{\dd x}=y-x$ becomes $\frac{\dd r}{\dd\theta}+r=0$ in polar form and sketch a solution. (ii) For
+$\bigl(y+x-x(x^2+y^2)\bigr)\frac{\dd y}{\dd x}=y-x-y(x^2+y^2)$ show $r^2=\frac1{1+A\ee^{2\theta}}$ and sketch the forms of solution.}
+
+\begin{marktable}
+\mpart{(i)}
+$x=r\cos\theta\Rightarrow\dfrac{\dd x}{\dd\theta}=-r\sin\theta+\dfrac{\dd r}{\dd\theta}\cos\theta$. & \mk{M}{1}\mk{A}{1} & \\
+$y=r\sin\theta\Rightarrow\dfrac{\dd y}{\dd\theta}=r\cos\theta+\dfrac{\dd r}{\dd\theta}\sin\theta$. & \mk{M}{1}\mk{A}{1} & \\
+Substitute $\dfrac{\dd y}{\dd x}=\dfrac{\dd y/\dd\theta}{\dd x/\dd\theta}$ and cancel $r>0$: & \mk{M}{1} & \\
+$(\sin\theta+\cos\theta)(r\cos\theta+r'\sin\theta)=(\sin\theta-\cos\theta)(-r\sin\theta+r'\cos\theta)$ & \mk{M}{1} & \\
+which simplifies to $r+\dfrac{\dd r}{\dd\theta}=0$. & \mk{A}{1} & AG. \\
+$\dfrac{\dd}{\dd\theta}(r\ee^\theta)=0$ (or $\int\frac{\dd r}r=-\int\dd\theta$), & \mk{M}{1} & \\
+$r\ee^\theta=k$, & \mk{A}{1} & \\
+$r=k\ee^{-\theta}$. & \mk{A}{1} & \\
+Sketch: a spiral winding in towards $O$ as $\theta$ increases. & \mk{G}{1} & \\
+\mpart{(ii)}
+The same substitution, collecting terms: $r(1-r^2)+\dfrac{\dd r}{\dd\theta}=0$, using $\cos^2+\sin^2=1$. & \mk{M}{1} & \\
+$\dfrac{\dd r}{\dd\theta}=r^3-r$. & \mk{A}{1} & \\
+$\displaystyle\int\Bigl(\frac{1/2}{r-1}-\frac1r+\frac{1/2}{r+1}\Bigr)\dd r=\int\dd\theta$ & \mk{M}{1} & Partial fractions. \\
+(correct partial fractions) & \mk{A}{1} & \\
+$\theta+c=\frac12\ln\Bigl|\dfrac{r^2-1}{r^2}\Bigr|$. & \mk{A}{1} & \\
+$\Bigl|\dfrac{r^2-1}{r^2}\Bigr|=C\ee^{2\theta}$, $C>0$; removing the modulus and allowing $r\equiv1$, $r^2=\dfrac1{1+A\ee^{2\theta}}$ for any real $A$. & \mk{A}{1} & AG. \\
+Sketch $A>0$: spiral inside the unit circle, from near $r=1$ $(\theta\to-\infty)$ into $O$. & \mk{G}{1} & \\
+Sketch $A=0$: the circle $r=1$. & \mk{G}{1} & \\
+Sketch $A<0$: outside the circle, from near $r=1$ spiralling out, $r\to\infty$ as $\theta\to-\frac12\ln|A|$. & \mk{G}{1} & \\
+\end{marktable}
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.34\linewidth,height=0.34\linewidth,axis equal image,axis lines=middle,xmin=-1.5,xmax=1.5,ymin=-1.5,ymax=1.5,ticks=none,title={(i) $r=k\ee^{-\theta}$},samples=250]
+\addplot[thick,blue,variable=\t,domain=0:14]({1.2*exp(-0.2*t)*cos(deg(t))},{1.2*exp(-0.2*t)*sin(deg(t))});
+\end{axis}
+\end{tikzpicture}\\[4pt]
+\begin{tikzpicture}
+\begin{axis}[width=0.34\linewidth,height=0.34\linewidth,axis equal image,axis lines=middle,xmin=-1.4,xmax=1.4,ymin=-1.4,ymax=1.4,ticks=none,title={(ii) $A>0$},samples=400]
+\addplot[dashed,variable=\t,domain=0:360]({cos(t)},{sin(t)});
+\addplot[thick,blue,variable=\t,domain=-6:4]({cos(deg(t))/sqrt(1+0.3*exp(2*t))},{sin(deg(t))/sqrt(1+0.3*exp(2*t))});
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.34\linewidth,height=0.34\linewidth,axis equal image,axis lines=middle,xmin=-1.4,xmax=1.4,ymin=-1.4,ymax=1.4,ticks=none,title={$A=0$},samples=200]
+\addplot[thick,blue,variable=\t,domain=0:360]({cos(t)},{sin(t)});
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.34\linewidth,height=0.34\linewidth,axis equal image,axis lines=middle,xmin=-3.5,xmax=3.5,ymin=-3.5,ymax=3.5,ticks=none,title={$A<0$},samples=600,restrict x to domain=-6:6,restrict y to domain=-6:6]
+\addplot[dashed,variable=\t,domain=0:360]({cos(t)},{sin(t)});
+\addplot[thick,blue,variable=\t,domain=-5:0.77]({cos(deg(t))/sqrt(1-0.2*exp(2*t))},{sin(deg(t))/sqrt(1-0.2*exp(2*t))});
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{examnotes}
+\item The report: nobody justified that $A$ is an arbitrary real constant despite the modulus signs; many made no attempt at sketches; some did
+not treat $r$ as a function of $\theta$.
+\item \textbf{Project note.} For $A<0$, $r$ sits on a finite range of $\theta$ below $\theta^*=-\frac12\ln|A|$, and the distance from the curve to the
+line $\theta=\theta^*$ tends to $0$ as $r\to\infty$, so that line is an asymptote.
+\end{examnotes}
+\verified{the reduction to $r'+r=0$ and $r'=r^3-r$; that $r^2=1/(1+A\ee^{2\theta})$ satisfies the equation for $A$ of both signs; the asymptote.}
+
+%% =====================================================================
+\question{9}{A particle on a rail with an elastic string}
+\provenance{official}{\MS, Paper III Q9 (PDF pp.~59--61).}
+\qsummary{A particle on a smooth straight rail is joined by an elastic string (natural length $a$, modulus $\lambda$) to a peg distance $a$ from the
+rail, and projected with speed $v$. Obtain the energy equation for $\dot x^2$ with $k^2=\lambda/(ma)$; find the greatest $x$ and the
+acceleration there; give the period as an integral and approximate it for $v\ll ka$.}
+
+\begingroup\small
+\begin{marktable}
+\mpart{Energy}
+$PQ^2=a^2+x^2$, so $\dfrac12mv^2=\dfrac12m\dot x^2+\dfrac\lambda{2a}\bigl(\sqrt{a^2+x^2}-a\bigr)^2$. & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\dot x^2=v^2-\dfrac\lambda{ma}\bigl(\sqrt{a^2+x^2}-a\bigr)^2$ & \mk{M}{1} & \\
+$=v^2-k^2\bigl(\sqrt{x^2+a^2}-a\bigr)^2$. & \mk{A}{1} & AG. \\
+\mpart{Greatest displacement}
+At $x=x_0$, $\dot x=0$: & \mk{M}{1} & \\
+$\sqrt{a^2+x_0^2}-a=\dfrac vk$ (positive root), & \mk{M}{1} & \\
+$x_0=\sqrt{v^2/k^2+2av/k}$. & \mk{A}{1} & \\
+\mpart{Acceleration}
+Differentiate: $2\dot x\ddot x=-2k^2\bigl(\sqrt{a^2+x^2}-a\bigr)\dfrac{x\dot x}{\sqrt{a^2+x^2}}$ & \mk{M}{1}\mk{A}{1} & Or Newton's law. \\
+$\ddot x=-k^2x\,\dfrac{\sqrt{a^2+x^2}-a}{\sqrt{a^2+x^2}}$. & \mk{A}{1} & \\
+At $x=x_0$: $\ddot x=-k^2x_0\dfrac{v/k}{v/k+a}$ & \mk{M}{1} & \\
+$=-\dfrac{kv\sqrt{v^2+2akv}}{v+ak}$. & \mk{A}{1} & \\
+\mpart{Period}
+By symmetry a quarter period takes $x$ from $0$ to $x_0$: & \mk{M}{1} & \\
+$\tau=\displaystyle4\int_0^{x_0}\frac{\dd x}{\sqrt{v^2-k^2(\sqrt{a^2+x^2}-a)^2}}$. & \mk{A}{1} & \\
+Let $u^2=\dfrac{k(\sqrt{a^2+x^2}-a)}v$ (so $u:0\to1$ and the integrand's root is $v\sqrt{1-u^4}$). & \mk{B}{1} & \\
+Then $x^2=\dfrac{v^2u^4+2kavu^2}{k^2}$, $x=\dfrac{\sqrt{2kav}}k\,u\Bigl(1+\dfrac{vu^2}{2ka}\Bigr)^{1/2}\approx\dfrac{\sqrt{2kav}}k\,u$ as $v\ll ka$, & \mk{M}{1} & \\
+so $\dfrac{\dd x}{\dd u}\approx\dfrac{\sqrt{2kav}}k$. & \mk{A}{1} & \\
+$\tau\approx\dfrac4v\cdot\dfrac{\sqrt{2kav}}k\displaystyle\int_0^1\frac{\dd u}{\sqrt{1-u^4}}$ & \mk{M}{1} & \\
+$=\sqrt{\dfrac{32a}{kv}}\displaystyle\int_0^1\frac{\dd u}{\sqrt{1-u^4}}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\endgroup
+\qtotal
+\begin{examnotes}
+\item The report: sign errors arose from Newton's law; few expanded the substitution correctly in the last part.
+\end{examnotes}
+\verified{the energy equation against the equation of motion; $x_0$ and $\ddot x(x_0)$; the exact period against the approximation as $v\to0$ and a numerical integration of the motion.}
+
+%% =====================================================================
+\question{10}{A rotating rod with a particle at each end}
+\provenance{official}{\MS, Paper III Q10 (PDF pp.~62--63).}
+\qsummary{A light rod of length $2a$ with mass $m$ at each end moves in a vertical plane; midpoint $(x,y)$, inclination $\theta$ to the vertical.
+Obtain one particle's velocity and equation of motion, write the other's, deduce $\ddot x=0$, $\ddot y=-g$, $\ddot\theta=0$. With given initial velocities, if both
+particles hit the table together after a quarter turn, show $2hu^2=\pi^2a^2g-2\pi uva$.}
+
+\begin{marktable}
+\mpart{The upper particle}
+Position $\bigl(x+a\sin\theta,\ y+a\cos\theta\bigr)$. & \mk{B}{1}\mk{B}{1} & \\
+Differentiate: velocity $\bigl(\dot x+a\dot\theta\cos\theta,\ \dot y-a\dot\theta\sin\theta\bigr)$. & \mk{E}{1} & AG. \\
+Acceleration $\bigl(\ddot x+a\ddot\theta\cos\theta-a\dot\theta^2\sin\theta,\ \ddot y-a\ddot\theta\sin\theta-a\dot\theta^2\cos\theta\bigr)$. & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Newton II: $m\begin{pmatrix}\ddot x+a\ddot\theta\cos\theta-a\dot\theta^2\sin\theta\\ \ddot y-a\ddot\theta\sin\theta-a\dot\theta^2\cos\theta\end{pmatrix}=-T\begin{pmatrix}\sin\theta\\\cos\theta\end{pmatrix}-mg\begin{pmatrix}0\\1\end{pmatrix}$. & \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The lower particle}
+$m\begin{pmatrix}\ddot x-a\ddot\theta\cos\theta+a\dot\theta^2\sin\theta\\ \ddot y+a\ddot\theta\sin\theta+a\dot\theta^2\cos\theta\end{pmatrix}=T\begin{pmatrix}\sin\theta\\\cos\theta\end{pmatrix}-mg\begin{pmatrix}0\\1\end{pmatrix}$. & \mk{B}{1} & \\
+\mpart{Deductions}
+Adding: $2m(\ddot x,\ddot y)=(0,-2mg)$, & \mk{M}{1} & \\
+so $\ddot x=0$, $\ddot y=-g$. & \mk{A}{1} & AG. \\
+Then $m(-a\ddot\theta\cos\theta+a\dot\theta^2\sin\theta)=T\sin\theta$ and $m(a\ddot\theta\sin\theta+a\dot\theta^2\cos\theta)=T\cos\theta$; eliminate $T$: & \mk{M}{1} & \\
+$ma\ddot\theta=0$, so $\ddot\theta=0$. & \mk{A}{1} & AG. \\
+\mpart{The table}
+$\dot\theta$ is constant; initially the velocities differ by $(2a\dot\theta,0)=(u,0)$, & \mk{M}{1} & \\
+so $\dot\theta=\dfrac u{2a}$. & \mk{A}{1} & \\
+Time to turn $\frac\pi2$: $\tau=\dfrac\pi2\div\dfrac u{2a}=\dfrac{\pi a}u$. & \mk{A}{1} & \\
+$\ddot y=-g$, $\dot y(0)=v$, so $y=h+vt-\frac12gt^2$. & \mk{M}{1}\mk{A}{1} & \\
+The rod is then horizontal and both reach the table: $y(\tau)=0$, i.e.\ $0=h+\dfrac{v\pi a}u-\dfrac{g\pi^2a^2}{2u^2}$, & \mk{M}{1} & \\
+$\therefore\ 2hu^2=\pi^2a^2g-2\pi uva$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: many did far too much work for the second particle's equation, which can be written down; $\ddot\theta=0$ was often not
+deduced properly, and the initial value of $\dot\theta$ was often missed.
+\end{examnotes}
+\verified{the accelerations by differentiation; the heights of both particles over time for data satisfying the final relation.}
+
+%% =====================================================================
+\question{11}{A rod hinged to a rotating disc}
+\provenance{official}{\MS, Paper III Q11 (PDF p.~64). One sign slip in the description of a force corrected.}
+\qsummary{A disc of radius $r$ spins at $\omega$; a light rod hinged at its edge stays at angle $\alpha$ to the upward vertical (leaning inwards) with a
+mass $m$ at distance $d$. (i) Show the force of the mass on the rod is along the rod, show $r\cot\alpha=a+d\cos\alpha$ $(a=g/\omega^2)$ and find
+the hinge force. (ii) With two masses, show $r\cot\beta=a+b\cos\beta$ and find $b$.}
+
+\begin{marktable}
+\mpart{(i)}
+Let the force of $P$ on the rod have components $X$ perpendicular to and $Y$ along the rod. Moments for the light rod about the hinge: $Xd=0$. & \mk{M}{1} & \\
+$d\ne0$, so $X=0$: the force is parallel to the rod. & \mk{A}{1} & AG. \\
+$P$ describes a circle of radius $r-d\sin\alpha$. Perpendicular to the rod: $mg\sin\alpha=m(r-d\sin\alpha)\omega^2\cos\alpha$. & \mk{M}{1}\mk{A}{1} & \\
+Divide by $m\omega^2\sin\alpha$: $a=(r-d\sin\alpha)\cot\alpha$, & \mk{M}{1} & \\
+so $r\cot\alpha=a+d\cos\alpha$. & \mk{A}{1} & AG. \\
+The force of the hinge on the rod is along the rod, towards $P$. & \mk{B}{1} & Direction stated clearly. \\
+Vertically for $P$: $F\cos\alpha=mg$, & \mk{M}{1}\mk{A}{1} & \\
+$F=mg\sec\alpha$. & \mk{A}{1} & \\
+\mpart{(ii)}
+Let $X_i$ be the perpendicular component of the force between $m_i$ and the rod, taken as acting on $m_i$ towards the axis (so $-X_i$ on the rod). & \mk{B}{1} & \\
+For $m_1$: $m_1g\sin\beta+X_1=m_1(r-d_1\sin\beta)\omega^2\cos\beta$. & \mk{M}{1}\mk{A}{1} & \\
+For $m_2$: $m_2g\sin\beta+X_2=m_2(r-d_2\sin\beta)\omega^2\cos\beta$. & \mk{M}{1}\mk{A}{1} & \\
+Moments for the rod about the hinge: $X_1d_1+X_2d_2=0$. & \mk{M}{1}\mk{A}{1} & \\
+Multiply by $d_1$, $d_2$ and add: $(m_1d_1+m_2d_2)g\sin\beta=\sum m_id_i(r-d_i\sin\beta)\omega^2\cos\beta$. & \mk{M}{1}\mk{A}{1} & \\
+$r\cot\beta=a+b\cos\beta$ with $b=\dfrac{m_1d_1^2+m_2d_2^2}{m_1d_1+m_2d_2}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Sign of $X_i$.} The scheme defines $X_i$ as the force of $m_i$ on the rod towards the axis, which reverses the sign in its equations of
+motion. The wording above is consistent with them. The moment equation, and so $b$, is unaffected.
+\item The report: the hinge force was often missed in (i); the commonest error in (ii) was assuming no perpendicular forces on the masses.
+\end{examnotes}
+\verified{the relation from forces in Cartesian components for one and two masses; the zero total moment with the derived $b$; the hinge force.}
+
+%% =====================================================================
+\question{12}{Dice sums modulo 6 and 5}
+\provenance{official}{\MS, Paper III Q12 (PDF pp.~65--67).}
+\qsummary{$S_n$ is the sum of $n$ throws of a fair die. (i) Give the pgf $\mathrm G$ of $S_1$ mod 6, show $S_2$ mod 6 has the same pgf and find
+$\Prob(6\mid S_n)$. (ii) Give the pgf of $S_1$ mod 5, show that of $S_2$ mod 5 is $\frac1{36}(x^2+7y)$ with $y=1+x+x^2+x^3+x^4$, find that for $S_n$ mod 5
+and $\Prob(5\mid S_n)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$R_1$ is equally likely to be $0,\dots,5$: $\mathrm G(x)=\frac16(1+x+x^2+x^3+x^4+x^5)$. & \mk{B}{1} & \\
+Distribution of $S_2$: $\Prob(S_2=s)=\frac{6-|s-7|}{36}$, $s=2,\dots,12$. & \mk{M}{1} & Or $\mathrm G(x)^2$ with $x^6=1$. \\
+So $R_2$ takes each of $0,\dots,5$ with probability $\frac6{36}$, & \mk{A}{1} & \\
+the same as $R_1$: its pgf is $\mathrm G(x)$. & \mk{A}{1} & AG. \\
+Hence the pgf of $R_n$ is also $\mathrm G(x)$, & \mk{B}{1} & \\
+and $\Prob(6\mid S_n)=\frac16$. & \mk{B}{1} & \\
+\mpart{(ii)}
+$T_1$ takes $0,1,2,3,4$ with probabilities $\frac16,\frac26,\frac16,\frac16,\frac16$: $\mathrm G_1(x)=\frac16(1+2x+x^2+x^3+x^4)$. & \mk{M}{1}\mk{A}{1} & \\
+$\mathrm G_1(x)=\frac16(x+y)$; $\mathrm G_2$ is $\mathrm G_1^2$ with powers reduced mod 5. & \mk{B}{1} & \\
+$xy$ becomes $y$, & \mk{M}{1}\mk{A}{1} & \\
+and $y^2$ becomes $5y$. & \mk{A}{1} & \\
+$\mathrm G_2=\frac1{36}(x^2+2xy+y^2)=\frac1{36}(x^2+7y)$. & \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{$T_n$}
+Claim $\mathrm G_n(x)=\frac1{6^n}\bigl(x^{n-5p}+(1+6+\dots+6^{n-1})y\bigr)$, $0\le n-5p\le4$. Multiplying by $x+y$: the coefficient of $y$ becomes $1+c_k+5c_k=6c_k+1$, giving the induction step. & \mk{M}{1} & \\
+So $\mathrm G_n(x)=\dfrac1{6^n}\Bigl(x^{n-5p}+\dfrac{6^n-1}5\,y\Bigr)$. & \mk{M}{1}\mk{A}{1} & GP summed. \\
+If $5\nmid n$, $\Prob(5\mid S_n)$ is the coefficient of $x^0$, from $y$ only: $\frac15\bigl(1-\frac1{6^n}\bigr)$. & \mk{B}{1} & AG. \\
+If $5\mid n$, $x^{n-5p}=x^0$: the probability is $\dfrac1{6^n}\Bigl(1+\dfrac{6^n-1}5\Bigr)$ & \mk{M}{1} & \\
+$=\dfrac15\Bigl(1+\dfrac4{6^n}\Bigr)$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: many did not know what a probability generating function is, or confused it with a density; most coped with arithmetic
+modulo the divisor.
+\end{examnotes}
+\verified{the exact distributions of $S_n$ mod 6 and mod 5 for $n\le40$ by convolution, against every formula.}
+
+%% =====================================================================
+\question{13}{Functions of two uniform variables}
+\provenance{official}{\MS, Paper III Q13 (PDF pp.~68--70). Sketches redrawn here.}
+\qsummary{$X,Y$ independent uniform on $[0,1]$. (i) Using lines $x+y=$ constant find the cdf of $X+Y$, hence the pdf of $1/(X+Y)$ and
+$\E\frac1{X+Y}$. (ii) Find the cdf of $Y/X$, hence the pdf of $\frac X{X+Y}$, write down its mean and verify by integration.}
+
+\begingroup\small
+\begin{marktable}
+\mpart{(i)}
+Diagram of $x+y=t$ cutting the unit square, $0\le t\le1$. & \mk{G}{1} & \\
+$\Prob(X+Y<t)=\frac12t^2$ for $0\le t\le1$. & \mk{B}{1} & \\
+Diagram for $1<t\le2$. & \mk{G}{1} & \\
+$\Prob(X+Y<t)=1-\frac12(2-t)^2$ for $1<t\le2$; & \mk{B}{1} & \\
+and $0$ for $t<0$, $1$ for $t>2$. & \mk{B}{1} & Full cdf. \\
+$\Prob\bigl(\frac1{X+Y}<t\bigr)=1-\Prob\bigl(X+Y<\frac1t\bigr)=
+\begin{cases}1-\frac1{2t^2}&t\ge1\\ \frac12\bigl(2-\frac1t\bigr)^2&\frac12\le t<1\\0&t<\frac12\end{cases}$ & \mk{M}{1}\mk{A}{1} & \\
+Differentiate: $\f(t)=t^{-3}$ $(t\ge1)$; $2t^{-2}-t^{-3}$ $(\frac12\le t<1)$; $0$ otherwise. & \mk{M}{1}\mk{A}{1} & AG. \\
+$\E=\displaystyle\int_{1/2}^1t(2t^{-2}-t^{-3})\dd t+\int_1^\infty t\cdot t^{-3}\dd t=\Bigl[2\ln t+t^{-1}\Bigr]_{1/2}^1+1=2\ln2$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+Diagrams of the region below $y=tx$ for $t\le1$ and $t>1$. & \mk{G}{1} & \\
+$\Prob(Y/X<t)=\frac12t$ $(0\le t\le1)$, $1-\frac1{2t}$ $(t>1)$. & \mk{B}{1} & \\
+$\Prob\bigl(\frac X{X+Y}<t\bigr)=\Prob\bigl(\frac YX>\frac1t-1\bigr)=
+\begin{cases}\frac12(3-\frac1t)&\frac12\le t\le1\\ \frac{t}{2(1-t)}&0\le t<\frac12\end{cases}$ & \mk{M}{1}\mk{A}{1} & \\
+pdf: $\dfrac1{2t^2}$ $(\frac12\le t\le1)$; \ $\dfrac1{2(1-t)^2}$ $(0\le t<\frac12)$; $0$ otherwise. & \mk{M}{1}\mk{A}{1} & \\
+By symmetry $\E\frac X{X+Y}=\E\frac Y{X+Y}$ and they sum to 1, so $\E\frac X{X+Y}=\frac12$. & \mk{B}{1} & \\
+Check: $\displaystyle\int_0^{1/2}\frac{t\,\dd t}{2(1-t)^2}+\int_{1/2}^1\frac{t\,\dd t}{2t^2}=\Bigl(\frac12-\frac12\ln2\Bigr)+\frac12\ln2$ & \mk{M}{1} & \\
+$=\frac12$. & \mk{A}{1} & Agrees. \\
+\end{marktable}
+\endgroup
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\fill[blue!15](0,0)--(0.7,0)--(0,0.7)--cycle;\draw(0,0)rectangle(1,1);\draw[->](-0.15,0)--(1.4,0);\draw[->](0,-0.15)--(0,1.3);
+\draw[thick](-0.1,0.8)--(0.8,-0.1);\node[below] at (0.6,-0.1){$0\le t\le1$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[scale=1.6]
+\fill[blue!15](0,0)--(1,0)--(1,0.4)--(0.4,1)--(0,1)--cycle;\draw(0,0)rectangle(1,1);\draw[->](-0.15,0)--(1.5,0);\draw[->](0,-0.15)--(0,1.3);
+\draw[thick](0.2,1.2)--(1.3,0.1);\node[below] at (0.6,-0.1){$1<t\le2$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[scale=1.6]
+\fill[blue!15](0,0)--(1,0)--(1,0.6)--cycle;\draw(0,0)rectangle(1,1);\draw[->](-0.15,0)--(1.4,0);\draw[->](0,-0.15)--(0,1.3);
+\draw[thick](0,0)--(1.25,0.75);\node[below] at (0.6,-0.1){$y<tx$, $t\le1$};
+\end{tikzpicture}\quad
+\begin{tikzpicture}[scale=1.6]
+\fill[blue!15](0,0)--(0.625,1)--(1,1)--(1,0)--cycle;\draw(0,0)rectangle(1,1);\draw[->](-0.15,0)--(1.4,0);\draw[->](0,-0.15)--(0,1.3);
+\draw[thick](0,0)--(0.75,1.2);\node[below] at (0.6,-0.1){$y<tx$, $t>1$};
+\end{tikzpicture}
+\end{center}
+
+\begin{examnotes}
+\item The report: this was one of the two lowest-scoring questions; areas for $1<t<2$ were often wrong, and some forgot to multiply by $t$ before
+integrating for the expectation.
+\end{examnotes}
+\verified{both cdfs and pdfs against exact area calculation and Monte Carlo; both expectations exactly.}
+
+\end{document}
