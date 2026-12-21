@@ -4,7 +4,7 @@
 \newcommand{\MS}{UCLES, \emph{STEP Mathematics Paper II (9470), June 2006: mark scheme} (three files, ``2006 SII MS1--MS3'')}
 \newcommand{\HA}{OCR, \emph{STEP Hints and Answers, June 2006} (9465, 9470, 9475)}
 
-%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter, Q1-Q9.
+%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter, Q1-Q11.
 %% Sources: MS1 = Q1, Q2, Q9-Q13; MS2 = Q14, Q6, Q8, Q7, Q5, Q4; MS3 = Q3. Text extraction drops
 %% relation symbols (neq, geq): read the page images (pdftoppm) for every inequality.
 
@@ -367,5 +367,78 @@ slip (B2). Total 9.
 \item Part totals in the official scheme: 9, 11.
 \end{examnotes}
 \verified{$R_B$ from the moment equation; $\lambda=6+\frac3k$; slipping at $\lambda=5$, tilting at $\lambda=\frac{11}3$ for $k=9$; a full force balance of ladder and table at both critical points.}
+
+%% =====================================================================
+\question{10}{Three particles in a line}
+\provenance{official}{\MS, MS1 Q10 (p.~5): mark allocation and marker notes. Working written out in full here.}
+\qsummary{$A$, $B$, $C$ (masses $m$, $km$, $3m$) at rest in a line; $A$ is projected at $u$ towards $B$, then $B$ hits $C$; restitution
+$\frac12$ ($A$,$B$) and $\frac14$ ($B$,$C$). (i) Find the $k$ for which $A$ and $B$ collide again. (ii) For $k=1$ and $BC=d$, show the time
+between the two $A$--$B$ collisions is $\frac{60d}{13u}$.}
+
+\begin{marktable}
+\mpart{(i) First collision ($A$ and $B$): velocities after $v$, $w$}
+CLM: $mu=mv+kmw$. & \mk{B}{1} & \\
+NEL: $\frac12u=w-v$. & \mk{B}{1} & \\
+Solving: $v=\dfrac{u(2-k)}{2(k+1)}$ and $w=\dfrac{3u}{2(k+1)}$. & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{(i) Second collision ($B$ and $C$): velocities after $x$, $y$}
+CLM: $kmw=kmx+3my$. & \mk{B}{1} & \\
+NEL: $\frac14w=y-x$. & \mk{B}{1} & \\
+Solving: $x=\dfrac{w(4k-3)}{4(k+3)}=\dfrac{3(4k-3)u}{8(k+1)(k+3)}$. & \mk{M}{1}\mk{A}{1} & $y$ is not required. \\
+\mpart{(i) The condition}
+$A$ and $B$ collide again iff $v>x$: $\dfrac{u(2-k)\cdot4(k+3)}{8(k+1)(k+3)}>\dfrac{3(4k-3)u}{8(k+1)(k+3)}$. & \mk{M}{1} & \\
+Quadratic inequality: $4(6-k-k^2)>12k-9$, & \mk{M}{1} & \\
+i.e.\ $0>4k^2+16k-33=(2k+11)(2k-3)$. & \mk{A}{1} & Correct. \\
+Since $k>0$: $0<k<\frac32$. & \mk{A}{1} & Allow $k<\frac32$ but not $-\frac{11}2<k<\frac32$. \\
+\mpart{(ii) $k=1$}
+$v=\frac14u$, $w=\frac34u$, $x=\frac3{64}u$. & \mk{B}{1} & ft all three from earlier results. \\
+Time for $B$ to reach $C$: $\dfrac d{3u/4}=\dfrac{4d}{3u}$, & \mk{B}{1} & \\
+in which $A$ travels $\frac u4\cdot\frac{4d}{3u}=\frac d3$ (so the gap is then $\frac{2d}3$). & \mk{B}{1} & \\
+Relative speed of $A$ to $B$: $\frac u4-\frac{3u}{64}=\frac{13u}{64}$. & \mk{B}{1} & \\
+Time for $A$ to catch $B$: $\frac{2d}3\div\frac{13u}{64}=\frac{128d}{39u}$. & \mk{M}{1}\mk{A}{1} & \\
+Total time: $\dfrac{4d}{3u}+\dfrac{128d}{39u}=\dfrac{180d}{39u}=\dfrac{60d}{13u}$. & \mk{A}{1} & AG, gained legitimately. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Part totals in the official scheme: 5, 4, 4, 7.
+\end{examnotes}
+\verified{All velocities from CLM and NEL symbolically; the factorisation and $0<k<\frac32$ (with a sweep of $k$); the $k=1$ times by direct event simulation.}
+
+%% =====================================================================
+\question{11}{A projectile against the wind}
+\provenance{official}{\MS, MS1 Q11 (p.~6): mark allocation and marker notes. Working written out in full here.}
+\qsummary{A unit-mass projectile is fired north at speed $u$, angle $\theta$, against a constant horizontal wind force $f$ (from the north)
+and gravity $g$, landing at $A$. Find $OA$. (i) Find $\alpha$ such that for $\theta>\alpha$ the projectile starts moving back before
+landing. (ii) A second one fired at $45^\circ$ lands at $B$; with $\theta$ maximising $OA$, show $\frac{OB}{OA}=\frac{g-f}{\sqrt{g^2+f^2}-f}$, and
+describe the second projectile's motion when $f=g$.}
+
+\begin{marktable}
+\mpart{The range $OA$}
+$x=ut\cos\theta-\frac12ft^2$ \ and \ $y=ut\sin\theta-\frac12gt^2$. & \mk{B}{1}\mk{B}{1} & Seen anywhere. \\
+$y=0$, $t\ne0$ when $t=\dfrac{2u\sin\theta}g$. & \mk{M}{1}\mk{A}{1} & \\
+$OA=u\cdot\dfrac{2u\sin\theta}g\cos\theta-\dfrac12f\dfrac{4u^2\sin^2\theta}{g^2}$ & \mk{M}{1} & \\
+$=\dfrac{2u^2\sin\theta}{g^2}(g\cos\theta-f\sin\theta)$. & \mk{A}{1} & \\
+\mpart{(i)}
+$\dot x=u\cos\theta-ft=0$ when $t=\dfrac{u\cos\theta}f$. & \mk{M}{1}\mk{A}{1} & \\
+Blow-back before landing: $\dfrac{u\cos\theta}f<\dfrac{2u\sin\theta}g$, & \mk{M}{1} & Or an equivalent alternative. \\
+i.e.\ $\tan\theta>\dfrac g{2f}$: $\alpha=\arctan\dfrac g{2f}$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\theta=45^\circ$: $OB=\dfrac{u^2\sqrt2}{g^2}(g-f)\dfrac{\sqrt2}2=\dfrac{u^2(g-f)}{g^2}$. & \mk{B}{1} & ft. \\
+$OA$ is maximised when $g\,2\sin\theta\cos\theta-f\,2\sin^2\theta$ is, & & \\
+$\equiv g\sin2\theta-f(1-\cos2\theta)$ & \mk{M}{1} & Double-angle use (or equivalent calculus). \\
+$\equiv g\sin2\theta+f\cos2\theta-f$ & \mk{A}{1} & \\
+$\equiv\sqrt{f^2+g^2}\cos(2\theta-\phi)-f$ for some $\phi$ & \mk{M}{1}\mk{A}{1} & \\
+$\le\sqrt{f^2+g^2}-f$, with equality for a suitable $\theta$. & \mk{A}{1} & \\
+So $\dfrac{OB}{OA}=\dfrac{g-f}{\sqrt{f^2+g^2}-f}$ (cancelling $u^2/g^2$). & \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{$f=g$}
+The resultant force (magnitude $g\sqrt2$) is then directly opposite the initial velocity, & \mk{B}{1} & The scheme says ``in the direction of the initial velocity'': it acts along that line (backwards). \\
+so $B$ moves up and back down the straight line at $45^\circ$ to the horizontal, returning to $O$ ($OB=0$). & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note on the last part: the force $(-f,-g)=(-g,-g)$ is antiparallel to the initial velocity $(u,u)/\sqrt2$, so the particle
+decelerates along the line, stops, and returns along it to $O$ with speed $u$, consistent with $OB=0$ when $f=g$.
+\item Part totals in the official scheme: 6, 4, 8, 2.
+\end{examnotes}
+\verified{$OA$ formula; $\alpha$; the maximum $\frac{u^2}{g^2}(\sqrt{f^2+g^2}-f)$ by calculus and numerically; $OB$; the ratio; the $f=g$ trajectory is straight and returns to $O$.}
 
 \end{document}

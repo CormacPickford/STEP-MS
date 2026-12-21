@@ -195,6 +195,52 @@ check("Q9(ii) k = 9: table slips at lambda = 5, tilts at lambda = 11/3, so it ti
       lam_slip == 5 and lam_tilt == sp.Rational(11, 3) and lam_tilt < lam_slip)
 check("Q9(ii) 3W = (1/4) W (1 + 3 lambda) at lambda = 11/3", sp.Rational(1, 4) * (1 + 3 * sp.Rational(11, 3)) == 3)
 
+# ---------------------------------------------------------------- Q10
+uu, kq10 = sp.symbols("u k", positive=True)
+V, Wv, X, Y = sp.symbols("V W X Y")
+s1_ = sp.solve([uu - V - kq10 * Wv, sp.Rational(1, 2) * uu - (Wv - V)], [V, Wv], dict=True)[0]
+check("Q10 v = u(2-k)/(2(k+1)), w = 3u/(2(k+1))",
+      sp.simplify(s1_[V] - uu * (2 - kq10) / (2 * (kq10 + 1))) == 0 and sp.simplify(s1_[Wv] - 3 * uu / (2 * (kq10 + 1))) == 0)
+w_ = s1_[Wv]
+s2_ = sp.solve([kq10 * w_ - kq10 * X - 3 * Y, w_ / 4 - (Y - X)], [X, Y], dict=True)[0]
+check("Q10 x = 3(4k-3)u/(8(k+1)(k+3))", sp.simplify(s2_[X] - 3 * (4 * kq10 - 3) * uu / (8 * (kq10 + 1) * (kq10 + 3))) == 0)
+diff_ = sp.factor(sp.simplify((s1_[V] - s2_[X]) * 8 * (kq10 + 1) * (kq10 + 3) / uu))
+check("Q10 v - x proportional to -(2k+11)(2k-3): positive iff 0 < k < 3/2",
+      sp.expand(diff_ + (4 * kq10**2 + 16 * kq10 - 33)) == 0 and sp.expand((2 * kq10 + 11) * (2 * kq10 - 3)) == 4 * kq10**2 + 16 * kq10 - 33)
+ok = all(((float(s1_[V].subs({kq10: kv, uu: 1})) > float(s2_[X].subs({kq10: kv, uu: 1}))) == (kv < 1.5))
+         for kv in [0.1 * j for j in range(1, 40)] if abs(kv - 1.5) > 1e-9)
+check("Q10 sweep k = 0.1..3.9: second A-B collision iff k < 3/2", ok)
+# (ii) k = 1, u = 1, d = 1: event simulation
+vA, vB, vC = 0.25, 0.75, 0.0
+xA, xB, xC = 0.0, 0.0, 1.0
+t1 = (xC - xB) / vB
+xA += vA * t1; xB = xC
+vB2 = float(s2_[X].subs({kq10: 1, uu: 1}))
+t2 = (xB - xA) / (vA - vB2)
+check(f"Q10(ii) k = 1: x = 3u/64 and time between A-B collisions = {t1 + t2:.6f} = 60/13",
+      abs(vB2 - 3 / 64) < 1e-15 and abs(t1 + t2 - 60 / 13) < 1e-12)
+
+# ---------------------------------------------------------------- Q11
+gq, fq, th11 = sp.symbols("g f theta", positive=True)
+T = 2 * uu * sp.sin(th11) / gq
+OA = uu * T * sp.cos(th11) - fq * T**2 / 2
+check("Q11 OA = 2u^2 sin(theta)(g cos(theta) - f sin(theta))/g^2",
+      sp.simplify(OA - 2 * uu**2 * sp.sin(th11) * (gq * sp.cos(th11) - fq * sp.sin(th11)) / gq**2) == 0)
+check("Q11(i) xdot = 0 before landing iff tan(theta) > g/(2f)",
+      all(((math.cos(tv) / fv < 2 * math.sin(tv) / gv) == (math.tan(tv) > gv / (2 * fv)))
+          for tv in (0.2, 0.5, 0.9, 1.2, 1.5) for fv in (0.5, 1, 3) for gv in (9.8, 1)))
+ok = True
+for gv, fv in ((9.8, 1.0), (9.8, 4.0), (1.0, 0.3), (2.0, 1.9)):
+    f_ = sp.lambdify(th11, OA.subs({uu: 1, gq: gv, fq: fv}))
+    mx = max(f_(j * (math.pi / 2) / 20000) for j in range(20001))
+    OB = (gv - fv) / gv**2
+    ok = ok and abs(mx - (math.sqrt(gv * gv + fv * fv) - fv) / gv**2) < 1e-8 \
+        and abs(OB / mx - (gv - fv) / (math.sqrt(gv * gv + fv * fv) - fv)) < 1e-6 \
+        and abs(float(OA.subs({uu: 1, gq: gv, fq: fv, th11: sp.pi / 4})) - OB) < 1e-12
+check("Q11(ii) max OA = u^2(sqrt(f^2+g^2) - f)/g^2, OB = u^2(g-f)/g^2 and the ratio (4 cases)", ok)
+check("Q11 f = g: OB = 0 (force antiparallel to the initial velocity)",
+      sp.simplify(OA.subs({fq: gq, th11: sp.pi / 4})) == 0)
+
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")
     sys.exit(1)
