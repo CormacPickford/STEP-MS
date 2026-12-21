@@ -1,4 +1,4 @@
-"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q11).
+"""Independent checks of the answers in the 2009 STEP II mark scheme.
 
 Run:  python3 2009/verify/verify_2009_S2.py
 Each check prints PASS/FAIL; the script exits non-zero if any check fails.
@@ -11,6 +11,8 @@ import numpy as np
 import sympy as sp
 from scipy import integrate
 from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
+from scipy.stats import norm
 
 FAILS = []
 rng = np.random.default_rng(2009)
@@ -247,6 +249,33 @@ check("Q11 X formula = direct integral of v dt", abs(float((Xdirect - Xform).sub
 P_, R_, M_, n_ = 50.0, 2.0, 3.0, 3
 sol11 = solve_ivp(lambda t_, s_: [(P_ / s_[0] - (n_ + 1) * R_) / ((n_ + 1) * M_), s_[0]], [0, float(Tform.subs(subs11))], [1e-9, 0], rtol=1e-11, atol=1e-12)
 check("Q11 ODE reaches V=4 at time T", abs(sol11.y[0, -1] - 4) < 1e-4)
+
+# ---------------- Q12 ----------------
+xx12 = sp.symbols("x", nonnegative=True)
+k12 = 1 / sp.integrate(sp.exp(-2 * xx12**2), (xx12, 0, sp.oo))
+EX = k12 * sp.integrate(xx12 * sp.exp(-2 * xx12**2), (xx12, 0, sp.oo))
+EX2 = k12 * sp.integrate(xx12**2 * sp.exp(-2 * xx12**2), (xx12, 0, sp.oo))
+check("Q12 k = 4/sqrt(2 pi)", sp.simplify(k12 - 4 / sp.sqrt(2 * sp.pi)) == 0)
+check("Q12 E(X) = 1/sqrt(2 pi)", sp.simplify(EX - 1 / sp.sqrt(2 * sp.pi)) == 0)
+check("Q12 E(X^2) = 1/4, Var = 1/4 - 1/(2 pi)", sp.simplify(EX2 - sp.Rational(1, 4)) == 0 and sp.simplify(EX2 - EX**2 - (sp.pi - 2) / (4 * sp.pi)) == 0)
+kf = 4 / math.sqrt(2 * math.pi)
+med = brentq(lambda m_: integrate.quad(lambda s_: kf * math.exp(-2 * s_ * s_), 0, m_)[0] - 0.5, 0.01, 2)
+check("Q12 median = 0.337 (3 s.f.)", abs(med - norm.ppf(0.75) / 2) < 1e-9 and round(med, 3) == 0.337)
+
+# ---------------- Q13 ----------------
+p13, K13 = sp.symbols("p K", positive=True)
+q13 = 1 - p13
+def pr(nn_, r_):
+    return sp.binomial(nn_, r_) * p13**r_ * q13 ** (nn_ - r_)
+EA = sum((r_ * K13 if r_ <= 1 else 4 * K13) * pr(4, r_) for r_ in range(5))
+EB = sum((r_ * K13 if r_ <= 2 else 6 * K13) * pr(6, r_) for r_ in range(7))
+check("Q13 Andover = 4Kp(1+q+q^2-2q^3)", sp.expand(EA - 4 * K13 * p13 * (1 + q13 + q13**2 - 2 * q13**3)) == 0)
+check("Q13 Basingstoke = 6Kp(1+q+q^2+q^3-9q^4+6q^5)", sp.expand(EB - 6 * K13 * p13 * (1 + q13 + q13**2 + q13**3 - 9 * q13**4 + 6 * q13**5)) == 0)
+pr13 = sp.symbols("pp")
+sols13 = sp.solve(sp.expand((EA - sp.Rational(2, 3) * EB).subs(p13, pr13)), pr13)
+check("Q13 solutions p = 0, 1/2, 1", set(sols13) == {0, sp.Rational(1, 2), 1})
+qq = sp.symbols("q")
+check("Q13 factorisation", sp.expand(3 * qq**3 - 9 * qq**4 + 6 * qq**5 - 3 * qq**3 * (1 - qq) * (1 - 2 * qq)) == 0)
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")

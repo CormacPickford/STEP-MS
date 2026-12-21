@@ -11,7 +11,6 @@
 \begin{center}
 {\LARGE\bfseries STEP Mathematics Paper II, 2009}\\[4pt]
 {\Large Mark scheme and worked solutions}\\[10pt]
-{\large\bfseries WORK IN PROGRESS: Q1--Q11 only so far}
 \end{center}
 
 \begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
@@ -29,7 +28,7 @@ not on the Cambridge website; a copy is in the STEP Support Programme's public G
 (\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file ``STEP 2 2009 Mark Scheme.pdf''). The same folder
 has the \SOL{} and the \ER{} (22 pages), used as cross-checks. The scheme gives outline working, so the full working shown here was
 written for this project and checked against the scheme. Notes marked ``project note'' are this project's additions, not Cambridge's.
-Every final answer is also checked by computer algebra (\texttt{2009/verify/verify\_2009\_S2.py}).
+Every final answer and key intermediate result was also checked by computer algebra, exact arithmetic, simulation or numerical computation (\texttt{2009/verify/verify\_2009\_S2.py}, all checks pass).
 
 \textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
 \end{tcolorbox}
@@ -64,6 +63,8 @@ Where the question gives an answer (``ANSWER GIVEN'' in the scheme, AG here), th
 9 & Centre of mass of a tank & (i) $7$\,cm; (ii) $\frac{3(140+11d)}{5(12+d)}$\,cm; filled, $d=20$: $\frac{27+105k}{4+15k}$\,cm.\\
 10 & Simultaneous collisions on two axes & $v_1=\frac{(m_1-em_2)u}{m_1+m_2}$, $v_2=\frac{m_1(1+e)u}{m_1+m_2}$ (and similarly); $\frac{m_2}{m_1}=\frac{m_3}{m_4}$; $OP_2=OP_3$.\\
 11 & A train at maximum power & $a=\frac{P-(n+1)Rv}{(n+1)Mv}$; $T=-\frac{MP}{(n+1)R^2}\ln\bigl(1-\frac{(n+1)RV}P\bigr)-\frac{MV}R$; $PT\approx\frac12(n+1)MV^2$ (work $=$ KE, $R=0$); $(n+1)RX=PT-\frac12(n+1)MV^2$.\\
+12 & A half-normal distribution & $k=\frac4{\sqrt{2\pi}}$; $\E(X)=\frac1{\sqrt{2\pi}}$; $\Var(X)=\frac14-\frac1{2\pi}$; median $0.337$.\\
+13 & Repair costs for two rockets & Basingstoke $6Kp(1+q+q^2+q^3-9q^4+6q^5)$; $p=0,\frac12,1$.\\
 \bottomrule
 \end{longtable}}
 
@@ -697,5 +698,125 @@ so $X=\dfrac{2PT-(n+1)MV^2}{2(n+1)R}$.
 \end{examnotes}
 \verified{the acceleration; $T$ by symbolic integration and by numerically integrating the equation of motion; the series giving $PT\approx\frac12(n+1)MV^2$
 (leading term); $X$ from the direct integral against the work--energy formula (\texttt{verify\_2009\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{A half-normal distribution}
+\provenance{official}{\MS, Q12 (pp.~14--15): mark allocation and marker notes. Working written out in full here.}
+\qsummary{$X$ has density $k\ee^{-2x^2}$ for $x\ge0$ (zero for $x<0$). (i) Sketch it. (ii) Find $k$. (iii) Find $\E(X)$ and $\Var(X)$. (iv) Use tables to find
+the median to 3 significant figures.}
+
+\begin{marktable}
+\mpart{(i)}
+Graph starts at $(0,k)$ with zero gradient (the top half of a bell shape),
+& \mk{B}{1} & \\
+and decreases to $0$ as $x\to\infty$ (asymptote the $x$-axis); $\f(x)=0$ for $x<0$.
+& \mk{B}{1} & Ignore lack of emphasis of zero for $x<0$, but penalise a non-zero graph there. \\
+\mpart{(ii)}
+From the standard Normal distribution, $\displaystyle\int_0^\infty\frac1{\sqrt{2\pi}}\ee^{-\frac12t^2}\,\dd t$
+& \mk{M}{1} & Attempted use. \\
+$=\frac12$.
+& \mk{M}{1} & Equating their integral to $\frac12$. \\
+Substituting $t=2x$, $\dd t=2\,\dd x$: $\displaystyle\int_0^\infty\frac2{\sqrt{2\pi}}\ee^{-2x^2}\,\dd x=\frac12$, so $\displaystyle\int_0^\infty\ee^{-2x^2}\,\dd x=\frac{\sqrt{2\pi}}4$.
+& \mk{M}{1} & \\
+Total probability $1$: $k\dfrac{\sqrt{2\pi}}4=1$,
+& \mk{M}{1} & \\
+$k=\dfrac4{\sqrt{2\pi}}$ \ $\bigl(=\sqrt{8/\pi}\approx1.596\bigr)$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+$\E(X)=k\displaystyle\int_0^\infty x\ee^{-2x^2}\,\dd x$
+& \mk{M}{1} & \\
+$=k\Bigl[-\tfrac14\ee^{-2x^2}\Bigr]_0^\infty$
+& \mk{A}{1} & \\
+$=\dfrac k4=\dfrac1{\sqrt{2\pi}}$.
+& \mk{A}{1} & ft their $k$. \\
+$\E(X^2)=k\displaystyle\int_0^\infty x\times x\ee^{-2x^2}\,\dd x$
+& \mk{M}{1} & \\
+$=k\Bigl\{\Bigl[-\tfrac14x\ee^{-2x^2}\Bigr]_0^\infty+\tfrac14\displaystyle\int_0^\infty\ee^{-2x^2}\,\dd x\Bigr\}$
+& \mk{M}{1} & Integration by parts, or equivalent. \\
+$=k\Bigl(0+\tfrac14\times\dfrac{\sqrt{2\pi}}4\Bigr)=\dfrac14$.
+& \mk{A}{1} & ft $k$ (it should still be $\frac14$). \\
+$\Var(X)=\E(X^2)-\bigl(\E(X)\bigr)^2$
+& \mk{M}{1} & \\
+$=\dfrac14-\dfrac1{2\pi}=\dfrac{\pi-2}{4\pi}$ \ $(\approx0.0908)$.
+& \mk{A}{1} & cao. \\
+\mpart{(iv)}
+The median $m$ satisfies $\displaystyle\frac12=\int_0^m\frac4{\sqrt{2\pi}}\ee^{-2x^2}\,\dd x$.
+& \mk{M}{1} & \\
+Transforming back ($t=2x$): $=2\displaystyle\int_0^{2m}\frac1{\sqrt{2\pi}}\ee^{-\frac12t^2}\,\dd t$
+& \mk{M}{1} & Or equivalent. \\
+$\frac12=2\bigl\{\Phi(2m)-\frac12\bigr\}$, i.e.\ $\Phi(2m)=\frac34$.
+& \mk{M}{1} & Correct use of the standard Normal distribution. \\
+From tables, $2m=0.6745$ ($0.675$-ish),
+& \mk{M}{1} & \\
+$m=0.337$.
+& \mk{A}{1} & Accept $0.337$ or $0.338$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: $X$ is distributed as $\frac12|Z|$ with $Z\sim\mathrm N(0,1)$; this gives all the results at once. The exact median is $0.33724\ldots$.
+\end{examnotes}
+\verified{$k$, $\E(X)$, $\E(X^2)$ and $\Var(X)$ by exact symbolic integration; the median from the Normal quantile ($0.33724$) and by solving the CDF numerically
+(\texttt{verify\_2009\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Repair costs for two rockets}
+\provenance{official}{\MS, Q13 (pp.~15--17): mark allocation, alternatives and marker notes. Working written out in full here.}
+\qsummary{Each engine fails independently with probability $p$ ($q=1-p$); replacing an engine costs $K$. The Andover (4 engines) has all engines replaced if
+more than one fails, otherwise only the failed one: show its expected repair cost is $4Kp(1+q+q^2-2q^3)$. The Basingstoke (6 engines) has all replaced if
+more than two fail, otherwise only the failed ones: find its expected cost in a similar form. Find $p$ for which the Andover's cost is $\frac23$ of the
+Basingstoke's.}
+
+\begin{marktable}
+\mpart{Andover}
+P(all replaced) $=$ P(more than one fails)
+& \mk{M}{1} & \\
+$=1-p_0-p_1$
+& \mk{M}{1} & \\
+$=1-q^4-4q^3p$.
+& \mk{A}{1} & \\
+E(repair) $=\sum x\,\mathrm P(x)$
+& \mk{M}{1} & \\
+$=0\cdot q^4+K\cdot4q^3p+4K(1-q^4-4q^3p)$
+& \mk{M}{1} & Use of the above result. \\
+$=4K\bigl[(1-q)(1+q+q^2+q^3)+q^3p-4q^3p\bigr]=4Kp\bigl[1+q+q^2+q^3-3q^3\bigr]=4Kp(1+q+q^2-2q^3)$.
+& \mk{A}{1} & AG; legitimately. \\
+\mpart{Basingstoke}
+P(all replaced) $=$ P(more than two fail)
+& \mk{M}{1} & \\
+$=1-p_0-p_1-p_2$
+& \mk{M}{1} & \\
+$=1-q^6-6q^5p-15q^4p^2$.
+& \mk{A}{1} & \\
+E(repair) $=\sum x\,\mathrm P(x)$
+& \mk{M}{1} & \\
+$=0\cdot q^6+K\cdot6q^5p+2K\cdot15q^4p^2+6K(1-q^6-6q^5p-15q^4p^2)$
+& \mk{M}{1} & Use of the above result. \\
+$=6K\bigl[q^5p+5q^4p^2+(1-q)(1+q+q^2+q^3+q^4+q^5)-6q^5p-15q^4p^2\bigr]$
+& \mk{M}{1} & Decent attempt to find a factor. \\
+$=6Kp\bigl[1+q+q^2+q^3+q^4+q^5-5q^5-10q^4(1-q)\bigr]$
+& \mk{M}{1} & Extracting $p$ and writing the rest in terms of $q$ only. \\
+$=6Kp\bigl(1+q+q^2+q^3-9q^4+6q^5\bigr)$.
+& \mk{A}{1} & \\
+\mpart{Equal-ratio condition}
+$4Kp(1+q+q^2-2q^3)=\tfrac23\times6Kp(1+q+q^2+q^3-9q^4+6q^5)$
+& \mk{M}{1} & \\
+$p=0$ is a solution (both costs are zero);
+& \mk{M}{1} & The case $p=0$ noted or explained. \\
+otherwise $0=3q^3-9q^4+6q^5=3q^3(1-3q+2q^2)$
+& \mk{M}{1} & Factorising the rest. \\
+$=3q^3(1-q)(1-2q)$.
+& \mk{M}{1}\mk{A}{1} & M1 factorising the quadratic; A1 all correct. \\
+So $q=0$, $1$ or $\frac12$: \ $p=1$, $0$ or $\frac12$.
+& \mk{A}{1} & Allow those who discard $p=0$ and $p=1$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for the Andover} (official, Alt.~13.1): M1 E(repair) $=0\cdot q^4+K\cdot4q^3p+4K(6p^2q^2+4p^3q+p^4)$; M2 A1 for these terms;
+M1 factorising and using $p=1-q$; A1 $4Kp(1+q+q^2-2q^3)$.
+\item \textbf{Alternative for the Basingstoke} (official, Alt.~13.2): M1 E(repair) $=0\cdot q^6+K\cdot6q^5p+2K\cdot15q^4p^2+6K(20q^3p^3+15q^2p^4+6qp^5+p^6)$; M2 A1 for
+these terms; M1 using $p=1-q$ throughout; M1 for the extra terms; M1 good attempt at collecting terms; A1 $6Kp(1+q+q^2+q^3-9q^4+6q^5)$.
+\end{examnotes}
+\verified{both expected costs by direct summation over the binomial distribution, symbolically in $p$; the factorisation $3q^3(1-q)(1-2q)$; the three solutions
+$p=0,\frac12,1$ (\texttt{verify\_2009\_S2.py}, Q13).}
 
 \end{document}
