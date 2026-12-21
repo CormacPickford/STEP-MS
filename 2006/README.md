@@ -1,6 +1,6 @@
 # 2006
 
-> **Work in progress.** This branch holds the 2006 sources survey and plan; the mark schemes are not written yet.
+> **Work in progress.** STEP II is drafted in full (all 14 questions, official, 79 checks pass). STEP III is not started.
 
 | Paper | Question paper (official database) | Mark scheme | Checks |
 |---|---|---|---|
@@ -34,3 +34,14 @@ Re-read on the booklet's text layer for this year: the figures above are exactly
   (examiners' comments) and the Unit Threshold Marks. Also on PMT:
   `https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2006 Hints and Answers.pdf`.
 - Copies of all four files: project files `2006/working/`.
+
+## Points a marker should know (Paper II)
+
+| Q | Point | Used in the scheme |
+|---|---|---|
+| 6 | **Database text missing a sub-task.** The official MS gives 3 marks in (i) for y = z = 14, (x+56)² = 9(x²+392), x = 7; the H&A answer is "(i) x = 7". The database .tex and PMT copy of (i) ask only for the inequality. | Marked as the official scheme; note says (i) is worth 2 on the database text. |
+| 6 | **Official MS slip:** (ii) printed total 10, but 9 marks listed (question would total 21). | 9 listed marks used. |
+| 4, 13 | Official MS slips: limits "(0, π/2)" for (0, π); "P₄(1) = 2/24" for P₄(4). | Corrected. |
+| 5 | H&A answer line reads "3/2 n(n−1)" (text layer; check page image); correct is 3/2 (n−1). | MS answer used. |
+| 12 | "≈ 1/5" rests on mean ≈ 3 and e³ ≈ 20; exact P(W ≥ 5) = 0.144. Normal approximation loses 1 mark. | Noted. |
+| 11 | MS says resultant "in the direction of the initial velocity" when f = g; it is along that line, backwards. | Noted. |

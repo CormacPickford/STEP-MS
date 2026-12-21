@@ -15,13 +15,85 @@
 {\Large Mark scheme and worked solutions}\\[10pt]
 \end{center}
 
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/06/06-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (three typed PDFs, 19 pages: MS1 has
+Q1, Q2, Q9--Q13; MS2 has Q14, Q6, Q8, Q7, Q5, Q4; MS3 has Q3). It is not on the Cambridge website; a copy is in the STEP Support
+Programme's public Google Drive folder of past mark schemes (\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt},
+files ``2006 SII MS1.pdf'', ``MS2'', ``MS3''). Every page was read. Every mark, its type and every marker note below come from that
+scheme. The scheme gives outline working, so the full working shown here was written for this project and checked against the scheme
+and against the official \HA{} (52 pages; Paper II hints on printed pp.~13--20), at
+\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2006\%20Hints\%20and\%20Answers.pdf}.
+Every final answer agrees with both, except that the booklet's Q5(i) answer reads ``$\frac32n(n-1)$'' where the area is $\frac32(n-1)$ (verified; see the notes). Notes marked ``project note'' are this project's additions, not Cambridge's. Every final answer
+and key intermediate result was also checked by computer algebra, exact arithmetic, exhaustive enumeration or numerical computation
+(\texttt{2006/verify/verify\_2006\_S2.py}, 79 checks, all pass).
+
+\textbf{Marking.} Each question is marked out of 20; the six best answers count. The grade boundaries are in the box below.
+\end{tcolorbox}
+
 \gradeboundaries{120}{85}{60}{49}{31}{12.9&41.4&57.2&82.4}{Source: official \HA, Report on the Components, ``Unit Threshold Marks'' (report p.~15). Full reference and URL: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and notes on the questions}
+The questions were read from the database's \LaTeX{} source (\texttt{06-S2.tex}), downloaded directly. In 2006 Paper II has
+\textbf{fourteen} questions (eight pure, three mechanics, three probability and statistics). Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q6(i), text missing from the database.} The official scheme gives 3 marks in (i) for taking $y=z=14$, getting
+$(x+56)^2=9(x^2+392)$ and solving to $x=7$, and the official Hints and Answers give ``(i) $x=7$''. The database text (and the PMT copy) of
+(i) asks only for the inequality: a sentence of the original seems to be lost. See the note at Q6.
+\item \textbf{Q6(ii), slip in the official scheme.} It prints 10 as the part total but lists 9 marks; with 10 the question would total 21.
+The 9 listed marks are used.
+\item \textbf{Q4(i), Q13(i): small slips in the official scheme} (limits ``$(0,\pi/2)$'' for $(0,\pi)$; ``$\Prob_4(1)=\frac2{24}$'' for $\Prob_4(4)$). Corrected.
+\item \textbf{Q5(i), Hints and Answers slip.} The booklet's answer line reads ``$\frac32n(n-1)$'' (text layer; to be confirmed on the page
+image). The scheme's $\frac32(n-1)$ is right: $3\int_1^n(x-\lfloor x\rfloor)\,\dd x=\frac32(n-1)$ (verified for $n\le12$).
+\item \textbf{Q12.} The ``approximately $\frac15$'' rests on the rounded mean 3 and $\ee^3\approx20$; the exact probability is $0.144$.
+A Normal approximation loses one mark.
+\item \textbf{Q11, last part.} The scheme says the resultant force is ``in the direction of the initial velocity''; it is along that line
+but backwards, so the particle returns to $O$.
+\end{itemize}
 
 \subsection*{Mark types}
 \marklegend
 
 \smallskip
 \textbf{G}: graph mark (used by the official 2006 scheme): an independent mark for a feature of a sketch.
+
+\smallskip
+General principles (from the scheme): a correct method other than the one shown earns full credit, with marks for equivalent stages;
+the scheme lists alternative allocations for several questions, reproduced below. Where the question gives an answer (AG), the final
+A mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & A sequence $u_{n+1}=k-36/u_n$ & (a) $k=20$; (b) $k=0$; (c) $k=\pm6\sqrt2$; (ii) $\ell=36$.\\
+2 & Bounds for e and a turning point & $\frac83<\ee<\frac{67}{24}$; $y'$ changes sign $-\to+$ in $(\frac12,1)$ (minimum at $x\approx0.538$), then a maximum in $(1,\frac54)$.\\
+3 & Powers of $5+\sqrt{24}$ & $9602$; $(5+\sqrt{24})^4=9601.9999$ (4 d.p.); (ii) bound $(2N-\frac12)^{-k}$.\\
+4 & Integrals via $x\mapsto\pi-x$ & (i) $\frac14\pi\ln3$; (ii) $-\frac12\pi\ln3$; (iii) $\pi\ln\frac43$.\\
+5 & Areas with the floor function & (i) $\frac32(n-1)$; (ii) $\frac16(n-1)(3n+11)$.\\
+6 & Cauchy--Schwarz & equality iff $(x,y,z)=\lambda(a,b,c)$; (i) $x=7$; (ii) $p=24$, $q=6$, $r=1$.\\
+7 & Tangents to an ellipse & $Q=\bigl(\frac{(1-k)a}{1+k},b\bigr)$; $PQ$: $y=-\frac{(1-k^2)b}{2ka}x+\frac{b(1+k^2)}{2k}$; holds for $k=0$ and $k=1$.\\
+8 & Lines in a trapezium & $\vect d=\frac{\vect c}{1-\lambda}$, $\vect e=\frac13\vect a$, $\vect f=\vect c+\frac12\lambda\vect a$, $\vect g=\frac{2\lambda\vect a+2\vect c}{2+3\lambda}$, $\vect h=\frac25\vect a$; $OH:HA=2:3$.\\
+9 & Ladder on a table & (i) slipping needs $\lambda=6+\frac3k>6$; (ii) tilts about $H$ first, at $\frac{11}3a$ up the ladder (slip at $5a$).\\
+10 & Three particles & $0<k<\frac32$; time $\frac{60d}{13u}$.\\
+11 & Projectile against the wind & $OA=\frac{2u^2\sin\theta}{g^2}(g\cos\theta-f\sin\theta)$; $\alpha=\arctan\frac g{2f}$; $f=g$: straight up and back along the $45^\circ$ line.\\
+12 & Three bowlers & (i) $\frac3{10}$; (ii) mean $\approx3$; Poisson; $\Prob(W\ge5)\approx\frac15$.\\
+13 & Choosing an ice-cream & $\Prob_4=\frac{11}{24},\frac7{24},\frac16,\frac1{12}$; $\Prob_n(1)=\frac1n\sum_{r=1}^{n-1}\frac1r$.\\
+14 & Density $\lambda/(x\ln x)$ & (i) $\lambda=-\frac1{\ln2}$; (ii) $b=a^{\ee}$; (iii) $\ln\frac43\approx\frac{31}{108}$; (iv) 0.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
 
 %% =====================================================================
 \question{1}{A sequence defined by a M\"obius map}
