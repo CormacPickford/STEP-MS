@@ -29,7 +29,7 @@ not on the Cambridge website; a copy is in the STEP Support Programme's public G
 (\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file ``STEP 3 2009 Mark Scheme.pdf''). Every page was
 read as an image, because the equations do not all survive text extraction. The scheme gives working in outline; the working shown here
 was written for this project and checked against it. Notes marked ``project note'' are this project's additions, not Cambridge's.
-Every final answer and key intermediate result was also checked by computer (\texttt{2009/verify/verify\_2009\_S3.py}).
+Every final answer and key intermediate result was also checked by computer (\texttt{2009/verify/verify\_2009\_S3.py}, 54 checks, all pass).
 
 \textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
 \end{tcolorbox}
@@ -39,7 +39,13 @@ Every final answer and key intermediate result was also checked by computer (\te
 \subsection*{How the paper was read, and notes on the official scheme}
 The questions were read from the database's \LaTeX{} source (\texttt{09-S3.tex}), downloaded directly. Paper III has thirteen questions
 (eight pure, three mechanics, two probability and statistics); the six best answers count.
-%NOTES%
+Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q12, slip in the official scheme:} $\mathrm{P}(Y_i=r)$ is printed as $(\frac12)^{r-1}$; it is $(\frac12)^{r+1}$. Corrected here.
+\item \textbf{Q9:} the scheme's final range argument is incomplete; a complete one is given.
+\item Smaller points in the printed scheme (Q3, Q5, Q6, Q8) are recorded in the notes to those questions. No final answer in the scheme
+was found to be wrong.
+\end{itemize}
 
 \subsection*{Mark types}
 \marklegend
@@ -55,7 +61,19 @@ final A mark needs a complete, honest derivation.
 \begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
 \toprule
 \textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
-%SUMMARY%
+1 & Two chords of a circle & $q=\frac{(m-n)tu}{mt-nu}$; $st=\frac{c^2-r^2}{1+m^2}$, $s+t=\frac{2mc}{1+m^2}$; $p+q=0$.\\
+2 & A series solution & $a_1=a_3=0$; $y=\cos(x^2)$ and $y=\sin(x^2)$.\\
+3 & The function $t/(\ee^t-1)$ & $\f\to1$, $\f'\to-\frac12$; $\f'(t)<0$; asymptotes $y=0$ and $y=-t$.\\
+4 & Laplace transforms & $\ee^{-pt}\cos qt\mapsto\frac{s+p}{(s+p)^2+q^2}$.\\
+5 & Power sums & $S_{n+1}=S_n+\frac12S_{n-1}+\frac16S_{n-2}$.\\
+6 & Ptolemy's theorem & In a cyclic quadrilateral, $AC\cdot BD=AB\cdot CD+BC\cdot AD$.\\
+7 & Derivatives of $1/(1+x^2)$ & $\mathrm{P}_0=1$, $\mathrm{P}_1=-2x$, $\mathrm{P}_2=6x^2-2$; leading term $(-1)^n(n+1)!\,x^n$.\\
+8 & $x^m(\ln x)^n$ and $x^x$ & $I_n=\frac{(-1)^nn!}{(m+1)^{n+1}}$.\\
+9 & Two trajectories & $\theta+\theta'=\frac\pi2+\alpha=\pi+\phi+\phi'$.\\
+10 & Particle dropped on a spring & $\ddot x=g-gx/d$; $x=d-d\cos\omega t+\sqrt{2dh}\sin\omega t$, $\omega=\sqrt{g/d}$.\\
+11 & A comet gathering dust & $x=\frac{\sqrt{1+fbt^2+2bVt}-1}{b}$; constant speed iff $f=bV^2$; limit $\sqrt{f/b}$.\\
+12 & Coin-tossing chains & $\sum\E(X_i)=k$; $\mathrm{G}(t)=(2-t)^{-k}$, $\E(Y)=k$, $\Var(Y)=2k$, $\mathrm{P}(Y=r)=\binom{k+r-1}{r}2^{-(k+r)}$.\\
+13 & Random points on a circle & $\f(x)=\frac1{\pi\sqrt{1-x^2}}$; $\Var(X)=\frac12$; uncorrelated, not independent; $\mathrm{P}\approx0.95$.\\
 \bottomrule
 \end{longtable}}
 
@@ -377,5 +395,385 @@ and $\sin\beta-\sin\alpha=2\cos\frac12(\beta+\alpha)\sin\frac12(\beta-\alpha)$; 
 of two negative factors, so its result is right. Accept either form.
 \end{examnotes}
 \verified{the chord formula and the identity numerically for 1000 random ordered angles, and the identity symbolically (\texttt{verify\_2009\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Derivatives of $1/(1+x^2)$}
+\provenance{official}{\MS, Q7 (pp.~11--12). Working written out in full here.}
+\qsummary{$\f_0=\frac1{1+x^2}$ and $\f_{n+1}=\f_n'$. (i) Prove $(1+x^2)\f_{n+1}+2(n+1)x\f_n+n(n+1)\f_{n-1}=0$ for $n\ge1$. (ii) With
+$\mathrm{P}_n=(1+x^2)^{n+1}\f_n$, find $\mathrm{P}_0$, $\mathrm{P}_1$, $\mathrm{P}_2$; prove $\mathrm{P}_{n+1}-(1+x^2)\mathrm{P}_n'+2(n+1)x\mathrm{P}_n=0$
+and that $\mathrm{P}_n$ is a polynomial of degree $n$.}
+
+\begin{marktable}
+\mpart{(i) Induction}
+Assume $(1+x^2)\f_{k+1}+2(k+1)x\f_k+k(k+1)\f_{k-1}=0$ for some $k$.
+& \mk{B}{1} & \\
+Differentiate: $(1+x^2)\f_{k+2}+2x\f_{k+1}+2(k+1)x\f_{k+1}+2(k+1)\f_k+k(k+1)\f_k=0$,
+& \mk{M}{1} & \\
+i.e.\ $(1+x^2)\f_{k+2}+2(k+2)x\f_{k+1}+(k+1)(k+2)\f_k=0$, the result for $k+1$.
+& \mk{A}{1} & \\
+Base case $k=1$: $\f_1=\dfrac{-2x}{(1+x^2)^2}$
+& \mk{M}{1}\mk{B}{1} & M1 differentiation; B1 first derivative. \\
+and $\f_2=\dfrac{6x^2-2}{(1+x^2)^3}$.
+& \mk{B}{1} & B1 second derivative. \\
+$(1+x^2)\f_2+4x\f_1+2\f_0=\dfrac{(6x^2-2)-8x^2+2(1+x^2)}{(1+x^2)^2}=0$.
+& \mk{A}{1} & \\
+True for $k=1$, and true for $k+1$ whenever true for $k$: so true for all $n\ge1$ by induction.
+& \mk{E}{1} & \\
+\mpart{(ii) The first three}
+$\mathrm{P}_0=(1+x^2)\cdot\dfrac1{1+x^2}=1$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\mathrm{P}_1=(1+x^2)^2\cdot\dfrac{-2x}{(1+x^2)^2}=-2x$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\mathrm{P}_2=(1+x^2)^3\cdot\dfrac{6x^2-2}{(1+x^2)^3}=6x^2-2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The recurrence}
+$\mathrm{P}_n'=(1+x^2)^{n+1}\f_{n+1}+2(n+1)x(1+x^2)^n\f_n$, so
+$\mathrm{P}_{n+1}-(1+x^2)\mathrm{P}_n'+2(n+1)x\mathrm{P}_n$
+& \mk{M}{1} & \\
+$=(1+x^2)^{n+2}\f_{n+1}-(1+x^2)^{n+2}\f_{n+1}-2(n+1)x(1+x^2)^{n+1}\f_n+2(n+1)x(1+x^2)^{n+1}\f_n=0$.
+& \mk{A}{1} & AG. \\
+\mpart{Degree $n$}
+If $\mathrm{P}_k$ is a polynomial of degree $k$, then $(1+x^2)\mathrm{P}_k'$ and $2(k+1)x\mathrm{P}_k$ have degree at most $k+1$, so $\mathrm{P}_{k+1}$ is a
+polynomial of degree \emph{not greater than} $k+1$.
+& \mk{E}{1} & \\
+Assume further that the leading term of $\mathrm{P}_k$ is $(-1)^k(k+1)!\,x^k$.
+& \mk{M}{1} & \\
+Leading term of $\mathrm{P}_{k+1}$: $(-1)^k(k+1)!\,\bigl(k\,x^{k-1}\cdot x^2-2(k+1)x\cdot x^k\bigr)=(-1)^{k+1}(k+2)!\,x^{k+1}$.
+& \mk{A}{1} & So the degree is exactly $k+1$. \\
+True for $\mathrm{P}_0=1$, hence for all $n$ by induction.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the degree being exactly $n$ needs a non-zero leading coefficient; ``degree at most $n$'' earns only the first of the last
+four marks. Any correct proof that the leading coefficient is non-zero should earn the other three.
+\item Project note: (i) also follows from Leibniz's rule applied to $(1+x^2)\f_0=1$, differentiated $n+1$ times; that is a complete alternative.
+\end{examnotes}
+\verified{$\f_1$, $\f_2$; identity (i) for $1\le n\le8$; $\mathrm{P}_n$ a polynomial with leading term $(-1)^n(n+1)!\,x^n$ and the recurrence for
+$n\le8$ (\texttt{verify\_2009\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Integrals of $x^m(\ln x)^n$ and of $x^x$}
+\provenance{official}{\MS, Q8 (pp.~13--14). Working written out in full here.}
+\qsummary{$m$ a positive integer, $n\ge0$. (i) From $\ee^{-mt}t^n\to0$, show $x^m(\ln x)^n\to0$ as $x\to0$, and $x^x\to1$. (ii) With
+$I_n=\int_0^1x^m(\ln x)^n\,\dd x$, show $I_{n+1}=-\frac{n+1}{m+1}I_n$ and evaluate $I_n$. (iii) Show $\int_0^1x^x\,\dd x=1-(\frac12)^2+(\frac13)^3-(\frac14)^4+\cdots$.}
+
+\begin{marktable}
+\mpart{(i) The limit}
+Let $x=\ee^{-t}$, so $x\to0^+$ as $t\to\infty$.
+& \mk{M}{1} & \\
+$x^m(\ln x)^n=(\ee^{-t})^m(-t)^n$
+& \mk{M}{1} & \\
+$=(-1)^n\ee^{-mt}t^n$
+& \mk{M}{1} & \\
+$\to0$.
+& \mk{A}{1} & \\
+\mpart{$x^x\to1$}
+Take $m=n=1$:
+& \mk{M}{1} & \\
+$x\ln x\to0$,
+& \mk{M}{1} & \\
+so $x^x=\ee^{x\ln x}\to\ee^{\,\lim x\ln x}$
+& \mk{M}{1} & Using continuity of $\exp$. \\
+$=\ee^0=1$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii) Reduction}
+$I_{n+1}=\Bigl[\dfrac{x^{m+1}(\ln x)^{n+1}}{m+1}\Bigr]_0^1-\displaystyle\int_0^1\frac{x^{m+1}}{m+1}\cdot\frac{(n+1)(\ln x)^n}{x}\,\dd x$
+& \mk{M}{1}\mk{A}{1} & \\
+The bracket is $0-0$ (using the first result at $0$),
+& \mk{M}{1} & \\
+so $I_{n+1}=-\dfrac{n+1}{m+1}I_n$.
+& \mk{A}{1} & AG. \\
+\mpart{Evaluation}
+$I_n=\dfrac{-n}{m+1}\cdot\dfrac{-(n-1)}{m+1}\cdots\dfrac{-1}{m+1}\,I_0$
+& \mk{M}{1} & \\
+$=\dfrac{(-1)^nn!}{(m+1)^n}\displaystyle\int_0^1x^m\,\dd x$
+& \mk{A}{1} & \\
+$=\dfrac{(-1)^nn!}{(m+1)^{n+1}}$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+$\displaystyle\int_0^1x^x\,\dd x=\int_0^1\ee^{x\ln x}\,\dd x$
+& \mk{M}{1} & \\
+$\displaystyle=\int_0^1\Bigl(1+x\ln x+\frac{x^2(\ln x)^2}{2!}+\cdots\Bigr)\dd x$
+& \mk{M}{1}\mk{A}{1} & \\
+$=1+\displaystyle\sum_{r\ge1}\frac1{r!}\int_0^1x^r(\ln x)^r\,\dd x$, the $r$th integral being $I_r$ with $m=r$,
+& \mk{A}{1} & \\
+$=1+\displaystyle\sum_{r\ge1}\frac{(-1)^r}{(r+1)^{r+1}}=1-\bigl(\tfrac12\bigr)^2+\bigl(\tfrac13\bigr)^3-\bigl(\tfrac14\bigr)^4+\cdots$
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the limits are one-sided, $x\to0^+$. In one line the scheme writes $\lim_{x\to0}$ of $\ee^{-mt}t^n$ where $t\to\infty$ is meant.
+\item Project note: integrating term by term is justified because $|x\ln x|\le\ee^{-1}$ on $(0,1]$, so the series converges uniformly. The
+scheme does not ask for this.
+\end{examnotes}
+\verified{$x^m(\ln x)^n$ near $0$; $I_n$ against numerical integration for $m\le5$, $n\le6$; $\int_0^1x^x\,\dd x=0.7834305\ldots$ against the series
+(\texttt{verify\_2009\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Two trajectories through the same point}
+\provenance{official}{\MS, Q9 (pp.~15--16). Working written out in full here.}
+\qsummary{A projectile from $P$ passes through $Q$, with direction $\theta$ at $P$ and $\phi$ at $Q$; $Q$ has elevation $\alpha$ from $P$. (i) Show
+$\tan\theta+\tan\phi=2\tan\alpha$. (ii) A second trajectory with the same speed has angles $\theta'$, $\phi'$: show $\tan(\theta+\theta')=-\cot\alpha$
+and $\theta+\theta'=\pi+\phi+\phi'$.}
+
+\begin{marktable}
+\mpart{(i) Speed $V$, time of flight $T$ to $Q$}
+$x=Vt\cos\theta$, \ $y=Vt\sin\theta-\tfrac12gt^2$,
+& \mk{B}{1} & B1 for either pair. \\
+$\dot x=V\cos\theta$, \ $\dot y=V\sin\theta-gt$.
+& \mk{B}{1} & B1 for the other pair. \\
+$\tan\alpha=\dfrac{VT\sin\theta-\frac12gT^2}{VT\cos\theta}=\tan\theta-\dfrac{gT}{2V\cos\theta}$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\tan\phi=\dfrac{V\sin\theta-gT}{V\cos\theta}=\tan\theta-\dfrac{gT}{V\cos\theta}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\tan\theta+\tan\phi=2\tan\theta-\dfrac{gT}{V\cos\theta}=2\tan\alpha$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(ii) The quadratic}
+$t=\dfrac{x}{V\cos\theta}$, so $y=x\tan\theta-\dfrac{gx^2}{2V^2\cos^2\theta}$
+& \mk{M}{1} & \\
+$=x\tan\theta-\dfrac{gx^2}{2V^2}(1+\tan^2\theta)$,
+& \mk{M}{1} & \\
+i.e.\ $\dfrac{gx^2}{2V^2}\tan^2\theta-x\tan\theta+\Bigl(\dfrac{gx^2}{2V^2}+y\Bigr)=0$, with roots $\tan\theta$, $\tan\theta'$.
+& \mk{A}{1} & $(x,y)$ is now the point $Q$. \\
+$\tan\theta+\tan\theta'=\dfrac{2V^2}{gx}$,
+& \mk{B}{1} & \\
+$\tan\theta\tan\theta'=1+\dfrac{2V^2y}{gx^2}=1+\dfrac{2V^2}{gx}\tan\alpha$.
+& \mk{B}{1} & \\
+$\tan(\theta+\theta')=\dfrac{\tan\theta+\tan\theta'}{1-\tan\theta\tan\theta'}=\dfrac{2V^2/(gx)}{-(2V^2/(gx))\tan\alpha}=-\cot\alpha$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The sum of the angles}
+$-\cot\alpha=\tan\bigl(\frac\pi2+\alpha\bigr)$ and $\alpha<\theta,\theta'<\frac\pi2$, so $\theta+\theta'=\frac\pi2+\alpha$.
+& \mk{M}{1}\mk{A}{1} & The scheme uses $0<\theta,\theta',\alpha<\frac\pi2$. \\
+Reverse the motion (from $Q$ to $P$): the launch angles are $-\phi$, $-\phi'$ and the elevation is $-\alpha$, so
+$(-\phi)+(-\phi')=\frac\pi2+(-\alpha)+n\pi$, i.e.\ $\phi+\phi'=\alpha-\frac\pi2-n\pi$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\tan\phi=2\tan\alpha-\tan\theta<\tan\alpha$, so $-\pi<\phi+\phi'<2\alpha$, forcing $\phi+\phi'=\alpha-\frac\pi2$. Hence $\theta+\theta'=\pi+\phi+\phi'$.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: for the reversed motion both trajectories must leave $Q$ with the same speed; they do, by conservation of energy.
+\item Project note: the scheme justifies the last step by $-\frac\pi2<\phi,\phi'<\frac\pi2$, $\phi<\theta$ and $\phi'<\theta'$. Those inequalities alone do not fix
+the multiple of $\pi$; $\phi,\phi'<\alpha$ (shown above) does.
+\end{examnotes}
+\verified{for 500 random speeds and targets with two trajectories: (i), $\tan(\theta+\theta')=-\cot\alpha$, $\theta+\theta'=\frac\pi2+\alpha$ and
+$\theta+\theta'=\pi+\phi+\phi'$ (\texttt{verify\_2009\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{A particle dropped onto a spring}
+\provenance{official}{\MS, Q10 (p.~17). Working written out in full here.}
+\qsummary{A particle resting on a light vertical spring compresses it by $d$. Dropped from height $h$ above the top, the compression is $x$ at time
+$t$ after impact. Find the differential equation for $0\le t\le T$ (first loss of contact), solve it in the form
+$x=A+B\cos\omega t+C\sin\omega t$, and show $T=\sqrt{d/g}\,\bigl(2\pi-2\arctan\sqrt{2h/d}\bigr)$.}
+
+\begin{marktable}
+\mpart{The equation; mass $m$, natural length $l$, modulus $\lambda$}
+At rest: $mg=\dfrac{\lambda d}{l}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Speed on hitting the spring: $mgh=\frac12mv^2$, so $v=\sqrt{2gh}$.
+& \mk{M}{1}\mk{A}{1} & \\
+N2L: $m\ddot x=mg-\dfrac{\lambda x}{l}=mg-\dfrac{mgx}{d}$,
+& \mk{M}{1} & \\
+so $\ddot x=g-\dfrac{gx}{d}$,
+& \mk{A}{1} & \\
+with $x=0$, $\dot x=\sqrt{2gh}$ at $t=0$.
+& \mk{B}{1} & Initial conditions. \\
+\mpart{Solution}
+$\ddot x+\dfrac gdx=g$ has complementary function $B\cos\omega t+C\sin\omega t$
+& \mk{M}{1} & \\
+with $\omega=\sqrt{g/d}$;
+& \mk{A}{1} & \\
+particular integral $x=A$, where $\dfrac{gA}d=g$,
+& \mk{M}{1} & \\
+so $A=d$.
+& \mk{A}{1} & \\
+$x(0)=0$: $B=-d$.
+& \mk{B}{1} & \\
+$\dot x(0)=C\omega=\sqrt{2gh}$: $C=\sqrt{2dh}$. So $x=d-d\cos\sqrt{\tfrac gd}\,t+\sqrt{2dh}\,\sin\sqrt{\tfrac gd}\,t$.
+& \mk{B}{1} & \\
+\mpart{Time of contact}
+Write $d\cos\omega t-\sqrt{2dh}\sin\omega t=R\cos(\omega t+\alpha)$,
+& \mk{M}{1} & \\
+with $R^2=d^2+2dh$
+& \mk{A}{1} & \\
+and $\tan\alpha=\dfrac{\sqrt{2dh}}{d}=\sqrt{\dfrac{2h}d}$.
+& \mk{A}{1} & \\
+So $x=d-R\cos(\omega t+\alpha)$, and contact is lost when $x$ next returns to $0$,
+& \mk{M}{1} & \\
+i.e.\ $R\cos(\omega T+\alpha)=d=R\cos\alpha$ with $2\pi-(\omega T+\alpha)=\alpha$.
+& \mk{M}{1} & \\
+$\omega T=2\pi-2\alpha=2\pi-2\arctan\sqrt{2h/d}$,
+& \mk{M}{1} & \\
+so $T=\sqrt{\dfrac dg}\Bigl(2\pi-2\arctan\sqrt{\dfrac{2h}d}\Bigr)$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: $P$ loses contact when the spring returns to its natural length ($x=0$), where the spring force vanishes and $\ddot x=g$.
+Using $mg=kd$ (stiffness $k$) in place of $\lambda$ and $l$ is equally good.
+\end{examnotes}
+\verified{the solution satisfies the equation and both initial conditions; $x(T)=0$ and $x>0$ on $(0,T)$ for 200 random $d$, $h$; numerical
+integration of the equation reproduces $T$ (\texttt{verify\_2009\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A comet gathering dust}
+\provenance{official}{\MS, Q11 (p.~18). Working written out in full here.}
+\qsummary{A comet enters dust with mass $M$ and speed $V$; after time $t$ it has gone $x$, has mass $M(1+bx)$ and speed $v$, and a force $Mf$ acts
+forwards. (i) $f=0$: relate $V$, $x$, $v$, $b$ and find $x(t)$. (ii) $f\ne0$: show $v=\frac{ft+V}{1+bx}$, find $x(t)$, show constant speed is possible,
+and otherwise that the speed tends to a constant.}
+
+\begin{marktable}
+\mpart{(i)}
+Conservation of momentum: $MV=M(1+bx)v$, so $V=(1+bx)v$.
+& \mk{M}{1}\mk{A}{1} & \\
+$V=(1+bx)\dfrac{\dd x}{\dd t}$, so $\displaystyle\int V\,\dd t=\int(1+bx)\,\dd x$
+& \mk{M}{1} & \\
+$Vt+c=x+\tfrac12bx^2$, with $c=0$ since $x=0$ at $t=0$.
+& \mk{A}{1} & \\
+$\tfrac12bx^2+x-Vt=0$, so $x=\dfrac{-1\pm\sqrt{1+2bVt}}{b}$;
+& \mk{M}{1} & \\
+$x\ge0$, so $x=\dfrac{-1+\sqrt{1+2bVt}}{b}$.
+& \mk{M}{1}\mk{A}{1} & Choosing the root. \\
+\mpart{(ii) The speed}
+$Mf=\dfrac{\dd}{\dd t}\bigl(M(1+bx)v\bigr)$,
+& \mk{B}{1} & \\
+so $ft+c=(1+bx)v$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $t=0$, $x=0$, $v=V$, so $c=V$:
+& \mk{M}{1} & \\
+$v=\dfrac{ft+V}{1+bx}$.
+& \mk{A}{1} & AG. \\
+\mpart{The distance}
+$\displaystyle\int(ft+V)\,\dd t=\int(1+bx)\,\dd x$
+& \mk{M}{1} & \\
+$\tfrac12ft^2+Vt+c'=x+\tfrac12bx^2$, with $c'=0$.
+& \mk{M}{1} & \\
+So $x=\dfrac{-1+\sqrt{1+fbt^2+2bVt}}{b}$ (positive root).
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Constant speed, and the limit}
+$x$ is linear in $t$ (so $\dot x$ is constant) when $1+fbt^2+2bVt$ is a perfect square,
+& \mk{M}{1} & \\
+i.e.\ $4b^2V^2-4fb=0$: $bV^2=f$. (Then $x=Vt$ and $v=V$.)
+& \mk{A}{1} & \\
+Otherwise $v=\dfrac{ft+V}{\sqrt{1+fbt^2+2bVt}}=\dfrac{f+V/t}{\sqrt{fb+2bV/t+1/t^2}}$,
+& \mk{M}{1} & \\
+$\to\dfrac{f}{\sqrt{fb}}=\sqrt{\dfrac fb}$ as $t\to\infty$, a constant.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the force is $Mf$ (with the \emph{initial} mass), so it is constant; the question calls it gravitational. The limit uses $f>0$.
+\end{examnotes}
+\verified{both expressions for $x$ against numerical integration of the equations of motion; $v=(ft+V)/(1+bx)$; constant speed when $f=bV^2$; the
+limit $\sqrt{f/b}$ (\texttt{verify\_2009\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Coin-tossing chains and a generating function}
+\provenance{official}{\MS, Q12 (p.~19): allocation and alternative; one slip in its working is corrected (see notes).}
+\qsummary{(i) $X_1$ is the number of heads in $k$ tosses of a fair coin, $X_2$ the number in $X_1$ tosses, and so on. Write down $\E(X_1)$, show
+$\E(X_2)=\frac14k$ and find $\sum_{i\ge1}\E(X_i)$. (ii) $Y_i$ is the number of heads before the first tail with coin $i$, $Y=\sum_1^kY_i$. Find the pgf of
+$Y$ and hence $\E(Y)$, $\Var(Y)$ and $\mathrm{P}(Y=r)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\E(X_1)=\tfrac12k$.
+& \mk{B}{1} & \\
+$\E(X_2\mid X_1=x_1)=\tfrac12x_1$,
+& \mk{B}{1} & \\
+so $\E(X_2)=\sum\tfrac12x_1\,\mathrm{P}(X_1=x_1)=\tfrac12\E(X_1)=\tfrac14k$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\sum_{i=1}^\infty\E(X_i)=\sum_{i=1}^\infty\Bigl(\frac12\Bigr)^ik=k$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii) The generating function}
+$\mathrm{G}_Y(t)=\E\bigl(t^{\sum Y_i}\bigr)$
+& \mk{M}{1} & \\
+$=\prod_{i=1}^k\E(t^{Y_i})$ (independence).
+& \mk{M}{1} & \\
+$\mathrm{P}(Y_i=r)=\bigl(\tfrac12\bigr)^{r+1}$, $r=0,1,2,\dots$
+& \mk{B}{1} & \\
+$\E(t^{Y_i})=\tfrac12+\tfrac14t+\cdots=\dfrac{\frac12}{1-\frac12t}=\dfrac1{2-t}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\mathrm{G}_Y(t)=\Bigl(\dfrac1{2-t}\Bigr)^k$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Mean, variance, distribution}
+$\mathrm{G}'(t)=\dfrac{k}{(2-t)^{k+1}}$, $\mathrm{G}''(t)=\dfrac{k(k+1)}{(2-t)^{k+2}}$, $\mathrm{G}^{(r)}(t)=\dfrac{k(k+1)\cdots(k+r-1)}{(2-t)^{k+r}}$.
+& \mk{B}{1} & \\
+$\E(Y)=\mathrm{G}'(1)=k$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Var(Y)=\mathrm{G}''(1)+\mathrm{G}'(1)-\mathrm{G}'(1)^2=k(k+1)+k-k^2=2k$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\mathrm{P}(Y=r)=\dfrac{\mathrm{G}^{(r)}(0)}{r!}=\dbinom{k+r-1}{r}\Bigl(\dfrac12\Bigr)^{k+r}$, $r=0,1,2,\dots$
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for $\mathrm{P}(Y=r)$} (official, same marks): expand $\mathrm{G}_Y(t)=\bigl(\frac12\bigr)^k\bigl(1-\frac t2\bigr)^{-k}$ binomially and read off
+the coefficient of $t^r$.
+\item \textbf{Slip in the official scheme} (project note): it writes $\mathrm{P}(Y_i=r)=\bigl(\frac12\bigr)^{r-1}$; its own values $\frac12$, $\frac14$ and final
+results need $\bigl(\frac12\bigr)^{r+1}$. Corrected above.
+\end{examnotes}
+\verified{$\E(X_i)=k/2^i$ by exact computation of the distributions for $k=1,\dots,8$; the pgf, mean, variance and $\mathrm{P}(Y=r)$ against exact
+convolution of the geometric distributions for $k\le6$ (\texttt{verify\_2009\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Random points on a circle}
+\provenance{official}{\MS, Q13 (pp.~20--21). Working written out in full here.}
+\qsummary{$P=(X,Y)=(\cos\theta,\sin\theta)$ with $\theta$ uniform on $[0,2\pi)$. (i) Find the pdf of $X$ and $\Var(X)$; show $X$, $Y$ are uncorrelated and
+discuss independence. (ii) For $n$ independent such points, show the means $\overline X$, $\overline Y$ are uncorrelated and that for large $n$,
+$\mathrm{P}(|\overline X|\le\sqrt{2/n})\approx0.95$.}
+
+\begin{marktable}
+\mpart{(i) The density}
+$\mathrm{F}(x)=\mathrm{P}(\cos\theta<x)=\mathrm{P}(\arccos x<\theta<2\pi-\arccos x)$
+& \mk{M}{1} & \\
+$=\dfrac{2\pi-2\arccos x}{2\pi}$,
+& \mk{A}{1} & \\
+so $\f(x)=\mathrm{F}'(x)=\dfrac1{\pi\sqrt{1-x^2}}$
+& \mk{M}{1}\mk{A}{1} & \\
+for $-1<x<1$ (zero otherwise).
+& \mk{B}{1} & Domain. \\
+\mpart{Variance}
+$\E(X)=0$ (symmetry).
+& \mk{B}{1} & \\
+$\E(X^2)=\displaystyle\int_{-1}^1\frac{x^2}{\pi\sqrt{1-x^2}}\,\dd x$; put $x=\sin u$:
+& \mk{M}{1} & \\
+$=\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\sin^2u}{\pi}\,\dd u=\int_{-\pi/2}^{\pi/2}\frac{1-\cos2u}{2\pi}\,\dd u$
+& \mk{M}{1} & Full integration method including the double angle. \\
+$=\tfrac12$,
+& \mk{A}{1} & \\
+so $\Var(X)=\tfrac12-0^2=\tfrac12$.
+& \mk{A}{1} & \\
+\mpart{Correlation and independence}
+Given $X=x$, $Y=\pm\sqrt{1-x^2}$ with equal probability, so $\E(XY)=0$; with $\E(Y)=0$,
+& \mk{M}{1} & \\
+$\mathrm{Cov}(X,Y)=0$: uncorrelated.
+& \mk{A}{1} & \\
+Not independent: given $X=x$, $Y$ can only be $\pm\sqrt{1-x^2}$, whereas without that knowledge $Y$ takes all values in $[-1,1]$.
+& \mk{E}{1} & \\
+\mpart{(ii) The means}
+$\E(\overline X)=\dfrac1n\sum\E(X_i)=0$, and $\E(\overline Y)=0$.
+& \mk{B}{1} & \\
+$\E(\overline X\,\overline Y)=\dfrac1{n^2}\E\Bigl(\sum_iX_i\sum_jY_j\Bigr)$: terms with $i\ne j$ vanish by independence, and $\E(X_iY_i)=0$ by (i),
+& \mk{M}{1} & \\
+so $\E(\overline X\,\overline Y)=0$,
+& \mk{A}{1} & \\
+and $\mathrm{Cov}(\overline X,\overline Y)=0$: uncorrelated.
+& \mk{A}{1} & \\
+\mpart{The probability}
+By the Central Limit Theorem, for large $n$, $\overline X\approx\mathrm{N}\bigl(0,\frac1{2n}\bigr)$.
+& \mk{E}{1} & \\
+$\mathrm{P}\bigl(|\overline X|\le\sqrt{2/n}\bigr)\approx\mathrm{P}\Bigl(|Z|\le\sqrt{2/n}\,\big/\sqrt{1/(2n)}\Bigr)$
+& \mk{M}{1} & \\
+$=\mathrm{P}(|Z|\le2)\approx0.95$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for $\E(X^2)$} (official): by parts, writing $x^2/\sqrt{1-x^2}=x\cdot x/\sqrt{1-x^2}$, then substituting $x=\sin u$ (same marks).
+\item Project note: $\E(X^2)=\E(\cos^2\theta)=\frac12$ directly from $\theta$ is a one-line valid method.
+\end{examnotes}
+\verified{the cdf and density by simulation and integration; $\Var(X)=\frac12$ and $\E(XY)=0$; $\mathrm{Var}(\overline X)=\frac1{2n}$, the covariance and
+the probability ($\approx0.954$) by simulation (\texttt{verify\_2009\_S3.py}, Q13).}
 
 \end{document}
