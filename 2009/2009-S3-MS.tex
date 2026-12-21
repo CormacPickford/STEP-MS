@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2009}{III}{https://step.maths.org/sites/default/files/stepdbquestions/09/09-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/09/09-S3.tex}
+\newcommand{\MS}{Cambridge Assessment, \emph{STEP Mathematics III 2009: Markscheme}}
+\newcommand{\SOL}{Cambridge Assessment, \emph{STEP 2009 Solutions}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP 2009 Examiners' Report}}
+
+\providecommand{\F}{\mathrm{F}}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2009}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/09/09-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (21 pages). It is
+not on the Cambridge website; a copy is in the STEP Support Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file ``STEP 3 2009 Mark Scheme.pdf''). Every page was
+read as an image, because the equations do not all survive text extraction. The scheme gives working in outline; the working shown here
+was written for this project and checked against it. Notes marked ``project note'' are this project's additions, not Cambridge's.
+Every final answer and key intermediate result was also checked by computer (\texttt{2009/verify/verify\_2009\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{95}{67}{55}{38}{14.2&45.8&62.9&89.2}{Source: official \ER, ``Explanation of Results''. Full reference and URL: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and notes on the official scheme}
+The questions were read from the database's \LaTeX{} source (\texttt{09-S3.tex}), downloaded directly. Paper III has thirteen questions
+(eight pure, three mechanics, two probability and statistics); the six best answers count.
+%NOTES%
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+The scheme also uses \textbf{SC} (special case): a fixed number of marks for a stated limited response. A correct method other than the
+one shown earns full credit, with marks for equivalent stages. Where the question gives an answer (``(*)'' in the scheme, AG here), the
+final A mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+%SUMMARY%
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Two chords of a circle cutting the $x$-axis}
+\provenance{official}{\MS, Q1 (pp.~1--2). Working written out in full here.}
+\qsummary{$S(s,ms)$, $T(t,mt)$, $U(u,nu)$, $V(v,nv)$. $SV$ and $UT$ meet $y=0$ at $(p,0)$ and $(q,0)$. Show $p=\frac{(m-n)sv}{ms-nv}$ and write down
+$q$. With $S$, $T$ on $x^2+(y-c)^2=r^2$, find a quadratic satisfied by $s$ and $t$, and hence $st$ and $s+t$. With all four points on the circle,
+show $p+q=0$.}
+
+\begin{marktable}
+\mpart{$p$ and $q$}
+Gradient of $SV=\dfrac{ms-nv}{s-v}$,
+& \mk{B}{1} & Or $\frac{nv-ms}{v-s}$. \\
+so $SV$ is $y-ms=\dfrac{ms-nv}{s-v}(x-s)$.
+& \mk{M}{1}\mk{A}{1} & Full, legitimate attempt at the line. With $y=mx+c$ form, they must get as far as evaluating the constant. \\
+At $y=0$: $p=s-\dfrac{ms(s-v)}{ms-nv}=\dfrac{s}{ms-nv}\bigl(ms-nv-m(s-v)\bigr)$
+& \mk{M}{1} & Substituting and attempting to make $p$ the subject. \\
+$=\dfrac{(m-n)sv}{ms-nv}$.
+& \mk{A}{1} & AG. \\
+Similarly (swapping $s\to t$, $v\to u$): $q=\dfrac{(m-n)tu}{mt-nu}$.
+& \mk{B}{2} & \\
+\mpart{$S$ and $T$ on the circle}
+$s$ and $t$ are the roots of $\lambda^2+(m\lambda-c)^2=r^2$, i.e.\ $(1+m^2)\lambda^2-2mc\lambda+(c^2-r^2)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $st=\dfrac{c^2-r^2}{1+m^2}$ and $s+t=\dfrac{2mc}{1+m^2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Product and sum of roots. \\
+\mpart{All four on the circle}
+Similarly $uv=\dfrac{c^2-r^2}{1+n^2}$ and $u+v=\dfrac{2nc}{1+n^2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & By interchange of letters. \\
+$p+q=\dfrac{(m-n)sv}{ms-nv}+\dfrac{(m-n)tu}{mt-nu}$
+& \mk{M}{1} & Substitution. \\
+$=\dfrac{(m-n)}{(ms-nv)(mt-nu)}\bigl(sv(mt-nu)+tu(ms-nv)\bigr)$
+& \mk{M}{1} & Common denominator and factor. \\
+$=\dfrac{(m-n)}{(ms-nv)(mt-nu)}\bigl(stm(u+v)-nuv(s+t)\bigr)$
+& \mk{M}{1} & Regrouping to allow the next line. \\
+$=\dfrac{(m-n)}{(ms-nv)(mt-nu)}\Bigl(\dfrac{m(c^2-r^2)}{1+m^2}\cdot\dfrac{2nc}{1+n^2}-\dfrac{n(c^2-r^2)}{1+n^2}\cdot\dfrac{2mc}{1+m^2}\Bigr)$
+& \mk{M}{1} & Substitution. \\
+$=\dfrac{(m-n)}{(ms-nv)(mt-nu)}\cdot\dfrac{2mnc(c^2-r^2)}{(1+m^2)(1+n^2)}(1-1)=0$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for $p$} (official): by gradients or similar triangles, $\dfrac{-ms}{p-s}=\dfrac{ms-nv}{s-v}$ may be written straight
+down, earning M1 A1 (left side) A1 (right side).
+\item Project note: this is the ``butterfly theorem'' for two chords $ST$, $UV$ through the origin.
+\end{examnotes}
+\verified{the formulas for $p$ and $q$ from the line equations; the quadratic, sum and product of roots; $p+q=0$ symbolically and for random
+circles and gradients (\texttt{verify\_2009\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{A series solution of a differential equation}
+\provenance{official}{\MS, Q2 (p.~3). Working written out in full here.}
+\qsummary{For $y=\sum a_nx^n$: (i) show the form of $y'$, give $y''$, and write out all three series as far as the term in $a_3$. (ii) Given
+$xy''-y'+4x^3y=0$, show $a_1=0$ and $a_n=-\frac4{n(n-2)}a_{n-4}$ ($n\ge4$); show $a_0=1$, $a_2=0$ gives $y=\cos(x^2)$, and find the solution for
+$a_0=0$, $a_2=1$.}
+
+\begin{marktable}
+\mpart{(i)}
+Differentiating term by term: $y'=\displaystyle\sum_{n=0}^\infty na_nx^{n-1}=\sum_{n=1}^\infty na_nx^{n-1}$
+& \mk{B}{1} & \\
+and $y''=\displaystyle\sum_{n=2}^\infty n(n-1)a_nx^{n-2}$.
+& \mk{B}{1} & Either form (from $n=1$ or $n=2$). \\
+$y=a_0+a_1x+a_2x^2+a_3x^3+\cdots$
+& \mk{B}{1} & \\
+$y'=a_1+2a_2x+3a_3x^2+\cdots$
+& \mk{B}{1} & \\
+$y''=2a_2+6a_3x+\cdots$
+& \mk{B}{1} & \\
+\mpart{(ii) $a_1$}
+$x(2a_2+6a_3x+\cdots)-(a_1+2a_2x+3a_3x^2+\cdots)+4x^3(a_0+a_1x+\cdots)=0$
+& \mk{M}{1}\mk{A}{1} & Substituting the series. \\
+i.e.\ $-a_1+3a_3x^2+(8a_4+4a_0)x^3+\cdots=0$.
+& \mk{M}{1}\mk{A}{1} & Simplification. \\
+Constant terms: $a_1=0$ (and the $x^2$ terms give $a_3=0$).
+& \mk{B}{1} & AG. \\
+\mpart{The recurrence, and $\cos(x^2)$}
+Coefficient of $x^{n-1}$ ($n\ge4$): $n(n-1)a_n-na_n+4a_{n-4}=0$,
+& \mk{M}{1} & \\
+so $n(n-2)a_n+4a_{n-4}=0$, i.e.\ $a_n=-\dfrac4{n(n-2)}a_{n-4}$.
+& \mk{M}{1}\mk{A}{1} & Rearrangement; AG. \\
+With $a_0=1$, $a_2=0$, $a_1=0$ and $a_3=0$: only $a_0,a_4,a_8,\dots$ are non-zero.
+& \mk{B}{1} & B1 for $a_3=0$. \\
+$a_4=-\dfrac4{4\cdot2}=-\dfrac1{2!}$, $a_8=-\dfrac4{8\cdot6}\cdot\Bigl(-\dfrac1{2!}\Bigr)=\dfrac1{4!}$, \dots, so
+$y=1-\dfrac{x^4}{2!}+\dfrac{x^8}{4!}-\dfrac{x^{12}}{6!}+\cdots$
+& \mk{M}{1} & Substitution. \\
+$=1-\dfrac{(x^2)^2}{2!}+\dfrac{(x^2)^4}{4!}-\dfrac{(x^2)^6}{6!}+\cdots$
+& \mk{M}{1} & Making the next step clear. \\
+$=\cos(x^2)$.
+& \mk{A}{1} & AG. \\
+\mpart{$a_0=0$, $a_2=1$}
+$a_6=-\dfrac4{6\cdot4}=-\dfrac1{3!}$, $a_{10}=-\dfrac4{10\cdot8}\cdot\Bigl(-\dfrac1{3!}\Bigr)=\dfrac1{5!}$, others zero, so
+$y=x^2-\dfrac{x^6}{3!}+\dfrac{x^{10}}{5!}-\dfrac{x^{14}}{7!}+\cdots$
+& \mk{M}{1} & Substitution. \\
+$=(x^2)-\dfrac{(x^2)^3}{3!}+\dfrac{(x^2)^5}{5!}-\dfrac{(x^2)^7}{7!}+\cdots$
+& \mk{M}{1} & Making the next step clear. \\
+$=\sin(x^2)$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: a general proof by induction of $a_{4k}=(-1)^k/(2k)!$ is not asked for by the scheme; the pattern shown is enough.
+Quoting $\cos(x^2)$ and verifying it in the differential equation does not show that it is \emph{the} series with $a_0=1$, $a_2=0$ unless the
+recurrence is also used.
+\end{examnotes}
+\verified{the coefficients of $x^0$ to $x^3$ after substitution; the recurrence against the series of $\cos(x^2)$ and $\sin(x^2)$ up to $x^{40}$;
+both functions in the differential equation (\texttt{verify\_2009\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{The function $t/(\ee^t-1)$}
+\provenance{official}{\MS, Q3 (pp.~4--6). Working written out in full here; the sketches are redrawn.}
+\qsummary{For $\f(t)=\frac t{\ee^t-1}$ ($t\ne0$): (i) show $\f(t)\to1$ as $t\to0$, find $\f'(t)$ and its limit; (ii) show $\f(t)+\frac12t$ is
+even; (iii) show with a sketch that $\ee^t(1-t)\le1$ and deduce $\f'(t)\ne0$. Sketch $y=\f(t)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\f(t)=\dfrac t{\bigl(1+t+\frac{t^2}{2!}+\cdots\bigr)-1}=\dfrac1{1+\frac t{2!}+\cdots}$,
+& \mk{M}{1} & Substituting the power series and rearranging. \\
+so $\f(t)\to1$ as $t\to0$.
+& \mk{A}{1} & AG. \\
+$\f'(t)=\dfrac{(\ee^t-1)-t\ee^t}{(\ee^t-1)^2}=\dfrac{(1-t)\ee^t-1}{(\ee^t-1)^2}$.
+& \mk{M}{1}\mk{A}{1} & Legitimate attempt at differentiation. \\
+Numerator $=(1-t)\bigl(1+t+\frac{t^2}{2!}+\frac{t^3}{3!}+\cdots\bigr)-1=-\tfrac12t^2-\tfrac13t^3-\cdots$; denominator $=t^2\bigl(1+\frac t{2!}+\cdots\bigr)^2$,
+& \mk{M}{1} & Substituting series and rearranging. \\
+so $\f'(t)\to-\tfrac12$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+$\g(t)=\f(t)+\tfrac12t=\dfrac{2t+t(\ee^t-1)}{2(\ee^t-1)}$
+& \mk{M}{1} & Correct attempt to simplify. \\
+$=\dfrac{t(\ee^t+1)}{2(\ee^t-1)}$.
+& \mk{A}{1} & \\
+$\g(-t)=\dfrac{-t(\ee^{-t}+1)}{2(\ee^{-t}-1)}=\dfrac{-t(1+\ee^t)}{2(1-\ee^t)}$
+& \mk{M}{1} & Correct algebra. \\
+$=\g(t)$, so $\g$ is even.
+& \mk{A}{1} & AG. \\
+\mpart{(iii)}
+Let $\mathrm{h}(t)=\ee^t(1-t)$. Then $\mathrm{h}'(t)=-t\ee^t=0$ only at $t=0$.
+& \mk{M}{1} & Differentiating and solving $=0$. \\
+$\mathrm{h}'>0$ for $t<0$, $\mathrm{h}'<0$ for $t>0$ (or $\mathrm{h}''(0)=-1$), so $(0,1)$ is a maximum and the only turning point.
+& \mk{M}{1}\mk{A}{1} & \\
+Sketch of $y=\mathrm{h}(t)$:
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=3.6cm,axis lines=middle,xlabel=$t$,ylabel=$y$,xtick={1},ytick={1},ymin=-1.5,ymax=1.6,xmin=-5,xmax=2,clip=true]
+\addplot[domain=-5:1.6,samples=120,thick]{exp(x)*(1-x)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+& \mk{A}{1} & Correct shape with the maximum correctly shown (the intercept $1$ is optional). \\
+Hence $\ee^t(1-t)-1\le0$, with equality only at $t=0$; so $\f'(t)=\dfrac{\ee^t(1-t)-1}{(\ee^t-1)^2}<0$ for $t\ne0$: $\f'(t)\ne0$.
+& \mk{E}{1} & \\
+\mpart{Sketch of $\f$}
+As also $\f'(t)\to-\frac12$ at $0$, $\f$ is decreasing everywhere: no turning points.
+& \mk{E}{1} & \\
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.8\linewidth,height=4.6cm,axis lines=middle,xlabel=$t$,ylabel=$y$,xtick=\empty,ytick={1},ymin=-0.6,ymax=5,xmin=-5,xmax=5]
+\addplot[domain=-5:-0.01,samples=80,thick]{x/(exp(x)-1)};
+\addplot[domain=0.01:5,samples=80,thick]{x/(exp(x)-1)};
+\addplot[domain=-5:0,dashed]{-x} node[pos=0.25,left]{$y=-t$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(the hole at $t=0$ is filled by the limit $1$; $y=0$ is the other asymptote)
+& \mk{B}{4} & B1 shape; B1 asymptote $y=0$; B1 asymptote $y=-t$; B1 $y$-intercept and ``correct'' gradient. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scheme allows an optional sketch of $\g$ first (B1 shape, B1 asymptotes $y=\pm\frac12t$, B1 minimum/intercept $(0,1)$), then
+$\f=\g-\frac12t$. If the marks earned for the graph of $\g$ are greater than those for $\f$, award them instead.
+\item Project note: the scheme's text calls $(0,1)$ a ``maximum/intercept'' for $\g$; it is a minimum, as its own sketch shows.
+\end{examnotes}
+\verified{both limits; $\f'(t)$; evenness of $\g$; $\ee^t(1-t)\le1$ and $\f'<0$ on a fine grid; both asymptotes (\texttt{verify\_2009\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Laplace transforms}
+\provenance{official}{\MS, Q4 (p.~7). Working written out in full here.}
+\qsummary{With $\F(s)=\int_0^\infty\ee^{-st}\f(t)\,\dd t$: show (i) $\ee^{-bt}\f(t)\mapsto\F(s+b)$; (ii) $\f(at)\mapsto a^{-1}\F(s/a)$; (iii) $\f'(t)\mapsto
+s\F(s)-\f(0)$; (iv) $\sin t\mapsto\frac1{s^2+1}$. Using only these, find the transform of $\ee^{-pt}\cos qt$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\displaystyle\int_0^\infty\ee^{-st}\ee^{-bt}\f(t)\,\dd t$
+& \mk{M}{1} & \\
+$\displaystyle=\int_0^\infty\ee^{-(s+b)t}\f(t)\,\dd t$
+& \mk{M}{1} & \\
+$=\F(s+b)$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Put $u=at$: $\displaystyle\int_0^\infty\ee^{-st}\f(at)\,\dd t=\int_0^\infty\ee^{-su/a}\f(u)\,\frac{\dd u}a$
+& \mk{M}{1} & Change of variable. \\
+$\displaystyle=\frac1a\int_0^\infty\ee^{-(s/a)u}\f(u)\,\dd u$
+& \mk{M}{1} & \\
+$=a^{-1}\F(s/a)$.
+& \mk{A}{1} & AG. \\
+\mpart{(iii)}
+By parts: $\displaystyle\int_0^\infty\ee^{-st}\f'(t)\,\dd t=\Bigl[\ee^{-st}\f(t)\Bigr]_0^\infty+s\int_0^\infty\ee^{-st}\f(t)\,\dd t$
+& \mk{M}{1}\mk{A}{1} & \\
+$=s\F(s)-\f(0)$.
+& \mk{A}{1} & AG. \\
+\mpart{(iv)}
+$\displaystyle\F(s)=\int_0^\infty\ee^{-st}\sin t\,\dd t=\Bigl[-\ee^{-st}\cos t\Bigr]_0^\infty-s\int_0^\infty\ee^{-st}\cos t\,\dd t$
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle=1-s\Bigl(\Bigl[\ee^{-st}\sin t\Bigr]_0^\infty+s\int_0^\infty\ee^{-st}\sin t\,\dd t\Bigr)$
+& \mk{M}{1}\mk{A}{1} & \\
+So $\F(s)=1-s^2\F(s)$,
+& \mk{M}{1} & Substituting $\F(s)$. \\
+and $\F(s)=\dfrac1{s^2+1}$.
+& \mk{A}{1} & AG. \\
+\mpart{Transform of $\ee^{-pt}\cos qt$}
+$\cos t$ is the derivative of $\sin t$, so by (iii) its transform is $\dfrac s{s^2+1}-\sin0=\dfrac s{s^2+1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+By (ii) with $a=q$, $\cos qt\mapsto q^{-1}\,\dfrac{s/q}{s^2/q^2+1}=\dfrac s{s^2+q^2}$.
+& \mk{M}{1} & \\
+By (i) with $b=p$: $\ee^{-pt}\cos qt\mapsto\dfrac{s+p}{(s+p)^2+q^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: (iii) and (iv) use $\ee^{-st}\f(t)\to0$ as $t\to\infty$, which is part of the question's ``suitable function''. The
+question says ``using only these four results'', so integrating $\ee^{-(s+p)t}\cos qt$ directly does not answer the last part.
+\end{examnotes}
+\verified{(i)--(iv) on test functions; the final transform by symbolic and numerical integration (\texttt{verify\_2009\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Power sums of three numbers}
+\provenance{official}{\MS, Q5 (p.~8). Working written out in full here.}
+\qsummary{Given $x+y+z=1$, $x^2+y^2+z^2=2$, $x^3+y^3+z^3=3$: show $yz+zx+xy=-\frac12$, that $x^2y+x^2z+y^2z+y^2x+z^2x+z^2y=-1$, and that
+$xyz=\frac16$. With $S_n=x^n+y^n+z^n$, find $a$, $b$, $c$ with $S_{n+1}=aS_n+bS_{n-1}+cS_{n-2}$.}
+
+\begin{marktable}
+\mpart{The sum of products in pairs}
+$(x+y+z)^2-(x^2+y^2+z^2)=2(yz+zx+xy)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $yz+zx+xy=\tfrac12(1^2-2)=-\tfrac12$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The six mixed terms $\Sigma$}
+$(x^2+y^2+z^2)(x+y+z)=(x^3+y^3+z^3)+\Sigma$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\Sigma=2\times1-3=-1$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The product}
+$(x+y+z)^3=(x^3+y^3+z^3)+3\Sigma+6xyz$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $xyz=\tfrac16\bigl(1^3-3-3(-1)\bigr)=\tfrac16$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The recurrence}
+$S_{n+1}=(x+y+z)S_n-(xy^n+xz^n+yx^n+yz^n+zx^n+zy^n)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=1\cdot S_n-(xy+yz+zx)S_{n-1}$
+& \mk{M}{1}\mk{A}{1} & \\
+\quad$+\,xyz\,S_{n-2}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $S_{n+1}=S_n+\tfrac12S_{n-1}+\tfrac16S_{n-2}$: \ $a=1$, $b=\frac12$, $c=\frac16$.
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for the recurrence} (official, also 8 marks): from $yz=\frac1{6x}$ and the first result, $\frac1{6x}+x(y+z)=-\frac12$
+(M1 A1), so $y+z=-\frac1{2x}-\frac1{6x^2}$ (M1 A1). Substituting into the second result, written as $x^2(y+z)+yz(y+z)+x\bigl((y+z)^2-2yz\bigr)=-1$,
+leads to $6x^3-6x^2-3x-1=0$ (M1 A1). Hence $x^3=x^2+\frac12x+\frac16$, so $x^{n+1}=x^n+\frac12x^{n-1}+\frac16x^{n-2}$, and by symmetry the
+same holds for $y$ and $z$ (M1 A1).
+\item Project note: the quickest route is that $x,y,z$ are the roots of $w^3-w^2-\frac12w-\frac16=0$. In the printed alternative one line shows the
+substituted expression as ``$=0$'' where it equals $-1$; the lines after it are right.
+\item Project note: two of $x,y,z$ are complex conjugates; nothing in the question requires them to be real.
+\end{examnotes}
+\verified{$e_1$, $e_2$, $e_3$ and the six mixed terms from the numerical roots of the cubic; $S_1,S_2,S_3=1,2,3$; the recurrence for $n\le25$; the
+alternative cubic (\texttt{verify\_2009\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Ptolemy's theorem from complex numbers}
+\provenance{official}{\MS, Q6 (pp.~9--10). Working written out in full here.}
+\qsummary{Show $|\ee^{\ii\beta}-\ee^{\ii\alpha}|=2\sin\frac12(\beta-\alpha)$ for $0<\alpha<\beta<2\pi$. Hence show
+$|\ee^{\ii\alpha}-\ee^{\ii\beta}|\,|\ee^{\ii\gamma}-\ee^{\ii\delta}|+|\ee^{\ii\beta}-\ee^{\ii\gamma}|\,|\ee^{\ii\alpha}-\ee^{\ii\delta}|=|\ee^{\ii\alpha}-\ee^{\ii\gamma}|\,|\ee^{\ii\beta}-\ee^{\ii\delta}|$ for
+$0<\alpha<\beta<\gamma<\delta<2\pi$, and interpret it for cyclic quadrilaterals.}
+
+\begin{marktable}
+\mpart{The chord length}
+$|\ee^{\ii\beta}-\ee^{\ii\alpha}|^2=(\cos\beta-\cos\alpha)^2+(\sin\beta-\sin\alpha)^2$
+& \mk{M}{1} & Modulus squared. \\
+$=2-2(\cos\alpha\cos\beta+\sin\alpha\sin\beta)$
+& \mk{M}{1} & $\cos^2+\sin^2=1$. \\
+$=2-2\cos(\beta-\alpha)$
+& \mk{M}{1} & Compound angle (or factor) formula. \\
+$=2-2\bigl(1-2\sin^2\tfrac12(\beta-\alpha)\bigr)$
+& \mk{M}{1} & Half-angle formula. \\
+$=4\sin^2\tfrac12(\beta-\alpha)$.
+& \mk{M}{1} & Algebra throughout. \\
+$0<\frac12(\beta-\alpha)<\pi$, so both sides are positive: $|\ee^{\ii\beta}-\ee^{\ii\alpha}|=2\sin\tfrac12(\beta-\alpha)$.
+& \mk{E}{1} & Justifying the positive root; AG. \\
+\mpart{The identity; write $A=\frac12(\beta-\alpha)$, $B=\frac12(\delta-\gamma)$, $C=\frac12(\gamma-\beta)$, $D=\frac12(\delta-\alpha)$}
+LHS $=(2\sin A)(2\sin B)+(2\sin C)(2\sin D)$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Using the chord formula; one A1 for each product. \\
+$=2\bigl[\cos(A-B)-\cos(A+B)\bigr]+2\bigl[\cos(C-D)-\cos(C+D)\bigr]$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Product-to-sum formula; one A1 for each. \\
+$C-D=-(A+B)$, so two terms cancel: LHS $=2\bigl[\cos(A-B)-\cos(C+D)\bigr]$
+& \mk{A}{1} & \\
+$=4\sin\tfrac12\bigl((C+D)+(A-B)\bigr)\sin\tfrac12\bigl((C+D)-(A-B)\bigr)=4\sin\tfrac12(\gamma-\alpha)\sin\tfrac12(\delta-\beta)$
+& \mk{M}{1}\mk{A}{1} & Factor formula. \\
+$=|\ee^{\ii\alpha}-\ee^{\ii\gamma}|\,|\ee^{\ii\beta}-\ee^{\ii\delta}|$.
+& \mk{A}{1} & AG. \\
+\mpart{Interpretation: $ABCD$ with vertices $\ee^{\ii\alpha},\ee^{\ii\beta},\ee^{\ii\gamma},\ee^{\ii\delta}$, so $AB\cdot CD+BC\cdot AD=AC\cdot BD$}
+The product of the diagonals
+& \mk{E}{1} & \\
+of a cyclic quadrilateral
+& \mk{E}{1} & \\
+is equal to the sum
+& \mk{E}{1} & \\
+of the products of the pairs of opposite sides.
+& \mk{E}{1} & SC2 for only $AC\cdot BD=AB\cdot CD+BC\cdot AD$. SC4 for merely stating ``Ptolemy's theorem''. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for the chord length} (official, same distribution of marks): write $\cos\beta-\cos\alpha=-2\sin\frac12(\beta+\alpha)\sin\frac12(\beta-\alpha)$
+and $\sin\beta-\sin\alpha=2\cos\frac12(\beta+\alpha)\sin\frac12(\beta-\alpha)$; then $|\ee^{\ii\beta}-\ee^{\ii\alpha}|^2=4\sin^2\frac12(\beta-\alpha)$.
+\item Project note: the official scheme writes the identity's factors as $2\sin\frac12(\alpha-\beta)$ and so on, which are negative; each product is
+of two negative factors, so its result is right. Accept either form.
+\end{examnotes}
+\verified{the chord formula and the identity numerically for 1000 random ordered angles, and the identity symbolically (\texttt{verify\_2009\_S3.py}, Q6).}
+
+\end{document}
