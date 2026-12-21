@@ -1,4 +1,4 @@
-"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q9).
+"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q10).
 
 Run:  python3 2009/verify/verify_2009_S2.py
 Each check prints PASS/FAIL; the script exits non-zero if any check fails.
@@ -207,6 +207,28 @@ check("Q9 (ii) empty tank formula, d = 1..50", ok)
 kk9 = sp.symbols("k", positive=True)
 xf = (2880 * sp.Rational(27, 4) + 10800 * kk9 * 7) / (2880 + 10800 * kk9)
 check("Q9 (ii) filled d=20: (27+105k)/(4+15k)", sp.simplify(xf - (27 + 105 * kk9) / (4 + 15 * kk9)) == 0 and Fr(3 * 360, 5 * 32) == Fr(27, 4))
+
+# ---------------- Q10 ----------------
+m1, m2, m3, m4, e10, u10, w1, w2 = sp.symbols("m1 m2 m3 m4 e u w1 w2", positive=True)
+s10 = sp.solve([m1 * u10 - m1 * w1 - m2 * w2, e10 * u10 - (w2 - w1)], [w1, w2], dict=True)[0]
+check("Q10 v1, v2", sp.simplify(s10[w1] - (m1 - e10 * m2) * u10 / (m1 + m2)) == 0 and sp.simplify(s10[w2] - m1 * (1 + e10) * u10 / (m1 + m2)) == 0)
+ok = True
+for _ in range(50):
+    M1v, M2v = rng.uniform(1, 3), rng.uniform(0.2, 1)
+    ev = rng.uniform(0.05, 0.95)
+    ratio10 = M2v / M1v
+    M4v = rng.uniform(1, 3)
+    M3v = ratio10 * M4v
+    Xv = Yv = rng.uniform(0.5, 2)
+    V1, V2 = (M1v - ev * M2v) / (M1v + M2v), M1v * (1 + ev) / (M1v + M2v)
+    V4, V3 = (M4v - ev * M3v) / (M3v + M4v), M4v * (1 + ev) / (M3v + M4v)
+    ok &= abs(Xv / V2 - Yv / V3) < 1e-12 and abs(Xv / V1 - Yv / V4) < 1e-12
+check("Q10 m2/m1 = m3/m4 and X = Y give both meetings at O (50 random cases)", ok)
+X10, Y10 = sp.symbols("X Y", positive=True)
+eqA = (m1 + m2) * X10 / m1 - (m3 + m4) * Y10 / m4
+eqB = (m1 + m2) * X10 / (m1 - e10 * m2) - (m3 + m4) * Y10 / (m4 - e10 * m3)
+solXY = sp.solve([eqA, eqB], [X10, m3], dict=True)
+check("Q10 elimination: m3 = m2 m4 / m1 and X = Y", any(sp.simplify(s_[m3] - m2 * m4 / m1) == 0 and sp.simplify(s_[X10] - Y10) == 0 for s_ in solXY))
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")

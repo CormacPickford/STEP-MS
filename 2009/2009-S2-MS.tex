@@ -11,7 +11,7 @@
 \begin{center}
 {\LARGE\bfseries STEP Mathematics Paper II, 2009}\\[4pt]
 {\Large Mark scheme and worked solutions}\\[10pt]
-{\large\bfseries WORK IN PROGRESS: Q1--Q9 only so far}
+{\large\bfseries WORK IN PROGRESS: Q1--Q10 only so far}
 \end{center}
 
 \begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
@@ -62,6 +62,7 @@ Where the question gives an answer (``ANSWER GIVEN'' in the scheme, AG here), th
 7 & Integrals by recognising a derivative & $\mathrm{q}(x)=bx^3+(n+1-ab)x^2+(b-a)x+n-ab$; (i) $(x-4)^{15}\ee^{4x}\sqrt{1+x^2}$; (ii) $(x-1)^{23}\ee^{12x}\sqrt{1+x^2}$; (iii) $x(x-2)^7\ee^{4x}\sqrt{1+x^2}$ ($+C$).\\
 8 & A line through a fixed point & $\mu=1/\lambda$; $PQ$ passes through $\vect d=-\vect a+\vect b+\vect c$ (at $t=\frac1{1-\lambda}$); $ABDC$ is a parallelogram.\\
 9 & Centre of mass of a tank & (i) $7$\,cm; (ii) $\frac{3(140+11d)}{5(12+d)}$\,cm; filled, $d=20$: $\frac{27+105k}{4+15k}$\,cm.\\
+10 & Simultaneous collisions on two axes & $v_1=\frac{(m_1-em_2)u}{m_1+m_2}$, $v_2=\frac{m_1(1+e)u}{m_1+m_2}$ (and similarly); $\frac{m_2}{m_1}=\frac{m_3}{m_4}$; $OP_2=OP_3$.\\
 \bottomrule
 \end{longtable}}
 
@@ -580,5 +581,61 @@ $=\dfrac{27+105k}{4+15k}$\,cm.
 \end{examnotes}
 \verified{the trapezium's side $XY=41$ and centroid ($\bar x=7$) by the polygon centroid formula; the empty-tank formula for $d=1,\dots,50$ in exact
 arithmetic; the filled-tank formula symbolically in $k$ (\texttt{verify\_2009\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Simultaneous collisions on two axes}
+\provenance{official}{\MS, Q10 (pp.~11--12): mark allocation and marker notes. Working written out in full here.}
+\qsummary{On smooth perpendicular axes, $P_1$ (mass $m_1$, speed $u$) hits stationary $P_2$ ($m_2$) on one axis at the same moment as $P_4$
+($m_4$, speed $u$) hits stationary $P_3$ ($m_3$) on the other, all moving towards $O$. Then $P_2$ and $P_3$ collide at $O$, and later so do
+$P_1$ and $P_4$. With coefficient of restitution $e>0$, show that $P_2$ and $P_3$ start equidistant from $O$.}
+
+\begin{marktable}
+\mpart{Collision of $P_1$ and $P_2$ (velocities towards $O$ positive)}
+CLM: $m_1u=m_1v_1+m_2v_2$;
+& \mk{B}{1} & \\
+NEL: $eu=v_2-v_1$.
+& \mk{B}{1} & \\
+Solving: $v_1=\dfrac{(m_1-em_2)u}{m_1+m_2}$,
+& \mk{M}{1}\mk{A}{1} & ft sign errors in NEL, for example. \\
+$v_2=\dfrac{m_1(1+e)u}{m_1+m_2}$.
+& \mk{A}{1} & \\
+\mpart{Collision of $P_4$ and $P_3$}
+CLM: $m_4u=m_4v_4+m_3v_3$;
+& \mk{B}{1} & \\
+NEL: $eu=v_3-v_4$.
+& \mk{B}{1} & \\
+Solving: $v_3=\dfrac{m_4(1+e)u}{m_3+m_4}$,
+& \mk{M}{1}\mk{A}{1} & These may be written down from the first results (give M3 A1 A1). \\
+$v_4=\dfrac{(m_4-em_3)u}{m_3+m_4}$.
+& \mk{A}{1} & \\
+\mpart{Equidistance; let $X=OP_2$ and $Y=OP_3$ initially}
+Time from the first collisions to the collision at $O$:
+& \mk{M}{1} & \\
+$\dfrac{(m_1+m_2)X}{m_1(1+e)u}=\dfrac{(m_3+m_4)Y}{m_4(1+e)u}$.
+& \mk{A}{1} & \\
+Time to the second collision at $O$ (both $P_1$ and $P_4$ also start from the collision points, distances $X$ and $Y$ from $O$):
+& \mk{M}{1} & \\
+$\dfrac{(m_1+m_2)X}{(m_1-em_2)u}=\dfrac{(m_3+m_4)Y}{(m_4-em_3)u}$.
+& \mk{A}{1} & \\
+Cancelling the $u$s and the $(1+e)$s: $\dfrac{(m_1+m_2)X}{m_1}=\dfrac{(m_3+m_4)Y}{m_4}$ and $\dfrac{(m_1+m_2)X}{m_1-em_2}=\dfrac{(m_3+m_4)Y}{m_4-em_3}$ \quad $(*)$
+& \mk{M}{1} & \\
+Dividing these (or equating expressions for $X/Y$): $\dfrac{m_1-em_2}{m_1}=\dfrac{m_4-em_3}{m_4}$,
+& \mk{M}{1} & \\
+i.e.\ $1-\dfrac{em_2}{m_1}=1-\dfrac{em_3}{m_4}$
+& \mk{M}{1} & Simplifying. \\
+so, as $e>0$, $\dfrac{m_2}{m_1}=\dfrac{m_3}{m_4}$.
+& \mk{A}{1} & Or equivalent; cso. \\
+Substituting back into one equation of $(*)$: $X\Bigl(1+\dfrac{m_2}{m_1}\Bigr)=Y\Bigl(1+\dfrac{m_3}{m_4}\Bigr)$,
+& \mk{M}{1} & \\
+so $X=Y$.
+& \mk{A}{1} & AG; legitimately. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: $P_1$ and $P_4$ must still move towards $O$ after the first collisions, so $m_1>em_2$ and $m_4>em_3$; the question's statement
+that they later meet at $O$ guarantees this, and it makes the divisions above legitimate.
+\end{examnotes}
+\verified{both pairs of post-collision velocities from CLM and NEL symbolically; for random masses with $m_3/m_4=m_2/m_1$ and $X=Y$, a simulation of
+the motion confirms both meetings at $O$; the elimination gives $m_2m_4=m_1m_3$ and $X=Y$ (\texttt{verify\_2009\_S2.py}, Q10).}
 
 \end{document}
