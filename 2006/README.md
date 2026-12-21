@@ -42,6 +42,6 @@ Re-read on the booklet's text layer for this year: the figures above are exactly
 | 6 | **Database text missing a sub-task.** The official MS gives 3 marks in (i) for y = z = 14, (x+56)² = 9(x²+392), x = 7; the H&A answer is "(i) x = 7". The database .tex and PMT copy of (i) ask only for the inequality. | Marked as the official scheme; note says (i) is worth 2 on the database text. |
 | 6 | **Official MS slip:** (ii) printed total 10, but 9 marks listed (question would total 21). | 9 listed marks used. |
 | 4, 13 | Official MS slips: limits "(0, π/2)" for (0, π); "P₄(1) = 2/24" for P₄(4). | Corrected. |
-| 5 | H&A answer line reads "3/2 n(n−1)" (text layer; check page image); correct is 3/2 (n−1). | MS answer used. |
+| 5 | H&A answer line reads "3/2 n(n−1)" (checked on the page image, printed p. 17); correct is 3/2 (n−1). | MS answer used. |
 | 12 | "≈ 1/5" rests on mean ≈ 3 and e³ ≈ 20; exact P(W ≥ 5) = 0.144. Normal approximation loses 1 mark. | Noted. |
 | 11 | MS says resultant "in the direction of the initial velocity" when f = g; it is along that line, backwards. | Noted. |
