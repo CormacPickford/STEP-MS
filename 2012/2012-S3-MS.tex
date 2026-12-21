@@ -1,0 +1,676 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2012}{III}{https://step.maths.org/sites/default/files/stepdbquestions/12/12-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/12/12-S3.tex}
+\newcommand{\MS}{the official 2012 STEP~3 mark scheme (Cambridge Assessment)}
+\newcommand{\SOL}{Cambridge Assessment, \emph{STEP Solutions 2012}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2012}}
+\pgfplotsset{curve/.style={thick,blue!70!black,samples=120},
+  sk/.style={axis lines=middle,xtick=\empty,ytick=\empty,xlabel={$x$},ylabel={$y$},every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south},clip=false,title style={yshift=3mm}}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2012}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/12/12-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme (23 typed pages; file ``STEP3 2012 - MS -
+Final.pdf'' in the STEP Support Programme's public Google Drive folder of past mark schemes,
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). Every page was read. Every mark, its type and the
+notes to markers come from that scheme; where it gives a group of marks without saying which line earns which, the placing shown
+here is this project's. The working has been written out for this project and checked against the scheme, against the official
+\SOL{} and by computer (\texttt{2012/verify/verify\_2012\_S3.py}). Notes marked ``project note'' are this project's additions.
+Every final answer agrees with the scheme.
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{84}{65}{53}{32}{12.7&39.2&59.6&85.2}{Source: official \ER. The report prints the same cumulative \% (85.2) for grade~3 on Papers II and III, which may be a slip. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and slips in the official scheme}
+The questions were read from the database's \LaTeX{} source (\texttt{12-S3.tex}), downloaded directly.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Question 1 was misprinted in the examination.} The \ER{} records a printing error in Q1 of the paper as sat
+(27~June 2012); the mark scheme was adjusted and affected scripts were reviewed individually. The database version used here reads
+correctly. The misprinted wording was not seen.
+\item \textbf{Q6, scheme omission:} for $pz^2+z+1=0$ the circle $(x+1)^2+y^2=1$ must \emph{exclude the origin}; the scheme's text and
+sketch do not say so (the \SOL{} does).
+\item \textbf{Q13(ii), slip in the scheme:} the last line of the derivation of $m$ drops the factor $\sigma$ in
+$\sigma\sqrt{2/\pi}\,\ee^{-\mu^2/2\sigma^2}$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+The official scheme also uses \textbf{G} for a graph or sketch mark (treat as B).
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Exact differentials & (i) $y=(\frac38x^2+1)^{2/3}$; (ii) $y=\ee^{x^2/2}$.\\
+2 & Infinite products and series & $1-x^{2^{n+1}}$; two series identities.\\
+3 & Two touching parabolas & $a=1,\ \frac{-1\pm\sqrt{13}}2$; cases (d), (d), (a).\\
+4 & Series related to e & $21\ee+1$; \ $12-16\ln2$.\\
+5 & Rational points on conics & e.g.\ $(\frac75,\frac15)$, $(\frac95+\frac45\sqrt2,\frac{12}5-\frac35\sqrt2)$, $(\frac{39}5+\frac{12}5\sqrt2,\frac{36}5+\frac{13}5\sqrt2)$.\\
+6 & Root loci & real axis minus $0$ with circle $|z|=1$; real axis minus $0$ with $|z+1|=1$ minus $0$; $x<0$ or $x\ge2$ with $x^3+xy^2+1=0$.\\
+7 & A drug in blood and brain & $z_1=2\ee^{-t}-2\ee^{-6t}$; $c=\frac{2\ee(\ee^5-1)}{(\ee-1)(\ee^6-1)}$.\\
+8 & Fibonacci numbers and arctan & values $(-1)^{n+1}$; sum $=\pi/4$.\\
+9 & A rough pulley & stated formula; calculated value smaller with friction; $C<(m_1-m_2)rg$.\\
+10 & Ring on a hoop with a string & $\lambda=3mg$; $R=mg(12\cos^2\phi-15\cos\phi+5)>0$.\\
+11 & A falling rope and particle & stated $v^2$ and acceleration $>g$.\\
+12 & Distance to the nearest face & $\E(X)=\frac19$; tetrahedron $\frac1{16}$.\\
+13 & Truncated and folded normals & $\Var|X|=\mu^2+\sigma^2-m^2$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Exact differentials}
+\provenance{official}{\MS, Q1 (pp.~1--2). Working written out from the scheme.}
+\qsummary{For $z=y^n(y')^2$ find $z'$. Use it to solve (i) $(y')^2+2yy''=\sqrt y$ and (ii) $(y')^2-yy''+y^2=0$, each with $y=1$,
+$y'=0$ at $x=0$.}
+
+\begin{marktable}
+$\dfrac{\dd z}{\dd x}=ny^{n-1}\dfrac{\dd y}{\dd x}\Bigl(\dfrac{\dd y}{\dd x}\Bigr)^2+y^n\cdot2\dfrac{\dd y}{\dd x}\dfrac{\dd^2y}{\dd x^2}$
+& \mk{M}{1} & Expansion.\\
+$=y^{n-1}y'\bigl(n(y')^2+2yy''\bigr)$, so integrating the right side recovers $z=y^n(y')^2$. & \mk{M}{1}\mk{A}{1} & These three may
+be awarded by implication if the result is used correctly anywhere later.\\
+\mpart{(i)}
+Choose $n=1$: & \mk{M}{1} & Choice of $n$.\\
+$z=y(y')^2$. & \mk{B}{1} & \\
+The stem gives $\dfrac{\dd z}{\dd x}=y'\bigl((y')^2+2yy''\bigr)=\sqrt y\,y'$. & \mk{M}{1}\mk{A}{1} & M1 applying the stem; A1 correct.\\
+So $z=\frac23y^{3/2}+c$, & \mk{M}{1}\mk{A}{1} & Integrating.\\
+i.e.\ $y(y')^2=\frac23y^{3/2}+c$. & \mk{M}{1} & Equating the two expressions for $z$.\\
+$y=1$, $y'=0$ gives $c=-\frac23$, so $(y')^2=\frac23\bigl(y^{1/2}-y^{-1}\bigr)$. & \mk{M}{1} & Evaluating the constant.\\
+$\dfrac{\dd x}{\dd y}=\sqrt{\tfrac32}\dfrac{y^{1/2}}{(y^{3/2}-1)^{1/2}}$, so $x=\sqrt{\tfrac32}\cdot\tfrac43(y^{3/2}-1)^{1/2}+c'$ with
+$c'=0$; then $x^2=\frac83(y^{3/2}-1)$ & \mk{M}{1} & Rearranging, integrating, finding the constant.\\
+and $y=\bigl(\frac38x^2+1\bigr)^{2/3}$. & \mk{A}{1} & AG; correct solution only.\\
+\mpart{(ii)}
+Multiply by $-2$: $-2(y')^2+2yy''=2y^2$, the stem form with $n=-2$. & \mk{M}{1} & Arranging to use the stem.\\
+$z=y^{-2}(y')^2$, & \mk{B}{1} & \\
+$\dfrac{\dd z}{\dd x}=y^{-3}y'\cdot2y^2=\dfrac{2y'}{y}$. & \mk{B}{1} & \\
+So $z=2\ln y+c$: \ $y^{-2}(y')^2=2\ln y+c$, and $c=0$ from the initial conditions. & \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd x}{\dd y}=\dfrac1{y\sqrt{2\ln y}}$, so $x=\sqrt{2\ln y}+c'$ with $c'=0$; \ $x^2=2\ln y$, \ $y=\ee^{x^2/2}$. &
+\mk{M}{1}\mk{A}{1} & A1 ft.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the separation takes $y'\ge0$, i.e.\ $x\ge0$; the solutions found are even in $x$ and satisfy the equation
+for all $x$.
+\item The report: many reached $z$ in terms of $y$ in (i) and stopped. Those who saw that the first result makes the left side an
+exact differential scored well.
+\end{examnotes}
+\verified{the derivative identity for general $n$; both solutions satisfy their equations and initial conditions.}
+
+%% =====================================================================
+\question{2}{Infinite products and series}
+\provenance{official}{\MS, Q2 (pp.~3--4). Working written out from the scheme.}
+\qsummary{(i) Simplify $(1-x)(1+x)(1+x^2)\cdots(1+x^{2^n})$ and deduce series for $1/(1-x)$ and $\ln(1-x)$. (ii) Prove a similar
+series for $(1+2x)/(1+x+x^2)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$(1-x)(1+x)=1-x^2$, & \mk{B}{1} & \\
+then $(1-x^2)(1+x^2)=1-x^4$, and so on, & \mk{B}{1} & \\
+the product is $1-x^{2^{n+1}}$. & \mk{B}{1} & \\
+So $(1+x)(1+x^2)\cdots(1+x^{2^n})=\dfrac{1-x^{2^{n+1}}}{1-x}$, & \mk{M}{1} & \\
+$\dfrac1{1-x}=(1+x)(1+x^2)\cdots(1+x^{2^n})+\dfrac{x^{2^{n+1}}}{1-x}$. & \mk{A}{1} & AG.\\
+Take logs and let $n\to\infty$ ($|x|<1$, so $x^{2^{n+1}}\to0$): & \mk{M}{1} & \\
+$-\ln(1-x)=\ln(1+x)+\ln(1+x^2)+\ln(1+x^4)+\dots$ & \mk{M}{1} & \\
+$\ln(1-x)=-\sum_{r=0}^\infty\ln\bigl(1+x^{2^r}\bigr)$. & \mk{A}{1} & AG.\\
+Differentiate: $\dfrac{-1}{1-x}=-\Bigl\{\dfrac1{1+x}+\dfrac{2x}{1+x^2}+\dfrac{4x^3}{1+x^4}+\dots\Bigr\}$, & \mk{M}{1} & \\
+which is the required series for $\dfrac1{1-x}$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Replace $x$ by $x^3$: & \mk{M}{1} & \\
+$\ln(1-x^3)=-\sum\ln\bigl(1+x^{3\cdot2^r}\bigr)$. & \mk{A}{1} & \\
+LHS $=\ln\bigl[(1-x)(1+x+x^2)\bigr]$, & \mk{M}{1} & LHS factor.\\
+RHS: $1+x^{3\cdot2^r}=\bigl(1+x^{2^r}\bigr)\bigl(1-x^{2^r}+x^{2^{r+1}}\bigr)$. & \mk{M}{1} & RHS factor.\\
+$\ln(1-x)+\ln(1+x+x^2)=-\sum\ln\bigl(1+x^{2^r}\bigr)-\sum\ln\bigl(1-x^{2^r}+x^{2^{r+1}}\bigr)$ & \mk{M}{1} & \\
+Subtract the result for $\ln(1-x)$: & \mk{M}{1} & \\
+$\ln(1+x+x^2)=-\sum_{r=0}^\infty\ln\bigl(1-x^{2^r}+x^{2^{r+1}}\bigr)$. & \mk{M}{1}\mk{A}{1} & \\
+Differentiate: & \mk{M}{1} & \\
+$\dfrac{1+2x}{1+x+x^2}=\dfrac{1-2x}{1-x+x^2}+\dfrac{2x-4x^3}{1-x^2+x^4}+\dfrac{4x^3-8x^7}{1-x^4+x^8}+\cdots$ & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Official alternative for (ii):} consider $(1+x+x^2)(1-x+x^2)(1-x^2+x^4)\cdots(1-x^{2^n}+x^{2^{n+1}})$ (M1 A1)
+$=(1+x^2+x^4)(\cdots)$ (A1) $=\dots=1+x^{2^{n+1}}+x^{2^{n+2}}$ (A1); divide by $1+x+x^2$ (M1); take logs and let $n\to\infty$
+(M1 M1 A1); then the final M1 A1 as before.
+\item The report: one of the two most successful questions. Marks were lost through thin explanation and the ``remainder term''.
+\end{examnotes}
+\verified{the finite products for small $n$; all the infinite series and log identities numerically at $x=0.7,-0.8,0.3$.}
+
+%% =====================================================================
+\question{3}{Two parabolas that touch once}
+\provenance{official}{\MS, Q3 (pp.~5--7). Working written out from the scheme.}
+\qsummary{The curves $y=4-x^2$ and $mx=k-y^2$ ($m>0$) touch exactly once. (i) Sketch them in four cases according to $k$ and $k/m$.
+(ii) With $m=12$: derive the quartic for meeting points, the cubic for the point of contact $a$, the formula for $k$, and say which
+cases arise.}
+
+\begin{marktable}
+\mpart{(i) Sketches (below)}
+The curve $y=4-x^2$. & \mk{G}{1} & \\
+All intercepts $(\pm2,0)$, $(0,4)$, $(k/m,0)$ at least once, and $(0,\pm\sqrt k)$ at least once in (b), (c) or (d). &
+\mk{B}{1} & \\
+(a) correct appearance. & \mk{G}{1} & \\
+(b) correct appearance. & \mk{G}{1} & \\
+(c) correct appearance. & \mk{G}{1} & \\
+(d) correct appearance, with the right arrangement of crossings and contact. & \mk{G}{1} & \\
+\mpart{(ii) $m=12$}
+$y=4-x^2$ and $12x=k-y^2$ give $12x=k-(4-x^2)^2$ & \mk{M}{1} & \\
+$\Rightarrow x^4-8x^2+12x+16-k=0$. & \mk{A}{1} & AG.\\
+Touching curves have equal gradients: $\dfrac{\dd y}{\dd x}=-2x$ and $12=-2y\dfrac{\dd y}{\dd x}$, so $-2x=-\dfrac6y$, $xy=3$. &
+\mk{M}{1} & These three marks may also be earned from the root pattern $a,a,c,d$ of the quartic.\\
+At $x=a$: $a(4-a^2)=3$, & \mk{M}{1} & \\
+$a^3-4a+3=0$. & \mk{A}{1} & AG.\\
+$(a-1)(a^2+a-3)=0$, & \mk{M}{1} & \\
+$a=1$ or $\dfrac{-1\pm\sqrt{13}}2$. & \mk{A}{1} & \\
+$k=a^4-8a^2+12a+16$, and $a^4=a(4a-3)$, & \mk{M}{1} & \\
+so $k=-4a^2+9a+16$. & \mk{A}{1} & AG.\\
+$a=1$: $k=21$, $k/m=\frac{21}{12}<2$: case (d). & \mk{B}{1} & \\
+$a=\frac{-1+\sqrt{13}}2$: $k=\frac{13}2\sqrt{13}-\frac52\ (\approx20.9)$, $k/m<2$: case (d). & \mk{B}{2} & \\
+$a=\frac{-1-\sqrt{13}}2$: $k=-\frac{13}2\sqrt{13}-\frac52<0$: case (a). & \mk{B}{2} & \\
+\end{marktable}
+\qtotal
+
+\newcommand{\parab}[4]{% k, m, title, extra
+\begin{tikzpicture}
+\begin{axis}[sk,width=0.49\linewidth,height=6cm,xmin=-6.6,xmax=4.5,ymin=-7.5,ymax=7.5,title={#3},restrict y to domain=-7.5:7.5]
+\addplot[curve,domain=-3.35:3.35]{4-x^2};
+\addplot[curve,red!70!black,variable=\t,domain=-7:7]({((#1)-t^2)/(#2)},{t});
+\node[font=\scriptsize,above right] at (axis cs:0,4) {$4$};
+\node[font=\scriptsize,above left] at (axis cs:-2,0) {$-2$};
+\node[font=\scriptsize,below right] at (axis cs:2,0) {$2$};
+#4
+\end{axis}
+\end{tikzpicture}}
+\begin{center}
+\parab{-25.9367}{12}{(a) $k<0$}{\node[font=\scriptsize,above left] at (axis cs:-2.3,0) {$k/m$};}
+\parab{10.4272}{5.472}{(b) $0<k<16$, $k/m<2$}{\node[font=\scriptsize,above right] at (axis cs:1.75,0.3) {$k/m$};
+\node[font=\scriptsize,left] at (axis cs:0,2.6) {$\sqrt k$};\node[font=\scriptsize,right] at (axis cs:0,-3.2) {$-\sqrt k$};}
+
+\parab{17.2032}{6.144}{(c) $k>16$, $k/m>2$}{\node[font=\scriptsize,above right] at (axis cs:2.7,0.2) {$k/m$};
+\node[font=\scriptsize,above left] at (axis cs:0,4.1) {$\sqrt k$};\node[font=\scriptsize,right] at (axis cs:0,-4.3) {$-\sqrt k$};}
+\parab{21}{12}{(d) $k>16$, $k/m<2$}{\node[font=\scriptsize,above right] at (axis cs:1.7,0.2) {$k/m$};
+\node[font=\scriptsize,above left] at (axis cs:0,4.3) {$\sqrt k$};\node[font=\scriptsize,right] at (axis cs:0,-4.6) {$-\sqrt k$};}
+\end{center}
+
+\begin{examnotes}
+\item What to look for (\SOL, and project check): the curves touch in the third quadrant in (a), with no other meeting; in the first
+quadrant otherwise. Other meetings: (b) second and third quadrants; (c) third and fourth; (d) third quadrant, and first quadrant
+between the point of contact and the vertex.
+\item The report: over 85\% of candidates did not use the fact that the curves touch exactly once in every case, losing 4 or 5
+marks. Many dealt only with $a=1$ at the end.
+\end{examnotes}
+\verified{the quartic, cubic, the three values of $a$ and $k$, the double-root factorisations, and that each sketch's sample values
+satisfy its case with the quadrants stated.}
+
+%% =====================================================================
+\question{4}{Series related to e, and a logarithmic sum}
+\provenance{official}{\MS, Q4 (p.~8). Working written out from the scheme.}
+\qsummary{(i) Show $\sum\frac{n+1}{n!}=2\ee-1$ and $\sum\frac{(n+1)^2}{n!}=5\ee-1$, and sum $\sum\frac{(2n-1)^3}{n!}$ ($n\ge1$).
+(ii) Sum $\sum_{n\ge0}\frac{(n^2+1)2^{-n}}{(n+1)(n+2)}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\sum_{n\ge1}\dfrac{n+1}{n!}=\sum\dfrac1{(n-1)!}+\sum\dfrac1{n!}$ & \mk{M}{1} & Splitting.\\
+with $\sum_{n\ge1}\frac1{(n-1)!}=\ee$, & \mk{A}{1} & One sum correct.\\
+total $\ee+(\ee-1)=2\ee-1$. & \mk{A}{1} & AG.\\
+$(n+1)^2=n(n-1)+3n+1$, & \mk{M}{1} & Rewriting.\\
+$\sum\dfrac{n(n-1)}{n!}=\sum_{n\ge2}\dfrac1{(n-2)!}=\ee$, & \mk{M}{1}\mk{A}{1} & \\
+total $\ee+3\ee+(\ee-1)=5\ee-1$. & \mk{A}{1} & AG.\\
+$(2n-1)^3=8n(n-1)(n-2)+12n(n-1)+2n-1$, & \mk{M}{1} & \\
+$\sum\dfrac{n(n-1)(n-2)}{n!}=\ee$ (and the other parts likewise), & \mk{M}{1}\mk{A}{1} & \\
+sum $=8\ee+12\ee+2\ee-(\ee-1)=21\ee+1$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$n^2+1=(n+1)(n+2)-3(n+2)+5$, so the term is $2^{-n}-\dfrac{3\cdot2^{-n}}{n+1}+\dfrac{5\cdot2^{-n}}{(n+1)(n+2)}$. &
+\mk{M}{1}\mk{A}{1} & \\
+$\sum_{n\ge0}r^n=\dfrac1{1-r}$; & \mk{B}{1} & \\
+$\sum_{n\ge0}\dfrac{r^{n+1}}{n+1}=-\ln(1-r)$; & \mk{B}{1} & \\
+integrating, $\sum_{n\ge0}\dfrac{r^{n+2}}{(n+1)(n+2)}=-r\ln(1-r)+r+\ln(1-r)$. & \mk{M}{1}\mk{A}{1} & \\
+With $r=\frac12$: $2-3\times2\times\bigl(-\ln\frac12\bigr)+5\times4\times\bigl(-\tfrac12\ln\tfrac12+\tfrac12+\ln\tfrac12\bigr)$ &
+\mk{M}{1}\mk{A}{1} & Permit one error.\\
+$=12-16\ln2$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternatives} (official): for $(n+1)^2$, expand and use $\sum\frac{n^2}{n!}=2\ee$ (M1; M1 A1; A1); for $(2n-1)^3$, use
+$\sum\frac{n^3}{n!}=5\ee$ similarly.
+\item \textbf{Partial fractions} for (ii) (official): $\frac{n^2+1}{(n+1)(n+2)}=1+\frac2{n+1}-\frac5{n+2}$ (M1 A1 A1), the two basic
+series (B1 B1), splitting (M1), then $2-4\ln\frac12+20\bigl(\ln\frac12+\frac12\bigr)=12-16\ln2$ (M1 A1 A1; permit one error).
+\item The report: many manipulated the series for $\ee$ directly and broke down on the cubic; sign errors in the log series in (ii)
+were common.
+\end{examnotes}
+\verified{all four sums numerically to $10^{-20}$ or better.}
+
+%% =====================================================================
+\question{5}{Rational points on conics}
+\provenance{official}{\MS, Q5 (p.~9). Working written out from the scheme.}
+\qsummary{Find integer and non-integer rational points on $x^2+y^2=1$ and $x^2+y^2=2$, using a trigonometric identity; then
+``2-rational'' points $(p+q\sqrt2,\,r+s\sqrt2)$ on $x^2+y^2=3$, $x^2+y^2=11$ and $x^2-y^2=7$.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+Integer: $(1,0)$, $(0,1)$, \dots & \mk{B}{1} & \\
+Non-integer: $(\frac35,\frac45)$, $(\frac5{13},\frac{12}{13})$, \dots & \mk{B}{1} & \\
+\mpart{(i)(b)}
+Integer: $(1,1)$, \dots & \mk{B}{1} & \\
+$(\cos\theta+\sqrt m\sin\theta)^2+(\sin\theta-\sqrt m\cos\theta)^2=(1+m)(\cos^2\theta+\sin^2\theta)$ & \mk{M}{1} & Expansion and use
+of $\sin^2+\cos^2=1$.\\
+$=1+m$. & \mk{A}{1} & \\
+Take $m=1$, $\cos\theta=\frac35$, $\sin\theta=\frac45$: & \mk{M}{1} & \\
+$(\frac75,\frac15)$. & \mk{A}{1} & Also $(\frac75,-\frac15)$, $(\frac{17}{13},\frac7{13})$.\\
+\mpart{(ii)(a)}
+$m=2$, $\cos\theta=1$: $(1,-\sqrt2)$. & \mk{B}{1} & \\
+$m=2$, $\cos\theta=\frac35$: & \mk{M}{1} & \\
+$\bigl(\tfrac35+\tfrac45\sqrt2,\ \tfrac45-\tfrac35\sqrt2\bigr)$. & \mk{A}{1} & \\
+\mpart{(ii)(b)}
+$(a\cos\theta+b\sqrt m\sin\theta)^2+(a\sin\theta-b\sqrt m\cos\theta)^2$ & \mk{M}{1} & \\
+$=a^2+mb^2$. & \mk{A}{1} & \\
+With $m=2$: $a^2+2b^2=11$, so $a=3$, $b=1$. & \mk{B}{1} & \\
+$\cos\theta=\frac35$: & \mk{M}{1} & \\
+$\bigl(\tfrac95+\tfrac45\sqrt2,\ \tfrac{12}5-\tfrac35\sqrt2\bigr)$. & \mk{A}{1} & \\
+\mpart{(ii)(c)}
+$(a\cosh\theta+\sqrt m\sinh\theta)^2-(a\sinh\theta+\sqrt m\cosh\theta)^2$ & \mk{M}{1} & \\
+$=a^2-m$. & \mk{A}{1} & \\
+With $m=2$: $a^2-2=7$, $a=3$. & \mk{M}{1} & \\
+$\cosh\theta=\frac{13}5$, $\sinh\theta=\frac{12}5$: & \mk{M}{1} & \\
+$\bigl(\tfrac{39}5+\tfrac{12}5\sqrt2,\ \tfrac{36}5+\tfrac{13}5\sqrt2\bigr)$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Other points are equally acceptable if they are on the curve and meet the definition: \emph{non-integer} means that none of
+the coordinates' rational parts $a,b$ (or $p,q,r,s$) is an integer.
+\item \textbf{Alternative for (ii)(c)} (official): $(a\sec\theta+\sqrt m\tan\theta)^2-(a\tan\theta+\sqrt m\sec\theta)^2=a^2-m$ with
+$\sec\theta=\frac{13}5$, $\tan\theta=\frac{12}5$ gives the same point.
+\item The \SOL{} also suggests $x+y=7/(x-y)$: choose $x-y=a+b\sqrt2$ with rational $a,b$ and solve.
+\item The report: many ignored that $p,q,r,s$ must be rational, or chose $\theta=\pi/4$ and similar rather than a rational
+$\cos\theta$.
+\end{examnotes}
+\verified{every quoted point lies on its curve (exact surd arithmetic).}
+
+%% =====================================================================
+\question{6}{Root loci}
+\provenance{official}{\MS, Q6 (pp.~10--11); origin exclusion added. Working written out from the scheme.}
+\qsummary{For real $p$, show how the real and imaginary parts of a root of $z^2+pz+1=0$ are restricted and find the set of all such
+roots. Repeat, with a sketch, for $pz^2+z+1=0$ and $pz^2+p^2z+2=0$.}
+
+\begin{marktable}
+\mpart{$z^2+pz+1=0$}
+Real and imaginary parts of $(x+\ii y)^2+p(x+\ii y)+1=0$: $x^2-y^2+px+1=0$, $(2x+p)y=0$. & \mk{M}{1} & \\
+So $p=-2x$, or $y=0$ and then $x\ne0$, $p=-(x^2+1)/x$. & \mk{A}{1} & AG.\\
+$y=0$: every point of the real axis except $x=0$. & \mk{B}{1} & \\
+$p=-2x$: the first equation becomes $x^2+y^2=1$, & \mk{M}{1} & \\
+a circle, centre $O$, radius 1. & \mk{A}{1} & \\
+\mpart{$pz^2+z+1=0$}
+$px^2-py^2+x+1=0$, \ $(2px+1)y=0$. & \mk{M}{1}\mk{A}{1} & \\
+So $p=-\frac1{2x}$, or $y=0$ with $p=-(x+1)/x^2$. & \mk{A}{1} & \\
+$y=0$: the real axis except $x=0$. & \mk{B}{1} & \\
+$p=-\frac1{2x}$: $x^2-y^2=2x(x+1)$, i.e.\ $(x+1)^2+y^2=1$, a circle centre $(-1,0)$ radius 1, \emph{without the origin}. &
+\mk{M}{1} & \\
+Sketch (middle diagram). & \mk{G}{1} & \\
+\mpart{$pz^2+p^2z+2=0$}
+$px^2-py^2+p^2x+2=0$, \ $(2x+p)py=0$ \ ($p\ne0$, else $2=0$). & \mk{M}{1}\mk{A}{1} & \\
+$y=0$: $xp^2+x^2p+2=0$ needs real $p$: $x^4-8x\ge0$, $p=\dfrac{-x^2\pm\sqrt{x^4-8x}}{2x}$, & \mk{M}{1} & \\
+giving the real axis with $x<0$ or $x\ge2$. & \mk{A}{1} & \\
+$p=-2x$: $-2x^3+2xy^2+4x^3+2=0$, & \mk{M}{1} & \\
+$x^3+xy^2+1=0$, \ $y^2=-\dfrac{x^3+1}{x}$ \ $(-1\le x<0)$. & \mk{A}{1} & \\
+Sketch: the curve, through $(-1,0)$ with a vertical tangent, symmetric, asymptotic to the $y$-axis. & \mk{G}{2} & \\
+The complete graph, with the parts of the real axis. & \mk{G}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[sk,width=0.36\linewidth,height=5cm,xmin=-3,xmax=3,ymin=-2.5,ymax=2.5,title={$z^2+pz+1=0$}]
+\addplot[curve,domain=0:360]({cos(x)},{sin(x)});
+\addplot[curve,domain=-2.8:2.8]{0};
+\addplot[only marks,mark=o,mark size=2.2pt] coordinates{(0,0)};
+\node[font=\scriptsize,below right] at (axis cs:1,0) {$1$}; \node[font=\scriptsize,below left] at (axis cs:-1,0) {$-1$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[sk,width=0.36\linewidth,height=5cm,xmin=-4,xmax=2,ymin=-2.5,ymax=2.5,title={$pz^2+z+1=0$}]
+\addplot[curve,domain=0:360]({-1+cos(x)},{sin(x)});
+\addplot[curve,domain=-3.8:1.8]{0};
+\addplot[only marks,mark=o,mark size=2.2pt] coordinates{(0,0)};
+\node[font=\scriptsize,below left] at (axis cs:-2,0) {$-2$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[sk,width=0.36\linewidth,height=5cm,xmin=-3,xmax=4,ymin=-4,ymax=4,title={$pz^2+p^2z+2=0$}]
+\addplot[curve,variable=\t,domain=0:0.968]({-1+t^2},{sqrt(max(0,-((-1+t^2)^3+1)/(-1+t^2)))});
+\addplot[curve,variable=\t,domain=0:0.968]({-1+t^2},{-sqrt(max(0,-((-1+t^2)^3+1)/(-1+t^2)))});
+\addplot[curve,domain=-3:-0.03]{0};
+\addplot[curve,domain=2:3.8]{0};
+\addplot[only marks,mark=o,mark size=2.2pt] coordinates{(0,0)};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(2,0)};
+\node[font=\scriptsize,above left] at (axis cs:-1,0) {$-1$}; \node[font=\scriptsize,below] at (axis cs:2,-0.1) {$2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Project note: the origin is never a root of any of the three equations (the constant term is not zero).
+\item The report: very few sketched the last locus correctly, often putting in a cusp that is not there. Assuming the roots are
+complex and using conjugates had mixed success.
+\end{examnotes}
+\verified{every root for 1201 values of $p$ lies on the stated loci, and points of each locus are roots for a real $p$; $(0,2)$ on
+the axis is not.}
+
+%% =====================================================================
+\question{7}{A drug diffusing from blood to brain}
+\provenance{official}{\MS, Q7 (p.~12). Working written out from the scheme.}
+\qsummary{Blood and brain quantities satisfy $\dot y=-2(y-z)$, $\dot z=-\dot y-3z$. Obtain the general solution; (i) solve with
+$z(0)=0$, $y(0)=5$; (ii) with $z(0)=z(1)=c$; (iii) find $c$ such that $z_2(t)=\sum_{n\le0}z_1(t-n)$ on $[0,1]$.}
+
+\begin{marktable}
+Differentiate: $\ddot y=-2(\dot y-\dot z)$. & \mk{M}{1} & \\
+Substitute for $\dot z$: $\ddot y=-2(\dot y+\dot y+3z)$. & \mk{M}{1} & \\
+Make $z$ the subject: $-2z=-2y-\dot y$. & \mk{M}{1} & \\
+Substitute: $\ddot y=-2\dot y-2\dot y-6y-3\dot y$, & \mk{M}{1} & \\
+$\ddot y+7\dot y+6y=0$. & \mk{A}{1} & \\
+$m^2+7m+6=0$, so $m=-1,-6$: & \mk{M}{1} & \\
+$y=A\ee^{-t}+B\ee^{-6t}$. & \mk{A}{1} & AG.\\
+$z=y+\frac12\dot y$ & \mk{M}{1} & \\
+$=\frac12A\ee^{-t}-2B\ee^{-6t}$. & \mk{A}{1} & AG (both $y$ and $z$).\\
+\mpart{(i)}
+$z(0)=0$: $\frac12A-2B=0$; \ $y(0)=5$: $A+B=5$. & \mk{M}{1} & Both equations.\\
+Solve: $A=4$, $B=1$. & \mk{M}{1} & \\
+$z_1(t)=2\ee^{-t}-2\ee^{-6t}$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\frac12A-2B=c$ and $\frac12A\ee^{-1}-2B\ee^{-6}=c$. & \mk{M}{1} & \\
+$A-4B=2c$, $A-4B\ee^{-5}=2\ee c$, so $4B(1-\ee^{-5})=2c(\ee-1)$. & \mk{M}{1} & \\
+$B=\dfrac c2\dfrac{\ee^5(\ee-1)}{\ee^5-1}$, \ $A=\dfrac{2c(\ee^6-1)}{\ee^5-1}$. & \mk{M}{1} & \\
+$z_2(t)=\dfrac{c(\ee^6-1)}{\ee^5-1}\ee^{-t}-\dfrac{c\,\ee^5(\ee-1)}{\ee^5-1}\ee^{-6t}$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$\sum_{n=-\infty}^0z_1(t-n)=z_1(t)+z_1(t+1)+z_1(t+2)+\dots$ & \mk{M}{1} & \\
+$=\dfrac{2\ee^{-t}}{1-\ee^{-1}}-\dfrac{2\ee^{-6t}}{1-\ee^{-6}}$ & \mk{M}{1} & Geometric series.\\
+$=\dfrac{2\ee}{\ee-1}\ee^{-t}-\dfrac{2\ee^6}{\ee^6-1}\ee^{-6t}$. & \mk{A}{1} & \\
+This equals $z_2(t)$ if $c=\dfrac{2\ee}{\ee-1}\cdot\dfrac{\ee^5-1}{\ee^6-1}$. & \mk{A}{1} & Any correct equivalent.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: equivalently $c=\frac2{1-\ee^{-1}}-\frac2{1-\ee^{-6}}$. Both coefficients must be matched; with this $c$ the
+second one, $\frac{c\,\ee^5(\ee-1)}{\ee^5-1}=\frac{2\ee^6}{\ee^6-1}$, agrees.
+\item The report: the sigma notation in (iii) and the exponential arithmetic in (ii) were the sticking points.
+\end{examnotes}
+\verified{the general solution; $A=4$, $B=1$; $z_2$; the value of $c$ and the series identity on $[0,1]$.}
+
+%% =====================================================================
+\question{8}{Fibonacci numbers and an arctan sum}
+\provenance{official}{\MS, Q8 (p.~13). Working written out from the scheme.}
+\qsummary{With $F_0=0$, $F_1=1$: (i) show $F_0F_3-F_1F_2=F_2F_5-F_3F_4$; (ii) find the values of $F_nF_{n+3}-F_{n+1}F_{n+2}$;
+(iii) prove $\arctan\frac1{F_{2r}}=\arctan\frac1{F_{2r+1}}+\arctan\frac1{F_{2r+2}}$ and sum $\sum_{r\ge1}\arctan\frac1{F_{2r+1}}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$F_0,\dots,F_5=0,1,1,2,3,5$. & \mk{B}{1} & \\
+$F_0F_3-F_1F_2=0-1=-1$ and $F_2F_5-F_3F_4=5-6=-1$, & \mk{M}{1} & \\
+so they are equal. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Consider $D=(F_nF_{n+3}-F_{n+1}F_{n+2})-(F_{n-2}F_{n+1}-F_{n-1}F_n)$ & \mk{M}{1} & A suitable expression to show is zero.\\
+$=F_n(F_{n+3}+F_{n-1})-F_{n+1}(F_{n+2}+F_{n-2})$ & \mk{M}{1} & \\
+$=F_n\bigl((F_{n+2}+F_{n+1})+(F_{n+1}-F_n)\bigr)-F_{n+1}\bigl((F_{n+1}+F_n)+(F_n-F_{n-1})\bigr)$ & \mk{M}{1} & Using the
+recurrence.\\
+$=F_n(F_{n+2}-F_n)-F_{n+1}(F_{n+1}-F_{n-1})$ & \mk{M}{1} & \\
+$=F_nF_{n+1}-F_{n+1}F_n=0$, so the value has period 2 in $n$. & \mk{M}{1} & \\
+$n=1$: $F_1F_4-F_2F_3=1$; \ $n=0$: $F_0F_3-F_1F_2=-1$. & \mk{M}{1} & \\
+The value is $1$ if $n$ is odd, & \mk{A}{1} & \\
+and $-1$ if $n$ is even. & \mk{A}{1} & \\
+\mpart{(iii)}
+$\tan\Bigl(\arctan\frac1{F_{2r+1}}+\arctan\frac1{F_{2r+2}}\Bigr)=\dfrac{F_{2r+2}+F_{2r+1}}{F_{2r+1}F_{2r+2}-1}$ &
+\mk{M}{1}\mk{A}{1} & Compound angle formula.\\
+(simplifying) $=\dfrac{F_{2r+3}}{F_{2r}F_{2r+3}}$ & \mk{M}{1} & \\
+by the recurrence and (ii) with $n=2r$, so it is $\dfrac1{F_{2r}}$. & \mk{M}{1} & \\
+Both sides are in $(0,\frac\pi2)$, which gives the identity. & \mk{A}{1} & AG.\\
+So $\arctan\frac1{F_{2r+1}}=\arctan\frac1{F_{2r}}-\arctan\frac1{F_{2r+2}}$; & \mk{M}{1} & Use of the previous result.\\
+the sum telescopes & \mk{M}{1} & Method of differences.\\
+to $\arctan\dfrac1{F_2}=\arctan1$ & \mk{A}{1} & \\
+$=\dfrac\pi4$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\enlargethispage{4\baselineskip}
+\begin{examnotes}
+\item \textbf{Official alternative for (ii):} prove the value changes sign each step, e.g.\
+$(F_nF_{n+3}-F_{n+1}F_{n+2})+(F_{n-1}F_{n+2}-F_nF_{n+1})=F_n(F_{n+3}-F_{n+1})+F_{n+2}(F_{n-1}-F_{n+1})=F_nF_{n+2}-F_{n+2}F_n=0$
+(M1 M1 M1 A1 A1), then the last three marks as above with only one starting value needed.
+\item The scheme: ``a variety of methods may appear\dots\ every solution will need very careful checking as it is easy to hide
+inability to complete this part in dense algebra.''
+\item The report: the most popular question (over 83\%); (ii) was often just the two values stated.
+\end{examnotes}
+\verified{$F_nF_{n+3}-F_{n+1}F_{n+2}=(-1)^{n+1}$ for $n<70$; the arctan identity and the sum numerically.}
+
+%% =====================================================================
+\question{9}{Measuring a pulley's moment of inertia}
+\provenance{official}{\MS, Q9 (pp.~14--15). Working written out from the scheme.}
+\qsummary{Masses $m_1>m_2$ hang over a rough pulley of radius $r$; the axle force is $P+Mg$. (i) Show the frictionless estimate of the
+moment of inertia $I$ is a given expression. (ii) With a friction couple $C$, compare the estimate and show $C<(m_1-m_2)rg$.}
+
+\begin{marktable}
+\mpart{(i)} Let $m_1$ accelerate downwards at $a$; tensions $T_1,T_2$; angular acceleration $\alpha$.\\*
+$m_1g-T_1=m_1a$. & \mk{B}{1} & \\
+$T_1r-T_2r=I\alpha$. & \mk{B}{1} & \\
+$T_2-m_2g=m_2a$. & \mk{B}{1} & \\
+$\alpha=a/r$, & \mk{B}{1} & \\
+so $T_1-T_2=Ia/r^2$. & \mk{M}{1} & \\
+Adding: $(m_1-m_2)g=\bigl(m_1+m_2+I/r^2\bigr)a$. & \mk{M}{1} & \\
+Subtracting: $T_1+T_2-(m_1+m_2)g=(m_2-m_1)a$. & \mk{M}{1} & \\
+Pulley, vertically: $P+Mg=Mg+T_1+T_2$, so $P=T_1+T_2$. & \mk{B}{1} & \\
+Eliminating $a$: $\bigl(m_1+m_2+I/r^2\bigr)\bigl((m_1+m_2)g-P\bigr)=(m_1-m_2)^2g$. & \mk{M}{1} & \\
+$\dfrac I{r^2}=\dfrac{(m_1-m_2)^2g}{(m_1+m_2)g-P}-(m_1+m_2)$ & \mk{M}{1} & Making $I$ the subject.\\
+$I=\dfrac{\bigl((m_1+m_2)P-4m_1m_2g\bigr)r^2}{(m_1+m_2)g-P}$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$T_1r-T_2r-C=I\alpha$, so $T_1-T_2-C/r=Ia/r^2$. & \mk{M}{1} & \\
+$(m_1-m_2)g-C/r=\bigl(m_1+m_2+I/r^2\bigr)a$. & \mk{M}{1} & \\
+$m_1+m_2+\dfrac I{r^2}=\dfrac{(m_1-m_2)\bigl((m_1-m_2)g-C/r\bigr)}{(m_1+m_2)g-P}$. & \mk{M}{1} & \\
+$I=\dfrac{\bigl((m_1+m_2)P-4m_1m_2g\bigr)r^2-(m_1-m_2)Cr}{(m_1+m_2)g-P}$, & \mk{M}{1}\mk{A}{1} & \\
+smaller than $(*)$. & \mk{B}{1} & Needs support from the expression for $I$ or a sound argument.\\
+From $(m_1-m_2)g-C/r=\bigl(m_1+m_2+I/r^2\bigr)a$ & \mk{M}{1} & \\
+and $a>0$: \ $(m_1-m_2)g-C/r>0$, & \mk{M}{1} & \\
+$C<(m_1-m_2)rg$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The scheme: there are many routes through the algebra; effectively five equations are needed in $T_1,T_2,a,\alpha,I$ (B1
+each), M1 for each of four eliminations, M1 making $I$ the subject and A1 for the result.
+\item Project note: $(m_1+m_2)g-P=(m_1-m_2)a>0$, so the denominator is positive.
+\item The report: attempted by only a couple of dozen, the least successful question; usually the full set of equations of motion
+was missing.
+\end{examnotes}
+\verified{the linear equations solved symbolically for $I$, with and without $C$.}
+
+%% =====================================================================
+\question{10}{A ring on a hoop with an elastic string}
+\provenance{official}{\MS, Q10 (pp.~16--17). Working written out from the scheme.}
+\qsummary{A ring on a smooth vertical hoop, radius $a$, is joined to the top by an elastic string of natural length $a$, and starts
+from the bottom, first resting as the string goes slack. Find the modulus; show the reaction is
+$(12\cos^2\phi-15\cos\phi+5)mg$ and never zero.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=Latex]
+\coordinate (O) at (0,0); \coordinate (Top) at (0,2); \coordinate (Ring) at (-20:2);
+\coordinate (Ring) at ({2*sin(70)},{-2*cos(70)});
+\draw[thick] (O) circle (2);
+\draw (Top)--(Ring)--(O)--(0,-2) (O)--(Top);
+\fill (Ring) circle (2.5pt);
+\draw[->,thick] (Ring)--($(Ring)!0.35!(Top)$) node[right] {$T$};
+\draw[->,thick] (Ring)--($(Ring)!-0.35!(O)$) node[right] {$R$};
+\draw[->,thick] (Ring)--($(Ring)+(0,-0.9)$) node[below] {$mg$};
+\node at ($(Top)+(-72:0.6)$) [font=\footnotesize] {$\phi$};
+\node at (-55:0.55) [font=\footnotesize] {$2\phi$};
+\node[left] at (O) {$O$}; \node[left] at (0,-1) {$a$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Modulus $\lambda$ (PE zero at the centre)}
+String length is $2a\cos\phi$, so it goes slack at $\phi=\pi/3$, when the ring is $\frac a2$ above the centre. Conserve energy,
+gravitational and elastic: & \mk{M}{1} & \\
+the height $\frac a2$ above the centre. & \mk{B}{1} & \\
+$-mga+\dfrac{\lambda a^2}{2a}=mg\dfrac a2$, & \mk{A}{1} & \\
+$\lambda=3mg$. & \mk{A}{1} & \\
+\mpart{General position}
+Conserve energy from the start, & \mk{M}{1} & \\
+the ring being at angle $2\phi$ from the downward vertical at $O$: & \mk{B}{1} & \\
+$-mga+\dfrac{\lambda a^2}{2a}=\dfrac{\lambda(2a\cos\phi-a)^2}{2a}-mga\cos2\phi+\tfrac12mv^2$. & \mk{A}{2} & One off per error.\\
+$\dfrac{mv^2}a=3mg-2mg+4mg\cos^2\phi-2mg-3mg(4\cos^2\phi-4\cos\phi+1)$ & \mk{M}{1}\mk{M}{1} & Double angle formula (may be earned
+later); simplifying.\\
+$=mg(-8\cos^2\phi+12\cos\phi-4)$. & \mk{A}{1} & \\
+\mpart{Reaction}
+Radially inwards: & \mk{M}{1} & \\
+$T\cos\phi-R-mg\cos2\phi=\dfrac{mv^2}a$, & \mk{A}{2} & One off per error.\\
+with $T=\dfrac{\lambda(2a\cos\phi-a)}{a}=3mg(2\cos\phi-1)$, & \mk{M}{1} & Hooke's law.\\
+and substituting for $v^2/a$: & \mk{M}{1} & \\
+$R=mg\bigl(4-12\cos\phi+8\cos^2\phi-2\cos^2\phi+1+6\cos^2\phi-3\cos\phi\bigr)$ & \mk{M}{1} & Simplification.\\
+$=mg(12\cos^2\phi-15\cos\phi+5)$. & \mk{A}{1} & AG.\\
+$R=12mg\Bigl[\bigl(\cos\phi-\tfrac58\bigr)^2+\tfrac5{192}\Bigr]$ (or discriminant $15^2-240=-15$), & \mk{M}{1} & Completing the
+square or discriminant.\\
+so $R>0$: it is never zero. & \mk{A}{1} & Including the conclusion.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the most popular non-pure question. A clear diagram mattered; sign errors in the general energy equation were
+common.
+\end{examnotes}
+\verified{$\lambda=3mg$; $v^2$; $R$; the discriminant; and a numerical integration of the motion, which reproduces $R$ and comes to
+rest at $\phi=\pi/3$.}
+
+%% =====================================================================
+\question{11}{A particle falling with a rope}
+\provenance{official}{\MS, Q11 (pp.~18--19). Working written out from the scheme.}
+\qsummary{A rope (length $2L$, mass $2M$) is fixed at $P$, with a particle (mass $m$) on the other end released from $P$. Using
+energy, find the particle's speed after falling $x$; show its acceleration is a given expression, greater than $g$.}
+
+\begin{marktable}
+Take PE zero at $P$. Initially the rope is a loop of two halves of length $L$: PE $=-2Mg\dfrac L2$. & \mk{B}{1} & \\
+After falling $x$, the fixed part has length $L+\frac12x$ and the moving part $L-\frac12x$. Particle KE $\frac12mv^2$, & \mk{B}{1} & \\
+particle PE $-mgx$. & \mk{B}{1} & \\
+Rope PE: the top length $x$ of the fixed part, $-\dfrac x{2L}2Mg\dfrac x2$, plus the doubled part below depth $x$,
+$-\Bigl(1-\dfrac x{2L}\Bigr)2Mg\Bigl(x+\tfrac12\bigl(L-\tfrac12x\bigr)\Bigr)$. & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+KE of the moving rope: $\dfrac12\,\dfrac{L-\frac12x}{2L}\,2M\,v^2$. & \mk{B}{1} & \\
+Energy conservation: total $=-MgL$. & \mk{M}{1} & \\
+$v^2\Bigl(mL+ML-\dfrac{Mx}2\Bigr)=g\Bigl(2mxL+2MLx-\dfrac{Mx^2}2\Bigr)$, & \mk{M}{1} & \\
+$v^2=\dfrac{2gx\bigl(mL+ML-\frac14Mx\bigr)}{mL+ML-\frac12Mx}$. & \mk{A}{1} & AG.\\
+\mpart{Acceleration} Write $D=mL+ML-\frac12Mx$ and $N=mL+ML-\frac14Mx$.\\*
+Differentiate with respect to $t$ (or use $\frac{\dd(v^2)}{\dd x}=2a$): & \mk{M}{1} & \\
+LHS $2v\dfrac{\dd v}{\dd t}$, & \mk{A}{1} & \\
+RHS $\dfrac{D\cdot2gv\,D-2gxN\cdot\bigl(-\frac12Mv\bigr)}{D^2}$. & \mk{A}{2} & One off per error.\\
+So $\dfrac{\dd v}{\dd t}=\dfrac{g\bigl(D^2+\frac12MxN\bigr)}{D^2}$, & \mk{M}{1} & \\
+$\dfrac{\dd v}{\dd t}=g+\dfrac{Mgx\bigl(mL+ML-\frac14Mx\bigr)}{2\bigl(mL+ML-\frac12Mx\bigr)^2}$. & \mk{A}{1} & AG.\\
+For $0<x\le2L$: $ML-\frac14Mx\ge\frac12ML$, & \mk{M}{1} & \\
+so $N>0$; & \mk{A}{1} & \\
+$Mgx>0$ and the denominator is twice a square, & \mk{E}{1} & \\
+so the extra term is positive and the acceleration exceeds $g$. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\enlargethispage{4\baselineskip}
+\begin{examnotes}
+\item \textbf{Official alternative for the rope's PE} (M1 A1 A1): the fixed part
+$-\frac{L+x/2}{2L}2Mg\,\frac{L+x/2}2$ and the moving part $-\frac{L-x/2}{2L}2Mg\,\frac{L+3x/2}2$.
+\item Project note: at the instant of release ($x=0$) the acceleration equals $g$; it exceeds $g$ for $x>0$.
+\item The report: the rope's potential energy was the difficulty; candidates often did not say how they had split the rope or where
+PE was measured from.
+\end{examnotes}
+\verified{$v^2$ solved from the energy equation symbolically; the acceleration equals $\frac12\,\dd(v^2)/\dd x$.}
+
+%% =====================================================================
+\question{12}{Distance from a random point to the nearest face}
+\provenance{official}{\MS, Q12 (pp.~20--21). Working written out from the scheme.}
+\qsummary{(i) For a point in an equilateral triangle of height 1, show the distances to the sides sum to 1; for a uniform random
+point, sketch where the first distance is least, find the density of the least distance and its mean. (ii) Find the mean distance to
+the closest face for a random point in a regular tetrahedron of height 1.}
+
+\begin{marktable}
+\mpart{(i)}
+Area $ABP+BCP+CAP=$ area $ABC$. & \mk{E}{1} & \\
+With side $d$: $\frac12x_1d+\frac12x_2d+\frac12x_3d=\frac12\cdot1\cdot d$, & \mk{M}{1} & \\
+so $x_1+x_2+x_3=1$. & \mk{A}{1} & AG.\\
+$X_1$ is least in the triangle $R$ with vertices $A$, $B$ and the centroid (sketch). & \mk{B}{1} & \\
+By symmetry take $X_1=\min$; the probability of a thin strip of $R$ parallel to $AB$ at distance $x$ is proportional to its area, &
+\mk{E}{1} & \\
+and its length, by similar triangles, is proportional to $\frac13-x$; so $\f(x)=k(\frac13-x)$. & \mk{E}{1} & \\
+$\int_0^{1/3}k\bigl(\tfrac13-x\bigr)\dd x=1$, & \mk{M}{1} & \\
+$k\Bigl[-\tfrac12\bigl(\tfrac13-x\bigr)^2\Bigr]_0^{1/3}=1$, & \mk{M}{1} & \\
+$k=18$, & \mk{A}{1} & \\
+$\f(x)=6(1-3x)$ on $0\le x\le\frac13$, and $0$ otherwise. & \mk{A}{1} & AG.\\
+$\E(X)=\int_0^{1/3}6x(1-3x)\,\dd x$ & \mk{M}{1}\mk{A}{1} & \\
+$=\bigl[3x^2-6x^3\bigr]_0^{1/3}$ & \mk{A}{1} & \\
+$=\frac19$. & \mk{A}{1} & \\
+\mpart{(ii)}
+Now $x_1+x_2+x_3+x_4=1$ (volumes), & \mk{B}{1} & \\
+and $\g(x)=k'\bigl(\frac14-x\bigr)^2$ on $0\le x\le\frac14$. & \mk{M}{1} & \\
+$k'\Bigl[-\tfrac13\bigl(\tfrac14-x\bigr)^3\Bigr]_0^{1/4}=1$, & \mk{A}{1} & \\
+$k'=192$. & \mk{A}{1} & \\
+$\E(X)=\int_0^{1/4}12x(1-4x)^2\,\dd x=\bigl[6x^2-32x^3+48x^4\bigr]_0^{1/4}$ & \mk{M}{1} & \\
+$=\frac1{16}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=3.6]
+\coordinate (A) at (90:1); \coordinate (B) at (-30:1); \coordinate (C) at (210:1); \coordinate (G) at (0,0);
+\fill[blue!12] (A)--(B)--(G)--cycle;
+\draw[thick] (A)--(B)--(C)--cycle; \draw (A)--(G)--(B);
+\draw[dashed] ($(A)!0.3!(G)$)--($(B)!0.3!(G)$);
+\node[above] at (A) {$A$}; \node[right] at (B) {$B$}; \node[left] at (C) {$C$}; \node at (0.3,0.22) {$R$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item \textbf{Official alternative for the density:} $\Prob(X>x)\propto(\frac13-x)^2$ (E1 E1); $\Prob(X>0)=1$ gives
+$\Prob(X>x)=9(\frac13-x)^2$ (M1); $\mathrm F(x)=1-9(\frac13-x)^2$ (A1); $\f=\mathrm F'=6(1-3x)$ (M1 A1).
+\item The report: deriving the density, directly or through the cdf, was the stumbling block, often for lack of clear explanation.
+\end{examnotes}
+\verified{both means and the density by Monte Carlo with $2\times10^6$ points; both densities integrate to 1.}
+
+%% =====================================================================
+\question{13}{Truncated and folded normal variables}
+\provenance{official}{\MS, Q13 (pp.~22--23); one slip corrected. Working written out from the scheme.}
+\qsummary{(i) Show the given formula for the mean of a standard normal $Z$ conditional on $a<Z<b$. (ii) For $X\sim N(\mu,\sigma^2)$,
+express $\E(X\mid X>0)$ through $Z$, find $m=\E|X|$, and find $\Var|X|$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(z<Z<z+\delta z\mid a<Z<b)=\dfrac{\Prob(z<Z<z+\delta z)}{\Prob(a<Z<b)}$ & \mk{M}{1} & \\
+$=\dfrac{\frac1{\sqrt{2\pi}}\ee^{-z^2/2}\,\delta z}{\Phi(b)-\Phi(a)}$. & \mk{M}{1}\mk{A}{1} & \\
+So the conditional mean is $\dfrac{\int_a^bz\ee^{-z^2/2}\dd z}{\sqrt{2\pi}\,(\Phi(b)-\Phi(a))}$ & \mk{M}{1} & \\
+$=\dfrac{\bigl[-\ee^{-z^2/2}\bigr]_a^b}{\sqrt{2\pi}\,(\Phi(b)-\Phi(a))}$ & \mk{A}{1} & \\
+$=\dfrac{\ee^{-a^2/2}-\ee^{-b^2/2}}{\sqrt{2\pi}\,(\Phi(b)-\Phi(a))}$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\E(X\mid X>0)=\E(\mu+\sigma Z\mid\mu+\sigma Z>0)$ & \mk{M}{1} & \\
+$=\mu+\E(\sigma Z\mid\mu+\sigma Z>0)$ & \mk{M}{1} & \\
+$=\mu+\sigma\,\E\bigl(Z\mid Z>-\mu/\sigma\bigr)$. & \mk{M}{1}\mk{A}{1} & AG.\\
+$m=\E(X\mid X>0)\Prob(X>0)+\E(-X\mid X<0)\Prob(X<0)$ & \mk{M}{1} & \\
+$=\bigl(\mu+\sigma\E(Z\mid Z>-\mu/\sigma)\bigr)\Prob(Z>-\mu/\sigma)-\E(X\mid X<0)\Prob(Z<-\mu/\sigma)$ & \mk{M}{1} & \\
+From (i), with $\Phi=\Phi(-\mu/\sigma)$: $\E(Z\mid Z>-\mu/\sigma)=\dfrac{\ee^{-\mu^2/2\sigma^2}}{\sqrt{2\pi}(1-\Phi)}$,
+$\E(Z\mid Z<-\mu/\sigma)=\dfrac{-\ee^{-\mu^2/2\sigma^2}}{\sqrt{2\pi}\,\Phi}$, so & \mk{M}{1}\mk{A}{1} & \\
+$m=\mu(1-\Phi)-\mu\Phi+2\sigma\dfrac{\ee^{-\mu^2/2\sigma^2}}{\sqrt{2\pi}}$ & \mk{M}{1} & \\
+$=\mu\bigl(1-2\Phi(-\mu/\sigma)\bigr)+\sigma\sqrt{2/\pi}\;\ee^{-\mu^2/2\sigma^2}$. & \mk{A}{1} & AG. (The scheme's last line omits
+$\sigma$.)\\
+$\Var X=\sigma^2$, so $\E(X^2)=\mu^2+\sigma^2$. & \mk{M}{1} & \\
+$\Var|X|=\E(|X|^2)-m^2$ & \mk{M}{1} & \\
+$=\E(X^2)-m^2$ & \mk{A}{1} & \\
+$=\mu^2+\sigma^2-m^2$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: integrating $|x|$ against the density of $X$ directly is equally valid for $m$ (``hence, or otherwise'').
+\end{examnotes}
+\verified{the conditional mean for three intervals, and $\E|X|$ and $\Var|X|$ for three choices of $(\mu,\sigma)$, by numerical
+integration.}
+
+\end{document}

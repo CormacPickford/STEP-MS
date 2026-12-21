@@ -1,0 +1,643 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2012}{II}{https://step.maths.org/sites/default/files/stepdbquestions/12/12-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/12/12-S2.tex}
+\newcommand{\MS}{the official 2012 STEP~2 mark scheme (Cambridge Assessment)}
+\newcommand{\SOL}{Cambridge Assessment, \emph{STEP Solutions 2012}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2012}}
+\pgfplotsset{branch/.style={thick,blue!70!black,samples=120},
+  lab/.style={xticklabel style={anchor=north west,inner sep=2pt,font=\footnotesize,fill=white}}}
+\tikzset{asy/.style={dashed,black!55}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2012}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/12/12-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme (16 typed pages; file ``STEP 2 2012 Mark
+Scheme.pdf'' in the STEP Support Programme's public Google Drive folder of past mark schemes,
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). Every page was read. Every mark, its type and the
+notes to markers come from that scheme. The working shown here has been written out more fully for this project and checked against
+the scheme, against the official \SOL{} and by computer (\texttt{2012/verify/verify\_2012\_S2.py}). Notes marked ``project note''
+are this project's additions, not Cambridge's. Every final answer in the scheme is correct; four slips in its working are
+corrected (listed below).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{91}{72}{60}{31}{9.0&25.7&41.9&85.2}{Source: official \ER. The report prints the same cumulative \% (85.2) for grade~3 on Papers II and III, which may be a slip. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and slips in the official scheme}
+The questions were read from the database's \LaTeX{} source (\texttt{12-S2.tex}), downloaded directly. No transcription slip was
+found. The official scheme has these slips in its working (none changes an answer or a mark):
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q5(ii):} the numerator equation is printed as $(x-a)(x-b)[2x-a-b]+[2x-a-b]=0$; the second sign must be $-$.
+\item \textbf{Q8:} ``since $\beta>\alpha$, $u_2-u_1>0$'' should start the induction with $u_1-u_0>0$.
+\item \textbf{Q10:} moments about $O$ is printed as $\mu(R_1-R_2)r=Wr\sin\phi\sin\theta$; the left side is $\mu(R_1+R_2)r$.
+\item \textbf{Q13:} the integrated terms in the integrations by parts have the wrong sign (they vanish, so no result changes).
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+The official scheme also uses \textbf{G} for a graph or sketch mark (treat as B).
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Coefficients in power series & (i) $15$; coefficient of $x^n$ is $\frac12(k+1)(k+2)$ for $n=6k$ or $6k+3$, else $0$. (ii) $55,\ 55,\ 650$.\\
+2 & Polynomial functional equations & (i) $x+b$, $-2x+b$ ($b$ arbitrary). (ii) $2-x^2$, $\frac12(x^2+1)$.\\
+3 & A substitution for integrals & $\frac23$, \ $\frac7{15}$.\\
+4 & The limit defining e & Inequalities $(1+\frac1n)^n<\ee<(1+\frac1n)^{n+1/2}$, then squeeze.\\
+5 & Curve sketching & Stationary points $x=\frac{a+b}2$ and $\frac12\bigl(a+b\pm\sqrt{(b-a)^2+4}\bigr)$; for $b=a+2$ only $a+1\pm\sqrt2$.\\
+6 & Cyclic quadrilaterals & $\cos\theta=\frac{a^2+d^2-b^2-c^2}{2(ad+bc)}$, $\sin\theta=\frac{2Q}{ad+bc}$; Heron's formula.\\
+7 & Chords through a centroid & $\lambda_1$ as given; $\sum GX_i/GY_i=3$.\\
+8 & A recurrence relation & $p=\frac{\alpha^2+\beta^2-q^2}{\alpha\beta}$; $\beta=\alpha+q$ gives an arithmetic progression.\\
+9 & A tennis serve & Three inequalities, the last $\tan\alpha<\frac{h(b^2-2a^2)}{ab(b-a)}$.\\
+10 & A rod inside a cylinder & $\tan\theta=\frac{\mu r^2}{r^2-a^2(1+\mu^2)}$; $\lambda<\phi$.\\
+11 & Particles fired into a block & $V_n=\frac{2nu}{2k+n(n+1)}$; $N$ collisions.\\
+12 & Light switches & $\frac{1+2p}8$; $\frac{1-p}{1+2p}$; $\frac14<p<\frac5{14}$.\\
+13 & Nearest supermarket & $\ee^{-\pi ky^2}$; $\E(Y)=\frac1{2\sqrt k}$; $\Var(Y)=\frac{4-\pi}{4\pi k}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Coefficients in power series}
+\provenance{official}{\MS, Q1 (pp.~1--2). Working written out from the scheme.}
+\qsummary{Give the general term of $(1-x^6)^{-2}$. (i) Find the coefficient of $x^{24}$, then of $x^n$, in
+$(1-x^6)^{-2}(1-x^3)^{-1}$. (ii) With a further factor $(1-x)^{-1}$, show the coefficient of $x^{24}$ is 55 and find those of
+$x^{25}$ and $x^{66}$.}
+
+\begin{marktable}
+$(1-x^6)^{-2}=1+2x^6+3x^{12}+4x^{18}+5x^{24}+\dots$ & \mk{B}{1} & Enough terms to see what is going on.\\
+General term $(n+1)x^{6n}$. & \mk{B}{1} & Implies the previous B1.\\
+\mpart{(i)}
+$(1-x^3)^{-1}=1+x^3+x^6+x^9+\dots$ & \mk{B}{1} & \\
+The $x^{24}$ term: $1\cdot x^{24}+2x^6x^{18}+3x^{12}x^{12}+4x^{18}x^6+5x^{24}\cdot1$, & \mk{M}{1} & \\
+coefficient $1+2+3+4+5=15$. & \mk{A}{1} & \\
+Coefficient of $x^n$: \ $0$ if $n\equiv1,2,4,5\pmod 6$;\newline
+$\frac12(k+1)(k+2)$ if $n=6k+3$;\newline
+$\frac12(k+1)(k+2)$ if $n=6k$. & \mk{B}{1}\mk{B}{1}\mk{B}{1} & One for each case correct.\\
+\mpart{(ii)}
+Only multiples of 3 from $(1-x)^{-1}$ can contribute to $x^{24}$. Pair each term $x^{m}$ ($m=0,3,\dots,24$) of the
+first two brackets with $x^{24-m}$ from the third. The coefficients of $x^m$ are $T_{k+1}=\frac12(k+1)(k+2)$ for $m=6k,6k+3$,
+so the total is $T_5+2(T_4+T_3+T_2+T_1)=15+2(10+6+3+1)$
+& \mk{M}{1}\mk{M}{1}\mk{M}{1} & M1 for keeping one term fixed from any bracket; M1 for the second bracket; M1 for a fully correct method.\\
+$=55$. & \mk{A}{1} & AG. Equivalently $5\cdot1+4\cdot3+3\cdot5+2\cdot7+1\cdot9$.\\
+The coefficient of $x^{25}$ is $55$, & \mk{B}{1} & \\
+since the extra $x$ only replaces $1$ by $x$, $x^3$ by $x^4$, \dots\ in the third bracket, with the same coefficients. & \mk{E}{1} &
+Some credible reasoning, or the working repeated.\\
+$x^{66}$ ($66=6\cdot11$): collect $12x^{66}\times(\text{ways of }x^0)$ & \mk{M}{1} & The scheme orders the terms by the first bracket
+$(1-x^6)^{-2}$ and counts $x^{66-6j}$ from the other two.\\
+$+\,11x^{60}\times(\text{ways of }x^6)$ & \mk{M}{1} & \\
+$+\,10x^{54}\times(\text{ways of }x^{12})$ & \mk{M}{1} & \\
+$+\dots+1x^0\times(\text{ways of }x^{66})$, all the way down, & \mk{M}{1} & \\
+$=12\cdot1+11\cdot3+10\cdot5+9\cdot7+\dots+2\cdot21+1\cdot23$ & \mk{M}{1} & \\
+$=650$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\enlargethispage{4\baselineskip}
+\begin{examnotes}
+\item In general the coefficient of $x^{6n}$ is $\sum_{r=0}^{n}(n+1-r)(2r+1)=\sum_{r=1}^{n+1}r^2=\frac16(n+1)(n+2)(2n+3)$, giving
+$650$ at $n=11$. Proof of this general form is not required.
+\item The report: formulae in (i) were often wrong even from otherwise strong candidates; wrong numbers usually came from sign errors
+(all terms are positive).
+\end{examnotes}
+\verified{the series coefficients by direct expansion up to $x^{100}$, including $15$, the general formula, $55$, $55$ and $650$.}
+
+%% =====================================================================
+\question{2}{Polynomial functional equations}
+\provenance{official}{\MS, Q2 (pp.~2--3). Working written out from the scheme.}
+\qsummary{State the degree of $\mathrm p(\mathrm q(x))$. (i) Show that $\mathrm p(\mathrm p(\mathrm p(x)))-3\mathrm p(x)=-2x$ forces
+$\mathrm p$ to be linear, and find all solutions. (ii) Find all polynomials with $2\mathrm p(\mathrm p(x))+3\mathrm p(x)^2-4\mathrm p(x)=x^4$.}
+
+\begin{marktable}
+The degree is $mn$. & \mk{B}{1} & \\
+\mpart{(i)}
+If $\deg\mathrm p=n$, the three-fold composite has degree $n^3$ (and $\mathrm p(\mathrm p)$ has degree $n^2$). & \mk{B}{1} & Noted
+somewhere.\\
+$\deg(\text{LHS})\le\max(n^3,n)$ and the RHS has degree $1$; the LHS is not constant, so $n=1$. & \mk{E}{1} & Essentially correct
+reasoning.\\
+Let $\mathrm p(x)=ax+b$. Then $\mathrm p(\mathrm p(x))=a^2x+(a+1)b$, & \mk{M}{1} & \\
+$\mathrm p(\mathrm p(\mathrm p(x)))=a^3x+(a^2+a+1)b$. & \mk{M}{1} & Need not be correct yet.\\
+So $(a^3-3a+2)x+(a^2+a-2)b\equiv0$; equate \emph{both} coefficients to zero. & \mk{M}{1} & \\
+$(a^2+a-2)\bigl[(a-1)x+b\bigr]\equiv0$, i.e.\ $(a+2)(a-1)\bigl[(a-1)x+b\bigr]\equiv0$. & \mk{M}{1} & Factorising.\\
+So $a=-2$ or $a=1$. & \mk{A}{1} & Both values.\\
+In either case $b$ is arbitrary: $\mathrm p(x)=-2x+b$ \ and \ $\mathrm p(x)=x+b$. & \mk{A}{1}\mk{A}{1} & $b$ must be arbitrary. One A1
+if either is correct, but not both A1s if extra answers appear.\\
+\mpart{(ii)}
+$\deg(\text{RHS})=4$ and $\deg(\text{LHS})\le\max(n^2,2n,n)$, & \mk{E}{1} & Supporting reasoning.\\
+so $n=2$. & \mk{B}{1} & Noted or implied anywhere.\\
+With $\mathrm p=ax^2+bx+c$: $2\mathrm p(\mathrm p(x))=2a\mathrm p(x)^2+2b\mathrm p(x)+2c$, expanded, & \mk{M}{1} & \\
+$3\mathrm p(x)^2=3\bigl[a^2x^4+2abx^3+(2ac+b^2)x^2+2bcx+c^2\bigr]$ (and subtract $4\mathrm p(x)$). & \mk{M}{1} & \\
+Equate coefficients with $x^4$. & \mk{M}{1} & \\
+$x^4$: $2a^3+3a^2-1=(a+1)^2(2a-1)=0$, so $a=-1$ or $\frac12$. & \mk{A}{1} & From correct terms.\\
+$x^3$: $2ab(2a+3)=0$, so $b=0$. & \mk{A}{1} & From correct terms.\\
+$x^2$ (with $b=0$): $2a(2ac+3c-2)=0$. $a=-1$ gives $c=2$: $\mathrm p(x)=2-x^2$. & \mk{A}{1} & \\
+$a=\frac12$ gives $c=\frac12$: $\mathrm p(x)=\frac12(x^2+1)$. & \mk{A}{1} & \\
+Check $x^1$: $2b(2ac+b+3c-2)=0$ holds as $b=0$; $x^0$: $c(2ac+3c-2)=0$ holds. & \mk{E}{1} & Both checks must be visible.\\
+\end{marktable}
+\qtotal
+\enlargethispage{4\baselineskip}
+\begin{examnotes}
+\item The report: the second most popular and highest-scoring pure question. Many candidates missed that each family in (i) has an
+arbitrary constant.
+\end{examnotes}
+\verified{both systems of coefficient equations solved completely (only the four solutions given), and that a constant $\mathrm p$
+fails in (i).}
+
+%% =====================================================================
+\question{3}{A substitution for integrals}
+\provenance{official}{\MS, Q3 (pp.~3--4). Working written out from the scheme.}
+\enlargethispage{3\baselineskip}
+\qsummary{Show that $\int_0^\infty\f\bigl(x+\sqrt{1+x^2}\bigr)\dd x=\frac12\int_1^\infty(1+t^{-2})\f(t)\,\dd t$. Hence evaluate
+$\int_0^\infty\dd x/(2x^2+1+2x\sqrt{x^2+1})$ and, using $x=\tan\theta$, $\int_0^{\pi/2}\dd\theta/(1+\sin\theta)^3$.}
+
+\begin{marktable}
+Let $t=x+\sqrt{x^2+1}$. Then $\dfrac1t=\sqrt{x^2+1}-x$, \ (or $(t-x)^2=x^2+1$) & \mk{M}{1} & \\
+so $x=\frac12\bigl(t-t^{-1}\bigr)$. & \mk{A}{1} & \\
+$\dd x=\frac12(1+t^{-2})\,\dd t$. & \mk{B}{1} & \\
+$x:0\to\infty$ gives $t:1\to\infty$. & \mk{B}{1} & Limits dealt with at some stage.\\
+Substitute fully: $\int_0^\infty\f\bigl(x+\sqrt{1+x^2}\bigr)\dd x=\int_1^\infty\f(t)\,\frac12(1+t^{-2})\,\dd t$ & \mk{M}{1} & \\
+$=\frac12\int_1^\infty(1+x^{-2})\f(x)\,\dd x$ (the dummy variable is free). & \mk{A}{1} & AG.\\
+\mpart{First integral}
+The denominator is $\bigl(x+\sqrt{x^2+1}\bigr)^2$, so $\f(t)=t^{-2}$. & \mk{M}{1} & ``Hence'': other methods are not accepted unless
+they use the previous substitution again.\\
+$I_1=\frac12\int_1^\infty(1+x^{-2})x^{-2}\,\dd x=\frac12\int_1^\infty(x^{-2}+x^{-4})\,\dd x$ & \mk{A}{1} & \\
+$=\frac12\Bigl[-x^{-1}-\tfrac13x^{-3}\Bigr]_1^\infty$ & \mk{A}{1} & Integration correct.\\
+$=\frac12\bigl(1+\tfrac13\bigr)=\frac23$. & \mk{A}{1} & \\
+\mpart{Second integral}
+$x=\tan\theta$, $\dd x=\sec^2\theta\,\dd\theta$. & \mk{B}{1} & This substitution is required.\\
+$\sqrt{1+x^2}=\sec\theta$. & \mk{B}{1} & Used at any stage.\\
+Limits $(0,\frac\pi2)\to(0,\infty)$. & \mk{B}{1} & \\
+$I_2=\int_0^{\pi/2}\dfrac{\sec^3\theta}{(\sec\theta+\tan\theta)^3}\,\dd\theta$, & \mk{M}{1} & \\
+$=\int_0^\infty\dfrac{\sqrt{x^2+1}}{\bigl(x+\sqrt{x^2+1}\bigr)^3}\,\dd x$. & \mk{A}{1} & \\
+Since $\sqrt{x^2+1}=\frac12(t+t^{-1})$: $\f(t)=\dfrac{\frac12(t+t^{-1})}{t^3}=\dfrac{t^2+1}{2t^4}$. & \mk{M}{1} & \\
+$I_2=\frac12\int_1^\infty\dfrac{t^2+1}{t^2}\cdot\dfrac{t^2+1}{2t^4}\,\dd t$ & \mk{A}{1} & \\
+$=\frac14\int_1^\infty\bigl(t^{-2}+2t^{-4}+t^{-6}\bigr)\dd t$ & \mk{A}{1} & \\
+$=\frac14\Bigl[-\tfrac1t-\tfrac2{3t^3}-\tfrac1{5t^5}\Bigr]_1^\infty$ & \mk{A}{1} & Integration correct.\\
+$=\frac14\bigl(1+\tfrac23+\tfrac15\bigr)=\dfrac7{15}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the second integral does \emph{not} follow from the first. Most failures came from staying with $\sin$ and $\cos$
+instead of $\tan$ and $\sec$, or from not identifying a suitable $\f$. Finding $\f$ is helpful but not essential.
+\end{examnotes}
+\verified{the identity numerically for two test functions; both integrals numerically to better than $10^{-15}$.}
+
+%% =====================================================================
+\question{4}{The limit defining e}
+\provenance{official}{\MS, Q4 (p.~5). Working written out from the scheme.}
+\qsummary{Using the series for $\ln(1+x)$: (i) compare successive terms and show $(1+\frac1n)^n<\ee$; (ii) show
+$\ln\frac{2y+1}{2y-1}>\frac1y$ and deduce $\ee<(1+\frac1n)^{n+1/2}$; (iii) conclude that $(1+\frac1n)^n\to\ee$.}
+
+\begin{marktable}
+\mpart{(i)}
+For $n>1$, $k\ge1$: $n^{k+1}>n^k$ and $k+1>k$, so $(k+1)n^{k+1}>kn^k$; & \mk{E}{1} & \\
+all terms are positive, so $\dfrac1{(k+1)n^{k+1}}<\dfrac1{kn^k}$. & \mk{E}{1} & \\
+$0<\frac1n<1$, so $\ln\bigl(1+\tfrac1n\bigr)=\tfrac1n-\tfrac1{2n^2}+\tfrac1{3n^3}-\tfrac1{4n^4}+\tfrac1{5n^5}-\dots$ is valid & \mk{E}{1} & \\
+$=\tfrac1n-\Bigl(\tfrac1{2n^2}-\tfrac1{3n^3}\Bigr)-\Bigl(\tfrac1{4n^4}-\tfrac1{5n^5}\Bigr)-\dots$ & \mk{M}{1} & \\
+$<\tfrac1n$ since each bracket is positive, & \mk{A}{1} & \\
+by the previous result. & \mk{E}{1} & Justification that each bracket is positive.\\
+Exponentiating, $1+\frac1n<\ee^{1/n}$, so $\bigl(1+\frac1n\bigr)^n<\ee$. & \mk{B}{1} & Max 4/5 for this half of (i) by a non-``hence''
+method, e.g.\ the exponential series.\\
+\mpart{(ii)}
+$\ln\dfrac{2y+1}{2y-1}=\ln\Bigl(1+\frac1{2y}\Bigr)-\ln\Bigl(1-\frac1{2y}\Bigr)$ & \mk{M}{1} & Log work.\\
+$=\Bigl(\frac1{2y}-\frac1{2(2y)^2}+\frac1{3(2y)^3}-\dots\Bigr)-\Bigl(-\frac1{2y}-\frac1{2(2y)^2}-\frac1{3(2y)^3}-\dots\Bigr)$ &
+\mk{M}{1}\mk{A}{1}\mk{A}{1} & Use of the log series; first correct; second correct.\\
+$=2\Bigl(\frac1{2y}+\frac1{3(2y)^3}+\frac1{5(2y)^5}+\dots\Bigr)$ & \mk{A}{1} & All correct.\\
+$>\frac1y$, since all the later terms are positive. & \mk{A}{1} & \\
+The series are valid as $0<\frac1{2y}<1$, i.e.\ $y>\frac12$. & \mk{E}{1} & \\
+Then $\ln\Bigl(\dfrac{2y+1}{2y-1}\Bigr)^{y}>1$. & \mk{B}{1} & \\
+Put $y=n+\frac12$: & \mk{M}{1} & \\
+$\ln\Bigl(\dfrac{2n+2}{2n}\Bigr)^{n+1/2}>1$, & \mk{A}{1} & \\
+so $\bigl(1+\frac1n\bigr)^{n+1/2}>\ee$. & \mk{A}{1} & \\
+\mpart{(iii)}
+As $n\to\infty$, $\bigl(1+\frac1n\bigr)^{n+1/2}=\bigl(1+\frac1n\bigr)^n\bigl(1+\frac1n\bigr)^{1/2}$ and the last factor $\to1$, &
+\mk{E}{1} & \\
+so $\ee$ is squeezed between $\bigl(1+\frac1n\bigr)^n$ and a quantity with the same limit. & \mk{E}{1} & An informal explanation is
+enough.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: a tight version of (iii) is $\ee\big/\sqrt{1+1/n}<(1+1/n)^n<\ee$, and both bounds tend to $\ee$. This does not
+assume beforehand that $(1+1/n)^n$ has a limit.
+\item The report: explanations were generally feeble (in particular the validity of the series), and many scored 1 of 2 in (iii) by
+being vague.
+\end{examnotes}
+\verified{each inequality numerically over a range of $n$, $k$ and $y$, including values close to $y=\frac12$ and $n=10^6$.}
+
+%% =====================================================================
+\question{5}{Sketching two rational functions}
+\provenance{official}{\MS, Q5 (pp.~6--7); one sign slip corrected. Working written out from the scheme.}
+\qsummary{(i) Sketch $y=1/((x-a)^2-1)$. (ii) Sketch $y=1/\bigl[((x-a)^2-1)((x-b)^2-1)\bigr]$, $b>a$, in the cases $b>a+2$ and
+$b=a+2$, giving the $x$-values of the stationary points.}
+
+\begin{marktable}
+\mpart{(i) Sketch (see the first diagram)}
+Vertical asymptotes $x=a-1$ and $x=a+1$. & \mk{G}{1} & \\
+Horizontal asymptote: the $x$-axis. & \mk{G}{1} & \\
+Symmetry in $x=a$. & \mk{G}{1} & \\
+Three branches: outer two like $1/x^2$, middle one $\cap$-shaped with maximum at $x=a$. & \mk{G}{1} & Ignore the position of the
+$y$-axis.\\
+\mpart{(ii) Stationary points}
+$\g'(x)=\dfrac{-2\bigl\{(x-b)[(x-a)^2-1]+(x-a)[(x-b)^2-1]\bigr\}}{[(x-a)^2-1]^2[(x-b)^2-1]^2}$. & \mk{M}{1} & May be done implicitly
+after taking logs.\\
+Set the numerator to zero: & \mk{M}{1} & \\
+$(x-a)(x-b)(2x-a-b)-(2x-a-b)=0$, so $(2x-a-b)\bigl(x^2-(a+b)x+ab-1\bigr)=0$. & \mk{M}{1} & Sensible factorisation attempt. (The
+official scheme prints $+$ for the middle $-$.)\\
+$x=\frac12(a+b)$, & \mk{A}{1} & \\
+or $x=\frac12\Bigl(a+b\pm\sqrt{(b-a)^2+4}\Bigr)$. & \mk{A}{1}\mk{A}{1} & Any sensible form.\\
+\mpart{Case $b>a+2$}
+Five branches. & \mk{G}{1} & \\
+Four vertical asymptotes $x=a\pm1$, $b\pm1$, labelled. & \mk{G}{1} & \\
+Outer branches correctly placed (positive, $\to0$). & \mk{G}{1} & \\
+Middle three correctly placed (negative, positive, negative). & \mk{G}{1} & \\
+All correct. & \mk{G}{1} & \\
+\mpart{Case $b=a+2$}
+Four branches. & \mk{G}{1} & \\
+Three vertical asymptotes $x=a-1$, $a+1=b-1$, $a+3$. & \mk{G}{1} & \\
+Outer branches correctly placed. & \mk{G}{1} & \\
+Middle two correctly placed (both negative). & \mk{G}{1} & \\
+All correct. & \mk{G}{1} & \\
+\end{marktable}
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[lab,width=0.62\linewidth,height=5cm,axis x line=middle,axis y line=none,xmin=-4,xmax=4,ymin=-4,ymax=4,
+  xtick={-1,0,1},xticklabels={$a-1$,$a$,$a+1$},restrict y to domain=-6:6,title={(i)}]
+\addplot[branch,domain=-4:-1.08]{1/(x^2-1)};
+\addplot[branch,domain=-0.93:0.93]{1/(x^2-1)};
+\addplot[branch,domain=1.08:4]{1/(x^2-1)};
+\draw[asy] (axis cs:-1,-4)--(axis cs:-1,4); \draw[asy] (axis cs:1,-4)--(axis cs:1,4);
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[lab,width=0.9\linewidth,height=5.6cm,axis x line=middle,axis y line=none,xmin=-3,xmax=7,ymin=-0.6,ymax=0.6,
+  xtick={-1,1,3,5},xticklabels={$a-1$,$a+1$,$b-1$,$b+1$},restrict y to domain=-2:2,title={$b>a+2$ (drawn with $a=0$, $b=4$)}]
+\addplot[branch,domain=-3:-1.02]{1/((x^2-1)*((x-4)^2-1))};
+\addplot[branch,domain=-0.98:0.98]{1/((x^2-1)*((x-4)^2-1))};
+\addplot[branch,domain=1.02:2.98]{1/((x^2-1)*((x-4)^2-1))};
+\addplot[branch,domain=3.02:4.98]{1/((x^2-1)*((x-4)^2-1))};
+\addplot[branch,domain=5.02:7]{1/((x^2-1)*((x-4)^2-1))};
+\foreach \v in {-1,1,3,5}{\edef\t{\noexpand\draw[asy] (axis cs:\v,-0.6)--(axis cs:\v,0.6);}\t}
+\end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+\begin{axis}[lab,width=0.9\linewidth,height=5.6cm,axis x line=middle,axis y line=none,xmin=-3,xmax=5,ymin=-1,ymax=1,
+  xtick={-1,1,3},xticklabels={$a-1$,$a+1$,$a+3$},restrict y to domain=-3:3,title={$b=a+2$ (drawn with $a=0$)}]
+\addplot[branch,domain=-3:-1.02]{1/((x^2-1)*((x-2)^2-1))};
+\addplot[branch,domain=-0.98:0.93]{1/((x^2-1)*((x-2)^2-1))};
+\addplot[branch,domain=1.07:2.98]{1/((x^2-1)*((x-2)^2-1))};
+\addplot[branch,domain=3.02:5]{1/((x^2-1)*((x-2)^2-1))};
+\foreach \v in {-1,1,3}{\edef\t{\noexpand\draw[asy] (axis cs:\v,-1)--(axis cs:\v,1);}\t}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{examnotes}
+\item Project note: when $b=a+2$, $x=\frac12(a+b)=a+1$ is an asymptote, so the only stationary points are $x=a+1\pm\sqrt2$. Near
+$x=a+1$ the curve goes to $-\infty$ on both sides.
+\item The report: the differentiation was the main difficulty, and taking out the factor $2x-a-b$ defeated many. Good attempts
+usually scored about 14.
+\end{examnotes}
+\verified{the derivative and its factorisation; where the stationary points lie; the signs of every branch; the sign slip in the
+scheme.}
+
+%% =====================================================================
+\question{6}{Area of a cyclic quadrilateral}
+\provenance{official}{\MS, Q6 (p.~8). Working written out from the scheme.}
+\qsummary{For a cyclic quadrilateral with sides $a,b,c,d$, area $Q$ and angle $DAB=\theta$, express $\cos\theta$ and $\sin\theta$;
+show $16Q^2=4(ad+bc)^2-(a^2+d^2-b^2-c^2)^2$, deduce $Q^2=(s-a)(s-b)(s-c)(s-d)$, and deduce a formula for a triangle's area.}
+
+\begin{marktable}
+Opposite angles of a cyclic quadrilateral: $\angle BCD=\pi-\theta$. & \mk{B}{1} & Noted or used, possibly implicitly.\\
+Cosine rule in $\triangle BAD$: & \mk{M}{1} & \\
+$BD^2=a^2+d^2-2ad\cos\theta$. & \mk{A}{1} & \\
+Cosine rule in $\triangle BCD$: & \mk{M}{1} & \\
+$BD^2=b^2+c^2+2bc\cos\theta$. & \mk{A}{1} & \\
+Equate the two expressions for $BD^2$ & \mk{M}{1} & \\
+and solve for $\cos\theta$: & \mk{M}{1} & \\
+$\cos\theta=\dfrac{a^2+d^2-b^2-c^2}{2(ad+bc)}$. & \mk{A}{1} & \\
+$Q=\frac12ad\sin\theta+\frac12bc\sin\theta$, using $\sin(\pi-\theta)=\sin\theta$, & \mk{M}{1} & \\
+$\sin\theta=\dfrac{2Q}{ad+bc}=\dfrac{4Q}{2(ad+bc)}$. & \mk{A}{1} & \\
+$\sin^2\theta+\cos^2\theta=1$: \ $\dfrac{16Q^2}{4(ad+bc)^2}+\dfrac{(a^2+d^2-b^2-c^2)^2}{4(ad+bc)^2}=1$ & \mk{M}{1} & \\
+$\Rightarrow16Q^2=4(ad+bc)^2-(a^2+d^2-b^2-c^2)^2$. & \mk{A}{1} & AG.\\
+$16Q^2=(2ad+2bc-a^2-d^2+b^2+c^2)(2ad+2bc+a^2+d^2-b^2-c^2)$ & \mk{M}{1} & Difference of two squares.\\
+$=\bigl[(b+c)^2-(a-d)^2\bigr]\bigl[(a+d)^2-(b-c)^2\bigr]$ & \mk{M}{1} & Completing squares.\\
+$=[b+c-a+d][b+c+a-d][a+d-b+c][a+d+b-c]$, & \mk{M}{1} & Difference of two squares in both brackets.\\
+$=(b+c+d-a)(a+b+c-d)(a+c+d-b)(a+b+d-c)$. & \mk{A}{1} & \\
+Split $16=2^4$, one $2$ per bracket, with $2s=a+b+c+d$: & \mk{M}{1} & \\
+$Q^2=\dfrac{2s-2a}2\cdot\dfrac{2s-2b}2\cdot\dfrac{2s-2c}2\cdot\dfrac{2s-2d}2=(s-a)(s-b)(s-c)(s-d)$. & \mk{A}{1} & AG.\\
+A triangle is always cyclic: let $d\to0$ (or let $D\to A$), & \mk{E}{1} & \\
+so its area is $\sqrt{s(s-a)(s-b)(s-c)}$ with $s=\frac12(a+b+c)$. & \mk{B}{1} & With or without explanation.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: many did not know what ``cyclic quadrilateral'' means or that its opposite angles are supplementary. Those past
+that hurdle scored highly.
+\end{examnotes}
+\verified{all four formulae on 200 random cyclic quadrilaterals.}
+
+%% =====================================================================
+\question{7}{Chords of a circle through the centroid}
+\provenance{official}{\MS, Q7 (p.~9). Working written out from the scheme.}
+\qsummary{$X_1,X_2,X_3$ lie on the unit circle, centre $O$; $G$ is their centroid; line $X_1G$ meets the circle again at $Y_1$ (and
+so on), with $\overrightarrow{GY_1}=-\lambda_1\overrightarrow{GX_1}$. Express $\overrightarrow{OY_1}$, find $\lambda_1$ in terms of
+the dot products $\alpha,\beta,\gamma$, and show $\sum GX_i/GY_i=3$.}
+
+\begin{marktable}
+$\vect g=\frac13(\vect x_1+\vect x_2+\vect x_3)$, so $\overrightarrow{GX_1}=\vect x_1-\vect g$ & \mk{M}{1} & \\
+$=\frac13(2\vect x_1-\vect x_2-\vect x_3)$, & \mk{A}{1} & \\
+$\overrightarrow{GY_1}=-\frac13\lambda_1(2\vect x_1-\vect x_2-\vect x_3)$, $\lambda_1>0$. & \mk{B}{1} & \\
+$\overrightarrow{OY_1}=\overrightarrow{OG}+\overrightarrow{GY_1}$ & \mk{M}{1} & \\
+$=\frac13\bigl((1-2\lambda_1)\vect x_1+(1+\lambda_1)(\vect x_2+\vect x_3)\bigr)$. & \mk{A}{1} & AG.\\
+Points on the circle satisfy $\vect x\cdot\vect x=1$. & \mk{B}{1} & Noted at any stage.\\
+So $\overrightarrow{OY_1}\cdot\overrightarrow{OY_1}=1$: & \mk{M}{1} & \\
+$9=(1-2\lambda_1)^2+2(1+\lambda_1)^2+2(1-2\lambda_1)(1+\lambda_1)\,\vect x_1\cdot(\vect x_2+\vect x_3)+2(1+\lambda_1)^2\,\vect x_2\cdot\vect x_3$
+& \mk{A}{1} & \\
+$9=1-4\lambda_1+4\lambda_1^2+2+4\lambda_1+2\lambda_1^2+2(1-2\lambda_1)(1+\lambda_1)(\beta+\gamma)+2(1+\lambda_1)^2\alpha$ &
+\mk{A}{1} & \\
+$0=-3(1-\lambda_1)(1+\lambda_1)+(1-2\lambda_1)(1+\lambda_1)(\beta+\gamma)+(1+\lambda_1)^2\alpha$ & \mk{A}{1} & \\
+As $\lambda_1>0$, divide by $1+\lambda_1$: $0=-3(1-\lambda_1)+(1-2\lambda_1)(\beta+\gamma)+(1+\lambda_1)\alpha$ & \mk{M}{1} & \\
+$0=-3+3\lambda_1+(\alpha+\beta+\gamma)+\lambda_1\alpha-2\lambda_1(\beta+\gamma)$ & \mk{M}{1} & \\
+$\lambda_1=\dfrac{3-\alpha-\beta-\gamma}{3+\alpha-2\beta-2\gamma}$. & \mk{A}{1} & AG.\\
+Similarly $\lambda_2=\dfrac{3-\alpha-\beta-\gamma}{3+\beta-2\alpha-2\gamma}$, \ $\lambda_3=\dfrac{3-\alpha-\beta-\gamma}{3+\gamma-2\alpha-2\beta}$.
+& \mk{B}{1}\mk{B}{1} & \\
+$GX_i/GY_i=1/\lambda_i$. & \mk{B}{1} & Noted or used.\\
+$\sum\dfrac{GX_i}{GY_i}=\sum\dfrac1{\lambda_i}$ & \mk{M}{1} & \\
+$=\dfrac{9+(\alpha+\beta+\gamma)-4(\alpha+\beta+\gamma)}{3-(\alpha+\beta+\gamma)}$ & \mk{M}{1} & \\
+$=\dfrac{9-3(\alpha+\beta+\gamma)}{3-(\alpha+\beta+\gamma)}=3$. & \mk{M}{1}\mk{A}{1} & Factorising to the given answer.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The result generalises to $n$ points on a circle: $\sum GX_i/GY_i=n$.
+\item Project note: $3-\alpha-\beta-\gamma\ne0$ because $|\vect x_1+\vect x_2+\vect x_3|^2=3+2(\alpha+\beta+\gamma)<9$ for distinct points.
+\item The report: the least popular pure question. The barrier was not using $\vect x\cdot\vect x=1$.
+\end{examnotes}
+\verified{$\overrightarrow{OY_i}$, $\lambda_i$ and the sum $3$ on 300 random triples of points.}
+
+%% =====================================================================
+\question{8}{A non-linear recurrence that is secretly linear}
+\provenance{official}{\MS, Q8 (pp.~10--11). Working written out from the scheme.}
+\qsummary{With $\beta-\alpha>q>0$ show $(\alpha^2+\beta^2-q^2)/\alpha\beta>2$. For $u_{n+1}=(u_n^2-q^2)/u_{n-1}$, $u_0=\alpha$,
+$u_1=\beta$, prove $u_n(u_n+u_{n+2})=u_{n+1}(u_{n-1}+u_{n+1})$ and $u_{n+1}-pu_n+u_{n-1}=0$; show the sequence increases if
+$\beta>\alpha+q$, and comment on $\beta=\alpha+q$.}
+
+\begin{marktable}
+$\beta-\alpha>q>0\Rightarrow\beta^2-2\alpha\beta+\alpha^2>q^2$ & \mk{M}{1} & \\
+$\Rightarrow\dfrac{\alpha^2+\beta^2-q^2}{\alpha\beta}-2>0$ \ (as $\alpha,\beta>0$). & \mk{A}{1} & AG.\\
+$q^2=u_n^2-u_{n+1}u_{n-1}=u_{n+1}^2-u_{n+2}u_n$ & \mk{M}{1} & Equating for $q^2$.\\
+Rearrange and factorise: $u_n(u_n+u_{n+2})=u_{n+1}(u_{n-1}+u_{n+1})$. & \mk{A}{1} & AG.\\
+So $\dfrac{u_n+u_{n+2}}{u_{n+1}}=\dfrac{u_{n-1}+u_{n+1}}{u_n}$, & \mk{B}{1} & \\
+so $\dfrac{u_{n-1}+u_{n+1}}{u_n}$ is independent of $n$. & \mk{M}{2} & \\
+Calling it $p$: $u_{n+1}-pu_n+u_{n-1}=0$. & \mk{A}{1} & AG.\\
+$u_2=\dfrac{\beta^2-q^2}{\alpha}$. & \mk{B}{1} & Anywhere.\\
+$p=\dfrac{u_0+u_2}{u_1}=\dfrac{\alpha+(\beta^2-q^2)/\alpha}{\beta}$ & \mk{M}{1} & Using the first terms.\\
+$=\dfrac{\alpha^2+\beta^2-q^2}{\alpha\beta}$. & \mk{A}{1} & \\
+If $\beta>\alpha+q$: consider $u_{n+1}-u_n=(p-1)u_n-u_{n-1}$ & \mk{M}{1}\mk{M}{1} & M1 for the difference; M1 for using $p$.\\
+$>(2-1)u_n-u_{n-1}=u_n-u_{n-1}$, by the first result ($p>2$), & \mk{M}{1} & \\
+so if $u_n-u_{n-1}>0$ then $u_{n+1}-u_n>0$. & \mk{A}{1} & Valid conclusion.\\
+Since $\beta>\alpha$, $u_1-u_0>0$, and the result follows by induction. & \mk{E}{1} & The scheme writes $u_2-u_1>0$.\\
+If $\beta=\alpha+q$ then $p=2$, & \mk{B}{1} & \\
+so $u_{n+1}-u_n=u_n-u_{n-1}$: an arithmetic progression. & \mk{B}{1} & \\
+$u_0=\alpha$, $u_1=\alpha+q$, $u_2=\alpha+2q,\dots$: common difference $q$, & \mk{M}{1} & \\
+so still strictly increasing, since $q>0$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Official alternative for the 7 marks from the B1 onwards:} $u_2=p\beta-\alpha\iff p=\frac{\alpha^2+\beta^2-q^2}{\alpha\beta}$
+(M1 A1); $u_3=pu_2-\beta$ gives the same form in $(\beta,u_2)$ (M1 A1); substitute $u_2$ and simplify to the same $p$ (M1 A1, using
+$\beta^2-q^2\ne0$); since $p$ is consistent for any $\alpha,\beta$ it follows inductively for consecutive terms (E1).
+\item Project note: the step $(p-1)u_n>u_n$ needs $u_n>0$; include it in the induction (the terms increase from $u_0=\alpha>0$).
+\item The report: the least well scoring question relative to its popularity; very few reached the two cases at the end.
+\end{examnotes}
+\verified{the linear recurrence symbolically; monotonicity on 100 random starting values; $p=2$ in the boundary case.}
+
+%% =====================================================================
+\question{9}{A tennis serve}
+\provenance{official}{\MS, Q9 (pp.~11--12). Working written out from the scheme.}
+\qsummary{A ball is hit from height $2h$, speed $u$, at angle $\alpha$ below the horizontal, towards a net of height $h$ a distance
+$a$ away. Given it clears the net and lands within distance $b$, derive two inequalities for $u$ and hence an upper bound for
+$\tan\alpha$.}
+
+\begin{marktable}
+$x=ut\cos\alpha$, & \mk{M}{1} & \\
+so $x=a$ when $t=\dfrac a{u\cos\alpha}$. & \mk{A}{1} & \\
+$y=2h-ut\sin\alpha-\frac12gt^2$. \quad $(\ast)$ & \mk{B}{1} & \\
+Substitute the time into $y$: & \mk{M}{1} & \\
+$y=2h-a\tan\alpha-\dfrac{ga^2}{2u^2}\sec^2\alpha$. & \mk{A}{1} & May still be in $\cos^2\alpha$.\\
+Clearing the net: $y>h$, so $h-a\tan\alpha>\dfrac{ga^2}{2u^2}\sec^2\alpha$, & \mk{M}{1} & \\
+$\dfrac1{u^2}<\dfrac{2(h-a\tan\alpha)}{ga^2\sec^2\alpha}$. & \mk{A}{1} & AG.\\
+Put $y=0$ in $(\ast)$ as a quadratic in $t$: & \mk{M}{1} & \\
+$t=\dfrac{-2u\sin\alpha+\sqrt{4u^2\sin^2\alpha+16gh}}{2g}$. & \mk{A}{1} & No need to reject the other root here.\\
+$x=u\cos\alpha\times t$ & \mk{M}{1} & \\
+and $x<b$: $u\cos\alpha\,\dfrac{\sqrt{u^2\sin^2\alpha+4gh}-u\sin\alpha}{g}<b$, & \mk{M}{1} & \\
+$\sqrt{u^2\sin^2\alpha+4gh}<\dfrac{bg}{u\cos\alpha}+u\sin\alpha$. & \mk{A}{1} & AG.\\
+Divide by $\cos\alpha$: $\sqrt{u^2\tan^2\alpha+4gh\sec^2\alpha}<\dfrac{bg\sec^2\alpha}{u}+u\tan\alpha$. & \mk{M}{1} & \\
+Square (both sides positive):\newline $4gh\sec^2\alpha<\dfrac{b^2g^2\sec^4\alpha}{u^2}+2bg\sec^2\alpha\tan\alpha$, & \mk{M}{1} & \\
+cancel $g\sec^2\alpha$: $4h<\dfrac{b^2g\sec^2\alpha}{u^2}+2b\tan\alpha$. & \mk{M}{1} & \\
+Use the first result: $4h<2b\tan\alpha+b^2g\sec^2\alpha\cdot\dfrac{2(h-a\tan\alpha)}{ga^2\sec^2\alpha}$. & \mk{M}{1} & \\
+Multiply by $a^2$: $4a^2h<2a^2b\tan\alpha+2b^2(h-a\tan\alpha)$. & \mk{M}{1} & \\
+$2ab(b-a)\tan\alpha<2h(b^2-2a^2)$, & \mk{M}{1} & \\
+$\tan\alpha<\dfrac{h(b^2-2a^2)}{ab(b-a)}$. & \mk{A}{1} & Legitimately obtained; AG.\\
+$b>a$ (the ball lands beyond the net), else the inequality would reverse on dividing. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Official alternative for the last 8:} square $\sqrt{u^2\sin^2\alpha+4gh}<\frac{bg}{u\cos\alpha}+u\sin\alpha$ (M1); cancel
+to $4h<\frac{b^2g\sec^2\alpha}{u^2}+2b\tan\alpha$ (M1); rearrange to $\frac{2(2h-b\tan\alpha)}{b^2g\sec^2\alpha}<\frac1{u^2}$ (M2); chain
+with the first result (M1); rearrange for $\tan\alpha$ (M1 A1); explain $b>a$ (E1).
+\item The report: the most successful question on the paper (mean above 12). Marks were lost on signs and on justifying directions
+of inequalities.
+\end{examnotes}
+\verified{all three inequalities on 2000 random serves that clear the net and land within $b$.}
+
+%% =====================================================================
+\question{10}{A rod resting inside a hollow cylinder}
+\provenance{official}{\MS, Q10 (p.~13); one slip corrected. Working written out from the scheme.}
+\qsummary{A uniform rod of length $2a$ rests at angle $\theta$ to the horizontal inside a fixed horizontal cylinder of radius $r$,
+rough at both ends. In limiting equilibrium, relate the reactions to the angle $\phi$ between rod and radius, find $\tan\theta$, and
+deduce $\lambda<\phi$ where $\tan\lambda=\mu$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=Latex]
+\coordinate (O) at (0,0);
+\coordinate (A) at (220:2);
+\coordinate (B) at (0:2);
+\coordinate (M) at ($(A)!0.5!(B)$);
+\draw (O) circle (2);
+\draw[very thick] (A)--(B);
+\draw[dashed] (A)--(O)--(B) (O)--(M);
+\draw[->] (A)--($(A)!0.55!(O)$) node[left] {$R_1$};
+\draw[->] (B)--($(B)!0.55!(O)$) node[above] {$R_2$};
+\draw[->] (A)--($(A)+(310:0.8)$) node[below] {$F_1$};
+\draw[->] (B)--($(B)+(90:0.8)$) node[above] {$F_2$};
+\draw[->] (M)--($(M)+(0,-1)$) node[below] {$W$};
+\node[above] at (O) {$O$}; \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above right] at (M) {$M$};
+\node at ($(A)+(30:0.85)$) [font=\footnotesize] {$\phi$};
+\draw[dotted] (A)--($(A)+(1.3,0)$); \node at ($(A)+(10:1.1)$) [font=\footnotesize] {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+Moments about $M$: $R_1a\sin\phi=R_2a\sin\phi+F_1a\cos\phi+F_2a\cos\phi$. & \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 four terms; A1
+magnitudes; A1 signs.\\
+Limiting friction: $F_1=\mu R_1$, $F_2=\mu R_2$. & \mk{B}{1} & \\
+Divide by $a\cos\phi$ and rearrange: & \mk{M}{1} & \\
+$\mu(R_1+R_2)=(R_1-R_2)\tan\phi$. & \mk{A}{1} & AG.\\
+\mpart{Two of the following three equations (mark the two best)}
+(1) Moments about $O$: $\mu(R_1+R_2)r=Wr\sin\phi\sin\theta$.\newline
+(2) Along $AB$: $(R_1-R_2)\cos\phi+\mu(R_1+R_2)\sin\phi=W\sin\theta$.\newline
+(3) Perpendicular to $AB$: $(R_1+R_2)\sin\phi-\mu(R_1-R_2)\cos\phi=W\cos\theta$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1}\newline\mk{M}{1}\mk{A}{1}\mk{A}{1} & Each equation: method; LHS; RHS. Give one A1 if all is correct
+apart from a sign. The official scheme misprints (1) with $R_1-R_2$.\\
+Divide (2) by (3): $\tan\theta=\dfrac{(R_1-R_2)\cos\phi+\mu(R_1+R_2)\sin\phi}{(R_1+R_2)\sin\phi-\mu(R_1-R_2)\cos\phi}$. & \mk{M}{1} & \\
+Use the first result, $R_1+R_2=(R_1-R_2)\tan\phi/\mu$, & \mk{M}{1} & \\
+$\tan\theta=\dfrac{\cos\phi+\tan\phi\sin\phi}{\dfrac{\tan\phi}{\mu}\sin\phi-\mu\cos\phi}$. & \mk{A}{1} & \\
+Multiply by $\mu\cos\phi$: $\tan\theta=\dfrac{\mu}{\sin^2\phi-\mu^2\cos^2\phi}=\dfrac{\mu}{1-\cos^2\phi-\mu^2\cos^2\phi}$. & \mk{M}{1} & \\
+$\cos\phi=a/r$, & \mk{M}{1} & \\
+$\tan\theta=\dfrac{\mu r^2}{r^2-a^2(1+\mu^2)}$. & \mk{A}{1} & AG.\\
+$\tan\lambda=\mu=\dfrac{R_1-R_2}{R_1+R_2}\tan\phi$ & \mk{M}{1} & \\
+$<\tan\phi$, so $\lambda<\phi$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the lowest mean on the paper (under 4). Resolving horizontally and vertically instead of along and across the
+rod led to a mess that could not be sorted out.
+\end{examnotes}
+\verified{the equilibrium equations solved numerically for several $(r,a,\mu)$: the stated $\tan\theta$, moments about $O$ with
+$R_1+R_2$ (and failing with $R_1-R_2$), and $\lambda<\phi$.}
+
+%% =====================================================================
+\question{11}{Particles fired into a block}
+\provenance{official}{\MS, Q11 (p.~14). Working written out from the scheme.}
+\qsummary{A block of mass $km$ is hit in turn by particles of mass $im$ and speed $u/i$, which embed. Find the block's speed after the
+$n$th collision; when $2k=N(N+1)$ find the number of collisions and show the total kinetic energy lost is
+$\frac12mu^2\sum_{n=2}^{N+1}\frac1n$.}
+
+\begin{marktable}
+Mass of the block after $i-1$ collisions: $\bigl(k+\frac12i(i-1)\bigr)m$; & \mk{B}{1} & Allow unsimplified for now.\\
+after $i$ collisions: $\bigl(k+\frac12i(i+1)\bigr)m$. & \mk{B}{1} & \\
+Momentum, first collision ($V_0=0$): $mu=(k+1)mV_1$. & \mk{M}{1}\mk{A}{1} & At any stage.\\
+General collision: $(im)\dfrac ui+MV_{i-1}=(M+im)V_i$ with $M$ the mass before. & \mk{M}{1}\mk{A}{1} & At a general stage.\\
+$V_1=\dfrac u{k+1}$, $V_2=\dfrac{2u}{k+1+2}$, $V_3=\dfrac{3u}{k+1+2+3}$, \dots & \mk{A}{1} & At least 3 terms, or another way of
+generalising.\\
+$V_n=\dfrac{nu}{k+\frac12n(n+1)}=\dfrac{2nu}{2k+n(n+1)}$. & \mk{A}{1} & AG.\\
+\mpart{Number of collisions}
+Collision $n$ is the last if particle $n+1$ cannot catch the block: $V_n\ge\dfrac u{n+1}$. & \mk{M}{1} & \\
+With $2k=N(N+1)$: $\dfrac{2nu}{N(N+1)+n(n+1)}\ge\dfrac u{n+1}$, & \mk{M}{1} & \\
+$n(n+1)\ge N(N+1)$, & \mk{M}{1} & \\
+so there are $N$ collisions. & \mk{A}{1} & \\
+\mpart{Kinetic energy lost}
+KE of the particles: $\sum_{i=1}^N\frac12(im)\Bigl(\dfrac ui\Bigr)^2$ & \mk{M}{1} & \\
+$=\frac12mu^2\sum_{i=1}^N\dfrac1i$. & \mk{A}{1} & \\
+Final KE of the block $=\frac12N(N+1)m\,V_N^2$ & \mk{M}{1}\mk{A}{1} & Correct final mass.\\
+with $V_N=\dfrac u{N+1}$, so it is $\frac12mu^2\dfrac N{N+1}$. & \mk{A}{1} & Correct final speed.\\
+Loss is the difference $\frac12mu^2\sum_1^N\dfrac1i-\frac12mu^2\dfrac N{N+1}$. & \mk{M}{1} & \\
+Use $\dfrac N{N+1}=1-\dfrac1{N+1}$: & \mk{M}{1} & \\
+Loss $=\frac12mu^2\sum_{i=2}^{N+1}\dfrac1i$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Official alternative for the first 8:} conserve momentum for all particles at once,
+$mu+2m\frac u2+\dots+nm\frac un=\bigl(k+\frac12n(n+1)\bigr)mV$ (M2 A2 B1), then A1 (method, LHS, final mass, RHS), M1 rearranging,
+A1.
+\item The report: ``pattern spotting'' lost a couple of marks, and using $>$ instead of $\ge$ missed the answer by one.
+\end{examnotes}
+\verified{the collisions simulated in exact arithmetic for $N=1,\dots,8$: speeds, number of collisions and energy lost.}
+
+%% =====================================================================
+\question{12}{Light switches and a modal value}
+\provenance{official}{\MS, Q12 (p.~15). Working written out from the scheme.}
+\qsummary{A light needs one of four hallway switches and one of four kitchen switches to be on. Hallway switches are all on (probability
+$p$) or all off; kitchen switches are independently on with probability $\frac12$. A guest presses one of each at random. (i) Find
+$\Prob(\text{light on})$ and the conditional probability that the right hallway switch was pressed. (ii) Over seven weeks on which the
+light was found on, the most likely number of such presses is 3; bound $p$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(\text{on})=p\times\frac34\times\frac12$ & \mk{M}{1}\mk{A}{1} & \\
+$\qquad+\,(1-p)\times\frac14\times\frac12$ & \mk{M}{1} & Complementary probabilities.\\
+$=\frac18(1+2p)$. & \mk{A}{1} & \\
+$\Prob(\text{hall pressed}\mid\text{on})=\dfrac{\frac18(1-p)}{\frac18(1+2p)}$ & \mk{M}{1}\mk{B}{1}\mk{A}{1} & M1 conditional
+probability; B1 numerator; A1 ft denominator.\\
+$=\dfrac{1-p}{1+2p}$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+The number of such days is $\mathrm B(7,p_1)$ for some probability $p_1$. & \mk{M}{1} & \\
+Mode 3 needs $\Prob(2)<\Prob(3)$ and $\Prob(4)<\Prob(3)$:\newline
+$\binom72p_1^2(1-p_1)^5$, $\binom73p_1^3(1-p_1)^4$, $\binom74p_1^4(1-p_1)^3$. & \mk{B}{1}\mk{B}{1}\mk{B}{1} & One for each correct
+binomial term, unsimplified.\\
+Each inequality clearly stated, with some attempt to use it. & \mk{M}{1}\mk{M}{1} & One each.\\
+Use $p_1=\dfrac{1-p}{1+2p}$ (so $1-p_1=\dfrac{3p}{1+2p}$) & \mk{M}{1} & \\
+with numerical binomial coefficients and correct powers. & \mk{M}{1} & \\
+$21p_1^2(1-p_1)^5<35p_1^3(1-p_1)^4$; cancel to $3(3p)<5(1-p)$ & \mk{M}{1} & Cancelling.\\
+$\Rightarrow p<\frac5{14}$. & \mk{A}{1} & AG (right half).\\
+$35p_1^4(1-p_1)^3<35p_1^3(1-p_1)^4$; cancel to $1-p<3p$ & \mk{M}{1} & Cancelling.\\
+$\Rightarrow p>\frac14$. & \mk{A}{1} & AG (left half).\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: common wrong approaches to (ii) were to set the answer of (i) equal to $\frac37$, or to solve
+$2.5<\E(X)<3.5$. The mode is not the mean.
+\item Project note: $\Prob(2)<\Prob(3)$ and $\Prob(4)<\Prob(3)$ are enough because binomial probabilities rise and then fall.
+\end{examnotes}
+\verified{(i) by exact enumeration of all switch states; (ii) that 3 is the unique mode exactly on $\frac14<p<\frac5{14}$ (2799
+values of $p$).}
+
+%% =====================================================================
+\question{13}{Distance to the nearest supermarket}
+\provenance{official}{\MS, Q13 (p.~16); sign slips corrected. Working written out from the scheme.}
+\qsummary{Supermarkets in a region are Poisson with mean $k\times$ area. Find the probability of none within distance $y$; show the
+distance $Y$ to the nearest has density $2\pi ky\ee^{-\pi ky^2}$; find $\E(Y)$ and show $\Var(Y)=(4-\pi)/(4\pi k)$, given
+$\int_0^\infty\ee^{-x^2/2}\dd x=\sqrt{\pi/2}$.}
+
+\begin{marktable}
+The number within radius $y$ is $\mathrm{Po}(k\pi y^2)$, so $\Prob(\text{none})$ is a single Poisson term, & \mk{M}{1} & \\
+$\ee^{-k\pi y^2}$. & \mk{A}{1} & \\
+$\Prob(Y<y)=1-\ee^{-k\pi y^2}$. & \mk{M}{1}\mk{A}{1} & \\
+Differentiate with respect to $y$: & \mk{M}{1} & \\
+$\f(y)=2\pi ky\,\ee^{-\pi ky^2}$. & \mk{A}{1} & AG.\\
+$\E(Y)=\int_0^\infty2k\pi y^2\ee^{-k\pi y^2}\dd y$, & \mk{M}{1} & \\
+integrating by parts, & \mk{M}{1} & \\
+writing the integrand as $y\bigl(2k\pi y\,\ee^{-k\pi y^2}\bigr)$: & \mk{M}{1} & \\
+$=\Bigl[-y\,\ee^{-k\pi y^2}\Bigr]_0^\infty+\int_0^\infty\ee^{-k\pi y^2}\dd y$. & \mk{A}{1} & (Scheme prints $+y\,\ee^{-k\pi y^2}$.)\\
+Put $x=y\sqrt{2k\pi}$: & \mk{M}{1} & \\
+$=\dfrac1{\sqrt{2k\pi}}\int_0^\infty\ee^{-x^2/2}\dd x$ & \mk{A}{1} & \\
+$=\dfrac1{\sqrt{2k\pi}}\sqrt{\dfrac\pi2}=\dfrac1{2\sqrt k}$. & \mk{A}{1} & By the given result.\\
+$\E(Y^2)=\int_0^\infty2k\pi y^3\ee^{-k\pi y^2}\dd y$, & \mk{M}{1} & \\
+integrating by parts, & \mk{M}{1} & \\
+writing the integrand as $y^2\bigl(2k\pi y\,\ee^{-k\pi y^2}\bigr)$: & \mk{M}{1} & \\
+$=\Bigl[-y^2\ee^{-k\pi y^2}\Bigr]_0^\infty+\int_0^\infty2y\,\ee^{-k\pi y^2}\dd y$ & \mk{A}{1} & \\
+$=\dfrac1{k\pi}\Bigl[-\ee^{-k\pi y^2}\Bigr]_0^\infty$ & \mk{M}{1} & A previous result, or a substitution.\\
+$\E(Y^2)=\dfrac1{k\pi}$. & \mk{A}{1} & \\
+$\Var(Y)=\dfrac1{k\pi}-\dfrac1{4k}=\dfrac{4-\pi}{4\pi k}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: it was common to find $\E(Y^2)$ correctly and then slip on the last step to the variance.
+\end{examnotes}
+\verified{the density integrates to 1, $\E(Y)$, $\E(Y^2)$ and $\Var(Y)$, numerically for three values of $k$.}
+
+\end{document}
