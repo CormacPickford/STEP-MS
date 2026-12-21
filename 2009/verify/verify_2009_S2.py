@@ -1,4 +1,4 @@
-"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q3).
+"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q4).
 
 Run:  python3 2009/verify/verify_2009_S2.py
 Each check prints PASS/FAIL; the script exits non-zero if any check fails.
@@ -96,6 +96,18 @@ check("Q3 (ii) working: first rationalisation", sp.expand((r3 + r2 - 1) * (r3 + 
 check("Q3 (ii) working: second", sp.expand((1 + 2 * r2 + r3) * (r3 + 1) - (4 + 2 * r2 + 2 * r3 + 2 * r6)) == 0)
 check("Q3 t^2 = 15+10sqrt2+8sqrt3+6sqrt6", sp.expand(T ** 2 - (15 + 10 * r2 + 8 * r3 + 6 * r6)) == 0)
 check("Q3 tan(pi/48) closed form", abs(sp.N(sp.tan(sp.pi / 48) - (sp.sqrt(16 + 10 * r2 + 8 * r3 + 6 * r6) - T), 30)) < 1e-25)
+
+# ---------------- Q4 ----------------
+z = sp.symbols("z")
+p4 = sp.Rational(1, 128) * (35 * z**9 - 180 * z**7 + 378 * z**5 - 420 * z**3 + 315 * z)
+check("Q4 (x-1)^5 | p-1", sp.rem(sp.Poly(p4 - 1, z), sp.Poly((z - 1) ** 5, z)).is_zero)
+check("Q4 (x+1)^5 | p+1", sp.rem(sp.Poly(p4 + 1, z), sp.Poly((z + 1) ** 5, z)).is_zero)
+check("Q4 p' = 315/128 (x^2-1)^4", sp.expand(sp.diff(p4, z) - sp.Rational(315, 128) * (z**2 - 1) ** 4) == 0)
+cs = sp.symbols("c0:10")
+gen = sum(cs[i] * z**i for i in range(10))
+eqs = [sp.diff(gen - 1, z, j).subs(z, 1) for j in range(5)] + [sp.diff(gen + 1, z, j).subs(z, -1) for j in range(5)]
+sol = sp.solve(eqs, cs, dict=True)
+check("Q4 unique degree-9 solution equals p", len(sol) == 1 and sp.expand(gen.subs(sol[0]) - p4) == 0)
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")
