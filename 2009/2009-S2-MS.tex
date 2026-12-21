@@ -26,7 +26,7 @@ Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbque
 \textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (17 typed pages, text-extractable). It is
 not on the Cambridge website; a copy is in the STEP Support Programme's public Google Drive folder of past mark schemes
 (\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file ``STEP 2 2009 Mark Scheme.pdf''). The same folder
-has the \SOL{} and the \ER{} (22 pages), used as cross-checks. The scheme gives outline working, so the full working shown here was
+has the \SOL{} and the \ER{} (22 pages). Every final answer here agrees with the Solutions booklet, and the report's comments are summarised in the notes to each question. The scheme gives outline working, so the full working shown here was
 written for this project and checked against the scheme. Notes marked ``project note'' are this project's additions, not Cambridge's.
 Every final answer and key intermediate result was also checked by computer algebra, exact arithmetic, simulation or numerical computation (\texttt{2009/verify/verify\_2009\_S2.py}, 69 checks, all pass).
 
@@ -38,6 +38,9 @@ Every final answer and key intermediate result was also checked by computer alge
 \subsection*{How the paper was read}
 The questions were read from the database's \LaTeX{} source (\texttt{09-S2.tex}), downloaded directly. Paper II has thirteen questions
 (eight pure, three mechanics, two probability and statistics); the six best answers count.
+
+\smallskip
+\textbf{Misprint on the paper sat (Q11).} The \ER{} and Solutions booklet record that a late change left the factor $(n+1)$ out of the denominator of the given expression for $X$ on the printed paper. The database source has the correct formula, used here.
 
 \subsection*{Mark types}
 \marklegend
@@ -124,6 +127,7 @@ $=2\sqrt{49}=14$.
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} Half the candidates avoided it. Many showed both pairs of opposite sides equal without realising that this proves only a parallelogram; the surds-within-surds route for $\alpha$, $\beta$ defeated almost everyone.
 \item \textbf{Alternative for the area} (official, Alt.~1.1): M1 for eliminating $y$ to get $x^8-ux^4+v^4=0$ and solving the quadratic in
 $x^4$; A1 for $\alpha^4=\frac12\bigl(u+\sqrt{u^2-4v^4}\bigr)$, $\beta^4=\frac12\bigl(u-\sqrt{u^2-4v^4}\bigr)$. The scheme's author ``can't see
 them sorting this out any more simply'', so the next A mark is lost (A0), but the candidate can still substitute $u=81$, $v=4$ into their
@@ -170,6 +174,16 @@ The first maximum, $y=a$, is at $x=\ln\frac12<0$ (least $n$ is $0$, since $n+\fr
 & \mk{B}{1} & \\
 Near $x=0$ the curve is approximately a line of negative gradient through $(0,1)$.
 & \mk{B}{1} & Approximately linear, negative gradient, through the $y$-intercept $1$. \\
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.95\linewidth,height=4.6cm,axis lines=middle,xlabel=$x$,ylabel=$y$,xtick={-0.693},xticklabels={$\ln\frac12$},ytick={0.5,1,2},yticklabels={$\frac1a$,$1$,$a$},ymin=0,ymax=2.5,xmin=-4,xmax=2.1]
+\addplot[domain=-4:1.9,samples=700,thick]{2^(sin(deg(pi*exp(x))))};
+\addplot[domain=-4:2,dashed]{1};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(drawn for $a=2$)
+& & \\
 \mpart{(iv)}
 The maxima are at $n=0,2,4,\dots$: the $k$th maximum is at $n=2k-2$. So the $k$th maximum, the next minimum and the $(k+1)$th maximum are at
 $x_1=\ln(2k-\frac32)$, $x_2=\ln(2k-\frac12)$, $x_3=\ln(2k+\frac12)$.
@@ -187,6 +201,7 @@ So the area is approximately $\Bigl(\dfrac{a^2+1}{2a}\Bigr)\ln\Bigl(1+\bigl(k-\t
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} Most differentiated, although the stationary points follow from the maxima and minima of sine alone. Sketches were poor, especially for $x<0$, and unclear $x$-values spoiled (iv).
 \item \textbf{Alternative for (i)} (official, Alt.~2.1): M1 maxima occur where $\sin(\pi\ee^x)=1$, i.e.\ $\pi\ee^x=(2n+\frac12)\pi$; A1
 $x=\ln(2n+\frac12)$, $n=0,1,\dots$ (be relaxed about which $n$ are used); A1 $y_{\max}=a$. M1 minima where $\sin(\pi\ee^x)=-1$, i.e.\
 $\pi\ee^x=(2n-\frac12)\pi$; A1 $x=\ln(2n-\frac12)$, $n=1,2,\dots$; A1 $y_{\min}=\frac1a$.
@@ -249,6 +264,7 @@ So $\tan\frac1{48}\pi=\sqrt{16+10\sqrt2+8\sqrt3+6\sqrt6}-\bigl(2+\sqrt2+\sqrt3+\
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} The highest-scoring question on the paper. Most trouble came in proving the identity itself. In (ii) many rationalised twice when multiplying across would verify the result.
 \item \textbf{Alternative for $(*)$} (official, Alt.~3.1, also 6 marks): B1 LHS $=\frac{1-t}{1+t}$ with $t=\tan\frac12x$; M1 half-angle formula
 for $\cos x$ on the RHS, $\frac{1+t^2}{1-t^2}$; M1 half-angle formula for $\tan x$, $\frac{2t}{1-t^2}$; M1 M1 factorising numerator and
 denominator, $\frac{(1-t)^2}{(1-t)(1+t)}$; A1 $=\frac{1-t}{1+t}$.
@@ -298,6 +314,7 @@ $k=\dfrac{315}{128}$, \ $C=0$: \ $\mathrm{p}(x)=\dfrac1{128}\bigl(35x^9-180x^7+3
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} Popular but very poorly done: few used both repeated factors of $\mathrm{p}'(x)$ together, and some assumed a leading coefficient of 1.
 \item Project note: $\mathrm{p}$ is odd, as it must be: $-\mathrm{p}(-x)$ satisfies the same conditions, and the polynomial is unique.
 \end{examnotes}
 \verified{$\mathrm{p}(x)-1$ divisible by $(x-1)^5$ and $\mathrm{p}(x)+1$ by $(x+1)^5$ (polynomial remainder zero); $\mathrm{p}'(x)=\frac{315}{128}(x^2-1)^4$;
@@ -348,6 +365,7 @@ $=(2\sqrt{11}+6)-(3+1)=2\bigl(\sqrt{11}+1\bigr)$.
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} The most popular question. Marks were lost almost entirely in (ii), through writing $\sqrt{X^2}=X$ instead of $|X|$.
 \item In (ii), integrating just one piece (usually from $\frac54$ to $10$) scores at most B0 M0 M0 M1 A1 A0.
 \item \textbf{Alternative for (iii)} (official, Alt.~5.1): M1 substitutions $u^2=x-1$ and $v^2=x+1$; M1 $(u+1)^2=x+2\sqrt{x-1}$; M1
 $(v-1)^2=x+2-2\sqrt{x+1}$; A1 A1 $I=\int\frac{(u+1)+(v-1)}{uv}\,\dd x=\int\bigl(\frac1u+\frac1v\bigr)\dd x$; A1 A1
@@ -407,6 +425,7 @@ $=1+1+\tfrac12+\tfrac13+\tfrac15\times2+\tfrac18\times2=3\tfrac{29}{60}<3\tfrac1
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} Popular, with the lowest mean of the pure questions (about 7). Adding terms until a bound is passed is valid, though it may not score full marks in (i), where a particular approach is asked for.
 \item The scheme's marks for (ii) are ``suggested'': other comparable approaches may be valid for one or both parts.
 \item \textbf{Alternative for the upper bounds} (official, Alt.~6.1): if done correctly at any stage it earns $6+4=10$ marks, since it covers both
 upper bounds. M1 since $F_{i-2}<F_{i-1}$ for $i\ge4$, M1 $F_i<2F_{i-1}$, so $3F_i<2F_i+2F_{i-1}=2F_{i+1}$; A1 so $F_{i+1}>\frac32F_i$ and
@@ -468,6 +487,7 @@ $=x(x-2)^7\ee^{4x}\sqrt{1+x^2}+C$.
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} The mark for the cubic was given to anyone who observed that what remained was a cubic. (iii) was where candidates were found out.
 \item Project note: differentiating the answer is a complete check, and candidates who guess the form of the answer in (iii) and verify it by
 differentiation have a valid method.
 \end{examnotes}
@@ -491,6 +511,18 @@ $Q$ on the line $AC$,
 & \mk{B}{1} & \\
 on the other side of $A$ from $C$ (as $\mu>1$).
 & \mk{B}{1} & \\
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (1,2.5);
+\coordinate (P) at (2,0); \coordinate (Q) at (-1,-2.5); \coordinate (D) at (5,2.5);
+\draw (A)--(B)--(C)--cycle; \draw (A)--(Q);
+\draw[dashed] (Q)--(D); \draw[dashed] (B)--(D)--(C);
+\foreach \n/\pos in {A/above left,B/below right,C/above,P/below right,Q/below left,D/above right}
+  {\fill (\n) circle (2pt); \node[\pos] at (\n) {$\n$};}
+\end{tikzpicture}
+\end{center}
+($D$ is needed only for the last part)
+& & \\
 \mpart{$\mu$ in terms of $\lambda$}
 $\vect q-\vect c=\mu(\vect a-\vect c)$, so $CQ=\mu\,AC$;
 & \mk{B}{1} & \\
@@ -521,6 +553,7 @@ since $\vect d-\vect c=\vect b-\vect a$: $CD$ and $AB$ are equal and parallel.
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} The least popular pure question. Many diagrams omitted the lines, and many treated $CQ$ and the other lengths as vectors; nonsense statements were marked harshly.
 \item Do not reward phoney vector work such as $\mu(\vect a-\vect c)\times\lambda(\vect a-\vect b)=(\vect b-\vect a)\times(\vect c-\vect a)$, which ``cancels''
 to the right result by treating vectors as scalars, whether ``$\times$'' is read as scalar multiplication, the scalar product or the vector product.
 Working with $|\vect a-\vect c|$ etc.\ is correct.
@@ -579,6 +612,7 @@ $=\dfrac{27+105k}{4+15k}$\,cm.
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} The most popular applied question and one of the highest scoring (mean 12); the last part brought less confident algebra.
 \item Project note: as $k\to\infty$ the answer tends to $7$ (the liquid dominates), and at $k=0$ it is $\frac{27}4$, as it should be.
 \end{examnotes}
 \verified{the trapezium's side $XY=41$ and centroid ($\bar x=7$) by the polygon centroid formula; the empty-tank formula for $d=1,\dots,50$ in exact
@@ -634,6 +668,8 @@ so $X=Y$.
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} Candidates who noticed that restitution and the collision times suffice (see below) almost always gained full marks.
+\item \textbf{Alternative without momentum} (official Solutions booklet and report; full marks for any correct method): restitution gives $v_2-v_1=eu=v_3-v_4$. Equal times to each collision at $O$ give $Xv_3=Yv_2$ and $Xv_4=Yv_1$. Subtracting, $X(v_3-v_4)=Y(v_2-v_1)$, so $X=Y$.
 \item Project note: $P_1$ and $P_4$ must still move towards $O$ after the first collisions, so $m_1>em_2$ and $m_4>em_3$; the question's statement
 that they later meet at $O$ guarantees this, and it makes the divisions above legitimate.
 \end{examnotes}
@@ -694,7 +730,9 @@ so $X=\dfrac{2PT-(n+1)MV^2}{2(n+1)R}$.
 \end{marktable}
 \qtotal
 \begin{examnotes}
-\item Project note: $(ii)$ can be checked by computing $X=\int_0^Tv\,\dd t=\int_0^V\frac{(n+1)Mv^2}{P-(n+1)Rv}\,\dd v$ directly; the two agree.
+\item \textbf{Examiners' report:} The least popular question on the paper (mean 6); few wrote a correct statement of Newton's second law.
+\item \textbf{The misprint:} examiners gave the final mark to candidates who explained correctly and then removed $(n+1)$ to match the printed paper, but not to those who omitted the factor without acknowledging it.
+\item Project note: (ii) can be checked by computing $X=\int_0^Tv\,\dd t=\int_0^V\frac{(n+1)Mv^2}{P-(n+1)Rv}\,\dd v$ directly; the two agree.
 \end{examnotes}
 \verified{the acceleration; $T$ by symbolic integration and by numerically integrating the equation of motion; the series giving $PT\approx\frac12(n+1)MV^2$
 (leading term); $X$ from the direct integral against the work--energy formula (\texttt{verify\_2009\_S2.py}, Q11).}
@@ -711,6 +749,15 @@ Graph starts at $(0,k)$ with zero gradient (the top half of a bell shape),
 & \mk{B}{1} & \\
 and decreases to $0$ as $x\to\infty$ (asymptote the $x$-axis); $\f(x)=0$ for $x<0$.
 & \mk{B}{1} & Ignore lack of emphasis of zero for $x<0$, but penalise a non-zero graph there. \\
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.7\linewidth,height=3.8cm,axis lines=middle,xlabel=$x$,ylabel=$\f(x)$,xtick=\empty,ytick={1.596},yticklabels={$k$},xmin=-0.6,xmax=2.2,ymin=0,ymax=2]
+\addplot[domain=0:2,samples=100,thick]{1.596*exp(-2*x^2)};
+\addplot[domain=-0.6:0,very thick]{0};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+& & \\
 \mpart{(ii)}
 From the standard Normal distribution, $\displaystyle\int_0^\infty\frac1{\sqrt{2\pi}}\ee^{-\frac12t^2}\,\dd t$
 & \mk{M}{1} & Attempted use. \\
@@ -753,6 +800,7 @@ $m=0.337$.
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} The lowest-scoring question on the paper (mean 5): without spotting the half-Normal distribution little progress was possible.
 \item Project note: $X$ is distributed as $\frac12|Z|$ with $Z\sim\mathrm N(0,1)$; this gives all the results at once. The exact median is $0.33724\ldots$.
 \end{examnotes}
 \verified{$k$, $\E(X)$, $\E(X^2)$ and $\Var(X)$ by exact symbolic integration; the median from the Normal quantile ($0.33724$) and by solving the CDF numerically
@@ -811,6 +859,7 @@ So $q=0$, $1$ or $\frac12$: \ $p=1$, $0$ or $\frac12$.
 \end{marktable}
 \qtotal
 \begin{examnotes}
+\item \textbf{Examiners' report:} Those who attempted it scored well (mean almost 11); errors were mainly slips with minus signs.
 \item \textbf{Alternative for the Andover} (official, Alt.~13.1): M1 E(repair) $=0\cdot q^4+K\cdot4q^3p+4K(6p^2q^2+4p^3q+p^4)$; M2 A1 for these terms;
 M1 factorising and using $p=1-q$; A1 $4Kp(1+q+q^2-2q^3)$.
 \item \textbf{Alternative for the Basingstoke} (official, Alt.~13.2): M1 E(repair) $=0\cdot q^6+K\cdot6q^5p+2K\cdot15q^4p^2+6K(20q^3p^3+15q^2p^4+6qp^5+p^6)$; M2 A1 for
