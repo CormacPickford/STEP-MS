@@ -4,7 +4,7 @@
 \newcommand{\MS}{UCLES, \emph{STEP Mathematics Paper II (9470), June 2006: mark scheme} (three files, ``2006 SII MS1--MS3'')}
 \newcommand{\HA}{OCR, \emph{STEP Hints and Answers, June 2006} (9465, 9470, 9475)}
 
-%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter, Q1-Q3.
+%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter, Q1-Q5.
 %% Sources: MS1 = Q1, Q2, Q9-Q13; MS2 = Q14, Q6, Q8, Q7, Q5, Q4; MS3 = Q3. Text extraction drops
 %% relation symbols (neq, geq): read the page images (pdftoppm) for every inequality.
 
@@ -19,6 +19,9 @@
 
 \subsection*{Mark types}
 \marklegend
+
+\smallskip
+\textbf{G}: graph mark (used by the official 2006 scheme): an independent mark for a feature of a sketch.
 
 %% =====================================================================
 \question{1}{A sequence defined by a M\"obius map}
@@ -119,5 +122,85 @@ M1 A1, M1 A1, then A1 (or B1) for the integer explanation.
 \item Project note: since $0<M-(N+\sqrt{N^2-1})^k<\frac12$, $M$ is indeed the \emph{nearest} integer.
 \end{examnotes}
 \verified{$(5+\sqrt{24})^4+(5-\sqrt{24})^4=9602$; the bounds; $(5+\sqrt{24})^4=9601.99989585\ldots$; the (ii) inequality for $2\le N\le20$, $1\le k\le10$.}
+
+%% =====================================================================
+\question{4}{Integrals using $x\mapsto\pi-x$}
+\provenance{official}{\MS, MS2 Q4 (pp.~8--9): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{Show by $x=\pi-t$ that $\int_0^\pi x\f(\sin x)\,\d x=\frac12\pi\int_0^\pi\f(\sin x)\,\d x$. Evaluate
+$\int\frac{x\sin x}{3+\sin^2x}\,\d x$ over $[0,\pi]$ and $[0,2\pi]$, and $\int_0^\pi\frac{x|\sin2x|}{3+\sin^2x}\,\d x$.}
+
+\begin{marktable}
+\mpart{The given result}
+$x=\pi-t$, $\d x=-\d t$, limits $0,\pi\to\pi,0$: $\displaystyle\int_0^\pi x\f(\sin x)\,\d x=\int_\pi^0(\pi-t)\f(\sin t)(-\d t)$ & \mk{M}{1} & Full substitution (note $\sin(\pi-t)=\sin t$). \\
+$\displaystyle=\pi\int_0^\pi\f(\sin t)\,\d t-\int_0^\pi t\f(\sin t)\,\d t$, & \mk{M}{1} & Splitting into two integrals. \\
+so $2\displaystyle\int_0^\pi x\f(\sin x)\,\d x=\pi\int_0^\pi\f(\sin x)\,\d x$. & \mk{A}{1} & AG. \\
+\mpart{(i)}
+$\displaystyle I_1=\tfrac12\pi\int_0^\pi\frac{\sin x}{3+\sin^2x}\,\d x=\tfrac12\pi\int_0^\pi\frac{\sin x}{4-\cos^2x}\,\d x$. & \mk{B}{1} & Use of the result above. \\
+$c=\cos x$, $\d c=-\sin x\,\d x$, $x:0\to\pi$ gives $c:1\to-1$: $\displaystyle I_1=\tfrac12\pi\int_{-1}^1\frac{\d c}{4-c^2}$. & \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle=\tfrac12\pi\int_{-1}^1\frac{\d c}{(2-c)(2+c)}=\tfrac18\pi\int_{-1}^1\Bigl(\frac1{2-c}+\frac1{2+c}\Bigr)\d c$ & \mk{M}{1}\mk{A}{1} & M1 use of partial fractions (or the formula book); A1 correct. \\
+$\displaystyle=\tfrac18\pi\Bigl[\ln\frac{2+c}{2-c}\Bigr]_{-1}^1=\tfrac18\pi(\ln3-\ln\tfrac13)$ & \mk{A}{1} & \\
+$=\tfrac14\pi\ln3$ \ (or $\tfrac12\pi\tanh^{-1}\tfrac12$). & \mk{A}{1} & \\
+\mpart{(ii)}
+$\displaystyle\int_0^{2\pi}=\int_0^\pi+\int_\pi^{2\pi}=\tfrac14\pi\ln3+I$. & \mk{B}{1} & \\
+In $I$ put $x=\pi+y$: $\sin x=-\sin y$, $\displaystyle I=\int_0^\pi\frac{(\pi+y)(-\sin y)}{3+\sin^2y}\,\d y$ & \mk{M}{1} & Substitution. \\
+$\displaystyle=-\pi\int_0^\pi\frac{\sin y}{3+\sin^2y}\,\d y-\int_0^\pi\frac{y\sin y}{3+\sin^2y}\,\d y$ & \mk{dM}{1} & Splitting. \\
+$=-\pi\cdot\tfrac12\ln3-\tfrac14\pi\ln3$, \ using $\int_0^\pi\frac{\sin y}{3+\sin^2y}\d y=\frac12\ln3$ from (i). & \mk{A}{1} & Use of previous results. \\
+Answer: $\tfrac14\pi\ln3-\tfrac34\pi\ln3=-\tfrac12\pi\ln3$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$|\sin2(\pi-x)|=|\sin2x|=2\sin x|\cos x|$ on $[0,\pi]$, so the result applies: the integral is
+$\displaystyle\pi\int_0^\pi\frac{\sin x|\cos x|}{4-\cos^2x}\,\d x$. & \mk{B}{1} & Use of the given result. \\
+$\displaystyle=\pi\int_0^{\pi/2}\frac{\sin x\cos x}{4-\cos^2x}\,\d x+\pi\int_{\pi/2}^\pi\frac{-\sin x\cos x}{4-\cos^2x}\,\d x$ & \mk{M}{1}\mk{B}{1} & M1 substitution or equivalent; B1 splitting into two ranges. \\
+$\displaystyle=\pi\int_0^1\frac{c}{4-c^2}\,\d c+\pi\int_0^{-1}\frac{c}{4-c^2}\,\d c$ & \mk{dM}{1} & Or equivalent. \\
+$=\tfrac12\pi\bigl[-\ln(4-c^2)\bigr]_0^1+\tfrac12\pi\bigl[\ln(4-c^2)\bigr]_{-1}^0=\tfrac12\pi\ln\tfrac43+\tfrac12\pi\ln\tfrac43=\pi\ln\tfrac43$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (ii) (official): put $x=2\pi-y$ in $I$, giving $I=-2\pi\cdot\frac12\ln3+\frac14\pi\ln3$; same marks.
+\item Official scheme slip: in (i) it writes the limits change as ``$(0,\pi/2)\to(1,-1)$''; it means $(0,\pi)\to(1,-1)$.
+\item Part totals in the official scheme: 3, 7, 5, 5.
+\end{examnotes}
+\verified{All three integrals by numerical quadrature against $\frac14\pi\ln3$, $-\frac12\pi\ln3$, $\pi\ln\frac43$; the given identity for several $\f$.}
+
+%% =====================================================================
+\question{5}{Areas with the floor function}
+\provenance{official}{\MS, MS2 Q5 (pp.~5--7): sketch marks, three methods and their marks. Working written out in full here.}
+\qsummary{(i) Sketch $y=x^2+3x-1$ and $y=x^2+3\lfloor x\rfloor-1$ for $1\le x\le3$ and find the area between them for $1\le x\le n$.
+(ii) The same for $y=x^2+3x-1$ and $y=\lfloor x\rfloor^2+3\lfloor x\rfloor-1$; show the area is $\frac16(n-1)(3n+11)$.}
+
+\begin{marktable}
+\mpart{(i) Sketch}
+The usual parabola $y=x^2+3x-1$. & \mk{G}{1} & \\
+Pieces of parabola for $y=x^2+3\lfloor x\rfloor-1$, each a translate of $y=x^2$ shifted down, meeting the first curve at the integers. & \mk{G}{1} & \\
+Obvious discontinuities (jumps of 3) at the integers. & \mk{G}{1} & Vertical broken lines are fine. \\
+\mpart{(i) Area (Method I)}
+Area under $y=x^2+3x-1$: $\bigl[\frac13x^3+\frac32x^2-x\bigr]_1^n$ & \mk{M}{1} & Decent integration attempt. \\
+$=\frac13(n^3-1)+\frac32(n^2-1)-(n-1)=\frac16(n-1)(2n^2+11n+5)$. & \mk{A}{1} & Any form. \\
+Area under $y=x^2+3\lfloor x\rfloor-1$: $\bigl[\frac13x^3\bigr]_1^n+[2x]_1^2+[5x]_2^3+\cdots+[(3n-4)x]_{n-1}^n$ & \mk{M}{1} & Must include an attempt to deal with the $\lfloor\ \rfloor$ parts. \\
+$=\frac13(n^3-1)+\{2+5+8+\cdots+(3n-4)\}$, an AP & \mk{dM}{1} & Identification of the AP sum. \\
+$=\frac13(n^3-1)+\frac12(n-1)(3n-2)=\frac16(n-1)(2n^2+11n-4)$. & \mk{A}{1} & \\
+Difference: $\frac16(n-1)\times9=\frac32(n-1)$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii) Sketch}
+Horizontal line segments for $y=\lfloor x\rfloor^2+3\lfloor x\rfloor-1$, touching the parabola at their left ends. & \mk{G}{1} & Parabola as before. \\
+Obvious discontinuities at the integers. & \mk{G}{1} & \\
+\mpart{(ii) Area (Method I)}
+The step function is a sum of rectangles of unit width: & \mk{M}{1} & \\
+area $=\sum_{r=1}^{n-1}(r^2+3r-1)$ & \mk{A}{1} & Ignore limits here. \\
+$=\sum r^2+3\sum r-\sum1$ & \mk{M}{1} & Splitting into separate series. \\
+$=\frac16(n-1)n(2n-1)+\frac32n(n-1)-(n-1)$ & \mk{A}{1}\mk{A}{1} & A1 first series; A1 the other two. \\
+$=\frac16(n-1)(2n^2+8n-6)$. & \mk{A}{1} & \\
+Difference: $\frac16(n-1)\bigl[(2n^2+11n+5)-(2n^2+8n-6)\bigr]=\frac16(n-1)(3n+11)$. & \mk{M}{1}\mk{A}{1} & AG; must use their previous result. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{(i) Method II} (official): $\int_1^n(y_1-y_2)\,\d x=3\int_1^n(x-\lfloor x\rfloor)\,\d x$ (M2 A1); $x-\lfloor x\rfloor$ gives a unit
+triangle of area $\frac12$ between consecutive integers (M1 A1); answer $3(n-1)\cdot\frac12=\frac32(n-1)$ (M1 A1). Total 7.
+\item \textbf{(ii) Method II} (official): $\int_1^n(y_3-y_4)\,\d x=\int x^2-\int\lfloor x\rfloor^2+3\int(x-\lfloor x\rfloor)$ (M2);
+$\frac13(n^3-1)$ (A1, possibly ft from (i)); $-\sum_1^{n-1}r^2$ (M1); $+\frac32(n-1)$ (A1 ft (i)); $\sum r^2$ formula used (dM1), correct (A1);
+$\frac16(n-1)(3n+11)$ legitimately (A1). Total 8.
+\item \textbf{(ii) Method III} (official): each strip $\int_k^{k+1}(x^2+3x-1)\,\d x-(k^2+3k-1)$ (M1 M1) $=\frac16(6k+11)$ (A1 A1 A1);
+summing $k=1$ to $n-1$ (M1) $=\frac16\{6\cdot\frac{n(n-1)}2+11(n-1)\}$ (A1 A1) $=\frac16(n-1)(3n+11)$ (A1). Total 8.
+\item Part totals in the official scheme: 3, 7, 2, 8.
+\end{examnotes}
+\verified{Both areas by exact piecewise integration for $n=1,\dots,12$; the strip formula $\frac16(6k+11)$; the AP and $\sum r^2$ forms.}
 
 \end{document}
