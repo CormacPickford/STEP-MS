@@ -1,4 +1,4 @@
-"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q8).
+"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q9).
 
 Run:  python3 2009/verify/verify_2009_S2.py
 Each check prints PASS/FAIL; the script exits non-zero if any check fails.
@@ -182,6 +182,31 @@ check("Q8 D on PQ for 100 random configurations", ok_line)
 L8, T8 = sp.symbols("lambda t")
 coef = (T8 * L8 + (1 - T8) / L8, T8 * (1 - L8), (1 - T8) * (1 - 1 / L8))
 check("Q8 t = 1/(1-lambda) gives (-1, 1, 1)", all(sp.simplify(c.subs(T8, 1 / (1 - L8)) - e) == 0 for c, e in zip(coef, (-1, 1, 1))))
+
+# ---------------- Q9 ----------------
+def poly_centroid(pts):
+    A_ = cx = cy = Fr(0)
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]):
+        cr = Fr(x0) * y1 - Fr(x1) * y0
+        A_ += cr
+        cx += (x0 + x1) * cr
+        cy += (y0 + y1) * cr
+    return A_ / 2, cx / (3 * A_), cy / (3 * A_)
+
+
+trap = [(0, 0), (9, 0), (18, 40), (0, 40)]
+area9, cx9, _ = poly_centroid(trap)
+check("Q9 XY = 41", math.dist((9, 0), (18, 40)) == 41)
+check("Q9 (i) area 540, centroid 7 from OZ", area9 == 540 and cx9 == 7)
+ok = True
+for dd in range(1, 51):
+    num = 2 * 540 * 7 + 41 * dd * Fr(27, 2) + 9 * dd * Fr(9, 2)
+    den = 1080 + 90 * dd
+    ok &= num / den == Fr(3 * (140 + 11 * dd), 5 * (12 + dd))
+check("Q9 (ii) empty tank formula, d = 1..50", ok)
+kk9 = sp.symbols("k", positive=True)
+xf = (2880 * sp.Rational(27, 4) + 10800 * kk9 * 7) / (2880 + 10800 * kk9)
+check("Q9 (ii) filled d=20: (27+105k)/(4+15k)", sp.simplify(xf - (27 + 105 * kk9) / (4 + 15 * kk9)) == 0 and Fr(3 * 360, 5 * 32) == Fr(27, 4))
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")

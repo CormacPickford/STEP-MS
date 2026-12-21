@@ -11,7 +11,7 @@
 \begin{center}
 {\LARGE\bfseries STEP Mathematics Paper II, 2009}\\[4pt]
 {\Large Mark scheme and worked solutions}\\[10pt]
-{\large\bfseries WORK IN PROGRESS: Q1--Q8 only so far}
+{\large\bfseries WORK IN PROGRESS: Q1--Q9 only so far}
 \end{center}
 
 \begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
@@ -61,6 +61,7 @@ Where the question gives an answer (``ANSWER GIVEN'' in the scheme, AG here), th
 6 & Reciprocal Fibonacci sum & $F_3,\dots,F_{10}=2,3,5,8,13,21,34,55$; $3<S<3\frac23$; $3.2<3\frac7{30}<S<3\frac{29}{60}<3.5$ ($S\approx3.3599$).\\
 7 & Integrals by recognising a derivative & $\mathrm{q}(x)=bx^3+(n+1-ab)x^2+(b-a)x+n-ab$; (i) $(x-4)^{15}\ee^{4x}\sqrt{1+x^2}$; (ii) $(x-1)^{23}\ee^{12x}\sqrt{1+x^2}$; (iii) $x(x-2)^7\ee^{4x}\sqrt{1+x^2}$ ($+C$).\\
 8 & A line through a fixed point & $\mu=1/\lambda$; $PQ$ passes through $\vect d=-\vect a+\vect b+\vect c$ (at $t=\frac1{1-\lambda}$); $ABDC$ is a parallelogram.\\
+9 & Centre of mass of a tank & (i) $7$\,cm; (ii) $\frac{3(140+11d)}{5(12+d)}$\,cm; filled, $d=20$: $\frac{27+105k}{4+15k}$\,cm.\\
 \bottomrule
 \end{longtable}}
 
@@ -523,5 +524,61 @@ Working with $|\vect a-\vect c|$ etc.\ is correct.
 \end{examnotes}
 \verified{$CQ=\mu AC$ and $BP=\lambda AB$ for random points; that $D$ lies on $PQ$ (zero cross product) for random $A$, $B$, $C$ and $\lambda$,
 with $\mu=1/\lambda$; $t=\frac1{1-\lambda}$ gives $\vect d$ exactly; $\vect d-\vect c=\vect b-\vect a$ (\texttt{verify\_2009\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Centre of mass of a tank}
+\provenance{official}{\MS, Q9 (pp.~10--11): mark allocation and marker notes. Working written out in full here.}
+\qsummary{(i) A uniform trapezium lamina $OXYZ$, right-angled at $O$ and $Z$, with $OX=9$, $XY=41$, $YZ=18$, $ZO=40$ (cm): show its centre of
+mass is $7$\,cm from $OZ$. (ii) An open tank of thin sheet metal has two such trapezium ends, a rectangular base, back and front, and width
+$d$\,cm: show its centre of mass is $\frac{3(140+11d)}{5(12+d)}$\,cm from the back. Filled with liquid of density $k$ times the metal's mass
+per unit area, find the distance of the centre of mass from the back when $d=20$.}
+
+\begin{marktable}
+\mpart{(i) Take $\rho$ = mass per unit area (it cancels throughout)}
+Rectangle $9\times40$: mass $360\rho$, centre of mass $4\frac12$ from $OZ$.
+& \mk{B}{1} & \\
+Triangle with base $40$ and width $18-9=9$: mass $180\rho$, centre of mass $9+\frac13\times9=12$ from $OZ$.
+& \mk{B}{1} & \\
+Trapezium: mass $540\rho$, at $\bar x$ (or work by subtraction).
+& \mk{B}{1} & For the relative masses $2:1:3$. \\
+$\bar x=\dfrac{\sum m_ix_i}{\sum m_i}$
+& \mk{M}{1} & \\
+$=\dfrac{360\times\frac92+180\times12}{540}=\dfrac{1620+2160}{540}=\dfrac{3780}{540}$
+& \mk{A}{1} & Correct, unsimplified. \\
+$=7$.
+& \mk{A}{1} & AG; legitimately. \\
+\mpart{(ii) Empty tank: distances from the back $OTWZ$}
+Ends: $2\times540\rho$ at $7$; back: $40d\rho$ at $0$; base: $9d\rho$ at $\frac92$;
+& \mk{B}{1} & \\
+front: $41d\rho$ at $\frac{27}2$ (midpoint of $XY$).
+& \mk{B}{1}\mk{B}{1} & B1 all areas/masses; B1 all other distances. The back's line may not appear explicitly. \\
+$\bar x_E=\dfrac{\sum m_ix_i}{\sum m_i}$, with at least most of these.
+& \mk{M}{1} & \\
+$=\dfrac{2\times540\times7+41d\times\frac{27}2+9d\times\frac92}{1080+90d}$
+& \mk{A}{1} & Correct, unsimplified. \\
+$=\dfrac{7560+594d}{90(12+d)}=\dfrac{18(420+33d)}{90(12+d)}$
+& \mk{M}{1} & Decent factorising attempt. \\
+$=\dfrac{3(140+11d)}{5(12+d)}$.
+& \mk{A}{1} & AG; legitimately. \\
+\mpart{(ii) Filled tank, $d=20$}
+Tank: mass $1080\rho+1800\rho=2880\rho$,
+& \mk{B}{1} & \\
+at $\dfrac{3\times360}{5\times32}=\dfrac{27}4$.
+& \mk{B}{1} & \\
+Liquid: volume $540\times20$, mass $10800k\rho$,
+& \mk{B}{1} & \\
+at $7$ (its centre of mass is above that of the trapezium cross-section).
+& \mk{B}{1} & \\
+$\bar x_F=\dfrac{2880\times\frac{27}4+10800k\times7}{2880+10800k}$
+& \mk{M}{1}\mk{A}{1} & A1 for unsimplified. \\
+$=\dfrac{27+105k}{4+15k}$\,cm.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: as $k\to\infty$ the answer tends to $7$ (the liquid dominates), and at $k=0$ it is $\frac{27}4$, as it should be.
+\end{examnotes}
+\verified{the trapezium's side $XY=41$ and centroid ($\bar x=7$) by the polygon centroid formula; the empty-tank formula for $d=1,\dots,50$ in exact
+arithmetic; the filled-tank formula symbolically in $k$ (\texttt{verify\_2009\_S2.py}, Q9).}
 
 \end{document}
