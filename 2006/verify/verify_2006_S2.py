@@ -241,6 +241,79 @@ check("Q11(ii) max OA = u^2(sqrt(f^2+g^2) - f)/g^2, OB = u^2(g-f)/g^2 and the ra
 check("Q11 f = g: OB = 0 (force antiparallel to the initial velocity)",
       sp.simplify(OA.subs({fq: gq, th11: sp.pi / 4})) == 0)
 
+# ---------------------------------------------------------------- Q12
+from itertools import permutations
+ps = [Fr(1, 36), Fr(1, 25), Fr(1, 41)]
+def binom_pmf(nn, pp, kk_):
+    return math.comb(nn, kk_) * pp**kk_ * (1 - pp)**(nn - kk_)
+terms = []
+for i in range(3):
+    pr = Fr(1)
+    for j in range(3):
+        pr *= binom_pmf(30, ps[j], 1 if j == i else 0)
+    terms.append(pr)
+check("Q12(i) P(Arthur | exactly one wicket) = 3/10 exactly", terms[0] / sum(terms) == Fr(3, 10))
+check("Q12(i) 24*40 + 35*40 + 35*24 = 3200 = 40*80", 24 * 40 + 35 * 40 + 35 * 24 == 3200)
+mean = 30 * sum(ps)
+check(f"Q12(ii) mean = 3401/1230 = {float(mean):.4f} ~ 3", mean == Fr(3401, 1230) and abs(float(mean) - 3) < 0.25)
+check("Q12(ii) Poisson(3) with e^3 = 20: 1 - 16.375/20 = 0.18 ~ 1/5",
+      1 + 3 + Fr(9, 2) + Fr(27, 6) + Fr(81, 24) == Fr(131, 8) and abs(1 - 16.375 / 20 - 0.2) < 0.025)
+# exact distribution of the total (convolution of three binomials)
+dist = {0: Fr(1)}
+for pp in ps:
+    new = {}
+    for w0, pw in dist.items():
+        for j in range(31):
+            new[w0 + j] = new.get(w0 + j, 0) + pw * binom_pmf(30, pp, j)
+    dist = new
+pge5 = float(1 - sum(dist[j] for j in range(5)))
+lam_ = float(mean)
+ppo = 1 - sum(math.exp(-lam_) * lam_**j / math.factorial(j) for j in range(5))
+ppo3 = 1 - sum(math.exp(-3) * 3**j / math.factorial(j) for j in range(5))
+check(f"Q12 note: exact P(W>=5) = {pge5:.3f}, Po(2.77) gives {ppo:.3f}, Po(3) gives {ppo3:.3f}",
+      round(pge5, 3) == 0.144 and round(ppo, 3) == 0.147 and round(ppo3, 3) == 0.185)
+check("Q12 Normal alt: 1.5/sqrt(2.9) = 0.881 (awrt 0.88)", abs(1.5 / math.sqrt(2.9) - 0.88) < 0.005)
+
+# ---------------------------------------------------------------- Q13
+def choice(order):
+    first = order[0]
+    for v in order[1:]:
+        if v < first:  # rank: smaller number = bigger ice-cream
+            return v
+    return order[-1]
+cnt = {}
+for o in permutations(range(1, 5)):
+    c_ = choice(o)
+    cnt[c_] = cnt.get(c_, 0) + 1
+check("Q13(i) P4 = 11/24, 7/24, 4/24, 2/24", [cnt[j] for j in range(1, 5)] == [11, 7, 4, 2])
+table = {"1234": 4, "1243": 3, "1324": 4, "1342": 2, "1423": 3, "1432": 2, "2134": 1, "2143": 1, "2314": 1, "2341": 1,
+         "2413": 1, "2431": 1, "3124": 1, "3142": 1, "3214": 2, "3241": 2, "3412": 1, "3421": 2, "4123": 1, "4132": 1,
+         "4213": 2, "4231": 2, "4312": 3, "4321": 3}
+check("Q13(i) the 24-row table in the scheme is right", all(choice(tuple(int(ch) for ch in k_)) == v_ for k_, v_ in table.items()))
+ok = True
+for nv in range(2, 9):
+    good = sum(1 for o in permutations(range(1, nv + 1)) if choice(o) == 1)
+    ok = ok and Fr(good, math.factorial(nv)) == Fr(1, nv) * sum(Fr(1, r) for r in range(1, nv))
+check("Q13(ii) P_n(1) = (1/n) sum_{r=1}^{n-1} 1/r, n = 2..8 by enumeration", ok)
+
+# ---------------------------------------------------------------- Q14
+xs = sp.symbols("xs", positive=True)
+check("Q14 d/dx ln(ln x) = 1/(x ln x)", sp.simplify(sp.diff(sp.log(sp.log(xs)), xs) - 1 / (xs * sp.log(xs))) == 0)
+lam14 = -1 / mp.log(2)
+check("Q14(i) lambda = -1/ln 2 makes the density integrate to 1 on [1/4, 1/2]",
+      abs(mp.quad(lambda s_: lam14 / (s_ * mp.log(s_)), [0.25, 0.5]) - 1) < 1e-20)
+av14 = mp.mpf(1.7)
+check("Q14(ii) lambda = 1, a > 1: integral from a to a^e is 1 (a = 1.7)",
+      abs(mp.quad(lambda s_: 1 / (s_ * mp.log(s_)), [av14, av14**mp.e]) - 1) < 1e-20)
+P3 = mp.quad(lambda s_: 1 / (s_ * mp.log(s_)), [mp.e**1.5, mp.e**2])
+check("Q14(iii) P = ln(4/3) and the series 1/3 - 1/18 + 1/81 - 1/324 = 31/108",
+      abs(P3 - mp.log(mp.mpf(4) / 3)) < 1e-20 and Fr(1, 3) - Fr(1, 18) + Fr(1, 81) - Fr(1, 324) == Fr(31, 108)
+      and mp.e**mp.e > mp.e**2)
+check("Q14(iv) b = e^(e/2) < e^(3/2): probability 0", mp.e**(mp.e / 2) < mp.e**1.5)
+check("Q14 sketch: max of 1/(x ln x) on (0,1) is -e at x = 1/e",
+      abs(1 / (mp.exp(-1) * mp.log(mp.exp(-1))) + mp.e) < 1e-20
+      and sp.solve(sp.diff(xs * sp.log(xs), xs), xs) == [sp.exp(-1)])
+
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")
     sys.exit(1)

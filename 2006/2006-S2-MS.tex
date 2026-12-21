@@ -4,7 +4,7 @@
 \newcommand{\MS}{UCLES, \emph{STEP Mathematics Paper II (9470), June 2006: mark scheme} (three files, ``2006 SII MS1--MS3'')}
 \newcommand{\HA}{OCR, \emph{STEP Hints and Answers, June 2006} (9465, 9470, 9475)}
 
-%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter, Q1-Q11.
+%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): all 14 questions; front-matter text, summary table, contents still to add.
 %% Sources: MS1 = Q1, Q2, Q9-Q13; MS2 = Q14, Q6, Q8, Q7, Q5, Q4; MS3 = Q3. Text extraction drops
 %% relation symbols (neq, geq): read the page images (pdftoppm) for every inequality.
 
@@ -440,5 +440,123 @@ decelerates along the line, stops, and returns along it to $O$ with speed $u$, c
 \item Part totals in the official scheme: 6, 4, 8, 2.
 \end{examnotes}
 \verified{$OA$ formula; $\alpha$; the maximum $\frac{u^2}{g^2}(\sqrt{f^2+g^2}-f)$ by calculus and numerically; $OB$; the ratio; the $f=g$ trajectory is straight and returns to $O$.}
+
+%% =====================================================================
+\question{12}{Three bowlers}
+\provenance{official}{\MS, MS1 Q12 (p.~7): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{Bowlers $A$, $B$, $C$ each bowl 30 balls and take a wicket per 36, 25, 41 balls on average. (i) Given exactly one wicket, find
+(binomial model) the probability that $A$ took it. (ii) Show the mean number of wickets is about 3; give a model and show
+$\Prob(\text{at least 5 wickets})\approx\frac15$ (use $\ee^3\approx20$).}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(1\text{ wicket})=\Prob(1,0,0)+\Prob(0,1,0)+\Prob(0,0,1)$, & \mk{B}{1} & \\
+$=30\bigl(\frac1{36}\bigr)\bigl(\frac{35}{36}\bigr)^{29}\bigl(\frac{24}{25}\bigr)^{30}\bigl(\frac{40}{41}\bigr)^{30}+\bigl(\frac{35}{36}\bigr)^{30}30\bigl(\frac1{25}\bigr)\bigl(\frac{24}{25}\bigr)^{29}\bigl(\frac{40}{41}\bigr)^{30}+\bigl(\frac{35}{36}\bigr)^{30}\bigl(\frac{24}{25}\bigr)^{30}30\bigl(\frac1{41}\bigr)\bigl(\frac{40}{41}\bigr)^{29}$ & \mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{A}{1} & M1 binomial terms; A1 each term. \\
+$\Prob(A\mid1\text{ wicket})=N/D$, $N=\Prob(1,0,0)$, $D$ the sum above. & \mk{M}{1}\mk{A}{1} & M1 suitable attempt at conditional probability; A1 attempt to use these results. \\
+$N=\dfrac{30\cdot24\cdot40\,(35\cdot24\cdot40)^{29}}{(36\cdot25\cdot41)^{30}}$, \ $D=\dfrac{30(35\cdot24\cdot40)^{29}}{(36\cdot25\cdot41)^{30}}\bigl[24\cdot40+35\cdot40+35\cdot24\bigr]$; & \mk{M}{1}\mk{dM}{1} & M1 decent attempt to simplify; dM1 cancelling the multiple terms. \\
+$\Prob(A\mid1)=\dfrac{24\cdot40}{24\cdot40+35\cdot40+35\cdot24}=\dfrac{24}{24+35+21}=\dfrac{24}{80}=\dfrac3{10}$. & \mk{A}{1} & \\
+\mpart{(ii) The mean}
+$30\bigl(\frac1{36}+\frac1{25}+\frac1{41}\bigr)=\frac56+\frac65+\frac{30}{41}\approx2+\frac34\approx3$. & \mk{M}{1}\mk{A}{1} & Or more careful working, e.g.\ $\frac{61}{30}+\frac{30}{41}=\frac{3401}{1230}\approx3$. \\
+\mpart{(ii) The model}
+Binomial $\approx$ Poisson, & \mk{B}{1} & \\
+since $n$ is large and $p$ is small. & \mk{B}{1} & \\
+\mpart{(ii) At least five wickets}
+$W\approx\text{Po}(3)$; & \mk{M}{1} & For use of this. \\
+$\Prob(W\ge5)=1-\{p_0+p_1+p_2+p_3+p_4\}$ & \mk{M}{1} & \\
+$=1-\ee^{-3}\bigl(1+3+\frac{3^2}2+\frac{3^3}6+\frac{3^4}{24}\bigr)$ & \mk{A}{1} & \\
+$\approx1-\frac1{20}(1+3+4.5+4.5+3.375)$ & \mk{A}{1} & \\
+$=1-\frac1{20}(16.375)$ & \mk{A}{1} & Or by use of tables. \\
+$\approx1-\frac45=\frac15$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Normal approximation} (official): using it (noting that $np<5$) loses one mark. $W\approx N(3,2.9)$ (M1 A1);
+$\Prob(W\ge5)=\Prob(W_c>4.5)$ (M1, continuity correction); $=\Prob\bigl(z>\frac{1.5}{\sqrt{2.9}}\bigr)\approx\Prob(z>0.882)$ (A1, awrt 0.88);
+$=1-\Phi(0.882)\approx1-0.8=\frac15$ (A1).
+\item Project note: the exact probability (sum of the three binomials) is $0.144$, and Po$(2.765)$ gives $0.147$; Po$(3)$ itself gives $0.185$; ``approximately $\frac15$''
+comes from the rounded mean 3 and $\ee^3\approx20$. Accept the approximations the question invites.
+\item The scheme labels the model and probability as ``(iii)''; on the paper they are the second half of (ii).
+\item Part totals in the official scheme: 10, 2, 2, 6.
+\end{examnotes}
+\verified{$\Prob(A\mid1)=\frac3{10}$ exactly from the binomial terms; the mean $\frac{3401}{1230}$; the Poisson sum with $\ee^3=20$; the exact probabilities quoted in the note.}
+
+%% =====================================================================
+\question{13}{Choosing an ice-cream}
+\provenance{official}{\MS, MS1 Q13 (p.~8): mark allocation and marker notes. Working written out in full here.}
+\qsummary{$n$ ice-creams of different sizes are offered in random order. Reject the first, then take the first one bigger than it (or the
+last if the first was biggest). $\Prob_n(k)$ is the probability of getting the $k$th biggest. (i) Show $\Prob_4(1)=\frac{11}{24}$ and find
+$\Prob_4(2)$, $\Prob_4(3)$, $\Prob_4(4)$. (ii) Find $\Prob_n(1)$.}
+
+\begin{marktable}
+\mpart{(i) $n=4$ (sizes ranked 1 = biggest to 4)}
+\multicolumn{3}{@{}l@{}}{\small
+\begin{tabular}{@{}*{4}{cc@{\qquad}}@{}}
+Order & Choice & Order & Choice & Order & Choice & Order & Choice\\
+1234&4& 2134&1& 3124&1& 4123&1\\
+1243&3& 2143&1& 3142&1& 4132&1\\
+1324&4& 2314&1& 3214&2& 4213&2\\
+1342&2& 2341&1& 3241&2& 4231&2\\
+1423&3& 2413&1& 3412&1& 4312&3\\
+1432&2& 2431&1& 3421&2& 4321&3
+\end{tabular}}\\
+Breakdown into cases; & \mk{M}{1} & \\
+all $4!=24$ orders; & \mk{A}{1} & \\
+listed systematically; & \mk{A}{1} & \\
+most choices correct. & \mk{A}{1} & \\
+$\Prob_4(1)=\frac{11}{24}$, \ $\Prob_4(2)=\frac7{24}$, & \mk{A}{1}\mk{A}{1} & AG for $\Prob_4(1)$. \\
+$\Prob_4(3)=\frac4{24}=\frac16$, \ $\Prob_4(4)=\frac2{24}=\frac1{12}$. & \mk{A}{1}\mk{A}{1} & \\
+\mpart{(ii) $N(1)$: number of orders giving the biggest, by the rank $r$ of the first offered}
+$r=1$: nothing bigger is offered; I get the last one, never the biggest: $N(1)=0$. & \mk{B}{1} & \\
+$r=2$: I am certain to take the biggest when it comes: $N(1)=(n-1)!$. & \mk{B}{1}\mk{B}{1} & B1 answer; B1 explanation. \\
+$r=3$: I take whichever of ranks 1, 2 comes first, each equally likely: $N(1)=\frac12(n-1)!$. & \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 answer; M1 A1 explanation. \\
+General $r$: each of ranks $1,\dots,r-1$ is equally likely to be the one chosen: $N(1)=\dfrac{(n-1)!}{r-1}$. & \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 answer; M1 A1 explanation. \\
+$\Prob_n(1)=\dfrac1{n!}\Bigl\{0+(n-1)!+\frac12(n-1)!+\cdots+\frac1{n-1}(n-1)!\Bigr\}$ & \mk{M}{2} & \\
+$=\dfrac1n\Bigl\{1+\frac12+\frac13+\cdots+\frac1{n-1}\Bigr\}=\dfrac1n\sum_{r=1}^{n-1}\dfrac1r$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (ii): a correct answer with \textbf{no} explanation at all scores 7; a correct answer without a convincing general explanation scores 9.
+\item Official scheme slip: it writes the last answer as ``$\Prob_4(1)=\frac2{24}$''; it is $\Prob_4(4)$.
+\item Part totals in the official scheme: 8, 12.
+\end{examnotes}
+\verified{$\Prob_4(k)$ by enumerating all 24 orders; $\Prob_n(1)=\frac1n\sum_{r=1}^{n-1}\frac1r$ by exhaustive enumeration for $n=2,\dots,8$.}
+
+%% =====================================================================
+\question{14}{A density proportional to $1/(x\ln x)$}
+\provenance{official}{\MS, MS2 Q14 (p.~1): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{Sketch $y=\frac1{x\ln x}$ ($x>0$, $x\ne1$). $X$ has density $\frac\lambda{x\ln x}$ on $[a,b]$. (i) $a=\frac14$, $b=\frac12$: find $\lambda$.
+(ii) $\lambda=1$, $a>1$: show $b=a^{\ee}$. (iii) $\lambda=1$, $a=\ee$: show $\Prob(\ee^{3/2}\le X\le\ee^2)\approx\frac{31}{108}$. (iv) $\lambda=1$,
+$a=\ee^{1/2}$: find that probability.}
+
+\begin{marktable}
+\mpart{The sketch}
+For $0<x<1$: negative, $y\to-\infty$ as $x\to0^+$ and as $x\to1^-$, maximum $-\ee$ at $x=\ee^{-1}$. & \mk{G}{1} & Graph in $(0,1)$. \\
+Asymptote $x=1$ ($y\to+\infty$ as $x\to1^+$). & \mk{G}{1} & \\
+For $x>1$: positive, decreasing, $y\to0^+$ as $x\to\infty$. & \mk{G}{1} & \\
+All correct. & \mk{G}{1} & \\
+\mpart{The integral}
+$\displaystyle I=\int_a^b\frac{1/x}{\ln x}\,\dd x$ & \mk{M}{2} & At any stage. \\
+$=\bigl[\ln|\ln x|\bigr]_a^b$. & \mk{A}{2} & Or: $u=\ln x$ (M1), $\frac{\dd u}{\dd x}=\frac1x$ (B1), $I=\int\frac{\dd u}u$ (A1) $=[\ln|\ln x|]$ (A1). \\
+\mpart{(i)}
+$\lambda\bigl\{\ln|\ln\frac12|-\ln|\ln\frac14|\bigr\}=1$ & \mk{M}{1} & \\
+$\lambda\ln\Bigl|\dfrac{-\ln2}{-2\ln2}\Bigr|=\lambda\ln\frac12=1$ & \mk{dM}{1} & Log work. \\
+$\lambda=\dfrac1{\ln\frac12}=-\dfrac1{\ln2}$. & \mk{A}{1} & (Negative, as it must be: $x\ln x<0$ here.) \\
+\mpart{(ii)}
+$\ln(\ln b)-\ln(\ln a)=1$ & \mk{M}{1} & \\
+$\Rightarrow\ln b=\ee\ln a\Rightarrow b=a^{\ee}$. & \mk{A}{1} & AG. \\
+\mpart{(iii) $a=\ee$, $b=\ee^{\ee}>\ee^2$}
+$\Prob(\ee^{3/2}\le X\le\ee^2)=\bigl[\ln(\ln x)\bigr]_{\ee^{3/2}}^{\ee^2}=\ln2-\ln\frac32=\ln\frac43$. & \mk{M}{1}\mk{A}{1} & \\
+$=\ln(1+\frac13)=\frac13-\frac12(\frac13)^2+\frac13(\frac13)^3-\frac14(\frac13)^4+\cdots$ & \mk{M}{1}\mk{A}{1} & \\
+$\approx\frac13-\frac1{18}+\frac1{81}-\frac1{324}=\frac{31}{108}$. & \mk{A}{1} & AG. \\
+\mpart{(iv) $a=\ee^{1/2}$}
+$b=(\ee^{1/2})^{\ee}=\ee^{\ee/2}<\ee^{3/2}$ since $\ee<3$, & \mk{B}{1} & Explanation. \\
+so $\Prob(\ee^{3/2}\le X\le\ee^2)=0$. & \mk{B}{1} & Answer. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Part totals in the official scheme: 4, 4, 3, 2, 5, 2.
+\item Project note: $\ln\frac43=0.28768$ and $\frac{31}{108}=0.28704$.
+\end{examnotes}
+\verified{The antiderivative; $\lambda=-1/\ln2$ by quadrature; $b=a^{\ee}$; $\ln\frac43$ and the four-term series $=\frac{31}{108}$; $\ee^{\ee/2}<\ee^{3/2}$; the maximum of $y$ on $(0,1)$.}
 
 \end{document}
