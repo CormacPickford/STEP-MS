@@ -1,10 +1,11 @@
-"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q5).
+"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q6).
 
 Run:  python3 2009/verify/verify_2009_S2.py
 Each check prints PASS/FAIL; the script exits non-zero if any check fails.
 """
 import math
 import sys
+from fractions import Fraction as Fr
 
 import numpy as np
 import sympy as sp
@@ -121,6 +122,24 @@ i3 = integrate.quad(lambda s: (sq(s + 2 * sq(s - 1)) + sq(s - 2 * sq(s + 1) + 2)
 check("Q5 (iii) = 2(sqrt11+1)", abs(i3 - 2 * (sq(11) + 1)) < 1e-8)
 ok = all(abs(sq(s - 2 * sq(s + 1) + 2) - (sq(s + 1) - 1)) < 1e-9 for s in rng.uniform(0, 20, 100))
 check("Q5 sqrt(x-2sqrt(x+1)+2) = sqrt(x+1)-1 for x>=0", ok)
+
+# ---------------- Q6 ----------------
+F = [0, 1, 1]
+while len(F) < 120:
+    F.append(F[-1] + F[-2])
+check("Q6 F3..F10", F[3:11] == [2, 3, 5, 8, 13, 21, 34, 55])
+check("Q6 1/F_i > 1/(2F_{i-1}) for 4<=i<=60", all(2 * F[i - 1] > F[i] for i in range(4, 61)))
+check("Q6 1/F_i <= 1/(2F_{i-2}) for 3<=i<=60 (strict i>=4)", F[3] == 2 * F[1] and all(F[i] > 2 * F[i - 2] for i in range(4, 61)))
+S = float(sum(Fr(1, F[i]) for i in range(1, 110)))
+lo1 = Fr(1) + 1 + Fr(1, 2) * 2
+hi1 = 1 + Fr(1, 2) * 2 + 1 + Fr(1, 3) * 2
+lo2 = 1 + 1 + Fr(1, 2) + Fr(1, 3) + Fr(1, 5) * 2
+hi2 = 1 + 1 + Fr(1, 2) + Fr(1, 3) + Fr(1, 5) * 2 + Fr(1, 8) * 2
+check("Q6 bounds 3, 11/3, 97/30, 209/60 exact", (lo1, hi1, lo2, hi2) == (3, Fr(11, 3), Fr(97, 30), Fr(209, 60)))
+check("Q6 3.2 < 97/30 and 209/60 < 3.5", lo2 > Fr(16, 5) and hi2 < Fr(7, 2))
+check("Q6 S = 3.35988566... within all bounds", abs(S - 3.359885666243177) < 1e-12 and lo2 < S < hi2)
+check("Q6 'not enough' bounds 19/6 and 107/30", 1 + 1 + Fr(1, 2) + Fr(1, 3) * 2 == Fr(19, 6) and 1 + Fr(1, 2) + Fr(1, 5) * 2 + 1 + Fr(1, 3) * 2 == Fr(107, 30))
+check("Q6 Alt 6.1 bound = 7/2", Fr(5, 2) + Fr(1, 3) / (1 - Fr(2, 3)) == Fr(7, 2) and all(2 * F[i + 1] > 3 * F[i] for i in range(4, 60)))
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")
