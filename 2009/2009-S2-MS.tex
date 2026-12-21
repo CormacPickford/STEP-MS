@@ -11,7 +11,7 @@
 \begin{center}
 {\LARGE\bfseries STEP Mathematics Paper II, 2009}\\[4pt]
 {\Large Mark scheme and worked solutions}\\[10pt]
-{\large\bfseries WORK IN PROGRESS: Q1--Q4 only so far}
+{\large\bfseries WORK IN PROGRESS: Q1--Q5 only so far}
 \end{center}
 
 \begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
@@ -57,6 +57,7 @@ Where the question gives an answer (``ANSWER GIVEN'' in the scheme, AG here), th
 2 & Stationary points of $a^{\sin(\pi\ee^x)}$ & $x=\ln(n+\frac12)$; $y=a$ ($n$ even), $\frac1a$ ($n$ odd); $y\approx1-\pi x\ln a$; area $\frac{a^2+1}{2a}\ln\bigl(1+(k-\frac34)^{-1}\bigr)$.\\
 3 & Exact values of tangents & $\tan\frac18\pi=\sqrt2-1$; $\tan\frac{11}{24}\pi=2+\sqrt2+\sqrt3+\sqrt6$; $\tan\frac1{48}\pi=\sqrt{16+10\sqrt2+8\sqrt3+6\sqrt6}-2-\sqrt2-\sqrt3-\sqrt6$.\\
 4 & A polynomial with repeated factors & $\mathrm{p}(1)=1$; $\mathrm{p}(x)=\frac1{128}(35x^9-180x^7+378x^5-420x^3+315x)$.\\
+5 & Nested square roots & $x+2\sqrt{x-1}$; (i) $10$; (ii) $\frac14+4=4\frac14$; (iii) $2(\sqrt{11}+1)$.\\
 \bottomrule
 \end{longtable}}
 
@@ -294,5 +295,58 @@ $k=\dfrac{315}{128}$, \ $C=0$: \ $\mathrm{p}(x)=\dfrac1{128}\bigl(35x^9-180x^7+3
 \end{examnotes}
 \verified{$\mathrm{p}(x)-1$ divisible by $(x-1)^5$ and $\mathrm{p}(x)+1$ by $(x+1)^5$ (polynomial remainder zero); $\mathrm{p}'(x)=\frac{315}{128}(x^2-1)^4$;
 the general degree-9 solution of the ten linear conditions is unique (\texttt{verify\_2009\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Nested square roots}
+\provenance{official}{\MS, Q5 (pp.~6--7): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{Expand $(\sqrt{x-1}+1)^2$. (i) Evaluate $\int_5^{10}\frac{\sqrt{x+2\sqrt{x-1}}+\sqrt{x-2\sqrt{x-1}}}{\sqrt{x-1}}\,\dd x$. (ii) Find the
+total area between $y=\frac{\sqrt{x-2\sqrt{x-1}}}{\sqrt{x-1}}$ and the $x$-axis from $x=\frac54$ to $x=10$. (iii) Evaluate
+$\int_{5/4}^{10}\frac{\sqrt{x+2\sqrt{x-1}}+\sqrt{x-2\sqrt{x+1}+2}}{\sqrt{x^2-1}}\,\dd x$.}
+
+\begin{marktable}
+\mpart{Expansion}
+$(\sqrt{x-1}+1)^2=x-1+2\sqrt{x-1}+1=x+2\sqrt{x-1}$.
+& \mk{B}{1} & \\
+\mpart{(i)}
+$\sqrt{x+2\sqrt{x-1}}=\sqrt{x-1}+1$
+& \mk{B}{1} & \\
+and, since $(\sqrt{x-1}-1)^2=x-2\sqrt{x-1}$ and $\sqrt{x-1}\ge1$ for $x\ge2$, \ $\sqrt{x-2\sqrt{x-1}}=\sqrt{x-1}-1$ on $[5,10]$.
+& \mk{B}{1} & \\
+So the integrand is $\dfrac{2\sqrt{x-1}}{\sqrt{x-1}}=2$, and $I=\displaystyle\int_5^{10}2\,\dd x=\bigl[2x\bigr]_5^{10}$
+& \mk{M}{1} & Integrating a constant. \\
+$=10$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+$\sqrt{x-2\sqrt{x-1}}=\bigl|\sqrt{x-1}-1\bigr|$, which is $1-\sqrt{x-1}$ for $x<2$: the curve meets the $x$-axis in $(\frac54,10)$, at $x=2$.
+& \mk{B}{1} & Noting this at any point. \\
+Area $=\displaystyle\int_{5/4}^{2}\frac{1-\sqrt{x-1}}{\sqrt{x-1}}\,\dd x+\int_2^{10}\frac{\sqrt{x-1}-1}{\sqrt{x-1}}\,\dd x$
+& \mk{M}{1} & Splitting the area into two parts. \\
+$=\displaystyle\int_{5/4}^{2}\bigl((x-1)^{-1/2}-1\bigr)\dd x+\int_2^{10}\bigl(1-(x-1)^{-1/2}\bigr)\dd x$
+& \mk{M}{1}\mk{M}{1} & \\
+$=\Bigl[2\sqrt{x-1}-x\Bigr]_{5/4}^{2}+\Bigl[x-2\sqrt{x-1}\Bigr]_2^{10}=\frac14+4$
+& \mk{A}{1}\mk{A}{1} & ft; correct integration. \\
+$=4\frac14$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+$(\sqrt{x+1}-1)^2=x+2-2\sqrt{x+1}$, so $\sqrt{x-2\sqrt{x+1}+2}=\sqrt{x+1}-1$ for all $x\ge0$.
+& \mk{B}{1} & \\
+$I=\displaystyle\int_{5/4}^{10}\frac{(\sqrt{x-1}+1)+(\sqrt{x+1}-1)}{\sqrt{x-1}\,\sqrt{x+1}}\,\dd x$
+& \mk{M}{1}\mk{M}{1} & Numerator; factorising the denominator. \\
+$=\displaystyle\int_{5/4}^{10}\Bigl((x+1)^{-1/2}+(x-1)^{-1/2}\Bigr)\dd x$
+& \mk{A}{1}\mk{A}{1} & \\
+$=\Bigl[2\sqrt{x+1}+2\sqrt{x-1}\Bigr]_{5/4}^{10}$
+& \mk{A}{1}\mk{A}{1} & Correct integration. \\
+$=(2\sqrt{11}+6)-(3+1)=2\bigl(\sqrt{11}+1\bigr)$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (ii), integrating just one piece (usually from $\frac54$ to $10$) scores at most B0 M0 M0 M1 A1 A0.
+\item \textbf{Alternative for (iii)} (official, Alt.~5.1): M1 substitutions $u^2=x-1$ and $v^2=x+1$; M1 $(u+1)^2=x+2\sqrt{x-1}$; M1
+$(v-1)^2=x+2-2\sqrt{x+1}$; A1 A1 $I=\int\frac{(u+1)+(v-1)}{uv}\,\dd x=\int\bigl(\frac1u+\frac1v\bigr)\dd x$; A1 A1
+$=\int_{0.5}^{3}2\,\dd u+\int_{1.5}^{\sqrt{11}}2\,\dd v$; A1 $=2(3-\frac12)+2(\sqrt{11}-\frac32)=2(\sqrt{11}+1)$.
+\end{examnotes}
+\verified{the two square-root identities on their ranges; all three integrals by numerical quadrature against $10$, $\frac{17}4$ and
+$2(\sqrt{11}+1)$; the root of the curve in (ii) at $x=2$ (\texttt{verify\_2009\_S2.py}, Q5).}
 
 \end{document}

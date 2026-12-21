@@ -1,4 +1,4 @@
-"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q4).
+"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q5).
 
 Run:  python3 2009/verify/verify_2009_S2.py
 Each check prints PASS/FAIL; the script exits non-zero if any check fails.
@@ -108,6 +108,19 @@ gen = sum(cs[i] * z**i for i in range(10))
 eqs = [sp.diff(gen - 1, z, j).subs(z, 1) for j in range(5)] + [sp.diff(gen + 1, z, j).subs(z, -1) for j in range(5)]
 sol = sp.solve(eqs, cs, dict=True)
 check("Q4 unique degree-9 solution equals p", len(sol) == 1 and sp.expand(gen.subs(sol[0]) - p4) == 0)
+
+# ---------------- Q5 ----------------
+sq = math.sqrt
+i1 = integrate.quad(lambda s: (sq(s + 2 * sq(s - 1)) + sq(s - 2 * sq(s - 1))) / sq(s - 1), 5, 10)[0]
+check("Q5 (i) = 10", abs(i1 - 10) < 1e-9)
+curve = lambda s: sq(max(s - 2 * sq(s - 1), 0.0)) / sq(s - 1)
+check("Q5 (ii) curve zero at x=2", abs(curve(2.0)) < 1e-12)
+a2 = integrate.quad(curve, 1.25, 2, limit=200)[0] + integrate.quad(curve, 2, 10, limit=200)[0]
+check("Q5 (ii) area = 17/4", abs(a2 - 4.25) < 1e-8)
+i3 = integrate.quad(lambda s: (sq(s + 2 * sq(s - 1)) + sq(s - 2 * sq(s + 1) + 2)) / sq(s * s - 1), 1.25, 10)[0]
+check("Q5 (iii) = 2(sqrt11+1)", abs(i3 - 2 * (sq(11) + 1)) < 1e-8)
+ok = all(abs(sq(s - 2 * sq(s + 1) + 2) - (sq(s + 1) - 1)) < 1e-9 for s in rng.uniform(0, 20, 100))
+check("Q5 sqrt(x-2sqrt(x+1)+2) = sqrt(x+1)-1 for x>=0", ok)
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")
