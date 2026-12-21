@@ -4,7 +4,7 @@
 \newcommand{\MS}{UCLES, \emph{STEP Mathematics Paper II (9470), June 2006: mark scheme} (three files, ``2006 SII MS1--MS3'')}
 \newcommand{\HA}{OCR, \emph{STEP Hints and Answers, June 2006} (9465, 9470, 9475)}
 
-%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter and Q1 only.
+%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter, Q1-Q3.
 %% Sources: MS1 = Q1, Q2, Q9-Q13; MS2 = Q14, Q6, Q8, Q7, Q5, Q4; MS3 = Q3. Text extraction drops
 %% relation symbols (neq, geq): read the page images (pdftoppm) for every inequality.
 
@@ -32,7 +32,92 @@ $u_2=u_1$: $k-18=2$, so $k=20$. & \mk{B}{1} & \\
 \mpart{(i)(b) Period 2}
 $u_3=k-\dfrac{36}{k-18}=\dfrac{k^2-18k-36}{k-18}$. & \mk{M}{1}\mk{A}{1} & M1 for an attempt at $u_3$, at least as far as $k-\frac{36}{k-18}$; A1 simplified form at some stage. \\
 $u_3=2$: $k^2-18k-36=2k-36$, i.e.\ $k(k-20)=0$; $k\ne20$ (that sequence is constant), so $k=0$. & \mk{M}{1}\mk{A}{1} & Condone no reason for $k\ne20$; penalise if both offered. $k=0$ may be seen at once ($x\mapsto -36/x$ is self-inverse): all 4 marks. \\
+\mpart{(i)(c) Period 4}
+$u_4=\dfrac{k^3-18k^2-72k+648}{k^2-18k-36}$. & \mk{M}{1}\mk{A}{1} & M marks are for single-fraction attempts. \\
+$u_5=\dfrac{k^4-18k^3-108k^2+1296k+1296}{k^3-18k^2-72k+648}$. & \mk{M}{1}\mk{A}{1} & \\
+$u_5=2$ (with $u_2\ne2$, $u_3\ne2$): clearing denominators, & \mk{M}{1} & Equate their $u_5$ to 2 and attempt to solve the polynomial. \\
+$k^4-20k^3-72k^2+1440k=0$. & \mk{A}{1} & Must be simplified. \\
+$k(k-20)(k^2-72)=0$, so $k=\pm6\sqrt2$. & \mk{M}{1}\mk{A}{1} & M1 good factorisation attempt. \\
+$k=0$ and $k=20$ are rejected: they give a constant sequence or one of period 2, not 4. & \mk{B}{1} & Earned earlier if they noted $u_2\ne2$, $u_3\ne2$. \\
+\mpart{(ii) $k=37$}
+If $u_n\ge2$ then $\dfrac{36}{u_n}\le18$, so $u_{n+1}=37-\dfrac{36}{u_n}\ge19>2$. & \mk{M}{1} & Must be a general process. \\
+Since $u_1=2$, by induction $u_n\ge2$ for all $n$. & \mk{A}{1} & Convincing. \\
+At the limit $\ell=37-\dfrac{36}{\ell}$, so $\ell^2-37\ell+36=0$, & \mk{M}{1}\mk{A}{1} & A1 for the quadratic. \\
+$(\ell-1)(\ell-36)=0$; the terms are all $\ge2>1$, so $\ell=36$. & \mk{M}{1}\mk{A}{1} & M1 solving; A1 correct limit with reasonable justification. \\
 \end{marktable}
-%% (i)(c) and (ii) still to write: official MS1 gives (c) M1A1 u4, M1A1 u5, M1 A1 k^4-20k^3-72k^2+1440k=0,
-%% M1 A1 k=+-6sqrt2, B1 exclude 0, 20 (9 marks); (ii) M1 A1 u_n>=2 induction, M1 A1 quadratic, M1 A1 l=36.
+\qtotal
+\begin{examnotes}
+\item Part totals in the official scheme: (a) 1, (b) 4, (c) 9, (ii) 6.
+\item Project note: $u_2=k-18$, so $k=\pm6\sqrt2$ gives $u_2\ne2$ and $u_3\ne2$; the period is exactly 4.
+\end{examnotes}
+\verified{$u_3,u_4,u_5$ as rational functions of $k$; the quartic and its roots; $k=\pm6\sqrt2$ gives exact period 4; $k=37$ iteration tends to 36.}
+
+%% =====================================================================
+\question{2}{Bounds for e and a turning point}
+\provenance{official}{\MS, MS1 Q2: mark allocation and marker notes. Working written out in full here.}
+\qsummary{Use the series for $\e^x$ to show $\e>\frac83$; show $n!>2^n$ for $n\ge4$ and deduce $\e<\frac{67}{24}$. Show that
+$y=3\e^{2x}+14\ln(\frac43-x)$ has a minimum between $x=\frac12$ and $x=1$, and sketch the curve.}
+
+\begin{marktable}
+\mpart{Bounds for e}
+$\e=1+1+\frac1{2!}+\frac1{3!}+\cdots>1+1+\frac12+\frac16=\frac83$ (all later terms positive). & \mk{M}{1}\mk{A}{1} & \\
+$n=4$: $4!=24>16=2^4$. & \mk{B}{1} & \\
+For $n=4+j$: $n!=4!\times5\times6\times\cdots\times(4+j)>24\times2^j>2^{4+j}$, each extra factor exceeding 2. & \mk{B}{1} & Convincing explanation; or induction: $(k+1)!=(k+1)k!>(k+1)2^k>2\cdot2^k$ (M1 A1 for these 2 marks). \\
+$\e=\frac83+\sum_{n\ge4}\frac1{n!}<\frac83+\sum_{n\ge4}\frac1{2^n}$, & \mk{M}{1}\mk{A}{1} & M1 use of the result in the series; A1 correct. Other starting points equally acceptable. \\
+$\sum_{n\ge4}2^{-n}$ is a GP, first term $\frac1{16}$, ratio $\frac12$; & \mk{B}{1} & \\
+sum $\frac18$, so $\e<\frac83+\frac18=\frac{67}{24}$. & \mk{B}{1} & AG. \\
+\mpart{The turning point}
+$\dfrac{\d y}{\d x}=6\e^{2x}-\dfrac{14}{\frac43-x}=6\e^{2x}-\dfrac{42}{4-3x}$. & \mk{B}{1} & \\
+Test the sign of $y'$ at $x=\frac12$ and $x=1$. & \mk{M}{1} & \\
+$x=\frac12$: $y'=6\e-\frac{84}5<6\cdot\frac{67}{24}-16.8=16.75-16.8<0$. & \mk{dM}{1}\mk{A}{1} & dM1 use of $\e<\frac{67}{24}$; A1 correct conclusion with correct number work. \\
+$x=1$: $y'=6\e^2-42>6\cdot\frac{64}9-42=42\tfrac23-42>0$. & \mk{dM}{1}\mk{A}{1} & dM1 use of $\e>\frac83$. \\
+$y'$ is continuous on $x<\frac43$ and changes sign, so $y'=0$ somewhere in $(\frac12,1)$; & \mk{B}{1} & Explanation (change of sign and continuity). \\
+$y'$ goes from negative through 0 to positive: a minimum. & \mk{B}{1} & \\
+\mpart{The sketch}
+Test $y'$ beyond the minimum, e.g.\ at $x=\frac54$: $y'=6\e^{2.5}-168$. & \mk{M}{1} & $y(1)>0$ may be taken as read. \\
+$\e^{2.5}<3^2\sqrt3<9\times2=18$, so $y'<108-168=-60<0$. & \mk{dM}{1}\mk{A}{1} & dM1 use of e.g.\ $\e<3$, $\sqrt3<2$; A1 correct conclusion. \\
+So $y'$ goes $+,0,-$ between $x=1$ and $x=\frac54$: a maximum turning point; then $y\to-\infty$ as $x\to\frac43^-$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Part totals in the official scheme: 2, 2, 4, 8, 4.
+\end{examnotes}
+\verified{$\e$ bounds; $n!>2^n$ for $4\le n\le30$; numeric $y'$ at $\frac12,1,\frac54$; the two roots of $y'=0$ in $(\frac12,1)$ and $(1,\frac54)$.}
+
+%% =====================================================================
+\question{3}{Powers of $5+\sqrt{24}$ near integers}
+\provenance{official}{\MS, MS3 (Q3): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{(i) Show $(5+\sqrt{24})^4+(5+\sqrt{24})^{-4}$ is an integer, that $0.1<(5+\sqrt{24})^{-1}<\frac2{19}<0.11$, and hence
+find $(5+\sqrt{24})^4$ to 4 d.p. (ii) For integer $N>1$ show $(N+\sqrt{N^2-1})^k$ is within $(2N-\frac12)^{-k}$ of the nearest integer.}
+
+\begin{marktable}
+\mpart{(i) The integer}
+$\dfrac1{5+\sqrt{24}}=5-\sqrt{24}$ (difference of two squares: $25-24=1$), so the sum is $(5+\sqrt{24})^4+(5-\sqrt{24})^4$. & \mk{B}{1} & \\
+Binomial expansion of at least one: $(5+\sqrt{24})^4=5^4+4\cdot5^3\sqrt{24}+6\cdot5^2\cdot24+4\cdot5\cdot24\sqrt{24}+24^2$; & \mk{M}{1}\mk{A}{1} & \\
+$(5-\sqrt{24})^4$ is the same with the $\sqrt{24}$ terms negated. & \mk{B}{1} & ft. \\
+Adding: $2(5^4+6\cdot5^2\cdot24+24^2)=2(625+3600+576)=9602$, an integer. & \mk{A}{1} & A1 (or B1) for a convincing explanation that the result must be an integer. \\
+\mpart{(i) The bounds}
+$5+\sqrt{24}<5+5=10$ \ and \ $5+\sqrt{24}>5+\sqrt{20.25}=\frac{19}2$. & \mk{B}{1}\mk{B}{1} & \\
+So $\frac1{10}<\frac1{5+\sqrt{24}}<\frac2{19}$; and $\frac2{19}<\frac{11}{100}$ since $200<209$. & \mk{B}{1} & \\
+\mpart{(i) Four decimal places}
+$0.1^4<(5-\sqrt{24})^4<0.11^4$, i.e.\ $0.0001<(5-\sqrt{24})^4<0.00014641$, & \mk{M}{1} & Complete method, using both sides of the inequality. \\
+so $9601.9999>9602-(5-\sqrt{24})^4=(5+\sqrt{24})^4>9601.99985$. & \mk{A}{1} & Correct number work. \\
+Hence $(5+\sqrt{24})^4=9601.9999$ to 4 d.p. & \mk{A}{1} & Correct and completely convincing. \\
+\mpart{(ii)}
+$(N+\sqrt{N^2-1})^k+\dfrac1{(N+\sqrt{N^2-1})^k}=(N+\sqrt{N^2-1})^k+(N-\sqrt{N^2-1})^k=M$, an integer, & \mk{M}{1}\mk{A}{1}\mk{B}{1} & For the B1 they must explain why $M$ is an integer (e.g.\ binomial theorem: odd powers of $\sqrt{N^2-1}$ cancel). \\
+$N-\sqrt{N^2-1}$ is positive, and the reciprocal of a number $>1$, & \mk{B}{1} & \\
+so $(N-\sqrt{N^2-1})^k\to0^+$ as $k\to\infty$. & \mk{B}{1} & \\
+$2N-\frac12<N+\sqrt{N^2-1}<2N$, so $\dfrac1{2N-\frac12}>N-\sqrt{N^2-1}>\dfrac1{2N}$. & \mk{M}{1}\mk{A}{1} & Project note: $\sqrt{N^2-1}>N-\frac12$ because $N^2-1>N^2-N+\frac14$ for $N>\frac54$. \\
+So $(N+\sqrt{N^2-1})^k=M-(N-\sqrt{N^2-1})^k$ differs from the integer $M$ & \mk{M}{1} & \\
+by less than $\bigl(2N-\frac12\bigr)^{-k}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for the integer (official): $x^4+x^{-4}=\bigl[(x^2+x^{-2})\bigr]^2-2$ with $x^2+x^{-2}=(x+x^{-1})^2-2=10^2-2=98$, giving $98^2-2=9602$:
+M1 A1, M1 A1, then A1 (or B1) for the integer explanation.
+\item Part totals in the official scheme: (i) 5, 3, 3; (ii) 9.
+\item Project note: since $0<M-(N+\sqrt{N^2-1})^k<\frac12$, $M$ is indeed the \emph{nearest} integer.
+\end{examnotes}
+\verified{$(5+\sqrt{24})^4+(5-\sqrt{24})^4=9602$; the bounds; $(5+\sqrt{24})^4=9601.99989585\ldots$; the (ii) inequality for $2\le N\le20$, $1\le k\le10$.}
+
 \end{document}
