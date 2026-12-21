@@ -1,4 +1,4 @@
-"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q10).
+"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q11).
 
 Run:  python3 2009/verify/verify_2009_S2.py
 Each check prints PASS/FAIL; the script exits non-zero if any check fails.
@@ -10,6 +10,7 @@ from fractions import Fraction as Fr
 import numpy as np
 import sympy as sp
 from scipy import integrate
+from scipy.integrate import solve_ivp
 
 FAILS = []
 rng = np.random.default_rng(2009)
@@ -229,6 +230,23 @@ eqA = (m1 + m2) * X10 / m1 - (m3 + m4) * Y10 / m4
 eqB = (m1 + m2) * X10 / (m1 - e10 * m2) - (m3 + m4) * Y10 / (m4 - e10 * m3)
 solXY = sp.solve([eqA, eqB], [X10, m3], dict=True)
 check("Q10 elimination: m3 = m2 m4 / m1 and X = Y", any(sp.simplify(s_[m3] - m2 * m4 / m1) == 0 and sp.simplify(s_[X10] - Y10) == 0 for s_ in solXY))
+
+# ---------------- Q11 ----------------
+Pp, Rr, Mm, Vv, vv, nn11 = sp.symbols("P R M V v n", positive=True)
+c11 = (nn11 + 1) * Rr
+Texact = sp.integrate((nn11 + 1) * Mm * vv / (Pp - c11 * vv), (vv, 0, Vv), conds="none")
+Tform = -Mm * Pp / ((nn11 + 1) * Rr**2) * sp.log(1 - c11 * Vv / Pp) - Mm * Vv / Rr
+subs11 = {Pp: 50, Rr: 2, Mm: 3, Vv: 4, nn11: 3}
+check("Q11 T formula (symbolic integral, numeric point)", abs(float((Texact - Tform).subs(subs11))) < 1e-9)
+ser11 = sp.series(Tform.subs(Vv, sp.Symbol("eps") * Pp / c11), sp.Symbol("eps"), 0, 3).removeO()
+check("Q11 PT ~ (n+1)MV^2/2 to second order", sp.simplify(Pp * ser11.subs(sp.Symbol("eps"), c11 * Vv / Pp) - (nn11 + 1) * Mm * Vv**2 / 2) == 0)
+Xdirect = sp.integrate((nn11 + 1) * Mm * vv**2 / (Pp - c11 * vv), (vv, 0, Vv), conds="none")
+Xform = (2 * Pp * Tform - (nn11 + 1) * Mm * Vv**2) / (2 * (nn11 + 1) * Rr)
+check("Q11 X formula = direct integral of v dt", abs(float((Xdirect - Xform).subs(subs11))) < 1e-9)
+
+P_, R_, M_, n_ = 50.0, 2.0, 3.0, 3
+sol11 = solve_ivp(lambda t_, s_: [(P_ / s_[0] - (n_ + 1) * R_) / ((n_ + 1) * M_), s_[0]], [0, float(Tform.subs(subs11))], [1e-9, 0], rtol=1e-11, atol=1e-12)
+check("Q11 ODE reaches V=4 at time T", abs(sol11.y[0, -1] - 4) < 1e-4)
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")

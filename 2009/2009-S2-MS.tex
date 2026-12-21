@@ -11,7 +11,7 @@
 \begin{center}
 {\LARGE\bfseries STEP Mathematics Paper II, 2009}\\[4pt]
 {\Large Mark scheme and worked solutions}\\[10pt]
-{\large\bfseries WORK IN PROGRESS: Q1--Q10 only so far}
+{\large\bfseries WORK IN PROGRESS: Q1--Q11 only so far}
 \end{center}
 
 \begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
@@ -63,6 +63,7 @@ Where the question gives an answer (``ANSWER GIVEN'' in the scheme, AG here), th
 8 & A line through a fixed point & $\mu=1/\lambda$; $PQ$ passes through $\vect d=-\vect a+\vect b+\vect c$ (at $t=\frac1{1-\lambda}$); $ABDC$ is a parallelogram.\\
 9 & Centre of mass of a tank & (i) $7$\,cm; (ii) $\frac{3(140+11d)}{5(12+d)}$\,cm; filled, $d=20$: $\frac{27+105k}{4+15k}$\,cm.\\
 10 & Simultaneous collisions on two axes & $v_1=\frac{(m_1-em_2)u}{m_1+m_2}$, $v_2=\frac{m_1(1+e)u}{m_1+m_2}$ (and similarly); $\frac{m_2}{m_1}=\frac{m_3}{m_4}$; $OP_2=OP_3$.\\
+11 & A train at maximum power & $a=\frac{P-(n+1)Rv}{(n+1)Mv}$; $T=-\frac{MP}{(n+1)R^2}\ln\bigl(1-\frac{(n+1)RV}P\bigr)-\frac{MV}R$; $PT\approx\frac12(n+1)MV^2$ (work $=$ KE, $R=0$); $(n+1)RX=PT-\frac12(n+1)MV^2$.\\
 \bottomrule
 \end{longtable}}
 
@@ -637,5 +638,64 @@ that they later meet at $O$ guarantees this, and it makes the divisions above le
 \end{examnotes}
 \verified{both pairs of post-collision velocities from CLM and NEL symbolically; for random masses with $m_3/m_4=m_2/m_1$ and $X=Y$, a simulation of
 the motion confirms both meetings at $O$; the elimination gives $m_2m_4=m_1m_3$ and $X=Y$ (\texttt{verify\_2009\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A train at maximum power}
+\provenance{official}{\MS, Q11 (pp.~12--14): mark allocation and marker notes. Working written out in full here.}
+\qsummary{A train (engine and $n$ trucks, each of mass $M$ and resistance $R$) runs at maximum power $P$. Find its acceleration at speed $v$; from rest,
+find the time $T$ to reach speed $V$ and show this needs $P>(n+1)RV$. (i) For small $(n+1)RV/P$, use $\ln(1-x)\approx-x-\frac12x^2$ to show
+$PT\approx\frac12(n+1)MV^2$, and interpret. (ii) Write down, with explanation, an equation linking the distance $X$ moved in time $T$ to $P$, $T$,
+$M$, $V$, $R$, $n$, and show $X=\frac{2PT-(n+1)MV^2}{2(n+1)R}$.}
+
+\begin{marktable}
+\mpart{Acceleration}
+N2L for the whole train: $F_T-(n+1)R=(n+1)Ma$,
+& \mk{M}{1}\mk{A}{1} & Attempt at N2L with tractive force (or $P$), $R$ and $a$. \\
+with $P=F_Tv$:
+& \mk{M}{1} & Used in their N2L. \\
+$a=\dfrac{\frac Pv-(n+1)R}{(n+1)M}=\dfrac{P-(n+1)Rv}{(n+1)Mv}$.
+& \mk{A}{1} & \\
+The train speeds up only while $a>0$, i.e.\ $P>(n+1)Rv$; so speed $V$ is achievable only if $P>(n+1)RV$.
+& \mk{B}{1} & From correct working. \\
+\mpart{Time $T$ to reach speed $V$}
+$\dfrac{\dd v}{\dd t}=\dfrac{P-(n+1)Rv}{(n+1)Mv}$
+& \mk{M}{1} & Use of their $a=\frac{\dd v}{\dd t}$. \\
+Separating variables: $\dfrac{(n+1)Mv}{P-(n+1)Rv}\,\dd v=\dd t$,
+& \mk{M}{1} & \\
+so $T=\displaystyle\int_0^V\frac{(n+1)Mv}{P-(n+1)Rv}\,\dd v$.
+& \mk{M}{1} & Suitable limits noted or used. \\
+Substitute $s=P-(n+1)Rv$, $\dd s=-(n+1)R\,\dd v$:
+& \mk{M}{1} & Method for the integral, e.g.\ by substitution. \\
+$T=-\dfrac M{(n+1)R^2}\displaystyle\int_P^{P-(n+1)RV}\frac{P-s}{s}\,\dd s$
+& \mk{M}{1} & Completely eliminating $v$. \\
+$=-\dfrac M{(n+1)R^2}\Bigl[P\ln s-s\Bigr]_P^{P-(n+1)RV}$
+& \mk{M}{1} & Integrating to a log term and a linear term. \\
+$=-\dfrac M{(n+1)R^2}\Bigl\{P\ln\bigl(P-(n+1)RV\bigr)-P\ln P+(n+1)RV\Bigr\}$
+& \mk{M}{1} & Correct use of limits. \\
+$T=-\dfrac{MP}{(n+1)R^2}\ln\Bigl(\dfrac{P-(n+1)RV}{P}\Bigr)-\dfrac{MV}R$.
+& \mk{A}{1} & \\
+\mpart{(i)}
+$T=-\dfrac{MP}{(n+1)R^2}\ln\Bigl(1-\dfrac{(n+1)RV}P\Bigr)-\dfrac{MV}R$
+& \mk{M}{1} & Rearranging into the form $\ln(1-x)$. \\
+$\approx\dfrac{MP}{(n+1)R^2}\Bigl(\dfrac{(n+1)RV}P+\dfrac12\Bigl(\dfrac{(n+1)RV}P\Bigr)^2\Bigr)-\dfrac{MV}R=\dfrac{MV}R+\dfrac{(n+1)MV^2}{2P}-\dfrac{MV}R$,
+& \mk{M}{1} & Using the given approximation. \\
+so $PT\approx\tfrac12(n+1)MV^2$.
+& \mk{A}{1} & AG; legitimately. \\
+This is ``work done by the engine $=$ gain in kinetic energy'',
+& \mk{E}{1} & \\
+as in the case $R=0$ (resistance negligible).
+& \mk{E}{1} & \\
+\mpart{(ii)}
+When $R\ne0$: work done against resistance $=$ work done by the engine $-$ gain in kinetic energy, i.e.\ $(n+1)RX=PT-\frac12(n+1)MV^2$
+& \mk{M}{1} & With explanation. \\
+so $X=\dfrac{2PT-(n+1)MV^2}{2(n+1)R}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: $(ii)$ can be checked by computing $X=\int_0^Tv\,\dd t=\int_0^V\frac{(n+1)Mv^2}{P-(n+1)Rv}\,\dd v$ directly; the two agree.
+\end{examnotes}
+\verified{the acceleration; $T$ by symbolic integration and by numerically integrating the equation of motion; the series giving $PT\approx\frac12(n+1)MV^2$
+(leading term); $X$ from the direct integral against the work--energy formula (\texttt{verify\_2009\_S2.py}, Q11).}
 
 \end{document}
