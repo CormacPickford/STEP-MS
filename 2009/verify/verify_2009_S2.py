@@ -1,4 +1,4 @@
-"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q7).
+"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q8).
 
 Run:  python3 2009/verify/verify_2009_S2.py
 Each check prints PASS/FAIL; the script exits non-zero if any check fails.
@@ -164,6 +164,24 @@ for lab, (num, ans) in zip(("i", "ii", "iii"), ints):
 check("Q7 (ii) factorisation", sp.expand((xx7 - 1) * (12 * xx7**3 + 12 * xx7**2 + 11 * xx7 + 11) - (12 * xx7**4 - xx7**2 - 11)) == 0)
 check("Q7 (iii) decomposition", sp.expand((4 * xx7**4 - 7 * xx7**3 - 4 * xx7) + 2 * (4 * xx7**3 + 2 * xx7 - 1) - (4 * xx7**4 + xx7**3 - 2)) == 0
       and sp.expand((xx7 - 2) * (4 * xx7**3 + xx7**2 + 2 * xx7) - (4 * xx7**4 - 7 * xx7**3 - 4 * xx7)) == 0)
+
+# ---------------- Q8 ----------------
+ok_len = ok_line = True
+for _ in range(100):
+    A8, B8, C8 = rng.normal(size=(3, 2))
+    lam8 = rng.uniform(0.05, 0.95)
+    mu8 = 1 / lam8
+    P8 = lam8 * A8 + (1 - lam8) * B8
+    Q8 = mu8 * A8 + (1 - mu8) * C8
+    ok_len &= abs(np.linalg.norm(Q8 - C8) - mu8 * np.linalg.norm(A8 - C8)) < 1e-9 and abs(np.linalg.norm(P8 - B8) - lam8 * np.linalg.norm(A8 - B8)) < 1e-9
+    D8 = -A8 + B8 + C8
+    u8, w8 = Q8 - P8, D8 - P8
+    ok_line &= abs(u8[0] * w8[1] - u8[1] * w8[0]) < 1e-9 * (1 + np.linalg.norm(u8) * np.linalg.norm(w8))
+check("Q8 CQ = mu AC, BP = lambda AB", ok_len)
+check("Q8 D on PQ for 100 random configurations", ok_line)
+L8, T8 = sp.symbols("lambda t")
+coef = (T8 * L8 + (1 - T8) / L8, T8 * (1 - L8), (1 - T8) * (1 - 1 / L8))
+check("Q8 t = 1/(1-lambda) gives (-1, 1, 1)", all(sp.simplify(c.subs(T8, 1 / (1 - L8)) - e) == 0 for c, e in zip(coef, (-1, 1, 1))))
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")

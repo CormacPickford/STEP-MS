@@ -11,7 +11,7 @@
 \begin{center}
 {\LARGE\bfseries STEP Mathematics Paper II, 2009}\\[4pt]
 {\Large Mark scheme and worked solutions}\\[10pt]
-{\large\bfseries WORK IN PROGRESS: Q1--Q7 only so far}
+{\large\bfseries WORK IN PROGRESS: Q1--Q8 only so far}
 \end{center}
 
 \begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
@@ -60,6 +60,7 @@ Where the question gives an answer (``ANSWER GIVEN'' in the scheme, AG here), th
 5 & Nested square roots & $x+2\sqrt{x-1}$; (i) $10$; (ii) $\frac14+4=4\frac14$; (iii) $2(\sqrt{11}+1)$.\\
 6 & Reciprocal Fibonacci sum & $F_3,\dots,F_{10}=2,3,5,8,13,21,34,55$; $3<S<3\frac23$; $3.2<3\frac7{30}<S<3\frac{29}{60}<3.5$ ($S\approx3.3599$).\\
 7 & Integrals by recognising a derivative & $\mathrm{q}(x)=bx^3+(n+1-ab)x^2+(b-a)x+n-ab$; (i) $(x-4)^{15}\ee^{4x}\sqrt{1+x^2}$; (ii) $(x-1)^{23}\ee^{12x}\sqrt{1+x^2}$; (iii) $x(x-2)^7\ee^{4x}\sqrt{1+x^2}$ ($+C$).\\
+8 & A line through a fixed point & $\mu=1/\lambda$; $PQ$ passes through $\vect d=-\vect a+\vect b+\vect c$ (at $t=\frac1{1-\lambda}$); $ABDC$ is a parallelogram.\\
 \bottomrule
 \end{longtable}}
 
@@ -468,5 +469,59 @@ differentiation have a valid method.
 \end{examnotes}
 \verified{the general $\mathrm{q}(x)$ symbolically; each answer by differentiating it and comparing with the integrand; the factorisation in (ii);
 the decomposition in (iii) (\texttt{verify\_2009\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{A line through a fixed point}
+\provenance{official}{\MS, Q8 (pp.~9--10): mark allocation and marker notes. Working written out in full here.}
+\qsummary{$\vect p=\lambda\vect a+(1-\lambda)\vect b$ and $\vect q=\mu\vect a+(1-\mu)\vect c$ with $0<\lambda<1<\mu$, for non-collinear $A$, $B$, $C$.
+Draw a diagram. Given $CQ\times BP=AB\times AC$, find $\mu$ in terms of $\lambda$, show that $PQ$ always passes through $D$ with
+$\vect d=-\vect a+\vect b+\vect c$, and say what $ABDC$ is.}
+
+\begin{marktable}
+\mpart{Diagram}
+$P$ on $AB$,
+& \mk{B}{1} & \\
+between $A$ and $B$ (as $0<\lambda<1$);
+& \mk{B}{1} & \\
+$Q$ on the line $AC$,
+& \mk{B}{1} & \\
+on the other side of $A$ from $C$ (as $\mu>1$).
+& \mk{B}{1} & \\
+\mpart{$\mu$ in terms of $\lambda$}
+$\vect q-\vect c=\mu(\vect a-\vect c)$, so $CQ=\mu\,AC$;
+& \mk{B}{1} & \\
+$\vect p-\vect b=\lambda(\vect a-\vect b)$, so $BP=\lambda\,AB$.
+& \mk{B}{1} & \\
+Substituting into $CQ\times BP=AB\times AC$: $\mu AC\cdot\lambda AB=AB\cdot AC$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\lambda\mu=1$, i.e.\ $\mu=\dfrac1\lambda$.
+& \mk{A}{1} & \\
+\mpart{The line $PQ$}
+$\vect r=t\vect p+(1-t)\vect q=t\lambda\vect a+t(1-\lambda)\vect b+(1-t)\mu\vect a+(1-t)(1-\mu)\vect c$
+& \mk{M}{1} & Attempt at the equation of $PQ$, or equivalent. \\
+Substituting $\mu=\frac1\lambda$:
+& \mk{M}{1} & \\
+$\vect r=\Bigl(t\lambda+\dfrac{1-t}\lambda\Bigr)\vect a+t(1-\lambda)\vect b-\dfrac{(1-t)(1-\lambda)}\lambda\vect c$.
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & One for each component. \\
+\mpart{The fixed point}
+From the $\vect b$-component, take $t=\dfrac1{1-\lambda}$ (then $1-t=-\dfrac\lambda{1-\lambda}$); or equate $\vect r$ to $-\vect a+\vect b+\vect c$.
+& \mk{M}{1} & If $t$ is the other way round in the line equation, $t=-\frac\lambda{1-\lambda}$. \\
+$\vect a$: $\dfrac{\lambda}{1-\lambda}-\dfrac1{1-\lambda}=-1$; \ $\vect b$: $1$; \ $\vect c$: $\dfrac{\lambda}{1-\lambda}\cdot\dfrac{1-\lambda}{\lambda}=1$.
+So $\vect r=-\vect a+\vect b+\vect c=\vect d$ for every $\lambda$.
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & One for each component shown correct. \\
+\mpart{The quadrilateral}
+$ABDC$ is a parallelogram,
+& \mk{B}{1} & \\
+since $\vect d-\vect c=\vect b-\vect a$: $CD$ and $AB$ are equal and parallel.
+& \mk{E}{1} & Justified, e.g.\ one pair of opposite sides equal and parallel. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Do not reward phoney vector work such as $\mu(\vect a-\vect c)\times\lambda(\vect a-\vect b)=(\vect b-\vect a)\times(\vect c-\vect a)$, which ``cancels''
+to the right result by treating vectors as scalars, whether ``$\times$'' is read as scalar multiplication, the scalar product or the vector product.
+Working with $|\vect a-\vect c|$ etc.\ is correct.
+\end{examnotes}
+\verified{$CQ=\mu AC$ and $BP=\lambda AB$ for random points; that $D$ lies on $PQ$ (zero cross product) for random $A$, $B$, $C$ and $\lambda$,
+with $\mu=1/\lambda$; $t=\frac1{1-\lambda}$ gives $\vect d$ exactly; $\vect d-\vect c=\vect b-\vect a$ (\texttt{verify\_2009\_S2.py}, Q8).}
 
 \end{document}
