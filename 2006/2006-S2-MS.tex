@@ -4,7 +4,7 @@
 \newcommand{\MS}{UCLES, \emph{STEP Mathematics Paper II (9470), June 2006: mark scheme} (three files, ``2006 SII MS1--MS3'')}
 \newcommand{\HA}{OCR, \emph{STEP Hints and Answers, June 2006} (9465, 9470, 9475)}
 
-%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter, Q1-Q5.
+%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter, Q1-Q8.
 %% Sources: MS1 = Q1, Q2, Q9-Q13; MS2 = Q14, Q6, Q8, Q7, Q5, Q4; MS3 = Q3. Text extraction drops
 %% relation symbols (neq, geq): read the page images (pdftoppm) for every inequality.
 
@@ -202,5 +202,128 @@ summing $k=1$ to $n-1$ (M1) $=\frac16\{6\cdot\frac{n(n-1)}2+11(n-1)\}$ (A1 A1) $
 \item Part totals in the official scheme: 3, 7, 2, 8.
 \end{examnotes}
 \verified{Both areas by exact piecewise integration for $n=1,\dots,12$; the strip formula $\frac16(6k+11)$; the AP and $\sum r^2$ forms.}
+
+%% =====================================================================
+\question{6}{The Cauchy--Schwarz inequality in three dimensions}
+\provenance{official}{\MS, MS2 Q6 (p.~2): mark allocation and marker notes. Working written out in full here.}
+\qsummary{Prove $(ax+by+cz)^2\le(a^2+b^2+c^2)(x^2+y^2+z^2)$ by a scalar product and give the condition for equality. (i) Show
+$(x+2y+2z)^2\le9(x^2+y^2+z^2)$ [and find $x$ in an equality case: see the note]. (ii) Find $p,q,r$ with $p^2+4q^2+9r^2=729$ and
+$8p+8q+3r=243$.}
+
+\begin{marktable}
+\mpart{The inequality}
+$\begin{pmatrix}a\\b\\c\end{pmatrix}\cdot\begin{pmatrix}x\\y\\z\end{pmatrix}=\sqrt{a^2+b^2+c^2}\sqrt{x^2+y^2+z^2}\cos\theta$,
+so $\cos\theta=\dfrac{ax+by+cz}{\sqrt{a^2+b^2+c^2}\sqrt{x^2+y^2+z^2}}$. & \mk{M}{1}\mk{A}{1} & Scalar product of these two vectors. \\
+$|\cos\theta|\le1\Rightarrow|ax+by+cz|\le\sqrt{a^2+b^2+c^2}\sqrt{x^2+y^2+z^2}$; & \mk{M}{1} & \\
+squaring gives the result. & \mk{A}{1} & AG. \\
+\mpart{Equality}
+Equality iff $\theta=0^\circ$ or $180^\circ$, i.e.\ the vectors are parallel: & \mk{M}{1} & \\
+$x=\lambda a$, $y=\lambda b$, $z=\lambda c$ for some scalar $\lambda$ (or $bx=ay$, $cy=bz$, $az=cx$). & \mk{A}{1} & \\
+\mpart{(i)}
+$a=1$, $b=c=2$: $(x+2y+2z)^2\le(1^2+2^2+2^2)(x^2+y^2+z^2)$ & \mk{M}{1} & \\
+$=9(x^2+y^2+z^2)$. & \mk{A}{1} & AG. \\
+Choosing $y=z=14$: $(x+56)^2=9(x^2+392)$. & \mk{B}{1} & See note: this step is not in the database text. \\
+Equality case requires $x=\lambda$, $y=2\lambda$, $z=2\lambda$, & \mk{M}{1} & \\
+so $\lambda=7$ and $x=7$. & \mk{A}{1} & Or: M1 form and solve the quadratic, A1 $8(x^2-14x+49)=0$, A1 $x=7$. \\
+\mpart{(ii)}
+$p^2+4q^2+9r^2=|p\,\mathbf i+2q\,\mathbf j+3r\,\mathbf k|^2$ and $8p+8q+3r=\begin{pmatrix}8\\4\\1\end{pmatrix}\cdot\begin{pmatrix}p\\2q\\3r\end{pmatrix}$. & \mk{M}{1}\mk{A}{1} & \\
+Using the inequality: $(8p+8q+3r)^2\le(8^2+4^2+1^2)(p^2+4q^2+9r^2)$, & \mk{M}{1} & \\
+i.e.\ $(8p+8q+3r)^2\le81(p^2+4q^2+9r^2)$. & \mk{A}{1} & \\
+Here LHS $=243^2=3^{10}$ and RHS $=81\times729=3^4\times3^6=3^{10}$: equality. & \mk{B}{1} & \\
+So the vectors are parallel: $p=8\lambda$, $2q=4\lambda$, $3r=\lambda$. & \mk{M}{1} & \\
+Substituting in the linear equation: $64\lambda+16\lambda+\lambda=243$, & \mk{M}{1} & \\
+$81\lambda=243$, $\lambda=3$; & \mk{A}{1} & \\
+the unique solution is $p=24$, $q=6$, $r=1$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Missing sub-task.} The official scheme gives 3 marks in (i) for ``choosing $y=z=14\Rightarrow(x+56)^2=9(x^2+392)$'' and
+solving to get $x=7$, and the official Hints and Answers give ``(i) $x=7$''. The database text (and the PMT copy, which matches it) has
+no such request in (i): a sentence of the original paper seems to have been lost. Mark it as above if the candidate's paper has it;
+otherwise (i) is worth 2 and the question 17 on this text.
+\item \textbf{Official scheme slip.} The scheme prints 10 as the total for (ii), but lists 9 marks (M1 A1 M1 A1 B1 M1 M1 A1 A1); with
+the printed 10 the question would total 21. The 9 listed marks are used here.
+\item An algebraic proof via $(bx-ay)^2+(cy-bz)^2+(az-cx)^2\ge0$ scores 0 for the first 4 marks (the question asks for a scalar
+product); all remaining marks may be earned.
+\item Part totals: 4, 2, 2 + 3, 9.
+\end{examnotes}
+\verified{The Lagrange identity behind the inequality; $(x+56)^2=9(x^2+392)\iff x=7$; $243^2=81\times729$; $(24,6,1)$ satisfies both equations and is the only solution (the equality case).}
+
+%% =====================================================================
+\question{7}{Tangents to an ellipse and the half-angle substitution}
+\provenance{official}{\MS, MS2 Q7 (p.~4): mark allocation and marker notes. Working written out in full here.}
+\qsummary{Show the tangent to $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ at $(a\cos\alpha,b\sin\alpha)$ is $y=-\frac{b\cot\alpha}ax+b\cosec\alpha$.
+With $A(-a,-b)$, $E(-a,0)$, $P(a,kb)$, $0<k<1$, the line through $E$ parallel to $AP$ meets $y=b$ at $Q$: show $PQ$ is the tangent
+where $\tan\frac\alpha2=k$. Does this hold for $k=0$ and $k=1$?}
+
+\begin{marktable}
+\mpart{The tangent}
+$\dfrac{\d y}{\d x}=\dfrac{b\cos\alpha}{-a\sin\alpha}$ (parametric) or $\dfrac{2x}{a^2}+\dfrac{2y}{b^2}\dfrac{\d y}{\d x}=0$ (implicit), & \mk{M}{1} & Either. \\
+gradient $-\dfrac ba\cot\alpha$. & \mk{A}{1} & Legitimately (answer given). \\
+$y-b\sin\alpha=-\dfrac ba\cot\alpha\,(x-a\cos\alpha)$; & \mk{M}{1} & \\
+$b\sin\alpha+\dfrac{b\cos^2\alpha}{\sin\alpha}=\dfrac b{\sin\alpha}=b\cosec\alpha$, & \mk{B}{1} & \\
+so $y=-\dfrac ba\cot\alpha\,x+b\cosec\alpha$. & \mk{A}{1} & AG, legitimately. \\
+\mpart{The line $PQ$}
+Gradient of $AP$: $\dfrac{(k+1)b}{2a}$. & \mk{B}{1} & \\
+Line $l$ through $E$: $y=\dfrac{(k+1)b}{2a}(x+a)$. & \mk{B}{1} & \\
+$l$ meets $y=b$ where $x=\dfrac{2a}{k+1}-a=\dfrac{(1-k)a}{1+k}$: $Q=\Bigl(\dfrac{(1-k)a}{1+k},\,b\Bigr)$. & \mk{M}{1}\mk{A}{1} & \\
+Gradient of $PQ$: $\dfrac{b-kb}{\frac{(1-k)a}{1+k}-a}=-\dfrac{(1-k^2)b}{2ka}$. & \mk{B}{1} & ft. \\
+$PQ$: $y-kb=-\dfrac{(1-k^2)b}{2ka}(x-a)$, & \mk{M}{1} & \\
+i.e.\ $y=-\dfrac{(1-k^2)b}{2ka}\,x+\dfrac{b(1+k^2)}{2k}$. & \mk{A}{1} & \\
+With $k=\tan\frac\alpha2$: & \mk{M}{1} & Use of the half-angle identities. \\
+$\sin\alpha=\dfrac{2k}{1+k^2}$ and $\tan\alpha=\dfrac{2k}{1-k^2}$. & \mk{A}{1} & Both correct. \\
+So the gradient is $-\dfrac ba\cot\alpha$ and the intercept $b\cosec\alpha$: $PQ$ is the tangent at the point with $\tan\frac\alpha2=k$. & \mk{E}{1} & Watch for those who only show the gradients match (i.e.\ the lines are parallel). \\
+\mpart{$k=0$ and $k=1$}
+A decent sketch of the ellipse (somewhere). & \mk{B}{1} & \\
+$k=0$: $P=(a,0)$, $Q=(a,b)$; & \mk{M}{1} & \\
+$PQ$ is $x=a$, the vertical tangent at $\alpha=0$: the result holds. & \mk{A}{1} & Or sketched so. \\
+$k=1$: $P=(a,b)$, $Q=(0,b)$; & \mk{M}{1} & \\
+$PQ$ is $y=b$, the horizontal tangent at $\alpha=\frac\pi2$ ($\tan\frac\pi4=1$): the result holds. & \mk{A}{1} & Or sketched so. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Part totals in the official scheme: 5, 10, 5.
+\end{examnotes}
+\verified{Tangent formula; $Q$; the line $PQ$; equality of gradient and intercept with $k=\tan\frac\alpha2$ symbolically; the $k=0,1$ cases.}
+
+%% =====================================================================
+\question{8}{Intersecting lines in a trapezium}
+\provenance{official}{\MS, MS2 Q8 (p.~3): mark allocation and marker notes. Working written out in full here.}
+\qsummary{Show the line through $\vect x$, $\vect y$ is $\vect r=(1-\alpha)\vect x+\alpha\vect y$. In trapezium $OABC$ ($OA\parallel CB$, $OA>CB$),
+$OE:EA=1:2$, $F$ the midpoint of $CB$, $D=OC\cap AB$, $G=OB\cap EF$, $H=DG\cap OA$. (i) Show $\vect b=\lambda\vect a+\vect c$. (ii) Find
+$\vect d,\vect e,\vect f,\vect g,\vect h$ in terms of $\vect a,\vect c,\lambda$ and the ratio $OH:HA$.}
+
+\begin{marktable}
+\mpart{The line}
+Direction $\overrightarrow{XY}=\vect y-\vect x$, & \mk{M}{1} & \\
+so $\vect r=\vect x+\alpha(\vect y-\vect x)=(1-\alpha)\vect x+\alpha\vect y$. & \mk{A}{1} & \\
+\mpart{(i)}
+$CB\parallel OA$, so $\overrightarrow{CB}=\lambda\vect a$ and $\vect b=\vect c+\lambda\vect a$. & \mk{M}{1}\mk{A}{1} & ($0<\lambda<1$ since $OA>CB$.) \\
+\mpart{(ii) $E$, $F$}
+$\vect e=\frac13\vect a$; \ $\vect f=\frac12(\vect b+\vect c)=\vect c+\frac12\lambda\vect a$. & \mk{B}{1}\mk{B}{1} & \\
+\mpart{(ii) $D$}
+$OC$: $\vect r=\alpha_1\vect c$; & \mk{B}{1} & \\
+$AB$: $\vect r=(1-\alpha_2)\vect a+\alpha_2\vect b=(1-\alpha_2+\lambda\alpha_2)\vect a+\alpha_2\vect c$. & \mk{B}{1} & \\
+Equating: $\alpha_1=\alpha_2$ ($\vect c$) and $0=1-\alpha_2+\lambda\alpha_2$ ($\vect a$), & \mk{M}{1} & \\
+so $\alpha_1=\alpha_2=\dfrac1{1-\lambda}$ and $\vect d=\dfrac1{1-\lambda}\vect c$. & \mk{A}{1} & \\
+\mpart{(ii) $G$}
+$OB$: $\vect r=\alpha_3\vect b=\alpha_3\vect c+\lambda\alpha_3\vect a$; & \mk{B}{1} & \\
+$EF$: $\vect r=(1-\alpha_4)\vect e+\alpha_4\vect f=\alpha_4\vect c+\bigl[\frac13(1-\alpha_4)+\frac12\lambda\alpha_4\bigr]\vect a$. & \mk{B}{1} & \\
+Equating: $\alpha_3=\alpha_4$ and $\lambda\alpha_3=\frac13(1-\alpha_4)+\frac12\lambda\alpha_4$, & \mk{M}{1} & \\
+so $\alpha_3=\alpha_4=\dfrac2{2+3\lambda}$ and $\vect g=\dfrac{2\lambda}{2+3\lambda}\vect a+\dfrac2{2+3\lambda}\vect c$. & \mk{A}{1} & \\
+\mpart{(ii) $H$}
+$OA$: $\vect r=\alpha_5\vect a$; & \mk{B}{1} & \\
+$DG$: $\vect r=(1-\alpha_6)\vect d+\alpha_6\vect g=\Bigl(\dfrac{1-\alpha_6}{1-\lambda}+\dfrac{2\alpha_6}{2+3\lambda}\Bigr)\vect c+\dfrac{2\lambda\alpha_6}{2+3\lambda}\vect a$. & \mk{B}{1} & \\
+Equating: $\alpha_5=\dfrac{2\lambda\alpha_6}{2+3\lambda}$ and $(1-\alpha_6)(2+3\lambda)+2\alpha_6(1-\lambda)=0$, & \mk{M}{1}\mk{A}{1} & A1 for both equations correct. \\
+so $\alpha_6=\dfrac{2+3\lambda}{5\lambda}$, $\alpha_5=\frac25$ and $\vect h=\frac25\vect a$. & \mk{A}{1} & \\
+\mpart{The ratio}
+$OH:HA=2:3$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the ratio does not depend on $\lambda$ (or on $\vect a$, $\vect c$).
+\item Part totals in the official scheme: 2, 2, 2, 4, 4, 5, 1.
+\end{examnotes}
+\verified{$\vect d$, $\vect g$, $\vect h$ by solving the line intersections symbolically in $\lambda$ with $\vect a,\vect c$ independent; $OH:HA=2:3$; numeric check with random trapezia.}
 
 \end{document}

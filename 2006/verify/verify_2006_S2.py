@@ -125,6 +125,60 @@ kk = sp.symbols("kk", integer=True, positive=True)
 strip = sp.integrate(x**2 + 3 * x - 1, (x, kk, kk + 1)) - (kk**2 + 3 * kk - 1)
 check("Q5(ii) Method III strip = (6k+11)/6", sp.simplify(strip - (6 * kk + 11) / sp.Integer(6)) == 0)
 
+# ---------------------------------------------------------------- Q6
+a_, b_, c_, z = sp.symbols("a b c z", real=True)
+lag = (a_**2 + b_**2 + c_**2) * (x**2 + y**2 + z**2) - (a_ * x + b_ * y + c_ * z)**2
+check("Q6 Lagrange identity: RHS - LHS = (bx-ay)^2 + (cy-bz)^2 + (az-cx)^2",
+      sp.expand(lag - ((b_ * x - a_ * y)**2 + (c_ * y - b_ * z)**2 + (a_ * z - c_ * x)**2)) == 0)
+check("Q6(i) 9(x^2+392) - (x+56)^2 = 8(x-7)^2, so x = 7",
+      sp.expand(9 * (x**2 + 392) - (x + 56)**2 - 8 * (x - 7)**2) == 0)
+check("Q6(i) y = z = 14: (x+28+28)^2 and 9(x^2+196+196)", 2 * 14 + 2 * 14 == 56 and 14**2 * 2 == 392)
+check("Q6(ii) 243^2 = 81*729 = 3^10, 8^2+4^2+1 = 81", 243**2 == 81 * 729 == 3**10 and 8**2 + 4**2 + 1 == 81)
+p_, q_, r_ = 24, 6, 1
+check("Q6(ii) (24, 6, 1) satisfies both equations", p_**2 + 4 * q_**2 + 9 * r_**2 == 729 and 8 * p_ + 8 * q_ + 3 * r_ == 243)
+P, Q, R = sp.symbols("P Q R", real=True)
+# the minimum of p^2+4q^2+9r^2 on the plane 8p+8q+3r=243 (Lagrange multipliers) is 729 at (24,6,1) only
+lagr = sp.solve([2 * P - 8 * t, 8 * Q - 8 * t, 18 * R - 3 * t, 8 * P + 8 * Q + 3 * R - 243], [P, Q, R, t], dict=True)
+check("Q6(ii) the minimum of p^2+4q^2+9r^2 on the plane is 729, attained only at (24, 6, 1)",
+      len(lagr) == 1 and (lagr[0][P], lagr[0][Q], lagr[0][R]) == (24, 6, 1))
+
+# ---------------------------------------------------------------- Q7
+A_, B_, al, kq = sp.symbols("a b alpha k", positive=True)
+grad = sp.diff(B_ * sp.sin(al), al) / sp.diff(A_ * sp.cos(al), al)
+check("Q7 tangent gradient -(b/a) cot alpha", sp.simplify(grad + B_ / A_ * sp.cot(al)) == 0)
+icpt = B_ * sp.sin(al) - grad * A_ * sp.cos(al)
+check("Q7 tangent intercept b cosec alpha", sp.simplify(icpt - B_ / sp.sin(al)) == 0)
+mAP = (kq * B_ + B_) / (2 * A_)
+xQ = sp.solve(mAP * (x + A_) - B_, x)[0]
+check("Q7 Q = ((1-k)a/(1+k), b)", sp.simplify(xQ - (1 - kq) * A_ / (1 + kq)) == 0)
+mPQ = sp.simplify((B_ - kq * B_) / (xQ - A_))
+check("Q7 gradient PQ = -(1-k^2)b/(2ka)", sp.simplify(mPQ + (1 - kq**2) * B_ / (2 * kq * A_)) == 0)
+cPQ = sp.simplify(kq * B_ - mPQ * A_)
+check("Q7 intercept PQ = b(1+k^2)/(2k)", sp.simplify(cPQ - B_ * (1 + kq**2) / (2 * kq)) == 0)
+sub = {kq: sp.tan(al / 2)}
+check("Q7 with k = tan(alpha/2), PQ is the tangent (gradient and intercept agree)",
+      all(abs(float(((mPQ - grad).subs(sub)).subs({al: av_, A_: 2, B_: 1}))) < 1e-12
+          and abs(float(((cPQ - icpt).subs(sub)).subs({al: av_, A_: 2, B_: 1}))) < 1e-12 for av_ in (0.3, 0.7, 1.2, 1.5)))
+check("Q7 k = 0: P = (a,0), Q = (a,b); k = 1: P = (a,b), Q = (0,b)",
+      xQ.subs(kq, 0) == A_ and xQ.subs(kq, 1) == 0)
+
+# ---------------------------------------------------------------- Q8
+lam = sp.symbols("lambda", positive=True)
+s1, s2 = sp.symbols("s1 s2")
+av, cv = sp.Matrix([1, 0]), sp.Matrix([0, 1])  # a, c as an independent basis (coefficients)
+bv = lam * av + cv
+ev, fv = av / 3, (bv + cv) / 2
+check("Q8 f = c + (lambda/2) a", fv == cv + lam / 2 * av)
+sol = sp.solve(list(s1 * cv - ((1 - s2) * av + s2 * bv)), [s1, s2], dict=True)[0]
+dv = sol[s1] * cv
+check("Q8 d = c/(1-lambda)", sp.simplify(dv - cv / (1 - lam)) == sp.zeros(2, 1))
+sol = sp.solve(list(s1 * bv - ((1 - s2) * ev + s2 * fv)), [s1, s2], dict=True)[0]
+gv = sp.simplify(s1 * bv).subs(sol)
+check("Q8 g = (2 lambda a + 2 c)/(2 + 3 lambda)", sp.simplify(gv - (2 * lam * av + 2 * cv) / (2 + 3 * lam)) == sp.zeros(2, 1))
+sol = sp.solve(list(s1 * av - ((1 - s2) * dv + s2 * gv)), [s1, s2], dict=True)[0]
+check("Q8 alpha6 = (2+3lambda)/(5lambda), alpha5 = 2/5: h = (2/5) a, OH:HA = 2:3",
+      sp.simplify(sol[s2] - (2 + 3 * lam) / (5 * lam)) == 0 and sp.simplify(sol[s1] - sp.Rational(2, 5)) == 0)
+
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")
     sys.exit(1)
