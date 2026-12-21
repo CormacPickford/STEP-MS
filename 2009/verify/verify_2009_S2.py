@@ -1,4 +1,4 @@
-"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q2).
+"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q3).
 
 Run:  python3 2009/verify/verify_2009_S2.py
 Each check prints PASS/FAIL; the script exits non-zero if any check fails.
@@ -80,6 +80,22 @@ for av in (1.5, 2.0, 5.0):
         okex &= exact > 0 and abs(exact - closed) / exact < 0.5
 check("Q2 trapezia = (a^2+1)/(2a) ln(1+1/(k-3/4)) for k=1..8, a=1.5,2,5", ok)
 check("Q2 approximation within 50% of the exact area (sanity)", okex)
+
+# ---------------- Q3 ----------------
+xs3 = sp.symbols("x", real=True)
+ident = sp.tan(sp.pi / 4 - xs3 / 2) - (1 / sp.cos(xs3) - sp.tan(xs3))
+check("Q3 (*) at 50 random points", all(abs(float(ident.subs(xs3, val))) < 1e-10 for val in rng.uniform(-1.5, 1.5, 50)))
+check("Q3 (*) symbolically", sp.simplify(sp.expand_trig(ident.rewrite(sp.sin))) == 0 or sp.simplify(ident) == 0)
+r2, r3, r6 = sp.sqrt(2), sp.sqrt(3), sp.sqrt(6)
+check("Q3 tan(pi/8) = sqrt2 - 1", sp.simplify(sp.tan(sp.pi / 8) - (r2 - 1)) == 0)
+f1 = (r3 + r2 - 1) / (r3 - r6 + 1)
+T = 2 + r2 + r3 + r6
+check("Q3 tan(11pi/24) = first form", abs(sp.N(sp.tan(11 * sp.pi / 24) - f1, 30)) < 1e-25)
+check("Q3 first form = 2+sqrt2+sqrt3+sqrt6 (exact)", sp.expand((r3 - r6 + 1) * T - (r3 + r2 - 1)) == 0)
+check("Q3 (ii) working: first rationalisation", sp.expand((r3 + r2 - 1) * (r3 + 1 + r6) - (2 + 4 * r2 + 2 * r3)) == 0 and sp.expand((r3 + 1) ** 2 - 6 - (2 * r3 - 2)) == 0)
+check("Q3 (ii) working: second", sp.expand((1 + 2 * r2 + r3) * (r3 + 1) - (4 + 2 * r2 + 2 * r3 + 2 * r6)) == 0)
+check("Q3 t^2 = 15+10sqrt2+8sqrt3+6sqrt6", sp.expand(T ** 2 - (15 + 10 * r2 + 8 * r3 + 6 * r6)) == 0)
+check("Q3 tan(pi/48) closed form", abs(sp.N(sp.tan(sp.pi / 48) - (sp.sqrt(16 + 10 * r2 + 8 * r3 + 6 * r6) - T), 30)) < 1e-25)
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")
