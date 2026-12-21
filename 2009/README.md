@@ -29,7 +29,7 @@ All four are in the STEP Support Programme's public Google Drive folder of past 
 - **"STEP 3 2009 Mark Scheme.pdf"**: the official Paper III mark scheme (21 pages). Found and downloaded; Paper III not yet written.
   It will be labelled official.
 - **"STEP 2009 Solutions.pdf"** and **"STEP 2009 Examiners Report.pdf"** (22 pages): downloaded for cross-checking.
-  **Not yet compared** with the Paper II scheme here (to do before this year is finished).
+  Spot-checked only: the Solutions booklet's Paper II section (from p. 2075 of its text) agrees on Q4 (p), Q5 (10, 4¼), Q9 ((27+105k)/(4+15k)) and Q12 (median 0.337). **A full comparison of every answer is still to do**, as is reading the Examiners' Report's comments.
 
 ## Per-question provenance, STEP II
 
