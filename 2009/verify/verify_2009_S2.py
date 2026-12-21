@@ -1,4 +1,4 @@
-"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1).
+"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q2).
 
 Run:  python3 2009/verify/verify_2009_S2.py
 Each check prints PASS/FAIL; the script exits non-zero if any check fails.
@@ -7,6 +7,8 @@ import math
 import sys
 
 import numpy as np
+import sympy as sp
+from scipy import integrate
 
 FAILS = []
 rng = np.random.default_rng(2009)
@@ -51,6 +53,33 @@ for _ in range(200):
     a_, b_ = corners(u, v)
     ok &= abs(2 * (a_ ** 2 - b_ ** 2) - 2 * math.sqrt(u - 2 * v * v)) < 1e-7
 check("Q1 area = 2 sqrt(u - 2v^2) for 200 random u > 2v^2", ok)
+
+# ---------------- Q2 ----------------
+X, A_ = sp.symbols("x a", positive=True)
+xs = sp.symbols("x", real=True)
+ycurve = A_ ** sp.sin(sp.pi * sp.exp(xs))
+dy = sp.diff(ycurve, xs)
+ok = True
+for nn in range(8):
+    x0 = sp.log(sp.Rational(2 * nn + 1, 2))
+    ok &= sp.simplify(dy.subs(xs, x0)) == 0
+    yv = sp.simplify(ycurve.subs(xs, x0))
+    ok &= sp.simplify(yv - (A_ if nn % 2 == 0 else 1 / A_)) == 0
+check("Q2 stationary points x=ln(n+1/2), y = a (n even), 1/a (n odd)", ok)
+ser = sp.series(ycurve, xs, 0, 2).removeO()
+check("Q2 y = 1 - pi x ln a + O(x^2)", sp.simplify(ser - (1 - sp.pi * xs * sp.log(A_))) == 0)
+ok = True
+okex = True
+for av in (1.5, 2.0, 5.0):
+    for kk in range(1, 9):
+        x1, x2, x3 = math.log(2 * kk - 1.5), math.log(2 * kk - 0.5), math.log(2 * kk + 0.5)
+        trap = 0.5 * (av + 1 / av) * (x2 - x1) + 0.5 * (av + 1 / av) * (x3 - x2)
+        closed = (av * av + 1) / (2 * av) * math.log(1 + 1 / (kk - 0.75))
+        ok &= abs(trap - closed) < 1e-12
+        exact = integrate.quad(lambda t: av ** math.sin(math.pi * math.exp(t)), x1, x3, limit=200)[0]
+        okex &= exact > 0 and abs(exact - closed) / exact < 0.5
+check("Q2 trapezia = (a^2+1)/(2a) ln(1+1/(k-3/4)) for k=1..8, a=1.5,2,5", ok)
+check("Q2 approximation within 50% of the exact area (sanity)", okex)
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")

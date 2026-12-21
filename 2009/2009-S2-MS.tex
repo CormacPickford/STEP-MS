@@ -11,7 +11,7 @@
 \begin{center}
 {\LARGE\bfseries STEP Mathematics Paper II, 2009}\\[4pt]
 {\Large Mark scheme and worked solutions}\\[10pt]
-{\large\bfseries WORK IN PROGRESS: Q1 only so far}
+{\large\bfseries WORK IN PROGRESS: Q1--Q2 only so far}
 \end{center}
 
 \begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
@@ -54,6 +54,7 @@ Where the question gives an answer (``ANSWER GIVEN'' in the scheme, AG here), th
 \toprule
 \textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
 1 & A rectangle from two curves & $B=(\beta,\alpha)$, $C=(-\alpha,-\beta)$, $D=(-\beta,-\alpha)$; area $2(\alpha^2-\beta^2)=2\sqrt{u-2v^2}$; $u=81$, $v=4$: $14$.\\
+2 & Stationary points of $a^{\sin(\pi\ee^x)}$ & $x=\ln(n+\frac12)$; $y=a$ ($n$ even), $\frac1a$ ($n$ odd); $y\approx1-\pi x\ln a$; area $\frac{a^2+1}{2a}\ln\bigl(1+(k-\frac34)^{-1}\bigr)$.\\
 \bottomrule
 \end{longtable}}
 
@@ -121,5 +122,69 @@ area expression for the final 2 marks.
 \end{examnotes}
 \verified{the four intersection points for $u=81$, $v=4$ numerically; the gradients $\pm1$; the side lengths; area $=2(\alpha^2-\beta^2)=
 2\sqrt{u-2v^2}=14$; the identity $(\alpha^2-\beta^2)^2=u-2v^2$ for random $u>2v^2$ (\texttt{verify\_2009\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Stationary points of $a^{\sin(\pi\ee^x)}$}
+\provenance{official}{\MS, Q2 (pp.~2--3): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{For $y=a^{\sin(\pi\ee^x)}$ with $a>1$: (i) find the stationary points; (ii) use small-$t$ approximations of $\ee^t$ and $\sin t$ to
+show $y\approx1-\pi x\ln a$ near $x=0$; (iii) sketch the curve; (iv) joining consecutive stationary points by straight lines, show that the
+area under the curve between the $k$th and $(k+1)$th maxima is about $\frac{a^2+1}{2a}\ln\bigl(1+(k-\frac34)^{-1}\bigr)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\ln y=\sin(\pi\ee^x)\ln a$,
+& \mk{M}{1} & Taking logs. \\
+so $\dfrac1y\dfrac{\dd y}{\dd x}=\pi\ee^x\cos(\pi\ee^x)\ln a$.
+& \mk{M}{1}\mk{A}{1} & M1 implicit differentiation (M2 if differentiated directly). \\
+$\dfrac{\dd y}{\dd x}=0$: since $y$, $\ee^x$ and $\ln a$ are non-zero, $\cos(\pi\ee^x)=0$, so $\pi\ee^x=(n+\frac12)\pi$, $n=0,1,2,\dots$
+& \mk{M}{1} & No need to note that the other factors are non-zero. May be just $n=0$, $1$ to begin with. \\
+$x=\ln\bigl(n+\tfrac12\bigr)$,
+& \mk{A}{1} & \\
+$y=a$ (maxima) for $n$ even, $y=\dfrac1a$ (minima) for $n$ odd.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+For small $x$, $\ee^x\approx1+x$, so $\sin(\pi\ee^x)\approx\sin(\pi+\pi x)$
+& \mk{M}{1} & \\
+$=-\sin(\pi x)\approx-\pi x$.
+& \mk{M}{1} & Via $\sin(A+B)$, for instance. \\
+So $y\approx a^{-\pi x}=\ee^{-\pi x\ln a}\approx1-\pi x\ln a$.
+& \mk{A}{1} & AG; legitimately obtained (the last step uses $\ee^t\approx1+t$ again). \\
+\mpart{(iii) Sketch}
+Asymptote $y=1$: as $x\to-\infty$, $\pi\ee^x\to0^+$, so $y\to1^+$.
+& \mk{B}{1} & \\
+For $x>0$ the curve oscillates between $a$ and $\dfrac1a$,
+& \mk{M}{1} & \\
+with the stationary points getting ever closer together (since $\ln(n+\frac32)-\ln(n+\frac12)\to0$).
+& \mk{A}{1} & \\
+The first maximum, $y=a$, is at $x=\ln\frac12<0$ (least $n$ is $0$, since $n+\frac12>0$).
+& \mk{B}{1} & \\
+Near $x=0$ the curve is approximately a line of negative gradient through $(0,1)$.
+& \mk{B}{1} & Approximately linear, negative gradient, through the $y$-intercept $1$. \\
+\mpart{(iv)}
+The maxima are at $n=0,2,4,\dots$: the $k$th maximum is at $n=2k-2$. So the $k$th maximum, the next minimum and the $(k+1)$th maximum are at
+$x_1=\ln(2k-\frac32)$, $x_2=\ln(2k-\frac12)$, $x_3=\ln(2k+\frac12)$.
+& \mk{B}{1} & \\
+Area $\approx$ two trapezia $=\tfrac12\bigl(a+\tfrac1a\bigr)(x_2-x_1)+\tfrac12\bigl(\tfrac1a+a\bigr)(x_3-x_2)$
+& \mk{M}{1} & \\
+$=\tfrac12\bigl(a+\tfrac1a\bigr)(x_3-x_1)$.
+& \mk{A}{1} & \\
+$x_3-x_1=\ln\dfrac{4k+1}{4k-3}$
+& \mk{M}{1} & Combining logs. \\
+$=\ln\Bigl(1+\dfrac4{4k-3}\Bigr)=\ln\Bigl(1+\bigl(k-\tfrac34\bigr)^{-1}\Bigr)$.
+& \mk{M}{1} & \\
+So the area is approximately $\Bigl(\dfrac{a^2+1}{2a}\Bigr)\ln\Bigl(1+\bigl(k-\tfrac34\bigr)^{-1}\Bigr)$.
+& \mk{A}{1} & AG; legitimately. The area may also be found as rectangle minus triangle. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for (i)} (official, Alt.~2.1): M1 maxima occur where $\sin(\pi\ee^x)=1$, i.e.\ $\pi\ee^x=(2n+\frac12)\pi$; A1
+$x=\ln(2n+\frac12)$, $n=0,1,\dots$ (be relaxed about which $n$ are used); A1 $y_{\max}=a$. M1 minima where $\sin(\pi\ee^x)=-1$, i.e.\
+$\pi\ee^x=(2n-\frac12)\pi$; A1 $x=\ln(2n-\frac12)$, $n=1,2,\dots$; A1 $y_{\min}=\frac1a$.
+\item Project note: the curve crosses $y=1$ wherever $\ee^x$ is a positive integer, i.e.\ at $x=\ln m$; it never meets the $x$-axis, so
+``the area between $C$ and the $x$-axis'' is the area under $C$.
+\end{examnotes}
+\verified{the derivative and every stationary point ($x=\ln(n+\frac12)$, alternating $a$, $1/a$) symbolically; the small-$x$ expansion
+$y=1-\pi x\ln a+O(x^2)$; the trapezium area against the closed form for $k=1,\dots,8$ and several $a$, and against the exact area as a sanity
+check (\texttt{verify\_2009\_S2.py}, Q2).}
 
 \end{document}
