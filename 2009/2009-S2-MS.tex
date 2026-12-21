@@ -11,7 +11,7 @@
 \begin{center}
 {\LARGE\bfseries STEP Mathematics Paper II, 2009}\\[4pt]
 {\Large Mark scheme and worked solutions}\\[10pt]
-{\large\bfseries WORK IN PROGRESS: Q1--Q6 only so far}
+{\large\bfseries WORK IN PROGRESS: Q1--Q7 only so far}
 \end{center}
 
 \begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
@@ -59,6 +59,7 @@ Where the question gives an answer (``ANSWER GIVEN'' in the scheme, AG here), th
 4 & A polynomial with repeated factors & $\mathrm{p}(1)=1$; $\mathrm{p}(x)=\frac1{128}(35x^9-180x^7+378x^5-420x^3+315x)$.\\
 5 & Nested square roots & $x+2\sqrt{x-1}$; (i) $10$; (ii) $\frac14+4=4\frac14$; (iii) $2(\sqrt{11}+1)$.\\
 6 & Reciprocal Fibonacci sum & $F_3,\dots,F_{10}=2,3,5,8,13,21,34,55$; $3<S<3\frac23$; $3.2<3\frac7{30}<S<3\frac{29}{60}<3.5$ ($S\approx3.3599$).\\
+7 & Integrals by recognising a derivative & $\mathrm{q}(x)=bx^3+(n+1-ab)x^2+(b-a)x+n-ab$; (i) $(x-4)^{15}\ee^{4x}\sqrt{1+x^2}$; (ii) $(x-1)^{23}\ee^{12x}\sqrt{1+x^2}$; (iii) $x(x-2)^7\ee^{4x}\sqrt{1+x^2}$ ($+C$).\\
 \bottomrule
 \end{longtable}}
 
@@ -411,5 +412,61 @@ M1 sum to infinity of the GP, $=2\frac12+\frac13\cdot\frac1{1-\frac23}$; A1 $=3\
 \verified{$F_3,\dots,F_{10}$; both inequalities between consecutive terms for $i\le60$; each bound $3$, $3\frac23$, $3\frac7{30}$, $3\frac{29}{60}$,
 $3\frac12$ in exact arithmetic, and that $S=3.3598856\ldots$ (to 15 digits) lies inside them; the two ``not enough'' bounds $3\frac16$, $3\frac{17}{30}$
 (\texttt{verify\_2009\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Integrals by recognising a derivative}
+\provenance{official}{\MS, Q7 (pp.~8--9): mark allocation and marker notes. Working written out in full here.}
+\qsummary{For $y=(x-a)^n\ee^{bx}\sqrt{1+x^2}$ ($b\ne0$), show $\frac{\dd y}{\dd x}=\frac{(x-a)^{n-1}\ee^{bx}\mathrm{q}(x)}{\sqrt{1+x^2}}$ with $\mathrm{q}$
+cubic. Hence find three integrals of the form $\int\frac{(x-c)^m\ee^{kx}\,\mathrm{r}(x)}{\sqrt{1+x^2}}\,\dd x$, with $\mathrm{r}(x)=4x^3-1$,
+$12x^4-x^2-11$ and $4x^4+x^3-2$.}
+
+\begin{marktable}
+\mpart{The derivative}
+Product rule for a product of three factors:
+& \mk{M}{1} & \\
+$\dfrac{\dd y}{\dd x}=(x-a)^n\ee^{bx}\dfrac{x}{\sqrt{1+x^2}}+b(x-a)^n\ee^{bx}\sqrt{1+x^2}+n(x-a)^{n-1}\ee^{bx}\sqrt{1+x^2}$
+& \mk{A}{3} & One A1 for each term correct, unsimplified. \\
+$=\dfrac{(x-a)^{n-1}\ee^{bx}}{\sqrt{1+x^2}}\Bigl\{x(x-a)+b(x-a)(1+x^2)+n(1+x^2)\Bigr\}$, so
+$\mathrm{q}(x)=bx^3+(n+1-ab)x^2+(b-a)x+(n-ab)$, a cubic since $b\ne0$.
+& \mk{M}{1} & Factorising out the given terms, to get $\mathrm{q}$ or note that it is cubic. Condone slightly wrong coefficients. \\
+\mpart{(i)}
+Use $n=15$, $a=b=4$:
+& \mk{M}{1} & \\
+then $\mathrm{q}(x)=4x^3+0x^2+0x+(15-16)=4x^3-1$.
+& \mk{A}{1} & May be implicit. \\
+$I=(x-4)^{15}\ee^{4x}\sqrt{1+x^2}+C$.
+& \mk{A}{1} & Condone a missing $+C$. \\
+\mpart{(ii)}
+$12x^4-x^2-11\equiv(x-1)(12x^3+12x^2+11x+11)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so the integrand has $(x-1)^{22}$: use $n=23$, $a=1$, $b=12$.
+& \mk{M}{1} & \\
+Then $\mathrm{q}(x)=12x^3+12x^2+11x+11$.
+& \mk{A}{1} & May be implicit. \\
+$I=(x-1)^{23}\ee^{12x}\sqrt{1+x^2}+C$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+Try $n=8$, $a=2$, $b=4$:
+& \mk{M}{1} & \\
+$\dfrac{\dd y_8}{\dd x}=\dfrac{(x-2)^7\ee^{4x}}{\sqrt{1+x^2}}\bigl(4x^3+x^2+2x\bigr)$
+& \mk{A}{1} & \\
+$=\dfrac{(x-2)^6\ee^{4x}}{\sqrt{1+x^2}}\bigl(4x^4-7x^3-4x\bigr)$.
+& \mk{A}{1} & \\
+Also $n=7$, $a=2$, $b=4$:
+& \mk{M}{1} & Give both M1s if they use $a=2$, $b=4$ and attempt something with both $n=7$ and $n=8$. \\
+$\dfrac{\dd y_7}{\dd x}=\dfrac{(x-2)^6\ee^{4x}}{\sqrt{1+x^2}}\bigl(4x^3+2x-1\bigr)$.
+& \mk{A}{1} & \\
+$4x^4+x^3-2=(4x^4-7x^3-4x)+2(4x^3+2x-1)$, so $I=\displaystyle\int\Bigl(\frac{\dd y_8}{\dd x}+2\frac{\dd y_7}{\dd x}\Bigr)\dd x=y_8+2y_7$
+& \mk{M}{1} & \\
+$=x(x-2)^7\ee^{4x}\sqrt{1+x^2}+C$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: differentiating the answer is a complete check, and candidates who guess the form of the answer in (iii) and verify it by
+differentiation have a valid method.
+\end{examnotes}
+\verified{the general $\mathrm{q}(x)$ symbolically; each answer by differentiating it and comparing with the integrand; the factorisation in (ii);
+the decomposition in (iii) (\texttt{verify\_2009\_S2.py}, Q7).}
 
 \end{document}

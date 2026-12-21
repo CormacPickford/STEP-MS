@@ -1,4 +1,4 @@
-"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q6).
+"""Independent checks of the answers in the 2009 STEP II mark scheme (work in progress: Q1-Q7).
 
 Run:  python3 2009/verify/verify_2009_S2.py
 Each check prints PASS/FAIL; the script exits non-zero if any check fails.
@@ -140,6 +140,30 @@ check("Q6 3.2 < 97/30 and 209/60 < 3.5", lo2 > Fr(16, 5) and hi2 < Fr(7, 2))
 check("Q6 S = 3.35988566... within all bounds", abs(S - 3.359885666243177) < 1e-12 and lo2 < S < hi2)
 check("Q6 'not enough' bounds 19/6 and 107/30", 1 + 1 + Fr(1, 2) + Fr(1, 3) * 2 == Fr(19, 6) and 1 + Fr(1, 2) + Fr(1, 5) * 2 + 1 + Fr(1, 3) * 2 == Fr(107, 30))
 check("Q6 Alt 6.1 bound = 7/2", Fr(5, 2) + Fr(1, 3) / (1 - Fr(2, 3)) == Fr(7, 2) and all(2 * F[i + 1] > 3 * F[i] for i in range(4, 60)))
+
+# ---------------- Q7 ----------------
+nn7, aa7, bb7 = sp.symbols("n a b")
+xx7 = sp.symbols("x")
+y7 = (xx7 - aa7) ** nn7 * sp.exp(bb7 * xx7) * sp.sqrt(1 + xx7**2)
+qgen = bb7 * xx7**3 + (nn7 + 1 - aa7 * bb7) * xx7**2 + (bb7 - aa7) * xx7 + (nn7 - aa7 * bb7)
+target = (xx7 - aa7) ** (nn7 - 1) * sp.exp(bb7 * xx7) * qgen / sp.sqrt(1 + xx7**2)
+ratio = sp.diff(y7, xx7) / target
+ok = True
+for _ in range(40):
+    sub = {nn7: int(rng.integers(1, 9)), aa7: float(rng.uniform(-3, 3)), bb7: float(rng.uniform(-3, 3)), xx7: float(rng.uniform(-3, 3))}
+    ok &= abs(float(ratio.subs(sub)) - 1) < 1e-9
+check("Q7 general q(x) (40 random n, a, b, x)", ok)
+check("Q7 general q(x) symbolically for n = 5", sp.simplify((sp.diff(y7, xx7) - target).subs(nn7, 5)) == 0)
+ints = [
+    ((xx7 - 4) ** 14 * sp.exp(4 * xx7) * (4 * xx7**3 - 1), (xx7 - 4) ** 15 * sp.exp(4 * xx7) * sp.sqrt(1 + xx7**2)),
+    ((xx7 - 1) ** 21 * sp.exp(12 * xx7) * (12 * xx7**4 - xx7**2 - 11), (xx7 - 1) ** 23 * sp.exp(12 * xx7) * sp.sqrt(1 + xx7**2)),
+    ((xx7 - 2) ** 6 * sp.exp(4 * xx7) * (4 * xx7**4 + xx7**3 - 2), xx7 * (xx7 - 2) ** 7 * sp.exp(4 * xx7) * sp.sqrt(1 + xx7**2)),
+]
+for lab, (num, ans) in zip(("i", "ii", "iii"), ints):
+    check(f"Q7 ({lab}) derivative of answer = integrand", sp.simplify(sp.diff(ans, xx7) * sp.sqrt(1 + xx7**2) / num - 1) == 0)
+check("Q7 (ii) factorisation", sp.expand((xx7 - 1) * (12 * xx7**3 + 12 * xx7**2 + 11 * xx7 + 11) - (12 * xx7**4 - xx7**2 - 11)) == 0)
+check("Q7 (iii) decomposition", sp.expand((4 * xx7**4 - 7 * xx7**3 - 4 * xx7) + 2 * (4 * xx7**3 + 2 * xx7 - 1) - (4 * xx7**4 + xx7**3 - 2)) == 0
+      and sp.expand((xx7 - 2) * (4 * xx7**3 + xx7**2 + 2 * xx7) - (4 * xx7**4 - 7 * xx7**3 - 4 * xx7)) == 0)
 
 if FAILS:
     print(f"\n{len(FAILS)} FAILED")
