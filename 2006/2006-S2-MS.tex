@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2006}{II}{https://step.maths.org/sites/default/files/stepdbquestions/06/06-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/06/06-S2.tex}
+\newcommand{\MS}{UCLES, \emph{STEP Mathematics Paper II (9470), June 2006: mark scheme} (three files, ``2006 SII MS1--MS3'')}
+\newcommand{\HA}{OCR, \emph{STEP Hints and Answers, June 2006} (9465, 9470, 9475)}
+
+%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): front matter and Q1 only.
+%% Sources: MS1 = Q1, Q2, Q9-Q13; MS2 = Q14, Q6, Q8, Q7, Q5, Q4; MS3 = Q3. Text extraction drops
+%% relation symbols (neq, geq): read the page images (pdftoppm) for every inequality.
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2006}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\gradeboundaries{120}{85}{60}{49}{31}{12.9&41.4&57.2&82.4}{Source: official \HA, Report on the Components, ``Unit Threshold Marks'' (report p.~15). Full reference and URL: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{Mark types}
+\marklegend
+
+%% =====================================================================
+\question{1}{A sequence defined by a M\"obius map}
+\provenance{official}{\MS, MS1 Q1: mark allocation and marker notes. Working written out in full here.}
+\qsummary{$u_1=2$, $u_{n+1}=k-36/u_n$. (i) Find $k$ for which the sequence is constant, has period 2, has period 4.
+(ii) For $k=37$ show $u_n\ge2$ for all $n$ and, given that it converges, find the limit.}
+
+\begin{marktable}
+\mpart{(i)(a) Constant}
+$u_2=u_1$: $k-18=2$, so $k=20$. & \mk{B}{1} & \\
+\mpart{(i)(b) Period 2}
+$u_3=k-\dfrac{36}{k-18}=\dfrac{k^2-18k-36}{k-18}$. & \mk{M}{1}\mk{A}{1} & M1 for an attempt at $u_3$, at least as far as $k-\frac{36}{k-18}$; A1 simplified form at some stage. \\
+$u_3=2$: $k^2-18k-36=2k-36$, i.e.\ $k(k-20)=0$; $k\ne20$ (that sequence is constant), so $k=0$. & \mk{M}{1}\mk{A}{1} & Condone no reason for $k\ne20$; penalise if both offered. $k=0$ may be seen at once ($x\mapsto -36/x$ is self-inverse): all 4 marks. \\
+\end{marktable}
+%% (i)(c) and (ii) still to write: official MS1 gives (c) M1A1 u4, M1A1 u5, M1 A1 k^4-20k^3-72k^2+1440k=0,
+%% M1 A1 k=+-6sqrt2, B1 exclude 0, 20 (9 marks); (ii) M1 A1 u_n>=2 induction, M1 A1 quadratic, M1 A1 l=36.
+\end{document}
