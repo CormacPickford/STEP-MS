@@ -1,0 +1,635 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.0}}
+\raggedbottom
+\addtolength{\textheight}{9mm}
+\setlist[itemize]{itemsep=0pt,topsep=2pt}
+\setpaper{2023}{3}{https://www.ocr.org.uk/Images/707102-2023-past-papers.zip}{}
+\newcommand{\h}{\mathrm{h}}
+\newcommand{\MS}{Cambridge, \emph{Sixth Term Examination Paper Mathematics 3 [9475] 2023: Examiners' Report and Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 3, 2023}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Paper 9475 is in OCR's official archive of the 2023
+STEP papers (file \texttt{0623\_STEP\_3\_QP.pdf} inside the zip):\\
+{\footnotesize\url{https://www.ocr.org.uk/Images/707102-2023-past-papers.zip}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, in \MS{} (45 pages), read from
+the same official OCR zip (file \emph{STEP 3 2023 Examiners' Report and Mark Scheme\_170424.pdf}).\\
+The mark scheme pages and the report on every question were read. The marks are the official ones; its graph marks (G)
+are shown here as B marks, and its starred marks (answer given) are noted AG. The working has been written out in full
+for this project, and the guidance column is mostly this project's. Where the official scheme has a slip or a gap, the
+correct working is given and the difference is stated. Notes marked ``project note'' are this project's additions, not
+Cambridge's. Final answers and key intermediate results were checked by computer algebra, numerical computation or
+exhaustive search (\texttt{2023/verify/verify\_2023\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{85}{63}{54}{32}{11.6&35.5&49.7&83.8}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2023} (\url{https://www.ocr.org.uk/Images/696514-explanation-of-results-for-step-2023.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata in the official scheme}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count. No misprint was found in the question paper. No final answer in the official scheme was found to be wrong, but it
+has these errors:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q1(i), alternative II:} prints $\dfrac{(3+4a^2pq)^2}{4+(p+q)^2}$ for $\dfrac{4a^2(3+pq)^2}{4+(p+q)^2}$.
+\item \textbf{Q1(iii):} the denominator $\sqrt{4p^4+16p^2+4}$ should be $\sqrt{4p^4+8p^2+4}$.
+\item \textbf{Q5(ii), alternative II, wrong working.} The discriminant is $(n-3)^2-12$, not $(n-3)^2+12$. The
+solutions $(3,5),(5,3)$ are right, but come from $n=7$, not from $(n-3)^2=2^2$.
+\item \textbf{Q6(ii)(d), false statement.} It says $\g'$ is increasing for $x\ge0$. It is not (it tends to $0$ through
+positive values). What (c) shows is that $\cosh^2x/(1+x^2)$ is increasing, and that is what is needed.
+\item \textbf{Q7(iv):} $\bigl[\ee^{-a}/a\bigr]_0^1$ is printed for $\bigl[\ee^{-ax}/a\bigr]_0^1$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.24\linewidth} p{0.61\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Parabola and circle & $q_1+q_2=\dfrac{-4p}{p^2-1}$, $q_1q_2=\dfrac{5-p^2}{p^2-1}$.\\
+2 & Polar areas & $\tan\alpha=\frac1k$; $R/T\to1$, $R/S\to\dfrac{2\pi}{3\pi+8}$.\\
+3 & Isosceles root triangles & $\dfrac{p^3}{q^2}=\dfrac{27(3s^2-1)^3}{4(9s^2+1)^2}>-\dfrac{27}4$.\\
+4 & Chebyshev-type polynomial & leading coefficients $2^{2n}$, $-(2n+1)2^{2n-2}$; in q: $2^n$, $2^{n-2}(1-n)$.\\
+5 & Equations in integers & $(4,56),(7,14),(28,8)$; $(p,q)=(3,5),(5,3)$; no solutions in (iii).\\
+6 & $\arctan$ and $\tanh$ & $\f\to\pm(\frac\pi2-1)$; $\g$ has exactly two stationary points.\\
+7 & Integral equalities & $\g(x)=x$; $\h(x)=\frac12x^2$; $a=2$, $\mathrm k(x)=\ee^{-2x}$.\\
+8 & Differential equations with $|y'|$ & $\g_2=(2-x)\ee^{x-2}$; $\ee^{x-\pi/2}\cos x$; $\ee^{2\pi-x}\sin x$.\\
+9 & Particles joined by a string & $\theta=\dfrac{ut}r$; $my+MY=mut$.\\
+10 & Beam, string and pulley & $k=3\sin\beta$; $\mu_{\min}=\dfrac1{\sqrt3}$.\\
+11 & Poisson and dice & $\E(D)=\frac12(n+1-\ee^{-n})$; $\Prob(Z=0)=\dfrac{1-\ee^{-n}}{n(\ee-1)}$; $\E(Z)=\frac12(n+1)$.\\
+12 & Socks & $\dfrac{\binom n{2k}2^{2k}}{\binom{2n}{2k}}$; $\E(X_{n,k})=\dfrac{k(2k-1)}{2n-1}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Triangles on a parabola around a circle}
+\provenance{official}{\MS, Q1. Working written out here; misprints corrected.}
+\qsummary{$P$ and $Q$ have parameters $p$, $q$ on $x^2=4ay$. Show that a given relation between $p$ and $q$ makes $PQ$
+touch the circle with centre $(0,3a)$ and radius $2a$; show that for each $p^2\ne1$ two values of $q$ satisfy it, and
+that $P$ belongs to a triangle inscribed in the parabola and circumscribed about the circle.}
+
+\begin{marktable}
+\mpart{(i)}
+Gradient of $PQ$ is $\dfrac{ap^2-aq^2}{2ap-2aq}=\dfrac{p+q}{2}$; line through $P$ & \mk{M}{1} & Uses $p\ne q$.\\
+$(p+q)x-2y-2apq=0$ & \mk{A}{1} & \\
+Tangent $\iff$ distance from $(0,3a)$ is $2a$: $\dfrac{|-6a-2apq|}{\sqrt{(p+q)^2+4}}=2a$ & \mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{A}{1} & Method; numerator; denominator; equals $2a$.\\
+$\iff(pq+3)^2=(p+q)^2+4$ & \mk{M}{1}\mk{A}{1} & \\
+$\iff(p+q)^2=p^2q^2+6pq+5$, which is $(*)$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$(*)$ is $(p^2-1)q^2+4pq+(5-p^2)=0$ & \mk{M}{1} & Quadratic in $q$.\\
+$p^2\ne1$, so it really is a quadratic; & \mk{E}{1} & \\
+discriminant $16p^2-4(p^2-1)(5-p^2)=4(p^4-2p^2+5)$ & \mk{M}{1} & \\
+$=4(p^2-1)^2+16>0$: two distinct real roots. & \mk{A}{1} & AG.\\
+$q_1+q_2=\dfrac{-4p}{p^2-1}$ & \mk{A}{1} & \\
+$q_1q_2=\dfrac{5-p^2}{p^2-1}$ & \mk{A}{1} & \\
+\mpart{(iii)}
+Let $Q_1,Q_2$ have parameters $q_1,q_2$; by (i), $PQ_1$ and $PQ_2$ are tangents. & \mk{E}{1} & \\
+Distance from $(0,3a)$ to $Q_1Q_2$ is $\dfrac{|-6a-2aq_1q_2|}{\sqrt{(q_1+q_2)^2+4}}$ & \mk{M}{1} & \\
+$=\dfrac{2a\,|3(p^2-1)+(5-p^2)|}{\sqrt{16p^2+4(p^2-1)^2}}$ & \mk{A}{1} & \\
+$=\dfrac{2a(2p^2+2)}{\sqrt{4p^4+8p^2+4}}=2a$ & \mk{A}{1} & \\
+So all three sides of $PQ_1Q_2$ touch the circle. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternatives for (i): substitute the line into the circle and show a repeated root, or find the foot of the
+perpendicular from $(0,3a)$. Differentiating the circle equation earns marks only if completely correct.
+\item Alternative for the end of (iii): show $(q_1q_2+3)^2-(q_1+q_2)^2-4=0$ (M1 A1 A1).
+\item Project note: $(*)$ has no root $q=p$ (it would need $p^4+2p^2+5=0$), so $P,Q_1,Q_2$ are three distinct points.
+\item Examiner's report: modulus signs were often omitted in the distance formula; (iii) was often done by repeating
+earlier work instead of using (i) and (ii).
+\end{examnotes}
+\verified{the tangency condition symbolically; the roots, sum and product; all three side distances for many $p$.}
+
+%% =====================================================================
+\question{2}{Areas bounded by a cardioid and a lima\c con}
+\provenance{official}{\MS, Q2. Working written out here; sketch redrawn for this project.}
+\qsummary{Sketch $r=k(1+\sin\theta)$ and $r=k+\cos\theta$ for $0\le\theta\le\pi$ with $k>1$, locate their
+intersection, find the areas of two regions, and find the limits of two area ratios as $k\to\infty$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.62\linewidth,axis equal image,axis lines=middle,xmin=-3,xmax=4,ymin=0,ymax=4.6,xtick={-2,-1,2,3},
+  xticklabels={$-k\;\;$,$\;\;1-k$,$k$,$\;\;k+1$},ytick={2,4},yticklabels={$k$,$2k$},tick label style={font=\footnotesize}]
+\addplot[thick,domain=0:180,samples=120] ({2*(1+sin(x))*cos(x)},{2*(1+sin(x))*sin(x)});
+\addplot[thick,dashed,domain=0:180,samples=120] ({(2+cos(x))*cos(x)},{(2+cos(x))*sin(x)});
+\node[font=\footnotesize] at (axis cs:1.9,3.6) {$C_1$};
+\node[font=\footnotesize] at (axis cs:-1.0,1.25) {$C_2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+$C_1$: shape, from $r=k$ at $\theta=0$ & \mk{B}{1} & Official G1.\\
+to $r=2k$ at $\theta=\frac\pi2$ and $r=k$ at $\theta=\pi$ & \mk{B}{1} & Official G1.\\
+$C_2$: from $r=k+1$ through $r=k$ to $r=k-1$ & \mk{B}{1}\mk{B}{1} & Official G1 G1.\\
+At the intersection $k(1+\sin\alpha)=k+\cos\alpha$, so $\tan\alpha=\dfrac1k$. & \mk{B}{1} & AG.\\
+\mpart{(ii)}
+$A=\dfrac12\displaystyle\int_0^\alpha k^2(1+\sin\theta)^2\dd\theta$ & \mk{M}{1} & \\
+$=\dfrac{k^2}{2}\displaystyle\int_0^\alpha\Bigl(1+2\sin\theta+\tfrac12(1-\cos2\theta)\Bigr)\dd\theta$ & \mk{dM}{1} & Double angle.\\
+$=\dfrac{k^2}{2}\Bigl[\tfrac32\theta-2\cos\theta-\tfrac14\sin2\theta\Bigr]_0^\alpha$ & \mk{A}{1} & \\
+$=\dfrac{k^2}{4}(3\alpha-\sin\alpha\cos\alpha)+k^2(1-\cos\alpha)$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$B=\dfrac12\displaystyle\int_\alpha^\pi(k+\cos\theta)^2\dd\theta$ & \mk{M}{1} & \\
+$=\dfrac12\displaystyle\int_\alpha^\pi\Bigl(k^2+2k\cos\theta+\tfrac12(1+\cos2\theta)\Bigr)\dd\theta$ & \mk{M}{1} & \\
+$=\dfrac12\Bigl[k^2\theta+2k\sin\theta+\tfrac12\theta+\tfrac14\sin2\theta\Bigr]_\alpha^\pi$ & \mk{A}{1} & \\
+$=\tfrac14\bigl\{(2k^2+1)(\pi-\alpha)-4k\sin\alpha-\sin\alpha\cos\alpha\bigr\}$ & \mk{A}{1} & \\
+\mpart{(iv)}
+$\tan\alpha=\frac1k$, so $\alpha\to0$ with $\alpha\approx\sin\alpha\approx\frac1k$ and $\cos\alpha\approx1-\frac1{2k^2}$ & \mk{M}{1} & Needs justification from (i).\\
+$A=\frac k2+{}$lower-order terms & \mk{A}{1} & \\
+$B=\frac{\pi k^2}{2}+{}$lower-order terms & \mk{A}{1} & So $R=\frac{\pi k^2}{2}+\dots$\\
+$T=\tfrac14\pi(2k^2+1)$ & \mk{B}{1} & \\
+$\dfrac RT\to1$ & \mk{E}{1} & AG.\\
+$S=k^2\Bigl(\dfrac{3\pi}{4}+2\Bigr)$ & \mk{B}{1} & \\
+$\dfrac RS\to\dfrac{\pi/2}{3\pi/4+2}=\dfrac{2\pi}{3\pi+8}$ & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the commonest sketch fault was not giving $r$ at $\theta=0,\frac\pi2,\pi$. In (iv) a sketch is
+not enough to show $\alpha\to0$, and putting $\alpha=0$ too early gives $k\sin\alpha\to0$, which is wrong.
+\end{examnotes}
+\verified{both areas by quadrature for several $k$; the intersection; the two limits numerically at large $k$.}
+
+%% =====================================================================
+\question{3}{Cubics whose roots form an isosceles triangle}
+\provenance{official}{\MS, Q3. Working written out here; diagrams redrawn for this project.}
+\qsummary{Show that $a\pm sb\ii$ and $a+b$ are the vertices of an isosceles triangle and that any isosceles triangle
+arises so. For $z^3+pz+q=0$ with such roots, express $p^3/q^2$ in terms of $s$, sketch $y=(3x-1)^3/(9x+1)^2$, and
+deduce restrictions on $p^3/q^2$.}
+
+\begin{marktable}
+\mpart{(i)}
+$sb\ii$ is a vector perpendicular to $b$ ($s$ real) & \mk{E}{1} & \\
+so $a\pm sb\ii$ are equidistant from $a$, on a line through $a$ perpendicular to the join of $a$ and $a+b$ & \mk{E}{1} & \\
+so that join is the altitude and the perpendicular bisector of the base: two sides are equal. & \mk{E}{1} & Or: both distances are $|b|\sqrt{s^2+1}$.\\
+$a$ is the midpoint of the base (the side that is not one of the equal pair) & \mk{B}{1} & Diagram.\\
+$b$ is the vector from that midpoint to the third vertex & \mk{B}{1} & \\
+$s=$ half the base divided by the height & \mk{B}{1} & \\
+\mpart{(ii)}
+No $z^2$ term: $(a+sb\ii)+(a-sb\ii)+(a+b)=0$ & \mk{M}{1} & \\
+so $b=-3a$ & \mk{A}{1} & \\
+$p={}$sum of products in pairs $=a^2+s^2b^2+2a(a+b)=3a^2(3s^2-1)$ & \mk{A}{1} & \\
+$-q={}$product $=(a^2+s^2b^2)(a+b)$, so $q=2a^3(9s^2+1)$ & \mk{A}{1} & \\
+$\dfrac{p^3}{q^2}=\dfrac{27a^6(3s^2-1)^3}{4a^6(9s^2+1)^2}=\dfrac{27(3s^2-1)^3}{4(9s^2+1)^2}$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Intercepts $(\frac13,0)$ and $(0,-1)$ & \mk{B}{1} & Official G1.\\
+Asymptotes $x=-\frac19$ and $y=\frac13x-\frac{11}{27}$ & \mk{B}{1} & Official G1.\\
+$\dfrac{\dd y}{\dd x}=\dfrac{9(3x-1)^2(9x+1)-18(3x-1)^3}{(9x+1)^3}$ & \mk{M}{1} & \\
+$=\dfrac{27(3x-1)^2(x+1)}{(9x+1)^3}$ & \mk{A}{1} & \\
+Maximum at $(-1,-1)$, shown on the sketch & \mk{B}{1} & Official G1.\\
+Stationary point of inflection at $(\frac13,0)$, shown on the sketch & \mk{B}{1} & Official G1.\\
+\mpart{(iv)}
+By (ii), $\dfrac{p^3}{q^2}=\dfrac{27}{4}\,y(s^2)$ is real, as $s$ is real. & \mk{E}{1} & \\
+$s^2>0$, and $y$ is increasing for $x>0$ with $y(0)=-1$ & \mk{E}{1} & \\
+so $\dfrac{p^3}{q^2}>-\dfrac{27}{4}$. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.6\linewidth,height=0.45\linewidth,axis lines=middle,xmin=-2.4,xmax=1.6,ymin=-3.5,ymax=1,
+  xtick={-1,0.3333},xticklabels={$-1$,$\frac13$},ytick={-1},xlabel={$x$},ylabel={$y$},restrict y to domain=-7:3,
+  tick label style={font=\footnotesize}]
+\addplot[thick,domain=-2.4:-0.17,samples=250] {(3*x-1)^3/(9*x+1)^2};
+\addplot[thick,domain=-0.06:1.55,samples=250] {(3*x-1)^3/(9*x+1)^2};
+\addplot[dashed,domain=-2.4:1.55] {x/3-11/27};
+\addplot[dashed] coordinates {(-0.1111,-3.5) (-0.1111,1)};
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-1,-1) (0.3333,0) (0,-1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: many treated $a$ and $b$ as real. In (iii) few showed the behaviour at infinity or the point
+of inflection.
+\item Project note: $q\ne0$ here, since $q=0$ makes $a=0$ and hence $b=0$, which (i) excludes.
+\end{examnotes}
+\verified{the symmetric functions; the derivative, stationary points and asymptotes; $p^3/q^2$ real and above
+$-\frac{27}4$ for random $a$ and $s$.}
+
+%% =====================================================================
+\question{4}{The polynomial with $\mathrm p(\cos\theta)=\cos(2n+1)\theta+1$}
+\provenance{official}{\MS, Q4. Working written out here.}
+\qsummary{Expand $\cos(2n+1)\theta$ in powers of $\cos\theta$, find the two leading coefficients of $p$ by binomial
+identities, and hence find coefficients of the polynomial $q$ with $p=(x+1)q^2$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\cos(2n+1)\theta=\mathrm{Re}\,(\cos\theta+\ii\sin\theta)^{2n+1}$ & \mk{M}{1} & De Moivre.\\
+$=\displaystyle\sum_{r=0}^n\binom{2n+1}{2r}\cos^{2n+1-2r}\theta\,(\ii\sin\theta)^{2r}$ & \mk{A}{1} & \\
+$(\ii\sin\theta)^{2r}=(-\sin^2\theta)^r=(\cos^2\theta-1)^r$ & \mk{M}{1} & \\
+giving the stated sum. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Coefficient of $x^{2n+1}$ is $\sum_{r=0}^n\binom{2n+1}{2r}$ & \mk{B}{1} & \\
+$t=1$ and $t=-1$ in $(1+t)^{2n+1}$ & \mk{M}{1} & \\
+give (even sum) $+$ (odd sum) $=2^{2n+1}$ and (even sum) $-$ (odd sum) $=0$ & \mk{A}{1} & \\
+so the coefficient is $2^{2n}$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$x^{2n-1}$ comes from the second term of $(x^2-1)^r$: coefficient $\sum_{r=0}^n-r\binom{2n+1}{2r}$ & \mk{B}{1} & \\
+Differentiate: $(2n+1)(1+t)^{2n}=\sum k\binom{2n+1}{k}t^{k-1}$ & \mk{M}{1} & \\
+Put $t=1$ and $t=-1$ & \mk{M}{1} & \\
+$(2n+1)2^{2n}=E+O$ and $0=-E+O$, where $E,O$ are the sums over even and odd $k$ & \mk{A}{1} & \\
+$E=\sum 2r\binom{2n+1}{2r}=(2n+1)2^{2n-1}$, so the coefficient is $-\tfrac12E=-(2n+1)2^{2n-2}$. & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+Let $\mathrm q(x)=Ax^n+Bx^{n-1}+Cx^{n-2}+\dots$; then $(x+1)\mathrm q(x)^2=$ & \mk{M}{1} & \\
+$A^2x^{2n+1}+(A^2+2AB)x^{2n}+(B^2+2AC+2AB)x^{2n-1}+\dots$ & \mk{A}{1} & \\
+Compare: $A^2=2^{2n}$, $A^2+2AB=0$ (p has no $x^{2n}$ term), $B^2+2AC+2AB=-(2n+1)2^{2n-2}$ & \mk{dM}{1}\mk{A}{1} & \\
+$A=2^n$ (as $A>0$) & \mk{B}{1} & \\
+$B=-2^{n-1}$ & \mk{A}{1} & \\
+$2^{2n-2}+2^{n+1}C-2^{2n}=-(2n+1)2^{2n-2}$, so $C=2^{n-2}(1-n)$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (iii): $r\binom{2n+1}{2r}=\frac{2n+1}{2}\binom{2n}{2r-1}$ and
+$\sum_{r}\binom{2n}{2r-1}=2^{2n-1}$ (B1 M1 M1 A1 A1).
+\item Examiner's report: the least successful question (mean 5/20). Steps must be shown in the ``show that'' of (i).
+\end{examnotes}
+\verified{the identity of (i) and the coefficients of $p$ and $q$ for $n=1,\dots,9$.}
+
+%% =====================================================================
+\question{5}{Three equations in integers}
+\provenance{official}{\MS, Q5. Working written out here; alternative method of (ii) corrected in the notes.}
+\qsummary{Solve $\frac1x+\frac2y=\frac27$ in positive integers; find primes with $p^2+pq+q^2$ a square; and show that
+$p^3+q^3+3pq^2$ is never a cube for primes $p,q$.}
+
+\begin{marktable}
+\mpart{(i)}
+Multiply by $7xy$: $2xy-14x-7y=0$, so $(2x-7)(y-7)=49$. & \mk{B}{1} & AG.\\
+$(2x-7,\,y-7)=(1,49),(7,7),(49,1)$ & \mk{M}{1} & \\
+$(x,y)=(4,56),(7,14),(28,8)$ & \mk{A}{1} & \\
+\mpart{(ii)}
+$p^2+2pq+q^2-n^2=pq$, so $(p+q+n)(p+q-n)=pq$. & \mk{B}{1} & AG.\\
+$p+q+n$ exceeds $p$, $q$ and $p+q-n$; it cannot be $p$, $q$ or $1$ (that would force $p+q-n=pq>1$) & \mk{M}{1} & \\
+so $p+q+n=pq$ and $p+q-n=1$, i.e.\ $p+q=n+1$. & \mk{A}{1} & AG.\\
+Then $pq=2(p+q)-1$ & \mk{M}{1} & Eliminates $n$.\\
+$(p-2)(q-2)=3$ & \mk{dM}{1} & \\
+$(p,q)=(3,5)$ or $(5,3)$ & \mk{A}{1} & Here $n=7$.\\
+\mpart{(iii)}
+$n^3>p^3$ and $n^3>q^3$, so $n>p$, $n>q$ & \mk{E}{1} & \\
+hence $p+q-n<p$ and $p+q-n<q$. & \mk{A}{1} & AG.\\
+Now $p,q$ prime. Add $3p^2q$: $(p+q)^3=n^3+3p^2q$ & \mk{M}{1} & \\
+$(p+q)^3-n^3=3p^2q$ & \mk{dM}{1} & \\
+$(p+q-n)\bigl((p+q)^2+(p+q)n+n^2\bigr)=3p^2q$ & \mk{A}{1} & \\
+$p+q-n$ is a positive divisor of $3p^2q$ smaller than both $p$ and $q$, so it is $1$ or $3$. & \mk{A}{1} & \\
+If $p+q-n=1$: $(n+1)^3-n^3=3n^2+3n+1=3p^2q$ & \mk{M}{1} & \\
+impossible, as the left side is not a multiple of $3$. & \mk{E}{1} & \\
+If $p+q-n=3$: $9n^2+27n+27=3p^2q$, so $3(n^2+3n+3)=p^2q$ & \mk{M}{1} & \\
+so $3$ divides $p$ or $q$, which is therefore $3$. & \mk{E}{1} & \\
+But $p=3$ gives $q=n$, contradicting $q<n$; similarly $q=3$. So there are no such primes. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (ii): $p,q$ are the roots of $t^2-(n+1)t+(2n+1)=0$, whose discriminant is $(n-3)^2-12$. For this
+to be a square $m^2$, $(n-3-m)(n-3+m)=12$ with factors of equal parity, so $n-3=\pm4$; $n=7$ gives $(3,5)$. The
+official scheme prints $(n-3)^2+12$, which is wrong.
+\item Project note: in (i) the negative factor pairs of $49$ give no positive $x,y$.
+\item Examiner's report: many worked backwards from the result without showing the steps reverse; ruling out both
+cases in (iii) was rare.
+\end{examnotes}
+\verified{exhaustive searches: $x,y$ up to $5000$; primes below $2000$ for both (ii) and (iii).}
+
+%% =====================================================================
+\question{6}{$\tan^{-1}x$ against $\tanh x$}
+\provenance{official}{\MS, Q6. Working written out here; false line in (ii)(d) corrected; sketches redrawn.}
+\qsummary{Use the series for $\ee^x$ to bound $\cosh^2x$, deduce that $\tan^{-1}x-\tanh x$ increases and sketch it;
+then show that $\tan^{-1}x-\frac\pi2\tanh x$ has exactly two stationary points and sketch it.}
+
+\begin{marktable}
+\mpart{(i)}
+$\cosh x=1+\dfrac{x^2}{2!}+\dfrac{x^4}{4!}+\dots$, so $\cosh^2x=1+x^2+\dfrac{x^4}{3}+\dots\ge1+x^2$ (all terms non-negative). & \mk{B}{1} & AG. From the series.\\
+$\f'(x)=\dfrac1{1+x^2}-\dfrac1{\cosh^2x}=\dfrac{\cosh^2x-(1+x^2)}{(1+x^2)\cosh^2x}$ & \mk{M}{1} & \\
+$\ge0$ (zero only at $x=0$), so $\f$ is increasing. & \mk{E}{1} & AG.\\
+Odd function with a stationary point of inflection at $O$ & \mk{B}{1} & Official G1.\\
+Asymptotes $y=\pm\bigl(\frac\pi2-1\bigr)$ & \mk{B}{1} & Official G1.\\
+\mpart{(ii)(a)}
+$\g'(x)=\dfrac1{1+x^2}-\dfrac\pi{2\cosh^2x}=\dfrac{2\cosh^2x-\pi(1+x^2)}{2(1+x^2)\cosh^2x}$ & \mk{M}{1} & \\
+At $x=0$ the numerator is $2-\pi<0$ & \mk{A}{1} & \\
+The numerator is $(2-\pi)(1+x^2)+\tfrac23x^4+\dots\to\infty$ & \mk{M}{1} & \\
+so $\g'$ has a zero at some $x>0$, and, being even, another at $-x$: at least two stationary points. & \mk{E}{1} & AG.\\
+\mpart{(b)}
+$\dfrac{\dd}{\dd x}\bigl((1+x^2)\sinh x-x\cosh x\bigr)=(1+x^2)\cosh x+2x\sinh x-x\sinh x-\cosh x$ & \mk{M}{1} & Method required.\\
+$=x^2\cosh x+x\sinh x$ & \mk{A}{1} & \\
+which is $\ge0$ for $x\ge0$, & \mk{E}{1} & \\
+and the expression is $0$ at $x=0$, so it is non-negative for $x\ge0$. & \mk{E}{1} & AG.\\
+\mpart{(c)}
+$\dfrac{\dd}{\dd x}\dfrac{\cosh^2x}{1+x^2}=\dfrac{2\cosh x\bigl((1+x^2)\sinh x-x\cosh x\bigr)}{(1+x^2)^2}$ & \mk{M}{1}\mk{A}{1} & \\
+$\ge0$ by (b), so the function is increasing for $x\ge0$. & \mk{E}{1} & AG.\\
+\mpart{(d)}
+$\g'(x)=\dfrac1{\cosh^2x}\Bigl(\dfrac{\cosh^2x}{1+x^2}-\dfrac\pi2\Bigr)$; the bracket is increasing for $x\ge0$, so it vanishes only once there. By evenness there are exactly two stationary points. & \mk{E}{1} & AG.\\
+\mpart{(e)}
+Odd, through $O$ with negative gradient $1-\frac\pi2$ & \mk{B}{1} & Official G3 in all.\\
+One minimum for $x>0$ and one maximum for $x<0$ & \mk{B}{1} & \\
+$\g\to0$ as $x\to\pm\infty$; $\g<0$ for $x>0$ & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=0.34\linewidth,axis lines=middle,xmin=-7,xmax=7,ymin=-0.75,ymax=0.75,
+  xtick=\empty,ytick=\empty,title={\footnotesize$y=\mathrm f(x)$},
+  tick label style={font=\scriptsize}]
+\addplot[thick,domain=-7:7,samples=200] {rad(atan(x))-(1-exp(-2*x))/(1+exp(-2*x))};
+\addplot[dashed,domain=0:7] {pi/2-1};
+\addplot[dashed,domain=-7:0] {1-pi/2};
+\node[font=\scriptsize,anchor=east] at (axis cs:-0.2,0.571) {$\frac\pi2-1$};
+\node[font=\scriptsize,anchor=west] at (axis cs:0.2,-0.571) {$1-\frac\pi2$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=0.34\linewidth,axis lines=middle,xmin=-9,xmax=9,ymin=-0.55,ymax=0.55,
+  xtick=\empty,ytick=\empty,title={\footnotesize$y=\mathrm g(x)$},tick label style={font=\scriptsize}]
+\addplot[thick,domain=-9:9,samples=250] {rad(atan(x))-pi/2*(1-exp(-2*x))/(1+exp(-2*x))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Alternative for (ii)(a): $\g(0)=0$, $\g\to0$ as $x\to\infty$ and $\g\not\equiv0$, so there is a stationary point
+for $x>0$, and similarly for $x<0$ (E1 E1 E1 E1).
+\item The official line ``$\g'$ is increasing for $x\ge0$'' in (d) is false; do not require or credit it.
+\item Examiner's report: (i) and (ii)(b) ask for a particular method. The commonest sketch errors were a missing
+inflection, missing asymptote values, and drawing $\g>0$ for $x>0$.
+\end{examnotes}
+\verified{both derivatives; the inequality of (i) and (b) on a grid; exactly one sign change of $\g'$ for $x>0$; the
+limits and the sign of $\g$.}
+
+%% =====================================================================
+\question{7}{Functions pinned down by an integral equation}
+\provenance{official}{\MS, Q7. Working written out here.}
+\qsummary{Relate $\int_0^1\mathrm f(\sqrt x)\,\dd x$ to $\int_0^1x\,\mathrm f(x)\,\dd x$, then use ``the integral of a
+square is zero'' to identify three functions from integral identities, one of which also fixes a constant.}
+
+\begin{marktable}
+\mpart{(i)}
+Put $x=u^2$, $\dd x=2u\,\dd u$ & \mk{M}{1} & \\
+$\int_0^1\f(\sqrt x)\dd x=\int_0^1 2u\,\f(u)\dd u=2\int_0^1x\,\f(x)\dd x$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\int(\g-x)^2=\int\g^2-2\int x\g+\int x^2$ & \mk{M}{1} & \\
+$=\int\g(\sqrt x)-\frac13-2\int x\g+\frac13$, and use (i) & \mk{M}{1} & \\
+$=0$ & \mk{A}{1} & AG.\\
+$(\g-x)^2\ge0$ and is continuous, so its integral is zero only if it is identically zero: $\g(x)=x$. & \mk{E}{1} & Need $\ge0$, not $>0$.\\
+\mpart{(iii)}
+Consider $\int_0^1(\h'-x)^2=\int\h'^2-2\int x\h'+\int x^2$ & \mk{M}{1} & \\
+$\int_0^1 2x\h'(x)\dd x=\bigl[2x\h\bigr]_0^1-2\int_0^1\h=2\h(1)-2\int_0^1\h$ & \mk{M}{1}\mk{A}{1} & By parts.\\
+so $\int(\h'-x)^2=\bigl(2\h(1)-2\int\h-\frac13\bigr)-\bigl(2\h(1)-2\int\h\bigr)+\frac13=0$ & \mk{A}{1} & \\
+Hence $\h'(x)=x$ & \mk{E}{1} & \\
+$\h=\frac12x^2+c$ & \mk{M}{1}\mk{A}{1} & \\
+$\h(0)=0$, so $\h(x)=\frac12x^2$. & \mk{A}{1} & \\
+\mpart{(iv)}
+Consider $\displaystyle\int_0^1\Bigl(\ee^{ax/2}\mathrm k(x)-\ee^{-ax/2}\Bigr)^2\dd x$ & \mk{M}{1} & \\
+$=\displaystyle\int_0^1\bigl(\ee^{ax}\mathrm k^2-2\mathrm k+\ee^{-ax}\bigr)\dd x$ & \mk{dM}{1} & \\
+$=\Bigl(\dfrac{\ee^{-a}}{a}-\dfrac1{a^2}-\dfrac14\Bigr)+\dfrac{1-\ee^{-a}}{a}$ & \mk{A}{1} & \\
+$=-\dfrac1{a^2}+\dfrac1a-\dfrac14=-\dfrac{(a-2)^2}{4a^2}$ & \mk{A}{1} & \\
+The left side is $\ge0$ and the right side $\le0$, so both are $0$ & \mk{E}{1} & \\
+$a=2$ and $\mathrm k(x)=\ee^{-ax}=\ee^{-2x}$. & \mk{A}{1} & AG for $a$.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Checking that $\h=\frac12x^2$ satisfies the equation does not show it is the only solution.
+\item Project note: (iii) takes $\h'$ to be continuous, so that $\int(\h'-x)^2=0$ forces $\h'=x$ everywhere.
+\item Examiner's report: a common error in (iv) was to set the quadratic in $\frac1a$ to zero without justification.
+\end{examnotes}
+\verified{(i) for sample functions; that $\g$, $\h$, $\mathrm k$ satisfy their identities; the completed square in $a$.}
+
+%% =====================================================================
+\question{8}{Differential equations containing $|\mathrm dy/\mathrm dx|$}
+\provenance{official}{\MS, Q8. Working written out here.}
+\qsummary{Verify $x\ee^{-x}$ solves a linear equation; continue it past $x=1$ as a solution of the equation with
+$2|y'|$; describe the symmetry; prove that reflecting a solution flips the sign of the $y'$ coefficient; and use this
+to build the oscillating solution of $y''+2|y'|+2y=0$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\f'=(1-x)\ee^{-x}$, $\f''=(x-2)\ee^{-x}$ & \mk{M}{1} & \\
+$\f''+2\f'+\f=(x-2+2-2x+x)\ee^{-x}=0$ & \mk{A}{1} & \\
+$\f(0)=0$, $\f'(0)=1$ & \mk{B}{1} & AG.\\
+For $x\le1$, $1-x\ge0$ and $\ee^{-x}>0$, so $\f'(x)\ge0$. & \mk{E}{1} & \\
+\mpart{(ii)}
+$\g_1(x)=x\ee^{-x}$ & \mk{B}{1} & \\
+For $x\ge1$, $y'\le0$: $y''-2y'+y=0$, so $\g_2=(a+bx)\ee^x$ & \mk{B}{1} & \\
+$\g_2(1)=\g_1(1)$: $(a+b)\ee=\ee^{-1}$ \quad and \quad $\g_2'(1)=0$: $(a+2b)\ee=0$ & \mk{M}{1}\mk{A}{1} & \\
+$\g_2(x)=(2-x)\ee^{x-2}$ & \mk{A}{1} & ft.\\
+\mpart{(iii)}
+$y=\g_2(x)$ is the reflection of $y=\g_1(x)$ in the line $x=1$, & \mk{B}{1} & \\
+since $\g_2(x)=\g_1(2-x)$. & \mk{E}{1} & \\
+\mpart{(iv)}
+$y=\mathrm k(c-x)$: $y'=-\mathrm k'(c-x)$, $y''=\mathrm k''(c-x)$ & \mk{M}{1} & \\
+$y''-py'+qy=\mathrm k''(c-x)+p\,\mathrm k'(c-x)+q\,\mathrm k(c-x)=0$ & \mk{A}{1} & \\
+valid for $c-s\le x\le c-r$. & \mk{B}{1} & \\
+\mpart{(v)}
+$\h'=\ee^{-x}(\cos x-\sin x)$, so $\h'(\frac\pi4)=0$ & \mk{B}{1} & AG.\\
+(a) Here $y'\le0$, so reflect: $y=\h(c-x)$ & \mk{M}{1} & Uses (iv).\\
+with $c-x\in[-\frac{3\pi}4,\frac\pi4]$ & \mk{M}{1} & \\
+so $c=\frac\pi2$: $y=\ee^{x-\pi/2}\cos x$ & \mk{A}{1} & \\
+(b) Reflect (a) in $x=\frac{5\pi}4$: $c=\frac{5\pi}2$ & \mk{B}{1} & Matching at $\frac{5\pi}4$.\\
+$y=\ee^{2\pi-x}\sin x$ & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: (ii) often just changed the sign of $\g_1$; (iii) was done very poorly; in (v)(b) the matching
+point is $\frac{5\pi}4$, not $-\frac\pi4$ again.
+\item Project note: check that the derivative signs assumed hold: $\g_2'=(1-x)\ee^{x-2}\le0$ for $x\ge1$, and each
+piece of (v) has the sign of $y'$ used to choose its equation.
+\end{examnotes}
+\verified{every solution in its differential equation, the matching of values and gradients at each join, and the signs
+of $y'$; a numerical solution of the equation of (v) agrees up to $x=\frac{9\pi}4$.}
+
+%% =====================================================================
+\question{9}{Two particles joined by a taut string}
+\provenance{official}{\MS, Q9. Working written out here; diagram redrawn for this project.}
+\qsummary{Particle $A$ (mass $m$) and particle $B$ (mass $M$) are joined by a string on a smooth table; $A$ is set
+moving at right angles to the taut string. Using the angle $\theta$ of the string, show it rotates uniformly, find the
+motion of $A$, and show that for $M>m$ its velocity component in the initial direction becomes negative.}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+\draw[->] (0,0) -- (6,0) node[right]{$x$}; \draw[->] (0,0) -- (0,3) node[above]{$y$};
+\coordinate (A) at (1,2.4); \coordinate (B) at (4.6,0.8);
+\fill (A) circle (2.5pt) node[above]{$A\,(x,y)$}; \fill (B) circle (2.5pt) node[right]{$B\,(X,Y)$};
+\draw (A) -- node[above right]{$r$} (B);
+\draw[dashed] (A) -- (4.6,2.4); \draw[dashed] (4.6,2.4) -- (B);
+\draw (2.0,2.4) arc (0:-24:1.0); \node at (2.3,2.15) {$\theta$};
+\node at (2.8,2.65) {\footnotesize$r\cos\theta$}; \node at (5.2,1.65) {\footnotesize$r\sin\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+Diagram showing $B$ displaced $r\cos\theta$ across and $r\sin\theta$ down from $A$ & \mk{B}{1} & Official G1.\\
+\mpart{(ii)}
+$\dot X=\dot x-r\dot\theta\sin\theta$, \ $\ddot X=\ddot x-r\dot\theta^2\cos\theta-r\ddot\theta\sin\theta$ & \mk{B}{1} & \\
+$\dot Y=\dot y-r\dot\theta\cos\theta$, \ $\ddot Y=\ddot y+r\dot\theta^2\sin\theta-r\ddot\theta\cos\theta$ & \mk{B}{1} & \\
+\mpart{(iii)}
+The acceleration of $A$ perpendicular to the string is $\ddot x\sin\theta+\ddot y\cos\theta$ (and similarly for $B$) & \mk{E}{1} & \\
+The only force is along the string, so both are zero. & \mk{E}{1} & AG.\\
+Substitute for $\ddot X,\ddot Y$ in the second equation & \mk{M}{1} & Or $(\ddot X-\ddot x)\sin\theta+(\ddot Y-\ddot y)\cos\theta=0$.\\
+$(\ddot x\sin\theta+\ddot y\cos\theta)-r\ddot\theta=0$ & \mk{A}{1} & ft.\\
+so $\ddot\theta=0$. & \mk{A}{1} & \\
+At $t=0$: $\theta=0$, $\dot y=u$, $\dot Y=0$ & \mk{M}{1} & Initial conditions.\\
+so $\dot\theta=\dfrac ur$ & \mk{A}{1} & \\
+Integrate, with $\theta=0$ at $t=0$ & \mk{M}{1} & \\
+$\theta=\dfrac{ut}{r}$ & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+$m\ddot x=T\cos\theta$, $M\ddot X=-T\cos\theta$, $m\ddot y=-T\sin\theta$, $M\ddot Y=T\sin\theta$; add in pairs & \mk{E}{1} & AG.\\
+$m\dot y+M\dot Y=mu$ & \mk{M}{1} & \\
+$my+MY=mut$ & \mk{A}{1} & \\
+\mpart{(v)}
+$my+M(y-r\sin\theta)=mut$ & \mk{E}{1} & \\
+$y=\dfrac{1}{m+M}\Bigl(mut+Mr\sin\dfrac{ut}{r}\Bigr)$ & \mk{A}{1} & AG.\\
+\mpart{(vi)}
+$\dot y=\dfrac{u}{m+M}\Bigl(m+M\cos\dfrac{ut}{r}\Bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+At $t=\dfrac{\pi r}{u}$, $\dot y=\dfrac{u(m-M)}{m+M}<0$ when $M>m$. & \mk{E}{1} & A definite time is needed.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: derivatives lost the factor $\dot\theta$; boundary conditions were often not justified, and in
+(vi) most gave no time at which $\dot y<0$.
+\end{examnotes}
+\verified{the kinematics symbolically; numerical integration of the constrained motion against $\theta$ and $y$.}
+
+%% =====================================================================
+\question{10}{A beam held by a string over a pulley}
+\provenance{official}{\MS, Q10. Working written out here; diagram redrawn for this project.}
+\qsummary{A uniform beam, hinged on rough ground at $A$ and inclined at $2\beta$ to the vertical, is held by a string
+from $B$ over a pulley $2h$ above $A$ to a hanging mass $km$. Relate $k$ to $\beta$ and to $\mu$; then add a particle
+of mass $m$ on the beam and find the least $\mu$ allowing equilibrium wherever it is.}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+\draw (-1,0) -- (4.5,0);
+\coordinate (A) at (0,0); \coordinate (C) at (0,4); \coordinate (B) at (3.464,2);
+\draw[very thick] (A) -- (B); \draw (C) -- (B); \draw[dashed] (A) -- (C);
+\node[below] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$};
+\draw[->] (A) -- (0,1.1) node[left]{$N$}; \draw[->] (A) -- (1.0,0) node[below]{$F$};
+\draw[->] (B) -- ($(B)!0.3!(C)$) node[above right]{$T$};
+\draw[->] (1.732,1) -- ++(0,-0.85) node[above right]{$3mg$};
+\draw (C) -- (-0.8,4) -- (-0.8,3.1); \fill (-0.8,3.1) circle (2.5pt); \draw (C) circle (2pt);
+\draw[->] (-0.8,3.1) -- ++(0,-0.8) node[left]{$kmg$};
+\draw (0,0.7) arc (90:30:0.7); \node at (0.55,0.82) {$2\beta$};
+\node at (-0.3,2.4) {$2h$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+Forces on the diagram: $T$, $3mg$, $N$ and $F$, and the geometry & \mk{B}{1}\mk{B}{1}\mk{B}{1} & Official G3.\\
+For the hanging particle $T=kmg$ & \mk{B}{1} & \\
+Triangle $CAB$ is isosceles; moments about $A$: $3mg\,h\sin2\beta=T\,2h\cos\beta$ & \mk{M}{1}\mk{A}{1} & \\
+$k=3\sin\beta$ & \mk{A}{1} & \\
+Horizontally $F=T\cos\beta=kmg\cos\beta$ & \mk{M}{1} & \\
+Vertically $N+T\sin\beta=3mg$ & \mk{B}{1} & \\
+$N=3mg(1-\sin^2\beta)=3mg\cos^2\beta$ & \mk{A}{1} & \\
+$F\le\mu N$ gives $k\le3\mu\cos\beta$ & \mk{M}{1} & \\
+$k^2\le9\mu^2(1-\sin^2\beta)=\mu^2(9-k^2)$ & \mk{M}{1} & Eliminates $\beta$.\\
+$k^2\le\dfrac{9\mu^2}{\mu^2+1}$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$F=2mg\cos\beta$ & \mk{B}{1} & $k=2$.\\
+Moments about $A$: $3mgh\sin2\beta+mg\,xh\sin2\beta=4mgh\cos\beta$ & \mk{M}{1} & \\
+$\sin\beta=\dfrac{2}{3+x}$ & \mk{A}{1} & \\
+$N=4mg-2mg\sin\beta=\dfrac{4mg(2+x)}{3+x}$ & \mk{M}{1} & \\
+$\dfrac{F^2}{N^2}=\dfrac{(3+x)^2-4}{4(2+x)^2}=\dfrac{x^2+6x+5}{4(x+2)^2}$ & \mk{A}{1} & AG.\\
+$\dfrac13-\dfrac{F^2}{N^2}=\dfrac{(x-1)^2}{12(x+2)^2}\ge0$ & \mk{M}{1} & Equality at $x=1$, in range.\\
+so the least $\mu$ is $\dfrac1{\sqrt3}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for the inequality: three forces are concurrent, so the reaction at $A$ passes through the midpoint
+of $BC$ and makes angle $\beta$ with the vertical; then $\mu\ge\tan\beta=\dfrac{k/3}{\sqrt{1-k^2/9}}$ (M1 A1 A1 M1 M1 A1).
+\item Examiner's report: the least successful applied question, usually because of the diagram or the angles.
+\end{examnotes}
+\verified{force and moment balance in coordinates for random $\beta$ and $x$; $\max F/N=1/\sqrt3$ at $x=1$.}
+
+%% =====================================================================
+\question{11}{A Poisson number of sides}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{Sum $\sum(k+1)x^k/k!$. Find the expectation of the score on a fair die whose number of sides is Poisson, and
+compare it with the expectation of a Poisson variable whose mean is chosen by a die.}
+
+\begin{marktable}
+\mpart{Series}
+$\displaystyle\sum_{k\ge1}\frac{(k+1)x^k}{k!}=\sum_{k\ge1}\frac{x^k}{k!}+\sum_{k\ge1}\frac{x^k}{(k-1)!}$ & \mk{M}{1} & \\
+$=(\ee^x-1)+x\displaystyle\sum_{j\ge0}\frac{x^j}{j!}$ & \mk{M}{1} & \\
+$=(x+1)\ee^x-1$ & \mk{A}{1} & AG.\\
+\mpart{(i)(a)}
+$\Prob(D=0)=\Prob(Y=0)=\ee^{-n}$ & \mk{B}{1} & \\
+\mpart{(b)}
+$\E(D)=\sum_{d\ge1}d\,\Prob(D=d)$ & \mk{M}{1} & From the definition.\\
+$\Prob(D=d)=\displaystyle\sum_{k\ge d}\Prob(D=d\mid Y=k)\Prob(Y=k)=\sum_{k\ge d}\frac1k\cdot\frac{n^k\ee^{-n}}{k!}$ (need $k\ge d$ sides) & \mk{M}{1} & \\
+giving the stated double sum. & \mk{A}{1} & AG.\\
+The terms are those with $1\le d\le k$ & \mk{E}{1} & \\
+so the order can be reversed: $\displaystyle\sum_{d\ge1}\sum_{k\ge d}=\sum_{k\ge1}\sum_{d=1}^k$ (all terms positive) & \mk{A}{1} & \\
+giving $\E(D)=\displaystyle\sum_{k\ge1}\Bigl(\frac1k\cdot\frac{n^k}{k!}\ee^{-n}\sum_{d=1}^kd\Bigr)$. & \mk{A}{1} & AG.\\
+\mpart{(c)}
+$\sum_{d=1}^kd=\frac12k(k+1)$ & \mk{B}{1} & \\
+$\E(D)=\dfrac{\ee^{-n}}{2}\displaystyle\sum_{k\ge1}\frac{(k+1)n^k}{k!}$ & \mk{M}{1} & \\
+$=\dfrac{\ee^{-n}}{2}\bigl((n+1)\ee^n-1\bigr)$ & \mk{A}{1} & \\
+$=\frac12\bigl(n+1-\ee^{-n}\bigr)$ & \mk{A}{1} & AG.\\
+\mpart{(ii)(a)}
+$\Prob(Z=0)=\displaystyle\sum_{k=1}^n\frac1n\ee^{-k}$ & \mk{M}{1} & Finite sum.\\
+$=\dfrac{1-\ee^{-n}}{n(\ee-1)}$ & \mk{A}{1} & \\
+\mpart{(b)}
+$\E(Z)=\displaystyle\sum_{s\ge1}s\sum_{k=1}^n\frac1n\Prob(X_k=s)$ & \mk{M}{1} & \\
+$=\dfrac1n\displaystyle\sum_{k=1}^n\sum_{s\ge1}s\,\Prob(X_k=s)$ & \mk{M}{1} & \\
+$=\dfrac1n\displaystyle\sum_{k=1}^nk=\tfrac12(n+1)$ & \mk{A}{1} & \\
+$>\frac12(n+1-\ee^{-n})=\E(D)$, as $\ee^{-n}>0$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The series may also be got by differentiating $x(\ee^x-1)$.
+\item Examiner's report: the limits of the double sum needed a reason (the die must have at least $d$ sides); several
+summed $\Prob(Z=0)$ to infinity.
+\end{examnotes}
+\verified{the series and $\E(D)$ numerically for several $n$; $\Prob(Z=0)$ and $\E(Z)$; a simulation of $D$.}
+
+%% =====================================================================
+\question{12}{Pairs among randomly chosen socks}
+\provenance{official}{\MS, Q12. Working written out here.}
+\qsummary{From $n$ different-coloured pairs of socks, $2k$ socks are taken at random. Find the probability of no pair,
+the distribution of the number of pairs, a recurrence for it, and hence its expectation.}
+
+\begin{marktable}
+\mpart{(i)}
+There are $\dbinom{2n}{2k}$ equally likely selections. & \mk{E}{1} & \\
+No pair: choose $2k$ colours, $\dbinom{n}{2k}$, then one of two socks of each & \mk{E}{1} & \\
+Probability $=\dbinom{n}{2k}2^{2k}\Big/\dbinom{2n}{2k}$ & \mk{B}{1} & \\
+\mpart{(ii)}
+$r$ pairs means $2r$ socks in pairs and $2k-2r$ of different colours. & \mk{E}{1} & \\
+Choose the pairs, $\dbinom nr$, and the colours of the singles from the rest, $\dbinom{n-r}{2k-2r}$ & \mk{E}{1} & \\
+and which sock of each such colour, $2^{2(k-r)}$ & \mk{E}{1} & \\
+giving the stated formula. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\Prob(X_{n-1,k-1}=r-1)=\dbinom{n-1}{r-1}\dbinom{n-r}{2(k-r)}2^{2(k-r)}\Big/\dbinom{2n-2}{2k-2}$ & \mk{M}{1}\mk{A}{1} & \\
+In factorials: $\dbinom{2n-2}{2k-2}=\dfrac{(2n-2)!}{(2k-2)!\,(2n-2k)!}$ & \mk{A}{1} & \\
+$r\dbinom nr=n\dbinom{n-1}{r-1}$ & \mk{M}{1}\mk{A}{1} & \\
+$\dbinom{2n}{2k}=\dfrac{2n(2n-1)}{2k(2k-1)}\dbinom{2n-2}{2k-2}$ & \mk{M}{1}\mk{A}{1} & \\
+so $r\,\Prob(X_{n,k}=r)=\dfrac{k(2k-1)}{2n-1}\Prob(X_{n-1,k-1}=r-1)$. & \mk{A}{1} & AG.\\
+$\E(X_{n,k})=\sum_{r=1}^kr\,\Prob(X_{n,k}=r)$ & \mk{M}{1} & \\
+$=\dfrac{k(2k-1)}{2n-1}\displaystyle\sum_{r=1}^k\Prob(X_{n-1,k-1}=r-1)$ & \mk{M}{1}\mk{A}{1} & \\
+The sum is over all possible values, so equals $1$ & \mk{M}{1} & \\
+$\E(X_{n,k})=\dfrac{k(2k-1)}{2n-1}$ & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (i) may be done one sock at a time: $\frac{2n}{2n}\cdot\frac{2n-2}{2n-1}\cdots\frac{2n-4k+2}{2n-2k+1}$.
+\item Project note: a check on the answer is that each of the $n$ pairs is chosen with probability
+$\frac{2k(2k-1)}{2n(2n-1)}$. That earns the final mark but does not replace the required identity.
+\end{examnotes}
+\verified{the distribution against exhaustive enumeration for $n\le7$; the recurrence and expectation for $n\le30$.}
+
+\end{document}
