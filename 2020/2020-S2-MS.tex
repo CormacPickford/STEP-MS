@@ -1,0 +1,635 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}}
+\setpaper{2020}{2}{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2020\%20STEP\%202.pdf}{}
+\newcommand{\M}{\vect M}
+\newcommand{\I}{\vect I}
+\newcommand{\tr}{\mathrm{tr}}
+\providecommand{\F}{\mathrm{F}}
+\newcommand{\MS}{Cambridge Assessment, \emph{STEP Mathematics 2 2020: Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 2, 2020}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. The STEP Support Programme's question database stops
+at 2018, so use a copy of the 2020 paper (9470), for example:\\
+{\footnotesize\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2020\%20STEP\%202.pdf}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (26 pages). The copy read is
+\emph{not} on a Cambridge site: it is a PDF of the Cambridge Assessment Admissions Testing document held in a
+third-party website's file store:\\
+{\footnotesize\url{https://cdn.prod.website-files.com/647b5b55f3f42fc50b2f6e4e/647b5b55f3f42fc50b2f7057_STEP\%202\%202020\%20Mark\%20Scheme.pdf}}\\
+Every page of it was read, as was the Examiner's Report. Every mark comes from the official scheme; its graph marks (G)
+are shown here as B marks. The working has been written out in full for this project. The official scheme prints little
+marker guidance, so most of the guidance column is this project's. Where the official scheme has a slip or a gap, the
+correct working is given and the difference is stated. Notes marked ``project note'' are this project's additions, not
+Cambridge's. Final answers and key intermediate results were checked by computer algebra, numerical computation or
+exhaustive search (\texttt{2020/verify/verify\_2020\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{77}{54}{42}{25}{9.3&30.8&48.4&81.3}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2020} (\url{https://www.ocr.org.uk/Images/696511-explanation-of-results-for-step-2020.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata in the official scheme}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count. No misprint was found in the question paper. No final answer in the official scheme was found to be wrong, but it
+has these slips:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q4(iv), wrong line of the proof.} It prints $\dfrac{a\f(a)}{a+b}+\dfrac{b\f(b)}{a+b}=\f(a+b)$, which is
+false. It should read $\dfrac{a\f(a+b)}{a+b}+\dfrac{b\f(a+b)}{a+b}=\f(a+b)$.
+\item \textbf{Q2(iii):} ``$y\to0$ as $x\to\infty$'' should be $x\to-\infty$ ($C_2$ lies where $x<0$).
+\item \textbf{Q4(iii)(C):} $p-q+q-r$ is written as equal to $p-q$; it equals $p-r$.
+\item \textbf{Q5:} the digit sum is written $q(x)$ instead of the paper's $\mathrm d(x)$, and in (ii)
+``$44(x-q(x))=43x$'' should be $44(x-q(x))-43x$.
+\item \textbf{Q3} (its ``3(iii)''): $\alpha^{r-2}$ is left in two lines after $r$ has been set equal to $N$ and $N-1$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Integration by substitution & $2\sqrt{\frac{x-1}x}+c$; $-\frac23\sqrt{\frac{x+1}{x-2}}+c$; $\frac\pi3$.\\
+2 & Curves from a differential equation & $C_2$: $(x-y)^2=(x+y)^2-2^{x+y+4}$; $C_1$ is a closed loop, $C_2$ is unbounded.\\
+3 & Unimodal sequences & proofs; maximum at $r=N$.\\
+4 & Triangle inequality & (A) always, (B) sometimes, (C) never, (D) always.\\
+5 & Digit sums & $x=792$; $x=963$.\\
+6 & $2\times2$ matrices & $\M^4=-\I\iff\det\M=1$ and $\tr\M=\pm\sqrt2$.\\
+7 & M\"obius map $w=\frac2{z-2}$ & centre $\frac1{p-2}$, radius $\frac1{|p-2|}$; centre $-\frac{\mathrm i}{q}$, radius $\frac1{|q|}$.\\
+8 & A quartic and its integral & $c=a+b=2h$; $\f(x)=\frac15x(x-c)(5x^2-5cx+c^2)$.\\
+9 & Colliding projectiles & proofs; collision above $\frac h2$ iff $U^2\sin^2\theta>gh$.\\
+10 & Bead on a circular wire with a spring & equilibrium and rest conditions (given).\\
+11 & Runs of heads and tails & $\frac{p^2(1+q)}{1-pq}$; $\dfrac{p^{a-1}(1-q^b)}{1-(1-p^{a-1})(1-q^{b-1})}$.\\
+12 & A biased die & biased die more likely to repeat, both for two and for three rolls.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Integration by substitution}
+\provenance{official}{\MS, Q1. Working written out here.}
+\qsummary{Evaluate an integral with the substitution $x=1/(1-u)$, find a second integral of the same type, and show that a
+third, improper, integral equals $\pi/3$.}
+
+\begin{marktable}
+\mpart{(i)}
+$x=\dfrac1{1-u}$, $\dfrac{\dd x}{\dd u}=\dfrac1{(1-u)^2}$, $x-1=\dfrac u{1-u}$; the integral becomes
+$\displaystyle\int\frac{(1-u)^2}{u^{1/2}}\cdot\frac1{(1-u)^2}\,\dd u$ & \mk{M}{1}\mk{A}{1} & Must attempt $\frac{\dd x}{\dd u}$ (or $\frac{\dd u}{\dd x}$).\\
+$=\displaystyle\int u^{-1/2}\,\dd u=2u^{1/2}$ & \mk{A}{1} & \\
+$=2\Bigl(\dfrac{x-1}{x}\Bigr)^{1/2}+c$ & \mk{A}{1} & Missing $+c$ penalised once only in (i) and (ii).\\
+\mpart{(ii)}
+Let $s=x-2$: & \mk{M}{1} & \\
+$\displaystyle\int\frac{\dd s}{s^{3/2}(s+3)^{1/2}}$ & \mk{A}{1} & \\
+Let $s=\dfrac3{u-1}$, so $\dd s=\dfrac{-3}{(u-1)^2}\,\dd u$ and $s+3=\dfrac{3u}{u-1}$ & \mk{M}{1}\mk{A}{1} & One combined substitution is equally good.\\
+$\displaystyle\int\frac{(u-1)^2}{3^2u^{1/2}}\cdot\frac{-3}{(u-1)^2}\,\dd u=-\tfrac23u^{1/2}$ & \mk{A}{1} & \\
+$=-\dfrac23\Bigl(\dfrac{s+3}{s}\Bigr)^{1/2}=-\dfrac23\Bigl(\dfrac{x+1}{x-2}\Bigr)^{1/2}+c$ & \mk{M}{1}\mk{A}{1} & Back-substitution; answer.\\
+\mpart{(iii)}
+Let $x=\dfrac{1+u}{u}$, so $x-1=\dfrac1u$, $x-2=\dfrac{1-u}u$, $3x-2=\dfrac{3+u}u$ & \mk{M}{1}\mk{A}{1} & Any substitution leading to two algebraic factors in the denominator.\\
+$\displaystyle\int_1^0\frac{u^2}{(1-u)^{1/2}(3+u)^{1/2}}\Bigl(-\frac1{u^2}\Bigr)\dd u$ & \mk{M}{1}\mk{A}{1} & Or, by a sequence of substitutions, reaching the square root of a quadratic.\\
+$=\displaystyle\int_0^1\frac{\dd u}{(3-2u-u^2)^{1/2}}$ & \mk{M}{1} & Denominator as the root of a quadratic.\\
+$=\displaystyle\int_0^1\frac{\dd u}{\bigl(4-(1+u)^2\bigr)^{1/2}}$ & \mk{M}{1} & Completing the square.\\
+$=\Bigl[\arcsin\dfrac{1+u}2\Bigr]_0^1$ & \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac\pi2-\dfrac\pi6=\dfrac\pi3$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the most popular and best-done question. Re-using the substitution of (i) unchanged in (ii) or
+(iii) rarely got anywhere, especially in (iii); partial fractions do not apply to the square roots.
+\end{examnotes}
+\verified{both antiderivatives by differentiation; the improper integral by numerical quadrature.}
+
+%% =====================================================================
+\question{2}{Curves from a differential equation}
+\provenance{official}{\MS, Q2. Working written out here; sketches redrawn for this project.}
+\qsummary{Two solution curves of $y'=(kxy-y)/(x-kxy)$ with $k=\ln2$: $C_1$ in the first quadrant through $(1,1)$, $C_2$
+in the third through $(-1,-1)$. Show $C_1$ is $(x-y)^2=(x+y)^2-2^{x+y}$, find the corresponding form for $C_2$, deduce
+symmetry in $y=x$, and sketch both curves using the graphs of $x^2$ and $2^x$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{1-ky}{y}\,\dfrac{\dd y}{\dd x}=\dfrac{kx-1}{x}$ & \mk{M}{1} & Separation of variables.\\
+$\ln|y|-ky=kx-\ln|x|+c$ & \mk{M}{1}\mk{A}{1} & Integration.\\
+$\ln|xy|=k(x+y)+c$ & \mk{M}{1} & \\
+$xy=\tfrac14\bigl[(x+y)^2-(x-y)^2\bigr]=A\ee^{k(x+y)}$ & \mk{M}{1}\mk{A}{1} & \\
+Through $(1,1)$: $A=\frac14$, so $C_1$ is $(x-y)^2=(x+y)^2-2^{x+y}$. & \mk{A}{1} & AG.\\
+Through $(-1,-1)$: $A=4$, so $C_2$ is $(x-y)^2=(x+y)^2-2^{x+y+4}$. & \mk{A}{1} & \\
+Both equations are unchanged by $(x,y)\mapsto(y,x)$, so each curve is symmetrical in $y=x$. & \mk{E}{1} & \\
+\mpart{(ii)}
+Sketch of $y=x^2$ and $y=2^x$ for $x\ge0$: correct shapes, & \mk{B}{1} & Official G1.\\
+crossing twice, at $(2,4)$ and $(4,16)$. & \mk{B}{1} & Official G1.\\
+With $s=x+y>0$: $(x-y)^2\ge0$ gives $s^2\ge2^s$, which by the graphs holds only for $2\le s\le4$. So $C_1$ lies between
+$x+y=2$ and $x+y=4$. & \mk{E}{1} & The explanation must use the graphs.\\
+Sketch of $C_1$: symmetrical in $y=x$, & \mk{B}{1} & Official G1.\\
+a closed curve lying between $x+y=2$ and $x+y=4$, & \mk{B}{1} & Official G1.\\
+passing through $(1,1)$ and $(2,2)$. & \mk{B}{1} & Official G1.\\
+\mpart{(iii)}
+With $s=x+y<0$: $s^2\ge2^{s+4}$; equality at $s=-2$, & \mk{M}{1} & Sketches of $x^2$ and $2^{x+4}$, or any justification.\\
+and for $s<0$ the inequality holds only when $s\le-2$. & \mk{A}{1} & So $C_2$ lies on or below $x+y=-2$.\\
+Sketch of $C_2$: symmetrical in $y=x$, & \mk{B}{1} & Official G1.\\
+passing through $(-1,-1)$, & \mk{B}{1} & Official G1.\\
+with $y\to0$ as $x\to-\infty$ and $y\to-\infty$ as $x\to0^-$. & \mk{B}{1} & Official G1.\\
+\end{marktable}
+\qtotal
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.36\linewidth,axis lines=middle,xmin=0,xmax=4.5,ymin=0,ymax=19,xtick={2,4},ytick={4,16},
+  xlabel={$x$},ylabel={$y$},tick label style={font=\footnotesize}]
+\addplot[thick,domain=0:4.3,samples=80] {x^2};
+\addplot[thick,dashed,domain=0:4.25,samples=80] {2^x};
+\node[font=\footnotesize] at (axis cs:2.9,15) {$x^2$ solid, $2^x$ dashed};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.32\linewidth,axis equal image,axis lines=middle,xmin=-0.2,xmax=3,ymin=-0.2,ymax=3,
+  xtick={1,2},ytick={1,2},xlabel={$x$},ylabel={$y$},tick label style={font=\footnotesize}]
+% C1: x,y = (s +- sqrt(s^2 - 2^s))/2 for 2 <= s <= 4
+\addplot[thick,no marks] coordinates {(1.000,1.000) (1.021,0.980) (1.044,0.962) (1.068,0.945) (1.093,0.929) (1.119,0.915) (1.147,0.902) (1.176,0.890) (1.206,0.880) (1.237,0.871) (1.270,0.864) (1.303,0.858) (1.337,0.853) (1.373,0.850) (1.409,0.848) (1.445,0.848) (1.482,0.848) (1.520,0.851) (1.558,0.854) (1.597,0.859) (1.635,0.865) (1.674,0.872) (1.712,0.881) (1.750,0.891) (1.788,0.903) (1.826,0.916) (1.862,0.930) (1.898,0.945) (1.933,0.962) (1.967,0.980) (2.000,1.000) (2.031,1.021) (2.061,1.043) (2.090,1.067) (2.116,1.091) (2.141,1.118) (2.164,1.145) (2.185,1.174) (2.203,1.203) (2.220,1.234) (2.234,1.266) (2.245,1.299) (2.255,1.333) (2.261,1.368) (2.265,1.404) (2.267,1.441) (2.265,1.478) (2.262,1.515) (2.255,1.554) (2.247,1.592) (2.235,1.631) (2.221,1.670) (2.205,1.709) (2.186,1.747) (2.166,1.785) (2.143,1.823) (2.118,1.860) (2.091,1.897) (2.062,1.932) (2.032,1.967) (2.000,2.000) (2.000,2.000) (1.967,2.032) (1.932,2.062) (1.897,2.091) (1.860,2.118) (1.823,2.143) (1.785,2.166) (1.747,2.186) (1.709,2.205) (1.670,2.221) (1.631,2.235) (1.592,2.247) (1.554,2.255) (1.515,2.262) (1.478,2.265) (1.441,2.267) (1.404,2.265) (1.368,2.261) (1.333,2.255) (1.299,2.245) (1.266,2.234) (1.234,2.220) (1.203,2.203) (1.174,2.185) (1.145,2.164) (1.118,2.141) (1.091,2.116) (1.067,2.090) (1.043,2.061) (1.021,2.031) (1.000,2.000) (0.980,1.967) (0.962,1.933) (0.945,1.898) (0.930,1.862) (0.916,1.826) (0.903,1.788) (0.891,1.750) (0.881,1.712) (0.872,1.674) (0.865,1.635) (0.859,1.597) (0.854,1.558) (0.851,1.520) (0.848,1.482) (0.848,1.445) (0.848,1.409) (0.850,1.373) (0.853,1.337) (0.858,1.303) (0.864,1.270) (0.871,1.237) (0.880,1.206) (0.890,1.176) (0.902,1.147) (0.915,1.119) (0.929,1.093) (0.945,1.068) (0.962,1.044) (0.980,1.021) (1.000,1.000)};
+\addplot[dotted,domain=0:2.8] {x};
+\node[font=\footnotesize] at (axis cs:2.45,0.5) {$C_1$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.32\linewidth,axis equal image,axis lines=middle,xmin=-6,xmax=1.8,ymin=-6,ymax=1.8,x label style={anchor=north},y label style={anchor=east},
+  xtick={-1},ytick={-1},xticklabel style={above},yticklabel style={right},xlabel={$x$},ylabel={$y$},tick label style={font=\footnotesize}]
+% C2: x,y = (s +- sqrt(s^2 - 2^(s+4)))/2 for s <= -2
+\addplot[thick,no marks] coordinates {(-8.248,-0.002) (-8.042,-0.002) (-7.838,-0.002) (-7.638,-0.003) (-7.441,-0.003) (-7.248,-0.004) (-7.058,-0.004) (-6.872,-0.005) (-6.689,-0.006) (-6.509,-0.007) (-6.332,-0.008) (-6.159,-0.009) (-5.990,-0.010) (-5.823,-0.012) (-5.660,-0.014) (-5.500,-0.016) (-5.343,-0.018) (-5.189,-0.021) (-5.039,-0.024) (-4.891,-0.027) (-4.747,-0.031) (-4.606,-0.035) (-4.468,-0.039) (-4.332,-0.044) (-4.200,-0.050) (-4.070,-0.056) (-3.944,-0.063) (-3.820,-0.071) (-3.699,-0.079) (-3.581,-0.088) (-3.465,-0.098) (-3.352,-0.108) (-3.241,-0.120) (-3.133,-0.133) (-3.027,-0.146) (-2.924,-0.161) (-2.823,-0.177) (-2.724,-0.194) (-2.628,-0.213) (-2.533,-0.232) (-2.441,-0.253) (-2.351,-0.275) (-2.263,-0.299) (-2.177,-0.324) (-2.093,-0.351) (-2.011,-0.379) (-1.931,-0.409) (-1.853,-0.440) (-1.777,-0.473) (-1.702,-0.508) (-1.630,-0.544) (-1.559,-0.582) (-1.490,-0.622) (-1.422,-0.663) (-1.357,-0.706) (-1.293,-0.751) (-1.231,-0.797) (-1.170,-0.845) (-1.112,-0.895) (-1.055,-0.947) (-1.000,-1.000) (-0.947,-1.055) (-0.895,-1.112) (-0.845,-1.170) (-0.797,-1.231) (-0.751,-1.293) (-0.706,-1.357) (-0.663,-1.422) (-0.622,-1.490) (-0.582,-1.559) (-0.544,-1.630) (-0.508,-1.702) (-0.473,-1.777) (-0.440,-1.853) (-0.409,-1.931) (-0.379,-2.011) (-0.351,-2.093) (-0.324,-2.177) (-0.299,-2.263) (-0.275,-2.351) (-0.253,-2.441) (-0.232,-2.533) (-0.213,-2.628) (-0.194,-2.724) (-0.177,-2.823) (-0.161,-2.924) (-0.146,-3.027) (-0.133,-3.133) (-0.120,-3.241) (-0.108,-3.352) (-0.098,-3.465) (-0.088,-3.581) (-0.079,-3.699) (-0.071,-3.820) (-0.063,-3.944) (-0.056,-4.070) (-0.050,-4.200) (-0.044,-4.332) (-0.039,-4.468) (-0.035,-4.606) (-0.031,-4.747) (-0.027,-4.891) (-0.024,-5.039) (-0.021,-5.189) (-0.018,-5.343) (-0.016,-5.500) (-0.014,-5.660) (-0.012,-5.823) (-0.010,-5.990) (-0.009,-6.159) (-0.008,-6.332) (-0.007,-6.509) (-0.006,-6.689) (-0.005,-6.872) (-0.004,-7.058) (-0.004,-7.248) (-0.003,-7.441) (-0.003,-7.638) (-0.002,-7.838) (-0.002,-8.042) (-0.002,-8.248)};
+\addplot[dotted,domain=-5:0] {x};
+\node[font=\footnotesize] at (axis cs:-2.6,-1) {$C_2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{examnotes}
+\item Official: a candidate who instead differentiates the given form of $C_1$ and also checks $(1,1)$ scores 2 marks
+for that result. Without the check of the point the result is verified only, not shown.
+\item Examiner's report: many wrote $\ln x$ without a modulus (fine for $C_1$); many sketches of $x^2$ and $2^x$ did not
+cross twice; many assumed that $C_2$ is just the reflection of $C_1$.
+\end{examnotes}
+\verified{both curves satisfy the differential equation and pass through their points; the sign of $s^2-2^s$ and
+$s^2-2^{s+4}$ on a fine grid; the two intersections.}
+
+%% =====================================================================
+\question{3}{Unimodal sequences}
+\provenance{official}{\MS, Q3. Working written out here.}
+\qsummary{A sequence of positive numbers is unimodal if it rises then falls; it has property $L$ if
+$u_{r-1}u_{r+1}\le u_r^2$. Show property $L$ implies unimodality. Study $u_r=2\alpha u_{r-1}-\alpha^2u_{r-2}$, prove a
+closed form for $u_1=1$, $u_2=2$, and find the largest term when $\alpha=1-1/N$.}
+
+\begin{marktable}
+\mpart{(i)}
+Suppose $u_{r-1}\ge u_r$ but $u_r<u_{r+1}$. & \mk{M}{1} & Contradiction, or a direct chain.\\
+All terms are positive, so $u_r^2<u_{r-1}u_{r+1}$, contradicting property $L$. Hence $u_{r-1}\ge u_r\Rightarrow
+u_r\ge u_{r+1}$. & \mk{E}{1} & Positivity must be mentioned. AG.\\
+So once a term is at least as large as its successor, the same holds at every later step: the sequence rises and then
+falls, i.e.\ it is unimodal. & \mk{E}{1} & \\
+\mpart{(ii)}
+$u_r-\alpha u_{r-1}=\alpha(u_{r-1}-\alpha u_{r-2})$, so repeatedly $u_r-\alpha u_{r-1}=\alpha^{r-2}(u_2-\alpha u_1)$ &
+\mk{M}{1}\mk{A}{1} & AG.\\
+$u_r^2-u_{r-1}u_{r+1}=u_r^2-u_{r-1}(2\alpha u_r-\alpha^2u_{r-1})=(u_r-\alpha u_{r-1})^2$ & \mk{B}{1} & AG.\\
+If $u_2>\alpha u_1>0$ the first identity gives $u_r>\alpha u_{r-1}$, so (from $u_1>0$) every term is positive. &
+\mk{E}{1} & \\
+The second identity is $\ge0$, so the sequence has property $L$ and by (i) is unimodal. & \mk{E}{1} & \\
+\mpart{$u_1=1$, $u_2=2$}
+The formula gives $(2-1)\alpha^0+0=1$ and $0+2\alpha^0=2$. & \mk{M}{1} & Both starting cases.\\
+Assume it for $r=k-2$ and $k-1$. Then $u_k=2\alpha\bigl[(3-k)\alpha^{k-2}+2(k-2)\alpha^{k-3}\bigr]
+-\alpha^2\bigl[(4-k)\alpha^{k-3}+2(k-3)\alpha^{k-4}\bigr]$ & & \\
+$=(2-k)\alpha^{k-1}+2(k-1)\alpha^{k-2}$ & \mk{M}{1}\mk{A}{1} & Or an induction using $u_r-\alpha u_{r-1}$.\\
+so by induction the formula holds for all $r$. & \mk{E}{1} & Hypothesis and conclusion both stated.\\
+$u_r-u_{r+1}=(2-r)\alpha^{r-1}+2(r-1)\alpha^{r-2}-(1-r)\alpha^r-2r\alpha^{r-1}$ & \mk{M}{1} & Compare successive terms.\\
+$=\alpha^{r-2}\bigl(2(r-1)+(2-3r)\alpha+(r-1)\alpha^2\bigr)$ & \mk{A}{1} & \\
+With $\alpha=\dfrac{N-1}N$: $u_r-u_{r+1}=\dfrac{\alpha^{r-2}}{N^2}\bigl(2N^2(r-1)+(2-3r)N(N-1)+(r-1)(N-1)^2\bigr)$
+$=\dfrac{\alpha^{r-2}}{N^2}\bigl(r-1+rN-N^2\bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+At $r=N$: $u_N-u_{N+1}=\dfrac{\alpha^{N-2}(N-1)}{N^2}>0$ & \mk{M}{1}\mk{A}{1} & \\
+At $r=N-1$: $u_{N-1}-u_N=\dfrac{-2\alpha^{N-3}}{N^2}<0$ & \mk{A}{1} & \\
+Since the sequence is unimodal, $u_r$ is largest when $r=N$. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: $u_{N+1}$ exists only if $N<n$; when $N=n$ the step $u_{N-1}<u_N$ with unimodality is enough.
+\item Examiner's report: (i) was often mistaken for ``the sequence is monotonic''; positivity was often not shown;
+treating $u_r$ as a continuous function of $r$ and differentiating lost all of the last 7 marks.
+\end{examnotes}
+\verified{both identities symbolically; the closed form against the recurrence; the position of the maximum for every
+$N$ up to 60.}
+
+%% =====================================================================
+\question{4}{The triangle inequality}
+\provenance{official}{\MS, Q4. Working written out here; diagram drawn for this project.}
+\qsummary{Explain the three triangle inequalities and, with a diagram, their converse. For triangle sides $a,b,c$ decide
+whether four derived triples always, sometimes or never form a triangle. Show that $\f(a),\f(b),\f(c)$ do when $\f$
+increases but $\f(x)/x$ decreases.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0);
+\draw (A) circle (2.7); \draw (B) circle (2.2);
+\draw[thick] (A)--(B) node[midway,below]{$c$};
+\coordinate (C) at (2.306,1.404);
+\draw[thick,provofficial] (A)--(C) node[midway,above left]{$b$};
+\draw[thick,provofficial] (B)--(C) node[midway,above right]{$a$};
+\fill (A) circle (1.6pt) (B) circle (1.6pt) (C) circle (1.6pt);
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+The straight segment is the shortest path between two points, so each side is shorter than the path along the other
+two. & \mk{E}{1} & Or $c=a\cos B+b\cos A$, or the cosine rule.\\
+\mpart{(ii)}
+Draw a segment of length $c$ and circles of radii $b$ and $a$ centred at its ends. & \mk{B}{1} & Lengths in any order.\\
+Since $c<a+b$, the circles are not separate (the segment is not too long); & \mk{E}{1} & \\
+since $a<b+c$ and $b<a+c$, neither circle lies inside the other, so they meet at a point off the segment, giving the
+triangle. & \mk{E}{1} & \\
+\mpart{(iii)(A)}
+$(a+1)+(b+1)>c+2>c+1$, and similarly for the other two: \textbf{always}. & \mk{M}{1}\mk{A}{1} & A1 needs the cyclic cases to be mentioned.\\
+\mpart{(B)}
+$a=b=c=1$ gives $1,1,1$: a triangle. & \mk{B}{1} & \\
+$a=1$, $b=c=2$ gives $\frac12,1,2$: not a triangle, as $\frac12+1<2$. & \mk{B}{1} & The starting values must form a triangle.\\
+So \textbf{sometimes but not always}. & \mk{E}{1} & \\
+\mpart{(C)}
+If $p\ge q\ge r$ then $|p-q|+|q-r|=(p-q)+(q-r)=p-r=|p-r|$, & \mk{M}{1}\mk{A}{1} & \\
+so the largest of the three equals the sum of the other two: \textbf{never}. & \mk{E}{1} & \\
+\mpart{(D)}
+$(a^2+bc)+(b^2+ca)=(a-b)^2+c(a+b)+2ab$ & \mk{M}{1}\mk{A}{1} & \\
+$>c^2+ab$, since $c(a+b)>c^2$; similarly for the others: \textbf{always}. & \mk{M}{1}\mk{A}{1} & Penalise missing cyclic cases only if not already penalised in (A).\\
+\mpart{(iv)}
+$a+b>a$ and $a+b>b$, so $\dfrac{\f(a)}a>\dfrac{\f(a+b)}{a+b}$ and $\dfrac{\f(b)}b>\dfrac{\f(a+b)}{a+b}$ & \mk{M}{1} & \\
+$c<a+b$, so $\f(c)<\f(a+b)$ & \mk{M}{1} & \\
+$\f(a)+\f(b)>\dfrac{a\f(a+b)}{a+b}+\dfrac{b\f(a+b)}{a+b}=\f(a+b)>\f(c)$, and similarly for the others, so
+$\f(a),\f(b),\f(c)$ are sides of a triangle. & \mk{M}{1}\mk{A}{1} & AG. Penalise not referring to the cyclic cases. (The official line has a slip here: see p.\,1.)\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: in (ii) the check that neither circle contains the other was often missed; in (iii) it was
+common to forget that $a,b,c$ must themselves form a triangle; adding all three inequalities in (D) proves nothing.
+\end{examnotes}
+\verified{(A), (C), (D) and (iv) with several admissible $\f$ on 200\,000 random triangles; both examples in (B).}
+
+%% =====================================================================
+\question{5}{Digit sums}
+\provenance{official}{\MS, Q5. Working written out here.}
+\qsummary{With $\mathrm d(x)$ the digit sum of $x$, prove $x-\mathrm d(x)$ is a non-negative multiple of 9. Solve
+$x=44\,\mathrm d(x)$ and $x=107\,\mathrm d(\mathrm d(x))$, showing each solution is the only one.}
+
+\begin{marktable}
+\mpart{(i)}
+$x-\mathrm d(x)=\displaystyle\sum_{r=0}^{n-1}a_r\bigl(10^r-1\bigr)$ & \mk{M}{1} & \\
+Each $10^r-1\ge0$, so $x-\mathrm d(x)\ge0$, & \mk{A}{1} & AG.\\
+and $9\mid 10^r-1$, so $9\mid x-\mathrm d(x)$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$x-44\,\mathrm d(x)=44\bigl(x-\mathrm d(x)\bigr)-43x$ & \mk{M}{1} & \\
+so it is a multiple of 9 iff $43x$ is, & \mk{A}{1} & \\
+and $\gcd(43,9)=1$, so iff $x$ is. & \mk{A}{1} & AG; both directions.\\
+If $x$ has $n$ digits then $\mathrm d(x)\le9n$, & \mk{E}{1} & \\
+so $x=44\,\mathrm d(x)\le396n$; and $x\ge10^{n-1}$. & \mk{E}{1} & AG.\\
+For $n\ge5$, $10^{n-1}>396n$ ($396\times5=1980<10^4$), so $n\le4$. & \mk{E}{1} & AG.\\
+$x-44\,\mathrm d(x)=0$ is a multiple of 9, so $9\mid x$; & \mk{M}{1} & \\
+also $44\mid x$ and $\gcd(44,9)=1$, so $396\mid x$. & \mk{A}{1} & \\
+$x=396k$ with $396k\le396\times4$, so $k\le4$. & \mk{M}{1} & \\
+Of $396, 792, 1188, 1584$ (each with digit sum 18) only $\boldsymbol{x=792}$ works. & \mk{A}{1} & Must be clear that there are no other solutions.\\
+\mpart{(iii)}
+$0=x-107\,\mathrm d(\mathrm d(x))=107\bigl(x-\mathrm d(x)\bigr)+107\bigl(\mathrm d(x)-\mathrm d(\mathrm d(x))\bigr)-106x$
+& \mk{M}{1}\mk{A}{1} & \\
+Both brackets are multiples of 9 by (i), so $9\mid106x$ and hence $9\mid x$. & \mk{A}{1} & Full justification needed.\\
+Also $107\mid x$, so $x=963k$. & \mk{M}{1} & \\
+$\mathrm d(\mathrm d(x))\le \mathrm d(x)\le9n$, so $10^{n-1}\le x\le963n$, giving $n\le4$ & \mk{M}{1} & Establishing $n\le4$.\\
+and so $963k\le3852$, $k\le4$. & \mk{A}{1} & Linking to $k$.\\
+Checking $963, 1926, 2889, 3852$, only $\boldsymbol{x=963}$ works. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: (i) often omitted ``non-negative''; in (ii) some proved only one direction, and 792 was often
+found without showing it is unique; (iii) usually had no proper proof that $9\mid x$.
+\end{examnotes}
+\verified{exhaustive search over all $x<10^6$ for both equations (only 792 and 963).}
+
+%% =====================================================================
+\question{6}{$2\times2$ matrices with a power equal to $\pm\I$}
+\provenance{official}{\MS, Q6. Working written out here.}
+\qsummary{For a real $2\times2$ matrix prove $\tr(\M^2)=\tr(\M)^2-2\det\M$; characterise $\M^2=\I$ (with $\M\ne\pm\I$) and
+$\M^2=-\I$ by trace and determinant; show $\M^4=\I\iff\M^2=\pm\I$; find the condition for $\M^4=-\I$; give $\M$ with
+$\M^8=\I$ that is not a rotation or reflection.}
+
+Write $\M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $\tau=\tr\M$, $\delta=\det\M$.
+\begin{marktable}
+\mpart{(i)}
+$\M^2=\begin{pmatrix}a^2+bc&b(a+d)\\c(a+d)&d^2+bc\end{pmatrix}$ & \mk{M}{1}\mk{A}{1} & \\
+$\tr(\M^2)=a^2+d^2+2bc=(a+d)^2-2(ad-bc)$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\M^2=\begin{pmatrix}a\tau-\delta&b\tau\\c\tau&d\tau-\delta\end{pmatrix}$, so $\M^2=\pm\I$ & & Cayley--Hamilton.\\
+$\iff$ ($\tau=0$ and $\delta=\mp1$) or ($b=c=0$ and $a^2=d^2=\pm1$) & \mk{M}{1}\mk{A}{1}\mk{A}{1} & Cases $\tau=0$ and $\tau\ne0$; do not divide by $\tau$ unchecked.\\
+$b=c=0$ with $a=d=\pm1$ gives $\M=\pm\I$. & \mk{E}{1} & \\
+$b=c=0$ with $a=-d=\pm1$ gives $\tau=0$, $\delta=-1$. & \mk{E}{1} & \\
+Hence $\M^2=\I$ with $\M\ne\pm\I\iff\tau=0,\ \delta=-1$. & \mk{E}{1} & AG.\\
+For real entries $a^2=d^2=-1$ is impossible, so $\M^2=-\I\iff\tau=0,\ \delta=1$. & \mk{E}{1} & AG.\\
+\mpart{(iii)}
+If $\M^4=\I$ but $\M^2\ne\pm\I$, (ii) applied to $\M^2$ gives $\det(\M^2)=-1$. & \mk{E}{1} & \\
+But $\det(\M^2)=\delta^2\ge0$, so this is impossible. & \mk{E}{1} & \\
+Conversely $\M^2=\pm\I\Rightarrow\M^4=\I$. & \mk{E}{1} & \\
+By (ii), $\M^4=-\I\iff\tr(\M^2)=0$ and $\det(\M^2)=1$ & \mk{E}{1} & \\
+$\iff\tau^2=2\delta$ (by (i)) and $\delta=\pm1$ & \mk{M}{1}\mk{A}{1} & \\
+$\iff\delta=1$ and $\tau=\pm\sqrt2$. & \mk{A}{1}\mk{A}{1} & One each.\\
+\mpart{(iv)}
+Any matrix with $\M^2=\pm\I$ or $\M^4=-\I$ that is neither a rotation nor a reflection, e.g.\
+$\M=\begin{pmatrix}1&1\\0&-1\end{pmatrix}$ ($\M^2=\I$). & \mk{M}{1}\mk{A}{1} & Some justification that it is not orthogonal is good practice.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the example has a column of length $\sqrt2$, so it does not preserve lengths.
+\item Examiner's report: common errors were dividing by a quantity that might be zero, missing $a=-d=\pm1$, and
+expanding $\M^4$ entry by entry instead of using (ii).
+\end{examnotes}
+\verified{(i) and the form of $\M^2$ symbolically; both equivalences on every integer matrix with entries in $[-3,3]$;
+$\M^4=-\I$ for rotation and sheared examples; the example in (iv).}
+
+%% =====================================================================
+\question{7}{The map $w=2/(z-2)$}
+\provenance{official}{\MS, Q7. Working written out here.}
+\qsummary{For $w=2/(z-2)$, find the images of the lines $\mathrm{Re}\,z=p$ and $\mathrm{Im}\,z=q$ as circles, and the parts
+of each line on which $\mathrm{Im}\,w>0$ and $\mathrm{Re}\,w>0$ respectively.}
+
+\begin{marktable}
+\mpart{(i)}
+$z=3+t\ii$: $w-1=\dfrac{1-t\ii}{1+t\ii}$, so $|w-1|^2=\dfrac{(1-t\ii)(1+t\ii)}{(1+t\ii)(1-t\ii)}=1$, independent of $t$. &
+\mk{M}{1}\mk{A}{1} & \\
+Every point of $\mathrm{Re}\,z=3$ has this form, so $w$ lies on the circle $|w-1|=1$, centre 1. & \mk{E}{1} & AG.\\
+$z=p+t\ii$ and a centre $c$ on the real axis: & \mk{M}{1}\mk{M}{1} & Choice of form of $z$; form of the centre.\\
+$|w-c|^2=\Bigl|\dfrac{2-(p-2)c-ct\ii}{(p-2)+t\ii}\Bigr|^2=\dfrac{(2-(p-2)c)^2+c^2t^2}{(p-2)^2+t^2}$ & \mk{A}{1} & \\
+This is independent of $t$ when $(2-(p-2)c)^2=c^2(p-2)^2$, & \mk{M}{1} & \\
+i.e.\ $c=\dfrac1{p-2}$: centre $\dfrac1{p-2}$, & \mk{A}{1} & \\
+radius $\dfrac1{|p-2|}$. & \mk{A}{1} & Modulus signs needed.\\
+$w=\dfrac{2(p-2)-2t\ii}{(p-2)^2+t^2}$ & \mk{M}{1} & \\
+So $\mathrm{Im}\,w>0\iff t<0$: the points of $V$ with negative imaginary part. & \mk{A}{1} & \\
+\mpart{(ii)}
+$z=t+q\ii$ and a centre $c\ii$ on the imaginary axis: & \mk{M}{1}\mk{M}{1} & Choice of form; recognising where the centre is.\\
+$|w-c\ii|^2=\Bigl|\dfrac{2+cq-(t-2)c\ii}{(t-2)+q\ii}\Bigr|^2=\dfrac{c^2(t-2)^2+(cq+2)^2}{(t-2)^2+q^2}$ &
+\mk{M}{1}\mk{A}{1} & \\
+independent of $t$ when $(cq+2)^2=c^2q^2$, & \mk{M}{1} & \\
+i.e.\ $c=-\dfrac1q$: centre $-\dfrac{\ii}{q}$, radius $\dfrac1{|q|}$. & \mk{A}{1}\mk{A}{1} & Centre; radius.\\
+$w=\dfrac{2(t-2)-2q\ii}{(t-2)^2+q^2}$ & \mk{M}{1} & \\
+So $\mathrm{Re}\,w>0\iff t>2$: the points of $H$ with real part greater than 2. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: $w$ never equals 0, so the image is each circle with the origin removed. Alternative: from
+$z=2+2/w$, the condition $\mathrm{Re}\,z=p$ becomes $2\,\mathrm{Re}(w)/|w|^2=p-2$, which is the same circle.
+\item Examiner's report: the lowest-scoring pure question; guessed centres and missing modulus signs on radii were
+common.
+\end{examnotes}
+\verified{both circles at many random points of the lines, and the sign conditions.}
+
+%% =====================================================================
+\question{8}{A quartic with balanced areas}
+\provenance{official}{\MS, Q8. Working written out here; sketch drawn for this project.}
+\qsummary{A monic quartic $\f$ has roots $0<a<b<c$; the areas between it and the axis on $[0,a]$ and $[b,c]$ are equal and
+half that on $[a,b]$. With $\F=\int_0^x\f$, sketch $\F$, show $\F=\frac15x^2(x-c)^2(x-h)$, deduce $c=a+b=2h$, find $\f$
+and show that its points of inflection are on the $x$-axis.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.6\linewidth,height=5.6cm,axis lines=middle,xmin=-0.12,xmax=1.22,ymin=-0.0055,ymax=0.0055,
+  xtick={0.2764,0.7236,1},xticklabels={$a$,$b$,$c$},ytick=\empty,xlabel={$x$},ylabel={$\F(x)$}]
+\addplot[thick,domain=-0.08:1.09,samples=120] {0.1*x^2*(x-1)^2*(2*x-1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+Sketch of $y=\F(x)$: zeros at $0$, $c$ and one point of $(a,b)$, & \mk{B}{1} & Official G1.\\
+turning points at $x=0,a,b,c$, & \mk{B}{1} & Official G1.\\
+quintic shape, below the axis on $(0,h)$ and above it on $(h,c)$. & \mk{B}{1} & Official G1.\\
+$\f<0$ on $(0,a)$ and $(b,c)$, $\f>0$ on $(a,b)$, so the areas give $\F(c)=-A+2A-A=0=\F(0)$; also
+$\F'=\f$ vanishes at $0,a,b,c$. & \mk{E}{1} & \\
+$\F$ is a quintic with leading coefficient $\frac15$, and $\F=\F'=0$ at $0$ and $c$, so both are double roots:
+$\F=\frac15x^2(x-c)^2(x-h)$. & \mk{E}{1} & The double roots must be deduced from $\F=\F'=0$.\\
+$\F(x)+\F(c-x)=\frac15x^2(x-c)^2\bigl[(x-h)+(c-x-h)\bigr]$ & \mk{M}{1} & \\
+$=\frac15x^2(c-x)^2(c-2h)$ & \mk{A}{1} & \\
+\mpart{(ii)}
+Let $A>0$ be the area on $[0,a]$: the minimum of $\F$ is $\F(a)=-A$ and the maximum is $\F(b)=A$. & \mk{E}{1} & \\
+So $\F(x)\ge-A=-\F(b)$ on $[0,c]$, with equality iff $x=a$. & \mk{E}{1} & AG.\\
+Similarly $\F(a)+\F(x)\le0$, with equality iff $x=b$. & \mk{B}{1} & \\
+Put $x=c-b$: $\F(b)+\F(c-b)=\frac15b^2(c-b)^2(c-2h)\ge0$, so $c>2h$, or $c=2h$ and $c-b=a$. & \mk{M}{1}\mk{A}{1} & AG.\\
+Put $x=c-a$: $\F(a)+\F(c-a)=\frac15a^2(c-a)^2(c-2h)\le0$, so $c<2h$, or $c=2h$ and $c-a=b$. & \mk{M}{1}\mk{A}{1} & \\
+Both can hold only if $c=2h$ and $c=a+b$. & \mk{E}{1} & AG.\\
+\mpart{(iii)}
+$\F(x)=\frac1{10}x^2(x-c)^2(2x-c)$, & \mk{M}{1} & \\
+so $\f(x)=\frac15x(x-c)(5x^2-5cx+c^2)$. & \mk{A}{1} & \\
+$\f(x)=\frac15(5x^4-10cx^3+6c^2x^2-c^3x)$, so $\f''(x)=\frac{12}5(5x^2-5cx+c^2)$. & \mk{M}{1}\mk{A}{1} & \\
+The quadratic factor has roots $a$ and $b$, so $\f''=0$ (changing sign) exactly where $\f=0$: the points of
+inflection are $(a,0)$ and $(b,0)$. & \mk{E}{1} & No need to solve the quadratic.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: some sketched $\f$ instead of $\F$; the double roots were often not justified; in (ii) the
+maximum at $b$ was often used where the minimum at $a$ is needed.
+\end{examnotes}
+\verified{$\F(x)+\F(c-x)$, $\f$ and $\f''$ symbolically; for $c=1$ the roots, the three areas in ratio $1:2:1$ and
+$a+b=c$.}
+
+%% =====================================================================
+\question{9}{Two particles that collide}
+\provenance{official}{\MS, Q9. Working written out here; diagram drawn for this project.}
+\qsummary{A particle is projected horizontally from height $h$ and another, at angle $\theta$, from a ground point distance
+$d$ away, towards it; they collide. Prove a relation between $d,h,\theta$, three inequalities, and that the collision is
+above $h/2$ iff the second particle is still rising.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (-0.5,0)--(7,0);
+\draw[dashed] (0,0)--(0,3) node[midway,left]{$h$};
+\draw[dashed] (6,0)--(0,3);
+\fill (0,3) circle (2pt) node[above left]{$A$}; \fill (0,0) circle (1pt) node[below]{$N$};
+\fill (6,0) circle (2pt) node[below right]{$B$};
+\draw[->,thick] (0,3)--(1.5,3) node[above]{$V$};
+\draw[->,thick] (6,0)--(4.9,1.2) node[above]{$U$};
+\node at (5.2,0.17) {\footnotesize$\beta$}; \node at (5.55,0.6) {\footnotesize$\theta$};
+\node[below] at (3,0) {$d$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Opening}
+Horizontally, at time $t$ of collision: $Vt+Ut\cos\theta=d$ & \mk{M}{1} & \\
+Vertically: $h-\tfrac12gt^2=Ut\sin\theta-\tfrac12gt^2$, so $h=Ut\sin\theta$ & \mk{M}{1} & \\
+$d\sin\theta-h\cos\theta=(V+U\cos\theta)t\sin\theta-Ut\sin\theta\cos\theta=Vt\sin\theta=\dfrac{Vh}{U}$ &
+\mk{M}{1}\mk{A}{1} & AG.\\
+\mpart{(i)}
+Divide by $d\cos\theta$: $\tan\theta-\dfrac hd=\dfrac{Vh}{Ud\cos\theta}>0$ & \mk{M}{1} & \\
+$\tan\beta=h/d$, so $\tan\theta>\tan\beta$ and $\theta>\beta$. & \mk{A}{1} & AG. Both angles acute.\\
+\mpart{(ii)}
+The collision is at a height $\ge0$: $Ut\sin\theta-\tfrac12gt^2\ge0$ & \mk{M}{1} & \\
+so $U\sin\theta\ge\tfrac12gt=\dfrac{gh}{2U\sin\theta}$ & \mk{M}{1} & \\
+and $U\sin\theta\ge\sqrt{gh/2}$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$d\sin\theta-h\cos\theta=\sqrt{d^2+h^2}\,\sin(\theta-\beta)$ & \mk{M}{1}\mk{A}{1}\mk{A}{1} & Method; amplitude; phase angle.\\
+$<\sqrt{d^2+h^2}$, since $0<\theta-\beta<\frac\pi2$ & \mk{A}{1} & Bound must be justified.\\
+so $\dfrac{Vh}U<\sqrt{d^2+h^2}$, i.e.\ $\dfrac UV>\dfrac h{\sqrt{d^2+h^2}}=\sin\beta$. & \mk{M}{1}\mk{A}{1} & AG.\\
+\mpart{Last part}
+Height of collision $=h-\tfrac12gt^2=h-\dfrac{gh^2}{2U^2\sin^2\theta}$, which exceeds $\tfrac12h$ iff
+$U^2\sin^2\theta>gh$. & \mk{M}{1}\mk{A}{1} & \\
+Vertical velocity of the particle from $B$: $U\sin\theta-gt=U\sin\theta-\dfrac{gh}{U\sin\theta}>0$ iff
+$U^2\sin^2\theta>gh$. & \mk{M}{1}\mk{A}{1} & \\
+The two conditions are identical, giving the ``if and only if''. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: arguments in words for (i) almost always failed; (ii) follows only from the height being
+non-negative, and energy or $v^2=u^2+2as$ arguments did not help.
+\end{examnotes}
+\verified{the opening identity symbolically; all four results on many random collision configurations.}
+
+%% =====================================================================
+\question{10}{A bead on a vertical circle joined to the top by a spring}
+\provenance{official}{\MS, Q10. Working written out here; diagram drawn for this project.}
+\qsummary{A particle on a smooth vertical circular wire is joined to the highest point $H$ by a light spring. With
+$\theta$ the angle between $HP$ and the downward vertical, find the non-trivial equilibrium and when it exists; then,
+starting from the bottom with speed $u$, find where the particle first comes to rest and when it does.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw (0,0) circle (2);
+\coordinate (H) at (0,2); \coordinate (L) at (0,-2); \coordinate (P) at (1.532,-1.286);
+\draw[dashed] (H)--(L); \draw[dashed] (0,0)--(P); \draw[thick] (H)--(P);
+\fill (P) circle (2.5pt) node[right=3pt]{$P$}; \node[above] at (H) {$H$}; \node[below] at (L) {$L$}; \node[left] at (0,0){$O$};
+\node at (0.17,1.15) {\footnotesize$\theta$}; \node at (0.2,-0.42) {\footnotesize$2\theta$};
+\draw[->,thick,provofficial] (P)--++(-0.45,0.96) node[pos=0.7,right]{$T$};
+\draw[->,thick,provself] (P)--++(-0.77,0.64) node[left]{$R$};
+\draw[->,thick] (P)--++(0,-1.1) node[right]{$mg$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+Diagram with all the forces, & \mk{B}{1} & Official G2: one for the forces,\\
+and the angles used ($\angle HOP=\pi-2\theta$, so $\angle LOP=2\theta$). & \mk{B}{1} & one for the angles, if not explained in the working.\\
+$HP=2a\cos\theta$, so $T=\dfrac{\lambda(2a\cos\alpha-l)}{l}$ & \mk{B}{1} & \\
+Tangentially: $T\sin\alpha-mg\sin2\alpha=0$ & \mk{M}{1} & \\
+$\sin\alpha\Bigl(\dfrac\lambda l(2a\cos\alpha-l)-2mg\cos\alpha\Bigr)=0$ & \mk{A}{1} & \\
+$\sin\alpha>0$, so $2a\lambda\cos\alpha-\lambda l-2mgl\cos\alpha=0$ and
+$\cos\alpha=\dfrac{\lambda l}{2(a\lambda-mgl)}$ & \mk{E}{1} & AG.\\
+$0<\cos\alpha<1$ requires $\lambda l<2(a\lambda-mgl)$, i.e.\ $\lambda(2a-l)>2mgl$ & \mk{M}{1} & \\
+and $2a-l>0$, so $\lambda>\dfrac{2mgl}{2a-l}$. & \mk{A}{1}\mk{E}{1} & AG; E1 for explaining why $2a-l>0$.\\
+\mpart{(ii)}
+Energy: $\tfrac12mv^2-mga\cos2\theta+\dfrac\lambda{2l}(2a\cos\theta-l)^2=\tfrac12mu^2-mga+\dfrac\lambda{2l}(2a-l)^2$ &
+\mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 equation; A1 potential energy; A1 elastic energy.\\
+At rest $\theta=\beta$, $v=0$: $-mga(2\cos^2\beta-1)+\dfrac\lambda{2l}(2a\cos\beta-l)^2
+=\tfrac12mu^2-mga+\dfrac\lambda{2l}(2a-l)^2$ & \mk{M}{1} & \\
+$a\lambda\cos^2\beta\Bigl(\dfrac{2(a\lambda-mgl)}{\lambda l}\Bigr)-2a\lambda\cos\beta
+=\tfrac12mu^2-2mga+\dfrac{2\lambda a^2}{l}-2a\lambda$ & \mk{A}{1} & \\
+$\cos^2\beta-2\cos\alpha\cos\beta=\dfrac{mu^2}{2a\lambda}\cos\alpha+1-2\cos\alpha$ & \mk{M}{1}\mk{A}{1} & Introducing $\alpha$.\\
+Adding $\cos^2\alpha$: $(\cos\alpha-\cos\beta)^2=(1-\cos\alpha)^2+\dfrac{mu^2}{2a\lambda}\cos\alpha$ & \mk{A}{1} & AG.\\
+Coming to rest before $H$ ($\beta<\frac\pi2$) needs $\cos\beta>0$, & \mk{M}{1} & \\
+i.e.\ $\cos^2\alpha>(1-\cos\alpha)^2+\dfrac{mu^2}{2a\lambda}\cos\alpha$ & \mk{A}{1} & \\
+so $u^2<\dfrac{2a\lambda}{m}(2-\sec\alpha)$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the first rest is beyond $\alpha$, so $\cos\beta=\cos\alpha-\sqrt{\text{RHS}}$; $\cos\beta>0$ is then
+exactly $\cos\alpha>\sqrt{\text{RHS}}$.
+\item Examiner's report: the least popular question; a good diagram and resolving along the tangent (not horizontally and
+vertically) made it much easier.
+\end{examnotes}
+\verified{the equilibrium from the potential energy; the rest equation symbolically against energy conservation; the bound
+on $u^2$ on random parameters.}
+
+%% =====================================================================
+\question{11}{Waiting for runs of heads or tails}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{A coin with $\Prob(H)=p$ is tossed until a run of heads (A wins) or of tails (B wins). Treat runs of length 2,
+then 3, then $a$ and $b$, finding the probability that A wins, and check the general result against the first.}
+
+\begin{marktable}
+\mpart{(i)}
+After $2n$ tosses the game is unfinished only if they alternate: probability $2(pq)^n\to0$, so the probability that the
+game never ends is 0. & \mk{E}{1} & Both starting letters. AG.\\
+After a first H, A wins by $(\mathrm{TH})^k$ then H, $k\ge0$: & \mk{M}{1} & \\
+$\Prob(A\mid H)=\displaystyle\sum_{k=0}^\infty(pq)^kp=\dfrac{p}{1-pq}$ & \mk{A}{1} & AG.\\
+$\Prob(A\text{ wins and first is H})=p\cdot\dfrac p{1-pq}$; after a first T, A wins by $(\mathrm{HT})^k$ then HH, so
+$\Prob(A\mid T)=\dfrac{p^2}{1-pq}$ & \mk{M}{1} & Conditional probability.\\
+$\Prob(A)=p\,\Prob(A\mid H)+q\,\Prob(A\mid T)=\dfrac{p^2(1+q)}{1-pq}$ & \mk{A}{1} & \\
+\mpart{(ii)}
+After a first H, A wins by: HH next; or H then T, then A wins from a first T; or T, then A wins from a first T. &
+\mk{E}{1} & \\
+These have probabilities $p^2$, $pq\,\Prob(A\mid T)$ and $q\,\Prob(A\mid T)$, & \mk{E}{1} & \\
+so $\Prob(A\mid H)=p^2+(q+pq)\Prob(A\mid T)$. & \mk{E}{1} & AG.\\
+Similarly after a first T: H, or TH, then start again from a first H: & \mk{M}{1} & \\
+$\Prob(A\mid T)=(p+pq)\,\Prob(A\mid H)$. & \mk{A}{1} & \\
+Solving: $\Prob(A\mid H)=\dfrac{p^2}{1-(p+pq)(q+pq)}$ & \mk{M}{1} & \\
+and $\Prob(A\mid T)=\dfrac{p^2(p+pq)}{1-(p+pq)(q+pq)}$ & \mk{M}{1} & \\
+$p+pq=1-q^2$ and $q+pq=1-p^2$, so $\Prob(A)=p\,\Prob(A\mid H)+q\,\Prob(A\mid T)=\dfrac{p^2(1-q^3)}{1-(1-p^2)(1-q^2)}$. &
+\mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\Prob(W\mid H)=p^{a-1}+(1+p+\dots+p^{a-2})\,q\,\Prob(W\mid T)$ & \mk{M}{1}\mk{A}{1} & $W$: A wins.\\
+$\Prob(W\mid T)=(1+q+\dots+q^{b-2})\,p\,\Prob(W\mid H)$ & \mk{A}{1} & \\
+$\Prob(W\mid H)=\dfrac{p^{a-1}}{1-(1-p^{a-1})(1-q^{b-1})}$ & \mk{M}{1} & Summing the series and solving.\\
+$\Prob(W\mid T)=\dfrac{p^{a-1}(1-q^{b-1})}{1-(1-p^{a-1})(1-q^{b-1})}$ & \mk{M}{1} & \\
+$\Prob(W)=\dfrac{p^{a-1}(1-q^b)}{1-(1-p^{a-1})(1-q^{b-1})}$ & \mk{A}{1} & \\
+$a=b=2$: $\dfrac{p(1-q^2)}{1-(1-p)(1-q)}=\dfrac{p^2(1+q)}{1-pq}$, as in (i). & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: common errors were adding $\Prob(A\mid H)$ to $\Prob(A\mid T)$ to get $\Prob(A)$, forgetting that
+a game can start with either face, and assuming $p=\frac12$.
+\end{examnotes}
+\verified{all three games by solving the run-length Markov chain exactly, for many rational $p$ and all $2\le a,b\le5$.}
+
+%% =====================================================================
+\question{12}{Repeated scores on a biased die}
+\provenance{official}{\MS, Q12. Working written out here.}
+\qsummary{A die has $\Prob(X=i)=\frac1n+\varepsilon_i$, not all $\varepsilon_i$ zero. Compare with a fair die the chance of
+the same score twice; deduce an inequality for positive numbers; then compare for three rolls.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(R_1=R_2)=\displaystyle\sum_{i=1}^n\Bigl(\frac1n+\varepsilon_i\Bigr)^2$ & \mk{M}{1} & \\
+$=\displaystyle\sum\frac1{n^2}+\frac2n\sum\varepsilon_i+\sum\varepsilon_i^2$ & \mk{M}{1}\mk{A}{1} & \\
+$\sum\varepsilon_i=0$, so $\Prob(R_1=R_2)=\dfrac1n+\displaystyle\sum\varepsilon_i^2$ & \mk{M}{1}\mk{A}{1} & \\
+The fair die gives $\frac1n$ and $\sum\varepsilon_i^2>0$, so the \textbf{biased} die is more likely to repeat. &
+\mk{E}{1} & \\
+\mpart{(ii)}
+By symmetry $\Prob(R_1>R_2)=\tfrac12\bigl(1-\Prob(R_1=R_2)\bigr)$ & \mk{M}{1} & \\
+so for any die it is at most its value for a fair die. & \mk{M}{1} & \\
+Let $T=\sum x_r$ and $p_i=x_i/T$; then $\sum p_i=1$, so there is a die with these probabilities. & \mk{M}{1} & \\
+For it $\Prob(R_1>R_2)=\displaystyle\sum_{i=2}^n\sum_{j=1}^{i-1}p_ip_j$ & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+and for a fair die $\Prob(R_1>R_2)=\dfrac{n-1}{2n}$. & \mk{A}{1} & \\
+Hence $\displaystyle\sum_{i=2}^n\sum_{j=1}^{i-1}\frac{x_ix_j}{T^2}\le\frac{n-1}{2n}$, giving the result. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\Prob(R_1=R_2=R_3)=\displaystyle\sum\Bigl(\frac1n+\varepsilon_i\Bigr)^3$ & \mk{M}{1} & \\
+$=\displaystyle\sum\Bigl(\frac1{n^3}+\frac{3\varepsilon_i}{n^2}+\frac{3\varepsilon_i^2}{n}+\varepsilon_i^3\Bigr)$ &
+\mk{A}{1} & \\
+Biased minus fair $=\displaystyle\sum\frac{3\varepsilon_i^2}n+\sum\varepsilon_i^3$, since $\sum\varepsilon_i=0$ &
+\mk{A}{1} & \\
+$=\displaystyle\sum\varepsilon_i^2\Bigl(\frac3n+\varepsilon_i\Bigr)$, and $\varepsilon_i\ge-\dfrac1n$ since
+probabilities are non-negative, so each factor is positive and the sum is positive. & \mk{M}{1}\mk{A}{1} & \\
+So the \textbf{biased} die is more likely to show the same score three times. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: in (ii) equality holds when all $x_i$ are equal, the case $\varepsilon_i=0$. Cauchy--Schwarz proves
+the inequality too, but the question requires the use of (i).
+\item Examiner's report: some forgot $\sum\varepsilon_i=0$; in (iii) the cubic terms were the difficulty.
+\end{examnotes}
+\verified{both expansions and both comparisons, and the inequality in (ii), on 20\,000 random dice and random positive
+lists.}
+
+\end{document}
