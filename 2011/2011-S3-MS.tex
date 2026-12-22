@@ -1,0 +1,893 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2011}{III}{https://step.maths.org/sites/default/files/stepdbquestions/11/11-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/11/11-S3.tex}
+\newcommand{\SOL}{Cambridge Assessment, \emph{STEP Solutions 2011, Mathematics STEP 9465/9470/9475}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2011}}
+\DeclareMathOperator{\artanh}{artanh}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2011}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provadapted!4,colframe=provadapted!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/11/11-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 2011 Paper III was found: the STEP Support Programme's Drive folder of past schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}) has a 2011 scheme for Paper II only (complete listing
+checked), and a web search found no official one for Paper III. Every question is therefore \textbf{adapted} from Cambridge's official
+worked solutions, \SOL{} (62 pages; Paper III on pp.~56--61), with the comments in the \ER{} (Paper III on pp.~19--21). Both are at
+\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/} (files ``2011 Solutions.pdf'' and ``2011
+Examiners' Report.pdf''). The booklet gives the method and answers, mostly in outline and with no marks; the full working and \emph{all
+mark allocations} are this project's, in the style of the official 2011 Paper II scheme. Every final answer agrees with the booklet
+(Q13(i): one extra condition, see below). Every final answer and key intermediate result was also checked by computer algebra, exact
+arithmetic, simulation or numerical integration (\texttt{2011/verify/verify\_2011\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{91}{65}{52}{30}{14.9&39.7&57.8&85.6}{Source: official \ER, ``Explanation of Results''. Full reference and URL: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and notes on the questions}
+The questions were read from the database's \LaTeX{} source (\texttt{11-S3.tex}), downloaded directly. Paper III has thirteen
+questions (eight pure, three mechanics, two probability and statistics); the six best answers count. The Solutions booklet confirms the
+reading of every question; no transcription slip that matters was found. Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q13(i).} The booklet says the mode is not unique ``only'' when $n$ divides $(k+1)b$. One further condition is needed:
+$0<b<n$. If $b=0$ or $b=n$ the mode is unique ($0$ or $k$), and for $b=n$ the formula $\lfloor(k+1)b/n\rfloor=k+1$ is out of range.
+\item \textbf{Q7(iii).} The booklet writes $A_n=\sqrt{A_n^2}$ without comment; this needs $A_n,B_n,C_n,D_n>0$, which is clear from the
+recurrences.
+\item \textbf{Q4(ii).} The booklet has a misprint: ``With $(x)=x^{p-1}$'' means $\f(x)=x^{p-1}$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where the question
+gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Linear differential equations & $u=k(x+1)\ee^x$; $y=Ax+B\ee^{-x}$; $y=x^2+1+Ax+B\ee^{-x}$.\\
+2 & Rational roots of monic polynomials & $q=1$; $\sqrt[n]2$ irrational; no rational roots of $x^3-x+1$ or $x^n-5x+7$.\\
+3 & Solving a cubic & $a=\frac{-\beta}{\alpha-\beta}$, $b=\frac\alpha{\alpha-\beta}$; $x=\frac{2(2-c)}{1-c}$ with $c^3=2$; repeated case $x=r,r,-2r$.\\
+4 & Young's inequality & equality iff $b=\f(a)$; $ab\le\frac{a^p}p+\frac{b^q}q$; $\arcsin t^{-1}\ge t-\sqrt{t^2-1}$.\\
+5 & Areas traced by a moving rod & $[A]=[P]+\pi a^2-af$, $[B]=[P]+\pi b^2+bf$, $f=\pi(a-b)$; area $\pi ab$.\\
+6 & Four equal integrals & $t=\tanh\frac u2$, integration by parts, $t=\ee^{-2x}$.\\
+7 & Powers of $\sqrt{a+1}+\sqrt a$ & $T_n=\sqrt{N+1}+\sqrt N$ for an integer $N$.\\
+8 & A M\"obius map & circle $u^2+v^2=1$ less $(0,1)$; lower semicircle; negative $v$-axis; $u^2+(v-\frac12)^2=\frac14$ less $(0,1)$.\\
+9 & Two particles on a cylinder & $7a\dot\theta^2+8g\cos\theta+6g\sin\theta=10g$; $15\cos\beta+6\sin\beta=10$; $T=\frac{12}7mg(\sin\theta+\cos\theta)$.\\
+10 & Two particles and an elastic string & speeds $u$ ($Q$), $0$ ($P$); total time $\frac\pi\omega+\frac au$.\\
+11 & A disc on vertical strings & couple $\frac{mga^2\sin\theta}{\sqrt{b^2-4a^2\sin^2\frac\theta2}}$; $\frac{a^2\omega^2}{4g}=b-\sqrt{b^2-4a^2\sin^2\frac\theta2}$.\\
+12 & A random sum & $\mathrm G_Y(t)=\frac{1+t}{3-t}$; $\E Y=\Var Y=1$; $\Prob(0)=\frac13$, $\Prob(r)=4/3^{r+1}$.\\
+13 & Most probable number of black balls & $\lfloor\frac{(k+1)b}n\rfloor$; without replacement $\lfloor\frac{(k+1)(b+1)}{n+2}\rfloor$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Linear differential equations}
+\provenance{adapted}{\SOL, Paper III Q1 (p.~56), and the \ER. Full working and marks written for this project.}
+\qsummary{(i) Solve $u'-\frac{x+2}{x+1}u=0$. (ii) Use $y=z\ee^{-x}$ to reduce $(x+1)y''+xy'-y=0$ to a first order equation for $z'$,
+and show $y=Ax+B\ee^{-x}$. (iii) Solve $(x+1)y''+xy'-y=(x+1)^2$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac1u\dfrac{\dd u}{\dd x}=\dfrac{x+2}{x+1}$
+& \mk{M}{1} & Separating, or an integrating factor. \\
+$=1+\dfrac1{x+1}$,
+& \mk{M}{1} & \\
+so $\ln|u|=x+\ln|x+1|+c$,
+& \mk{A}{1} & \\
+$u=k(x+1)\ee^x$.
+& \mk{A}{1} & $k$ arbitrary (including $0$). \\
+\mpart{(ii)}
+$y'=(z'-z)\ee^{-x}$,
+& \mk{M}{1} & Product rule. \\
+$y''=(z''-2z'+z)\ee^{-x}$.
+& \mk{A}{1} & \\
+Substituting: $\ee^{-x}\bigl[(x+1)(z''-2z'+z)+x(z'-z)-z\bigr]=0$,
+& \mk{M}{1} & \\
+i.e.\ $(x+1)z''-(x+2)z'=0$, a first order equation for $z'$.
+& \mk{A}{1} & \\
+This is (i) with $u=z'$: $z'=k(x+1)\ee^x$.
+& \mk{M}{1} & \\
+$z=k\!\displaystyle\int(x+1)\ee^x\,\dd x=kx\ee^x+c$.
+& \mk{M}{1}\mk{A}{1} & By parts or by inspection. \\
+So $y=z\ee^{-x}=kx+c\,\ee^{-x}$, i.e.\ $y=Ax+B\ee^{-x}$.
+& \mk{A}{1} & AG. \\
+\mpart{(iii)}
+The same substitution gives $\ee^{-x}\bigl[(x+1)z''-(x+2)z'\bigr]=(x+1)^2$,
+& \mk{M}{1} & \\
+so $z''-\dfrac{x+2}{x+1}z'=(x+1)\ee^x$.
+& \mk{A}{1} & \\
+Integrating factor $\dfrac{\ee^{-x}}{x+1}$:
+& \mk{M}{1} & From (i). \\
+$\dfrac\dd{\dd x}\Bigl(\dfrac{z'\ee^{-x}}{x+1}\Bigr)=1$,
+& \mk{M}{1} & \\
+so $z'=(x+c)(x+1)\ee^x$.
+& \mk{A}{1} & \\
+Integrate by parts: $z=\bigl(x^2+(c-1)x+1\bigr)\ee^x+d$.
+& \mk{M}{1} & \\
+$y=x^2+1+Ax+B\ee^{-x}$.
+& \mk{A}{1}\mk{A}{1} & A1 particular integral, A1 complete general solution. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (iii) (booklet): the complementary function is given by (ii); try $y=Cx^2+D$, which gives $C=1$, $D=1$. Award
+M1 A1 for the choice with reason, M1 M1 A1 M1 for substitution and solving, A1 A1 for the answer.
+\item A trial $y=Cx^2+Ex+D$ is also fine: the $x$ term is part of the complementary function.
+\item The report: the most popular and best answered question. Common faults: algebra slips, not showing clearly that (ii) gives a first
+order equation, and leaving (i) as $\ln u=\dots$.
+\end{examnotes}
+\verified{each general solution substituted back into its equation symbolically.}
+
+%% =====================================================================
+\question{2}{Rational roots of monic polynomials}
+\provenance{adapted}{\SOL, Paper III Q2 (pp.~56--57), and the \ER. Full working and marks written for this project.}
+\qsummary{$\f(x)=x^n+a_{n-1}x^{n-1}+\dots+a_0$ has integer coefficients, $a_0\ne0$, and a rational root $p/q$ in lowest terms. Using
+$q^{n-1}\f(p/q)$, find $q$. Deduce: (i) $\sqrt[n]2$ is irrational; (ii) $x^3-x+1=0$ and (iii) $x^n-5x+7=0$ have no rational roots.}
+
+\begin{marktable}
+\mpart{The stem}
+$q^{n-1}\f(p/q)=0$ reads
+& \mk{M}{1} & \\
+$\dfrac{p^n}q+a_{n-1}p^{n-1}+a_{n-2}p^{n-2}q+\dots+a_0q^{n-1}=0$.
+& \mk{A}{1} & \\
+Every term after the first is an integer, so $p^n/q$ is an integer.
+& \mk{E}{1} & \\
+$p$ and $q$ have no common factor greater than 1 (so neither do $p^n$ and $q$), hence $q=1$.
+& \mk{A}{1} & \\
+So the rational root $p/q=p$ is an integer.
+& \mk{E}{1} & AG. \\
+\mpart{(i)}
+Take $\f(x)=x^n-2$; $\sqrt[n]2$ is its positive root.
+& \mk{M}{1} & \\
+$\f(1)=-1<0$ and $\f(2)=2^n-2>0$,
+& \mk{M}{1} & \\
+so the positive root lies strictly between 1 and 2.
+& \mk{A}{1} & \\
+It is not an integer, so by the stem it is irrational.
+& \mk{E}{1} & \\
+\mpart{(ii)}
+Any rational root is an integer $x$ with $x(x^2-1)=-1$,
+& \mk{M}{1} & \\
+so $x$ divides $1$: $x=\pm1$.
+& \mk{A}{1} & \\
+$\f(1)=1$ and $\f(-1)=1$, neither zero,
+& \mk{A}{1} & \\
+so there is no rational root.
+& \mk{E}{1} & Booklet: the only real root lies in $(-2,-1)$. \\
+\mpart{(iii)}
+By the stem a rational root is an integer $x$. Consider parity.
+& \mk{M}{1} & \\
+If $x$ is even, $x^n$ and $5x$ are even,
+& \mk{M}{1} & \\
+so $x^n-5x+7$ is odd.
+& \mk{A}{1} & \\
+If $x$ is odd, $x^n$ and $5x$ are both odd,
+& \mk{M}{1} & \\
+so $x^n-5x$ is even and $x^n-5x+7$ is odd.
+& \mk{A}{1} & \\
+An odd number is never $0$,
+& \mk{E}{1} & \\
+so there are no integer, hence no rational, roots, for every $n\ge2$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (iii): an integer root divides $7$; $\f(1)=3$, $\f(-1)=12+(-1)^n$, $\f(7)=7^n-28$, $\f(-7)=(-7)^n+42$, none zero.
+Full marks: M1 (divisors), M1 A1 M1 A1 for the four values with reasons for general $n$, E1 E1 for the conclusion.
+\item Alternative (booklet): locate the real roots by signs and graphs, separately for $n=2$, $n$ even and $n$ odd. Full marks only if
+every case is covered.
+\item (i) may also be done by adapting the proof that $\sqrt2$ is irrational.
+\item The report: scores were polarised; parts (ii) and (iii) often lost marks for missing cases. Using parity was ``particularly slick
+and successful''.
+\end{examnotes}
+\verified{the sign changes; no integer roots of $x^3-x+1$ or of $x^n-5x+7$ for $2\le n\le30$, $|x|\le200$; the parity argument.}
+
+%% =====================================================================
+\question{3}{Solving a cubic as a sum of two cubes}
+\provenance{adapted}{\SOL, Paper III Q3 (p.~57), and the \ER. Full working and marks written for this project.}
+\qsummary{Show that if $q^2\ne4p^3$ then $x^3-3px+q$ ($p,q\ne0$) is $a(x-\alpha)^3+b(x-\beta)^3$ with $\alpha,\beta$ the roots of
+$pt^2-qt+p^2=0$; find $a,b$. Hence solve $x^3-24x+48=0$, and solve the case $p=r^2$, $q=2r^3$.}
+
+\begin{marktable}
+\mpart{The representation}
+The discriminant of $pt^2-qt+p^2$ is $q^2-4p^3\ne0$, so $\alpha\ne\beta$.
+& \mk{B}{1} & \\
+Comparing coefficients of $a(x-\alpha)^3+b(x-\beta)^3$: \ $a+b=1$, \ $\alpha a+\beta b=0$,
+& \mk{M}{1} & \\
+$3\alpha^2a+3\beta^2b=-3p$, \ $\alpha^3a+\beta^3b=-q$.
+& \mk{A}{1} & All four. \\
+From the first two,
+& \mk{M}{1} & \\
+$a=\dfrac{-\beta}{\alpha-\beta}$, \ $b=\dfrac{\alpha}{\alpha-\beta}$.
+& \mk{A}{1} & \\
+Then $\alpha^2a+\beta^2b=\dfrac{\alpha\beta(\beta-\alpha)}{\alpha-\beta}=-\alpha\beta$,
+& \mk{M}{1} & Checking the other two. \\
+and $\alpha^3a+\beta^3b=-\alpha\beta(\alpha+\beta)$.
+& \mk{A}{1} & \\
+From the quadratic $\alpha\beta=p$ and $\alpha+\beta=q/p$, so these equal $-p$ and $-q$: all four equations hold.
+& \mk{E}{1} & \\
+\mpart{$x^3-24x+48=0$}
+$p=8$, $q=48$, and $q^2-4p^3=256\ne0$.
+& \mk{B}{1} & \\
+$8t^2-48t+64=0$, i.e.\ $t^2-6t+8=0$:
+& \mk{M}{1} & \\
+$\alpha=2$, $\beta=4$,
+& \mk{A}{1} & Either order. \\
+$a=2$, $b=-1$.
+& \mk{A}{1} & \\
+So $2(x-2)^3=(x-4)^3$,
+& \mk{M}{1} & \\
+$\Bigl(\dfrac{x-4}{x-2}\Bigr)^3=2$.
+& \mk{A}{1} & \\
+With $c=2^{1/3}$: $x-4=c(x-2)$ gives $x=\dfrac{2(2-2^{1/3})}{1-2^{1/3}}$.
+& \mk{A}{1} & AG. \\
+The other cube roots are $\omega c$ and $\omega^2c$:
+& \mk{M}{1} & \\
+$x=\dfrac{2(2-\omega2^{1/3})}{1-\omega2^{1/3}}$, \ $\dfrac{2(2-\omega^22^{1/3})}{1-\omega^22^{1/3}}$.
+& \mk{A}{1} & Both. \\
+The three values of $\frac{x-4}{x-2}$ differ, so these are three distinct roots: all of them.
+& \mk{E}{1} & \\
+\mpart{$p=r^2$, $q=2r^3$}
+Now $q^2=4p^3$, so the method does not apply. Factorise: $x^3-3r^2x+2r^3=(x-r)^2(x+2r)$,
+& \mk{M}{1} & \\
+so $x=r$ (twice) or $-2r$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The other roots are \emph{not} $\omega x_1$ and $\omega^2x_1$: a common error (report).
+\item The report: the second most popular question; the condition $q^2\ne4p^3$ was often ignored, including in the last part.
+\end{examnotes}
+\verified{the identity symbolically for general $\alpha,\beta$; the three roots substituted to 30 digits; the factorisation.}
+
+%% =====================================================================
+\question{4}{Young's inequality}
+\provenance{adapted}{\SOL, Paper III Q4 (pp.~57--58), and the \ER. Full working and marks written for this project.}
+\qsummary{For increasing $\f$ with $\f(0)=0$ and $a,b\ge0$: $ab\le\int_0^a\f+\int_0^b\f^{-1}$. (i) Explain with a graph and state when
+equality holds. (ii) Deduce $ab\le a^p/p+b^q/q$ and check equality. (iii) Show $ab\le b\arcsin b+\sqrt{1-b^2}-\cos a$ and deduce
+$\arcsin(t^{-1})\ge t-\sqrt{t^2-1}$ for $t\ge1$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!18] (0,0) -- plot[domain=0:2] (\x,{0.45*\x*\x+0.3*\x}) -- (2,0) -- cycle;
+\fill[orange!30] (0,0) -- plot[domain=0:1.571] (\x,{0.45*\x*\x+0.3*\x}) -- (0,1.582) -- cycle;
+\draw[->] (0,0)--(2.9,0) node[right]{$x$}; \draw[->] (0,0)--(0,3) node[above]{$y$};
+\draw[thick,domain=0:2.25] plot (\x,{0.45*\x*\x+0.3*\x}) node[right]{$y=\f(x)$};
+\draw[dashed] (0,1.582) node[left]{$b$} -- (2,1.582) -- (2,0) node[below]{$a$};
+\node at (1.2,-0.8) {$b<\f(a)$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!18] (0,0) -- plot[domain=0:1.4] (\x,{0.45*\x*\x+0.3*\x}) -- (1.4,0) -- cycle;
+\fill[orange!30] (0,0) -- plot[domain=0:2.05] (\x,{0.45*\x*\x+0.3*\x}) -- (0,2.506) -- cycle;
+\draw[->] (0,0)--(2.9,0) node[right]{$x$}; \draw[->] (0,0)--(0,3) node[above]{$y$};
+\draw[thick,domain=0:2.25] plot (\x,{0.45*\x*\x+0.3*\x}) node[right]{$y=\f(x)$};
+\draw[dashed] (0,2.506) node[left]{$b$} -- (1.4,2.506) -- (1.4,0) node[below]{$a$};
+\node at (1.2,-0.8) {$b>\f(a)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+$\int_0^a\f$ is the area between the curve, the $x$-axis and $x=a$.
+& \mk{B}{1} & \\
+$\int_0^b\f^{-1}(y)\,\dd y$ is the area between the curve, the $y$-axis and $y=b$.
+& \mk{B}{1} & \\
+A sketch showing the two areas and the rectangle of sides $a$, $b$.
+& \mk{B}{1} & \\
+The two regions do not overlap and together cover the rectangle, so their total area is at least $ab$.
+& \mk{E}{1} & \\
+Equality when $b=\f(a)$.
+& \mk{B}{1} & Not ``$a=b$''. \\
+\mpart{(ii)}
+$\f(x)=x^{p-1}$ is continuous and increasing with $\f(0)=0$ since $p>1$,
+& \mk{B}{1} & \\
+and $\f^{-1}(y)=y^{1/(p-1)}$.
+& \mk{B}{1} & \\
+$\int_0^ax^{p-1}\dd x+\int_0^by^{1/(p-1)}\dd y$
+& \mk{M}{1} & \\
+$=\dfrac{a^p}p+\dfrac{p-1}p\,b^{p/(p-1)}$.
+& \mk{A}{1} & \\
+$\dfrac1q=1-\dfrac1p=\dfrac{p-1}p$, so $q=\dfrac p{p-1}$ and $ab\le\dfrac{a^p}p+\dfrac{b^q}q$.
+& \mk{A}{1} & AG. \\
+Equality condition: $b=a^{p-1}$.
+& \mk{B}{1} & \\
+Then $b^q=a^{(p-1)q}=a^p$,
+& \mk{M}{1} & \\
+so the right side is $a^p\bigl(\frac1p+\frac1q\bigr)=a^p=ab$.
+& \mk{E}{1} & Verified. \\
+\mpart{(iii)}
+$\f(x)=\sin x$ satisfies the conditions on $[0,\frac\pi2]$, with $\int_0^a\sin x\,\dd x=1-\cos a$.
+& \mk{B}{1} & \\
+$\int_0^b\arcsin y\,\dd y=\bigl[y\arcsin y\bigr]_0^b-\int_0^b\dfrac y{\sqrt{1-y^2}}\,\dd y$
+& \mk{M}{1} & By parts. \\
+$=b\arcsin b+\sqrt{1-b^2}-1$.
+& \mk{A}{1} & \\
+Adding: $ab\le b\arcsin b+\sqrt{1-b^2}-\cos a$.
+& \mk{A}{1} & AG. \\
+Put $a=0$ and $b=1/t$, which is in $(0,1]$ for $t\ge1$:
+& \mk{M}{1} & \\
+$0\le\dfrac1t\arcsin\dfrac1t+\sqrt{1-t^{-2}}-1$.
+& \mk{A}{1} & \\
+Multiply by $t>0$: $\arcsin(t^{-1})\ge t-\sqrt{t^2-1}$.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the integral of the inverse function caused trouble in (i), and many gave the wrong equality condition, which then spoiled
+the check in (ii).
+\end{examnotes}
+\verified{the inequality at random points for both choices of $\f$ and the equality cases; both integrals symbolically; the final
+inequality on a grid of $t\in[1,50]$.}
+
+%% =====================================================================
+\question{5}{Areas traced by the ends of a moving rod}
+\provenance{adapted}{\SOL, Paper III Q5 (p.~58), and the \ER. Full working and marks written for this project.}
+\qsummary{Turn $\frac12\int r^2\dd\theta$ into $\frac12\int(x\dot y-y\dot x)\,\dd t$. A rod $AB$, with $P$ on it at distances $a$ from $A$
+and $b$ from $B$, moves with both ends on a closed convex curve $\mathcal C$, turning once as $t$ (its angle) goes from $0$ to $2\pi$;
+$P$ traces $\mathcal D$. With $[A],[B],[P]$ the areas swept by $OA,OB,OP$, show $[A]=[P]+\pi a^2-af$, find $[B]$, and show the area
+between $\mathcal C$ and $\mathcal D$ is $\pi ab$.}
+
+\begin{marktable}
+\mpart{The area formula}
+$\theta=\arctan(y/x)$ (plus a constant), so $\dfrac{\dd\theta}{\dd t}=\dfrac1{1+y^2/x^2}\cdot\dfrac{x\dot y-y\dot x}{x^2}$
+& \mk{M}{1} & \\
+$=\dfrac{x\dot y-y\dot x}{x^2+y^2}$.
+& \mk{A}{1} & \\
+$r^2=x^2+y^2$, so $\frac12\int r^2\,\dd\theta=\frac12\int(x\dot y-y\dot x)\,\dd t$.
+& \mk{E}{1} & AG. \\
+\mpart{The ends of the rod}
+$A=(x-a\cos t,\ y-a\sin t)$,
+& \mk{B}{1} & \\
+$B=(x+b\cos t,\ y+b\sin t)$.
+& \mk{B}{1} & \\
+\mpart{$[A]$}
+$[A]=\frac12\displaystyle\int_0^{2\pi}\Bigl[(x-a\cos t)(\dot y-a\cos t)-(y-a\sin t)(\dot x+a\sin t)\Bigr]\dd t$
+& \mk{M}{1}\mk{A}{1} & \\
+The integrand is $(x\dot y-y\dot x)+a^2(\cos^2t+\sin^2t)-a\bigl[(x+\dot y)\cos t+(y-\dot x)\sin t\bigr]$.
+& \mk{M}{1} & Expanding and grouping. \\
+The first group gives $[P]$,
+& \mk{A}{1} & \\
+the second gives $\pi a^2$
+& \mk{A}{1} & \\
+and the third $-af$, so $[A]=[P]+\pi a^2-af$.
+& \mk{E}{1} & AG. \\
+\mpart{$[B]$}
+Replace $a$ by $-b$:
+& \mk{M}{1} & Or repeat the expansion. \\
+$[B]=[P]+\pi b^2+bf$.
+& \mk{A}{1} & \\
+\mpart{The area between the curves}
+$A$ and $B$ each go once round $\mathcal C$, so $[A]=[B]=$ area enclosed by $\mathcal C$.
+& \mk{E}{1} & \\
+$[P]$ is the area enclosed by $\mathcal D$, so the required area is $[A]-[P]$.
+& \mk{B}{1} & \\
+$\pi a^2-af=\pi b^2+bf$
+& \mk{M}{1} & \\
+gives $(a+b)f=\pi(a^2-b^2)$,
+& \mk{A}{1} & \\
+so $f=\pi(a-b)$.
+& \mk{A}{1} & \\
+Area $=\pi a^2-a\cdot\pi(a-b)$
+& \mk{M}{1} & \\
+$=\pi ab$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item This is Holditch's theorem: the area does not depend on the shape of $\mathcal C$.
+\item The report: under a third attempted it; a few scored full marks, most under a quarter. The first result was the key.
+\end{examnotes}
+\verified{the expansion symbolically; a numerical example (a rod of fixed length moving round a circle) with $[A]$, $[B]$, $[P]$, $f$ and
+$\pi ab$.}
+
+%% =====================================================================
+\question{6}{Four equal integrals}
+\provenance{adapted}{\SOL, Paper III Q6 (p.~58), and the \ER. Full working and marks written for this project.}
+\qsummary{Without evaluating them, show that $T=\int_{1/3}^{1/2}\frac{\artanh t}t\dd t$, $U=\int_{\ln2}^{\ln3}\frac u{2\sinh u}\dd u$,
+$V=-\int_{1/3}^{1/2}\frac{\ln v}{1-v^2}\dd v$ and $X=\int_{\frac12\ln2}^{\frac12\ln3}\ln(\coth x)\,\dd x$ are equal.}
+
+\begin{marktable}
+\mpart{$T=U$: substitute $t=\tanh\frac u2$}
+$\dd t=\frac12\,\mathrm{sech}^2\frac u2\,\dd u$
+& \mk{M}{1}\mk{A}{1} & \\
+and $u=2\artanh t=\ln\dfrac{1+t}{1-t}$,
+& \mk{M}{1} & \\
+so $t=\frac13\to u=\ln2$ and $t=\frac12\to u=\ln3$.
+& \mk{A}{1} & \\
+$\dfrac{\artanh t}t\,\dd t=\dfrac{u/2}{\tanh(u/2)}\cdot\dfrac{\dd u}{2\cosh^2(u/2)}=\dfrac{u\,\dd u}{4\sinh\frac u2\cosh\frac u2}$
+& \mk{M}{1} & \\
+$=\dfrac{u}{2\sinh u}\,\dd u$, so $T=U$.
+& \mk{A}{1} & \\
+\mpart{$T=V$: integrate $T$ by parts}
+$\artanh t=\dfrac12\ln\dfrac{1+t}{1-t}$,
+& \mk{B}{1} & \\
+with derivative $\dfrac1{1-t^2}$.
+& \mk{B}{1} & \\
+$T=\Bigl[\artanh t\,\ln t\Bigr]_{1/3}^{1/2}-\displaystyle\int_{1/3}^{1/2}\dfrac{\ln t}{1-t^2}\,\dd t$.
+& \mk{M}{1}\mk{A}{1} & \\
+At the limits $\artanh\frac12=\frac12\ln3$ and $\artanh\frac13=\frac12\ln2$,
+& \mk{M}{1} & \\
+so the bracket is $\frac12\ln3\ln\frac12-\frac12\ln2\ln\frac13=0$.
+& \mk{A}{1} & Must be shown. \\
+Hence $T=V$.
+& \mk{E}{1} & \\
+\mpart{$T=X$: substitute $t=\ee^{-2x}$}
+$\dd t=-2\ee^{-2x}\dd x$,
+& \mk{M}{1} & \\
+so $\dfrac{\dd t}t=-2\,\dd x$.
+& \mk{A}{1} & \\
+$\artanh(\ee^{-2x})=\dfrac12\ln\dfrac{1+\ee^{-2x}}{1-\ee^{-2x}}$
+& \mk{M}{1} & \\
+$=\dfrac12\ln\coth x$.
+& \mk{A}{1} & \\
+Limits: $t=\frac13\to x=\frac12\ln3$, $t=\frac12\to x=\frac12\ln2$.
+& \mk{A}{1} & \\
+$T=\displaystyle\int_{\frac12\ln3}^{\frac12\ln2}(-\ln\coth x)\,\dd x=\int_{\frac12\ln2}^{\frac12\ln3}\ln\coth x\,\dd x=X$.
+& \mk{A}{1} & \\
+So $T=U=V=X$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Any chain of three valid equalities linking all four earns full marks: award about 6 marks for each link and 1 for the conclusion
+(7 for a link by parts with its boundary term). The booklet lists others, e.g.\ $u=2\artanh t$, $u=-\ln v$, $u=2x$ then parts,
+$v=\ee^{-u}$, $v=\tanh x$, $x=-\frac12\ln t$, $x=\artanh v$.
+\item Numerically evaluating the integrals earns nothing.
+\item The report: many proved one pair twice over; common faults were the limits and the boundary term.
+\end{examnotes}
+\verified{all four integrals by high precision quadrature (equal to 25 digits); the boundary term; each substitution.}
+
+%% =====================================================================
+\question{7}{Powers of $\sqrt{a+1}+\sqrt a$}
+\provenance{adapted}{\SOL, Paper III Q7 (pp.~58--59), and the \ER. Full working and marks written for this project.}
+\qsummary{$T_n=(\sqrt{a+1}+\sqrt a)^n$, $a$ a positive integer. (i) For even $n$ show by induction $T_n=A_n+B_n\sqrt{a(a+1)}$ with
+integers and $A_n^2=a(a+1)B_n^2+1$. (ii) For odd $n$ show $T_n=C_n\sqrt{a+1}+D_n\sqrt a$ with $(a+1)C_n^2=aD_n^2+1$. (iii) Deduce that
+$T_n$ is always a sum of square roots of consecutive integers.}
+
+\begin{marktable}
+\mpart{(i)}
+$n=2$: $T_2=2a+1+2\sqrt{a(a+1)}$, so $A_2=2a+1$, $B_2=2$, integers,
+& \mk{B}{1} & \\
+and $A_2^2-a(a+1)B_2^2=(2a+1)^2-4a(a+1)=1$.
+& \mk{B}{1} & \\
+Assume true for $n=k$ (even). Then $T_{k+2}=\bigl(A_k+B_k\sqrt{a(a+1)}\bigr)T_2$,
+& \mk{M}{1} & \\
+so $A_{k+2}=(2a+1)A_k+2a(a+1)B_k$
+& \mk{A}{1} & \\
+and $B_{k+2}=2A_k+(2a+1)B_k$, integers.
+& \mk{A}{1} & \\
+$A_{k+2}^2-a(a+1)B_{k+2}^2$
+& \mk{M}{1} & \\
+$=\bigl[(2a+1)^2-4a(a+1)\bigr]\bigl(A_k^2-a(a+1)B_k^2\bigr)=1$.
+& \mk{A}{1} & \\
+True for $n=2$, and truth for $k$ gives truth for $k+2$: true for all even $n$.
+& \mk{E}{1} & \\
+\mpart{(ii)}
+$n=1$: $C_1=D_1=1$ and $(a+1)-a=1$.
+& \mk{B}{1} & \\
+For odd $n\ge3$, $m=n-1$ is even: $T_n=(\sqrt{a+1}+\sqrt a)\bigl(A_m+B_m\sqrt{a(a+1)}\bigr)$,
+& \mk{M}{1} & \\
+$C_n=A_m+aB_m$,
+& \mk{A}{1} & \\
+$D_n=A_m+(a+1)B_m$, integers.
+& \mk{A}{1} & \\
+$(a+1)C_n^2-aD_n^2=(a+1)(A_m+aB_m)^2-a\bigl(A_m+(a+1)B_m\bigr)^2$
+& \mk{M}{1} & \\
+$=A_m^2-a(a+1)B_m^2=1$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+$n$ even: since $A_n,B_n>0$, $T_n=\sqrt{A_n^2}+\sqrt{a(a+1)B_n^2}$
+& \mk{M}{1} & \\
+$=\sqrt{N+1}+\sqrt N$ with $N=a(a+1)B_n^2$.
+& \mk{A}{1} & \\
+$n$ odd: since $C_n,D_n>0$, $T_n=\sqrt{(a+1)C_n^2}+\sqrt{aD_n^2}$
+& \mk{M}{1} & \\
+$=\sqrt{N+1}+\sqrt N$ with $N=aD_n^2$.
+& \mk{A}{1} & \\
+The signs matter: $A_n,\dots,D_n$ are positive (from the recurrences).
+& \mk{E}{1} & \\
+$N$ is an integer in each case, so $N$ and $N+1$ are consecutive integers.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The conjugate argument is also valid: $A_n-B_n\sqrt{a(a+1)}=(\sqrt{a+1}-\sqrt a)^n$ and the product with $T_n$ is $1$; the induction
+asked for in (i) must still be given.
+\item The report: many did not see that $A_k^2-a(a+1)B_k^2=1$ is part of the induction hypothesis; (iii) was generally well done.
+\end{examnotes}
+\verified{exact integer recurrences and both norm identities for $a\le12$, $n\le24$; $T_n=\sqrt{N+1}+\sqrt N$ to 80 digits.}
+
+%% =====================================================================
+\question{8}{The map $w=(1+\mathrm iz)/(\mathrm i+z)$}
+\provenance{adapted}{\SOL, Paper III Q8 (p.~59), and the \ER. Full working and marks written for this project.}
+\qsummary{$w=\frac{1+\ii z}{\ii+z}$, $z=x+\ii y$, $w=u+\ii v$. Find $u,v$. Find the locus of $w$ when $z$ runs over (i) the real axis
+(using $x=\tan\frac\theta2$); (ii) the segment $(-1,1)$ of the real axis; (iii) the segment $(-\ii,\ii)$; (iv) the line $y=1$.}
+
+\begin{marktable}
+\mpart{$u$ and $v$}
+$w=\dfrac{(1-y)+\ii x}{x+\ii(y+1)}\cdot\dfrac{x-\ii(y+1)}{x-\ii(y+1)}$,
+& \mk{M}{1} & \\
+$u=\dfrac{2x}{x^2+(y+1)^2}$,
+& \mk{A}{1} & \\
+$v=\dfrac{x^2+y^2-1}{x^2+(y+1)^2}$.
+& \mk{A}{1} & \\
+\mpart{(i) $y=0$}
+With $x=\tan\frac\theta2$, $-\pi<\theta<\pi$:
+& \mk{M}{1} & \\
+$u=\sin\theta$,
+& \mk{A}{1} & \\
+$v=-\cos\theta$,
+& \mk{A}{1} & Watch the sign. \\
+so $u^2+v^2=1$: the unit circle.
+& \mk{B}{1} & \\
+$\theta$ takes every value except $\pi$, so the whole circle is obtained except $(0,1)$, i.e.\ $w=\ii$.
+& \mk{E}{1} & Omitted point justified. \\
+\mpart{(ii) $-1<x<1$, $y=0$}
+$-\frac\pi2<\theta<\frac\pi2$,
+& \mk{M}{1} & \\
+so $w$ is on the semicircle of $u^2+v^2=1$ below the $u$-axis ($v<0$),
+& \mk{A}{1} & \\
+with end points $(\pm1,0)$ not included.
+& \mk{B}{1} & \\
+\mpart{(iii) $x=0$, $-1<y<1$}
+$u=0$,
+& \mk{B}{1} & \\
+$v=\dfrac{y^2-1}{(y+1)^2}=\dfrac{y-1}{y+1}=1-\dfrac2{y+1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+This increases from $-\infty$ to $0$: the whole negative $v$-axis, $u=0$, $v<0$.
+& \mk{A}{1} & \\
+\mpart{(iv) $y=1$}
+$u=\dfrac{2x}{x^2+4}$,
+& \mk{M}{1} & \\
+$v=\dfrac{x^2}{x^2+4}$.
+& \mk{A}{1} & \\
+With $x=2\tan\frac\theta2$: $u=\frac12\sin\theta$, $v=\frac12(1-\cos\theta)$,
+& \mk{M}{1} & Or eliminate $x$. \\
+so $u^2+\bigl(v-\frac12\bigr)^2=\frac14$,
+& \mk{A}{1} & \\
+excluding the point $(0,1)$ ($\theta=\pi$).
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: omitted points and the sign from $\cos\theta$ frequently lost marks; (iv) discriminated the strongest candidates.
+\end{examnotes}
+\verified{the formulae for $u$, $v$; each locus sampled numerically, including the limiting points.}
+
+%% =====================================================================
+\question{9}{Two particles on a smooth cylinder}
+\provenance{adapted}{\SOL, Paper III Q9 (p.~60), and the \ER. Full working and marks written for this project.}
+\qsummary{Particles $P$ ($3m$) and $Q$ ($4m$) lie on a smooth horizontal cylinder of radius $a$, joined over it by a string of length
+$\frac12\pi a$. From equilibrium, $Q$ moves down. Show $7a\dot\theta^2+8g\cos\theta+6g\sin\theta=10g$, $\theta$ the angle of $OQ$ with
+the vertical. (i) Given $Q$ leaves first, at $\theta=\beta$, show $15\cos\beta+6\sin\beta=10$. (ii) Show the tension is
+$\frac{12}7mg(\sin\theta+\cos\theta)$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5,>=Stealth]
+\draw (0,0) circle (1);
+\draw[dashed] (0,0)--(0,1.3);
+\draw (0,0)--(55:1); \draw (0,0)--(145:1);
+\draw[very thick] (55:1.02) arc (55:145:1.02);
+\fill (55:1.06) circle (2pt) node[above right]{$Q\ (4m)$};
+\fill (145:1.06) circle (2pt) node[above left]{$P\ (3m)$};
+\draw (90:0.35) arc (90:55:0.35); \node at (72:0.52) {$\theta$};
+\draw (55:0.18)--($(55:0.18)+(145:0.18)$)--(145:0.18);
+\fill (0,0) circle (0.8pt) node[below]{$O$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Initial position and energy}
+The string subtends a right angle at $O$, so $OP$ makes $\frac\pi2-\theta$ with the upward vertical.
+& \mk{B}{1} & \\
+Potential energy (zero level at $O$): $4mga\cos\theta+3mga\cos(\frac\pi2-\theta)$
+& \mk{M}{1} & \\
+$=mga(4\cos\theta+3\sin\theta)$.
+& \mk{A}{1} & \\
+Equilibrium $\theta=\alpha$: $-4\sin\alpha+3\cos\alpha=0$,
+& \mk{M}{1} & \\
+$\tan\alpha=\frac34$ (so the initial potential energy is $5mga$).
+& \mk{A}{1} & \\
+Both particles have speed $a\dot\theta$: kinetic energy $\frac12(7m)a^2\dot\theta^2$.
+& \mk{B}{1} & \\
+Energy is conserved:
+& \mk{M}{1} & \\
+$\frac72ma^2\dot\theta^2+mga(4\cos\theta+3\sin\theta)=5mga$,
+& \mk{A}{1} & \\
+i.e.\ $7a\dot\theta^2+8g\cos\theta+6g\sin\theta=10g$.
+& \mk{A}{1} & AG. \\
+\mpart{(i)}
+Radially for $Q$, reaction $R$: $4mg\cos\theta-R=4ma\dot\theta^2$.
+& \mk{M}{1}\mk{A}{1} & The tension is tangential. \\
+$Q$ leaves when $R=0$: $a\dot\theta^2=g\cos\beta$.
+& \mk{M}{1} & \\
+Substituting in the energy equation:
+& \mk{M}{1} & \\
+$15\cos\beta+6\sin\beta=10$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Tangentially for $Q$: $4mg\sin\theta-T=4ma\ddot\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Tangentially for $P$: $T-3mg\cos\theta=3ma\ddot\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Eliminating $\ddot\theta$: $3(4mg\sin\theta-T)=4(T-3mg\cos\theta)$,
+& \mk{M}{1} & Or differentiate the energy equation. \\
+$T=\frac{12}7mg(\sin\theta+\cos\theta)$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \emph{Project note:} $\beta\approx73.6^\circ$, and there $P$'s reaction $3mg(\sin\beta-\cos\beta)$ is positive, consistent with $Q$
+leaving first.
+\item The report: ``all or nothing''; about a sixth attempted it.
+\end{examnotes}
+\verified{the equilibrium angle; the energy equation against the equations of motion; $\beta$ and both reactions; the tension.}
+
+%% =====================================================================
+\question{10}{Two particles joined by an elastic string}
+\provenance{adapted}{\SOL, Paper III Q10 (p.~60), and the \ER. Full working and marks written for this project.}
+\qsummary{$P$, $Q$ (mass $m$) rest distance $a$ apart, joined by a string of natural length $a$, modulus $\frac12ma\omega^2$. $P$ is
+given speed $u$ away from $Q$. Show that when the string next has length $a$ each particle has travelled $\frac12\pi u/\omega$; find the
+speeds, and the time from the impulse to the collision.}
+
+\begin{marktable}
+\mpart{Equations of motion}
+Let $Q$ and $P$ move distances $x$, $y$ in the direction of $u$. Extension $e=y-x$, tension $\frac{\lambda e}a=\frac12m\omega^2e$.
+& \mk{B}{1} & \\
+$m\ddot x=\frac12m\omega^2(y-x)$,
+& \mk{M}{1} & \\
+$m\ddot y=-\frac12m\omega^2(y-x)$.
+& \mk{A}{1} & Correct signs. \\
+At $t=0$: $x=y=0$, $\dot x=0$, $\dot y=u$.
+& \mk{B}{1} & \\
+Adding: $\ddot x+\ddot y=0$,
+& \mk{M}{1} & Or conservation of momentum. \\
+so $\dot x+\dot y=u$ and $x+y=ut$.
+& \mk{A}{1} & \\
+Subtracting: $\ddot e=-\omega^2e$
+& \mk{M}{1} & \\
+with $e(0)=0$, $\dot e(0)=u$.
+& \mk{A}{1} & \\
+$e=\dfrac u\omega\sin\omega t$, so
+& \mk{M}{1} & \\
+$x=\frac12\Bigl(ut-\dfrac u\omega\sin\omega t\Bigr)$, $y=\frac12\Bigl(ut+\dfrac u\omega\sin\omega t\Bigr)$.
+& \mk{A}{1} & \\
+\mpart{When the string next has length $a$}
+The string is stretched ($e>0$) for $0<\omega t<\pi$, so this is at $t=\pi/\omega$.
+& \mk{E}{1} & \\
+$x=\dfrac{\pi u}{2\omega}$
+& \mk{A}{1} & AG. \\
+and $y=\dfrac{\pi u}{2\omega}$.
+& \mk{A}{1} & AG. \\
+Velocities: $\dot x=\frac u2(1-\cos\omega t)$, $\dot y=\frac u2(1+\cos\omega t)$.
+& \mk{M}{1} & \\
+$Q$ has speed $u$,
+& \mk{A}{1} & \\
+and $P$ is at rest.
+& \mk{A}{1} & \\
+\mpart{Until the collision}
+The string then goes slack, so each velocity stays constant.
+& \mk{E}{1} & \\
+$Q$ must cover the separation $a$ at speed $u$,
+& \mk{M}{1} & \\
+taking $a/u$.
+& \mk{A}{1} & \\
+Total time $\dfrac\pi\omega+\dfrac au$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using the centre of mass (which moves at $\frac12u$) and the motion relative to it is equally good: for relative motion the reduced
+mass is $\frac12m$, giving $\ddot e=-\omega^2e$.
+\item An energy method alone does not give the time.
+\item The report: under 20 candidates scored well; common faults were confusing displacement with extension.
+\end{examnotes}
+\verified{the closed form against the differential equations; a numerical integration with a slack string up to the collision.}
+
+%% =====================================================================
+\question{11}{A disc held by vertical strings}
+\provenance{adapted}{\SOL, Paper III Q11 (p.~60), and the \ER. Full working and marks written for this project.}
+\qsummary{A disc (mass $m$, radius $a$) hangs level a distance $b>2a$ below a ceiling on $n$ equally spaced vertical strings of length $b$
+at its rim. It is turned through $\theta<\pi$ and held by a couple. Show $b\sin\phi=2a\sin\frac\theta2$ for the angle $\phi$ of a string to
+the vertical; show the couple is $mga^2\sin\theta/\sqrt{b^2-4a^2\sin^2\frac\theta2}$. Released, show the angular speed when the strings are
+vertical satisfies $a^2\omega^2/4g=b-\sqrt{b^2-4a^2\sin^2\frac\theta2}$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=2]
+\draw (0,0) circle (1);
+\fill (0,0) circle (0.8pt) node[left]{axis};
+\coordinate (R) at (1,0); \coordinate (S) at (100:1);
+\draw (0,0)--(R) node[right]{start of $P$}; \draw (0,0)--(S) node[above]{$P$};
+\draw[thick,red] (R)--(S) node[midway,above right]{$2a\sin\frac\theta2$};
+\draw[dashed] (0,0)--(50:0.643) node[pos=0.55,right=4pt]{$a\cos\frac\theta2$};
+\draw (0.2,0) arc (0:100:0.2); \node at (78:0.33) {$\theta$};
+\node at (0,-1.25) {\footnotesize plan view};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{The angle of the strings}
+The point of attachment moves along a circle; its horizontal distance from where it started (directly below the top of its string) is the
+chord $2a\sin\frac\theta2$.
+& \mk{M}{1}\mk{A}{1} & \\
+The string has length $b$ and angle $\phi$ to the vertical, so this distance is $b\sin\phi$.
+& \mk{A}{1} & AG. \\
+\mpart{The couple}
+By symmetry each tension is $T$. Vertically:
+& \mk{M}{1} & \\
+$nT\cos\phi=mg$.
+& \mk{A}{1} & \\
+Each horizontal component $T\sin\phi$ acts along the chord, back towards the start.
+& \mk{B}{1} & \\
+The perpendicular distance from the axis to the chord is
+& \mk{M}{1} & \\
+$a\cos\frac\theta2$.
+& \mk{A}{1} & \\
+Couple $=n\,T\sin\phi\cdot a\cos\frac\theta2$
+& \mk{M}{1} & \\
+$=mga\tan\phi\cos\frac\theta2$.
+& \mk{A}{1} & \\
+$\cos\phi=\dfrac{\sqrt{b^2-4a^2\sin^2\frac\theta2}}b$, so couple $=\dfrac{2mga^2\sin\frac\theta2\cos\frac\theta2}{b\cos\phi}$
+& \mk{M}{1} & \\
+$=\dfrac{mga^2\sin\theta}{\sqrt{b^2-4a^2\sin^2\frac12\theta}}$.
+& \mk{A}{1} & AG. \\
+\mpart{The release}
+At release the disc is at depth $b\cos\phi$, higher than the lowest position (depth $b$)
+& \mk{M}{1} & \\
+by $b(1-\cos\phi)$.
+& \mk{A}{1} & \\
+Moment of inertia about the axis: $\frac12ma^2$,
+& \mk{B}{1} & \\
+so the rotational kinetic energy is $\frac14ma^2\omega^2$.
+& \mk{B}{1} & \\
+When the strings are vertical the depth is greatest, so there is no vertical velocity.
+& \mk{E}{1} & Needed for no other kinetic energy. \\
+Energy: $\frac14ma^2\omega^2=mgb(1-\cos\phi)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\dfrac{a^2\omega^2}{4g}=b-\sqrt{b^2-4a^2\sin^2\tfrac12\theta}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for the couple (virtual work): the potential energy is $V=-mg\sqrt{b^2-4a^2\sin^2\frac\theta2}$ and the couple is
+$\dd V/\dd\theta$. Award the nine marks for $V$ (M2 A2), the principle (M1 A1) and the differentiation (M2 A1).
+\item The report: the least popular question (about 4\%); the couple was done well, the last part often not.
+\end{examnotes}
+\verified{the geometry in three dimensions for several $\theta$ and $n$ (string length and couple as $\sum\mathbf r\times\mathbf T$); the
+couple equals $\dd V/\dd\theta$; the energy identity.}
+
+%% =====================================================================
+\question{12}{A random sum of random variables}
+\provenance{adapted}{\SOL, Paper III Q12 (p.~61), and the \ER. Full working and marks written for this project.}
+\qsummary{$Y=\sum_{i=1}^NX_i$, with pgfs $\mathrm G$ for $N$ and $\mathrm H$ for each $X_i$; $\mathrm G_Y=\mathrm G(\mathrm H(t))$. Derive
+$\E Y$ and $\Var Y$. A fair coin is tossed until a head ($N$ tosses), then $N$ more times, giving $Y$ heads: find the pgf of $Y$, $\E Y$,
+$\Var Y$ and $\Prob(Y=r)$.}
+
+\begin{marktable}
+\mpart{Mean}
+$\mathrm G_Y'(t)=\mathrm G'(\mathrm H(t))\,\mathrm H'(t)$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $\mathrm H(1)=1$, so $\E Y=\mathrm G'(1)\mathrm H'(1)=\E N\,\E X_i$.
+& \mk{A}{1} & AG. \\
+\mpart{Variance}
+$\mathrm G_Y''(t)=\mathrm G''(\mathrm H(t))\,\mathrm H'(t)^2+\mathrm G'(\mathrm H(t))\,\mathrm H''(t)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Var Y=\mathrm G_Y''(1)+\mathrm G_Y'(1)-\mathrm G_Y'(1)^2$.
+& \mk{B}{1} & \\
+$\mathrm G''(1)=\Var N+(\E N)^2-\E N$ and similarly for $\mathrm H''(1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Substituting and simplifying:
+& \mk{M}{1} & \\
+$\Var Y=\Var N\,(\E X_i)^2+\E N\,\Var X_i$.
+& \mk{A}{1} & AG. \\
+\mpart{The coin}
+$\Prob(N=k)=2^{-k}$ ($k\ge1$), so $\mathrm G(t)=\dfrac{t/2}{1-t/2}$
+& \mk{M}{1} & \\
+$=\dfrac t{2-t}$.
+& \mk{A}{1} & \\
+Each later toss contributes $X_i$ with $\mathrm H(t)=\frac12(1+t)$.
+& \mk{B}{1} & \\
+$\mathrm G_Y(t)=\mathrm G(\mathrm H(t))=\dfrac{1+t}{3-t}$.
+& \mk{A}{1} & \\
+$\E N=2$, $\Var N=2$; $\E X_i=\frac12$, $\Var X_i=\frac14$.
+& \mk{B}{1} & Or differentiate $\mathrm G_Y$. \\
+$\E Y=1$.
+& \mk{A}{1} & \\
+$\Var Y=2\cdot\frac14+2\cdot\frac14=1$.
+& \mk{A}{1} & \\
+$\Prob(Y=0)=\mathrm G_Y(0)=\frac13$.
+& \mk{B}{1} & \\
+$\mathrm G_Y(t)=\frac13(1+t)\bigl(1-\frac t3\bigr)^{-1}$; the coefficient of $t^r$ is $\frac13\bigl(3^{-r}+3^{-(r-1)}\bigr)$,
+& \mk{M}{1} & \\
+so $\Prob(Y=r)=\dfrac4{3^{r+1}}$ for $r\ge1$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the final probabilities were often wrong even after a correct pgf.
+\end{examnotes}
+\verified{the derivative identities for general polynomial pgfs; the series of $(1+t)/(3-t)$; mean and variance; an exact sum over $N$
+and a simulation.}
+
+%% =====================================================================
+\question{13}{The most probable number of black balls}
+\provenance{adapted}{\SOL, Paper III Q13 (p.~61), and the \ER. Full working and marks written for this project; the condition $0<b<n$
+in (i) is added.}
+\qsummary{A bag has $n$ balls, $b$ black; $k$ are drawn. Using $\Prob(X=r+1)/\Prob(X=r)$, (i) with replacement, show that the most
+probable number of black balls, when unique, is $\lfloor(k+1)b/n\rfloor$, and say when it is not unique; (ii) do the same without
+replacement ($k\le b$).}
+
+\begin{marktable}
+\mpart{(i) With replacement}
+$\Prob(X=r)=\dbinom kr\Bigl(\dfrac bn\Bigr)^r\Bigl(\dfrac{n-b}n\Bigr)^{k-r}$.
+& \mk{B}{1} & \\
+$\rho_r=\dfrac{\Prob(X=r+1)}{\Prob(X=r)}$
+& \mk{M}{1} & For $0<b<n$, $0\le r<k$. \\
+$=\dfrac{(k-r)\,b}{(r+1)(n-b)}$.
+& \mk{A}{1} & \\
+$\rho_r>1\iff(k-r)b>(r+1)(n-b)$
+& \mk{M}{1} & \\
+$\iff r<\dfrac{(k+1)b}n-1$.
+& \mk{A}{1} & \\
+So the probabilities increase while this holds and decrease once $r>\frac{(k+1)b}n-1$.
+& \mk{E}{1} & \\
+The unique maximum is at $r=\Bigl\lfloor\dfrac{(k+1)b}n\Bigr\rfloor$.
+& \mk{A}{1} & AG. \\
+Not unique when some $\rho_r=1$, i.e.\ when $n$ divides $(k+1)b$ (with $0<b<n$);
+& \mk{B}{1} & \\
+the two modes are then $\frac{(k+1)b}n-1$ and $\frac{(k+1)b}n$.
+& \mk{B}{1} & \\
+\mpart{(ii) Without replacement}
+$\Prob(X=r)=\dbinom br\dbinom{n-b}{k-r}\Big/\dbinom nk$.
+& \mk{B}{1} & \\
+$\rho_r=\dfrac{\Prob(X=r+1)}{\Prob(X=r)}$
+& \mk{M}{1} & \\
+$=\dfrac{(k-r)(b-r)}{(r+1)(n-b-k+r+1)}$.
+& \mk{A}{1} & \\
+$\rho_r>1\iff(k-r)(b-r)>(r+1)(n-b-k+r+1)$.
+& \mk{M}{1} & The $r^2$ terms cancel. \\
+$\iff kb-r(k+b)>r(n-b-k+2)+n-b-k+1$
+& \mk{A}{1} & \\
+$\iff r<\dfrac{(k+1)(b+1)}{n+2}-1$.
+& \mk{A}{1} & \\
+So the probabilities rise and then fall,
+& \mk{E}{1} & \\
+and the unique mode is
+& \mk{A}{1} & \\
+$\Bigl\lfloor\dfrac{(k+1)(b+1)}{n+2}\Bigr\rfloor$.
+& \mk{A}{1} & \\
+Not unique when $n+2$ divides $(k+1)(b+1)$:
+& \mk{B}{1} & \\
+modes $\frac{(k+1)(b+1)}{n+2}-1$ and $\frac{(k+1)(b+1)}{n+2}$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The booklet and the report do not ask for the condition $0<b<n$ in (i); do not penalise its absence. It matters only when the bag is
+all one colour.
+\item The report: only one totally correct solution; the non-unique cases tripped even the better candidates.
+\end{examnotes}
+\verified{both mode formulae and both tie conditions by exact enumeration for all $n\le30$, $0\le b\le n$, $k\le15$ (with $k\le b$
+in (ii)).}
+
+\end{document}
