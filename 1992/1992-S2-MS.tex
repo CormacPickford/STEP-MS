@@ -1,0 +1,830 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1992}{II}{https://step.maths.org/sites/default/files/stepdbquestions/92/92-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/92/92-S2.tex}
+
+\newcommand{\self}{\provenance{self}{Written for this project. No official scheme or published solution by a recognised
+source was found for this question.}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1992}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads both into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme, hints or solutions for 1992 were found, and S.~Siklos, \emph{Advanced
+Problems in Mathematics}, has no 1992 question in its contents. Every scheme in this document is
+\textbf{self-generated}: the solutions were worked from first principles. Final answers and key intermediate results
+were checked by computer algebra, exact enumeration or numerical work (\texttt{1992/verify/verify\_1992\_S2.py},
+55 checks, all pass). Answers were also compared with K.~McNulty's unreviewed worked solutions
+(\emph{Beyond STEP}, 1992), used only as a cross-check; no text or method was taken from it.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\gradeboundaries{}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}); none are invented here.}
+
+\subsection*{Errata in the database copy of the paper}
+The database paper is a retyped copy. The following need attention.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q5:} the matrix is printed as $\bigl(\begin{smallmatrix}w&x\\y&x\end{smallmatrix}\bigr)$. It must be
+$\bigl(\begin{smallmatrix}w&x\\y&z\end{smallmatrix}\bigr)$, as the later condition $w+z+1=0$ shows.
+\item \textbf{Q6:} ``$k_0x_0=\ln(2\sec x)$'' should read $\ln(2\sec x_0)$.
+\item \textbf{Q10:} ``$0<x\le\frac12\pi$'' should read $0<\alpha\le\frac12\pi$.
+\item \textbf{Q3, Q4, Q12:} cosmetic only (the figure in Q3 is schematic; ``which take'' for ``which takes'';
+``would round'' for ``wound round'').
+\end{itemize}
+Points a marker should know about (not misprints): in \textbf{Q10} the number $w$ is in fact real \emph{and negative};
+in \textbf{Q12} no value of $\lambda$ gives more than two equilibrium positions; in \textbf{Q13} the stated criterion
+presupposes $b<2d$.
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule\endhead
+1 & Six limits & $1,\ 0,\ 0,\ 1,\ \frac2\pi,\ \frac12$.\\
+2 & A Clairaut equation & $y=mx-\cosh m$ (any $m$) and $y=x\arsinh x-\sqrt{1+x^2}$.\\
+3 & A circle rolling inside a circle & Four-cusped astroid; area $6\pi$.\\
+4 & An operator obeying the product rule & $\Diamond x^2=2x$, $\Diamond x^3=3x^2$, $\Diamond\mathrm h=\mathrm h'$.\\
+5 & The group of determinant-1 matrices & $\mathbf A^{-1}=\mathbf A\iff\mathbf A=\pm\mathbf I$; only $-\mathbf I$ has order 2; e.g.\ $\bigl(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\bigr)$.\\
+6 & $kx=\ln(2\sec x)$ & $x_0\approx0.91$, $k_0\approx1.30$.\\
+7 & Cubics with a repeated root & $p=\sum a$, $q=\sum ab$, $r=abc$; shift $x=y+p/3$.\\
+8 & Three integrals & See Question 8.\\
+9 & A plane and triple products & Plane $ABC$; $\vect n=\vect a\times\vect b+\vect b\times\vect c+\vect c\times\vect a$.\\
+10 & Loci and a cyclic quadrilateral & Two arcs of one circle; the line $\operatorname{Re}z=\frac12$; $w<0$.\\
+11 & Throwing up a cliff & Possible iff $V^2\ge g(2h+d)$.\\
+12 & Two wheels and an elastic string & $\sin2\theta=\frac{mgd}{\lambda r}$; 0, 1, 2, never more.\\
+13 & Particles on a table & Falls iff $\mu<\frac b{2d-b}$; stops first if $e>\frac1{2\mu}$.\\
+14 & Three pulleys & $T=\dfrac{4m_1m_2m_3g}{m_2m_3+m_1m_3+4m_1m_2}$.\\
+15 & A random walk & $\Prob(2k+1)=\binom{2k+2}{k-1}2^{-2k-1}$; greatest at $s=6,8$ ($\frac{21}{64}$).\\
+16 & Toffees and mints & Ratio of the two binomial terms; see Question 16.\\
+\bottomrule
+\end{longtable}}
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Six limits}
+\self
+\qsummary{Find the limit as $n\to\infty$ of six expressions, with brief reasons.}
+\begin{marktable}
+\mpart{(i), (ii)}
+$\dfrac n{n+1}=\dfrac1{1+1/n}\to1$.
+& \mk{M}{1}\mk{A}{1} & Or $1-\frac1{n+1}$. \\
+$\dfrac{5n+1}{n^2-3n+4}=\dfrac{5/n+1/n^2}{1-3/n+4/n^2}$,
+& \mk{M}{1} & Divide by the highest power. \\
+numerator $\to0$ and denominator $\to1$, so the limit is $0$.
+& \mk{E}{1}\mk{A}{1} & \\
+\mpart{(iii)}
+$\Bigl|\dfrac{\sin n}n\Bigr|\le\dfrac1n$
+& \mk{M}{1} & \\
+and $\dfrac1n\to0$, so by squeezing the limit is $0$.
+& \mk{E}{1}\mk{A}{1} & ``$\sin n$ is bounded'' is enough for E1. \\
+\mpart{(iv)}
+Put $h=1/n\to0$: the expression is $\dfrac{\sin h}h$,
+& \mk{M}{1} & \\
+and $\dfrac{\sin h}{h}\to1$ as $h\to0$ (small-angle limit, or the derivative of $\sin$ at $0$), so the limit is $1$.
+& \mk{E}{1}\mk{A}{1} & \\
+\mpart{(v)}
+$\arctan n\to\dfrac\pi2$,
+& \mk{B}{1} & \\
+and $t\mapsto1/t$ is continuous at $\frac\pi2$,
+& \mk{E}{1} & \\
+so $(\arctan n)^{-1}\to\dfrac2\pi$.
+& \mk{A}{1} & $(\arctan n)^{-1}$ means the reciprocal here, not $\tan n$. \\
+\mpart{(vi)}
+$\sqrt{n+1}-\sqrt n=\dfrac1{\sqrt{n+1}+\sqrt n}$
+& \mk{M}{1}\mk{A}{1} & Rationalise, or use a binomial expansion. \\
+$\sqrt{n+2}-\sqrt n=\dfrac2{\sqrt{n+2}+\sqrt n}$
+& \mk{A}{1} & \\
+so the ratio is $\dfrac{\sqrt{n+2}+\sqrt n}{2(\sqrt{n+1}+\sqrt n)}$
+& \mk{A}{1} & \\
+$=\dfrac{\sqrt{1+2/n}+1}{2(\sqrt{1+1/n}+1)}\to\dfrac12$.
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An answer with no reason earns the accuracy mark only if it is correct; the M and E marks need the reasoning.
+\item In (vi) ``$\frac{0}{0}$'' or ``$\infty-\infty$'' arguments that cancel the roots term by term earn nothing.
+\end{examnotes}
+\verified{all six limits numerically at $n=10^{12}$ and the rationalised form in (vi).}
+
+%% =====================================================================
+\question{2}{A Clairaut equation}
+\self
+\qsummary{For $y=xy'-\cosh y'$, differentiate to obtain two alternative equations, solve each in general, and hence
+find the solutions of the original equation.}
+\begin{marktable}
+\mpart{Differentiating}
+$y'=y'+xy''-\sinh(y')\,y''$.
+& \mk{M}{1}\mk{M}{1} & Product rule; chain rule. \\
+$y''\bigl(x-\sinh y'\bigr)=0$,
+& \mk{A}{1} & \\
+so at each point $y''=0$ or $x-\sinh y'=0$.
+& \mk{E}{1} & AG. \\
+\mpart{General solution of each equation}
+$y''=0$: $y=mx+c$ with $m,c$ arbitrary.
+& \mk{B}{1}\mk{B}{1} & \\
+$x=\sinh y'$: $y'=\arsinh x$,
+& \mk{M}{1}\mk{A}{1} & \\
+$y=\displaystyle\int\arsinh x\,\dd x=x\arsinh x-\int\frac{x}{\sqrt{1+x^2}}\,\dd x$
+& \mk{M}{1}\mk{A}{1} & By parts. \\
+$=x\arsinh x-\sqrt{1+x^2}+C$.
+& \mk{A}{1} & $\arsinh x=\ln\bigl(x+\sqrt{1+x^2}\bigr)$. \\
+\mpart{Which of these satisfy $(*)$}
+Lines: $mx+c=mx-\cosh m$
+& \mk{M}{1} & Substituting back is essential. \\
+so $c=-\cosh m$: $\boxed{y=mx-\cosh m}$ for every constant $m$.
+& \mk{A}{1}\mk{A}{1} & \\
+Curve: here $y'=\arsinh x$, so $\cosh y'=\sqrt{1+\sinh^2y'}=\sqrt{1+x^2}$
+& \mk{M}{1}\mk{A}{1} & \\
+and $(*)$ gives $x\arsinh x-\sqrt{1+x^2}+C=x\arsinh x-\sqrt{1+x^2}$,
+& \mk{M}{1} & \\
+so $C=0$: $\boxed{y=x\arsinh x-\sqrt{1+x^2}}$.
+& \mk{A}{1}\mk{A}{1} & \\
+These are all the solutions obtained from the two equations; the curve is the envelope of the lines (the line with
+$m=\arsinh X$ touches it at $x=X$).
+& \mk{E}{1} & Any clear concluding statement. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Keeping two arbitrary constants in the line family, or an arbitrary $C$ on the curve, loses the final marks:
+$(*)$ is first order.
+\item Beyond what is asked: because the curve touches every line of the family, one can also join part of the curve to
+its tangents to obtain solutions with a continuous first derivative but a jump in $y''$. No credit is required for this,
+and none should be lost for saying it.
+\end{examnotes}
+\verified{both solution families substituted into $(*)$, and that $C\ne0$ fails.}
+
+%% =====================================================================
+\question{3}{A circle rolling inside a circle}
+\self
+\qsummary{A circle of radius 1 rolls inside a circle of radius 4. Sketch the path of a marked point $B$, prove its
+parametric equations, and use a given integral to find the enclosed area.}
+\begin{marktable}
+\mpart{Coordinates of $B$}
+The centre of the small circle is $P=(3\cos\phi,\,3\sin\phi)$.
+& \mk{B}{1} & \\
+No slipping: the arc of the large circle from $A$ to the contact point $T$, $4\phi$, equals the arc of the small
+circle from $T$ back to $B$, $1\times\psi$,
+& \mk{M}{1} & \\
+so $\angle TPB=\psi=4\phi$.
+& \mk{A}{1} & \\
+$PT$ points at angle $\phi$ and the small circle turns clockwise relative to it, so $PB$ points at angle
+$\phi-4\phi=-3\phi$.
+& \mk{M}{1}\mk{A}{1} & The sense of rotation must be addressed. \\
+$B=P+(\cos3\phi,\,-\sin3\phi)$
+& \mk{M}{1} & \\
+$=(3\cos\phi+\cos3\phi,\;3\sin\phi-\sin3\phi)$.
+& \mk{A}{1} & AG. \\
+\mpart{Sketch}
+Since $\cos3\phi=4\cos^3\phi-3\cos\phi$ and $\sin3\phi=3\sin\phi-4\sin^3\phi$, $B=(4\cos^3\phi,\,4\sin^3\phi)$.
+& & Not required, but useful. \\
+\centering\begin{tikzpicture}[scale=0.55,baseline={([yshift=-2ex]current bounding box.north)}]
+\draw[->] (-4.8,0)--(5,0) node[right]{$x$};
+\draw[->] (0,-4.8)--(0,5) node[above]{$y$};
+\draw[black!40,dashed] (0,0) circle (4);
+\draw[very thick,domain=0:360,samples=200,smooth] plot ({4*cos(\x)^3},{4*sin(\x)^3});
+\node[below right] at (4,0){$4$};\node[above left] at (0,4){$4$};
+\node[below left] at (-4,0){$-4$};\node[below right] at (0,-4){$-4$};
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1} \mk{B}{1}\mk{B}{1} & B1 four cusps on the big circle; B1 their positions $(\pm4,0)$, $(0,\pm4)$; B1 arcs bowed towards $O$; B1 tangency to the axes at the cusps. \\
+\mpart{Area}
+$\dfrac{\dd y}{\dd\phi}=3\cos\phi-3\cos3\phi$,
+& \mk{M}{1}\mk{A}{1} & \\
+$x\dfrac{\dd y}{\dd\phi}=9\cos^2\phi-6\cos\phi\cos3\phi-3\cos^23\phi$.
+& \mk{M}{1}\mk{A}{1} & \\
+Over $[0,2\pi]$: $\int\cos^2\phi=\pi$, $\int\cos^23\phi=\pi$, $\int\cos\phi\cos3\phi=0$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & One A1 for each pair of correct facts or terms. \\
+Area $=9\pi-0-3\pi=\boxed{6\pi}$.
+& \mk{A}{1}\mk{A}{1} & A1 substitution, A1 answer. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using $B=(4\cos^3\phi,4\sin^3\phi)$ and $\int_0^{2\pi}48\cos^4\phi\sin^2\phi\,\dd\phi=6\pi$ is an equally good
+route for the area.
+\item The small circle's absolute angular velocity is $-3\dot\phi$, not $-4\dot\phi$; the answer $(3\cos\phi+\cos4\phi,\dots)$
+shows this error and loses the A marks for the derivation.
+\end{examnotes}
+\verified{the rolling model at 41 points, the identity with $4\cos^3\phi$, and the area both symbolically and by the
+shoelace rule.}
+
+%% =====================================================================
+\question{4}{An operator that obeys the product rule}
+\self
+\qsummary{An operator $\Diamond$ on polynomials satisfies the product rule, is linear and sends $x$ to $1$. Show it
+kills constants, find $\Diamond x^2$, $\Diamond x^3$, and prove it is differentiation.}
+\begin{marktable}
+\mpart{Constants}
+Apply (i) with $\mathrm f=\mathrm g=1$: $\Diamond(1\times1)=1\cdot\Diamond1+1\cdot\Diamond1$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\Diamond1=2\Diamond1$, giving $\Diamond1=0$.
+& \mk{A}{1} & \\
+For a constant $\lambda$, (iv) gives $\Diamond\lambda=\Diamond(\lambda\cdot1)=\lambda\Diamond1$
+& \mk{M}{1}\mk{A}{1} & \\
+$=0$.
+& \mk{E}{1} & AG. \\
+\mpart{Small powers}
+$\Diamond x^2=x\Diamond x+x\Diamond x=2x$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Diamond x^3=x\,\Diamond x^2+x^2\,\Diamond x=3x^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The general result}
+Claim: $\Diamond x^n=nx^{n-1}$ for all $n\ge1$; true for $n=1$ by (iii).
+& \mk{B}{1}\mk{B}{1} & Claim; base case. \\
+If true for $n$: $\Diamond x^{n+1}=x^n\Diamond x+x\,\Diamond x^n$
+& \mk{M}{1} & \\
+$=x^n+nx^n=(n+1)x^n$,
+& \mk{A}{1} & \\
+so the claim holds by induction.
+& \mk{E}{1} & \\
+Let $\mathrm h(x)=\sum_{k=0}^Na_kx^k$. Applying (ii) repeatedly, $\Diamond\mathrm h=\sum\Diamond(a_kx^k)$
+& \mk{M}{1} & \\
+and (iv) gives $\sum a_k\Diamond x^k$,
+& \mk{M}{1} & \\
+where the $k=0$ term is zero,
+& \mk{B}{1} & \\
+so $\Diamond\mathrm h(x)=\displaystyle\sum_{k=1}^Nka_kx^{k-1}=\frac{\dd\mathrm h}{\dd x}$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Any argument that assumes $\Diamond$ is differentiation (for example quoting $\frac{\dd}{\dd x}\lambda=0$) earns
+nothing for that step: only rules (i)--(iv) may be used.
+\end{examnotes}
+\verified{an operator built from rules (i)--(iv) agrees with $\dd/\dd x$ on 50 random polynomials.}
+
+%% =====================================================================
+\question{5}{The group of $2\times2$ matrices with determinant 1}
+\self
+\qsummary{Define the order of a group element; show that $2\times2$ matrices of determinant 1 form a group; find the
+self-inverse elements and those of order 2; show that an element has order 3 exactly when its trace is $-1$.
+(The database misprints the lower-right entry: it is $z$.)}
+\begin{marktable}
+The order of $g$ is the least positive integer $n$ with $g^n=e$
+& \mk{B}{1} & \\
+(infinite if there is no such $n$).
+& \mk{B}{1} & Or clear equivalent covering ``least''. \\
+With $\mathbf A=\bigl(\begin{smallmatrix}w&x\\y&z\end{smallmatrix}\bigr)$ and $wz-xy=1$:
+$\mathbf A^{-1}=\bigl(\begin{smallmatrix}z&-x\\-y&w\end{smallmatrix}\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Group axioms}
+Closure: $\det(\mathbf{AB})=\det\mathbf A\det\mathbf B=1$.
+& \mk{B}{1} & \\
+Identity: $\det\mathbf I=1$, so $\mathbf I\in S$.
+& \mk{B}{1} & \\
+Inverses: $\det\mathbf A^{-1}=zw-xy=1$, so $\mathbf A^{-1}\in S$.
+& \mk{B}{1} & Must show the inverse lies in $S$. \\
+Associativity is given; hence $S$ is a group.
+& \mk{E}{1} & \\
+\mpart{Self-inverse elements and order 2}
+$\mathbf A^{-1}=\mathbf A$ requires $z=w$, $x=-x$, $y=-y$, so $x=y=0$,
+& \mk{M}{1} & \\
+then $w^2=1$: $\mathbf A=\pm\mathbf I$.
+& \mk{A}{1}\mk{A}{1} & \\
+Order 2 means $\mathbf A^{-1}=\mathbf A\ne\mathbf I$: only $-\mathbf I$.
+& \mk{M}{1}\mk{A}{1} & $\mathbf I$ has order 1. \\
+\mpart{Order 3}
+Let $t=w+z$. Then $\mathbf A^2=t\mathbf A-\mathbf I$ (Cayley--Hamilton, or by direct multiplication),
+& \mk{M}{1} & \\
+so $\mathbf A^3=t\mathbf A^2-\mathbf A=(t^2-1)\mathbf A-t\mathbf I$.
+& \mk{A}{1} & \\
+If $t=-1$: $\mathbf A^3=\mathbf I$, and $\mathbf A\ne\mathbf I$ (trace $2$), so the order is exactly 3.
+& \mk{E}{1}\mk{E}{1} & ``If''. $\mathbf A\ne\mathbf I$ is needed for the second E1. \\
+If $\mathbf A^3=\mathbf I$, $\mathbf A\ne\mathbf I$: $(t^2-1)\mathbf A=(t+1)\mathbf I$. If $t^2\ne1$ then
+$\mathbf A=k\mathbf I$ with $k^2=1$; $\mathbf A^3=\mathbf I$ forces $k=1$, a contradiction.
+& \mk{E}{1} & ``Only if''. \\
+So $t=\pm1$, and $t=1$ gives $\mathbf 0=2\mathbf I$, impossible. Hence $w+z+1=0$.
+& \mk{E}{1} & AG. \\
+For example $\bigl(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\bigr)$.
+& \mk{B}{1} & Any matrix with $\det=1$, trace $-1$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Entrywise alternative for ``only if'': $\mathbf A^2=\mathbf A^{-1}$ gives $x(w+z)=-x$ and $y(w+z)=-y$; if $x$ or $y$
+is non-zero then $w+z=-1$; otherwise $w^2=z$, $z^2=w$, $wz=1$, so $w^3=1$, $w\ne1$ (possible only for complex entries,
+where $w+w^2=-1$). A candidate assuming real entries who concludes that there are no diagonal examples is correct.
+\item A candidate who copies the misprint and works with $\bigl(\begin{smallmatrix}w&x\\y&x\end{smallmatrix}\bigr)$
+should be given the method marks for the parts that still make sense.
+\end{examnotes}
+\verified{the inverse, Cayley--Hamilton and $\mathbf A^3$ identities; the order-2 and order-3 claims by exhaustive
+search over half-integer matrices.}
+
+%% =====================================================================
+\question{6}{When does $kx=\ln(2\sec x)$ have one root?}
+\self
+\qsummary{Sketch $\sec x$ and $\ln(2\sec x)$; show graphically how the number of roots of $kx=\ln(2\sec x)$ depends on
+$k$; find the critical $k_0$ and root $x_0$ numerically.}
+\begin{marktable}
+\mpart{Sketches}
+\centering\begin{tikzpicture}[baseline={([yshift=-2ex]current bounding box.north)}]
+\begin{axis}[width=0.95\linewidth,height=5.6cm,axis lines=left,xmin=0,xmax=2.05,ymin=0,ymax=4.6,
+ xtick={0,1.5708},xticklabels={$0$,$\frac\pi2$},ytick={0.693,1},yticklabels={$\ln2$,$1$},xlabel={$x$}]
+\addplot[thick,domain=0:1.352,samples=100]{1/cos(deg(x))};
+\addplot[very thick,domain=0:1.543,samples=150]{ln(2/cos(deg(x)))};
+\addplot[dashed,domain=0:1.55]{0.3*x};
+\addplot[dashed,domain=0:1.55]{1.298*x};
+\addplot[dashed,domain=0:1.55]{2.3*x};
+\draw[dotted] (axis cs:1.5708,0)--(axis cs:1.5708,4.6);
+\node[anchor=east] at (axis cs:1.31,4.3) {$\sec x$};
+\node[anchor=west] at (axis cs:1.58,4.15) {$\ln(2\sec x)$};
+\node[anchor=west] at (axis cs:1.58,3.55) {$k$ large};
+\node[anchor=west] at (axis cs:1.58,2.01) {$k=k_0$};
+\node[anchor=west] at (axis cs:1.58,0.47) {$k$ small};
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1} \mk{B}{1}\mk{B}{1} & B1 $\sec x$ from $(0,1)$ to an asymptote at $\frac\pi2$; B1 $\ln(2\sec x)$ from $(0,\ln2)$ with zero gradient; B1 convex, asymptote $x=\frac\pi2$; B1 lies below $\sec x$ (as $\ln2t<t$). \\
+\mpart{Number of roots}
+For small $k>0$ the line stays below height $\ln2\le\ln(2\sec x)$ on $[0,\frac\pi2)$ (e.g.\ $k<\frac{2\ln2}\pi$):
+no roots.
+& \mk{M}{1}\mk{E}{1} & \\
+For large $k$ the line is below the curve at $x=0$, above it at, say, $x=1$, and below it again as $x\to\frac\pi2$;
+the curve is convex, so there are exactly two roots.
+& \mk{M}{1}\mk{E}{1} & \\
+As $k$ increases the lines rise steadily for $x>0$, so there is a first value $k_0$ at which the line reaches the curve,
+& \mk{M}{1} & \\
+namely the tangent from $O$: one root. (Formally, $\min_x[\ln(2\sec x)-kx]=\ln\bigl(2\sqrt{1+k^2}\bigr)-k\arctan k$
+decreases continuously from $\ln2$ to $-\infty$.)
+& \mk{E}{1}\mk{E}{1} & E1 continuity; E1 tangency. \\
+\mpart{The equation for $x_0$}
+At the point of tangency the gradients agree: $k_0=\tan x_0$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $k_0x_0=\ln(2\sec x_0)$, so $x_0=\cot x_0\ln(2\sec x_0)$.
+& \mk{A}{1} & AG. \\
+\mpart{Numerical solution}
+Let $\mathrm F(x)=x\tan x-\ln(2\sec x)$; $\mathrm F'(x)=x\sec^2x>0$, so there is one root.
+& \mk{M}{1} & Or Newton--Raphson, or a convergent iteration. \\
+$\mathrm F(0.9)\approx-0.034$, $\mathrm F(0.92)\approx0.014$
+& \mk{A}{1} & \\
+$\mathrm F(0.905)<0<\mathrm F(0.915)$
+& \mk{M}{1} & Sign change bracketing the rounding. \\
+so $\boxed{x_0=0.91}$ (to 2 d.p.; $x_0=0.9144\ldots$).
+& \mk{A}{1} & \\
+$k_0=\tan x_0\approx\boxed{1.30}$.
+& \mk{M}{1}\mk{A}{1} & Accept $1.29$ (from $\tan0.91$) to $1.30$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The iteration $x_{n+1}=\cot x_n\ln(2\sec x_n)$ as written \emph{diverges} from the root; a candidate who uses it
+and reports non-convergence, then switches method, loses nothing.
+\end{examnotes}
+\verified{$x_0$, $k_0$, the bracketing signs, the root counts for $k=0.4,1.29,1.31,3$ and $\ln(2\sec x)<\sec x$.}
+
+%% =====================================================================
+\question{7}{Cubics with a repeated root}
+\self
+\qsummary{Express the coefficients of a cubic in terms of its roots; prove the repeated-root condition for the
+depressed cubic, then for the general cubic.}
+\begin{marktable}
+$p=a+b+c$,
+& \mk{B}{1} & \\
+$q=ab+bc+ca$,
+& \mk{B}{1} & \\
+$r=abc$.
+& \mk{B}{1} & Signs matter. \\
+\mpart{(i)}
+Let the roots be $a,a,b$. $p=0$ gives $b=-2a$.
+& \mk{M}{1}\mk{A}{1} & \\
+$q=a^2+2ab=-3a^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+$r=a^2b=-2a^3$.
+& \mk{A}{1} & \\
+$4q^3+27r^2=-108a^6+108a^6=0$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(ii)}
+Substitute $x=y+\dfrac p3$ to remove the square term:
+& \mk{M}{1}\mk{M}{1} & M1 the idea, M1 carrying it out. \\
+$y^3+\Bigl(q-\dfrac{p^2}3\Bigr)y-\Bigl(\dfrac{2p^3}{27}-\dfrac{pq}3+r\Bigr)=0$.
+& \mk{A}{1}\mk{A}{1} \mk{A}{1} & A1 $y^2$ term vanishes, A1 each remaining coefficient. \\
+This is $y^3-0\,y^2+Qy-R=0$ with $Q=q-\frac{p^2}3$, $R=\frac{2p^3}{27}-\frac{pq}3+r$,
+& \mk{M}{1} & \\
+and its roots are $a-\frac p3$, etc.: their sum is zero and two of them are equal.
+& \mk{E}{1}\mk{E}{1} & \\
+By (i), $4Q^3+27R^2=0$, which is the required result.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (ii): a repeated root is a root of the derivative $3x^2-2px+q=0$; eliminating gives the same
+condition. Or take roots $a,a,c$ and expand both sides: full marks only if the expansion is completed.
+\end{examnotes}
+\verified{(i) and (ii) symbolically, and the substitution.}
+
+%% =====================================================================
+\question{8}{Three integrals}
+\self
+\qsummary{Integrate $\frac{x}{(x-1)(x^2-1)}$, $\frac1{3\cos x+4\sin x}$ and $\frac1{\sinh x}$.}
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{x}{(x-1)^2(x+1)}=\dfrac A{x-1}+\dfrac B{(x-1)^2}+\dfrac C{x+1}$
+& \mk{M}{1}\mk{M}{1} & M1 factorise, M1 correct form. \\
+$B=\dfrac12,\quad C=-\dfrac14,\quad A=\dfrac14$.
+& \mk{A}{1}\mk{A}{1} & \\
+Integral $=\dfrac14\ln\Bigl|\dfrac{x-1}{x+1}\Bigr|-\dfrac1{2(x-1)}+c$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & \\
+\mpart{(ii)}
+$3\cos x+4\sin x=5\cos(x-\alpha)$,
+& \mk{M}{1}\mk{A}{1} & \\
+where $\cos\alpha=\frac35$, $\sin\alpha=\frac45$.
+& \mk{A}{1} & \\
+Integral $=\dfrac15\displaystyle\int\sec(x-\alpha)\,\dd x$
+& \mk{M}{1} & \\
+$=\dfrac15\ln\bigl|\sec(x-\alpha)+\tan(x-\alpha)\bigr|+c$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & Equivalently $\dfrac15\ln\Bigl|\dfrac{1+3\tan\frac x2}{3-\tan\frac x2}\Bigr|+c'$. \\
+\mpart{(iii)}
+$\displaystyle\int\frac{\dd x}{\sinh x}=\int\frac{\sinh x}{\cosh^2x-1}\,\dd x$
+& \mk{M}{1}\mk{A}{1} & Or $u=\ee^x$, or $t=\tanh\frac x2$. \\
+$=\dfrac12\ln\dfrac{\cosh x-1}{\cosh x+1}+c$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\ln\bigl|\tanh\tfrac x2\bigr|+c$.
+& \mk{A}{1}\mk{A}{1} & A1 form, A1 valid for $x<0$ too (modulus or equivalent). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Condone a missing constant of integration once. Missing modulus signs: penalise once across the question.
+\item Half-angle route for (ii): $\int\frac{2\,\dd t}{(3-t)(1+3t)}$ (M1 A1 substitution), partial fractions
+$\frac{1/5}{3-t}+\frac{3/5}{1+3t}$ (M1 A1), integration (M1 A1 A1).
+\end{examnotes}
+\verified{each antiderivative differentiated numerically at four points, including both forms of (ii).}
+
+%% =====================================================================
+\question{9}{A plane and the scalar triple product}
+\self
+\qsummary{Describe the locus $\vect r=(1-\lambda-\mu)\vect a+\lambda\vect b+\mu\vect c$, deduce the cyclic symmetry
+of the scalar triple product, and comment on the coplanar case.}
+\begin{marktable}
+The locus is the plane
+& \mk{B}{1} & \\
+through $A$, $B$ and $C$.
+& \mk{B}{1} & \\
+\mpart{Normal form}
+A normal is $\vect n=(\vect b-\vect a)\times(\vect c-\vect a)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\vect b\times\vect c+\vect c\times\vect a+\vect a\times\vect b$.
+& \mk{M}{1}\mk{A}{1} & Uses $\vect a\times\vect a=\vect0$ and antisymmetry. \\
+$p=\vect a\cdot\vect n=\vect a\cdot(\vect b\times\vect c)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Also $\vect b\cdot\vect n=\vect b\cdot(\vect c\times\vect a)$ and $\vect c\cdot\vect n=\vect c\cdot(\vect a\times\vect b)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Every point of the locus satisfies $\vect r\cdot\vect n=p$:
+$(1-\lambda-\mu)\,\vect a\cdot(\vect b\times\vect c)+\lambda\,\vect b\cdot(\vect c\times\vect a)+\mu\,\vect c\cdot(\vect a\times\vect b)=\vect a\cdot(\vect b\times\vect c)$,
+& \mk{M}{1} & \\
+which gives the stated identity.
+& \mk{A}{1} & AG. \\
+\mpart{Deduction}
+It holds for all $\lambda,\mu$. Put $\lambda=1,\mu=0$: $\vect b\cdot(\vect c\times\vect a)=\vect a\cdot(\vect b\times\vect c)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Put $\lambda=0,\mu=1$: $\vect c\cdot(\vect a\times\vect b)=\vect a\cdot(\vect b\times\vect c)$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Coplanar case}
+If $O,A,B,C$ are coplanar and $A,B,C$ are not collinear, the plane passes through $O$, so $p=0$
+& \mk{B}{1}\mk{B}{1} & \\
+and all three triple products vanish: the equalities still hold.
+& \mk{B}{1} & \\
+(If $A,B,C$ are collinear the locus is only a line, or a point, and $\vect n=\vect0$.)
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Quoting the cyclic property of the triple product to ``show'' the displayed identity is circular and earns
+nothing for the deduction.
+\end{examnotes}
+\verified{$\vect n$ and all the dot products symbolically in components.}
+
+%% =====================================================================
+\question{10}{Loci in the Argand diagram; four points on a circle}
+\self
+\qsummary{Sketch the loci $\arg\frac{z-1}z=\alpha$, $\arg\frac{z-1}z=\alpha-\pi$ and $\bigl|\frac{z-1}z\bigr|=1$, and show
+that a certain cross-ratio of four concyclic points is real.}
+\begin{marktable}
+\mpart{(i)}
+$\arg\dfrac{z-1}{z}$ is the angle turned from the direction of $\overrightarrow{OZ}$ to that of $\overrightarrow{UZ}$
+($U$ the point $1$): the angle subtended at $z$ by the segment $OU$.
+& \mk{M}{1} & \\
+It is positive exactly when $\operatorname{Im}z>0$.
+& \mk{B}{1} & \\
+Constant angle: an arc of a circle through $0$ and $1$, above the real axis, with $0$ and $1$ excluded,
+& \mk{B}{1}\mk{B}{1} & B1 arc through $0,1$ above the axis; B1 ends excluded. \\
+with centre $\frac12+\frac\ii2\cot\alpha$ and radius $\frac1{2\sin\alpha}$ (a semicircle if $\alpha=\frac\pi2$).
+& \mk{B}{1}\mk{B}{1} & Major arc for $\alpha<\frac\pi2$. \\
+\mpart{(ii)}
+The argument is negative, so $\operatorname{Im}z<0$, and the angle subtended is $\pi-\alpha$:
+& \mk{M}{1}\mk{A}{1} & \\
+this is the rest of the \emph{same} circle, below the real axis.
+& \mk{A}{1}\mk{E}{1} & Opposite angles of a cyclic quadrilateral. \\
+\mpart{(iii)}
+$|z-1|=|z|$: the line $\operatorname{Re}z=\frac12$, the perpendicular bisector of $OU$.
+& \mk{M}{1}\mk{A}{1} & \\
+\centering\begin{tikzpicture}[scale=1.6]
+\draw[->] (-0.8,0)--(1.8,0) node[right]{Re};
+\draw[->] (0,-0.6)--(0,1.5) node[above]{Im};
+\draw[very thick] (1,0) arc[start angle=-40,end angle=220,radius=0.6527];
+\draw[very thick,dashed] (0,0) arc[start angle=220,end angle=320,radius=0.6527];
+\draw[densely dotted,thick] (0.5,-0.6)--(0.5,1.45) node[right]{(iii)};
+\filldraw[fill=white] (0,0) circle (0.03) node[below left]{$0$};
+\filldraw[fill=white] (1,0) circle (0.03) node[below right]{$1$};
+\node at (1.25,0.95){(i)};\node at (0.9,-0.33){(ii)};
+\end{tikzpicture}
+& & Sketch marks are included above. \\
+\mpart{The cross-ratio}
+$w=\dfrac{z_1-z_2}{z_3-z_2}\cdot\dfrac{z_3-z_4}{z_1-z_4}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\arg w=\arg\dfrac{z_1-z_2}{z_3-z_2}+\arg\dfrac{z_3-z_4}{z_1-z_4}$ (mod $2\pi$).
+& \mk{M}{1} & \\
+With the points in order round the circle, these are the angles at $z_2$ and at $z_4$ of the quadrilateral, measured in
+the same sense,
+& \mk{M}{1}\mk{E}{1} & The sense of the angles must be addressed. \\
+which are opposite angles of a cyclic quadrilateral: $\arg w=\pm\pi$.
+& \mk{M}{1}\mk{A}{1} & As in (i) and (ii). \\
+Hence $w$ is real (indeed negative).
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who obtains $\arg w=0$ through an orientation error still concludes ``real'' but loses the E mark for
+the sense and the following A mark.
+\item Check: $z_k=1,\ii,-1,-\ii$ gives $w=-1$.
+\end{examnotes}
+\verified{the arcs at many points for three values of $\alpha$; (iii); $w$ real and negative for 500 random cyclic
+quadrilaterals of both orientations.}
+
+%% =====================================================================
+\question{11}{Throwing a wallet up a cliff}
+\self
+\qsummary{A catcher stands $d$ back from the top of a cliff of height $h$. Show that a thrower on the beach, free to
+choose position and angle, can reach them with speed $V$ exactly when $V^2\ge g(2h+d)$.}
+\begin{marktable}
+\mpart{At the height of the cliff top}
+The wallet must be at height at least $h$ above the cliff edge and at height $h$ at the catcher, a distance $d$
+further on, so the two points where the path is at height $h$ must be at least $d$ apart.
+& \mk{M}{1}\mk{A}{1} \mk{E}{1} & The clearance condition at the edge is the key idea. \\
+The catcher must be at the second (descending) point; otherwise the wallet meets the cliff face first.
+& \mk{E}{1} & \\
+Let the velocity at height $h$ have components $u$ (horizontal) and $\pm v$ (vertical). Energy:
+$u^2+v^2=V^2-2gh$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & Or from $y=x\tan\theta-\frac{gx^2}{2V^2}\sec^2\theta$. \\
+Time between the two points $=2v/g$,
+& \mk{M}{1}\mk{A}{1} & \\
+so their horizontal separation is $s=\dfrac{2uv}g$.
+& \mk{A}{1} & \\
+\mpart{Greatest separation}
+$2uv\le u^2+v^2$,
+& \mk{M}{1}\mk{M}{1} & Or calculus in $u^2$ or $\theta$. \\
+so $s\le\dfrac{V^2-2gh}g$,
+& \mk{A}{1} & \\
+with equality when $u=v$.
+& \mk{A}{1} & \\
+\mpart{Conclusion}
+\textbf{Only if:} a successful throw has $d\le s\le (V^2-2gh)/g$,
+& \mk{M}{1}\mk{E}{1} & \\
+so $V^2\ge g(2h+d)$.
+& \mk{A}{1} & AG. \\
+\textbf{If:} when $V^2\ge g(2h+d)$, choose the angle that makes $u=v$ at height $h$ ($u<V$, so it exists); then $s\ge d$,
+& \mk{M}{1}\mk{E}{1} & \\
+Stand so that the second crossing is exactly $d$ beyond the cliff edge: since $s\ge d$, the edge then lies between the
+two crossings, so the wallet clears it and reaches the catcher.
+& \mk{E}{1} & The thrower's position must be on the beach: it is, since the first crossing is at positive distance. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The result at cliff height is the ordinary maximum range $U^2/g$ with $U^2=V^2-2gh$; quoting that with a clear
+explanation earns the separation and maximisation marks.
+\item Proving only that $V^2\ge g(2h+d)$ is necessary loses the last three marks.
+\end{examnotes}
+\verified{the greatest separation $(V^2-2gh)/g$ for 30 random cases and the critical throw.}
+
+%% =====================================================================
+\question{12}{Two wheels joined by an elastic string}
+\self
+\qsummary{Two freely rotating wheels carry hanging masses and are joined by an elastic string between rim points at
+angle $\theta$ to the vertical. Show $\sin2\theta=mgd/(\lambda r)$ and count the equilibrium positions.}
+\begin{marktable}
+\mpart{Equilibrium}
+The string is horizontal with length $d+2r\sin\theta$, so its extension is $2r\sin\theta$
+& \mk{M}{1}\mk{A}{1} & \\
+and $T=\dfrac{\lambda\,(2r\sin\theta)}d$.
+& \mk{M}{1}\mk{A}{1} & Hooke's law. \\
+Moments about $C_1$: the tension acts $r\cos\theta$ below $C_1$, the hanging string has moment arm $r$:
+$T r\cos\theta=mgr$.
+& \mk{M}{1}\mk{M}{1} \mk{A}{1} & The tension in the hanging string is $mg$. \\
+So $\dfrac{2\lambda r\sin\theta\cos\theta}{d}=mg$, i.e.\ $\sin2\theta=\dfrac{mgd}{\lambda r}$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{Range of $\theta$}
+A slack string cannot hold the masses, so $\sin\theta>0$; and $T\cos\theta=mg>0$ needs $\cos\theta>0$.
+& \mk{M}{1}\mk{E}{1} & \\
+So $0<\theta<\frac\pi2$ and $0<2\theta<\pi$.
+& \mk{A}{1} & \\
+\mpart{Counting, with $k=mgd/(\lambda r)$}
+(i) none if $k>1$: $\lambda<\dfrac{mgd}r$.
+& \mk{B}{1}\mk{B}{1} & \\
+(ii) exactly one $\bigl(\theta=\frac\pi4\bigr)$ if $k=1$: $\lambda=\dfrac{mgd}r$.
+& \mk{B}{1}\mk{B}{1} & \\
+(iii) exactly two ($\theta_0$ and $\frac\pi2-\theta_0$) if $\lambda>\dfrac{mgd}r$.
+& \mk{B}{1}\mk{B}{1} & \\
+(iv) never: there is no value of $\lambda$ giving more than two.
+& \mk{B}{1}\mk{E}{1} & The E1 needs the restriction on $\theta$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question's diagram takes the same $\theta$ for both wheels, so this need not be proved. (It is in fact forced:
+both moment equations need the line $P_1P_2$ to be the same perpendicular distance from $C_1$ and $C_2$, so it is
+horizontal; then $\theta_2=\pm\theta_1$, and $\theta_2=-\theta_1$ leaves the string unstretched.)
+\item Solving $\sin2\theta=k$ over $0\le\theta<2\pi$ and claiming four positions when $k<1$ earns no mark in (iv): for
+$\pi<\theta<\frac{3\pi}2$ the string is slack.
+\end{examnotes}
+\verified{both wheels' moment equations solved with independent angles: two symmetric solutions
+($15^\circ$, $75^\circ$) for $k=\frac12$, none for $k=1.2$, merging at $45^\circ$ as $k\to1$.}
+
+%% =====================================================================
+\question{13}{Sliding to the edge of a table}
+\self
+\qsummary{A particle on a rough table is pulled by a hanging particle which hits the floor. Find when the first
+particle falls off, and show that for a bouncy enough second particle it stops before the second bounce.}
+\begin{marktable}
+\mpart{While the string is taut}
+$mg-T=ma$ and $T-\mu mg=ma$,
+& \mk{M}{1} & \\
+so $a=\tfrac12g(1-\mu)>0$.
+& \mk{A}{1} & \\
+When $P_2$ reaches the floor, both have moved $b$: $V^2=2ab=gb(1-\mu)$.
+& \mk{M}{1}\mk{A}{1} & \\
+(If $b\ge d$, $P_1$ reaches the edge first and falls; then $\frac b{2d-b}\ge1>\mu$ (for $b<2d$), consistent with the
+result.)
+& \mk{E}{1} & \\
+\mpart{$P_1$ after the string goes slack}
+It decelerates at $\mu g$ and could slide a further $\dfrac{V^2}{2\mu g}=\dfrac{b(1-\mu)}{2\mu}$.
+& \mk{M}{1}\mk{A}{1} & \\
+It falls iff $b+\dfrac{b(1-\mu)}{2\mu}>d$, i.e.\ $b(1+\mu)>2\mu d$,
+& \mk{M}{1}\mk{A}{1} & \\
+i.e.\ $\mu<\dfrac b{2d-b}$.
+& \mk{A}{1} & AG; ``if and only if'' needs reversible steps. \\
+\mpart{The bounce}
+$P_1$ comes to rest a time $t_1=\dfrac V{\mu g}$ after the impact.
+& \mk{M}{1}\mk{A}{1} & \\
+$P_2$ leaves the floor at speed $eV$
+& \mk{B}{1} & \\
+and returns after $t_2=\dfrac{2eV}g$.
+& \mk{M}{1}\mk{A}{1} & \\
+The string stays slack in between: $P_1$ has moved towards the edge and $P_2$ is above the floor, so the two ends are
+closer than the string length.
+& \mk{E}{1}\mk{E}{1} & This must be justified. \\
+$t_1<t_2\iff\dfrac1{\mu}<2e$,
+& \mk{M}{1}\mk{A}{1} & \\
+so if $e>\dfrac1{2\mu}$ then $P_1$ is at rest before the second bounce.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Energy for the first phase: $mgb=mV^2+\mu mgb$. Full marks.
+\item The condition $e>1/(2\mu)$ with $e\le1$ requires $\mu>\frac12$.
+\item If $b\ge 2d$ the printed inequality is meaningless (its denominator is not positive) and $P_1$ certainly falls;
+no credit depends on noticing this.
+\end{examnotes}
+\verified{both criteria against a direct calculation of the motion for 2000 random parameter sets.}
+
+%% =====================================================================
+\question{14}{Three pulleys}
+\self
+\qsummary{Two masses hang from fixed pulleys and a third from a movable pulley on the same string. Find the tension
+and show when the movable pulley stays at rest.}
+\begin{marktable}
+The string is light and the pulleys smooth and light, so the tension $T$ is the same throughout.
+& \mk{B}{1} & \\
+Let $a_1,a_2,a_3$ be the downward accelerations of $m_1,m_2,m_3$.
+& \mk{B}{1} & Signs defined. \\
+$m_1g-T=m_1a_1$,
+& \mk{M}{1}\mk{A}{1} & \\
+$m_2g-T=m_2a_2$,
+& \mk{M}{1}\mk{A}{1} & \\
+$m_3g-2T=m_3a_3$.
+& \mk{M}{1}\mk{A}{1} & Two strings support $P_3$. \\
+String length: $x_1+x_2+2x_3=$ constant,
+& \mk{M}{1}\mk{E}{1} & \\
+so $a_1+a_2+2a_3=0$.
+& \mk{A}{1} & \\
+Substituting: $4g=T\Bigl(\dfrac1{m_1}+\dfrac1{m_2}+\dfrac4{m_3}\Bigr)$,
+& \mk{M}{1}\mk{M}{1} \mk{A}{1} & \\
+$\boxed{T=\dfrac{4m_1m_2m_3g}{m_2m_3+m_1m_3+4m_1m_2}}$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{$P_3$ at rest}
+$a_3=g-\dfrac{2T}{m_3}=\dfrac{g\,[m_3(m_1+m_2)-4m_1m_2]}{m_2m_3+m_1m_3+4m_1m_2}$,
+& \mk{M}{1}\mk{A}{1} & \\
+which is zero when $4m_1m_2=m_3(m_1+m_2)$;
+& \mk{A}{1} & AG. \\
+and since the system starts from rest, $P_3$ remains at rest.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Starting from $a_3=0$, $T=\frac12m_3g$, $a_1=-a_2$ and deriving the condition proves only the converse of what is
+asked unless the steps are shown to reverse; award at most 2 of the last 4.
+\end{examnotes}
+\verified{the linear system solved symbolically for $T$ and $a_3$.}
+
+%% =====================================================================
+\question{15}{A symmetric random walk}
+\self
+\qsummary{For a simple symmetric walk, find the probability $\Prob(s)$ of being at $2,3,4$ or $5$ after $s$ steps,
+for small and general $s$, and find where it is greatest.}
+\begin{marktable}
+After $s$ steps with $h$ to the right, $x=2h-s$, which has the parity of $s$.
+& \mk{M}{1} & \\
+$s=5$: $x=3,5$: $\dfrac{\binom54+\binom55}{2^5}=\dfrac3{16}$.
+& \mk{A}{1} & AG. \\
+$s=6$: $x=2,4$: $\dfrac{\binom64+\binom65}{2^6}=\dfrac{21}{64}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{General expressions}
+$s=2k$: $h=k+1$ or $k+2$,
+& \mk{M}{1} & \\
+$\Prob(2k)=\Bigl[\dbinom{2k}{k+1}+\dbinom{2k}{k+2}\Bigr]2^{-2k}=\dbinom{2k+1}{k+2}2^{-2k}$
+& \mk{M}{1}\mk{A}{1} & Pascal's rule. \\
+$=\dbinom{2k+1}{k-1}\Bigl(\dfrac12\Bigr)^{2k}$.
+& \mk{A}{1} & AG. \\
+$s=2k+1$: $h=k+2$ or $k+3$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(2k+1)=\dbinom{2k+2}{k+3}2^{-2k-1}=\boxed{\dbinom{2k+2}{k-1}\Bigl(\dfrac12\Bigr)^{2k+1}}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Greatest value}
+$\dfrac{\Prob(2k+2)}{\Prob(2k)}=\dfrac{(2k+3)(k+1)}{2k(k+3)}\ge1\iff k\le3$,
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & \\
+with equality at $k=3$: the even maximum is $\Prob(6)=\Prob(8)=\dfrac{21}{64}$.
+& \mk{A}{1} & \\
+$\dfrac{\Prob(2k+3)}{\Prob(2k+1)}=\dfrac{(k+2)(2k+3)}{2k(k+4)}\ge1\iff k\le6$,
+& \mk{M}{1}\mk{A}{1} & \\
+so the odd maximum is $\Prob(13)=\Prob(15)=\dfrac{1001}{4096}<\dfrac{21}{64}$.
+& \mk{A}{1} & \\
+Hence $\Prob(s)$ is greatest when $\boxed{s=6\text{ or }8}$.
+& \mk{E}{1} & Both values needed. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The formulae hold for $k\ge1$; $\Prob(1)=0$ and $\Prob(3)=\frac18$.
+\item Listing values only as far as $\Prob(8)$ and stopping, with no argument that later values are smaller, earns at
+most 2 of the last 8 marks.
+\end{examnotes}
+\verified{$\Prob(5)$, $\Prob(6)$, both formulae for $k<40$ by exact counting, and both maxima for $s<200$.}
+
+%% =====================================================================
+\question{16}{Toffees and mints}
+\self
+\qsummary{Sweets are taken at random from packets of $n$ toffees and $m$ mints. Given that the first discovery of an
+empty packet happens on the $N$th reach, find the probability that it was the toffee packet.}
+\begin{marktable}
+Successive choices are independent, so each particular order of reaches has probability a product of $p$'s and $q$'s.
+& \mk{B}{1} & May be implicit in a correct product. \\
+\mpart{Toffees run out}
+For this, the first $N-1$ reaches contain exactly $n$ toffees and $N-1-n$ mints,
+& \mk{M}{1}\mk{A}{1} & \\
+with $N-1-n\le m$, and the $N$th is for a toffee.
+& \mk{E}{1} & \\
+$\Prob(T_N)=\dbinom{N-1}{n}p^nq^{N-1-n}$
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & \\
+$\qquad\qquad\times\,p=\dbinom{N-1}{n}p^{n+1}q^{N-1-n}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Mints run out}
+$\Prob(M_N)=\dbinom{N-1}{m}q^{m+1}p^{N-1-m}$
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & \\
+\mpart{The conditional probability}
+$\Prob(\text{toffee}\mid N)=\dfrac{\Prob(T_N)}{\Prob(T_N)+\Prob(M_N)}$
+& \mk{M}{1}\mk{M}{1} & \\
+$=\boxed{\dfrac{\binom{N-1}{n}p^{n+1}q^{N-1-n}}{\binom{N-1}{n}p^{n+1}q^{N-1-n}+\binom{N-1}{m}q^{m+1}p^{N-1-m}}}$
+& \mk{A}{1}\mk{A}{1} & Equivalently $\Bigl[1+\frac{\binom{N-1}m}{\binom{N-1}n}\bigl(\frac qp\bigr)^{m+n+2-N}\Bigr]^{-1}$. \\
+\mpart{Where it applies}
+$N$ can only satisfy $\min(m,n)+1\le N\le m+n+1$.
+& \mk{B}{1} & \\
+A binomial term is zero when the other packet would already have been found empty:
+& \mk{E}{1} & \\
+if $N\le n$ the probability is $0$;
+& \mk{B}{1} & \\
+if $N\le m$ it is $1$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question is read as asking for the probability \emph{conditional on} $N$. A candidate who gives the joint
+probability $\Prob(T_N)$, clearly labelled as such, earns at most the first 9 marks.
+\item Writing $\binom{N-1}{n}p^nq^{N-1-n}$ without the final factor $p$ (and likewise $q$) gives a wrong ratio; lose the
+M1 A1 for that factor and follow through.
+\end{examnotes}
+\verified{the formula against an exact step-by-step enumeration for all $n,m\le5$ and three values of $p$.}
+
+\end{document}

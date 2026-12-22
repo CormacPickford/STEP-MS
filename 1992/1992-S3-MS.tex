@@ -1,0 +1,775 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1992}{III}{https://step.maths.org/sites/default/files/stepdbquestions/92/92-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/92/92-S3.tex}
+
+\newcommand{\self}{\provenance{self}{Written for this project. No official scheme or published solution by a recognised
+source was found for this question.}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1992}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads both into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme, hints or solutions for 1992 were found, and S.~Siklos, \emph{Advanced
+Problems in Mathematics}, has no 1992 question in its contents. Every scheme in this document is
+\textbf{self-generated}: the solutions were worked from first principles. Final answers and key intermediate results
+were checked by computer algebra, simulation or numerical integration (\texttt{1992/verify/verify\_1992\_S3.py},
+56 checks, all pass). Answers were also compared with K.~McNulty's unreviewed worked solutions
+(\emph{Beyond STEP}, 1992), used only as a cross-check; no text or method was taken from it.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\gradeboundaries{}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}); none are invented here.}
+
+\subsection*{Errata in the database copy of the paper}
+The database paper is a retyped copy. The following need attention.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q10:} the range is printed as $-\frac14\pi<\theta<\frac14\theta$; it should be $-\frac14\pi<\theta<\frac14\pi$.
+\item \textbf{Q14:} ``find $\dot\theta$ in terms of $\theta$, $\lambda$ and $a$'': the answer necessarily involves the
+speed of projection $V$ as well. Accept answers in terms of $\theta,\lambda,a$ and $V$.
+\item \textbf{Q15:} the second formula holds for $a\le r\le a\sqrt2$, not for all $r\ge a$.
+\item \textbf{Q4, Q12:} cosmetic only (``A second of curves'' for ``A second set of curves''; a stray question mark
+after ``is $v$''). The diagrams in Q14 are not to scale.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\clearpage
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule\endhead
+1 & Two series expansions & $\ln2+\frac x2+\frac{x^2}8-\frac{x^4}{192}$; $1-\frac{13}6x^2+\frac{1327}{360}x^4$.\\
+2 & Powers of $\mathbf I+a\mathbf J$ & $p_k=\frac12[(1+2a)^k-1]$.\\
+3 & A circle and $x=t^2,y=t^3$ & Other intersections would satisfy $t^2+(r+s)t+r^2+rs+s^2+1=0$: none real.\\
+4 & Orthogonal trajectories & $xy'=y(1-y)$; $3x^2=2y^3-3y^2+8$.\\
+5 & A tetrahedron & $B,C=(4,2,12),(4,-10,0)$; $D=(-6,-2,4)$ or $(10,2,0)$.\\
+6 & Integrals of $x\sin^2nx/\sin^2x$ & $J_{n+1}=J_n=\frac{\pi^2}2$, $I_n=\frac{n\pi^2}2$.\\
+7 & Concurrency in a parallelogram & Proof by vectors.\\
+8 & Sums of $\cot^2$, $\tan^2$, $\cosec^2$ & By roots of a polynomial.\\
+9 & Tangents and diameters of an ellipse & Proof.\\
+10 & A rose loop and an ellipse & Equal perimeters; both areas $2\pi a^2$.\\
+11 & Particle and moving barrier & Speed $\frac{11}4V$ after the first impact.\\
+12 & Particle in a sliding bowl & $R=\dfrac{2mg\sin\theta\,(9-\sin^2\theta)}{(3-\sin^2\theta)^2}$.\\
+13 & Disc, string and particle & Proof.\\
+14 & String unwinding from a disc & $\dot\theta=\frac{V}{a\theta}\ee^{\lambda(\pi^2/4-\theta^2)}$; $T(\pi)=\frac{mV^2}{\pi a}\ee^{-3\lambda\pi^2/2}$.\\
+15 & A goat in a square field & Median $a\sqrt{2/\pi}$; conditional probability $\frac23-\frac{\sqrt3}{2\pi}$.\\
+16 & Misprints & $\binom{m+n}m p^m(1-p)^n$; unspotted count is Poisson.\\
+\bottomrule
+\end{longtable}}
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Two series expansions}
+\self
+\qsummary{(i) Prove two identities for $\mathrm f(x)=\ln(1+\ee^x)$ and expand it to $x^4$. (ii) Explain the form of
+the expansions of $1/(\sinh x\cosh2x)$ and of $x$ times it, and expand the latter to $x^4$.}
+\begin{marktable}
+\mpart{(i)}
+$\f'(x)=\dfrac{\ee^x}{1+\ee^x}$,
+& \mk{B}{1} & \\
+so $\ln\f'(x)=x-\ln(1+\ee^x)=x-\f(x)$.
+& \mk{E}{1} & AG. \\
+Differentiating, $\dfrac{\f''}{\f'}=1-\f'$, so $\f''=\f'-(\f')^2$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$\f(0)=\ln2$, $\f'(0)=\frac12$, $\f''(0)=\frac14$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\f'''=\f''-2\f'\f''$, so $\f'''(0)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\f''''=\f'''-2(\f'')^2-2\f'\f'''$, so $\f''''(0)=-\frac18$.
+& \mk{A}{1} & \\
+$\f(x)=\ln2+\dfrac x2+\dfrac{x^2}8-\dfrac{x^4}{192}+\cdots$
+& \mk{M}{1}\mk{A}{1} & M1 Maclaurin with the factorials. \\
+\mpart{(ii)}
+As $x\to0$, $\sinh x\to0$ and $\cosh2x\to1$, so $\g(x)$ is unbounded; a series in non-negative powers would tend to a
+finite limit.
+& \mk{E}{1} & \\
+$x\g(x)=\dfrac{x}{\sinh x}\cdot\dfrac1{\cosh2x}$, and $\dfrac{\sinh x}x=1+\dfrac{x^2}6+\dfrac{x^4}{120}+\cdots$ has
+constant term $1\ne0$, so both factors can be expanded.
+& \mk{E}{1} & \\
+$x\g(x)$ is even, since $\sinh$ is odd and $\cosh$ even; so only even powers occur.
+& \mk{E}{1} & \\
+$\dfrac x{\sinh x}=1-\dfrac{x^2}6+\dfrac{7x^4}{360}-\cdots$
+& \mk{M}{1}\mk{A}{1} & Binomial expansion of the reciprocal. \\
+$\dfrac1{\cosh2x}=1-2x^2+\dfrac{10}3x^4-\cdots$
+& \mk{M}{1}\mk{A}{1} & \\
+$x\g(x)=1-\dfrac{13}6x^2+\dfrac{1327}{360}x^4+\cdots$
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Expanding $\ln(1+\ee^x)=\ln2+\ln\bigl(1+\frac12(x+\frac{x^2}2+\cdots)\bigr)$ directly is ``otherwise'' and fully acceptable.
+\end{examnotes}
+\verified{both identities and both expansions by computer algebra.}
+
+%% =====================================================================
+\question{2}{Powers of a matrix}
+\self
+\qsummary{For $\mathbf A=\mathbf I+a\mathbf J$ ($\mathbf J$ the all-ones $2\times2$ matrix), prove formulae for
+$\mathbf A^2$, $\mathbf A^3$, find $\mathbf A^4$, and prove the general form of $\mathbf A^k$.}
+\begin{marktable}
+$\mathbf J^2=\begin{pmatrix}2&2\\2&2\end{pmatrix}=2\mathbf J$.
+& \mk{M}{1}\mk{A}{1} \mk{B}{1} & B1 for $\mathbf{IJ}=\mathbf{JI}=\mathbf J$ (used in the products). \\
+$\mathbf A^2=\mathbf I+2a\mathbf J+a^2\mathbf J^2=\mathbf I+(2a+2a^2)\mathbf J$
+& \mk{M}{1}\mk{A}{1} & \\
+and $\tfrac12[(1+2a)^2-1]=2a+2a^2$.
+& \mk{E}{1} & AG. \\
+$\mathbf A^3=\mathbf A^2\mathbf A=\mathbf I+(3a+6a^2+4a^3)\mathbf J$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\mathbf I+\tfrac12[(1+2a)^3-1]\mathbf J$.
+& \mk{E}{1} & AG. \\
+$\mathbf A^4=\mathbf I+\tfrac12[(1+2a)^4-1]\mathbf J$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & Or $\mathbf I+(4a+12a^2+16a^3+8a^4)\mathbf J$; a calculation is needed. A1 for the matching ``similar form''. \\
+Suggest $p_k=\tfrac12[(1+2a)^k-1]$.
+& \mk{B}{1}\mk{B}{1} & \\
+Base: $k=1$ gives $p_1=a$. \checkmark
+& \mk{B}{1} & \\
+Step: $\mathbf A^{k+1}=(\mathbf I+p_k\mathbf J)(\mathbf I+a\mathbf J)$
+& \mk{M}{1} & \\
+$=\mathbf I+\bigl(a+p_k(1+2a)\bigr)\mathbf J$,
+& \mk{A}{1} & \\
+and $a+\tfrac12(1+2a)^{k+1}-\tfrac12(1+2a)=\tfrac12[(1+2a)^{k+1}-1]=p_{k+1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So the result holds for all $k\ge1$ by induction.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Otherwise'': by the binomial theorem, $\mathbf J^r=2^{r-1}\mathbf J$, so
+$\mathbf A^k=\mathbf I+\frac12\sum_{r\ge1}\binom kr(2a)^r\mathbf J$. Or diagonalise (eigenvalues $1+2a$ and $1$).
+\item The formula also holds for $k=0$, and for negative $k$ if $a\ne-\frac12$; this is not required.
+\end{examnotes}
+\verified{$\mathbf J^2=2\mathbf J$ and $\mathbf A^k=\mathbf I+p_k\mathbf J$ for $-4\le k\le10$ symbolically.}
+
+%% =====================================================================
+\question{3}{A circle meeting a semicubical parabola}
+\self
+\qsummary{Sketch $x=t^2$, $y=t^3$. A circle through $O$ meets it again at parameters $r,s$: show these satisfy a
+quartic of a given form, and that there are no other real intersections.}
+\begin{marktable}
+\mpart{Sketch}
+\centering\begin{tikzpicture}[scale=0.75,baseline={([yshift=-2ex]current bounding box.north)}]
+\draw[->] (-1,0)--(4,0) node[right]{$x$};
+\draw[->] (0,-3.2)--(0,3.4) node[above]{$y$};
+\draw[very thick,domain=-1.42:1.42,samples=120] plot ({\x*\x},{\x*\x*\x});
+\node[below left] at (0,0){$O$};
+\node at (3.1,2.2){$y^2=x^3$};
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1} \mk{B}{1}\mk{B}{1} & B1 only $x\ge0$; B1 symmetry in the $x$-axis; B1 cusp at $O$ with horizontal tangent; B1 curving away (convex upper branch). \\
+\mpart{The quartic}
+A circle through $O$ is $x^2+y^2+2gx+2fy=0$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & A1 form, A1 no constant term because it passes through $O$. \\
+On $C_1$: $t^4+t^6+2gt^2+2ft^3=0$,
+& \mk{M}{1}\mk{A}{1} & \\
+i.e.\ $t^2(t^4+t^2+2ft+2g)=0$.
+& \mk{A}{1} & \\
+Since $r,s\ne0$, they are roots of $t^4+t^2+at+b=0$ with $a=2f$, $b=2g$.
+& \mk{E}{1} & AG. \\
+\mpart{No further real intersections}
+Write $t^4+t^2+at+b=(t-r)(t-s)(t^2+ut+v)$.
+& \mk{M}{1} & \\
+No $t^3$ term: $u=r+s$.
+& \mk{M}{1}\mk{A}{1} & \\
+Coefficient of $t^2$: $v-u(r+s)+rs=1$, so $v=r^2+rs+s^2+1$.
+& \mk{M}{1}\mk{A}{1} & \\
+The other parameters satisfy $t^2+(r+s)t+r^2+rs+s^2+1=0$,
+with discriminant $(r+s)^2-4(r^2+rs+s^2+1)=-2(r^2+s^2)-(r+s)^2-4<0$.
+& \mk{M}{1}\mk{A}{1} \mk{E}{1} & The negativity must be shown. \\
+So it has no real roots: $O$, $R$, $S$ are the only real intersections.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Otherwise'': $h(t)=t^4+t^2+at+b$ has $h''(t)=12t^2+2>0$, so it is strictly convex and has at most two real
+roots. This is complete and earns all the last nine marks.
+\end{examnotes}
+\verified{the factorisation and discriminant symbolically, and the intersections for 200 random $r,s$.}
+
+%% =====================================================================
+\question{4}{Orthogonal trajectories}
+\self
+\qsummary{Sketch members of $y=x/(x-a)$; find and sketch the orthogonal curve through $(1,-1)$, after deriving the two
+differential equations.}
+\begin{marktable}
+\mpart{The family $S_1$}
+$y=1+\dfrac{a}{x-a}$: asymptotes $x=a$, $y=1$; each curve passes through $O$ with gradient $-1/a$.
+& \mk{B}{1}\mk{B}{1} \mk{B}{1} & B1 asymptotes; B1 through $O$; B1 branches on the correct sides ($a>0$ decreasing through $O$, $a<0$ increasing). \\
+Four curves $a=\pm1,\pm2$ drawn (see figure below).
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{Differential equation of $S_1$}
+From $y(x-a)=x$: $y'(x-a)+y=1$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $x-a=x/y$,
+& \mk{M}{1} & Eliminating $a$. \\
+so $x\dfrac{\dd y}{\dd x}=y(1-y)$.
+& \mk{A}{1} & \\
+\mpart{The family $S_2$}
+At an intersection the product of the two gradients is $-1$.
+& \mk{B}{1} & \\
+Replace $\dfrac{\dd y}{\dd x}$ by $-1\Big/\dfrac{\dd y}{\dd x}$: $-x\Big/\dfrac{\dd y}{\dd x}=y(1-y)$,
+& \mk{M}{1} & \\
+so $x=y(y-1)\dfrac{\dd y}{\dd x}$.
+& \mk{A}{1} & AG. \\
+Separate: $\displaystyle\int x\,\dd x=\int(y^2-y)\,\dd y$, so $\tfrac12x^2=\tfrac13y^3-\tfrac12y^2+c$,
+& \mk{M}{1}\mk{A}{1} & \\
+and through $(1,-1)$: $\boxed{3x^2=2y^3-3y^2+8}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Sketch of this member}
+\centering\begin{tikzpicture}[baseline={([yshift=-2ex]current bounding box.north)}]
+\begin{axis}[width=\linewidth,height=6.4cm,axis lines=middle,xmin=-4.4,xmax=4.4,ymin=-2.6,ymax=3.8,
+ xtick={-2,-1,1,2},ytick={-1,1},xlabel={$x$},ylabel={$y$},samples=200,
+ restrict y to domain=-6:8,unbounded coords=jump]
+\foreach \A in {-2,-1,1,2}{
+ \addplot[black!55,domain=-4.4:\A-0.12]{x/(x-\A)};
+ \addplot[black!55,domain=\A+0.12:4.4]{x/(x-\A)};}
+\addplot[very thick,domain=-1.214:3.3,samples=300,variable=\t]({sqrt(max(0,(2*\t^3-3*\t^2+8)/3))},{\t});
+\addplot[very thick,domain=-1.214:3.3,samples=300,variable=\t]({-sqrt(max(0,(2*\t^3-3*\t^2+8)/3))},{\t});
+\draw[dashed,black!40] (axis cs:-4.4,1)--(axis cs:4.4,1);
+\foreach \A/\X/\An in {1/1.45/west,2/2.85/west,-1/-1.45/east,-2/-2.85/east}{
+ \edef\tmp{\noexpand\node[anchor=\An,font=\noexpand\scriptsize,black!70] at (axis cs:\X,3.45) {$a=\A$};}\tmp}
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(1,-1)};
+\node[anchor=west,font=\footnotesize] at (axis cs:1.05,-1.05) {$(1,-1)$};
+\node[anchor=north west,font=\footnotesize] at (axis cs:0.05,-1.25) {$y\approx-1.21$};
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1} \mk{B}{1}\mk{B}{1} & B1 symmetric about the $y$-axis; B1 single lowest point with horizontal tangent on $x=0$; B1 through $(1,-1)$; B1 vertical tangents where it crosses $y=0$ and $y=1$, then widening upwards. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question asks for the sketch of the $S_2$ curve before the equation is derived; accept a sketch drawn from the
+perpendicularity condition if it has these features.
+\item The turning values of $h(y)=2y^3-3y^2+8$ are $h(0)=8$ and $h(1)=7$, both positive, so there is only one real root
+of $h$ and the curve is a single branch.
+\end{examnotes}
+\verified{the differential equations for each sketched member and for the solution, the point $(1,-1)$ and the single
+real root $y\approx-1.214$.}
+
+%% =====================================================================
+\question{5}{A tetrahedron and its circumsphere}
+\self
+\qsummary{A tetrahedron is symmetrical about a plane through $A$ and $D$; given $A$, the circumcentre $Y$ and
+$\overrightarrow{AY}=3\overrightarrow{YN}$, find $BN$, $B$, $C$ and then $D$ from the angle $AYD$.}
+\begin{marktable}
+$\overrightarrow{AY}=(3,-6,6)$, so $\overrightarrow{YN}=(1,-2,2)$ and $N=(4,-4,6)$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & \\
+Radius $R=|AY|=9$,
+& \mk{B}{1} & \\
+and $YN=3$.
+& \mk{B}{1} & \\
+$B$ and $C$ are reflections in $y+z=2$, so $BC$ is perpendicular to the plane, direction $(0,1,1)$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $N$ lies on the plane ($-4+6=2$). $YN$ lies in the plane, so $YN\perp BC$.
+& \mk{E}{1} & \\
+$BN^2=R^2-YN^2=81-9=72$, so $BN=6\sqrt2$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$B,C=N\pm6\sqrt2\,\dfrac{(0,1,1)}{\sqrt2}$: $\boxed{(4,2,12)\text{ and }(4,-10,0)}$.
+& \mk{M}{1}\mk{A}{1} & Either labelling. \\
+\mpart{The point $D$}
+$D$ is in the plane, so $\overrightarrow{YD}=(u,v,-v)$,
+& \mk{M}{1} & \\
+with $|YD|=9$: $u^2+2v^2=81$.
+& \mk{A}{1} & \\
+$\overrightarrow{YA}\cdot\overrightarrow{YD}=81\times\tfrac13=27$, and $\overrightarrow{YA}=(-3,6,-6)$,
+& \mk{M}{1} & \\
+so $-3u+12v=27$, i.e.\ $u=4v-9$.
+& \mk{A}{1} & \\
+Substituting: $18v^2-72v=0$, so $v=0$ or $4$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\boxed{D=(-6,-2,4)\ \text{or}\ (10,2,0)}$.
+& \mk{A}{1}\mk{A}{1} & One each. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The ``two alternative answers'' for $B$ and $C$ are the two ways of labelling the pair.
+\item Both choices of $D$ give a genuine tetrahedron (volume 288).
+\end{examnotes}
+\verified{$N$, $R$, $B$, $C$, both points $D$ and the volume.}
+
+%% =====================================================================
+\question{6}{Integrals of $x\sin^2nx/\sin^2x$}
+\self
+\qsummary{Show $I_n-I_{n-1}=J_n$ for two families of integrals, find a reduction formula for $J_n$, and deduce the area
+under $y=x\sin^2nx/\sin^2x$ on $[0,\pi]$.}
+\begin{marktable}
+$\sin^2nx-\sin^2(n-1)x=\tfrac12\bigl[\cos2(n-1)x-\cos2nx\bigr]$
+& \mk{M}{1}\mk{A}{1} & Or $\sin(A-B)\sin(A+B)$. \\
+$=\sin x\,\sin(2n-1)x$.
+& \mk{A}{1} & \\
+Hence $I_n-I_{n-1}=\displaystyle\int_0^\pi\frac{x\sin(2n-1)x}{\sin x}\,\dd x=J_n$.
+& \mk{M}{1}\mk{A}{1} & AG. (With $I_0=0$ this also holds for $n=1$.) \\
+\mpart{Reduction formula}
+$J_{n+1}-J_n=\displaystyle\int_0^\pi x\,\frac{\sin(2n+1)x-\sin(2n-1)x}{\sin x}\,\dd x$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\displaystyle\int_0^\pi2x\cos2nx\,\dd x$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\Bigl[\dfrac{x\sin2nx}{n}\Bigr]_0^\pi-\displaystyle\int_0^\pi\frac{\sin2nx}{n}\,\dd x$
+& \mk{M}{1}\mk{A}{1} & By parts. \\
+$=0+\Bigl[\dfrac{\cos2nx}{2n^2}\Bigr]_0^\pi=0$, so $J_{n+1}=J_n$.
+& \mk{A}{1} & \\
+\mpart{The area}
+$J_1=\displaystyle\int_0^\pi x\,\dd x=\frac{\pi^2}2$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $J_n=\dfrac{\pi^2}2$ for every $n\ge1$.
+& \mk{A}{1} & \\
+$I_1=\dfrac{\pi^2}2$,
+& \mk{B}{1} & \\
+and $I_n=I_1+\displaystyle\sum_{k=2}^nJ_k=\frac{n\pi^2}2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y\ge0$ on $[0,\pi]$ (the singularities at the ends are removable), so the area is $I_n=\frac12n\pi^2$.
+& \mk{B}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using $\int_0^\pi x\,\mathrm F(\sin x)\,\dd x=\frac\pi2\int_0^\pi\mathrm F(\sin x)\,\dd x$ to remove the factor $x$ is valid
+here and may be used throughout.
+\end{examnotes}
+\verified{$I_n$ and $J_n$ for $n\le8$ by high-precision quadrature.}
+
+%% =====================================================================
+\question{7}{Three concurrent lines in a parallelogram}
+\self
+\qsummary{$P$ on $AB$ and $R$ on $AD$ define a smaller parallelogram $APQR$ inside $ABCD$; prove $BR$, $CQ$, $DP$ are
+concurrent.}
+\begin{marktable}
+Take $A$ as origin, $\overrightarrow{AB}=\vect b$, $\overrightarrow{AD}=\vect d$ (not parallel).
+& \mk{B}{1} & \\
+$C=\vect b+\vect d$,
+& \mk{B}{1} & \\
+$P=\alpha\vect b$, $R=\beta\vect d$ $(0\le\alpha,\beta\le1)$,
+& \mk{B}{1} & \\
+$Q=\alpha\vect b+\beta\vect d$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{$BR$ meets $DP$}
+On $BR$: $(1-s)\vect b+s\beta\vect d$. On $DP$: $t\alpha\vect b+(1-t)\vect d$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & \\
+Since $\vect b,\vect d$ are not parallel, $1-s=t\alpha$ and $s\beta=1-t$,
+& \mk{M}{1}\mk{E}{1} & The E1 is for the independence reason. \\
+giving $s=\dfrac{1-\alpha}{1-\alpha\beta}$ and the point
+$\vect x=\dfrac{\alpha(1-\beta)\,\vect b+\beta(1-\alpha)\,\vect d}{1-\alpha\beta}$.
+& \mk{A}{1} & \\
+\mpart{It lies on $CQ$}
+$CQ$: $\bigl(\alpha+u(1-\alpha)\bigr)\vect b+\bigl(\beta+u(1-\beta)\bigr)\vect d$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & \\
+Matching the $\vect b$ components gives $u=\dfrac{-\alpha\beta}{1-\alpha\beta}$,
+& \mk{M}{1}\mk{A}{1} & \\
+and then $\beta+u(1-\beta)=\dfrac{\beta(1-\alpha)}{1-\alpha\beta}$, as required.
+& \mk{M}{1}\mk{A}{1} & The second component must be checked. \\
+Hence $BR$, $CQ$ and $DP$ pass through one point.
+& \mk{E}{1} & \\
+This needs $\alpha\beta\ne1$: if $P=B$ and $R=D$ then $BR$ and $DP$ coincide and $CQ$ is undefined.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The problem is affine, so a candidate may take the parallelogram to be a unit square and use coordinates; this is
+valid if the reduction is stated. Ceva-type or similar-triangle proofs are also acceptable.
+\end{examnotes}
+\verified{that the point found lies on all three lines, symbolically in $\alpha,\beta$.}
+
+%% =====================================================================
+\question{8}{Sums of squared cotangents}
+\self
+\qsummary{Express $\sin(2n+1)\theta$ as a polynomial in $\cot\theta$ times a power of $\sin\theta$, identify the roots of
+a polynomial, and evaluate the sums of $\cot^2$, $\tan^2$ and $\cosec^2$ of $k\pi/(2n+1)$.}
+\begin{marktable}
+By de Moivre, $\sin(2n+1)\theta=\operatorname{Im}(\cos\theta+\ii\sin\theta)^{2n+1}
+=\sin^{2n+1}\theta\,\operatorname{Im}(\cot\theta+\ii)^{2n+1}$.
+& \mk{M}{1}\mk{M}{1} \mk{A}{1} & \\
+Imaginary terms come from even powers $\cot^{2r}\theta$, with coefficient $\binom{2n+1}{2r}\ii^{2(n-r)+1}$, giving the
+stated sum.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The roots}
+For $\theta_k=\frac{k\pi}{2n+1}$, $k=1,\dots,n$: $\sin(2n+1)\theta_k=0$ and $\sin\theta_k\ne0$,
+& \mk{M}{1}\mk{E}{1} & \\
+so with $x=\cot^2\theta_k$, $\displaystyle\sum(-1)^r\binom{2n+1}{2r}x^r=0$ (multiply by $(-1)^n$).
+& \mk{A}{1} & \\
+The $\theta_k$ lie in $(0,\frac\pi2)$, so these are $n$ distinct numbers; the polynomial has degree $n$, so they are all
+its roots.
+& \mk{E}{1}\mk{E}{1} & Distinctness; degree. \\
+\mpart{(i)}
+Sum of roots $=\dbinom{2n+1}{2n-2}\Big/\dbinom{2n+1}{2n}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{(2n+1)(2n)(2n-1)}{6(2n+1)}=\dfrac{n(2n-1)}3$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(ii)}
+$\tan^2\theta_k=1/x_k$, so we need the sum of the reciprocals of the roots,
+& \mk{M}{1}\mk{A}{1} & Or reverse the polynomial. \\
+$=-c_1/c_0=\dbinom{2n+1}2=n(2n+1)$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(iii)}
+$\cosec^2\theta_k=1+\cot^2\theta_k$,
+& \mk{M}{1} & \\
+so the sum is $n+\dfrac{n(2n-1)}3=\dfrac{2n(n+1)}3$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The identity requires $\sin\theta\ne0$ (otherwise read it as a limit); no penalty for not saying so in the first part.
+\end{examnotes}
+\verified{the identity, the roots and all three sums for $n\le10$.}
+
+%% =====================================================================
+\question{9}{An ellipse referred to a focus}
+\self
+\qsummary{For an ellipse with focus $S$ and axis inclined at $45^\circ$, given in polar form about $S$, find the tangent
+gradient at parameter $\alpha$, and a relation between the parameters of the ends of a diameter.}
+\begin{marktable}
+\mpart{Gradient}
+With axes along and perpendicular to $SA$: $X=r\cos\theta$, $Y=r\sin\theta$, $r=\dfrac{\ell}{1+e\cos\theta}$.
+& \mk{B}{1} & \\
+$\dfrac{\dd r}{\dd\theta}=\dfrac{\ell e\sin\theta}{(1+e\cos\theta)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd X}{\dd\theta}=\dfrac{-\ell\sin\theta}{(1+e\cos\theta)^2}$,\quad
+$\dfrac{\dd Y}{\dd\theta}=\dfrac{\ell(\cos\theta+e)}{(1+e\cos\theta)^2}$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & \\
+The $x,y$ axes are at $-45^\circ$ to these: $x=\text{const}+\frac{X-Y}{\sqrt2}$, $y=\text{const}+\frac{X+Y}{\sqrt2}$,
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & Equivalently, use $\theta+\frac\pi4$ as the polar angle. \\
+so $\dfrac{\dd y}{\dd x}=\dfrac{-\sin\alpha+\cos\alpha+e}{-\sin\alpha-\cos\alpha-e}
+=\dfrac{\sin\alpha-\cos\alpha-e}{\sin\alpha+\cos\alpha+e}$.
+& \mk{A}{1} & AG. \\
+\mpart{Ends of a diameter}
+An ellipse is symmetric about its centre, so the tangents at the ends of a diameter are parallel.
+& \mk{M}{1}\mk{E}{1} & \\
+In the $X,Y$ frame the tangent directions $(-\sin\theta,\cos\theta+e)$ are parallel:
+$\sin\alpha(\cos\beta+e)=\sin\beta(\cos\alpha+e)$,
+& \mk{M}{1}\mk{A}{1} & \\
+i.e.\ $\sin(\alpha-\beta)+e(\sin\alpha-\sin\beta)=0$.
+& \mk{A}{1} & \\
+$2\sin\frac{\alpha-\beta}2\bigl[\cos\frac{\alpha-\beta}2+e\cos\frac{\alpha+\beta}2\bigr]=0$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $\sin\frac{\alpha-\beta}2\ne0$ as the points are distinct.
+& \mk{E}{1} & \\
+So $(1+e)\cos\frac\alpha2\cos\frac\beta2+(1-e)\sin\frac\alpha2\sin\frac\beta2=0$,
+giving $\tan\frac\alpha2\tan\frac\beta2=-\dfrac{1+e}{1-e}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative: the centre is at distance $ae$ from $S$ on $\theta=\pi$; impose collinearity of the two points and the
+centre, or use the reflective focal chord properties. Full credit if complete.
+\item For the major axis ($\alpha=0$, $\beta=\pi$) the product is to be understood as a limit.
+\end{examnotes}
+\verified{the gradient against a numerical derivative, and the relation for 300 random diameters.}
+
+%% =====================================================================
+\question{10}{A rose loop and an ellipse}
+\self
+\qsummary{Sketch one loop $r=4a\cos2\theta$; show it has the same perimeter as the ellipse $x=2a\cos\phi$,
+$y=a\sin\phi$ without evaluating the integrals, and the same area. (The database misprints the range as ending at
+$\frac14\theta$.)}
+\begin{marktable}
+\mpart{Sketch}
+\centering\begin{tikzpicture}[scale=1.1,baseline={([yshift=-2ex]current bounding box.north)}]
+\draw[->] (-0.4,0)--(4.6,0);
+\draw[very thick,domain=-45:45,samples=150] plot ({4*cos(2*\x)*cos(\x)},{4*cos(2*\x)*sin(\x)});
+\draw[dashed,black!50] (0,0)--(1.5,1.5) node[right]{$\theta=\frac\pi4$};
+\draw[dashed,black!50] (0,0)--(1.5,-1.5) node[right]{$\theta=-\frac\pi4$};
+\node[below right] at (4,0){$4a$};\node[left] at (0,0.15){$O$};
+\end{tikzpicture}
+& \mk{B}{1}\mk{B}{1} \mk{B}{1}\mk{B}{1} & B1 single closed loop through $O$; B1 symmetric about $\theta=0$; B1 furthest point $(4a,0)$; B1 tangent to $\theta=\pm\frac\pi4$ at $O$. \\
+\mpart{Perimeters}
+For $C$: $\Bigl(\dfrac{\dd s}{\dd\theta}\Bigr)^2=r^2+\Bigl(\dfrac{\dd r}{\dd\theta}\Bigr)^2
+=16a^2(\cos^22\theta+4\sin^22\theta)$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & \\
+$L_C=4a\displaystyle\int_{-\pi/4}^{\pi/4}\sqrt{\cos^22\theta+4\sin^22\theta}\,\dd\theta$
+& \mk{A}{1} & \\
+$=2a\displaystyle\int_{-\pi/2}^{\pi/2}\sqrt{\cos^2u+4\sin^2u}\,\dd u$ $(u=2\theta)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=4a\displaystyle\int_0^{\pi/2}\sqrt{\cos^2u+4\sin^2u}\,\dd u$ (even integrand).
+& \mk{A}{1} & \\
+For $E$: $L_E=a\displaystyle\int_0^{2\pi}\sqrt{4\sin^2\phi+\cos^2\phi}\,\dd\phi$
+& \mk{M}{1}\mk{A}{1} & \\
+$=4a\displaystyle\int_0^{\pi/2}\sqrt{4\sin^2\phi+\cos^2\phi}\,\dd\phi$ by symmetry, so $L_C=L_E$.
+& \mk{M}{1}\mk{E}{1} & AG. The symmetry must be mentioned. \\
+\mpart{Areas}
+$A_C=\dfrac12\displaystyle\int_{-\pi/4}^{\pi/4}16a^2\cos^22\theta\,\dd\theta$
+& \mk{M}{1}\mk{A}{1} & \\
+$=2\pi a^2$,
+& \mk{A}{1} & \\
+and $A_E=\pi(2a)(a)=2\pi a^2$, so the areas are equal.
+& \mk{B}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Evaluating the elliptic integral numerically for both curves does not answer ``without evaluating the integrals''.
+\end{examnotes}
+\verified{the two perimeters and two areas by numerical quadrature.}
+
+%% =====================================================================
+\question{11}{A particle and a moving barrier}
+\self
+\qsummary{A particle projected from a wall meets a barrier moving towards it with constant deceleration; find the time
+of impact and speed after it, and show when the particle next strikes the barrier after rebounding off the wall.}
+\begin{marktable}
+Measure $x$ from the wall. Particle: $x_P=Vt$.
+& \mk{B}{1} & \\
+Barrier: $x_B=\tfrac{75}{32}VT-4Vt+\tfrac{2V}{T}t^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+With $\tau=t/T$, $x_P=x_B$ gives $64\tau^2-160\tau+75=0$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\tau=\frac58$ or $\frac{15}8$; the first impact is at $t=\frac58T$.
+& \mk{M}{1}\mk{A}{1} & AG. The choice of root must be stated. \\
+\mpart{The impact}
+Barrier velocity at this time: $-4V+4Vt/T=-\tfrac32V$.
+& \mk{M}{1}\mk{A}{1} & \\
+Relative velocity before is $\tfrac52V$; after, $-\tfrac54V$
+& \mk{M}{1}\mk{A}{1} & Restitution relative to the moving barrier. \\
+so the particle's velocity is $-\tfrac32V-\tfrac54V=-\tfrac{11}4V$: speed $\boxed{\tfrac{11}4V}$.
+& \mk{A}{1} & \\
+\mpart{Return}
+Impact at $x=\tfrac58VT$; time to the wall $\frac{5VT/8}{11V/4}=\frac5{22}T$, so it arrives at $t=\tfrac{75}{88}T$
+& \mk{M}{1}\mk{A}{1} & \\
+and leaves with speed $\tfrac{11}8V$.
+& \mk{M}{1}\mk{A}{1} & \\
+Then $x_P=\tfrac{11}8V\bigl(t-\tfrac{75}{88}T\bigr)$, and $x_P=x_B$ gives $128\tau^2-344\tau+225=0$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\tau=\frac98$ or $\frac{25}{16}$: the next collision is at $t=\tfrac98T$.
+& \mk{A}{1} & AG. Verifying $x_P(\frac98T)=x_B(\frac98T)=\frac38VT$ only: A0 here unless it is shown to be the first. \\
+The barrier moves away from the particle just after the first impact (relative velocity $\tfrac54V$ and increasing), so
+it does not catch it again before the wall.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Treating the barrier as fixed in the restitution law gives speed $\frac12V$ and scores M0 for that step.
+\end{examnotes}
+\verified{all three events by solving the motion numerically.}
+
+%% =====================================================================
+\question{12}{A particle in a sliding bowl}
+\self
+\qsummary{A particle slides from the rim of a smooth hemispherical bowl on a frictionless carriage. Relate the bowl's
+speed to $\dot\theta$, find it as a function of $\theta$, and find the reaction between particle and bowl.}
+\begin{marktable}
+\mpart{Momentum}
+Relative to the bowl, $P$ moves with velocity $a\dot\theta(-\sin\theta,-\cos\theta)$ (axes: towards the starting side, and
+upwards).
+& \mk{M}{1}\mk{A}{1} & \\
+No horizontal external force: $2mV+m(V-a\dot\theta\sin\theta)=0$,
+& \mk{M}{1}\mk{A}{1} & $V$ the bowl's velocity. \\
+so $V=\tfrac13a\dot\theta\sin\theta=v$, i.e.\ $3v=a\dot\theta\sin\theta$.
+& \mk{A}{1} & AG. \\
+\mpart{Energy}
+$P$ has horizontal velocity $v-3v=-2v$ and vertical velocity $-a\dot\theta\cos\theta=-3v\cot\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\tfrac12(2m)v^2+\tfrac12m(4v^2+9v^2\cot^2\theta)=mga\sin\theta$,
+& \mk{M}{1}\mk{A}{1} & \\
+$v^2\bigl(3+\tfrac92\cot^2\theta\bigr)=ga\sin\theta$,
+& \mk{M}{1} & \\
+$v^2=\dfrac{2ga\sin^3\theta}{3(3-\sin^2\theta)}$.
+& \mk{A}{1} & AG. \\
+\mpart{Reaction}
+The only horizontal force on the bowl is from the particle: $2m\dfrac{\dd v}{\dd t}=R\cos\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd v}{\dd t}=\dfrac{\dd(v^2)}{\dd\theta}\cdot\dfrac{\dot\theta}{2v}=\dfrac{3}{2a\sin\theta}\dfrac{\dd(v^2)}{\dd\theta}$
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd(v^2)}{\dd\theta}=\dfrac{2ga}{3}\cdot\dfrac{\sin^2\theta\cos\theta\,(9-\sin^2\theta)}{(3-\sin^2\theta)^2}$
+& \mk{M}{1}\mk{A}{1} & \\
+$\boxed{R=\dfrac{2mg\sin\theta\,(9-\sin^2\theta)}{(3-\sin^2\theta)^2}}$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & Final A1 for the simplified form. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Checks worth a marker's glance: $R=0$ at $\theta=0$ and $R=4mg$ at $\theta=\frac\pi2$.
+\item Writing the radial equation $R-mg\sin\theta=ma\dot\theta^2$ in the bowl's frame without the term from the bowl's
+acceleration is wrong and loses the reaction marks after the method mark.
+\end{examnotes}
+\verified{the three results along a numerical solution of the Lagrange equations.}
+
+%% =====================================================================
+\question{13}{A disc, an elastic string and a particle}
+\self
+\qsummary{A disc with a particle on its rim is pulled round by an elastic string partly wrapped on it. Show the string's
+end $P$ reaches the point of tangency $C$, and find the vertical reaction at the axle then.}
+\begin{marktable}
+Moment of inertia: disc $\tfrac12m(2b)^2=2mb^2$, particle $4mb^2$, total $6mb^2$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & \\
+Turn the disc through $\phi$ from the start ($Q$ starts level with $O$ and rises). Stretched length
+$=\pi b+2b(\tfrac\pi2-\phi)$,
+& \mk{M}{1} & \\
+so the extension is $\pi b-2b\phi$,
+& \mk{A}{1} & \\
+and the tension is $kmg\Bigl(1-\dfrac{2\phi}\pi\Bigr)$.
+& \mk{A}{1} & \\
+Energy: $3mb^2\dot\phi^2+2mgb\sin\phi+\dfrac{kmg(\pi b-2b\phi)^2}{2\pi b}=\dfrac{kmg\pi b}{2}$,
+& \mk{M}{1}\mk{A}{1} \mk{A}{1} & One A1 for kinetic and gravitational, one for elastic terms. \\
+giving $3b\dot\phi^2=2g\Bigl[k\phi\Bigl(1-\dfrac\phi\pi\Bigr)-\sin\phi\Bigr]$.
+& \mk{A}{1} & \\
+\mpart{$P$ reaches $C$}
+Need the bracket to be positive on the whole of $0<\phi\le\frac\pi2$. Since $k>\frac4\pi$ it exceeds
+$\mathrm G(\phi)=\frac4\pi\phi\bigl(1-\frac\phi\pi\bigr)-\sin\phi$.
+& \mk{M}{1}\mk{E}{1} & Checking only $\phi=\frac\pi2$ is not enough. \\
+$\mathrm G(0)=\mathrm G(\frac\pi2)=0$; $\mathrm G'(0)>0$, $\mathrm G'(\frac\pi2)=0$ and $\mathrm G''=\sin\phi-\frac8{\pi^2}$ changes sign once,
+so $\mathrm G'$ is positive then negative: $\mathrm G\ge0$.
+& \mk{M}{1}\mk{E}{1} & Any valid proof that $\sin\phi\le\frac4{\pi^2}\phi(\pi-\phi)$, or of the positivity. \\
+So the disc does not come to rest before $\phi=\frac\pi2$, and $P$ reaches $C$.
+& \mk{E}{1} & \\
+\mpart{The reaction at $C$}
+At $\phi=\frac\pi2$: $\dot\phi^2=\dfrac{g(k\pi-4)}{6b}$,
+& \mk{A}{1} & \\
+the string is just slack ($T=0$) and $Q$ is at the top, so $\ddot\phi=0$.
+& \mk{B}{1} & \\
+The acceleration of $Q$ is $2b\dot\phi^2$ downwards; for disc and particle $R-2mg=-m\,(2b\dot\phi^2)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $R=2mg-\dfrac{mg(k\pi-4)}3=\dfrac{mg(10-\pi k)}3$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who shows only that $\dot\phi^2>0$ at $\phi=\frac\pi2$ loses four of the five marks for reaching $C$.
+\item $R$ is negative if $k>10/\pi$; the axle then pulls the disc downwards. This is consistent.
+\end{examnotes}
+\verified{the motion integrated numerically for four values of $k$, and the inequality on a fine grid.}
+
+%% =====================================================================
+\question{14}{A string unwinding from a fixed disc}
+\self
+\qsummary{A particle on a string unwinding from a fixed disc on a table: find its coordinates and acceleration
+components, then its angular rate under friction proportional to speed squared, and the tension at $\theta=\pi$.}
+\begin{marktable}
+\mpart{Position and acceleration}
+$Q=a(\cos\theta,\sin\theta)$ and the free string has length $QP=a\theta$, along the tangent,
+& \mk{M}{1} & \\
+so $x=a\cos\theta+a\theta\sin\theta$ (AG) and $y=a\sin\theta-a\theta\cos\theta$.
+& \mk{E}{1}\mk{B}{1} & \\
+$\dot x=a\theta\dot\theta\cos\theta$, $\dot y=a\theta\dot\theta\sin\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\ddot x=a(\dot\theta^2+\theta\ddot\theta)\cos\theta-a\theta\dot\theta^2\sin\theta$,
+$\ddot y=a(\dot\theta^2+\theta\ddot\theta)\sin\theta+a\theta\dot\theta^2\cos\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Resolving along $(-\sin\theta,\cos\theta)$ ($P$ to $Q$) and $(\cos\theta,\sin\theta)$:
+$a\theta\dot\theta^2$ and $a\dot\theta^2+a\theta\ddot\theta$.
+& \mk{A}{1} & AG. \\
+\mpart{With friction}
+The speed is $v=a\theta\dot\theta$, the velocity being perpendicular to $PQ$; friction acts opposite to it and the
+tension along $PQ$.
+& \mk{B}{1}\mk{B}{1} & \\
+Perpendicular to $PQ$: $m(a\dot\theta^2+a\theta\ddot\theta)=-\dfrac{2\lambda m}{a}(a\theta\dot\theta)^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\dfrac{\ddot\theta}{\dot\theta}=-\Bigl(\dfrac1\theta+2\lambda\theta\Bigr)\dot\theta$.
+& \mk{A}{1} & AG. \\
+Integrating: $\ln\dot\theta=-\ln\theta-\lambda\theta^2+\text{const}$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $B$, $\theta=\frac\pi2$ and $v=V$, so $\dot\theta=\dfrac{2V}{\pi a}$:
+$\boxed{\dot\theta=\dfrac{V}{a\theta}\,\ee^{\lambda(\pi^2/4-\theta^2)}}$.
+& \mk{M}{1}\mk{A}{1} & See errata: $V$ must appear. \\
+\mpart{Tension}
+Along $PQ$: $\mathsf T=ma\theta\dot\theta^2$,
+& \mk{M}{1} & \\
+so at $\theta=\pi$: $\boxed{\mathsf T=\dfrac{mV^2}{\pi a}\,\ee^{-3\lambda\pi^2/2}}$.
+& \mk{M}{1}\mk{A}{1} & M1 substituting $\dot\theta$ at $\theta=\pi$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who measures the initial angle as $\theta=0$ at $B$ has misread the set-up: at $B$ the string is parallel to
+$OA$, so $\theta=\frac\pi2$.
+\item Leaving the answer as $\dot\theta=K\ee^{-\lambda\theta^2}/\theta$ with $K$ undetermined earns M1 A1 for the integration only.
+\end{examnotes}
+\verified{both acceleration components symbolically; the formulae for $\dot\theta$ and the tension against a numerical
+solution.}
+
+%% =====================================================================
+\question{15}{A goat in a square field}
+\self
+\qsummary{For a point uniform in a square of side $a$, find the distribution of its distance $R$ from a corner, its
+median and density; then, tethered to that corner by a chain of length $a$, the chance it is more than $a/2$ from a
+given side.}
+\begin{marktable}
+For $0<r\le a$: $\Prob(R<r)=\dfrac{\pi r^2}{4a^2}$.
+& \mk{B}{1}\mk{B}{1} & \\
+For $a\le r\le a\sqrt2$ the region is two right-angled triangles and a sector.
+& \mk{M}{1} & A diagram is enough. \\
+Each triangle has area $\tfrac12a\sqrt{r^2-a^2}$,
+& \mk{A}{1} & \\
+and angle $\cos^{-1}(a/r)$ at $O$,
+& \mk{B}{1} & \\
+so the sector has area $\tfrac12r^2\bigl(\tfrac\pi2-2\cos^{-1}\tfrac ar\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Adding and dividing by $a^2$ gives $\Bigl(\dfrac{r^2}{a^2}-1\Bigr)^{1/2}+\dfrac{\pi r^2}{4a^2}-\dfrac{r^2}{a^2}\cos^{-1}\dfrac ar$.
+& \mk{A}{1} & AG. \\
+\mpart{Median}
+$\Prob(R<a)=\frac\pi4>\frac12$, so the median $M<a$:
+& \mk{M}{1} & \\
+$\dfrac{\pi M^2}{4a^2}=\dfrac12$, $M=a\sqrt{2/\pi}$.
+& \mk{A}{1} & \\
+\mpart{Density}
+$\f(r)=\dfrac{\pi r}{2a^2}$ for $0<r<a$,
+& \mk{B}{1} & \\
+and for $a<r<a\sqrt2$, differentiating,
+$\dfrac{r}{a\sqrt{r^2-a^2}}+\dfrac{\pi r}{2a^2}-\dfrac{2r}{a^2}\cos^{-1}\dfrac ar-\dfrac{r^2}{a^2}\cdot\dfrac{a}{r\sqrt{r^2-a^2}}$,
+& \mk{M}{1}\mk{M}{1} \mk{A}{1} & M1 product rule, M1 derivative of $\cos^{-1}(a/r)$. \\
+so $\f(r)=\dfrac{\pi r}{2a^2}-\dfrac{2r}{a^2}\cos^{-1}\dfrac ar$; and $\f=0$ otherwise.
+& \mk{A}{1}\mk{B}{1} & \\
+\mpart{Tethered}
+Now uniform on the quarter disc of area $\tfrac14\pi a^2$.
+& \mk{B}{1} & \\
+Area more than $\frac a2$ from $OC$: $\displaystyle\int_{a/2}^a\sqrt{a^2-x^2}\,\dd x=a^2\Bigl(\frac\pi6-\frac{\sqrt3}8\Bigr)$,
+& \mk{M}{1}\mk{A}{1} & Or sector minus triangle. \\
+so the probability is $\boxed{\dfrac23-\dfrac{\sqrt3}{2\pi}}\approx0.391$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The formula printed for $r\ge a$ is valid only up to $r=a\sqrt2$; beyond that the probability is 1 and the density 0.
+\end{examnotes}
+\verified{the distribution function by simulation, the density by numerical differentiation, the median and the
+tethered probability.}
+
+%% =====================================================================
+\question{16}{Spotting misprints}
+\self
+\qsummary{The number of misprints is Poisson and each is spotted independently. Find the chance of spotting $m$ of
+$m+n$, and show the number missed, given $m$ spotted, is Poisson.}
+\begin{marktable}
+\mpart{(i)}
+Binomial: $\dbinom{m+n}{m}p^m(1-p)^n$.
+& \mk{M}{1}\mk{A}{1} \mk{A}{1}\mk{A}{1} & M1 binomial; A1 coefficient, A1 $p^m$, A1 $q^n$. \\
+\mpart{(ii)}
+Let $q=1-p$. Missing exactly $n$ given $m$ spotted means there are $m+n$ misprints, where $N$, the total, is Poisson:
+& \mk{B}{1}\mk{B}{1} & \\
+$\Prob(\text{missed }n\mid\text{spot }m)=\dfrac{\Prob(N=m+n\text{ and spot }m)}{\Prob(\text{spot }m)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Numerator $=\dfrac{\ee^{-\lambda}\lambda^{m+n}}{(m+n)!}\cdot\dfrac{(m+n)!}{m!\,n!}p^mq^n$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\ee^{-\lambda}\dfrac{(\lambda p)^m}{m!}\cdot\dfrac{(\lambda q)^n}{n!}$.
+& \mk{A}{1} & \\
+$\Prob(\text{spot }m)=\displaystyle\sum_{k=0}^\infty\frac{\ee^{-\lambda}\lambda^{m+k}}{(m+k)!}\binom{m+k}{m}p^mq^k$
+& \mk{M}{1}\mk{M}{1} \mk{A}{1} & Total probability over all totals. \\
+$=\ee^{-\lambda}\dfrac{(\lambda p)^m}{m!}\displaystyle\sum_{k=0}^\infty\frac{(\lambda q)^k}{k!}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\ee^{-\lambda p}\dfrac{(\lambda p)^m}{m!}$.
+& \mk{A}{1} & \\
+Dividing: $\ee^{-\lambda+\lambda p}\dfrac{(\lambda q)^n}{n!}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{(1-p)^n\lambda^n}{n!}\ee^{-(1-p)\lambda}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Quoting that the spotted and missed counts are independent Poisson variables (thinning) without proof earns at most
+the M1 A1 for the conditional probability and the final A1.
+\end{examnotes}
+\verified{both Poisson distributions numerically for three $(\lambda,p)$ pairs.}
+
+\end{document}
