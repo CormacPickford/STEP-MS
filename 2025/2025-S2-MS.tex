@@ -1,0 +1,680 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.0}}
+\raggedbottom
+\addtolength{\textheight}{14mm}
+\setlist[itemize]{itemsep=0pt,topsep=2pt}
+\linespread{0.94}
+\AtBeginDocument{\setlength{\parskip}{3pt}}
+\setpaper{2025}{2}{https://www.ocr.org.uk/Images/750486-2025-past-papers.zip}{}
+\newcommand{\MS}{Cambridge, \emph{Sixth Term Examination Paper Mathematics 2 [9470] 2025: Examiners' Report and Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 2, 2025}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Paper 9470 is in OCR's official archive of the 2025
+STEP papers (file \emph{STEP 2 2025 Question paper.pdf} inside the zip):\\
+{\footnotesize\url{https://www.ocr.org.uk/Images/750486-2025-past-papers.zip}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, in \MS{} (98 pages), read from
+the same official OCR zip.\\
+The mark scheme pages for every question and the examiners' report were read. The marks are the official ones (the
+official G marks, for graphs, are shown here as B). The working has been written out for this project, and the guidance
+column summarises the official guidance in our own words. Where the official scheme has a slip, the correct working is
+given and the difference is stated. Notes marked ``project note'' are this project's additions, not Cambridge's. Final
+answers and key intermediate results were checked by computer algebra, numerical computation or exhaustive search
+(\texttt{2025/verify/verify\_2025\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{92}{75}{61}{35}{7.35&22.78&38.05&75.42}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2025} (\url{https://www.ocr.org.uk/Images/741440-explanation-of-results-for-step-2025.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count. The only misprint found in the question paper is a doubled word in Q10(i) (``that that''). The official scheme
+has these slips; none changes a mark:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q1(iv):} after proving that $(1,-3)$ is a local maximum, it concludes with ``$(-1,3)$''.
+\item \textbf{Q1(iv), guidance:} the $x$-intercepts are given as $(\pm\sqrt{5/2},0)$. The positive one is
+$\bigl(\frac52,0\bigr)$.
+\item \textbf{Q8(iii):} ``$\sum a_k+c=\sum b_k+c$'' is written where $\sum(a_k+c)=\sum(b_k+c)$ is meant.
+\item \textbf{Q8(iv), misprint:} one element is printed $n+n+8$ for $n+8$.
+\item \textbf{Q9(iv):} it says the sum and the product of the roots are both $-1$. The product is wrong: the two roots
+other than $\frac13$ have sum $-\frac43$ and product $\frac19$ (so both are negative, as it concludes).
+\item \textbf{Q12(iii):} the inequality $2-\sqrt2<r<2+\sqrt2$ is written with $r$ in place of $\lambda$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\newpage
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.26\linewidth} p{0.59\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & The Min function & $x=1,\frac32,3$; $m=2$: $x=0,1$; $m=6$: $-2\le x\le0$ or $x\ge2$; turning points
+$\bigl(\mp\sqrt{5/6},\pm\frac{10}3\sqrt{5/6}\bigr)$, $(1,-3)$, $\bigl(\frac54,-\frac{25}8\bigr)$.\\
+2 & Equations with $|z+b|$ & $z^3+|z+2|^2=4$: $z=0,\ \omega,\ \omega^2,\ -2\omega,\ -2\omega^2$.\\
+3 & The graph of $\ln x/x$ & $(x+2)^x>x^{x+2}$; $\sqrt2^{\,9}>9^{\sqrt2}$; $8^{\sqrt[3]3}>(\sqrt[3]3)^8$.\\
+4 & Floor function & $f_n\equiv0$; the sum is $\lfloor x\rfloor$ for $x\ge0$ and $\lfloor x\rfloor+1$ for $x<0$.\\
+5 & Substitutions in integrals & $r=s+\frac p2-2$; $p=2+\frac2k$, $q=2+2k$.\\
+6 & Circles and a parabola & $r^2=\frac{(a-c)^2}2$; $d=c+2k$, $p^2=2kc+3k^2$.\\
+7 & $\ddot x=2x\dot x$ & $\frac a{1-at}$; $p\tan\bigl(pt+\arctan\frac ap\bigr)$;
+$q\,\frac{(a+q)+(a-q)\ee^{2qt}}{(a+q)-(a-q)\ee^{2qt}}$.\\
+8 & Balanced partitions & $\{2,3,5,8\},\{1,4,6,7\}$; $\{1,4,6,7,10,11,13,16\}$ and its complement.\\
+9 & Two swinging particles & $e=\frac13$, $v^2=\frac92\sqrt2\,rg$, $U^2=\bigl(2+\frac{3\sqrt2}2\bigr)rg$.\\
+10 & Rod held by two strings & $\cos\theta+\sin\theta=\frac{2\lambda}{mg}$.\\
+11 & Dice games & $\frac1{k+1}$; $\frac{2k}{(k+1)^2}$; $\bigl(1+(n+1)x\bigr)(1+x)^{n-1}$;
+$\frac1k\bigl(1+\frac1{2k}\bigr)^{2k-2}$.\\
+12 & Poisson differences & $\max d_r$ at $r=1$ iff $1<\lambda<2+\sqrt2$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{The Min function}
+\provenance{official}{\MS, Q1. Working written out here; graphs redrawn.}
+\qsummary{$\operatorname{Min}(a,b)$ is the smaller of $a$ and $b$. Sketch a graph built from it, solve equations
+involving it, and find the turning points of $y=2\operatorname{Min}(x^2,x^3)-5x$ and sketch the curve.}
+
+\begin{marktable}
+\mpart{(i)}
+$\operatorname{Min}(x^2,2x)=x^2$ for $0\le x\le2$, and $2x$ otherwise. & \mk{B}{1} & \\
+Graph: the line $y=2x$ for $x<0$ and for $x>2$; & \mk{B}{1} & Two pieces of the \emph{same} line through $O$.\\
+the parabola $y=x^2$ between, with $(2,4)$ marked. & \mk{B}{1} & Gradient $0$ at $O$ (report).\\
+\mpart{(ii)}
+$0\le x\le2$: $2x^2-5x+3=(x-1)(2x-3)=0$, so $x=1,\frac32$. & \mk{B}{1} & Must be in the final answer.\\
+Otherwise $4x=5x-3$, so $x=3$. & \mk{B}{1} & Must be in the final answer.\\
+All three lie in the ranges used: $x=1,\ \frac32,\ 3$. & \mk{E}{1} & Evidence that at least one value was checked.\\
+\mpart{(iii)}
+$\operatorname{Min}(x^3,4x)=x^3$ when $x(x-2)(x+2)\le0$, i.e. $x\le-2$ or $0\le x\le2$. & \mk{B}{1} &
+Or: solve all four equations and check each root.\\
+The equations: $x\le-2$: $x^3+2x=mx$; $\;-2<x<0$: $6x=mx$; $\;0\le x\le2$: $x^3+x^2=mx$; $\;x>2$: $6x=mx$.
+& \mk{B}{1} & All four cases, for $m=2$ and $6$ or general $m$.\\
+$m=2$: only $x(x+2)(x-1)=0$ gives roots in range: $x=0,\ 1$. & \mk{B}{1} & \\
+$m=6$: $x=-2$; all of $-2<x<0$; $x(x+3)(x-2)=0$ gives $0,2$; all $x>2$. So $-2\le x\le0$ & \mk{B}{1} & \\
+or $x\ge2$. & \mk{B}{1} & \\
+\mpart{(iv)}
+$\operatorname{Min}(x^2,x^3)=x^3$ for $x\le1$ and $x^2$ for $x>1$. & \mk{B}{1} & \\
+At $x=1$: $\frac{\dd}{\dd x}(2x^3-5x)=1>0$ and $\frac{\dd}{\dd x}(2x^2-5x)=-1<0$, so the curve rises then falls:
+$(1,-3)$ is a local maximum. & \mk{E}{1} & AG.\\
+$x<1$: $6x^2=5$, points $\Bigl(\pm\sqrt{\frac56},\mp\frac{10}3\sqrt{\frac56}\Bigr)$. & \mk{B}{1} &
+Maximum at $-\sqrt{5/6}$, minimum at $+\sqrt{5/6}$.\\
+$x>1$: $4x=5$, $x=\frac54$. Both stationary $x$-values satisfy their range conditions. & \mk{E}{1} & \\
+The fourth point is $\bigl(\frac54,-\frac{25}8\bigr)$. & \mk{B}{1} & \\
+Sketch: through $O$, correct shape for $x<1$; & \mk{B}{1} & Turning points at similar heights above and below
+(ratio at most 2).\\
+correct shape for $x>1$; & \mk{B}{1} & \\
+crosses the axis at $\bigl(-\sqrt{5/2},0\bigr)$ and $\bigl(\frac52,0\bigr)$, with a corner-type maximum at $(1,-3)$;
+& \mk{B}{1} & \\
+the minimum at $x=\frac54$ is lower than that at $\sqrt{5/6}$, since $\frac{250}{27}=\frac{1250}{135}<
+\frac{625}{64}=\frac{1250}{128}$. & \mk{B}{1} & Needs justification and correct coordinates.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.40\linewidth,axis lines=middle,xmin=-1.6,xmax=3.2,ymin=-2.8,ymax=5.8,xtick={2},ytick={4},
+  title={(i)},ticklabel style={font=\footnotesize}]
+\addplot[thick,domain=-1.4:0]{2*x};\addplot[thick,domain=0:2]{x^2};\addplot[thick,domain=2:2.8]{2*x};
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(2,4)};
+\end{axis}
+\end{tikzpicture}\qquad
+\begin{tikzpicture}
+\begin{axis}[width=0.52\linewidth,axis lines=middle,xmin=-2,xmax=3.2,ymin=-4,ymax=4,xtick={-1.581,2.5},
+  xticklabels={$-\sqrt{5/2}$,$\frac52$},ytick={-3},title={(iv)},ticklabel style={font=\footnotesize},samples=90]
+\addplot[thick,domain=-1.85:1]{2*x^3-5*x};\addplot[thick,domain=1:3.05]{2*x^2-5*x};
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-0.913,3.043) (0.913,-3.043) (1,-3) (1.25,-3.125)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: zero gradient at $O$ was often not shown in (i); the factor $2$ was often dropped in (ii);
+$6x=6x$ was often solved as $x=0$ (or $0,1$) instead of holding on a whole interval; few justified the relative heights
+of the two minima.
+\end{examnotes}
+\verified{(ii) and (iii) roots by sign-change search on the Min functions; all turning points and the height
+comparison.}
+
+%% =====================================================================
+\question{2}{Equations involving $|z+b|$}
+\provenance{official}{\MS, Q2. Working written out here.}
+\qsummary{Show that roots of $z^2+|z+b|=a$ ($a,b$ real) are real or purely imaginary; show particular cases lack one
+kind of root, or have both; then solve $z^3+|z+2|^2=4$.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+$|z+b|$ and $a$ are real, so $z^2$ is real. & \mk{B}{1} & Or equate imaginary parts of a correct equation.\\
+With $z=x+\ii y$: $z^2=x^2-y^2+2\ii xy$, so $2xy=0$. & \mk{M}{1} & \\
+$x=0$ ($z$ purely imaginary) or $y=0$ ($z$ real). & \mk{E}{1} & Both cases explained.\\
+\mpart{(i)(b)}
+$z=\ii y$: $-y^2+\sqrt{\frac{25}4+y^2}=\frac72$ & \mk{M}{1} & \\
+$\Rightarrow y^4+6y^2+6=0$ & \mk{A}{1} & Brackets expanded.\\
+The left side is positive for real $y$ (both roots in $y^2$ are negative), so there is no such root. & \mk{E}{1} & \\
+\mpart{(i)(c)}
+$z=x$ real: $x^2+\bigl|x+\frac72\bigr|=\frac52$ & \mk{M}{1} & \\
+Two cases: $x\ge-\frac72$ and $x<-\frac72$. & \mk{M}{1} & \\
+$x\ge-\frac72$: $x^2+x+1=0$, discriminant $-3$, no real roots. & \mk{E}{1} & \\
+$x<-\frac72$: $x^2-x-6=0$, $x=3,-2$, neither in range. & \mk{E}{1} & \\
+\mpart{(i)(d)}
+$z=\ii y$: $-y^2+\sqrt{b^2+y^2}=\frac12\ \Rightarrow\ y^4=b^2-\frac14$ & \mk{M}{1} & Or set up the IVT.\\
+$b>\frac12$ makes the right side positive, so there is a purely imaginary root. & \mk{E}{1} & \\
+$z=x$: $x^2+|x+b|=\frac12$ & \mk{M}{1} & \\
+For $x\ge-b$: $x^2+x+b-\frac12=0$, $x=\dfrac{-1\pm\sqrt{3-4b}}2$, real since $b<\frac34$. & \mk{A}{1} & \\
+$\dfrac{-1+\sqrt{3-4b}}2>-\frac12>-b$, so this root satisfies the equation: there is a real root. & \mk{E}{1} &
+The range condition must be checked.\\
+\mpart{(ii)}
+$z^3=4-|z+2|^2$ is real, so $z=k\omega^n$ with $k$ real, $\omega=\ee^{2\pi\ii/3}$, $n=0,1,2$ (equivalently
+$y(3x^2-y^2)=0$). & \mk{B}{1} & \\
+$n=0$: $k^3+k^2+4k=0$ & \mk{M}{1} & \\
+$k(k^2+k+4)=0$ with discriminant $-15$: only $k=0$. & \mk{A}{1} & \\
+$n\ne0$: $|k\omega+2|^2=k^2-2k+4$, so $k^3+k^2-2k=0$ & \mk{M}{1} & \\
+$k(k-1)(k+2)=0$. Roots: $z=0,\ \omega,\ \omega^2,\ -2\omega,\ -2\omega^2$. & \mk{A}{1} & All non-zero roots;
+completeness must be clear.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: in (i)(c) and (d) many analysed only one sign of the modulus, or showed a positive
+discriminant without showing that a root lies in the valid range.
+\end{examnotes}
+\verified{the five roots of (ii) and a numerical search for any others; (i)(b)--(d) by root counting.}
+
+%% =====================================================================
+\question{3}{Inequalities from the graph of $\ln x/x$}
+\provenance{official}{\MS, Q3. Working written out here; graph redrawn.}
+\qsummary{Sketch $y=\ln x/x$ and use it to compare pairs of powers such as $3^\pi,\pi^3$, up to $8^{\sqrt[3]3}$ and
+$(\sqrt[3]3)^8$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{\dd y}{\dd x}=\dfrac{1-\ln x}{x^2}=0$ at $x=\ee$. & \mk{B}{1} & \\
+$x=0$ is a vertical asymptote, the curve rises and crosses at $(1,0)$, & \mk{B}{1} & \\
+to a maximum at $(\ee,1/\ee)$, then falls towards $y=0$. & \mk{B}{1} & \\
+\mpart{(ii)(a)}
+$\ee<3<\pi$, where the graph is decreasing: $\dfrac{\ln3}3>\dfrac{\ln\pi}\pi$. & \mk{M}{1} & Reference to
+$\ee<3<\pi$ (can be on the graph).\\
+$\pi\ln3>3\ln\pi$, so $3^\pi>\pi^3$. & \mk{A}{1} & cso.\\
+\mpart{(ii)(b)}
+$\sqrt5<\frac94<\ee$, where the graph is increasing. & \mk{E}{1} & Both inequalities acknowledged.\\
+$\dfrac{\ln\sqrt5}{\sqrt5}<\dfrac{\ln\frac94}{\frac94}$ & \mk{M}{1} & \\
+$\frac94\ln\sqrt5<\sqrt5\ln\frac94$, so $\bigl(\frac94\bigr)^{\sqrt5}>\sqrt5^{\,9/4}$. & \mk{A}{1} & cso.\\
+\mpart{(iii)}
+$1<x<2<\ee$, so $\dfrac{\ln x}x<\dfrac{\ln2}2$; and $\ee<x+2<4$, so $\dfrac{\ln4}4<\dfrac{\ln(x+2)}{x+2}$.
+& \mk{M}{1} & Alternative: M1 for correct graphs of $\frac{\ln x}x$ and $\frac{\ln(x+2)}{x+2}$, M1 for their
+intersection at $x=2$.\\
+$\dfrac{\ln4}4=\dfrac{\ln2}2$, so $\dfrac{\ln x}x<\dfrac{\ln(x+2)}{x+2}$ & \mk{M}{1} & dM.\\
+so $(x+2)\ln x<x\ln(x+2)$: $\;(x+2)^x$ is the larger. & \mk{A}{1} & \\
+\mpart{(iv)}
+$9^{\sqrt2}=3^{2\sqrt2}$ and $\sqrt2^{\,9}=\bigl(\sqrt2^{\,3}\bigr)^3=(2\sqrt2)^3$, so the two inequalities are
+equivalent. & \mk{E}{1} & Both directions; a chain of $\Rightarrow$ only is not enough.\\
+$\ee^2<8<9$, so $\ee<2\sqrt2<3$. & \mk{B}{1} & \\
+$\dfrac{\ln2\sqrt2}{2\sqrt2}>\dfrac{\ln3}3$, so $(2\sqrt2)^3>3^{2\sqrt2}$ & \mk{M}{1} & \\
+so $\sqrt2^{\,9}$ is larger than $9^{\sqrt2}$. & \mk{A}{1} & Alternative M1 M1 A1: maximum of $\ln x/\sqrt x$ at
+$\ee^2$, compare $x=8,9$.\\
+\mpart{(v)}
+$8^{\sqrt[3]3}=2^{3\sqrt[3]3}$ & \mk{B}{1} & \\
+$(\sqrt[3]3)^8=\bigl(3\sqrt[3]3\bigr)^2$ & \mk{B}{1} & \\
+$(3\sqrt[3]3)^3=81>64$, so $\ee<4<3\sqrt[3]3$. & \mk{M}{1} & Working needed.\\
+$\dfrac{\ln2}2=\dfrac{\ln4}4>\dfrac{\ln(3\sqrt[3]3)}{3\sqrt[3]3}$ & \mk{M}{1} & Alternative: $2^t-t^2$ is zero at
+$t=4$ and increasing for $t\ge4$ (M1, then A1).\\
+$2^{3\sqrt[3]3}>(3\sqrt[3]3)^2$, so $8^{\sqrt[3]3}$ is larger. & \mk{A}{1} & Logic in the right direction.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.6\linewidth,height=4.2cm,axis lines=middle,xmin=-0.3,xmax=10,ymin=-0.8,ymax=0.6,
+  xtick={1,2.718},xticklabels={$1$,$\ee$},ytick={0.368},yticklabels={$1/\ee$},samples=150,
+  ticklabel style={font=\footnotesize}]
+\addplot[thick,domain=0.6:10]{ln(x)/x};
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(2.718,0.368) (1,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: some showed that the result implies the ordering instead of the reverse; (v) was found very
+hard, usually for want of the equivalent comparison.
+\end{examnotes}
+\verified{each comparison at high precision, (iii) on a fine grid of $x$.}
+
+%% =====================================================================
+\question{4}{Sums of integer parts}
+\provenance{official}{\MS, Q4. Working written out here.}
+\qsummary{Prove $\lfloor x+n\rfloor=\lfloor x\rfloor+n$, show that
+$\sum_{k=0}^{n-1}\lfloor x+\frac kn\rfloor-\lfloor nx\rfloor$ vanishes identically, and use the case $n=2$ to sum
+$\sum_{k\ge0}\bigl\lfloor\frac{x+2^k}{2^{k+1}}\bigr\rfloor$.}
+
+\begin{marktable}
+\mpart{(i)}
+Let $\delta=x-\lfloor x\rfloor\in[0,1)$. Then $x+n=(\lfloor x\rfloor+n)+\delta$. & \mk{M}{1} & \\
+$\lfloor x\rfloor+n$ is an integer and $\delta<1$, so $\lfloor x+n\rfloor=\lfloor x\rfloor+n$. & \mk{E}{1} & \\
+\mpart{(ii)(a)}
+$f_n\bigl(x+\frac1n\bigr)-f_n(x)=\bigl(\lfloor x+1\rfloor-\lfloor x\rfloor\bigr)-
+\bigl(\lfloor nx+1\rfloor-\lfloor nx\rfloor\bigr)$ & \mk{M}{1} & The other terms cancel.\\
+$=1-1=0$ by (i). & \mk{A}{1} & AG.\\
+\mpart{(ii)(b)}
+For $0\le t<\frac1n$: $t+\frac kn<1$ for $0\le k\le n-1$, so each $\lfloor t+\frac kn\rfloor=0$. & \mk{E}{1} & \\
+Also $nt<1$, so $\lfloor nt\rfloor=0$. & \mk{E}{1} & \\
+Hence $f_n(t)=0$. & \mk{E}{1} & \\
+\mpart{(ii)(c)}
+By repeating (a) (in either direction), $f_n\bigl(y+\frac mn\bigr)=f_n(y)$ for every integer $m$. & \mk{M}{1} & \\
+Every $x$ is $t+\frac mn$ with $0\le t<\frac1n$, $m\in\mathbb Z$, so $f_n(x)=0$. & \mk{E}{1} & E0 if only $x\ge0$ is
+covered.\\
+\mpart{(iii)(a)}
+Let $x=2m+\delta$, $0\le\delta<2$. $\lfloor\frac x2\rfloor=m$; $\lfloor\frac{x+1}2\rfloor=m$ or $m+1$ as
+$\delta<1$ or $\ge1$. & \mk{M}{1} & Or $f_2(x/2)=0$: M1 use of (ii)(c),\\
+$\lfloor x\rfloor=2m$ or $2m+1$ correspondingly, & \mk{A}{1} & A1 $n=2$ written out,\\
+so in both cases $\lfloor\frac x2\rfloor+\lfloor\frac{x+1}2\rfloor=\lfloor x\rfloor$. & \mk{E}{1} & E1 $x\mapsto x/2$.\\
+\mpart{(iii)(b)}
+Let $g_n(x)$ be the sum for $k=0,\dots,n$. & \mk{B}{1} & Partial sum and its limit.\\
+By (a) with $x/2^k$: $\bigl\lfloor\frac{x+2^k}{2^{k+1}}\bigr\rfloor=\lfloor\frac x{2^k}\rfloor-
+\lfloor\frac x{2^{k+1}}\rfloor$. & \mk{M}{1}\mk{A}{1} & \\
+The sum telescopes: & \mk{M}{1} & \\
+$g_n(x)=\lfloor x\rfloor-\lfloor\frac x{2^{n+1}}\rfloor$. & \mk{A}{1} & \\
+$x\ge0$: for large $n$, $\lfloor x/2^{n+1}\rfloor=0$, so $g_n=\lfloor x\rfloor$. & \mk{E}{1} & \\
+$x<0$: for large $n$, $\lfloor x/2^{n+1}\rfloor=-1$, so $g_n=\lfloor x\rfloor+1$. & \mk{E}{1} & \\
+Sum: $\lfloor x\rfloor$ if $x\ge0$, and $\lfloor x\rfloor+1$ if $x<0$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The official scheme's main method for (iii)(b) builds the same telescoping one term at a time and writes the
+result as $\lfloor x+1\rfloor-\bigl\lfloor\frac{x+2^{n+1}}{2^{n+1}}\bigr\rfloor$; the marks are the same.
+\item Examiner's report: the final term of the partial sum was often ignored, losing the case $x<0$.
+\end{examnotes}
+\verified{(i)--(iii)(a) with exact rationals, many $x$ of both signs; the infinite sum in (iii)(b).}
+
+%% =====================================================================
+\question{5}{Substitutions in improper integrals}
+\provenance{official}{\MS, Q5. Working written out here.}
+\qsummary{Convergence may be ignored. Use power substitutions to prove identities between integrals of the form
+$\int_0^\infty x^r/\sqrt{x^s(x^p+1)}\,\dd x$, ending with $\int_0^\infty\frac{\dd x}{\sqrt{x^p+1}}=
+k\int_0^\infty\frac{\dd x}{\sqrt{x^q+1}}$ for any $k>0$.}
+
+\begin{marktable}
+\mpart{(i)}
+$x=u^{-1}$, $\dfrac{\dd x}{\dd u}=-u^{-2}$ & \mk{M}{1} & \\
+$x\to0\Rightarrow u\to\infty$, $x\to\infty\Rightarrow u\to0$. & \mk{B}{1} & \\
+$\displaystyle\int_0^\infty\frac{\sqrt x\,\dd x}{\sqrt{x(x^3+1)}}=\int_\infty^0\frac{\sqrt{u^{-1}}\,(-u^{-2})}
+{\sqrt{u^{-1}(u^{-3}+1)}}\,\dd u$ & \mk{A}{1} & \\
+$=\displaystyle\int_0^\infty\frac{\dd u}{\sqrt{u(u^3+1)}}$ & \mk{A}{1} & Fully simplified.\\
+So $\displaystyle\int_0^\infty\frac{\sqrt x-1}{\sqrt{x(x^3+1)}}\,\dd x=0$. & \mk{E}{1} & AG.\\
+\mpart{(ii)}
+$x=u^{-2}$, $\dfrac{\dd x}{\dd u}=-2u^{-3}$ & \mk{M}{1} & \\
+$\displaystyle\int_0^\infty\frac{\dd x}{\sqrt{x^3+1}}=\int_\infty^0\frac{-2u^{-3}\,\dd u}{\sqrt{u^{-6}+1}}$
+& \mk{A}{1} & \\
+$=2\displaystyle\int_0^\infty\frac{\dd u}{\sqrt{u^6+1}}$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+In $\displaystyle\int_0^\infty\frac{\dd x}{\sqrt{x^s(x^p+1)}}$ put $x=u^{-1}$ & \mk{M}{1} & The official scheme
+starts from $\int x^k/\sqrt{x^p+1}$; the same marks.\\
+$=\displaystyle\int_0^\infty\frac{u^{-2}\,u^{(s+p)/2}}{\sqrt{u^p+1}}\,\dd u$ & \mk{A}{1} & \\
+$=\displaystyle\int_0^\infty\frac{u^{\frac{s+p}2-2}}{\sqrt{u^p+1}}\,\dd u$ & \mk{A}{1} & Powers collected.\\
+This must equal $\displaystyle\int_0^\infty\frac{u^{r-\frac s2}}{\sqrt{u^p+1}}\,\dd u$ & \mk{M}{1} & \\
+so $r-\frac s2=\frac{s+p}2-2$ & \mk{A}{1} & \\
+$r=s+\dfrac p2-2$. & \mk{A}{1} & \\
+\mpart{(iv)}
+$x=u^{-k}$, $\dfrac{\dd x}{\dd u}=-ku^{-k-1}$ & \mk{M}{1} & Other powers that work are accepted.\\
+For every $k>0$ the limits $0,\infty$ are swapped. & \mk{E}{1} & Must be seen to hold for all $k>0$.\\
+$\displaystyle\int_0^\infty\frac{\dd x}{\sqrt{x^p+1}}=k\int_0^\infty\frac{u^{-k-1}\,\dd u}{\sqrt{u^{-pk}+1}}$
+& \mk{A}{1} & \\
+$=k\displaystyle\int_0^\infty\frac{\dd u}{\sqrt{u^{2k+2-pk}+u^{2k+2}}}$ & \mk{M}{1} & \\
+Make $u^{2k+2-pk}=1$: $p=\dfrac{2(k+1)}k$ & \mk{A}{1} & \\
+and $q=2k+2$. & \mk{A}{1} & $p$, $q$ specified in terms of $k$.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The official guidance also accepts $x=u^k$, giving $p=2-\frac2k$, $q=2-2k$. \emph{Project note:} these values
+make both integrals diverge (allowed only because convergence may be ignored); $p=2+\frac2k$ converges.
+\end{examnotes}
+\verified{(i)--(iii) by quadrature; (iv) by quadrature for several $k$.}
+
+%% =====================================================================
+\question{6}{Circles touching a parabola}
+\provenance{official}{\MS, Q6. Working written out here.}
+\qsummary{Find when the circle $x^2+(y-a)^2=r^2$ touches $2ky=x^2$ twice; when the lines $y=c\pm x$ are tangents; then
+study two such circles with common tangents and a third circle through the four points of contact.}
+
+\begin{marktable}
+\mpart{(i)}
+At a contact point $(x_1,y_1)$, $x_1\ne0$: the radius has gradient $\frac{y_1-a}{x_1}$, & \mk{M}{1} & \\
+and the parabola has gradient $\frac{x_1}k$. & \mk{A}{1} & \\
+Perpendicular: $\dfrac{y_1-a}{x_1}\cdot\dfrac{x_1}k=-1$, so $y_1=a-k$ & \mk{M}{1} & \\
+and $x_1^2=2k(a-k)$, hence $r^2=x_1^2+(y_1-a)^2=k(2a-k)$. & \mk{A}{1} & AG.\\
+Converse: substitute $x^2=2ky$ and $r^2=k(2a-k)$: & \mk{M}{1} & A separate argument is needed.\\
+$(y-a+k)^2=0$, so $y=a-k$ and $x=\pm\sqrt{2k(a-k)}$: two points since $a>k$. & \mk{E}{1} & \\
+There the gradients $\pm\sqrt{2(a-k)/k}$ and $\mp\frac k{\sqrt{2k(a-k)}}$ multiply to $-1$: tangential. & \mk{E}{1} &
+A repeated root argument, clearly tied to tangency, is equivalent.\\
+\mpart{(ii)}
+The contact radii are perpendicular to $y=c\pm x$, so $(y-a)^2=x^2$ there and $2(y-a)^2=r^2$. & \mk{M}{1} &
+The official scheme takes $c<a$.\\
+The line through the contact point gives one value of $c$ with $r^2=\dfrac{(a-c)^2}2$ & \mk{M}{1} & \\
+and contact points $\Bigl(\pm\dfrac{a-c}2,\dfrac{a+c}2\Bigr)$. & \mk{A}{1} & cso.\\
+\mpart{(iii)(a)}
+By (i) and (ii), $(a_1-c)^2=2k(2a_1-k)$, and the same for $a_2$. & \mk{M}{1} & \\
+Subtract: $(a_1-a_2)(a_1+a_2-2c-4k)=0$, and $a_1\ne a_2$, so $a_1+a_2=2c+4k$. & \mk{A}{1} & AG. $a_1\ne a_2$ must be
+used.\\
+Add: $a_1^2+a_2^2=(2c+4k)(a_1+a_2)-2c^2-4k^2=2c^2+16kc+12k^2$. & \mk{A}{1} & AG.\\
+\mpart{(iii)(b)}
+$\bigl(\frac{a_i-c}2\bigr)^2+\bigl(\frac{a_i+c}2-d\bigr)^2=p^2$; subtracting the two cases & \mk{M}{1} & \\
+$(a_1-a_2)\bigl(k+(c+k-d)\bigr)=0$, so $d=c+2k$. & \mk{A}{1} & cso.\\
+Adding the two: $\dfrac{a_1^2+a_2^2+2c^2}2-d(a_1+a_2+2c)+2d^2=2p^2$ & \mk{M}{1} & Expand and use $d$.\\
+Substitute (a) and $d=c+2k$ throughout: & \mk{M}{1} & \\
+$p^2=2kc+3k^2$. & \mk{A}{1} & cso.\\
+\mpart{(iii)(c)}
+$k(2d-k)=k(2c+3k)=p^2$ & \mk{M}{1} & \\
+and $d>k>0$, so by (i) this circle also touches the parabola twice. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \emph{Project note:} if $c>a$ the lines touch the upper part of the circle; $r^2$ and the contact points are
+given by the same formulae.
+\item \emph{Project note:} $d>k$ (which the scheme lets candidates state) holds because $a_1,a_2$ are the two distinct
+roots of $a^2-(2c+4k)a+c^2+2k^2=0$; its discriminant $8k(2c+k)>0$ gives $c>-\frac k2$, so $d-k=c+k>0$.
+\item Examiner's report: many proved only one direction in (i).
+\end{examnotes}
+\verified{the tangency condition, the contact points, $a_1+a_2$, $a_1^2+a_2^2$, $d$ and $p^2$ symbolically and for
+numerical examples.}
+
+%% =====================================================================
+\question{7}{The motion $\ddot x=2x\dot x$}
+\provenance{official}{\MS, Q7. Working written out here.}
+\qsummary{Solve $\ddot x=2x\dot x$ with $x(0)=a>0$ and initial velocity $a^2$, $a^2+p^2$ or $a^2-q^2$, and describe
+the motion as $t$ increases from $0$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{\dd}{\dd t}(x^2)=2x\dot x$, so the equation integrates to first order & \mk{M}{1} & \\
+$\dot x=x^2+C$. & \mk{A}{1} & \\
+$t=0$: $a^2=a^2+C$, $C=0$. & \mk{B}{1} & \\
+$\displaystyle\int\frac{\dd x}{x^2}=\int\dd t$ & \mk{M}{1} & Separate.\\
+$-\dfrac1x=t-\dfrac1a$ & \mk{A}{1} & \\
+$x=\dfrac a{1-at}$ & \mk{A}{1} & ft dependent on M1.\\
+$1-at$ decreases from $1$, so $x$ increases: the particle moves away from the origin. & \mk{E}{1} & Behaviour from
+$t=0$, not only as $t\to\infty$.\\
+\mpart{(ii)}
+$C=p^2$, so $\dot x=x^2+p^2$. & \mk{B}{1} & \\
+$\dfrac1p\arctan\dfrac xp=t+c_2$ & \mk{M}{1} & \\
+with $c_2=\dfrac1p\arctan\dfrac ap$ & \mk{A}{1} & \\
+$x=p\tan\Bigl(pt+\arctan\dfrac ap\Bigr)$ & \mk{A}{1} & \\
+$x$ increases from $a$: the particle moves away from the origin. & \mk{E}{1} & \\
+\mpart{(iii)}
+$C=-q^2$, so $\dot x=x^2-q^2$. & \mk{B}{1} & \\
+$\dfrac{2q}{x^2-q^2}=\dfrac1{x-q}-\dfrac1{x+q}$ & \mk{M}{1} & \\
+$\ln\Bigl|A\,\dfrac{x-q}{x+q}\Bigr|=2qt$ & \mk{M}{1} & Modulus signs needed.\\
+$A\dfrac{a-q}{a+q}=1$, so $A=\dfrac{a+q}{a-q}$ ($q\ne a$) & \mk{M}{1} & \\
+$x=q\,\dfrac{(a+q)+(a-q)\ee^{2qt}}{(a+q)-(a-q)\ee^{2qt}}$ & \mk{A}{1} & Lost if the modulus vanishes without
+reason.\\
+$q=a$: $x=a$ for all $t$; the particle does not move. & \mk{E}{1} & Often omitted.\\
+$q<a$: the denominator decreases, $x$ increases: it moves away from the origin. & \mk{E}{1} & \\
+$q>a$: the denominator increases, $x$ decreases: it moves towards the origin. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \emph{Project note:} more precisely, when $q>a$ the particle passes through the origin and approaches $x=-q$.
+In the other moving cases $x$ becomes infinite in finite time ($t=1/a$ in (i), for example).
+\item Examiner's report: many assumed $\dot x=x^2$-type data held for all $t$, and discussed only $t\to\infty$.
+\end{examnotes}
+\verified{each solution against the differential equation and initial data; direction of motion numerically.}
+
+%% =====================================================================
+\question{8}{Balanced partitions}
+\provenance{official}{\MS, Q8. Working written out here.}
+\qsummary{A balanced partition splits a set into two parts with equal sums and equal sums of squares. Find one for
+$\{1,\dots,8\}$, prove a cube identity, build one for $\{1,\dots,16\}$ with equal cubes too, and split
+$\{n^2,\dots,(n+11)^2\}$ into two parts of equal sum.}
+
+\begin{marktable}
+\mpart{(i)}
+Each half has sum $18$ & \mk{B}{1} & B, M, A, M implied by a correct pair.\\
+The squares total $\sum_1^8r^2=204$, & \mk{M}{1} & \\
+so each half has square sum $102$. & \mk{A}{1} & \\
+With $8$ in one part, the other three sum to $10$ with squares $38$ & \mk{M}{1} & \\
+$\{2,3,5,8\}$ and $\{1,4,6,7\}$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\sum(c+b_k)^3=\sum\bigl(c^3+3c^2b_k+3cb_k^2+b_k^3\bigr)$ & \mk{M}{1} & \\
+$=mc^3+3c^2\sum b_k+3c\sum b_k^2+\sum b_k^3$ & \mk{M}{1} & \\
+$=mc^3+3c^2\sum a_k+3c\sum a_k^2+\sum b_k^3$ & \mk{A}{1} & \\
+using the two given equalities. & \mk{E}{1} & Say that they are used.\\
+Since $\sum(c+a_k)^3=mc^3+3c^2\sum a_k+3c\sum a_k^2+\sum a_k^3$, subtracting gives
+$\sum a_k^3+\sum(c+b_k)^3=\sum b_k^3+\sum(c+a_k)^3$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Adding $c$ to every term (equal numbers of terms) keeps the sums equal & \mk{B}{1} & \\
+and $\sum(b_k+c)^2=mc^2+2c\sum b_k+\sum b_k^2$ & \mk{M}{1} & \\
+$=\sum(a_k+c)^2$. & \mk{A}{1} & \\
+Take $\{a_k\}=\{1,4,6,7\}$, $\{b_k\}=\{2,3,5,8\}$, $c=8$. & \mk{M}{1} & \\
+$A=\{a_k\}\cup\{b_k+8\}$, $B=\{b_k\}\cup\{a_k+8\}$ have equal sums and sums of squares, & \mk{E}{1} & \\
+and equal sums of cubes by (ii). & \mk{E}{1} & \\
+$A=\{1,4,6,7,10,11,13,16\}$, $B=\{2,3,5,8,9,12,14,15\}$. & \mk{A}{1} & \\
+\mpart{(iv)}
+$\{1,3,4,5,9,11\}$ and $\{0,2,6,7,8,10\}$ is a balanced partition of $\{0,\dots,11\}$, six in each. & \mk{B}{1} &
+No marks in (iv) without the $0$.\\
+Adding $n$ keeps it balanced: $\{n+1,n+3,n+4,n+5,n+9,n+11\}$ and $\{n,n+2,n+6,n+7,n+8,n+10\}$. & \mk{E}{1} & \\
+Equal sums of squares means $C=\{(n+1)^2,(n+3)^2,(n+4)^2,(n+5)^2,(n+9)^2,(n+11)^2\}$ and
+$D=\{n^2,(n+2)^2,(n+6)^2,(n+7)^2,(n+8)^2,(n+10)^2\}$ work. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: in (iii) the balance was often checked only numerically or not at all; in (iv) the
+justification was often missing.
+\end{examnotes}
+\verified{every partition by direct summation; all balanced $4+4$ splits of $\{1,\dots,8\}$; (ii) symbolically for a
+general balanced pair; (iv) symbolically in $n$.}
+
+%% =====================================================================
+\question{9}{Two particles on strings that collide}
+\provenance{official}{\MS, Q9. Working written out here.}
+\qsummary{Two equal particles hang on strings of length $r$ from points $\sqrt2r$ apart, are projected towards each
+other with speed $u$ and collide (restitution $e$). Find the velocities after impact, the time at which the strings
+become taut again, and study the case where the resulting cubic has a triple root.}
+
+\begin{marktable}
+\mpart{(i)}
+They meet when each string is at $45^\circ$, having risen $r\bigl(1-\frac{\sqrt2}2\bigr)$. & \mk{M}{1} & \\
+Energy: $v^2=u^2-gr(2-\sqrt2)$ & \mk{A}{1} & Show how $v$ arises.\\
+Horizontal approach speed $v\sqrt2$, so separation speed $ev\sqrt2$ & \mk{M}{1} & \\
+and each horizontal component is $\frac12ev\sqrt2$. & \mk{A}{1} & AG.\\
+Vertical component unchanged: $\frac12v\sqrt2$. & \mk{B}{1} & \\
+\mpart{(ii)}
+Origin at the point of suspension, projectile motion: & \mk{M}{1} & \\
+position $\Bigl(\frac{r\sqrt2}2-\frac12ev\sqrt2\,t,\ -\frac{r\sqrt2}2+\frac12v\sqrt2\,t-\frac12gt^2\Bigr)$;
+taut when $x^2+y^2=r^2$. & \mk{M}{1} & \\
+Doubling: $(r-evt)^2+\bigl(-r+vt-\frac12\sqrt2gt^2\bigr)^2=2r^2$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+With $z=vt/r$, $c=\sqrt2v^2/(rg)$: $(1-ez)^2+\bigl(-1+z-\frac{z^2}c\bigr)^2=2$ & \mk{M}{1} & \\
+$\dfrac{z^4}{c^2}-\dfrac{2z^3}c+\Bigl(1+e^2+\dfrac2c\Bigr)z^2-2(1+e)z=0$ & \mk{M}{1} & \\
+$z=0$ is the collision itself, so divide by $z$ (and by $c$): & \mk{E}{1} & \\
+$\bigl(\frac zc\bigr)^3-2\bigl(\frac zc\bigr)^2+\bigl(\frac2c+1+e^2\bigr)\bigl(\frac zc\bigr)-\frac2c(1+e)=0$.
+& \mk{A}{1} & AG.\\
+\mpart{(iv)}
+Triple root $w=z/c$: $3w=2$, so $w=\frac23$. & \mk{B}{1} & Or expand $(w-R)^3$.\\
+$\frac2c+1+e^2=\frac43$ and $\frac2c(1+e)=\frac8{27}$; eliminating $c$, $27e^3+27e^2-9e-1=0$. & \mk{M}{1} & \\
+$e=\frac13$ satisfies it: $1+3-3-1=0$. & \mk{M}{1} & \\
+Then $c=\frac{27(1+e)}4=9$, so $v^2=\frac92\sqrt2\,rg$, with $e=\frac13$. & \mk{A}{1} & AG.\\
+The cubic is $(3e-1)(9e^2+12e+1)$; the other roots have sum $-\frac43$, product $\frac19$: both negative, so not
+possible. & \mk{E}{1} & Or find them: $\frac{-2\pm\sqrt3}3$.\\
+A repeated root means the particle is moving tangentially to the circle when the string tightens: there is no
+radial velocity to destroy, so no impulse and no energy loss. & \mk{E}{1} & \\
+\mpart{(v)}
+Just after impact KE $=\frac12m\Bigl(\bigl(\tfrac{v\sqrt2}6\bigr)^2+\bigl(\tfrac{v\sqrt2}2\bigr)^2\Bigr)
+=\frac5{18}mv^2$; then $\frac12mU^2=\frac5{18}mv^2+mgr\bigl(1-\frac{\sqrt2}2\bigr)$. & \mk{M}{1} &
+$e=\frac13$ substituted.\\
+$U^2=\Bigl(2+\dfrac{3\sqrt2}2\Bigr)rg$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: many changed the vertical component at the collision; few could explain (iv).
+\end{examnotes}
+\verified{the taut condition and cubic symbolically; the triple root, the other roots, $t=6r/v$ keeping the string
+slack before; energy at the end.}
+
+%% =====================================================================
+\question{10}{A rod held up by two elastic strings}
+\provenance{official}{\MS, Q10. Working written out here; diagram added.}
+\qsummary{A uniform rod (mass $m$, length $a$) stands on rough ground at $M$, the midpoint of $AB=2a$; equal elastic
+strings join its top $P$ to $A$ and $B$, with $\angle PMB=2\theta<90^\circ$. Analyse the string force, the equilibrium
+condition and the ground reaction.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3,>=Stealth]
+\coordinate (A) at (-2,0); \coordinate (B) at (2,0); \coordinate (M) at (0,0); \coordinate (P) at (60:2);
+\draw (-2.4,0) -- (2.4,0);
+\draw[very thick] (M) -- (P);
+\draw (A) -- (P) -- (B);
+\fill (M) circle (1pt) node[below]{$M$}; \fill (A) circle (1pt) node[below]{$A$};
+\fill (B) circle (1pt) node[below]{$B$}; \fill (P) circle (1pt) node[above]{$P$};
+\draw (0.45,0) arc (0:60:0.45) node[midway,right]{$2\theta$};
+\draw[->] (60:1) -- ++(0,-0.7) node[below]{$mg$};
+\draw[->] (M) -- (0,0.8) node[above left]{$N$}; \draw[->] (M) -- (-0.7,0) node[below]{$F$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+$AM=BM=PM=a$ & \mk{E}{1} & Isosceles triangles.\\
+so $P$ lies on the circle with diameter $AB$ and $\angle APB=90^\circ$. & \mk{E}{1} & \\
+$BP=2a\sin\theta$ & \mk{B}{1} & Simplified.\\
+$AP=2a\cos\theta$ & \mk{B}{1} & \\
+$T_A=\lambda(2a\cos\theta-l)/l$ & \mk{B}{1} & \\
+$T_B=\lambda(2a\sin\theta-l)/l$ & \mk{B}{1} & \\
+Let $\hat{\vect a},\hat{\vect b}$ be unit vectors along $PA$, $PB$. & \mk{M}{1} & \\
+Force on the rod $=T_A\hat{\vect a}+T_B\hat{\vect b}$ & \mk{M}{1} & Or resolve in two perpendicular directions.\\
+$=\frac\lambda l\bigl(2a\cos\theta\,\hat{\vect a}+2a\sin\theta\,\hat{\vect b}\bigr)-
+\lambda(\hat{\vect a}+\hat{\vect b})$ & \mk{A}{1} & Split into parts with and without $l$.\\
+$2a\cos\theta\,\hat{\vect a}+2a\sin\theta\,\hat{\vect b}=\overrightarrow{PA}+\overrightarrow{PB}=
+2\overrightarrow{PM}$. & \mk{E}{1} & \\
+$\hat{\vect a}+\hat{\vect b}$ has length $\sqrt2$ along the bisector of $\angle APB$ (a right angle). & \mk{E}{1} & \\
+So there is a part $-\lambda(\hat{\vect a}+\hat{\vect b})$ of magnitude $\sqrt2\lambda$ along the bisector (pointing
+away from the ground) & \mk{A}{1} & \\
+and a part $\frac{2\lambda}l\overrightarrow{PM}$ of magnitude $\frac{2a\lambda}l$ along the rod. & \mk{A}{1} & \\
+\mpart{(ii)}
+Moments about $M$: $a\cos\theta\,T_B+mg\cdot\frac a2\cos2\theta=a\sin\theta\,T_A$ & \mk{M}{1} & Or with (i):
+$mg\frac a2\cos2\theta=\sqrt2\lambda\,a\sin(45^\circ-\theta)$.\\
+$mg\cos2\theta=2\lambda(\cos\theta-\sin\theta)$ & \mk{A}{1} & \\
+$\cos2\theta=(\cos\theta-\sin\theta)(\cos\theta+\sin\theta)$ and $\theta<45^\circ$, so
+$\cos\theta+\sin\theta=\dfrac{2\lambda}{mg}$. & \mk{E}{1} & AG.\\
+$\cos\theta+\sin\theta=\sqrt2\sin(\theta+45^\circ)$ lies in $(1,\sqrt2)$ & \mk{M}{1} & Or
+$(\cos\theta+\sin\theta)^2=1+\sin2\theta$.\\
+so $\frac12mg<\lambda<\frac12\sqrt2\,mg$. & \mk{A}{1} & \\
+\mpart{(iii)}
+Moments about $P$: $mg\cdot\frac a2\cos2\theta+Fa\sin2\theta=Na\cos2\theta$ & \mk{M}{1} & \\
+$N-F\tan2\theta=\frac12mg$. & \mk{A}{1} & AG, cso.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the difficulty was resolving in two non-perpendicular directions in (i).
+\end{examnotes}
+\verified{the string-force decomposition, the moment equation and the bounds, symbolically and numerically.}
+
+%% =====================================================================
+\question{11}{Two dice games}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{Two games with a fair $2k$-sided die, rolled until $2k$ appears, one won if all rolls are even and one if
+the rolls increase strictly; winnings are \pounds1 per roll. Sum the needed series and compare expected winnings for
+large $k$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\displaystyle\sum_{r=1}^\infty rx^{r-1}=\sum_{s=0}^\infty\sum_{r=s}^\infty x^r$ & \mk{M}{1} & Or differentiate
+$\sum x^r=\frac x{1-x}$, or use the binomial series.\\
+$=\displaystyle\sum_{s=0}^\infty\frac{x^s}{1-x}$ & \mk{M}{1} & \\
+$=\dfrac1{(1-x)^2}$. & \mk{A}{1} & AG.\\
+\mpart{(ii)(a)}
+P(even but not $2k$) $=\dfrac{k-1}{2k}$ & \mk{M}{1} & May be implied.\\
+P(win) $=\displaystyle\sum_{r=0}^\infty\Bigl(\frac{k-1}{2k}\Bigr)^r\frac1{2k}$ & \mk{A}{1} & \\
+$=\dfrac1{k+1}$. & \mk{A}{1} & \\
+\mpart{(ii)(b)}
+E $=\displaystyle\sum_{r=1}^\infty r\Bigl(\frac{k-1}{2k}\Bigr)^{r-1}\frac1{2k}$ & \mk{M}{1} & \\
+$=\dfrac{2k}{(k+1)^2}$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$\displaystyle\int\sum_{r=0}^n(r+1)\binom nrx^r\,\dd x=\sum_{r=0}^n\binom nrx^{r+1}+C$ & \mk{M}{1} & Or start from
+$\sum\binom nrx^{r+1}$ and differentiate.\\
+$=x\displaystyle\sum_{r=0}^n\binom nrx^r+C$ & \mk{M}{1} & \\
+$=x(1+x)^n+C$ & \mk{A}{1} & \\
+Differentiate: $(1+x)^n+nx(1+x)^{n-1}$ & \mk{M}{1} & \\
+$=\bigl(1+(n+1)x\bigr)(1+x)^{n-1}$. & \mk{A}{1} & \\
+\mpart{(iv)}
+A winning game of $r+1$ rolls is a choice of $r$ of $1,\dots,2k-1$ (in increasing order), then $2k$. & \mk{E}{1} & \\
+P $=\dbinom{2k-1}r\dfrac1{(2k)^{r+1}}$, and E $=\displaystyle\sum_{r=0}^{2k-1}(r+1)\binom{2k-1}r
+\frac1{(2k)^{r+1}}$ & \mk{M}{1} & \\
+Use (iii) with $n=2k-1$, $x=\frac1{2k}$ & \mk{M}{1} & \\
+E $=\dfrac1k\Bigl(1+\dfrac1{2k}\Bigr)^{2k-2}$. & \mk{A}{1} & \\
+\mpart{(v)}
+Ratio $=\dfrac{\frac1k\bigl(1+\frac1{2k}\bigr)^{2k}\bigl(1+\frac1{2k}\bigr)^{-2}}{2k/(k+1)^2}\approx
+\dfrac{\ee\,(k+1)^2}{2k^2\bigl(1+\frac1{2k}\bigr)^2}$ & \mk{M}{1} & \\
+$\to\dfrac\ee2$ & \mk{A}{1} & \\
+$\frac\ee2\approx1.359$, so Zen's expectation is a little over $35\%$ more than Ali's. & \mk{E}{1} & Link the factor
+to the percentage.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: wrong probabilities in (ii) (method marks still available in (b)); confusion of $2k$ and
+$2k-1$ in (iv).
+\end{examnotes}
+\verified{series and identities symbolically; both games by exact enumeration and simulation; the limit $\ee/2$.}
+
+%% =====================================================================
+\question{12}{Differences of Poisson probabilities}
+\provenance{official}{\MS, Q12. Working written out here; bar chart redrawn.}
+\qsummary{For $X\sim$ Poisson($\lambda$) and $d_r=p_r-p_{r-1}$, locate the largest $p_r$, the smallest $d_r$, the
+condition for the largest $d_r$ to be $d_1$, and sketch $p_r$ for $\lambda=3.36$.}
+
+\begin{marktable}
+\mpart{(i)}
+$d_r=\dfrac{\ee^{-\lambda}\lambda^r}{r!}-\dfrac{\ee^{-\lambda}\lambda^{r-1}}{(r-1)!}$ & \mk{M}{1} & General $r$.\\
+$=\dfrac{\ee^{-\lambda}\lambda^{r-1}}{r!}(\lambda-r)$ & \mk{A}{1} & \\
+The first factor is positive, so $p_r>p_{r-1}$ if $r<\lambda$ and $p_r<p_{r-1}$ if $r>\lambda$. & \mk{E}{1} & \\
+So $p_r$ is greatest at the unique $m$, the largest integer below $\lambda$; as $\lambda\notin\mathbb Z$,
+$\lambda-1<m<\lambda$. & \mk{E}{1} & AG.\\
+\mpart{(ii)}
+$\dfrac{d_r}{d_{r-1}}=\dfrac{\frac1r\lambda(\lambda-r)}{\lambda-r+1}$ & \mk{M}{1} & \\
+$=\dfrac{\lambda(\lambda-r)}{r(\lambda-r+1)}$ & \mk{A}{1} & \\
+$d_r>0$ for $r<\lambda$ and $<0$ for $r>\lambda$, so the minimum is at some $r>\lambda$. & \mk{B}{1} & \\
+With both negative ($r-1>\lambda$), $d_r<d_{r-1}$ if and only if $\frac{d_r}{d_{r-1}}>1$ & \mk{M}{1} & \\
+i.e., since $\lambda-r+1<0$, $\lambda(\lambda-r)<r(\lambda-r+1)$, i.e. $r^2-(2\lambda+1)r+\lambda^2<0$ & \mk{E}{1} & \\
+whose critical values are $\lambda+\frac12\pm\sqrt{\lambda+\frac14}$. & \mk{A}{1} & \\
+So $d_r$ falls up to the largest integer $k$ below $\lambda+\frac12+\sqrt{\lambda+\frac14}$ and then rises: the
+minimum is at $k$. & \mk{E}{1} & Existence shown.\\
+That number is not an integer, so $k<\lambda+\frac12+\sqrt{\lambda+\frac14}<k+1$. & \mk{E}{1} & AG.\\
+\mpart{(iii)}
+$d_r\to0$, so if $d_1<0$ all $d_r<0$ and there is no maximum; a maximum at $r=1$ needs $\lambda\ge1$. & \mk{B}{1} &
+Strict inequality earns this.\\
+$d_r$ increases while $r<\lambda+\frac12-\sqrt{\lambda+\frac14}$, then decreases until the minimum, then increases
+towards $0$ through negative values. & \mk{E}{1} & \\
+So the maximum is at $r=1$ if $d_2<d_1$: $\frac\lambda2(\lambda-2)<\lambda-1$ & \mk{M}{1} & \\
+$\lambda^2-4\lambda+2<0$, $2-\sqrt2<\lambda<2+\sqrt2$. & \mk{A}{1} & Both roots.\\
+$\lambda$ is not an integer (so $\lambda\ne1$): the condition is $1<\lambda<2+\sqrt2$. & \mk{E}{1} & Explain why
+$\lambda=1$ is excluded.\\
+\mpart{(iv)}
+$\lambda+\frac12+\sqrt{\lambda+\frac14}=3.86+1.9=5.76$: $d_r$ is least at $r=5$. & \mk{B}{1} & \\
+Separate points or bars for $r=0,\dots,7$ with the maximum at $r=3$, & \mk{B}{1} & A continuous curve earns B0 B0.\\
+and the largest drop from $r=4$ to $r=5$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.6\linewidth,height=4cm,ybar,bar width=7pt,xlabel={$r$},ylabel={$p_r$},ymin=0,ymax=0.25,
+  xtick={0,1,...,7},ticklabel style={font=\footnotesize},/pgf/number format/fixed]
+\addplot[fill=black!35] coordinates {(0,0.0347)(1,0.1167)(2,0.1961)(3,0.2196)(4,0.1845)(5,0.1240)(6,0.0694)(7,0.0333)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Trying to get the condition in (iii) by putting $r=1$ into (ii) (which is about the minimum) earns nothing.
+\item Examiner's report: inequalities were often not justified; almost no one proved $\lambda>1$.
+\end{examnotes}
+\verified{(i)--(iii) numerically for many $\lambda$; the values for $\lambda=3.36$ in the chart.}
+
+\end{document}

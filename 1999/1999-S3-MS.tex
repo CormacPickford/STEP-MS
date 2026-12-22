@@ -1,0 +1,792 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1999}{III}{https://step.maths.org/sites/default/files/stepdbquestions/99/99-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/99/99-S3.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1999}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/99/99-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1999 has been found. An official \emph{Hints and Answers} booklet for this
+paper did exist (its title shows through the scanned pages of the Paper II booklet), \textbf{but no copy was found, so it has
+not been used}. Questions 1 and 2 are \textbf{adapted} from S.~Siklos, \emph{Advanced Problems in Mathematics} (CC BY 4.0,
+\url{https://doi.org/10.11647/obp.0181}), Problems 35 and 36. Questions 3 to 14 are \textbf{self-generated}.
+\textbf{The mark allocations are this project's judgement, not Cambridge Assessment's.} Final answers and key steps are
+checked in \texttt{1999/verify/verify\_1999\_S3.py}.
+\end{tcolorbox}
+
+\gradeboundaries{120}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}).}
+
+\subsection*{Notes on the paper}
+The paper has fourteen questions (eight pure, three mechanics, three probability and statistics). It was read from the
+database's \LaTeX{} source and compared with a second typeset copy (Physics \& Maths Tutor, typeset 2006). No difference
+affecting the mathematics was found.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q6:} $n$ must be a \emph{positive} odd integer: for negative $n$ the curve is not closed.
+\item \textbf{Q8:} ``$y(t)$ satisfies'' should read $y(x)$.
+\item \textbf{Q11, idealisation:} friction is $\frac12mg\sin\theta$ while the normal reaction tends to $0$, so with any finite
+coefficient of friction the hoop would slip before losing contact. The stated result assumes no slipping throughout.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\clearpage
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Roots of a cubic & AP iff $2p^3-9pq+27r=0$.\\
+2 & Counting roots & (a) one root; (b) two roots.\\
+3 & Limits of sums & $\ln2$; $\pi/4$.\\
+4 & Regular polyhedra & $(F,V,E)=(4,4,6),(6,8,12),(8,6,12),(12,20,30),(20,12,30)$.\\
+5 & Fibonacci identities & proofs.\\
+6 & $x^{2/n}+y^{2/n}=a^{2/n}$ & $(a\cos^nt,\,a\sin^nt)$; area for $n=3$ is $3\pi a^2/8$.\\
+7 & A group & excluded number $-1/a$; subgroup $\{0,-2/a\}$.\\
+8 & A piecewise oscillator & $y=\frac1n\sin nx$ on $[2(n-1)\pi,2n\pi]$.\\
+9 & Ring and shell attraction & zero force inside the shell.\\
+10 & A collapsing chain & impulse $\sum_{k=0}^{n-1}\frac mn\sqrt{2gkl/n}\approx\frac23m\sqrt{2gl}$.\\
+11 & Hoop leaving a table & $I=2ma^2$; $\cos\theta=\frac12+\frac{v^2}{2ag}$.\\
+12 & Endless cricket & $\Prob(X+Y=n)=\ee^{-1}(2\lambda)^n/(n-1)!$; $\lambda=\frac12$; $\E=2\ee$.\\
+13 & Currants in a cake & $\frac83$; $\frac{63}{64}$.\\
+14 & The game of Horizons & both given expectations.\\
+\bottomrule
+\end{longtable}}
+
+{\setlength{\parskip}{0pt}\small\tableofcontents}
+
+%% =====================================================================
+\question{1}{Roots of a cubic}
+\provenance{adapted}{S.~Siklos, \emph{Advanced Problems in Mathematics}, Problem 35 (CC BY 4.0): same comparison of coefficients. The geometric-progression deduction is written out with an explicit ratio.}
+\qsummary{For $x^3-px^2+qx-r=0$: properties when the roots are in geometric progression, the converse when $r=q^3/p^3$, and a
+necessary and sufficient condition for an arithmetic progression.}
+
+\begin{marktable}
+\mpart{(i)}
+Sum of roots: $p=a(k^{-1}+1+k)$.
+& \mk{B}{1} & \\
+Sum of products in pairs: $q=a^2(k^{-1}+1+k)$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $q=ap$, and since $p\ne0$ the root $a$ equals $q/p$.
+& \mk{A}{1} & AG. \\
+Product of roots: $r=a^3$.
+& \mk{B}{1} & \\
+Hence $r=q^3/p^3$, i.e.\ $q^3-rp^3=0$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Put $x=q/p$: $\dfrac{q^3}{p^3}-\dfrac{q^2}{p}+\dfrac{q^2}{p}-\dfrac{q^3}{p^3}$
+& \mk{M}{1} & \\
+$=0$, so $q/p$ is a root.
+& \mk{A}{1} & AG. \\
+The product of all three roots is $r=(q/p)^3$, and $q\ne0$ as $r\ne0$,
+& \mk{B}{1} & \\
+so the other two, $\beta,\gamma$, satisfy $\beta\gamma=(q/p)^2$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+Write $a=q/p$ and $k=a/\beta$. Then $\beta=a/k$
+& \mk{M}{1} & \\
+and $\gamma=a^2/\beta=ak$,
+& \mk{A}{1} & \\
+so the roots are $a/k,\ a,\ ak$: a geometric progression.
+& \mk{E}{1} & \\
+\mpart{(iii)}
+If the roots are $a-d,\,a,\,a+d$, their sum is $3a=p$, so $p/3$ is a root.
+& \mk{M}{1}\mk{A}{1} & \\
+Substituting $x=p/3$ gives $r=\dfrac{pq}3-\dfrac{2p^3}{27}$, i.e.\ $2p^3-9pq+27r=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Conversely this condition makes $p/3$ a root; the other two roots then add to $\frac{2p}3$,
+& \mk{M}{1} & \\
+so they are $\frac p3\pm d$ for some (possibly complex) $d$: an arithmetic progression.
+& \mk{E}{1} & Sufficiency is required. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Complex roots are allowed; no reality condition is needed anywhere.
+\item In (iii) a condition shown only to be necessary loses the last two marks.
+\end{examnotes}
+\verified{each identity symbolically, and random complex roots in geometric and arithmetic progression (Q1).}
+
+%% =====================================================================
+\question{2}{Counting roots}
+\provenance{adapted}{S.~Siklos, \emph{Advanced Problems in Mathematics}, Problem 36 (CC BY 4.0): same derivative and use of part (i). The book treats all $k$; this follows the two ranges on the paper.}
+\qsummary{Show $(1+x^2)\ee^x$ is non-decreasing, sketch it and count the roots of $(1+x^2)\ee^x=k$; then count the roots of
+$\ee^x-1=k\tan^{-1}x$ for $0<k\le2/\pi$ and $2/\pi<k<1$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\f'(x)=(x^2+2x+1)\ee^x=(x+1)^2\ee^x$
+& \mk{M}{1}\mk{A}{1} & \\
+$\ge0$, with equality only at $x=-1$.
+& \mk{E}{1} & \\
+Sketch: increasing curve with a horizontal point of inflection at $(-1,2/\ee)$,
+& \mk{B}{1} & \\
+$y\to0^+$ as $x\to-\infty$,
+& \mk{B}{1} & \\
+through $(0,1)$.
+& \mk{B}{1} & \\
+$\f$ is strictly increasing with range $(0,\infty)$,
+& \mk{E}{1} & Needs both limits. \\
+so there is exactly one root if $k>0$ and none if $k\le0$.
+& \mk{E}{1} & AG. \\
+\mpart{(ii)}
+$\g(x)=\ee^x-1-k\tan^{-1}x$ has $\g'(x)=\ee^x-\dfrac{k}{1+x^2}=\dfrac{\f(x)-k}{1+x^2}$.
+& \mk{M}{1}\mk{A}{1} & M1 links to (i). \\
+For $0<k<1$ there is one $x_0$ with $\f(x_0)=k$, and $x_0<0$ since $\f(0)=1$;
+& \mk{M}{1} & \\
+$\g$ decreases for $x<x_0$ and increases for $x>x_0$.
+& \mk{A}{1} & \\
+$\g(0)=0$, so $x=0$ is always a root,
+& \mk{B}{1} & \\
+and it is the only root in $x\ge x_0$; also $\g(x_0)<0$.
+& \mk{E}{1} & \\
+As $x\to-\infty$, $\g(x)\to\dfrac{k\pi}2-1$.
+& \mk{M}{1}\mk{A}{1} & \\
+(a) $0<k\le 2/\pi$: the limit is $\le0$ and $\g$ decreases towards $\g(x_0)$, so $\g<0$ on $(-\infty,x_0]$:
+& \mk{E}{1} & $k=2/\pi$ included. \\
+exactly \textbf{one} root.
+& \mk{A}{1} & \\
+(b) $2/\pi<k<1$: $\g$ falls from a positive limit to $\g(x_0)<0$, so it vanishes once in $(-\infty,x_0)$:
+& \mk{E}{1} & \\
+exactly \textbf{two} roots.
+& \mk{A}{1} & \\
+\end{marktable}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.6\linewidth,height=3.5cm,axis lines=middle,xmin=-7,xmax=1.3,ymin=-0.3,ymax=4,
+  xtick={-1},ytick={1},xlabel={$x$},ylabel={$y$},clip=true]
+\addplot[domain=-7:1.0,samples=150,thick] {(1+x^2)*exp(x)};
+\addplot[only marks,mark=*,mark size=1.5pt] coordinates {(-1,0.7358) (0,1)};
+\node[above left] at (axis cs:-1,0.74) {\small$(-1,2/\ee)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\qtotal
+\begin{examnotes}
+\item A graphical argument for (ii) is fine if it uses the single turning point and the left-hand limit. An unproved root count earns the A mark only.
+\end{examnotes}
+\verified{the derivative, and a numerical root count of $\g$ over a fine grid for many $k$ in both ranges and at $k=2/\pi$ (Q2).}
+
+%% =====================================================================
+\question{3}{Limits of sums}
+\provenance{self}{Written for this project.}
+\qsummary{Justify with a sketch that a sum of $n$ strips tends to $\int_1^2\f$; deduce $\lim\sum\frac1{n+m}=\ln2$ and evaluate
+$\lim\sum\frac n{n^2+m^2}$.}
+
+\begin{center}
+\begin{tikzpicture}[x=6cm,y=1.6cm]
+\draw[->] (0.85,0) -- (2.15,0) node[right] {$x$};
+\draw[->] (0.85,0) -- (0.85,1.75) node[above] {$y$};
+\foreach \m in {1,...,6} {
+  \draw[fill=black!8] ({1+(\m-1)/6},0) rectangle ({1+\m/6},{1.5/(1+\m/6)});}
+\draw[thick,domain=0.95:2.08,samples=80] plot (\x,{1.5/\x});
+\node[below] at (1,0) {$1$}; \node[below] at (2,0) {$2$};
+\node[below] at (1.25,0) {\small$1+\frac mn$};
+\node[right] at (2.02,0.85) {$y=\f(x)$};
+\end{tikzpicture}
+\end{center}
+\begin{marktable}
+Sketch of a curve $y=\f(x)$ on $[1,2]$
+& \mk{B}{1} & \\
+cut into $n$ strips of width $1/n$,
+& \mk{B}{1} & \\
+with rectangles of height $\f(1+m/n)$, $m=1,\dots,n$.
+& \mk{B}{1} & \\
+The total area of the rectangles is $\dfrac1n\displaystyle\sum_{m=1}^n\f\!\left(1+\frac mn\right)$.
+& \mk{M}{1}\mk{A}{1} & \\
+The gaps between rectangles and curve shrink as $n\to\infty$ (for continuous $\f$),
+& \mk{E}{1} & \\
+so the total tends to the area under the curve, $\int_1^2\f(x)\,\dd x$.
+& \mk{E}{1} & \\
+\mpart{First limit}
+$\dfrac1{n+m}=\dfrac1n\cdot\dfrac1{1+m/n}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so take $\f(x)=1/x$.
+& \mk{M}{1}\mk{A}{1} & \\
+The limit is $\displaystyle\int_1^2\frac{\dd x}x$
+& \mk{M}{1} & \\
+$=\ln2$.
+& \mk{A}{1} & AG. \\
+\mpart{Second limit}
+$\dfrac n{n^2+m^2}=\dfrac1n\cdot\dfrac1{1+(m/n)^2}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so take $\f(x)=\dfrac1{1+(x-1)^2}$
+& \mk{M}{1}\mk{A}{1} & Or use the same formula on $[0,1]$. \\
+limit $=\displaystyle\int_1^2\frac{\dd x}{1+(x-1)^2}=\bigl[\tan^{-1}(x-1)\bigr]_1^2$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac\pi4$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item For a monotonic $\f$ a neat full justification: upper and lower sums differ by $\frac1n\lvert\f(2)-\f(1)\rvert\to0$.
+\item The sketch need not use a decreasing function.
+\end{examnotes}
+\verified{both sums at $n=10^6$ against $\ln2$ and $\pi/4$, with the error decreasing like $1/n$ (Q3).}
+
+%% =====================================================================
+\question{4}{Only five regular polyhedra}
+\provenance{self}{Written for this project.}
+\qsummary{From Euler's formula show $F=4n/h$ with $h=4-(n-2)(m-2)$ for a regular polyhedron, and prove there are only five,
+giving $V$, $E$, $F$ for each.}
+
+\begin{marktable}
+Each edge lies on two faces, so $mF=2E$.
+& \mk{M}{1}\mk{A}{1} & \\
+Each edge joins two vertices, so $nV=2E$.
+& \mk{M}{1}\mk{A}{1} & \\
+Then $\dfrac{mF}n-\dfrac{mF}2+F=2$,
+& \mk{M}{1} & \\
+$F(2m-mn+2n)=4n$,
+& \mk{A}{1} & \\
+and $2m+2n-mn=4-(m-2)(n-2)=h$, so $F=4n/h$.
+& \mk{A}{1} & AG. \\
+A polygon has $m\ge3$ sides,
+& \mk{B}{1} & \\
+and at least $n\ge3$ faces meet at a vertex,
+& \mk{B}{1} & \\
+since two faces cannot enclose a corner of a solid.
+& \mk{E}{1} & \\
+$F>0$ and $n>0$ force $h>0$,
+& \mk{E}{1} & \\
+i.e.\ $(m-2)(n-2)<4$ with both factors positive integers.
+& \mk{M}{1}\mk{A}{1} & \\
+So $(m-2,n-2)=(1,1),(2,1),(1,2),(3,1),(1,3)$:
+& \mk{M}{1} & \\
+at most five regular polyhedra.
+& \mk{A}{1} & \\
+$m=3,n=3$: $F=4$, $V=4$, $E=6$ (tetrahedron).
+& \mk{B}{1} & \\
+$m=4,n=3$: $F=6$, $V=8$, $E=12$ (cube).
+& \mk{B}{1} & \\
+$m=3,n=4$: $F=8$, $V=6$, $E=12$ (octahedron).
+& \mk{B}{1} & \\
+$m=5,n=3$: $F=12$, $V=20$, $E=30$ (dodecahedron).
+& \mk{B}{1} & \\
+$m=3,n=5$: $F=20$, $V=12$, $E=30$ (icosahedron).
+& \mk{B}{1} & Names not required. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Working through $h=1,2,3$ (the only possible positive values) is the question's suggested route and is equally good.
+\item Existence of the five solids need not be proved.
+\end{examnotes}
+\verified{an exhaustive search over $3\le m,n\le200$ and the values of $F$, $V$, $E$ with $V-E+F=2$ (Q4).}
+
+%% =====================================================================
+\question{5}{Fibonacci identities}
+\provenance{self}{Written for this project.}
+\qsummary{For $u_0=u_1=1$, $u_{n+1}=u_n+u_{n-1}$, prove $u_{n+2}^2+u_{n-1}^2=2(u_{n+1}^2+u_n^2)$, and then formulae for
+$u_{2n}$ and $u_{2n+1}$.}
+
+\begin{marktable}
+Let $a=u_n$, $b=u_{n+1}$ $(n\ge1)$.
+& \mk{M}{1} & \\
+Then $u_{n+2}=a+b$
+& \mk{A}{1} & \\
+and $u_{n-1}=b-a$.
+& \mk{A}{1} & \\
+$(a+b)^2+(b-a)^2$
+& \mk{M}{1} & \\
+$=2a^2+2b^2$,
+& \mk{A}{1} & \\
+which is the identity.
+& \mk{E}{1} & AG. \\
+\mpart{Induction on $n$, proving both results together}
+$n=1$: $u_2=2=u_1^2+u_0^2$.
+& \mk{B}{1} & \\
+$u_3=3=u_2^2-u_0^2$.
+& \mk{B}{1} & \\
+Assume $u_{2n}=u_n^2+u_{n-1}^2$ and $u_{2n+1}=u_{n+1}^2-u_{n-1}^2$.
+& \mk{E}{1} & \\
+$u_{2n+2}=u_{2n+1}+u_{2n}$
+& \mk{M}{1} & \\
+$=u_{n+1}^2+u_n^2$,
+& \mk{A}{1}\mk{A}{1} & \\
+the first result for $n+1$.
+& \mk{E}{1} & \\
+$u_{2n+3}=u_{2n+2}+u_{2n+1}$
+& \mk{M}{1} & Use the \emph{new} $u_{2n+2}$. \\
+$=2u_{n+1}^2+u_n^2-u_{n-1}^2$.
+& \mk{A}{1} & \\
+By the identity, $u_{n+2}^2=2u_{n+1}^2+2u_n^2-u_{n-1}^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $u_{2n+3}=u_{n+2}^2-u_n^2$,
+& \mk{A}{1} & \\
+the second result for $n+1$.
+& \mk{E}{1} & \\
+Hence both hold for all positive integers $n$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Proving the general formula $u_{m+n}=u_mu_n+u_{m-1}u_{n-1}$ and specialising is a complete alternative.
+\item Binet's formula is acceptable if the algebra is complete. Note the index shift from the usual Fibonacci numbers.
+\end{examnotes}
+\verified{all three identities exactly for $n\le500$ (Q5).}
+
+%% =====================================================================
+\question{6}{The curve $x^{2/n}+y^{2/n}=a^{2/n}$}
+\provenance{self}{Written for this project.}
+\qsummary{Parametrise $x^{2/n}+y^{2/n}=a^{2/n}$ ($n$ odd) anticlockwise, sketch the case $n=3$ with justification, and use the
+given area formula to find its area.}
+
+\begin{marktable}
+$x=a\cos^nt$,
+& \mk{M}{1}\mk{A}{1} & \\
+$y=a\sin^nt$,
+& \mk{A}{1} & \\
+then $x^{2/n}+y^{2/n}=a^{2/n}(\cos^2t+\sin^2t)$; $n$ odd keeps the signs of $\cos t,\sin t$, so the quadrants are visited
+anticlockwise.
+& \mk{E}{1} & \\
+\mpart{Sketch, $n=3$}
+Four-cusped closed curve (astroid)
+& \mk{B}{1} & \\
+through $(\pm a,0)$ and $(0,\pm a)$, inside $|x|,|y|\le a$.
+& \mk{B}{1} & \\
+Symmetric in both axes
+& \mk{B}{1} & \\
+and in $y=\pm x$, as the equation shows.
+& \mk{E}{1} & \\
+$\dfrac{\dd y}{\dd x}=\dfrac{3a\sin^2t\cos t}{-3a\cos^2t\sin t}=-\tan t$.
+& \mk{M}{1}\mk{A}{1} & \\
+Gradient $\to0$ at $(\pm a,0)$,
+& \mk{E}{1} & \\
+and becomes vertical at $(0,\pm a)$: cusps along the axes.
+& \mk{E}{1} & \\
+In the first quadrant the gradient increases from $-\infty$ to $0$: each arc bulges towards $O$.
+& \mk{E}{1} & \\
+\mpart{Area}
+$\dot x=-3a\cos^2t\sin t$, $\dot y=3a\sin^2t\cos t$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x\dot y-y\dot x=3a^2\sin^2t\cos^2t$
+& \mk{A}{1} & \\
+$=\frac34a^2\sin^22t$.
+& \mk{M}{1} & \\
+$\int_0^{2\pi}\sin^22t\,\dd t=\pi$,
+& \mk{A}{1} & \\
+$A=\frac12\cdot\frac34a^2\cdot\pi$
+& \mk{M}{1} & \\
+$=\dfrac{3\pi a^2}8$.
+& \mk{A}{1} & \\
+\end{marktable}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=5.2cm,height=5.2cm,axis lines=middle,xmin=-1.3,xmax=1.3,ymin=-1.3,ymax=1.3,
+  xtick={-1,1},xticklabels={$-a$,$a$},ytick={-1,1},yticklabels={$-a$,$a$},xlabel={$x$},ylabel={$y$}]
+\addplot[domain=0:360,samples=361,thick,variable=\t] ({cos(\t)^3},{sin(\t)^3});
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\qtotal
+\begin{examnotes}
+\item $x=a\sin^nt$, $y=a\cos^nt$ goes clockwise and loses the final A mark of the parametrisation.
+\item A cusp drawn as a smooth corner or a diamond with straight sides loses the relevant sketch marks.
+\end{examnotes}
+\verified{the parametrisation, the gradient, and the area by symbolic and numerical integration (Q6).}
+
+%% =====================================================================
+\question{7}{A group on the real numbers}
+\provenance{self}{Written for this project.}
+\qsummary{For $x*y=x+y+axy$ ($a\ne0$): show associativity, show that the reals with one number removed form a group, and find a
+subgroup with two elements.}
+
+\begin{marktable}
+$(x*y)*z=(x+y+axy)+z+a(x+y+axy)z$
+& \mk{M}{1} & \\
+$=x+y+z+a(xy+yz+zx)+a^2xyz$,
+& \mk{A}{1} & \\
+$x*(y*z)=x+(y+z+ayz)+ax(y+z+ayz)$
+& \mk{M}{1} & \\
+$=x+y+z+a(xy+yz+zx)+a^2xyz$,
+& \mk{A}{1} & \\
+so $*$ is associative.
+& \mk{E}{1} & AG. \\
+Excluded number: $-1/a$.
+& \mk{B}{1} & \\
+Closure: $1+a(x*y)=(1+ax)(1+ay)$,
+& \mk{M}{1}\mk{A}{1} & \\
+which is non-zero for $x,y\in G$, so $x*y\ne-1/a$.
+& \mk{E}{1} & Closure must be shown. \\
+Identity: $x*e=x\Rightarrow e(1+ax)=0$,
+& \mk{M}{1} & \\
+so $e=0\in G$ (and $0*x=x$).
+& \mk{A}{1} & \\
+Inverse: $x*y=0\Rightarrow y=-\dfrac{x}{1+ax}$, defined as $1+ax\ne0$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $1+ay=\dfrac1{1+ax}\ne0$, so $y\in G$.
+& \mk{E}{1} & \\
+With associativity, $(G,*)$ is a group.
+& \mk{E}{1} & \\
+\mpart{Subgroup of order 2}
+It is $\{0,b\}$ with $b\ne0$ and $b*b=0$:
+& \mk{M}{1} & \\
+$2b+ab^2=0$,
+& \mk{A}{1} & \\
+so $b=-2/a$.
+& \mk{A}{1} & \\
+$\{0,-2/a\}$ is closed and each element is its own inverse,
+& \mk{E}{1} & \\
+and $-2/a\ne-1/a$, so it lies in $G$: it is a subgroup.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The map $x\mapsto1+ax$ is an isomorphism from $(G,*)$ to the non-zero reals under multiplication; a candidate who
+establishes this gets all the group marks and finds the subgroup from $\{1,-1\}$.
+\end{examnotes}
+\verified{associativity, closure, identity and inverse symbolically; $b*b=0$ has the single non-zero solution (Q7).}
+
+%% =====================================================================
+\question{8}{An oscillator that changes frequency}
+\provenance{self}{Written for this project.}
+\qsummary{$y(0)=0$, $y'(0)=1$, $y''+n^2y=0$ on $(2(n-1)\pi,2n\pi)$ with $y,y'$ continuous. Find $y$ and show
+$\int_0^\infty y^2\,\dd x=\pi\sum n^{-2}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$n=1$: $y=A\cos x+B\sin x$;
+& \mk{M}{1} & \\
+the conditions give $A=0$, $B=1$:
+& \mk{A}{1} & \\
+$y=\sin x$ on $[0,2\pi]$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+At $x=2\pi$: $y=0$,
+& \mk{B}{1} & \\
+$y'=\cos2\pi=1$.
+& \mk{B}{1} & \\
+$y=C\cos2x+D\sin2x$ then gives $C=0$,
+& \mk{M}{1} & \\
+$D=\frac12$: $y=\frac12\sin2x$.
+& \mk{A}{1} & AG. \\
+Suppose $y(2(n-1)\pi)=0$, $y'(2(n-1)\pi)=1$. Then on the $n$th interval
+& \mk{M}{1} & \\
+$y=\frac1n\sin nx$ (as $\sin$ and $\cos$ of $2n(n-1)\pi$ are $0$ and $1$).
+& \mk{A}{1} & \\
+At $x=2n\pi$: $y=\frac1n\sin2n^2\pi=0$
+& \mk{M}{1} & \\
+and $y'=\cos2n^2\pi=1$,
+& \mk{A}{1} & \\
+so the same conditions start the next interval.
+& \mk{E}{1} & \\
+Hence $y=\dfrac{\sin nx}n$ for $2(n-1)\pi\le x\le2n\pi$, $n=1,2,\dots$
+& \mk{A}{1} & \\
+\mpart{(iii)}
+$\displaystyle\int_0^{2N\pi}y^2\,\dd x=\sum_{n=1}^N\frac1{n^2}\int_{2(n-1)\pi}^{2n\pi}\sin^2nx\,\dd x$.
+& \mk{M}{1} & \\
+$\sin^2nx=\frac12(1-\cos2nx)$ integrates over length $2\pi$
+& \mk{M}{1} & \\
+to $\pi$,
+& \mk{A}{1} & \\
+so each term is $\pi/n^2$
+& \mk{A}{1} & \\
+and $\displaystyle\int_0^{2N\pi}y^2\,\dd x=\pi\sum_{n=1}^N\frac1{n^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y^2\ge0$ and the series converges, so letting $N\to\infty$ gives the result.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Find $y$ for all $x$'' does not demand formal induction, but the end conditions of a general interval must be checked for
+the E mark.
+\end{examnotes}
+\verified{numerical solution of the differential equation across the first five intervals, and the integral of each interval (Q8).}
+
+%% =====================================================================
+\question{9}{Attraction of a ring and of a shell}
+\provenance{self}{Written for this project.}
+\qsummary{Explain the direction and find the size of the pull of a uniform ring on a unit mass on its axis; hence show a
+uniform spherical shell exerts no force on a particle inside it.}
+
+\begin{marktable}
+\mpart{Ring}
+Pair each element with the diametrically opposite one:
+& \mk{E}{1} & \\
+components perpendicular to the axis cancel, so the force is along the axis, towards the centre.
+& \mk{E}{1} & \\
+An element $\dd m$ is at distance $\sqrt{x^2+r^2}$ and pulls with $\dfrac{G\,\dd m}{x^2+r^2}$;
+& \mk{M}{1} & \\
+axial component: multiply by $\dfrac{x}{\sqrt{x^2+r^2}}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Summing over the ring: $\dfrac{Gmx}{(x^2+r^2)^{3/2}}$.
+& \mk{A}{1} & AG. \\
+\mpart{Shell}
+Cut the shell into rings about the line from the centre $O$ through the particle.
+& \mk{M}{1} & \\
+The ring at angle $\theta$ has radius $a\sin\theta$,
+& \mk{A}{1} & \\
+and its centre is $a\cos\theta-b$ from the particle (signed).
+& \mk{A}{1} & \\
+Its mass is $\dfrac M{4\pi a^2}\,2\pi a^2\sin\theta\,\dd\theta=\tfrac12M\sin\theta\,\dd\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Total force $=\dfrac{GM}2\displaystyle\int_0^\pi\frac{(a\cos\theta-b)\sin\theta\,\dd\theta}{(a^2+b^2-2ab\cos\theta)^{3/2}}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Put $s^2=a^2+b^2-2ab\cos\theta$: $s\,\dd s=ab\sin\theta\,\dd\theta$ and $a\cos\theta-b=\dfrac{a^2-b^2-s^2}{2b}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\theta:0\to\pi$ gives $s:a-b\to a+b$ (as $b<a$).
+& \mk{A}{1} & \\
+Force $=\dfrac{GM}{4ab^2}\displaystyle\int_{a-b}^{a+b}\left(\frac{a^2-b^2}{s^2}-1\right)\dd s=\frac{GM}{4ab^2}\Bigl[-\frac{a^2-b^2}s-s\Bigr]_{a-b}^{a+b}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{GM}{4ab^2}\bigl(-(a-b)-(a+b)+(a+b)+(a-b)\bigr)=0$.
+& \mk{A}{1} & AG. \\
+(At $b=0$ the force vanishes by symmetry.) So a particle anywhere inside feels no force.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The solid-angle (double cone) argument is a complete alternative: opposite patches have areas proportional to the squared
+distances. Full marks need the equal inclinations to be justified.
+\item Integrating the potential and showing it is constant inside is also complete.
+\end{examnotes}
+\verified{the ring and shell integrals by quadrature for random $a$, $b<a$ (Q9).}
+
+%% =====================================================================
+\question{10}{A collapsing chain}
+\provenance{self}{Written for this project.}
+\qsummary{A hanging chain of $n$ links is released with its end touching a table. Find the momentum change of the $(k+1)$th link,
+write down the total impulse, and show it is about $\frac23m\sqrt{2gl}$ for large $n$.}
+
+\begin{marktable}
+Each link has mass $m/n$
+& \mk{B}{1} & \\
+and length $l/n$; the $(k+1)$th from the bottom falls a distance $kl/n$
+& \mk{M}{1}\mk{A}{1} & \\
+freely (the chain above falls with it, so there is no tension).
+& \mk{E}{1} & \\
+Its speed on arrival: $v_k^2=2gkl/n$,
+& \mk{M}{1}\mk{A}{1} & \\
+and it is brought to rest, so the momentum change has size
+$\dfrac mn\sqrt{\dfrac{2gkl}n}$, upwards.
+& \mk{M}{1}\mk{A}{1} & \\
+Total impulse $I=\displaystyle\sum_{k=0}^{n-1}\frac mn\sqrt{\frac{2gkl}n}$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Second A1 for the limits. \\
+$=m\sqrt{2gl}\cdot\dfrac1n\displaystyle\sum_{k=0}^{n-1}\sqrt{\frac kn}$.
+& \mk{M}{1}\mk{A}{1} & \\
+The sum is the area of $n$ strips of width $1/n$ under $y=\sqrt x$,
+& \mk{E}{1} & \\
+so for large $n$ it is close to $\displaystyle\int_0^1\sqrt x\,\dd x$
+& \mk{M}{1}\mk{A}{1} & Integrating in $k$ is equivalent. \\
+$=\Bigl[\tfrac23x^{3/2}\Bigr]_0^1=\tfrac23$.
+& \mk{M}{1}\mk{A}{1} & \\
+The error tends to $0$ as $n\to\infty$,
+& \mk{E}{1} & \\
+so $I\approx\frac23m\sqrt{2gl}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item This is the impulse from stopping the links only, as the question says; the table also supports the weight of the links
+already at rest.
+\item Using $k+1$ for the distance fallen is a modelling slip (the bottom link does not fall): lose the A marks where it appears,
+although the limit is unchanged.
+\end{examnotes}
+\verified{the exact sum for $n$ up to $10^6$ against $\frac23$, approaching it from below (Q10).}
+
+%% =====================================================================
+\question{11}{A hoop rolling over the edge of a table}
+\provenance{self}{Written for this project.}
+\qsummary{Find the moment of inertia of a hoop about a perpendicular axis through its rim; show that a hoop rolling off a
+table edge leaves it when $\cos\theta=\frac12+\frac{v^2}{2ag}$.}
+
+\begin{marktable}
+About the centre $I=ma^2$,
+& \mk{B}{1} & \\
+so by the parallel axis theorem $I_P=ma^2+ma^2=2ma^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+On reaching the edge the point of contact is at rest, so there is no jolt: the hoop turns about the edge
+& \mk{E}{1} & \\
+with angular speed $v/a$.
+& \mk{B}{1} & \\
+Initial energy $\frac12(2ma^2)(v/a)^2=mv^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+After turning through $\theta$ the kinetic energy is $ma^2\dot\theta^2$,
+& \mk{A}{1} & \\
+the centre has dropped $a(1-\cos\theta)$,
+& \mk{M}{1}\mk{A}{1} & \\
+and friction does no work (no slip), so $ma^2\dot\theta^2=mv^2+mga(1-\cos\theta)$.
+& \mk{A}{1} & \\
+Along the radius towards the edge: $mg\cos\theta-N$
+& \mk{M}{1}\mk{A}{1} & \\
+$=ma\dot\theta^2$.
+& \mk{A}{1} & \\
+So $N=mg\cos\theta-\dfrac{mv^2}a-mg(1-\cos\theta)$,
+& \mk{M}{1} & \\
+which decreases as $\theta$ increases;
+& \mk{E}{1} & \\
+contact is lost when $N=0$:
+& \mk{M}{1} & \\
+$2g\cos\theta=g+\dfrac{v^2}a$
+& \mk{A}{1} & \\
+$\cos\theta=\dfrac12+\dfrac{v^2}{2ag}$.
+& \mk{A}{1} & AG. \\
+(This needs $v^2<ag$, the case in which contact is not lost at once.)
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using $I=ma^2$ (rotation about the edge ignored) or $\frac12mv^2$ for the initial energy is a serious error.
+\item Splitting the kinetic energy as $\frac12m(a\dot\theta)^2+\frac12ma^2\dot\theta^2$ is equivalent.
+\end{examnotes}
+\verified{numerical solution of the pivot motion for random $a$, $g$, $v$: the angle at which $N$ first vanishes (Q11).}
+
+%% =====================================================================
+\question{12}{Endless cricket}
+\provenance{self}{Written for this project.}
+\qsummary{Given the joint distribution $\ee^{-1}(j+k)\lambda^{j+k}/(j!\,k!)$, find the distribution of $X+Y$, deduce and solve an
+equation for $\lambda$, and find $\E(2^{X+Y})$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(X+Y=n)=\displaystyle\sum_{j=0}^n\ee^{-1}\frac{n\lambda^n}{j!\,(n-j)!}$
+& \mk{M}{1} & \\
+$=\ee^{-1}\dfrac{n\lambda^n}{n!}\displaystyle\sum_{j=0}^n\binom nj$
+& \mk{A}{1} & \\
+$=\ee^{-1}\dfrac{n\lambda^n}{n!}\,2^n$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\ee^{-1}\dfrac{(2\lambda)^n}{(n-1)!}$ \ $(n\ge1)$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+The probabilities sum to $1$;
+& \mk{M}{1} & \\
+$n=0$ contributes nothing.
+& \mk{B}{1} & \\
+$\displaystyle\sum_{n\ge1}\frac{(2\lambda)^n}{(n-1)!}=2\lambda\,\ee^{2\lambda}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $2\lambda\ee^{2\lambda-1}=1$.
+& \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$\dfrac{\dd}{\dd x}\bigl(2x\ee^{2x-1}\bigr)=2(1+2x)\ee^{2x-1}$
+& \mk{M}{1}\mk{A}{1} & \\
+$>0$ for $x>0$, so the function is increasing
+& \mk{E}{1} & \\
+and takes the value $1$ at most once.
+& \mk{E}{1} & \\
+$x=\frac12$ works, so $\lambda=\frac12$.
+& \mk{B}{1} & \\
+\mpart{(iv)}
+$\E(2^{X+Y})=\displaystyle\sum_{n\ge1}2^n\,\frac{\ee^{-1}}{(n-1)!}$
+& \mk{M}{1} & \\
+$=2\ee^{-1}\displaystyle\sum_{n\ge1}\frac{2^{n-1}}{(n-1)!}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=2\ee^{-1}\ee^2$
+& \mk{A}{1} & \\
+$=2\ee$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item With $\lambda=\frac12$, $X+Y-1$ is Poisson with mean $1$; quoting its generating function is acceptable in (iv).
+\end{examnotes}
+\verified{the convolution, normalisation, $\lambda$ and the expectation by truncated series (Q12).}
+
+%% =====================================================================
+\question{13}{Currants in a cake}
+\provenance{self}{Written for this project.}
+\qsummary{A cake has four randomly placed currants and the portion taken, $X$, has density $Ax$ on $[0,1]$. Find the expected
+number of currants in the portion, and the probability the portion exceeded half given that it held all four.}
+
+\begin{marktable}
+$\int_0^1Ax\,\dd x=1$
+& \mk{M}{1} & \\
+gives $A=2$.
+& \mk{A}{1} & \\
+Given $X=x$, each currant is in the portion with probability $x$,
+& \mk{M}{1} & \\
+independently,
+& \mk{E}{1} & \\
+so $N\sim\mathrm B(4,x)$
+& \mk{A}{1} & \\
+and $\E(N\mid x)=4x$.
+& \mk{A}{1} & \\
+\mpart{(i)}
+$\E(N)=\displaystyle\int_0^14x\cdot2x\,\dd x$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac83$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+$\Prob(N=4\mid x)=x^4$.
+& \mk{B}{1} & \\
+Average over $X$, weighting by its density:
+& \mk{E}{1} & \\
+$\Prob(N=4)=\displaystyle\int_0^1x^4\cdot2x\,\dd x$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac13$.
+& \mk{A}{1} & \\
+$\Prob(X>\tfrac12,\,N=4)=\displaystyle\int_{1/2}^12x^5\,\dd x$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac13\Bigl(1-\dfrac1{64}\Bigr)=\dfrac{21}{64}$.
+& \mk{A}{1} & \\
+$\Prob(X>\tfrac12\mid N=4)=\dfrac{\Prob(X>\frac12,\,N=4)}{\Prob(N=4)}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{63}{64}$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Taking $X=\E(X)=\frac23$ and using $\mathrm B(4,\frac23)$ gives the right mean by luck but nothing in (ii).
+\end{examnotes}
+\verified{the two integrals exactly and a simulation of two million cakes (Q13).}
+
+%% =====================================================================
+\question{14}{The game of Horizons}
+\provenance{self}{Written for this project.}
+\qsummary{Find the expected winnings when the first success on turn $r\le n$ pays $r$ pounds; then when $n$ is Poisson with
+parameter $\lambda$.}
+
+\begin{marktable}
+\mpart{H1}
+$\Prob(\text{first success at turn }r)=q^{r-1}p$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $E_n=p\displaystyle\sum_{r=1}^nrq^{r-1}$.
+& \mk{A}{1} & \\
+$S=\sum_{r=1}^nrq^{r-1}$ gives $(1-q)S=1+q+\dots+q^{n-1}-nq^n$
+& \mk{M}{1} & Or differentiate the series. \\
+$=\dfrac{1-q^n}{1-q}-nq^n$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $E_n=pS=\dfrac{1-q^n-npq^n}{p}$
+& \mk{A}{1} & \\
+$=p^{-1}\bigl[1+nq^{n+1}-(n+1)q^n\bigr]$.
+& \mk{A}{1} & AG. \\
+\mpart{H2}
+$\Prob(n)=\ee^{-\lambda}\lambda^n/n!$.
+& \mk{B}{1} & \\
+$E=\displaystyle\sum_{n=0}^\infty\ee^{-\lambda}\frac{\lambda^n}{n!}E_n$,
+& \mk{M}{1}\mk{A}{1} & \\
+the formula for $E_n$ giving $0$ at $n=0$ as required.
+& \mk{E}{1} & \\
+$pE=1+q\,\mathbb E(nq^n)-\mathbb E\bigl((n+1)q^n\bigr)$ (averages over $n$).
+& \mk{M}{1} & \\
+$\mathbb E(q^n)=\ee^{-\lambda}\ee^{\lambda q}=\ee^{-\lambda p}$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\mathbb E(nq^n)=\ee^{-\lambda}\lambda q\,\ee^{\lambda q}=\lambda q\,\ee^{-\lambda p}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $pE=1-\ee^{-\lambda p}-\lambda q(1-q)\ee^{-\lambda p}$,
+& \mk{M}{1}\mk{A}{1} & \\
+$E=\dfrac1p\bigl(1-\ee^{-\lambda p}\bigr)-\lambda q\,\ee^{-\lambda p}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Summing $r\,p\,q^{r-1}\Prob(n\ge r)$ over $r$ is a valid but longer route for H2.
+\end{examnotes}
+\verified{the H1 formula exactly for $n\le40$, and the H2 formula against the Poisson series for random $p$, $\lambda$ (Q14).}
+
+\end{document}

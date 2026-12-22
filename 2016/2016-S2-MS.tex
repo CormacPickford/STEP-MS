@@ -1,0 +1,620 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}} % keep each question's table on as few pages as possible
+\setpaper{2016}{II}{https://step.maths.org/sites/default/files/stepdbquestions/16/16-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/16/16-S2.tex}
+\newcommand{\MS}{Cambridge Assessment Admissions Testing Service, \emph{STEP Mark Schemes 2016: Mathematics, STEP 9465/9470/9475}}
+\newcommand{\HS}{Cambridge Assessment, \emph{STEP Solutions 2016}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2016}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2016}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/16/16-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (72 pages; Paper II on PDF
+pp.~18--44). A copy is in the STEP Support Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file ``MARK SCHEMES STEP 2016.pdf'').
+Every Paper II page was read. Every mark and mark type comes from that scheme; the guidance column condenses its marker notes.
+The working has been written out in full for this project and checked against the scheme and the official \HS{}
+(``SOLUTIONS STEP 2016.pdf'' in the same folder). Where the scheme's working is wrong, the correct working is given and the
+difference is stated. Notes marked ``project note'' are this project's additions, not Cambridge's. Final answers and key
+intermediate results were also checked by computer algebra, enumeration or numerical computation
+(\texttt{2016/verify/verify\_2016\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{95}{74}{65}{31}{8.0&26.5&37.3&81.6}{Source: official \ER, ``Explanation of Results'' (Cambridge Assessment),
+file ``EXAMINERS REPORT STEP 2016.pdf'' in the same folder. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and errata in the official scheme}
+The questions were read from the database's \LaTeX{} source (\texttt{16-S2.tex}). Paper II has \textbf{thirteen} questions
+(eight pure, three mechanics, two probability and statistics); the six best answers count. The 2016 Examiners' Report contains
+only boundaries and score distributions, so it gives no question-by-question comments. \textbf{The official scheme has real
+mistakes; do not mark from it without these corrections:}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q4(ii), wrong final answer.} It gives $\tan\theta=\frac{4-\sqrt7}3$. The correct value is
+$\tan\theta=-\frac{4-\sqrt7}3$. A candidate with the correct negative value must not lose the mark.
+\item \textbf{Q4(i), wrong working.} It has $x^2-1$ where $x^2+1$ is needed, and then claims $(x-\frac1x)^2\ge4$, which is false.
+\item \textbf{Q9(ii), wrong final answer.} It prints $b=\frac{Ma}{(M+m)^2}$. The correct value is $b=\frac{Ma}{M+m}$.
+\item \textbf{Q3, gaps.} In (ii) the case $a=0$ is missed. In (iii) the reason given for no roots when $n$ is even is not sufficient.
+\item Smaller slips: Q2(i) omits $x^2$ from $a^2+b^2+c^2$; Q2(ii) mixes up the letters in the factorised form; Q6(iv) drops
+a square on a derivative twice; Q8(ii) has $1.083$ where its own line gives $1.0825$; Q10's guidance says to use angle $\theta$
+where the angle of $BC$ to the horizontal is meant.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where the question
+gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Tangents to a semicubical parabola & meet on $4y^2=3x-1$; the curves touch at $(\frac12,\pm\frac{\sqrt2}4)$.\\
+2 & A symmetric cubic & $-3(a+b-c)(b+c-a)(c+a-b)$; $x=-2,1,2$ and $x=0,2,4$.\\
+3 & Truncated exponential series & one real root if $n$ is odd, none if $n$ is even.\\
+4 & Range of a trigonometric quotient & $\frac{4-\sqrt7}3\le y\le\frac{4+\sqrt7}3$; $x=\pm1$, $\tan\theta=-\frac{4-\sqrt7}3$.\\
+5 & Binomial coefficient identities & three identities proved by comparing coefficients.\\
+6 & $(1-x^2)y'^2+k^2y^2=k^2$ & $y_{2n}=2y_n^2-1$; $y_n(y_m(x))=y_{mn}(x)$.\\
+7 & Integrals by reflecting the variable & $\frac\pi4$; $\frac\pi8-\frac14\ln2$; $\frac\pi8\ln2$; $\frac\pi8\ln2$.\\
+8 & Estimating sums by integrals & $E\approx2,\frac53,\frac{33}{20}$; $\sum r^{-4}\approx1.08$.\\
+9 & A bullet fired into a block & $a=\frac{mu^2}{2R}$; $b=\frac{Ma}{M+m}$; $c=\frac{mMa}{(M+m)^2}$.\\
+10 & A wire triangle on a rough peg & $\mu\ge2\tan\theta(1+\sin\theta)$.\\
+11 & Colliding particles; a gun and target & $u\sin(\theta+\alpha)=v\sin(\theta+\beta)$; $2u\sin\alpha(u\sin\alpha-v\sin\beta)>bg$.\\
+12 & Matching cards & at least one match: $\sum_1^n\frac{(-1)^{k+1}}{k!}$; exactly one: $\sum_0^{n-1}\frac{(-1)^k}{k!}$.\\
+13 & Normal approximations & $(2n)!\approx\frac{2^{2n}(n!)^2}{\sqrt{n\pi}}$; $n!\approx\sqrt{2\pi n}\,\ee^{-n}n^n$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Tangents to a semicubical parabola}
+\provenance{official}{\MS, Paper II Q1 (PDF pp.~18--19). Working written out here.}
+\qsummary{$C_1$ is $x=t^2$, $y=t^3$, and $P$, $Q$ on it subtend a right angle at $O$. Show the tangents at $P$ and $Q$ meet on
+$C_2$: $4y^2=3x-1$. Decide whether $C_1$ and $C_2$ meet, and sketch both.}
+
+\begin{marktable}
+Let $P$, $Q$ have parameters $p$, $q$. The gradient of $OP$ is $\dfrac{p^3}{p^2}=p$, and of $OQ$ is $q$. & \mk{M}{1} & Gradient from $O$ (or lengths, for Pythagoras). \\
+$\angle POQ=90^\circ$ gives $pq=-1$. & \mk{A}{1} & \\
+$\dfrac{\dd x}{\dd t}=2t$, $\dfrac{\dd y}{\dd t}=3t^2$ & \mk{M}{1} & Both differentiated. \\
+so $\dfrac{\dd y}{\dd x}=\tfrac32t$. & \mk{A}{1} & \\
+Tangent at $t=p$: $y-p^3=\tfrac32p(x-p^2)$. & \mk{M}{1}\mk{A}{1} & \\
+Subtract the tangent at $q$: $\tfrac32(p-q)x=\tfrac12(p^3-q^3)$, & \mk{M}{1} & One variable eliminated. \\
+so, as $p\ne q$, $x=\tfrac13(p^2+pq+q^2)$. & \mk{A}{1} & \\
+Substitute back: $y=p^3+\tfrac32p(x-p^2)$ & \mk{M}{1} & \\
+$=\tfrac12pq(p+q)$. & \mk{A}{1} & \\
+With $q=-\dfrac1p$: $x=\dfrac{p^4-p^2+1}{3p^2}$, $y=-\dfrac{p^2-1}{2p}$. & \mk{B}{1} & $pq=-1$ used. \\
+$4y^2=\dfrac{(p^2-1)^2}{p^2}=p^2-2+\dfrac1{p^2}$ & \mk{M}{1} & Parameter eliminated. \\
+$=3x-1$. & \mk{A}{1} & AG. \\
+The curves meet if $4t^6=3t^2-1$ for some $t$, & \mk{B}{1} & \\
+i.e. $4t^6-3t^2+1=0$, $(2t^2-1)(2t^4+t^2-1)=0$, & \mk{M}{1} & Factorisation attempted (cubic in $t^2$). \\
+$(2t^2-1)^2(t^2+1)=0$. & \mk{A}{1} & \\
+So they do meet, at $t=\pm\frac1{\sqrt2}$, the points $\bigl(\tfrac12,\pm\tfrac{\sqrt2}4\bigr)$. & \mk{B}{1} & \\
+Sketch: $C_1$ with a cusp at $O$, symmetric in the $x$-axis, $y^2=x^3$. & \mk{B}{1} & Correct shape of $C_1$. \\
+$C_2$ a parabola opening to the right with vertex $(\frac13,0)$. & \mk{B}{1} & Correct shape of $C_2$. \\
+The curves touch (do not cross) at the two points found. & \mk{B}{1} & Tangency shown. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=3.3]
+\draw[->] (-0.15,0)--(1.35,0) node[right]{$x$};
+\draw[->] (0,-0.95)--(0,0.95) node[above]{$y$};
+\draw[thick,provself,domain=-1.03:1.03,samples=101,variable=\t] plot ({\t*\t},{\t*\t*\t}) node[right]{$C_1$};
+\draw[thick,provadapted,domain=-0.86:0.86,samples=101,variable=\s] plot ({(4*\s*\s+1)/3},{\s}) node[right]{$C_2$};
+\fill (0.5,0.3536) circle(0.014); \fill (0.5,-0.3536) circle(0.014);
+\node[above left,font=\footnotesize] at (0.5,0.3536) {$(\frac12,\frac{\sqrt2}4)$};
+\node[below left,font=\footnotesize] at (0.5,-0.3536) {$(\frac12,-\frac{\sqrt2}4)$};
+\node[below,font=\footnotesize] at (0.33,0) {$\frac13$};
+\node[below left,font=\footnotesize] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item The repeated factor $(2t^2-1)^2$ is what shows the curves touch: $C_1$ and $C_2$ share a tangent at each point.
+\item Project note: $pq=-1$ forces $p,q\ne0$, so the division by $p$ is safe.
+\end{examnotes}
+\verified{the intersection of the two tangents; $4y^2-3x+1\equiv0$ when $pq=-1$; the factorisation; equal gradients at the contact points.}
+
+%% =====================================================================
+\question{2}{Factorising a symmetric cubic}
+\provenance{official}{\MS, Paper II Q2 (PDF pp.~20--21). Working written out here; two slips corrected.}
+\qsummary{Use the factor theorem to factorise $(a+b+c)^3-6(a+b+c)(a^2+b^2+c^2)+8(a^3+b^3+c^3)$ completely, and use it to
+solve a cubic. Then extend to four letters (with $d+e$ playing the role of $c$) and solve a second cubic.}
+
+\begin{marktable}
+Call the expression $F(a,b,c)$. Put $c=a+b$: & \mk{M}{1} & Substitution $c=a+b$. \\
+$F=8(a+b)^3-24(a+b)(a^2+ab+b^2)+8(2a^3+3a^2b+3ab^2+2b^3)=0$, & \mk{M}{1} & Clear algebra to $0$. \\
+so $(a+b-c)$ is a factor. & \mk{A}{1} & AG. \\
+$F$ is symmetric, so $(b+c-a)$ and $(c+a-b)$ are also factors. & \mk{B}{1} & \\
+$F$ has degree $3$, so $F=k(a+b-c)(b+c-a)(c+a-b)$. & \mk{M}{1} & Form stated. \\
+Compare one coefficient, e.g.\ of $a^3$: $1-6+8=3$ on the left, $-k$ from the product, & \mk{M}{1} & \\
+so $F=-3(a+b-c)(b+c-a)(c+a-b)$. & \mk{A}{1} & \\
+\mpart{(i)}
+Match: $a+b+c=x+1$, $a^2+b^2+c^2=x^2+\tfrac52$, $a^3+b^3+c^3=x^3+\tfrac{13}4$. & \mk{M}{1} & \\
+These hold with $a=x$, $b=\tfrac32$, $c=-\tfrac12$. & \mk{A}{1} & \\
+The equation becomes $-3(x+2)(1-x)(x-2)=0$, & \mk{M}{1} & \\
+so $x=-2,\ 1,\ 2$. & \mk{A}{1} & \\
+\mpart{(ii)}
+Let $c=d+e$ and $G$ be the four-letter expression, $S=a+b+d+e$. Then $d^2+e^2=c^2-2de$ and $d^3+e^3=c^3-3de(d+e)$, so
+$G=F(a,b,d+e)+12Sde-24de(d+e)$ & \mk{M}{1} & Compared with $(*)$. \\
+$=F(a,b,d+e)+12de\,(a+b-d-e)$. & \mk{M}{1} & Extra terms simplified and factorised. \\
+Both terms contain $(a+b-d-e)$, so it is a factor of $G$. & \mk{A}{1} & AG. \\
+By symmetry $(a-b+d-e)$ and $(a-b-d+e)$ are also factors, so $G=k(a+b-d-e)(a-b+d-e)(a-b-d+e)$. & \mk{M}{1} & Other factors identified. \\
+The $a^3$ coefficient of $G$ is $3$, so $k=3$. & \mk{A}{1} & \\
+Match: $a+b+d+e=x+6$, $\sum a^2=x^2+14$, $\sum a^3=x^3+36$. & \mk{M}{1} & \\
+These hold with $a=x$ and $(b,d,e)=(1,2,3)$. & \mk{A}{1} & \\
+The equation becomes $3(x+1-5)(x-1+2-3)(x-1-2+3)=0$, i.e.\ $3x(x-2)(x-4)=0$, & \mk{M}{1} & \\
+so $x=0,\ 2,\ 4$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question says ``hence'': solving either cubic by expanding it does not earn the factorisation marks.
+\item Official slips: $x^2$ missing from $a^2+b^2+c^2=x^2+\frac52$; mixed letters $c,d$ in the (ii) factors.
+\end{examnotes}
+\verified{both factorisations and both solution sets.}
+
+%% =====================================================================
+\question{3}{Roots of the truncated exponential series}
+\provenance{official}{\MS, Paper II Q3 (PDF pp.~22--23). Working written out here; two gaps filled.}
+\qsummary{$f_n(x)=\sum_{k=0}^n x^k/k!$. Show $f_n'=f_{n-1}$; that real roots are negative; that $f_n'(a)f_n'(b)>0$ for distinct
+roots $a,b$, and so there is a root between them. Deduce there is at most one real root, and find how many there are for odd and even $n$.}
+
+\begin{marktable}
+\mpart{(i)}
+Differentiating term by term, $\dfrac{\dd}{\dd x}\dfrac{x^k}{k!}=\dfrac{x^{k-1}}{(k-1)!}$, so $f_n'(x)=1+x+\dots+\dfrac{x^{n-1}}{(n-1)!}=f_{n-1}(x)$. & \mk{B}{1} & The general term must be shown. \\
+\mpart{(ii)}
+A root $a$ satisfies $f_n(a)=0$. & \mk{B}{1} & Stated or used. \\
+If $a\ge0$, the first term is $1$ and every other term is $\ge0$, & \mk{M}{1} & Terms considered. \\
+so $f_n(a)\ge1>0$, a contradiction. Hence $a<0$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$f_n'(x)=f_n(x)-\dfrac{x^n}{n!}$ & \mk{M}{1} & Function related to derivative. \\
+so $f_n'(a)=-\dfrac{a^n}{n!}$, $f_n'(b)=-\dfrac{b^n}{n!}$. & \mk{A}{1} & \\
+$a$ and $b$ are both negative, so $a^n$ and $b^n$ have the same sign, & \mk{M}{1} & Signs compared. \\
+whether $n$ is even or odd, & \mk{M}{1} & Both parities covered. \\
+and $f_n'(a)f_n'(b)=\dfrac{(ab)^n}{(n!)^2}>0$. & \mk{A}{1} & AG. \\
+Sketch with both gradients positive: the curve goes up through $a$ and up again through $b$. & \mk{B}{1} & \\
+Sketch with both gradients negative. & \mk{B}{1} & Or one sketch with a clear symmetry remark. \\
+Say $a<b$. With positive gradients, $f_n>0$ just right of $a$ and $f_n<0$ just left of $b$ (reversed for negative gradients). & \mk{M}{1} & \\
+$f_n$ is continuous, so it has a root $c$ strictly between $a$ and $b$. & \mk{A}{1} & Continuity used. \\
+The same argument applies to $a,c$, and so on for ever, giving infinitely many roots. & \mk{M}{1} & Or: take $a,b$ adjacent roots. \\
+But $f_n$ is a polynomial of degree $n$, so has at most $n$ roots. & \mk{M}{1} & \\
+So $(*)$ has at most one real root. & \mk{A}{1} & \\
+$n$ odd: $f_n\to-\infty$ as $x\to-\infty$ and $f_n\to\infty$ as $x\to\infty$, & \mk{M}{1} & \\
+so there is exactly one real root. & \mk{A}{1} & \\
+$n$ even: $f_n\to\infty$ at both ends. A root $a$ would have $f_n'(a)=-a^n/n!<0$, so $f_n$ would become negative just right of $a$ & \mk{M}{1} & Behaviour at both ends and the simple root. \\
+and have to cross zero again, giving a second root. So there are no real roots. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (-0.3,0)--(4.6,0) node[right]{$x$};
+\draw[thick,provself] (0.3,-0.8) .. controls (1.2,0.7) and (1.7,0.9) .. (2.1,0) .. controls (2.5,-0.9) and (3.0,-0.7) .. (3.9,0.8);
+\node[below right,font=\footnotesize] at (0.8,0) {$a$}; \node[above,font=\footnotesize] at (2.3,0) {$c$}; \node[below right,font=\footnotesize] at (3.35,0) {$b$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Project note 1: the official scheme treats only $a>0$ in (ii). The case $a=0$ (where $f_n(0)=1$) is needed for $a<0$.
+\item Project note 2: for even $n$ the official scheme only says $f_n\to\infty$ at both ends. That alone allows a single
+(repeated) root; it is ruled out because $f_n'(a)=-a^n/n!\ne0$. Do not award the final A1 to the end behaviour alone.
+\item The sketch above shows the case of positive gradients at $a$ and $b$.
+\end{examnotes}
+\verified{$f_n'=f_{n-1}$ and $f_n'=f_n-x^n/n!$ for $n\le12$; numbers of real roots by Sturm counting for $n=1,\dots,16$, all negative.}
+
+%% =====================================================================
+\question{4}{The range of a trigonometric quotient}
+\provenance{official}{\MS, Paper II Q4 (PDF pp.~24--25). Marks as official. The scheme's working in (i) and its final answer
+for $\tan\theta$ are wrong and are corrected here.}
+\qsummary{$y=(x^2+x\sin\theta+1)/(x^2+x\cos\theta+1)$ with $x$ real. Show $(y\cos\theta-\sin\theta)^2\ge4(y-1)^2$, deduce
+$y^2+1\ge4(y-1)^2$ and the range of $y$. At the greatest value, show $\sqrt{y^2+1}=2(y-1)$ and find $x$ and $\tan\theta$.}
+
+Write $D=x^2+x\cos\theta+1$ (note $D>0$ for all real $x$).
+\begin{marktable}
+\mpart{(i)}
+$y\cos\theta-\sin\theta=\dfrac{(x^2+x\sin\theta+1)\cos\theta-(x^2+x\cos\theta+1)\sin\theta}{D}$ & \mk{M}{1} & Substitution for $y$. \\
+$=\dfrac{(x^2+1)(\cos\theta-\sin\theta)}{D}$. & \mk{A}{1} & \textbf{Not} $x^2-1$ as the scheme prints. \\
+$y-1=\dfrac{x(\sin\theta-\cos\theta)}{D}$. & \mk{B}{1} & \\
+So for $x\ne0$, $(y\cos\theta-\sin\theta)^2=(y-1)^2\dfrac{(x^2+1)^2}{x^2}$ & \mk{M}{1} & Relationship between the two. \\
+$=(y-1)^2\Bigl(x+\dfrac1x\Bigr)^2$. & \mk{M}{1} & Multiplier simplified. \\
+$\Bigl(x+\dfrac1x\Bigr)^2\ge4$ (and if $x=0$ then $y=1$, so the right side is $0$), & \mk{M}{1} & Minimum of $4$ justified. \\
+so $(y\cos\theta-\sin\theta)^2\ge4(y-1)^2$. & \mk{A}{1} & AG. \\
+$y\cos\theta-\sin\theta=\sqrt{y^2+1}\,\cos(\theta+\alpha)$, where $\tan\alpha=1/y$ with $\cos\alpha=y/\sqrt{y^2+1}$ & \mk{M}{1}\mk{A}{1} & Or Cauchy--Schwarz. \\
+so $y^2+1\ge(y\cos\theta-\sin\theta)^2\ge4(y-1)^2$. & \mk{A}{1} & AG. \\
+$3y^2-8y+3\le0$ & \mk{M}{1} & \\
+$\therefore\ \dfrac{4-\sqrt7}3\le y\le\dfrac{4+\sqrt7}3$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$y^2+1=\dfrac{32+8\sqrt7}9$ and $2(y-1)=\dfrac{2+2\sqrt7}3$, & \mk{M}{1} & Substitution into both. \\
+whose square is $\dfrac{32+8\sqrt7}9$; both sides are positive, so $\sqrt{y^2+1}=2(y-1)$. & \mk{A}{1} & AG. \\
+Then $(y\cos\theta-\sin\theta)^2\ge4(y-1)^2=y^2+1$, so it takes its greatest size: $\cos(\theta+\alpha)=\pm1$. & \mk{B}{1} & Maximum identified. \\
+Hence $\theta=-\alpha$ (mod $\pi$), and $\tan\theta=-\tan\alpha=-\dfrac1y$ & \mk{M}{1} & \\
+$=-\dfrac{4-\sqrt7}3$. & \mk{A}{1} & \textbf{Negative.} \\
+$x$ satisfies $x^2(y-1)+x(y\cos\theta-\sin\theta)+(y-1)=0$, & \mk{M}{1} & \\
+and $y\cos\theta-\sin\theta=\pm2(y-1)$ with $y\ne1$, so $x^2\pm2x+1=0$, & \mk{M}{1} & $\theta$ eliminated. \\
+giving $x=1$ or $x=-1$. & \mk{A}{1} & Both. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Project note (pairing).} $x=1$ goes with $\theta=\pi-\arctan\frac{4-\sqrt7}3$ (second quadrant) and $x=-1$ with
+$\theta=-\arctan\frac{4-\sqrt7}3$ (fourth quadrant). Both give $y=\frac{4+\sqrt7}3$. The scheme's positive $\tan\theta$
+would put $\theta$ in the first or third quadrant, where the maximum is not reached.
+\item Neater route for the first inequality: $x$ real means the quadratic $x^2(y-1)+x(y\cos\theta-\sin\theta)+(y-1)=0$ has
+discriminant $(y\cos\theta-\sin\theta)^2-4(y-1)^2\ge0$ (the case $y=1$ is immediate). This is the method in the official
+\HS{}; give it the M1, M1, M1, A1 for the four steps from relationship to conclusion.
+\end{examnotes}
+\verified{both numerators symbolically; the extreme values of $y$ by numerical maximisation over $x$ and $\theta$; $x=\pm1$ with $\tan\theta=-(4-\sqrt7)/3$ attains the maximum and the positive sign does not.}
+
+%% =====================================================================
+\question{5}{Binomial coefficient identities}
+\provenance{official}{\MS, Paper II Q5 (PDF pp.~26--27). Working written out here.}
+\qsummary{(i) Give the coefficient of $x^n$ in $(1-x)^{-N}$ and the series, and use $(1-x)^{-1}(1-x)^{-N}$ to prove
+$\sum_{j=0}^n\binom{N+j-1}j=\binom{N+n}n$. (ii) Prove Vandermonde's identity. (iii) Prove
+$\sum_{j=0}^n(-1)^j\binom{N+m}{n-j}\binom{m+j-1}j=\binom Nn$.}
+
+\begin{marktable}
+\mpart{(i)}
+The coefficient of $x^n$ is $\dfrac{(-N)(-N-1)\cdots(-N-n+1)}{n!}(-1)^n$ & \mk{M}{1} & Full expression written. \\
+$=\dfrac{N(N+1)\cdots(N+n-1)}{n!}$ & \mk{M}{1} & Signs dealt with. \\
+$=\dbinom{N+n-1}n$. & \mk{A}{1} & Or $\binom{N+n-1}{N-1}$. \\
+$(1-x)^{-N}=\displaystyle\sum_{r=0}^\infty\binom{N+r-1}rx^r$ \quad($|x|<1$). & \mk{B}{1} & $\Sigma$ notation. \\
+$(1-x)^{-1}=1+x+x^2+\cdots$ & \mk{B}{1} & \\
+So the coefficient of $x^n$ in the product is the sum of the coefficients of $x^0,\dots,x^n$ in $(1-x)^{-N}$. & \mk{M}{1} & \\
+The product is $(1-x)^{-(N+1)}$, so $\displaystyle\sum_{j=0}^n\binom{N+j-1}j=\binom{N+n}n$. & \mk{A}{1} & AG; full explanation. \\
+\mpart{(ii)}
+$(1+x)^{m+n}=(1+x)^m(1+x)^n$. & \mk{B}{1} & \\
+A term in $x^r$ on the right is a term in $x^j$ from the first times a term in $x^{r-j}$ from the second. & \mk{M}{1} & Pairs identified. \\
+Coefficient of $x^r$ on the left: $\dbinom{m+n}r$. & \mk{M}{1} & \\
+Coefficient of $x^j$ in $(1+x)^m$: $\dbinom mj$. & \mk{M}{1} & \\
+Coefficient of $x^{r-j}$ in $(1+x)^n$: $\dbinom n{r-j}$. & \mk{M}{1} & \\
+Summing, $\dbinom{m+n}r=\displaystyle\sum_{j=0}^r\binom mj\binom n{r-j}$. & \mk{A}{1} & AG. Terms with $j>m$ or $r-j>n$ are $0$. \\
+\mpart{(iii)}
+$(1-x)^N=(1-x)^{N+m}(1-x)^{-m}$. & \mk{B}{1} & \\
+Coefficient of $x^n$ in $(1-x)^N$: $(-1)^n\dbinom Nn$. & \mk{M}{1} & \\
+Coefficient of $x^{n-j}$ in $(1-x)^{N+m}$: $(-1)^{n-j}\dbinom{N+m}{n-j}$. & \mk{M}{1}\mk{A}{1} & M1 even with a sign error. \\
+Coefficient of $x^j$ in $(1-x)^{-m}$: $\dbinom{m+j-1}j$. & \mk{M}{1} & \\
+$\therefore\ \displaystyle\sum_{j=0}^n(-1)^{n-j}\binom{N+m}{n-j}\binom{m+j-1}j=(-1)^n\binom Nn$, & \mk{M}{1} & Combined. \\
+and dividing by $(-1)^n$ (using $(-1)^{-j}=(-1)^j$) gives the result. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``By considering\dots'' fixes the method in (i): induction on $n$ does not earn the marks for the product argument.
+\item The convention $\binom pq=0$ outside $p\ge q\ge0$ covers $n>N$ in (iii), where both sides vanish.
+\end{examnotes}
+\verified{all three identities exhaustively for $1\le m,N\le9$ and $0\le n,r\le12$; the coefficient formula against a series expansion.}
+
+%% =====================================================================
+\question{6}{A differential equation and Chebyshev polynomials}
+\provenance{official}{\MS, Paper II Q6 (PDF pp.~28--29). Working written out here.}
+\qsummary{$(*)$ is $(1-x^2)y'^2+k^2y^2=k^2$ with $y(1)=1$, solution $y_k$ (unique, assumed). Verify $y_1=x$ and $y_2=2x^2-1$.
+Show $z=2y_n^2-1$ solves the equation with $k=2n$ and express $y_{2n}$. Show $y_n(y_m(x))=y_{mn}(x)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$k=1$: $(1-x^2)y'^2+y^2=1$. With $y=x$: $(1-x^2)+x^2=1$. & \mk{B}{1} & Equation satisfied. \\
+$y_1(1)=1$, so $y_1=x$. & \mk{B}{1} & Condition checked. \\
+\mpart{(ii)}
+$k=2$: $(1-x^2)y'^2+4y^2=4$. With $y'=4x$: & \mk{M}{1} & \\
+$16x^2-16x^4+16x^4-16x^2+4=4$. & \mk{A}{1} & \\
+$y(1)=2-1=1$. & \mk{B}{1} & \\
+\mpart{(iii)}
+$z'=4y_ny_n'$. & \mk{M}{1}\mk{A}{1} & \\
+$(1-x^2)z'^2+4n^2z^2=16(1-x^2)y_n^2y_n'^2+4n^2(2y_n^2-1)^2$ & \mk{M}{1} & Substituted. \\
+$=16y_n^2\bigl[(1-x^2)y_n'^2+n^2y_n^2-n^2\bigr]+4n^2$ & \mk{M}{1}\mk{A}{1} & Grouped. \\
+$=4n^2$, since $y_n$ satisfies $(*)$ with $k=n$. & \mk{A}{1} & AG. \\
+Also $z(1)=2-1=1$, so $z$ solves the problem with $k=2n$. & \mk{M}{1} & Boundary condition. \\
+By uniqueness, $y_{2n}(x)=2\bigl(y_n(x)\bigr)^2-1$. & \mk{A}{1} & \\
+\mpart{(iv)}
+$v'(x)=y_n'\bigl(y_m(x)\bigr)\,y_m'(x)$. & \mk{B}{1} & Chain rule. \\
+$(1-x^2)v'^2+(mn)^2v^2=(1-x^2)\,y_n'(y_m)^2\,y_m'^2+m^2n^2y_n(y_m)^2$ & \mk{M}{1} & With $k=mn$. \\
+$=y_n'(y_m)^2\,\bigl[(1-x^2)y_m'^2\bigr]+m^2n^2y_n(y_m)^2$ & \mk{M}{1} & Grouped. \\
+$=y_n'(y_m)^2\,m^2\bigl(1-y_m^2\bigr)+m^2n^2y_n(y_m)^2$ & \mk{M}{1} & Equation for $y_m$ used. \\
+With $u=y_m(x)$: $\;m^2\bigl[(1-u^2)y_n'(u)^2+n^2y_n(u)^2\bigr]$ & \mk{M}{1} & Note the \emph{square} on $y_n'(u)$. \\
+$=m^2n^2$, using $(*)$ for $y_n$ at $u$. & \mk{A}{1} & \\
+$v(1)=y_n(y_m(1))=y_n(1)=1$, so $v=y_{mn}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The $y_k$ are the Chebyshev polynomials $T_k$; quoting $T_k(\cos\theta)=\cos k\theta$ without using $(*)$ does not answer the question.
+\item Project note: $(*)$ holds identically in $x$ for polynomial $y_n$, so it may be applied at $u=y_m(x)$ even when $|u|>1$.
+\end{examnotes}
+\verified{$y_k=T_k$ satisfies $(*)$ and $y(1)=1$ for $k\le10$; $T_{2n}=2T_n^2-1$ and $T_n(T_m)=T_{mn}$ for $n,m\le7$.}
+
+%% =====================================================================
+\question{7}{Integrals by reflecting the variable}
+\provenance{official}{\MS, Paper II Q7 (PDF pp.~30--32). Working written out here.}
+\qsummary{Prove $\int_0^af(x)\,\dd x=\int_0^af(a-x)\,\dd x$ and use it: (i) $\int_0^{\pi/2}\frac{\sin x}{\cos x+\sin x}$;
+(ii) the same to $\pi/4$; (iii) $\int_0^{\pi/4}\ln(1+\tan x)$; (iv) $\int_0^{\pi/4}\frac{x}{\cos x(\cos x+\sin x)}$.}
+
+\begin{marktable}
+Let $y=a-x$: $x=0\to y=a$, $x=a\to y=0$, & \mk{B}{1} & Limits. \\
+and $\dd x=-\dd y$. & \mk{B}{1} & \\
+$\int_0^af(x)\,\dd x=-\int_a^0f(a-y)\,\dd y=\int_0^af(a-x)\,\dd x$ (reversing limits changes sign; rename $y$ as $x$). & \mk{B}{1} & AG; the sign must be explained. \\
+\mpart{(i)}
+$I=\displaystyle\int_0^{\pi/2}\frac{\sin x}{\cos x+\sin x}\,\dd x=\int_0^{\pi/2}\frac{\sin(\frac\pi2-x)}{\cos(\frac\pi2-x)+\sin(\frac\pi2-x)}\,\dd x$ & \mk{M}{1} & $(*)$ applied. \\
+$=\displaystyle\int_0^{\pi/2}\frac{\cos x}{\sin x+\cos x}\,\dd x$. & \mk{A}{1} & \\
+Adding, $2I=\displaystyle\int_0^{\pi/2}1\,\dd x$ & \mk{M}{1}\mk{A}{1} & \\
+so $I=\dfrac\pi4$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\sin(\tfrac\pi4-x)=\tfrac{\sqrt2}2(\cos x-\sin x)$, $\;\cos(\tfrac\pi4-x)=\tfrac{\sqrt2}2(\cos x+\sin x)$ & \mk{M}{1} & Compound angle formula. \\
+so the reflected integrand is $\dfrac{\cos x-\sin x}{2\cos x}$ & \mk{M}{1} & All functions of $\frac\pi4-x$ replaced. \\
+$=\tfrac12(1-\tan x)$. & \mk{A}{1} & \\
+$\tfrac12\bigl[x-\ln|\sec x|\bigr]_0^{\pi/4}$ & \mk{M}{1} & \\
+$=\dfrac\pi8-\dfrac14\ln2$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$1+\tan(\tfrac\pi4-x)=1+\dfrac{1-\tan x}{1+\tan x}=\dfrac2{1+\tan x}$, so $J=\displaystyle\int_0^{\pi/4}\ln\frac2{1+\tan x}\,\dd x$ & \mk{M}{1} & \\
+$=\dfrac\pi4\ln2-J$, & \mk{M}{1} & Equation in $J$. \\
+so $J=\dfrac\pi8\ln2$. & \mk{A}{1} & \\
+\mpart{(iv)}
+$\cos(\frac\pi4-x)\bigl[\cos(\frac\pi4-x)+\sin(\frac\pi4-x)\bigr]=\cos x(\cos x+\sin x)$, so
+$K=\displaystyle\int_0^{\pi/4}\frac{\frac\pi4-x}{\cos x(\cos x+\sin x)}\,\dd x$ & \mk{M}{1} & \\
+$=\dfrac\pi4\displaystyle\int_0^{\pi/4}\frac{\sec^2x}{1+\tan x}\,\dd x-K$ & \mk{M}{1} & Split, in the form $g'/g$. \\
+$\displaystyle\int_0^{\pi/4}\frac{\sec^2x}{1+\tan x}\,\dd x=\bigl[\ln(1+\tan x)\bigr]_0^{\pi/4}=\ln2$, & \mk{A}{1} & \\
+so $K=\dfrac\pi8\ln2$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (ii) can also be done by writing $\sin x$ as a combination of $\cos x+\sin x$ and its derivative; this is a correct method
+and earns full marks for (ii).
+\end{examnotes}
+\verified{all four integrals by numerical quadrature; the trigonometric simplifications symbolically.}
+
+%% =====================================================================
+\question{8}{Estimating sums by integrals}
+\provenance{official}{\MS, Paper II Q8 (PDF pp.~33--34). Working written out here.}
+\qsummary{Evaluate $\int_{m-1/2}^\infty x^{-2}\,\dd x$ and show by a sketch that $\sum_m^nr^{-2}\approx\int_{m-1/2}^{n+1/2}x^{-2}\,\dd x$.
+(i) Obtain the estimates $2,\frac53,\frac{33}{20}$ for $E=\sum r^{-2}$. (ii) Show each term's error is about $\frac1{4r^4}$ and deduce
+$\sum r^{-4}\approx1.08$ given $E\approx1.645$.}
+
+\begin{marktable}
+$\displaystyle\int_{m-1/2}^\infty\frac{\dd x}{x^2}=\Bigl[-\frac1x\Bigr]_{m-1/2}^\infty$ & \mk{M}{1} & Integrated. \\
+$=\dfrac2{2m-1}$. & \mk{A}{1} & Limits applied. \\
+Sketch of $y=1/x^2$ for $x>0$. & \mk{B}{1} & \\
+Rectangle of height $1/m^2$ on $[m-\frac12,m+\frac12]$. & \mk{B}{1} & \\
+Rectangle of height $1/n^2$ on $[n-\frac12,n+\frac12]$. & \mk{B}{1} & \\
+At least one more between, with no gaps. & \mk{B}{1} & \\
+The rectangles have total area $\sum_m^nr^{-2}$, close to the area under the curve. & \mk{B}{1} & Explanation. \\
+\mpart{(i)}
+$m=1$, $n\to\infty$: $E\approx\displaystyle\int_{1/2}^\infty x^{-2}\,\dd x$ & \mk{M}{1} & \\
+$=2$. & \mk{A}{1} & AG. \\
+$m=2$: the tail is $\approx\dfrac23$, & \mk{M}{1} & \\
+so $E\approx1+\dfrac23=\dfrac53$. & \mk{A}{1} & AG. \\
+$m=3$: the tail is $\approx\dfrac25$, so $E\approx1+\dfrac14+\dfrac25=\dfrac{33}{20}$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$\displaystyle\int_{r-1/2}^{r+1/2}\frac{\dd x}{x^2}=\frac2{2r-1}-\frac2{2r+1}$ & \mk{M}{1} & \\
+$=\dfrac4{4r^2-1}$. & \mk{A}{1} & \\
+Error $=\dfrac4{4r^2-1}-\dfrac1{r^2}=\dfrac1{r^2(4r^2-1)}$ & \mk{M}{1} & \\
+$\approx\dfrac1{4r^4}$ for large $r$. & \mk{A}{1} & AG. \\
+So the estimate $1+\frac14+\sum_{r\ge3}(\text{integrals})$ exceeds $E$ by about $\displaystyle\sum_{r=3}^\infty\frac1{4r^4}$. & \mk{B}{1} & Error written as a sum. \\
+Using the best estimate: $\displaystyle\sum_{r=3}^\infty\frac1{4r^4}\approx\frac{33}{20}-1.645=0.005$. & \mk{M}{1} & \\
+$\displaystyle\sum_{r=1}^\infty\frac1{r^4}\approx1+\frac1{16}+4(0.005)$ & \mk{M}{1} & Sum made the subject. \\
+$=1.0825\approx1.08$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[xscale=1.5,yscale=2.6]
+\foreach \r/\h in {1/1,2/0.444,3/0.25,4/0.16} {\draw[fill=provself!12] (\r+0.0,0) rectangle (\r+1,\h);}
+\draw[thick,domain=1.4:5.2,samples=80] plot (\x,{1/((\x-0.5)*(\x-0.5))*1.0});
+\draw[->] (0.6,0)--(5.6,0) node[right]{$x$}; \draw[->] (0.7,-0.05)--(0.7,1.35) node[above]{$y$};
+\foreach \x/\l in {1/{m-\frac12},2/{m+\frac12},4/{n-\frac12},5/{n+\frac12}} {\node[below,font=\scriptsize] at (\x,0) {$\l$};}
+\node[right,font=\footnotesize] at (1.55,1.05) {$y=1/x^2$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Only $E\approx\frac{33}{20}$ is accurate enough for the last part: the estimates $2$ and $\frac53$ give $1.42$ and $1.09$.
+\item The true value is $\pi^4/90=1.0823\ldots$ The official scheme writes $1.083$ for its own $1.0825$; accept answers that round to $1.08$.
+\end{examnotes}
+\verified{the integrals; the three estimates; the term-by-term error; $\sum r^{-4}=\pi^4/90$ rounds to $1.08$.}
+
+%% =====================================================================
+\question{9}{A bullet fired into a block}
+\provenance{official}{\MS, Paper II Q9 (PDF pp.~35--36). Marks as official; the scheme's final expression for $b$ is wrong and is corrected.}
+\qsummary{A bullet (mass $m$, speed $u$) meets constant resistance $R$ inside a block of mass $M$. (i) With the block fixed it goes
+distance $a$: find $a$. (ii) With the block free on a smooth table, it goes $b$ into the block while the block moves $c$: find $b$, $c$.}
+
+\begin{marktable}
+\mpart{(i)}
+Kinetic energy lost $=\tfrac12mu^2$. & \mk{M}{1} & \\
+Work done against resistance $=Ra$. & \mk{M}{1} & \\
+Equating them & \mk{M}{1} & \\
+gives $a=\dfrac{mu^2}{2R}$. & \mk{A}{1} & \\
+\mpart{(ii)}
+Momentum: $mu=(M+m)v$, where $v$ is the final common speed. & \mk{M}{1}\mk{A}{1} & \\
+From (i) the bullet's deceleration is $\dfrac Rm=\dfrac{u^2}{2a}$. & \mk{M}{1}\mk{A}{1} & \\
+The bullet travels $b+c$ relative to the table: $v^2=u^2-\dfrac{u^2}a(b+c)$. & \mk{M}{1}\mk{A}{1} & \\
+Substituting $v=\dfrac{mu}{M+m}$ & \mk{M}{1} & Momentum result used. \\
+$a\Bigl(\dfrac m{M+m}\Bigr)^2=a-b-c$. & \mk{A}{1} & $u$ eliminated. \\
+The force on the block is also $R$, so its acceleration is $\dfrac mM\times$ the bullet's deceleration, $\dfrac{mu^2}{2Ma}$. & \mk{M}{1} & Accelerations related. \\
+The block goes from rest to $v$ over distance $c$. & \mk{M}{1} & \\
+$v^2=2\cdot\dfrac{mu^2}{2Ma}\,c$ & \mk{M}{1}\mk{A}{1} & \\
+so $c=\dfrac{mMa}{(M+m)^2}$. & \mk{A}{1} & \\
+Then $b=a-a\Bigl(\dfrac m{M+m}\Bigr)^2-c$ & \mk{M}{1} & \\
+$=a\Bigl(1-\dfrac{m^2+mM}{(M+m)^2}\Bigr)$ & \mk{M}{1} & \\
+$=\dfrac{Ma}{M+m}$. & \mk{A}{1} & \textbf{Not} $\dfrac{Ma}{(M+m)^2}$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Shortest route for $b$: energy relative to the loss, $Rb=\tfrac12mu^2-\tfrac12(M+m)v^2=\tfrac12mu^2\dfrac M{M+m}$, so $b=\dfrac{Ma}{M+m}$.
+Award the corresponding marks.
+\item The official $b=\frac{Ma}{(M+m)^2}$ is not even a length, so it is a printing or copying error.
+\end{examnotes}
+\verified{symbolic solution of the momentum and equations of motion; $b$, $c$ confirmed by energy and by direct numerical integration of both bodies.}
+
+%% =====================================================================
+\question{10}{A wire triangle on a rough peg}
+\provenance{official}{\MS, Paper II Q10 (PDF pp.~37--38). Working written out here.}
+\qsummary{A uniform wire bent into an isosceles triangle with $AB=AC$ and apex angle $2\theta$ hangs in a vertical plane with
+$BC$ resting on a rough peg. Show it can rest with the peg at any point of $BC$ if $\mu\ge2\tan\theta(1+\sin\theta)$.}
+
+\begin{marktable}
+Let $AB=AC=b$ and $BC=2a$. & \mk{M}{1} & Notation (may be on a diagram). \\
+The sides $AB$, $AC$ have mass proportional to $b$, with midpoints $\tfrac12b\cos\theta$ from $BC$; $BC$ has its centre on $BC$. & \mk{M}{1} & \\
+$(2a+2b)\,\bar x=2b\cdot\tfrac12b\cos\theta$ & \mk{M}{1} & \\
+$\bar x=\dfrac{b^2\cos\theta}{2(a+b)}$, on the line of symmetry. & \mk{A}{1} & \\
+Let the peg touch $BC$ at distance $y$ from its midpoint. & \mk{B}{1} & Position variable. \\
+Forces: weight $W$, normal reaction $N$, friction $F$. & \mk{B}{1} & All forces. \\
+Let $BC$ make angle $\alpha$ with the horizontal. & \mk{B}{1} & \\
+Resolving along $BC$: $F=W\sin\alpha$. & \mk{M}{1}\mk{A}{1} & \\
+Perpendicular to $BC$: $N=W\cos\alpha$. & \mk{M}{1}\mk{A}{1} & \\
+The centre of mass is vertically below the peg, so $\tan\alpha=\dfrac y{\bar x}$. & \mk{B}{1} & Moments about the peg. \\
+No slipping needs $F\le\mu N$, & \mk{M}{1} & \\
+i.e.\ $\mu\ge\tan\alpha$. & \mk{A}{1} & \\
+So $\mu\ge\dfrac{2y(a+b)}{b^2\cos\theta}$. & \mk{M}{1}\mk{A}{1} & \\
+This must hold for every $y$ up to $a$; the hardest case is $y=a$. & \mk{M}{1} & Limiting case. \\
+With $a=b\sin\theta$ & \mk{M}{1} & Lengths eliminated. \\
+$\mu\ge\dfrac{2b\sin\theta\,(b\sin\theta+b)}{b^2\cos\theta}$ & \mk{M}{1} & In terms of $\theta$ only. \\
+$=2\tan\theta\,(1+\sin\theta)$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=1.25,rotate=22]
+\coordinate (B) at (-1.5,0); \coordinate (C) at (1.5,0); \coordinate (A) at (0,-2.4);
+\draw[thick] (A)--(B)--(C)--cycle;
+\coordinate (P) at (0.34,0); \coordinate (G) at (0,-0.84);
+\draw[dashed] (A)--(0,0);
+\fill (G) circle(0.05) node[left,font=\footnotesize]{$G$};
+\draw[dotted,thick] (P)--(G);
+\draw[fill=black!40] (0.34,-0.09) circle(0.09);
+\node[above right,font=\footnotesize] at (P) {peg};
+\node[left] at (B) {$B$}; \node[right] at (C) {$C$}; \node[below] at (A) {$A$};
+\node[above left,font=\footnotesize] at (0.2,0) {$y$};
+\node[left,font=\footnotesize] at (0,-0.42) {$\bar x$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item In the diagram the line $G$--peg is vertical, which is why $\tan\alpha=y/\bar x$. (The peg is drawn as a dot at the contact point.)
+\item The official scheme says resolved equations ``must use angle $\theta$''; it means the tilt angle ($\alpha$ here), not the triangle's $\theta$.
+\end{examnotes}
+\verified{centre of mass from the three sides; the slip condition at $y=a$ equals $2\tan\theta(1+\sin\theta)$ and increases with $y$.}
+
+%% =====================================================================
+\question{11}{Colliding particles, and a gun and target}
+\provenance{official}{\MS, Paper II Q11 (PDF pp.~39--40). Working written out here.}
+\qsummary{(i) Particles at $(a+ut\cos\alpha,\,ut\sin\alpha)$ and $(vt\cos\beta,\,b+vt\sin\beta)$ collide: show
+$u\sin(\theta+\alpha)=v\sin(\theta+\beta)$ with $\tan\theta=b/a$. (ii) A gun on a tower of height $b$ and a target thrown from the
+ground distance $a$ away, moving away: if hit before landing show $2u\sin\alpha(u\sin\alpha-v\sin\beta)>bg$; explain why $\alpha>\beta$.}
+
+\begin{marktable}
+\mpart{(i)}
+At the collision, $a+ut\cos\alpha=vt\cos\beta$ and $ut\sin\alpha=b+vt\sin\beta$. & \mk{M}{1} & Both equations. \\
+From the first: $ab=b\,(vt\cos\beta-ut\cos\alpha)$. & \mk{M}{1} & \\
+From the second: $ab=a\,(ut\sin\alpha-vt\sin\beta)$. & \mk{M}{1} & \\
+Equate: $ut(a\sin\alpha+b\cos\alpha)=vt(a\sin\beta+b\cos\beta)$. & \mk{M}{1} & \\
+$a\sin\alpha+b\cos\alpha=R_1\sin(\alpha+\theta_1)$ & \mk{M}{1} & \\
+with $R_1=\sqrt{a^2+b^2}$ & \mk{A}{1} & \\
+and $\tan\theta_1=b/a$. & \mk{A}{1} & \\
+$a\sin\beta+b\cos\beta=R_2\sin(\beta+\theta_2)$ & \mk{M}{1} & \\
+with $R_2=\sqrt{a^2+b^2}$ & \mk{A}{1} & \\
+and $\tan\theta_2=b/a$. & \mk{A}{1} & \\
+So $\theta_1=\theta_2=\theta$ & \mk{M}{1} & \\
+and, as $t>0$ and $R_1=R_2$, $\;u\sin(\theta+\alpha)=v\sin(\theta+\beta)$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Bullet height: $b+vt\sin\beta-\tfrac12gt^2$. & \mk{M}{1} & \\
+Target height: $ut\sin\alpha-\tfrac12gt^2$. & \mk{M}{1} & \\
+They agree when $t=\dfrac b{u\sin\alpha-v\sin\beta}$ (which must be positive). & \mk{A}{1} & \\
+The height then is $ut\sin\alpha-\tfrac12gt^2$ with this $t$. & \mk{A}{1} & \\
+Hit before landing: $t\,\bigl(u\sin\alpha-\tfrac12gt\bigr)>0$, & \mk{M}{1} & As an inequality. \\
+so $u\sin\alpha>\dfrac{gb}{2(u\sin\alpha-v\sin\beta)}$, giving $2u\sin\alpha(u\sin\alpha-v\sin\beta)>bg$. & \mk{A}{1} & AG. \\
+Gravity lowers both by $\tfrac12gt^2$, so relative to a freely falling frame the motion is exactly that of (i). & \mk{B}{1} & Link to (i). \\
+In (i) a collision needs $u\sin\alpha>v\sin\beta$ and $v\cos\beta>u\cos\alpha$, so $\tan\alpha>\tan\beta$ and $\alpha>\beta$. & \mk{B}{1} & Condition identified and explained. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The horizontal equation in (ii) is $a+ut\cos\alpha=vt\cos\beta$: it is what forces $v\cos\beta>u\cos\alpha$.
+\item The official scheme just says that in (i) there can ``clearly'' only be a collision if $\alpha>\beta$. A candidate should give
+a reason such as the one above (or: from the diagram, the lines of motion only cross ahead of both particles if $\alpha>\beta$).
+\end{examnotes}
+\verified{the identity for $R\sin(\cdot+\theta)$; random collision configurations satisfy the result with $\alpha>\beta$; the landing inequality against simulated trajectories.}
+
+%% =====================================================================
+\question{12}{Matching cards and inclusion--exclusion}
+\provenance{official}{\MS, Paper II Q12 (PDF pp.~41--42). Working written out here.}
+\qsummary{Prove the three-event addition formula from the two-event one and state the four-event one. Cards $1,\dots,n$ are
+shuffled; $E_i$ is ``card $i$ in place $i$''. Give $\Prob(E_i)$, $\Prob(E_i\cap E_j)$, $\Prob(E_i\cap E_j\cap E_k)$, show the chance of at least
+one match is $1-\frac1{2!}+\dots+(-1)^{n+1}\frac1{n!}$, and find the chance of exactly one.}
+
+\begin{marktable}
+$\Prob(A\cup B\cup C)=\Prob(A\cup B)+\Prob(C)-\Prob\bigl((A\cup B)\cap C\bigr)$ & \mk{M}{1} & Given result on a split. \\
+$(A\cup B)\cap C=(A\cap C)\cup(B\cap C)$, & \mk{M}{1} & Intersection handled. \\
+and $(A\cap C)\cap(B\cap C)=A\cap B\cap C$. & \mk{M}{1} & \\
+Expanding all terms gives $\Prob(A)+\Prob(B)+\Prob(C)-\Prob(A\cap B)-\Prob(B\cap C)-\Prob(C\cap A)+\Prob(A\cap B\cap C)$. & \mk{A}{1} & AG. \\
+Four events: $\sum\Prob(A)-\sum\Prob(A\cap B)$ (all six pairs) & \mk{B}{1} & \\
+$+\sum\Prob(A\cap B\cap C)$ (four triples) $-\,\Prob(A\cap B\cap C\cap D)$. & \mk{B}{1} & Must be written out or unambiguous. \\
+\mpart{(i)}
+$\Prob(E_i)=\dfrac1n$. & \mk{B}{1} & \\
+\mpart{(ii)}
+There are $n!$ equally likely orders. & \mk{M}{1} & Or a tree diagram. \\
+$(n-2)!$ have cards $i$ and $j$ in place. & \mk{M}{1} & \\
+$\Prob(E_i\cap E_j)=\dfrac1{n(n-1)}$. & \mk{A}{1} & \\
+\mpart{(iii)}
+As before, $n!$ orders, & \mk{M}{1} & \\
+of which $(n-3)!$ have all three in place, & \mk{M}{1} & \\
+so $\Prob(E_i\cap E_j\cap E_k)=\dfrac1{n(n-1)(n-2)}$. & \mk{A}{1} & \\
+``At least one match'' is $\bigcup E_i$. & \mk{B}{1} & \\
+$\Prob\Bigl(\bigcup E_i\Bigr)=\sum\Prob(E_i)-\sum_{i<j}\Prob(E_i\cap E_j)+\dots+(-1)^{n+1}\Prob(E_1\cap\dots\cap E_n)$ & \mk{M}{1} & Generalised formula. \\
+$=n\cdot\dfrac1n-\dbinom n2\dfrac1{n(n-1)}+\dbinom n3\dfrac1{n(n-1)(n-2)}-\cdots$ & \mk{M}{1}\mk{M}{1} & M1 one sum right; M1 all. \\
+$=1-\dfrac1{2!}+\dfrac1{3!}-\dots+(-1)^{n+1}\dfrac1{n!}$. & \mk{A}{1} & AG. \\
+Exactly one: $n\times\dfrac1n\times\Prob(\text{no match among the other }n-1)$ & \mk{M}{1} & \\
+$=\dfrac1{2!}-\dfrac1{3!}+\dots+\dfrac{(-1)^{n-1}}{(n-1)!}$. & \mk{A}{1} & $=\sum_{k=0}^{n-1}\frac{(-1)^k}{k!}$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item For $n=1$ the probability of exactly one match is $1$; the form $\sum_{k=0}^{n-1}(-1)^k/k!$ covers it.
+\end{examnotes}
+\verified{all probabilities and both formulas by enumerating every permutation for $n\le8$; the set identities for three and four events.}
+
+%% =====================================================================
+\question{13}{Normal approximations and Stirling's formula}
+\provenance{official}{\MS, Paper II Q13 (PDF pp.~43--44). Working written out here.}
+\qsummary{(i) For $X\sim\mathrm B(16,\frac12)$ show $\Prob(X=8)\approx\frac1{2\sqrt{2\pi}}$ using the normal density. (ii) Using
+$\mathrm B(2n,\frac12)$ show $(2n)!\approx\frac{2^{2n}(n!)^2}{\sqrt{n\pi}}$. (iii) Using $\mathrm{Po}(n)$ show $n!\approx\sqrt{2\pi n}\,\ee^{-n}n^n$.}
+
+\begin{marktable}
+\mpart{(i)}
+$X\approx Y\sim\mathrm N(8,4)$, & \mk{B}{1} & \\
+so $\Prob(X=8)\approx\Prob(7.5<Y<8.5)$ & \mk{B}{1} & Continuity correction. \\
+$=\Prob(-\tfrac14<Z<\tfrac14)$. & \mk{A}{1} & Standardised. \\
+$=\displaystyle\int_{-1/4}^{1/4}\frac1{\sqrt{2\pi}}\ee^{-x^2/2}\,\dd x$ & \mk{M}{1} & As an integral. \\
+$\approx$ width $\tfrac12\,\times$ height $\tfrac1{\sqrt{2\pi}}$ & \mk{M}{1} & Rectangle. \\
+$=\dfrac1{2\sqrt{2\pi}}$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$X\sim\mathrm B(2n,\tfrac12)\approx Y\sim\mathrm N(n,\tfrac n2)$, & \mk{B}{1} & \\
+$\Prob(X=n)\approx\Prob(n-\tfrac12<Y<n+\tfrac12)$. & \mk{B}{1} & \\
+Rectangle of height $\tfrac1{\sqrt{2\pi}}$ in $z$ & \mk{M}{1} & \\
+and width $\sqrt{2/n}$: area $\dfrac1{\sqrt{n\pi}}$. & \mk{A}{1} & \\
+$\Prob(X=n)=\dbinom{2n}n\Bigl(\dfrac12\Bigr)^{2n}$ & \mk{M}{1} & Binomial formula. \\
+$=\dfrac{(2n)!}{n!\,n!\,2^{2n}}$ & \mk{A}{1} & \\
+$\approx\dfrac1{\sqrt{n\pi}}$, & \mk{A}{1} & \\
+so $(2n)!\approx\dfrac{2^{2n}(n!)^2}{\sqrt{n\pi}}$. & \mk{B}{1} & AG. \\
+\mpart{(iii)}
+$X\sim\mathrm{Po}(n)\approx Y\sim\mathrm N(n,n)$, $\Prob(X=n)\approx\Prob(n-\tfrac12<Y<n+\tfrac12)$. & \mk{B}{1} & \\
+Width in $z$ is $1/\sqrt n$, & \mk{M}{1} & One dimension right. \\
+so the area is $\dfrac1{\sqrt{2\pi n}}$. & \mk{A}{1} & \\
+$\Prob(X=n)=\dfrac{\ee^{-n}n^n}{n!}$ & \mk{M}{1} & Poisson formula. \\
+$\approx\dfrac1{\sqrt{2\pi n}}$, & \mk{A}{1} & \\
+so $n!\approx\sqrt{2\pi n}\,\ee^{-n}n^n$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The approximations improve as $n$ grows (the last is Stirling's formula). Say ``$\approx$'': writing ``$=$'' throughout is poor
+but the official scheme sets no penalty.
+\end{examnotes}
+\verified{$\Prob(X=8)$ exactly against the estimate; ratios of both sides of (ii) and (iii) tend to 1 for large $n$.}
+
+\end{document}

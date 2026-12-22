@@ -1,0 +1,678 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2013}{II}{https://step.maths.org/sites/default/files/stepdbquestions/13/13-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/13/13-S2.tex}
+\newcommand{\MS}{the official 2013 STEP~2 mark scheme (Cambridge Assessment)}
+\newcommand{\SOL}{Cambridge Assessment, \emph{STEP Solutions 2013}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2013}}
+\pgfplotsset{sk/.style={width=0.9\linewidth,height=5.2cm,axis lines=middle,xlabel={$x$},ylabel={$y$},
+  ticks=none,clip=true,every axis plot/.append style={thick,samples=150}}}
+\tikzset{asy/.style={dashed,black!55}}
+
+\addtolength{\textheight}{1cm}\addtolength{\topmargin}{-0.5cm}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2013}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/13/13-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme (31 pages; file
+``STEP\_II\_2013\_MS.pdf'' in the STEP Support Programme's public Google Drive folder of past mark schemes,
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}). Every page was read. The mark values,
+mark types and notes to markers come from that scheme. The working shown here has been rewritten and filled out for this
+project and checked against the scheme, against the official \SOL{} and by computer
+(\texttt{2013/verify/verify\_2013\_S2.py}). Notes marked ``project note'' are this project's additions, not Cambridge's.
+Every final answer in the scheme is correct; the slips found in its working are listed below.
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{100}{79}{67}{32}{8.0&24.8&38.3&85.4}{Source: official \ER. The report prints the same cumulative \% (85.4) for grade~3 on Papers II and III, which may be a slip. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and slips in the official scheme}
+The questions were read from the database's \LaTeX{} source (\texttt{13-S2.tex}), downloaded directly. No transcription
+slip was found. The official scheme has these slips or gaps (none changes a final answer):
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q2(i):} the integrated term in the integration by parts has the wrong sign (it vanishes).
+\item \textbf{Q3(ii):} ``$\sqrt{a^2-b}<a$'' should read $\sqrt{a^2-b}<-a$.
+\item \textbf{Q4:} the midpoint $M$ is called $P$ in places; in (ii)(a) it does not mention that the point $(a,0)$ is not on the locus.
+\item \textbf{Q6(iii):} for $u_1=3$ it says the reasoning still holds; the odd and even terms swap their directions of monotonicity.
+\item \textbf{Q7(iii):} the restated question prints $b^3=c^4-a^4$; it is $b^3=c^4-a^2$.
+\item \textbf{Q9(iii):} ``$\theta\ge\mu/6$'' should read $\theta\ge\pi/6$.
+\item \textbf{Q12:} the sums for $\E(X)$, $\E(Y)$ and the second moments are written up to $n$; they are infinite sums.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+Mark types are as printed in the official scheme, which occasionally gives an \textbf{A1} with no method mark before it.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Lines meeting $y=\ln x$ & $m=\ee^{-1}$; $\ee^\pi>\pi^\ee$.\\
+2 & A beta-type integral & $I_n=\frac{(n!)^2}{(2n+1)!}$; $I_{1/2}=\frac\pi8$, $I_{3/2}=\frac{3\pi}{128}$.\\
+3 & Signs of the roots of a cubic & (iii) one negative and two positive; (iv) e.g.\ $a=-2$, $b=3$, $c=-5$.\\
+4 & Loci of midpoints of chords & Segment of $x=-by$; circle $x^2+y^2=ax$; quarter of $x^2+y^2=-y$.\\
+5 & A function with two symmetries & Roots of $\f=\frac{27}4$: $-1,\frac12,2$; of $\f=\frac{343}{36}$: $-2,-\frac12,\frac13,\frac23,\frac32,3$.\\
+6 & The sequence $u_{n+1}=1+1/u_n$ & Limit $\frac12(1+\sqrt5)$, also for $u_1=3$.\\
+7 & The equation $x^2-2y^2=1$ & $(3,2)$, $(17,12)$; $a=\frac{b^3-1}2$ or $\frac{b(b-1)}2$; $(a,b,c)=(28,8,6)$.\\
+8 & Largest rectangle under a curve & $\ln\sqrt{1+t}>1-1/\sqrt{1+t}$.\\
+9 & Three discs & Reaction $\frac12W$ between discs; $\mu\ge2-\sqrt3$ is necessary.\\
+10 & Angles along a trajectory & $2\tan\theta=\tan\alpha+\tan\phi$; $B$ is reached first if $\alpha<60^\circ$.\\
+11 & Three colliding particles & Fourth collision iff $e<3-2\sqrt2$.\\
+12 & Odd and even parts of a Poisson variable & $\E(X)=\frac{\lambda\alpha}{\alpha+\beta}$, $\E(Y)=\frac{\lambda\beta}{\alpha+\beta}$; no non-zero $\lambda$.\\
+13 & Straight and alternating runs & $\Prob(S=1)=2pq$; $\Prob(S=2n+1)>\Prob(A=2n+1)$ for $n>1$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Lines meeting the logarithm curve}
+\provenance{official}{\MS, Q1 (pp.~1--4). Working written out from the scheme.}
+\qsummary{Find the gradient for which $y=mx$ touches $y=\ln x$; if it cuts at $x=a<b$, show $a^b=b^a$ and $a<\ee<b$. Then
+compare $p^q$ with $q^p$ using other lines: (ii) positive intercept; (iii) chords with $\ee\le p<q$, and $\pi^\ee$ against
+$\ee^\pi$; (iv) gradient $\ee^{-1}$.}
+
+\begin{marktable}
+\mpart{(i)}
+The line from $O$ to $(t,\ln t)$ has gradient $\dfrac{\ln t}t$; the curve has gradient $\dfrac1t$ there. & \mk{B}{1} & The gradients identified.\\
+Tangency needs $\dfrac{\ln t}{t}=\dfrac1t$, so $\ln t=1$, $t=\ee$. & \mk{M}{1} & Locating the point of contact.\\
+$m=\ee^{-1}$. & \mk{A}{1} & \\
+$ma=\ln a$ and $mb=\ln b$, & \mk{M}{1} & \\
+so $\dfrac{\ln a}a=\dfrac{\ln b}b$, $b\ln a=a\ln b$, giving $a^b=b^a$. & \mk{A}{1} & AG.\\
+Sketch: $y=\ln x$, the tangent $y=x/\ee$ through $O$, and a line through $O$ of smaller gradient cutting the curve twice.
+\par\smallskip
+\begin{tikzpicture}\begin{axis}[sk,xmin=-0.5,xmax=10.5,ymin=-0.6,ymax=3.1]
+\addplot[blue!70!black,domain=0.5:10.3] {ln(x)};
+\addplot[domain=-0.3:8.2] {x/exp(1)};
+\addplot[red!70!black,domain=-0.3:10.3] {0.25*x};
+\fill (axis cs:1.4296,0.3574) circle (1.5pt) node[below right] {\footnotesize$a$};
+\fill (axis cs:2.718,1) circle (1.5pt) node[above left] {\footnotesize$\ee$};
+\fill (axis cs:8.613,2.153) circle (1.5pt) node[above] {\footnotesize$b$};
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & Curve, tangent through $O$ and a second line meeting the curve twice.\\
+The two intersections lie on opposite sides of the point of contact of the tangent, so $a<\ee<b$. & \mk{B}{1} & The inequality explained.\\
+\mpart{(ii)}
+$\ln p=mp+c$ and $\ln q=mq+c$, so $\dfrac{\ln p-c}{p}=\dfrac{\ln q-c}{q}\;(=m)$. & \mk{M}{1} & Comparing gradients.\\
+$q\ln p=p\ln q+c(q-p)$, i.e.\ $\ln p^{\,q}=\ln q^{\,p}+c(q-p)$. & \mk{A}{1} & \\
+$c>0$ and $q>p$, so $\ln p^{\,q}>\ln q^{\,p}$ and $p^q>q^p$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Sketch: the chord through $(p,\ln p)$ and $(q,\ln q)$ with $\ee\le p<q$, together with the tangent through $O$.
+\par\smallskip
+\begin{tikzpicture}\begin{axis}[sk,xmin=-0.5,xmax=10.5,ymin=-0.6,ymax=3.4]
+\addplot[blue!70!black,domain=0.5:10.3] {ln(x)};
+\addplot[domain=-0.3:9] {x/exp(1)};
+\addplot[red!70!black,domain=-0.3:10.3] {ln(3.5)+(ln(8)-ln(3.5))/4.5*(x-3.5)};
+\fill (axis cs:3.5,1.2528) circle (1.5pt) node[below right] {\footnotesize$p$};
+\fill (axis cs:8,2.0794) circle (1.5pt) node[below right] {\footnotesize$q$};
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & Suitable line and the tangent through $O$.\\
+For $x\ge\ee$ the curve's gradient $1/x$ is at most $\ee^{-1}$, so the chord's gradient is less than that of the tangent through $O$. & \mk{B}{1} & \\
+The chord therefore meets the $y$-axis above $O$: the intercept is positive. & \mk{B}{1} & AG. Project note: a rigorous reason is given in the notes below.\\
+With $p=\ee$, $q=\pi$ the conditions of (ii) hold ($c>0$), & \mk{B}{1} & \\
+so $\ee^{\pi}>\pi^{\ee}$: $\ee^\pi$ is greater. & \mk{B}{1} & \\
+\mpart{(iv)}
+$\dfrac{\ln q-\ln p}{q-p}=\ee^{-1}$ says the chord is parallel to the tangent $y=x/\ee$. & \mk{B}{1} & \\
+The curve lies below that tangent except at $x=\ee$, so the parallel chord lies below it: its intercept $c$ is negative. & \mk{B}{1} & \\
+As in (ii), $\ln p^{\,q}=\ln q^{\,p}+c(q-p)$ & \mk{M}{1} & \\
+with $c(q-p)<0$, & \mk{A}{1} & \\
+so $\ln q^{\,p}>\ln p^{\,q}$, i.e.\ $q^p>p^q$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note on (iii): a rigorous reason for $c>0$. By the mean value theorem the chord's gradient is $m=1/\xi$ with
+$\xi\in(p,q)$, and $c=\ln p-mp=\ln p-p/\xi>\ln p-1\ge0$.
+\item The report: the most popular question. Few attempts at (ii) used a sketch; many explanations in (iii) were too thin
+for full marks; many saw in (iv) that the intercept is negative.
+\end{examnotes}
+\verified{the tangent point, a numerical pair $a^b=b^a$, $p^q>q^p$ on random lines with $c>0$, $\ee^\pi>\pi^\ee$, and (iv) on random pairs with chord gradient $1/\ee$.}
+
+%% =====================================================================
+\question{2}{A beta-type integral}
+\provenance{official}{\MS, Q2 (pp.~5--6). Working written out from the scheme.}
+\qsummary{$I_n=\int_0^1x^n(1-x)^n\dd x$. (i) Prove two integral identities and the recurrence
+$I_n=\frac{n}{2(2n+1)}I_{n-1}$. (ii) Deduce $I_n=(n!)^2/(2n+1)!$ for positive integers $n$. (iii) Use $x=\sin^2\theta$ to
+show $I_{1/2}=\pi/8$ and evaluate $I_{3/2}$.}
+
+\begin{marktable}
+\mpart{(i)}
+Put $t=1-x$. & \mk{B}{1} & Choice of substitution.\\
+$\dfrac{\dd x}{\dd t}=-1$; \ $x=0,1$ give $t=1,0$. & \mk{A}{1} & \\
+$\int_0^1x^{n-1}(1-x)^n\dd x=-\int_1^0(1-t)^{n-1}t^n\,\dd t$ & \mk{A}{1} & \\
+$=\int_0^1x^n(1-x)^{n-1}\dd x$. & \mk{B}{1} & AG; justification needed.\\
+Adding, $2\int_0^1x^{n-1}(1-x)^n\dd x=\int_0^1x^{n-1}(1-x)^{n-1}\bigl[(1-x)+x\bigr]\dd x=I_{n-1}$. & \mk{B}{1} & AG; clear explanation.\\
+By parts with $u=x^n$, $v'=(1-x)^n$: & \mk{M}{1} & Identifying the split.\\
+$u'=nx^{n-1}$, \ $v=-\dfrac{(1-x)^{n+1}}{n+1}$. & \mk{A}{1} & \\
+$I_n=\Bigl[-\dfrac{x^n(1-x)^{n+1}}{n+1}\Bigr]_0^1+\dfrac{n}{n+1}\int_0^1x^{n-1}(1-x)^{n+1}\dd x
+=\dfrac{n}{n+1}\int_0^1x^{n-1}(1-x)^{n+1}\dd x$. & \mk{A}{1} & AG.\\
+$\int x^{n-1}(1-x)^{n+1}=\int x^{n-1}(1-x)^n-\int x^n(1-x)^n$, so $I_n=\dfrac{n}{n+1}\bigl(\tfrac12I_{n-1}-I_n\bigr)$. & \mk{M}{1} & \\
+$(2n+1)I_n=\tfrac n2I_{n-1}$, so $I_n=\dfrac{n}{2(2n+1)}I_{n-1}$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$I_0=1$. & \mk{A}{1} & \\
+$I_n=\dfrac{n}{2(2n+1)}\cdot\dfrac{n-1}{2(2n-1)}\cdot\dfrac{n-2}{2(2n-3)}\cdots\dfrac{1}{2(3)}$ & \mk{M}{1} & An expression with no other $I_k$.\\
+The numerator is $n!$ and the denominator $2^n\,(2n+1)(2n-1)\cdots3$. Multiply top and bottom by
+$2^nn!=(2n)(2n-2)\cdots2$: the odd product becomes $(2n+1)!$ & \mk{M}{1} & Filling the gaps in the factorial.\\
+$I_n=\dfrac{(n!)^2}{(2n+1)!}$. & \mk{A}{1} & AG. Induction is equally acceptable.\\
+\mpart{(iii)}
+$x=\sin^2\theta$, $\dfrac{\dd x}{\dd\theta}=2\sin\theta\cos\theta$; limits $0$ and $\frac\pi2$. & \mk{B}{1} & \\
+$I_{1/2}=\int_0^{\pi/2}\sin\theta\cos\theta\cdot2\sin\theta\cos\theta\,\dd\theta$ & \mk{A}{1} & \\
+$=\tfrac12\int_0^{\pi/2}\sin^22\theta\,\dd\theta=\tfrac14\int_0^{\pi/2}(1-\cos4\theta)\,\dd\theta$ & \mk{M}{1} & Double-angle formulae.\\
+$=\dfrac\pi8$. & \mk{A}{1} & AG.\\
+The recurrence did not need $n$ to be an integer: $I_{3/2}=\dfrac{3/2}{2\cdot4}\,I_{1/2}$ & \mk{M}{1} & \\
+$=\dfrac{3\pi}{128}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: second most popular, average about half marks. Many used integration by parts for the first identity
+despite being told to substitute. (ii) was the hardest part, mostly done by induction, often not fully explained.
+\end{examnotes}
+\verified{both identities, the recurrence and the closed form for $n=1,\dots,8$, and $I_{1/2}$, $I_{3/2}$ by quadrature.}
+
+%% =====================================================================
+\question{3}{Signs of the roots of a cubic}
+\provenance{official}{\MS, Q3 (pp.~7--9). Working written out from the scheme.}
+\qsummary{For $x^3+3ax^2+3bx+c=0$ with three distinct real roots: (i) if $c<0$, show with sketches that one or all three
+roots are positive; (ii) if all are positive, show $a^2>b>0$, $a<0$, $c<0$ $(*)$; (iii) find the signs if $ab<0$, $c>0$;
+(iv) give an example satisfying $(*)$ with only one real root.}
+
+\begin{marktable}
+\mpart{(i) Sketches are required}
+Three distinct roots and a positive $x^3$ coefficient force this shape (maximum above, minimum below the $x$-axis):
+\par\smallskip
+\begin{tikzpicture}\begin{axis}[sk,axis y line=none,clip=false,height=5cm,xmin=-2.6,xmax=2.6,ymin=-4.6,ymax=3.2]
+\addplot[blue!70!black,domain=-2.2:2.3] {(x+1.5)*(x-0.1)*(x-1.5)};
+\draw[asy] (axis cs:-2,-4.4)--(axis cs:-2,2.6) node[above]{\footnotesize$y$-axis, case 1};
+\draw[asy] (axis cs:0.7,-4.4)--(axis cs:0.7,2.6) node[above]{\footnotesize$y$-axis, case 2};
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & Cubic able to have three distinct roots.\\
+$c<0$: the curve crosses the $y$-axis below the $x$-axis. & \mk{B}{1} & \\
+So, relative to the roots, the $y$-axis is either left of the smallest root or between the middle and largest roots. & \mk{B}{1} & Both cases.\\
+First case: all three roots positive. Second case: exactly one positive (two negative). & \mk{B}{1} & Cases matched to the claim.\\
+\mpart{(ii)}
+Differentiate to find the turning points. & \mk{M}{1} & \\
+$3x^2+6ax+3b=0$. & \mk{A}{1} & \\
+There are two distinct turning points, so $a^2-b>0$: $a^2>b$. & \mk{A}{1} & \\
+All roots positive means both turning points are at positive $x$: & \mk{M}{1} & The smaller turning point lies to the right of the smallest root.\\
+$-a-\sqrt{a^2-b}>0$, so $-a>\sqrt{a^2-b}\ge0$: $a<0$; squaring two positive numbers, $a^2>a^2-b$, so $b>0$. & \mk{A}{1} & $a<0$ and $b>0$.\\
+The product of the roots is $-c>0$, so $c<0$. & \mk{A}{1} & May follow from (i).\\
+\mpart{(iii)}
+$c>0$: the graph meets the $y$-axis above the $x$-axis, so the $y$-axis lies between the first and second roots, or right
+of the third (all roots negative). & \mk{B}{1} & Sketch and position of the axis.\\
+The turning points satisfy $x_1x_2=b$ and $x_1+x_2=-2a$: & \mk{M}{1} & Considering their positions.\\
+same side of the $y$-axis if $b>0$, opposite sides if $b<0$. & \mk{A}{1} & \\
+All roots negative would put both turning points at negative $x$, giving $a>0$ and $b>0$, so $ab>0$. Contradiction. & \mk{B}{1} & \\
+So there is one negative root and two positive roots. & \mk{A}{1} & \\
+\mpart{(iv)}
+Changing $c$ (keeping $c<0$) slides the graph vertically without affecting $(*)$; slid far enough down it has one root. & \mk{B}{1} & \\
+Choose $a=-2$, $b=3$ and locate the stationary points. & \mk{M}{1} & \\
+$x=-a\pm\sqrt{a^2-b}=2\pm1$: at $x=1$ and $x=3$. & \mk{A}{1} & \\
+The maximum is at $x=1$, with $y=4+c$. & \mk{A}{1} & \\
+Take $c=-5$: $x^3-6x^2+9x-5=0$ has only one real root, and $a^2=4>b=3>0$, $a<0$, $c<0$. & \mk{A}{1} & Any valid example.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The official scheme: no marks in (i) for arguing only from the sign of the product of the roots, since sketches are required.
+\item The report: many squared an inequality without considering signs in (ii); solutions to (iv) were mostly guess-and-check.
+\end{examnotes}
+\verified{(i)--(iii) on many random cubics with three distinct real roots, and the root count of the example in (iv).}
+
+%% =====================================================================
+\question{4}{Loci of the midpoints of chords}
+\provenance{official}{\MS, Q4 (pp.~10--12). Working written out from the scheme.}
+\qsummary{A line through $(a,0)$ of gradient $b$ cuts the unit circle in a chord with midpoint $M$. Find $M$. (i) With
+$b>0$ fixed and $-1\le a\le1$, show that the locus is a segment of $x=-by$ of length $2b/\sqrt{1+b^2}$. (ii) Find and sketch
+the locus (a) for fixed $0<a<1$ and all $b$; (b) for $ab=1$, $0<b\le1$.}
+
+\begin{marktable}
+\mpart{(i)}
+The line is $y=b(x-a)$. & \mk{A}{1} & \\
+At $P,Q$: $x^2+(bx-ab)^2=1$, & \mk{M}{1} & Eliminating a variable.\\
+$(1+b^2)x^2-2ab^2x+a^2b^2-1=0$. & \mk{A}{1} & \\
+The midpoint has $x_M=\tfrac12(\text{sum of roots})=\dfrac{ab^2}{1+b^2}$, & \mk{A}{1} & \\
+and $y_M=b(x_M-a)=-\dfrac{ab}{1+b^2}$, so $x=-by$. & \mk{A}{1} & AG; this gives $M$.\\
+$x_M$ increases with $a$, so the ends come from $a=\mp1$: $\Bigl(\dfrac{-b^2}{1+b^2},\dfrac{b}{1+b^2}\Bigr)$ and
+$\Bigl(\dfrac{b^2}{1+b^2},\dfrac{-b}{1+b^2}\Bigr)$. & \mk{B}{1} & End points.\\
+Length $=\sqrt{\Bigl(\dfrac{2b^2}{1+b^2}\Bigr)^2+\Bigl(\dfrac{2b}{1+b^2}\Bigr)^2}$ & \mk{M}{1} & \\
+$=\dfrac{2b}{\sqrt{1+b^2}}$. & \mk{A}{1} & AG.\\
+\begin{tikzpicture}[scale=1.6]
+\draw[->] (-1.4,0)--(1.4,0) node[right]{\footnotesize$x$}; \draw[->] (0,-1.25)--(0,1.25) node[above]{\footnotesize$y$};
+\draw (0,0) circle (1);
+\draw[asy] (-1.45,-0.63)--(-0.2,1.12); \draw[asy] (0.2,-1.12)--(1.45,0.63);
+\draw[very thick,red!70!black] (-0.662,0.473)--(0.662,-0.473);
+\end{tikzpicture}
+& \mk{B}{1} & Segment through $O$, perpendicular to the parallel lines (drawn for $b=1.4$).\\
+\mpart{(ii)(a)}
+Eliminate $b$ from $x=\dfrac{ab^2}{1+b^2}$, $y=-\dfrac{ab}{1+b^2}$: & \mk{M}{1} & \\
+$x^2+y^2=\dfrac{a^2b^2}{1+b^2}=ax$, i.e.\ $\bigl(x-\tfrac a2\bigr)^2+y^2=\tfrac{a^2}4$. & \mk{A}{1} & \\
+A circle, & \mk{B}{1} & \\
+centre $(\frac a2,0)$, radius $\frac a2$. & \mk{B}{1} & Project note: the point $(a,0)$ itself is not attained (it needs a vertical line).\\
+\begin{tikzpicture}[scale=1.3]
+\draw[->] (-1.3,0)--(1.35,0) node[right]{\footnotesize$x$}; \draw[->] (0,-1.2)--(0,1.2) node[above]{\footnotesize$y$};
+\draw (0,0) circle (1);
+\draw[very thick,red!70!black] (0.3,0) circle (0.3);
+\draw[red!70!black,fill=white] (0.6,0) circle (1pt) node[below right,black]{\footnotesize$a$};
+\end{tikzpicture}
+& \mk{B}{1} & Circle centred on the positive $x$-axis through $O$, inside the unit circle.\\
+\mpart{(ii)(b)}
+With $a=1/b$: $x=\dfrac{b}{1+b^2}$, $y=-\dfrac1{1+b^2}$; eliminate $b$. & \mk{M}{1} & \\
+$x^2+y^2=\dfrac1{1+b^2}=-y$, i.e.\ $x^2+\bigl(y+\tfrac12\bigr)^2=\tfrac14$. & \mk{A}{1} & \\
+A circle, & \mk{B}{1} & \\
+centre $(0,-\frac12)$, radius $\frac12$. & \mk{B}{1} & \\
+$0<b\le1$ gives $0<x\le\frac12$ and $-1<y\le-\frac12$: only the lower right quarter, from $(0,-1)$ (excluded) to
+$(\frac12,-\frac12)$ (included). & \mk{B}{1} & \\
+\begin{tikzpicture}[scale=1.3]
+\draw[->] (-1.3,0)--(1.35,0) node[right]{\footnotesize$x$}; \draw[->] (0,-1.2)--(0,1.2) node[above]{\footnotesize$y$};
+\draw (0,0) circle (1);
+\draw[dotted,thick] (0,-0.5) circle (0.5);
+\draw[very thick,red!70!black] (0,-1) arc (270:360:0.5);
+\fill[red!70!black] (0.5,-0.5) circle (1pt);
+\draw[red!70!black,fill=white] (0,-1) circle (1pt);
+\end{tikzpicture}
+& \mk{B}{1} & Circle with the arc that is the locus clearly indicated.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: few attempts and low scores (about a quarter of the marks on average). Common faults were the wrong line
+equation, ignoring ``unit radius'', loci produced with no method, and ignoring the restriction on $b$ in (ii)(b).
+\end{examnotes}
+\verified{the midpoint from the two numerical intersections for random $a,b$, the three loci, the segment length and the range of the arc.}
+
+%% =====================================================================
+\question{5}{A function with two symmetries}
+\provenance{official}{\MS, Q5 (pp.~13--15). Working written out from the scheme.}
+\qsummary{(i) From $\f(x)=\f(1-x)$ show $\f'(\frac12)=0$; with also $\f(x)=\f(1/x)$, show $\f'(-1)=\f'(2)=0$. (ii) Check both
+symmetries for $\f(x)=\frac{(x^2-x+1)^3}{(x^2-x)^2}$ and sketch it (three stationary points). (iii) Solve $\f(x)=\frac{27}4$
+and $\f(x)=\frac{343}{36}$, and the corresponding inequalities $\f(x)>$.}
+
+\begin{marktable}
+\mpart{(i)}
+Differentiate $\f(x)=\f(1-x)$: \ $\f'(x)=-\f'(1-x)$. & \mk{M}{1} & Chain rule.\\
+At $x=\frac12$: $\f'(\frac12)=-\f'(\frac12)$, so $\f'(\frac12)=0$. & \mk{A}{1} & AG.\\
+Differentiate $\f(x)=\f(1/x)$: \ $\f'(x)=-x^{-2}\f'(1/x)$. & \mk{M}{1} & \\
+At $x=-1$: $\f'(-1)=-\f'(-1)$, so $\f'(-1)=0$. & \mk{A}{1} & AG. Project note: $\f'(x)=-\f'(1-x)$ with $x=2$ gives $\f'(2)=-\f'(-1)$.\\
+At $x=2$: $\f'(2)=-\frac14\f'(\frac12)=0$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\f(1/x)=\dfrac{\bigl(x^{-2}(1-x+x^2)\bigr)^3}{\bigl(x^{-2}(1-x)\bigr)^2}$ & \mk{M}{1} & \\
+$=\dfrac{(1-x+x^2)^3}{x^2(1-x)^2}=\f(x)$. & \mk{A}{1} & AG; clear simplification.\\
+$\f(1-x)=\dfrac{\bigl((1-x)^2-(1-x)+1\bigr)^3}{\bigl((1-x)^2-(1-x)\bigr)^2}$ & \mk{M}{1} & \\
+$=\dfrac{(x^2-x+1)^3}{(x^2-x)^2}=\f(x)$. & \mk{A}{1} & AG.\\
+By (i) the three stationary points are at $x=-1,\frac12,2$. & \mk{B}{1} & \\
+At each, $\f(x)=\frac{27}4$. & \mk{A}{1} & All at the same height.\\
+Vertical asymptotes $x=0$ and $x=1$; $\f>0$ everywhere and $\f\to\infty$ as $x\to\pm\infty$. & \mk{B}{1} & \\
+\begin{tikzpicture}\begin{axis}[sk,height=5.6cm,xmin=-3.2,xmax=4.2,ymin=-9,ymax=50]
+\addplot[blue!70!black,domain=-3.2:-0.14] {(x^2-x+1)^3/(x^2-x)^2};
+\addplot[blue!70!black,domain=0.142:0.858] {(x^2-x+1)^3/(x^2-x)^2};
+\addplot[blue!70!black,domain=1.14:4.2] {(x^2-x+1)^3/(x^2-x)^2};
+\draw[asy] (axis cs:1,0)--(axis cs:1,50);
+\foreach \t/\l in {-1/$-1$,0.5/$\frac12$,1/$1$,2/$2$} {\edef\temp{\noexpand\node[below] at (axis cs:\t,0) {\noexpand\footnotesize\l};}\temp}
+\addplot[asy,domain=-3.2:4.2] {6.75} node[pos=0.04,above] {\footnotesize$\frac{27}4$};
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & Correct shape, symmetric about $x=\frac12$; minima at $-1,\frac12,2$.\\
+\mpart{(iii)}
+$\f(x)=\frac{27}4$ only at $x=-1,\ \frac12,\ 2$ (the graph shows there are no others). & \mk{A}{1} & Project note: each is a double root of a sextic.\\
+$\f(x)>\frac{27}4$: $x<-1$, $-1<x<0$, $0<x<\frac12$, $\frac12<x<1$, $1<x<2$, $x>2$. & \mk{A}{1} & All $x\ne-1,0,\frac12,1,2$.\\
+By inspection $x=3$ satisfies $\f(x)=\frac{7^3}{6^2}=\frac{343}{36}$. & \mk{A}{1} & Any one root.\\
+The horizontal line meets the graph six times. & \mk{B}{1} & Awarded if six roots are found, even without the statement.\\
+From the symmetries, $x\to1-x$ and $x\to1/x$ give $-2$ and $\frac13$, & \mk{A}{1} & \\
+and then $-\frac12$, $\frac23$, $\frac32$. & \mk{A}{1} & \\
+$\f(x)>\frac{343}{36}$: $x<-2$, $-\frac12<x<0$, $0<x<\frac13$, $\frac23<x<1$, $1<x<\frac32$, $x>3$. & \mk{A}{1} & From the graph.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the pure question with the highest average. Many forgot to exclude points from the inequalities; some solved
+numerator $=343$ without checking the denominator; algebraic attempts at the other five roots generally failed.
+\end{examnotes}
+\verified{both symmetries, the three stationary points and their height, and that the sextics factor with exactly the stated roots.}
+
+%% =====================================================================
+\question{6}{The sequence $u_{n+1}=1+1/u_n$}
+\provenance{official}{\MS, Q6 (pp.~16--17). Working written out from the scheme.}
+\qsummary{$u_1=1$, $u_{n+1}=1+1/u_n$. (i) Express $u_{n+2}-u_n$ through $u_n-u_{n-2}$. (ii) Show $1\le u_n\le2$. (iii) Show
+the odd and even subsequences converge, find the limits, deduce convergence, and say whether $u_1=3$ changes this. The
+monotone convergence theorem is given.}
+
+\begin{marktable}
+\mpart{(i)}
+$u_n=1+\dfrac{1}{1+1/u_{n-2}}$ & \mk{M}{1} & \\
+$=\dfrac{2u_{n-2}+1}{u_{n-2}+1}$, & \mk{A}{1} & \\
+and likewise $u_{n+2}=\dfrac{2u_n+1}{u_n+1}$. & \mk{A}{1} & \\
+$u_{n+2}-u_n=\dfrac{2u_n+1}{1+u_n}-\dfrac{2u_{n-2}+1}{1+u_{n-2}}$ & \mk{M}{1} & \\
+$=\dfrac{u_n-u_{n-2}}{(1+u_n)(1+u_{n-2})}$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$u_1=1$, so $1\le u_1\le2$. & \mk{B}{1} & \\
+Suppose $1\le u_k\le2$; then $u_{k+1}=1+\dfrac1{u_k}$. & \mk{M}{1} & \\
+$\frac12\le\dfrac1{u_k}\le1$, so $\frac32\le u_{k+1}\le2$. & \mk{M}{1} & \\
+Hence $1\le u_n\le2$ for all $n$ by induction. & \mk{A}{1} & \\
+\mpart{(iii)}
+$u_3-u_1=\frac32-1>0$; the denominator in (i) is positive, so by induction $u_{2k+1}-u_{2k-1}>0$. & \mk{M}{1} & \\
+So $u_1,u_3,u_5,\dots$ is increasing, & \mk{A}{1} & \\
+and bounded above (by 2, from (ii)), & \mk{B}{1} & \\
+so it tends to a limit. & \mk{B}{1} & \\
+$u_4-u_2=\frac53-2<0$, so likewise $u_2,u_4,\dots$ is decreasing, & \mk{A}{1} & \\
+and $-u_2,-u_4,\dots$ is increasing and bounded above by $-1$: it converges. & \mk{B}{1} & \\
+A limit $L$ of either subsequence satisfies $L=\dfrac{2L+1}{L+1}$, so $L^2-L-1=0$. & \mk{M}{1} & \\
+$L\ge1$, so $L=\frac12(1+\sqrt5)$. & \mk{A}{1} & Positive root justified.\\
+Both subsequences have the same limit, so the whole sequence tends to $\frac12(1+\sqrt5)$. & \mk{B}{1} & \\
+If $u_1=3$ then $u_2=\frac43\in[1,2]$, & \mk{B}{1} & \\
+so from $u_2$ onwards the same arguments apply and the conclusion is unchanged. & \mk{B}{1} & Project note: now
+$u_1,u_3,\dots$ decrease and $u_2,u_4,\dots$ increase.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: many recognised Fibonacci ratios and stated the golden ratio with no supporting calculation; few explained
+clearly why starting at a later term is enough.
+\end{examnotes}
+\verified{the identity in (i) symbolically, the bounds, the monotonicity of both subsequences and the limit for $u_1=1$ and $u_1=3$.}
+
+%% =====================================================================
+\question{7}{The equation $x^2-2y^2=1$}
+\provenance{official}{\MS, Q7 (pp.~18--19). Working written out from the scheme.}
+\qsummary{(i) Give a solution of $x^2-2y^2=1$ in non-negative integers, show $(p,q)\mapsto(3p+4q,2p+3q)$ preserves solutions
+and find two with $x$ odd and $y$ even, both positive. (ii) Rewrite such solutions as $n^2=\frac12m(m+1)$. (iii) For
+$b^3=c^4-a^2$ with $b$ prime, find $a$ and $c^2$ in both cases; give a solution with $b$ not prime.}
+
+\begin{marktable}
+\mpart{(i)}
+E.g.\ $x=1$, $y=0$. & \mk{B}{1} & Any valid solution.\\
+$(3p+4q)^2-2(2p+3q)^2$ & \mk{M}{1} & Substitution.\\
+$=(9p^2+24pq+16q^2)-2(4p^2+12pq+9q^2)$ & \mk{M}{1} & Correct expansions.\\
+$=p^2-2q^2$. & \mk{A}{1} & \\
+So if $p^2-2q^2=1$, then $(3p+4q,\,2p+3q)$ is also a solution. & \mk{B}{1} & Convincing statement.\\
+From $(1,0)$: $(3,2)$, & \mk{B}{1} & \\
+and from $(3,2)$: $(17,12)$. & \mk{B}{1} & \\
+\mpart{(ii)}
+Write $x=2m+1$, $y=2n$. & \mk{B}{1} & \\
+$(2m+1)^2-2(2n)^2=1$, & \mk{M}{1} & \\
+$8n^2=4m^2+4m$, so $n^2=\frac12m(m+1)$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$b^3=(c^2-a)(c^2+a)$. & \mk{A}{1} & Factorising.\\
+$b$ is prime, the product is positive and $0<c^2-a<c^2+a$, so
+$(c^2-a,\,c^2+a)=(1,b^3)$ & \mk{B}{1} & One pair.\\
+or $(b,b^2)$. & \mk{B}{1} & The other pair.\\
+Case 1: $c^2-a=1$, $c^2+a=b^3$: & \mk{M}{1} & \\
+$a=\dfrac{b^3-1}2$, \ $c^2=\dfrac{b^3+1}2$. & \mk{A}{1} & \\
+Case 2: $c^2-a=b$, $c^2+a=b^2$: & \mk{M}{1} & \\
+$a=\dfrac{b(b-1)}2$, \ $c^2=\dfrac{b(b+1)}2$. & \mk{A}{1} & \\
+Case 2 has the form in (ii) with $m=b$, $n=c$. & \mk{M}{1} & \\
+$(x,y)=(17,12)$ gives $m=8$, $n=6$, so take $b=8$, $c=6$, & \mk{M}{1} & \\
+$a=28$: indeed $28^2+8^3=1296=6^4$. & \mk{A}{1} & Any correct solution with $b$ not prime scores all three of these marks.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: some candidates proved the converse in (i), and a surprising number omitted the numerical solutions. In
+(iii) many spotted the difference of squares but missed the second factorisation; very few finished.
+\item Project note: the next solution of (ii) gives $(a,b,c)=(1176,49,35)$.
+\end{examnotes}
+\verified{the identity, the solutions and both cases (search over small primes).}
+
+%% =====================================================================
+\question{8}{The largest rectangle under a curve}
+\provenance{official}{\MS, Q8 (pp.~20--21). Working written out from the scheme.}
+\qsummary{$\f>0$ is strictly decreasing. (i) $A_0(t)$ is the largest axis-parallel rectangle in the region bounded by
+$y=\f(x)$, the $y$-axis and $y=\f(t)$; show $A_0=x_0(\f(x_0)-\f(t))$ with $x_0\f'(x_0)+\f(x_0)=\f(t)$. (ii) With
+$\g(t)=\frac1t\int_0^t\f$, show $t\g'=\f-\g$ and $-t^2\g'(t)>A_0(t)$. (iii) Deduce an inequality for $\ln\sqrt{1+t}$.}
+
+\begin{marktable}
+\mpart{(i)}
+The largest rectangle of width $x$ has height $\f(x)-\f(t)$, so area $x\bigl(\f(x)-\f(t)\bigr)$. & \mk{B}{1} & \\
+Maximise by differentiating: & \mk{M}{1} & \\
+$\f(x)-\f(t)+x\f'(x)=0$. & \mk{A}{1} & \\
+So the maximum is $A_0(t)=x_0\bigl(\f(x_0)-\f(t)\bigr)$ where $x_0\f'(x_0)+\f(x_0)=\f(t)$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$t\g(t)=\int_0^t\f(x)\,\dd x$; differentiate: $t\g'(t)+\g(t)=\f(t)$, & \mk{M}{1} & \\
+so $t\g'(t)=\f(t)-\g(t)$. & \mk{A}{1} & AG.\\
+Sketch: $\int_0^t\bigl(\f(x)-\f(t)\bigr)\dd x$ is the area between the curve, the $y$-axis and $y=\f(t)$.
+\par\smallskip
+\begin{tikzpicture}\begin{axis}[sk,xmin=-0.4,xmax=4,ymin=-0.1,ymax=1.2]
+\addplot[draw=none,fill=blue!10,domain=0:3] {1/(1+x)} \closedcycle;
+\addplot[draw=none,fill=white,domain=0:3] {0.25} \closedcycle;
+\addplot[blue!70!black,domain=0:3.9] {1/(1+x)};
+\addplot[asy,domain=0:3] {0.25};
+\draw[asy] (axis cs:3,0)--(axis cs:3,0.25);
+\draw[very thick,red!70!black] (axis cs:0,0.25) rectangle (axis cs:1,0.5);
+\node at (axis cs:3,-0.05) {\footnotesize$t$};
+\node at (axis cs:1.05,0.58) {\footnotesize$x_0$};
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & Required region shown.\\
+The rectangle of area $A_0(t)$ lies inside this region and does not fill it, so
+$\int_0^t\bigl(\f(x)-\f(t)\bigr)\dd x>A_0(t)$. & \mk{B}{1} & Containment clearly indicated.\\
+The left side is $t\g(t)-t\f(t)$ & \mk{A}{1} & \\
+$=-t\bigl(\f(t)-\g(t)\bigr)$; use $t\g'=\f-\g$ & \mk{M}{1} & \\
+to get $-t^2\g'(t)>A_0(t)$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\g(t)=\dfrac1t\int_0^t\dfrac{\dd x}{1+x}$ & \mk{M}{1} & \\
+$=\dfrac{\ln(1+t)}t$. & \mk{A}{1} & \\
+$\g'(t)$ by the quotient or product rule: & \mk{M}{1} & \\
+$\g'(t)=\dfrac1{t(1+t)}-\dfrac{\ln(1+t)}{t^2}$. & \mk{A}{1} & \\
+$x_0$ satisfies $-\dfrac{x_0}{(1+x_0)^2}+\dfrac1{1+x_0}=\dfrac1{1+t}$, & \mk{M}{1} & \\
+so $(1+x_0)^2=1+t$, $x_0=\sqrt{1+t}-1$ (positive). & \mk{A}{1} & \\
+$A_0=\bigl(\sqrt{1+t}-1\bigr)\Bigl(\dfrac1{\sqrt{1+t}}-\dfrac1{1+t}\Bigr)$ & \mk{M}{1} & \\
+$=1-\dfrac2{\sqrt{1+t}}+\dfrac1{1+t}$. & \mk{A}{1} & \\
+$-t^2\g'>A_0$: \ $\ln(1+t)-\dfrac t{1+t}>1-\dfrac2{\sqrt{1+t}}+\dfrac1{1+t}$. Since $\dfrac t{1+t}=1-\dfrac1{1+t}$, this gives
+$\ln(1+t)>2-\dfrac2{\sqrt{1+t}}$, i.e.\ $\ln\sqrt{1+t}>1-\dfrac1{\sqrt{1+t}}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: scores were very low or very high. Many got no further than sketching and identifying the rectangle;
+there were difficulties differentiating $\g$.
+\item Project note: the method in (i) assumes $\f$ is differentiable, as the form of the answer implies.
+\end{examnotes}
+\verified{$t\g'=\f-\g$, $x_0$ and $A_0$ against a numerical maximisation, and both inequalities for a range of $t$.}
+
+%% =====================================================================
+\question{9}{Three discs in equilibrium}
+\provenance{official}{\MS, Q9 (pp.~22--23). Working written out from the scheme.}
+\qsummary{Two equal discs stand apart on a rough floor with a third resting on them; the angle at the top of the triangle of
+centres is $2\theta$; all coefficients of friction are $\mu$. (i) Show each floor reaction is $\frac32W$. (ii) Find the
+normal reaction between discs and show the friction there is $\frac{W\sin\theta}{2(1+\cos\theta)}$. (iii) Show equilibrium is
+impossible if $\mu<2-\sqrt3$.}
+
+\begin{marktable}
+\mpart{(i)}
+Let $R_S$ be the floor reaction on a lower disc. By symmetry the two are equal. & \mk{B}{1} & \\
+Resolving vertically for the whole system: & \mk{M}{1} & \\
+$2R_S=3W$, so $R_S=\frac32W$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Let $F_S$ be the friction at the floor and $R_D,F_D$ the reaction and friction between discs. Moments about the centre of a
+lower disc (both normal reactions and the weight pass through it): & \mk{M}{1} & \\
+$F_S=F_D\;(=F)$. & \mk{A}{1} & All friction forces equal.\\
+Resolve horizontally for a lower disc: & \mk{M}{1} & \\
+$F+F\cos\theta=R_D\sin\theta$. & \mk{A}{1} & The line of centres makes $\theta$ with the vertical.\\
+Resolve vertically for the upper disc: & \mk{M}{1} & \\
+$W=2R_D\cos\theta+2F\sin\theta$. & \mk{A}{1} & \\
+Eliminate $F=\dfrac{R_D\sin\theta}{1+\cos\theta}$: \ $W=2R_D\cos\theta+\dfrac{2R_D\sin^2\theta}{1+\cos\theta}$. & \mk{M}{1} & \\
+The bracket is $1$, so $R_D=\frac12W$. & \mk{A}{1} & \\
+Substitute back: & \mk{M}{1} & \\
+$F=\dfrac{W\sin\theta}{2(1+\cos\theta)}$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+The friction forces are equal and $R_D<R_S$, so slipping happens first between the discs. & \mk{B}{1} & \\
+Equilibrium needs $F\le\mu R_D$: \ $\dfrac{W\sin\theta}{2(1+\cos\theta)}\le\dfrac12\mu W$, & \mk{M}{1} & \\
+i.e.\ $\dfrac{\sin\theta}{1+\cos\theta}\le\mu$. & \mk{A}{1} & \\
+$\dfrac{\sin\theta}{1+\cos\theta}=\tan\frac\theta2$ increases with $\theta$. & \mk{B}{1} & \\
+The lower discs (radius $r$, centres $4r\sin\theta$ apart) do not overlap: $4r\sin\theta\ge2r$, & \mk{M}{1} & A geometric lower bound for $\theta$.\\
+so $\theta\ge\dfrac\pi6$ (strictly greater, as they do not touch). & \mk{A}{1} & \\
+Hence $\dfrac{\sin\theta}{1+\cos\theta}\ge\tan\dfrac\pi{12}=\dfrac1{2+\sqrt3}=2-\sqrt3$; if $\mu<2-\sqrt3$ no $\theta$ works. & \mk{B}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: under a quarter of the marks on average; many omitted forces and few took moments. Some clever solutions
+took moments about a contact point, which saves one resolution.
+\end{examnotes}
+\verified{the three equilibrium equations solved symbolically, the floor friction condition, and $\tan15^\circ=2-\sqrt3$.}
+
+%% =====================================================================
+\question{10}{Angles along a trajectory}
+\provenance{official}{\MS, Q10 (pp.~24--25). Working written out from the scheme.}
+\qsummary{A projectile is launched from $A$ at elevation $\alpha$; at a general point its elevation seen from $A$ is $\theta$
+and its direction of motion is $\phi$ above the horizontal. (i) Show $2\tan\theta=\tan\alpha+\tan\phi$. $B$ has
+$\theta=\frac\alpha2$, $C$ has $\phi=-\frac\alpha2$. (ii) If $B=C$ show $\alpha=60^\circ$. (iii) If $\alpha<60^\circ$, which is
+reached first?}
+
+\begin{marktable}
+\mpart{(i)}
+Take $A$ as origin; the point is $(x,y)=(k\cos\theta,k\sin\theta)$ with $k>0$, speed $v$ there, launch speed $u$. & \mk{B}{1} & Variables identified.\\
+Vertical motion: & \mk{M}{1} & \\
+$k\sin\theta=ut\sin\alpha-\frac12gt^2$, & \mk{A}{1} & \\
+$v\sin\phi=u\sin\alpha-gt$. & \mk{A}{1} & \\
+Horizontal: $k\cos\theta=ut\cos\alpha$, & \mk{B}{1} & \\
+$v\cos\phi=u\cos\alpha$. & \mk{B}{1} & \\
+Divide to eliminate $k,v$: $\tan\theta=\tan\alpha-\dfrac{gt}{2u\cos\alpha}$, $\tan\phi=\tan\alpha-\dfrac{gt}{u\cos\alpha}$; then eliminate $t$. & \mk{M}{1} & \\
+$2\tan\theta=\tan\alpha+\tan\phi$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\theta=\frac\alpha2$, $\phi=-\frac\alpha2$: $2\tan\frac\alpha2=\tan\alpha-\tan\frac\alpha2$, so $\tan\alpha=3\tan\frac\alpha2$. & \mk{A}{1} & \\
+With $T=\tan\frac\alpha2$: $\dfrac{2T}{1-T^2}=3T$. & \mk{M}{1} & \\
+$T\ne0$, so $3T^2=1$. & \mk{A}{1} & \\
+$T=\dfrac1{\sqrt3}$, so $\alpha=60^\circ$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+At $B$ (time $t_B$): & \mk{M}{1} & \\
+$\tan\frac\alpha2=\tan\alpha-\dfrac{gt_B}{2u\cos\alpha}$. & \mk{A}{1} & \\
+At $C$ (time $t_C$): & \mk{M}{1} & \\
+$-\tan\frac\alpha2=\tan\alpha-\dfrac{gt_C}{u\cos\alpha}$. & \mk{A}{1} & \\
+Twice the first minus the second: & \mk{M}{1} & \\
+$3\tan\frac\alpha2=\tan\alpha+\dfrac{g}{u\cos\alpha}(t_C-t_B)$. & \mk{A}{1} & \\
+For $\alpha<60^\circ$: $T^2<\frac13$, so $\tan\alpha=\dfrac{2T}{1-T^2}<3T$, & \mk{M}{1} & \\
+hence $t_C>t_B$: the particle reaches $B$ first. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the least popular mechanics question. (i) and (ii) were generally well done; some gave a convincing
+argument for (iii).
+\end{examnotes}
+\verified{the relation in (i) along numerical trajectories, $\alpha=60^\circ$, and the order of $t_B,t_C$ on both sides of $60^\circ$.}
+
+%% =====================================================================
+\question{11}{Three colliding particles}
+\provenance{official}{\MS, Q11 (pp.~26--27). Working written out from the scheme.}
+\qsummary{Three equal particles lie in a line; the first is projected at speed $u$ into the other two; restitution $e$.
+(i) Find the speeds after the second collision and show a third occurs. (ii) Show there is a fourth iff $e$ is below a value
+to be found.}
+
+\begin{marktable}
+\mpart{(i) First collision (speeds $v_1,v_2$ after)}
+$mu=mv_1+mv_2$. & \mk{B}{1} & Accept $u=v_1+v_2$.\\
+$v_2-v_1=eu$. & \mk{B}{1} & \\
+Solve: & \mk{M}{1} & \\
+$v_1=\frac12u(1-e)$, \ $v_2=\frac12u(1+e)$. & \mk{A}{1} & $v_1$ is AG.\\
+\mpart{Second collision, particles 2 and 3 (speeds $v_2',v_3'$ after)}
+$\frac12mu(1+e)=mv_2'+mv_3'$. & \mk{B}{1} & \\
+$v_3'-v_2'=\frac12eu(1+e)$. & \mk{B}{1} & \\
+Solve: & \mk{M}{1} & \\
+$v_2'=\frac14u(1-e^2)$, \ $v_3'=\frac14u(1+e)^2$. & \mk{A}{1} & AG.\\
+A third collision (1 with 2) happens if $v_1>v_2'$. & \mk{B}{1} & \\
+$v_1-v_2'=\frac14u(1-e)\bigl(2-(1+e)\bigr)$ & \mk{M}{1} & \\
+$=\frac14u(1-e)^2>0$ for every $e$ with $0<e<1$. & \mk{A}{1} & \\
+\mpart{(ii) Third collision (speeds $v_1'',v_2''$ after)}
+$mv_1''+mv_2''=\frac12mu(1-e)+\frac14mu(1-e^2)$. & \mk{B}{1} & \\
+$v_2''-v_1''=e(v_1-v_2')=\frac14eu(1-e)^2$. & \mk{B}{1} & \\
+$v_2''=\dfrac u8\bigl[2(1-e)+(1-e^2)+e(1-e)^2\bigr]$ & \mk{A}{1} & $v_1''$ is not needed.\\
+$=\dfrac u8(1-e)(3+2e-e^2)$ & \mk{B}{1} & Partial factorisation.\\
+$=\dfrac u8(3-e)(1-e)(1+e)$. & \mk{B}{1} & Full factorisation. These two B marks are also given if the answer is reached without factorising.\\
+A fourth collision (2 with 3) needs $v_2''>v_3'$: $\dfrac u8(1+e)\bigl[(3-e)(1-e)-2(1+e)\bigr]>0$, & \mk{M}{1} & \\
+i.e.\ $\dfrac u8(1+e)(e^2-6e+1)>0$, so $e^2-6e+1>0$. & \mk{A}{1} & \\
+The roots are $3\pm2\sqrt2$, and $0<e<1$, & \mk{M}{1} & \\
+so there is a fourth collision iff $e<3-2\sqrt2$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the most popular mechanics question and the best answered on the paper (about three quarters of the marks
+on average).
+\end{examnotes}
+\verified{all velocities symbolically, and a collision simulation for a range of $e$ either side of $3-2\sqrt2$.}
+
+%% =====================================================================
+\question{12}{Odd and even parts of a Poisson variable}
+\provenance{official}{\MS, Q12 (pp.~28--29). Working written out from the scheme.}
+\qsummary{$U\sim$ Poisson$(\lambda)$; $X=U$ if $U$ is odd and $0$ otherwise; $Y=U$ if $U$ is even (at least 2) and $0$
+otherwise. With $\alpha=\sum\lambda^{2r}/(2r)!$, $\beta=\sum\lambda^{2r+1}/(2r+1)!$: (i) find $\E(X)$, $\E(Y)$;
+(ii) find the variances and decide whether $\Var(X)+\Var(Y)=\Var(X+Y)$ for some $\lambda\ne0$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\E(X)=\displaystyle\sum_{r=1}^\infty(2r-1)\frac{\ee^{-\lambda}\lambda^{2r-1}}{(2r-1)!}$ & \mk{M}{1} & Correct sum for $\E(X)$ or $\E(Y)$.\\
+$=\lambda\ee^{-\lambda}\displaystyle\sum_{r=1}^\infty\frac{\lambda^{2r-2}}{(2r-2)!}$ & \mk{M}{1} & Taking out $\lambda\ee^{-\lambda}$.\\
+$=\lambda\alpha\ee^{-\lambda}$. & \mk{A}{1} & \\
+$\E(Y)=\displaystyle\sum_{r=1}^\infty2r\frac{\ee^{-\lambda}\lambda^{2r}}{(2r)!}
+=\lambda\ee^{-\lambda}\sum_{r=1}^\infty\frac{\lambda^{2r-1}}{(2r-1)!}$ & \mk{M}{1} & \\
+$=\lambda\beta\ee^{-\lambda}$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\alpha+\beta=\ee^{\lambda}$, so $\ee^{-\lambda}=\dfrac1{\alpha+\beta}$. & \mk{B}{1} & Anywhere in the question.\\
+$\E(X^2)=\displaystyle\sum_{r=1}^\infty(2r-1)^2\frac{\ee^{-\lambda}\lambda^{2r-1}}{(2r-1)!}$ & \mk{M}{1} & \\
+$=\lambda^2\ee^{-\lambda}\displaystyle\sum_{r=2}^\infty\frac{\lambda^{2r-3}}{(2r-3)!}+\lambda\ee^{-\lambda}\sum_{r=1}^\infty\frac{\lambda^{2r-2}}{(2r-2)!}$ & \mk{M}{1} & Splitting using $2r-1=(2r-2)+1$.\\
+$=(\beta\lambda^2+\alpha\lambda)\ee^{-\lambda}$. & \mk{A}{1} & \\
+$\Var(X)=\E(X^2)-\E(X)^2$ & \mk{M}{1} & \\
+$=\dfrac{\lambda\alpha+\lambda^2\beta}{\alpha+\beta}-\dfrac{\lambda^2\alpha^2}{(\alpha+\beta)^2}$. & \mk{A}{1} & AG.\\
+$\E(Y^2)=\displaystyle\sum_{r=1}^\infty(2r)^2\frac{\ee^{-\lambda}\lambda^{2r}}{(2r)!}$ & \mk{M}{1} & \\
+$=\lambda^2\ee^{-\lambda}\displaystyle\sum_{r=1}^\infty\frac{\lambda^{2r-2}}{(2r-2)!}+\lambda\ee^{-\lambda}\sum_{r=1}^\infty\frac{\lambda^{2r-1}}{(2r-1)!}$ & \mk{M}{1} & \\
+$=(\alpha\lambda^2+\beta\lambda)\ee^{-\lambda}$. & \mk{A}{1} & \\
+$\Var(Y)=\E(Y^2)-\E(Y)^2$ & \mk{M}{1} & \\
+$=\dfrac{\lambda\beta+\lambda^2\alpha}{\alpha+\beta}-\dfrac{\lambda^2\beta^2}{(\alpha+\beta)^2}$. & \mk{A}{1} & \\
+$X+Y=U$, so $\Var(X+Y)=\lambda$. & \mk{B}{1} & \\
+$\Var(X)+\Var(Y)=\lambda+\lambda^2-\dfrac{\lambda^2(\alpha^2+\beta^2)}{(\alpha+\beta)^2}$ & \mk{M}{1} & \\
+$=\lambda+\dfrac{2\lambda^2\alpha\beta}{(\alpha+\beta)^2}$. & \mk{A}{1} & \\
+Equality needs $\alpha\beta=0$. For $\lambda>0$ both $\alpha$ and $\beta$ are positive, so there is no non-zero value of $\lambda$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the least popular question. Expectations were usually found; simplifying the variance was harder, and few
+gave a valid argument for the last part.
+\end{examnotes}
+\verified{the means, second moments and variances against direct summation of the Poisson distribution for several $\lambda$.}
+
+%% =====================================================================
+\question{13}{Straight and alternating runs}
+\provenance{official}{\MS, Q13 (pp.~30--31). Working written out from the scheme.}
+\qsummary{A coin with $\Prob(\text{H})=p\ne q=\Prob(\text{T})$. $S$ and $A$ are the lengths of the longest straight and
+alternating runs starting at the first toss. (i) Explain $\Prob(A=1)=p^2+q^2$, find $\Prob(S=1)$ and compare. (ii) Compare
+$n=2$ and $n=3$. (iii) Compare $\Prob(S=2n)$ with $\Prob(A=2n)$, and likewise for $2n+1$, $n>1$.}
+
+\begin{marktable}
+\mpart{(i)}
+$A=1$ means the first two tosses agree (HH or TT): $\Prob(A=1)=p^2+q^2$. & \mk{B}{1} & AG.\\
+$S=1$ means the first two tosses differ (HT or TH), & \mk{M}{1} & \\
+so $\Prob(S=1)=2pq$. & \mk{A}{1} & \\
+$p\ne q$ gives $(p-q)^2>0$, & \mk{M}{1} & \\
+i.e.\ $p^2+q^2>2pq$: $\Prob(S=1)<\Prob(A=1)$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$S=2$: HHT or TTH. & \mk{B}{1} & \\
+$A=2$: HTT or THH. & \mk{B}{1} & \\
+$\Prob(\text{HHT})=\Prob(\text{THH})$, $\Prob(\text{TTH})=\Prob(\text{HTT})$, so $\Prob(S=2)=\Prob(A=2)$. & \mk{B}{1} & Calculation not required.\\
+$S=3$: HHHT or TTTH. & \mk{B}{1} & \\
+$A=3$: HTHH or THTT. & \mk{B}{1} & \\
+Each sequence matches one with the same numbers of heads and tails, so $\Prob(S=3)=\Prob(A=3)$. & \mk{B}{1} & \\
+\mpart{(iii)}
+$S=2n$: $2n$ equal tosses then the other face. $A=2n$: $(\text{HT})^n$T or $(\text{TH})^n$H. & \mk{M}{1} & \\
+$\Prob(S=2n)=p^{2n}q+pq^{2n}$, & \mk{A}{1} & \\
+$\Prob(A=2n)=p^{n+1}q^n+p^nq^{n+1}$. & \mk{A}{1} & \\
+Difference $=pq\bigl(p^{2n-1}+q^{2n-1}-p^nq^{n-1}-p^{n-1}q^n\bigr)$ & \mk{M}{1} & \\
+$=pq(p^n-q^n)(p^{n-1}-q^{n-1})>0$ for $n>1$, the brackets having the same sign, so $\Prob(S=2n)>\Prob(A=2n)$. & \mk{A}{1} & AG.\\
+$S=2n+1$: $2n+1$ equal tosses then the other. $A=2n+1$: $(\text{HT})^n$HH or $(\text{TH})^n$TT. & \mk{M}{1} & \\
+$\Prob(S=2n+1)=p^{2n+1}q+pq^{2n+1}$, & \mk{A}{1} & \\
+$\Prob(A=2n+1)=p^{n+2}q^n+p^nq^{n+2}$. & \mk{A}{1} & \\
+Difference $=pq(p^{n+1}-q^{n+1})(p^{n-1}-q^{n-1})>0$, so $\Prob(S=2n+1)>\Prob(A=2n+1)$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: many handled the early cases but struggled to generalise, or to establish the inequality from the
+expressions.
+\item The question advises not using $p+q=1$ in (iii); the factorisations above do not.
+\end{examnotes}
+\verified{every probability by enumerating all toss sequences for several $p$ and $n\le5$, and both factorisations symbolically.}
+
+\end{document}

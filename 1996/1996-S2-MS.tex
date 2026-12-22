@@ -1,0 +1,624 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\emergencystretch=3em
+\newcommand{\h}{\mathrm{h}}
+\setpaper{1996}{II}{https://step.maths.org/sites/default/files/stepdbquestions/96/96-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/96/96-S2.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1996}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database, or the scan of the printed paper:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}
+\end{tabular}\\[1pt]
+\quad Printed paper: \url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/1996\%20STEP\%202.pdf}}
+
+\textbf{Provenance.} No official mark scheme or solutions booklet for 1996 has been found, and no Freedom of
+Information release of one. Two questions are solved in S.~Siklos, \emph{Advanced Problems in Mathematics}
+(Open Book Publishers, CC BY 4.0, doi:10.11647/obp.0181): Q2 (his Problem 16) and Q4 (Problem 39). Those two
+schemes are \textbf{adapted} from his solutions; the other twelve are \textbf{self-generated}. Every final answer
+and key intermediate result was checked by computer algebra, exact enumeration, simulation or numerical
+integration (\texttt{1996/verify/verify\_1996\_S2.py}, all checks pass).
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's or Dr Siklos's.
+\end{tcolorbox}
+
+\gradeboundaries{}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}); none are invented here.}
+
+\subsection*{Transcription and paper errata}
+The database copy is a retyped version of the paper. It was compared with a scan of the printed paper and no
+difference that affects the mathematics was found. The printed paper itself has one loose statement:
+\textbf{Q11} calls $y$ the extension ``from its equilibrium length'', but the differential equation it asks for,
+$\ddot y+\frac ga y=g-f$, holds when $y$ is the \emph{total} extension, measured from the natural length $l$.
+Measured from the equilibrium length the right-hand side would be $-f$. The scheme takes $y$ from the natural
+length.
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\clearpage
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Coefficients in a cube & (i) $369$; (ii) $462$.\\
+2 & Three equations in $yz,zx,xy$ & $(x,y,z)=\pm(2,1,3)$.\\
+3 & Fibonacci identities & $F_{n+1}F_{n-1}-F_n^2=(-1)^n$.\\
+4 & An integral by two substitutions & $I=4\sqrt2-\pi-2$.\\
+5 & Fifth roots of unity & $u=\frac{-1\pm\sqrt5}2$; $z=\cos\frac{2k\pi}5+\ii\sin\frac{2k\pi}5$, $k=1,\dots,4$.\\
+6 & Proper factors & $\prod(m_i+1)-2$; (i) $192$; (ii) $120$.\\
+7 & A locus in a square & The two diagonals and the circumcircle.\\
+8 & An equation with $\mathrm f(-x)$ & $\mathrm g=4\cos x-2\cos2x$, $\mathrm h=-2x$.\\
+9 & Cone and hemisphere toy & $G$ is $\dfrac{a(\lambda^2-3)}{4(\lambda+2)}$ from the join, towards the apex.\\
+10 & Letting go of a wheel & $\omega_0=\sqrt{g/a}$.\\
+11 & Elastic string in a lift & Amplitudes $\dfrac{af}g$, then $\dfrac{2af}g\bigl|\sin\frac12\omega T\bigr|$.\\
+12 & Maximum and first failure & $n\lambda^{n-1}$; mean failure time $\lambda/n$.\\
+13 & Meeting on a grid & $\binom{2n}n/4^n$; independent of the delay $2k$; $\frac14$.\\
+14 & A truncated uniform variable & $\E(Y^n)=\dfrac{1+3^n+(3^{n+1}-1)/(n+1)}{4^{n+1}}$; $K\approx120067$.\\
+\bottomrule
+\end{longtable}}
+
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+%% =====================================================================
+\question{1}{Coefficients in the cube of a polynomial}
+\provenance{self}{Written for this project.}
+\qsummary{Find the coefficient of $x^6$ in the cube of $1-2x+3x^2-4x^3+5x^4$, showing working, and then in the
+cube of the longer polynomial ending $-6x^5+7x^6$, using $(1+x)^{-2}$ and $(1+x)^{-6}$ or otherwise.}
+
+\begin{marktable}
+\mpart{(i)}
+Square first, keeping terms up to $x^6$: & \mk{M}{1} & a systematic scheme \\
+$1-4x+10x^2-20x^3+\cdots$ & \mk{A}{1} & \\
+$\cdots+35x^4-44x^5+46x^6$. & \mk{A}{1}\mk{A}{1} & \\
+Multiply by $1-2x+3x^2-4x^3+5x^4$ and collect the $x^6$ terms: & \mk{M}{1} & \\
+$46\cdot1+(-44)(-2)+35\cdot3+(-20)(-4)+10\cdot5$ & \mk{M}{1}\mk{A}{1} & only five pairs: there is no $x^5$ or $x^6$ in the bracket \\
+$=46+88+105+80+50$ & \mk{A}{1} & \\
+$=369$. & \mk{A}{1} & cao \\
+\mpart{(ii)}
+$(1+x)^{-2}=1-2x+3x^2-4x^3+5x^4-6x^5+7x^6-\cdots$ & \mk{M}{1}\mk{A}{1} & \\
+The bracket agrees with $(1+x)^{-2}$ up to the term in $x^6$, & \mk{E}{1} & \\
+and terms of degree $7$ or more cannot contribute to $x^6$ in the cube, & \mk{E}{1} & both facts needed for the two E marks \\
+so the required coefficient is that of $x^6$ in $(1+x)^{-6}$. & \mk{M}{1}\mk{A}{1} & \\
+The coefficient is $\dfrac{(-6)(-7)\cdots(-11)}{6!}$ & \mk{M}{1}\mk{A}{1} & \\
+$=\dbinom{11}{5}$ & \mk{A}{1}\mk{A}{1} & positive sign; correct binomial coefficient \\
+$=462$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Other routes for (i): list all index triples summing to $6$ with parts at most $4$:
+$90+60+48+144+27=369$. Alternatively subtract from $462$ the terms using $x^6$ ($3\times7=21$) and $x^5\cdot x$
+($6\times(-6)(-2)=72$). Full credit for either, provided the working is clear: the question asks for it.
+\item (ii) ``Otherwise'': direct expansion with correct arithmetic earns full marks.
+\end{examnotes}
+\verified{both coefficients by expanding, the coefficients of the square, and the $462-21-72$ cross-check
+(\texttt{verify\_1996\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Three equations that are linear in $yz$, $zx$, $xy$}
+\provenance{adapted}{S.~Siklos, \emph{Advanced Problems in Mathematics}, Problem 16 (CC BY 4.0). His method
+(Gaussian elimination in the three products) is followed; the mark allocation, the guidance and the check that
+both sign choices satisfy the system are ours.}
+\qsummary{For three equations that are linear in $yz$, $zx$ and $xy$, show $xyz=\pm6$ and find $x$, $y$, $z$.}
+
+\begin{marktable}
+Treat $U=yz$, $V=zx$, $W=xy$ as unknowns: $2U+V-5W=2$, \ $U-V+2W=1$, \ $U-2V+6W=3$. & \mk{M}{1}\mk{E}{1} &
+the key observation \\
+Eliminate $U$ between the first two: & \mk{M}{1} & \\
+$3V-9W=0$, i.e. $V=3W$. & \mk{A}{1} & \\
+Eliminate $U$ between the last two: & \mk{M}{1} & \\
+$-V+4W=2$. & \mk{A}{1} & \\
+Hence $W=xy=2$, & \mk{A}{1} & \\
+$V=zx=6$, & \mk{A}{1} & \\
+$U=yz=3$. & \mk{A}{1} & \\
+\mpart{The product}
+$(xyz)^2=(yz)(zx)(xy)$ & \mk{M}{1} & \\
+$=36$, & \mk{A}{1} & \\
+so $xyz=\pm6$. & \mk{E}{1} & AG \\
+\mpart{The values}
+Since $xyz\ne0$, $x=xyz/(yz)$, $y=xyz/(zx)$, $z=xyz/(xy)$. & \mk{M}{1}\mk{M}{1} & \\
+$xyz=6$: \ $x=2$, $y=1$, $z=3$. & \mk{A}{1}\mk{A}{1} & \\
+$xyz=-6$: \ $x=-2$, $y=-1$, $z=-3$. & \mk{A}{1}\mk{A}{1} & \\
+The signs are linked: there are exactly these two solutions, & \mk{E}{1} & \\
+and both satisfy the system, since each gives $yz=3$, $zx=6$, $xy=2$. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Writing $x=\pm2$, $y=\pm1$, $z=\pm3$ without saying the signs are taken together suggests eight solutions:
+withhold the first E mark and one A mark.
+\item A matrix inverse in place of elimination is equally acceptable.
+\end{examnotes}
+\verified{the system solved exactly: two solutions only (\texttt{verify\_1996\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Fibonacci numbers}
+\provenance{self}{Written for this project.}
+\qsummary{From $F_0=0$, $F_1=1$ and the Fibonacci recurrence, list $F_2$ to $F_7$; find and prove a formula for
+$F_{n+1}F_{n-1}-F_n^2$; and prove $F_{n+k}=F_kF_{n+1}+F_{k-1}F_n$.}
+
+\begin{marktable}
+$F_2=1$, $F_3=2$, $F_4=3$ from the recurrence, & \mk{B}{1} & AG \\
+$F_5=5$, $F_6=8$, $F_7=13$. & \mk{B}{1} & \\
+\mpart{The determinant-like expression $D_n=F_{n+1}F_{n-1}-F_n^2$}
+$D_1=-1$, $D_2=1$, $D_3=-1$, $D_4=1$. & \mk{M}{1}\mk{A}{1} & at least three values \\
+Conjecture: $D_n=(-1)^n$. & \mk{B}{1} & \\
+Base case: $D_1=F_2F_0-F_1^2=-1$. & \mk{B}{1} & \\
+$D_{n+1}=F_{n+2}F_n-F_{n+1}^2=(F_{n+1}+F_n)F_n-F_{n+1}^2$ & \mk{M}{1}\mk{M}{1} & use of the recurrence \\
+$=F_n^2-F_{n+1}(F_{n+1}-F_n)$ & \mk{A}{1} & \\
+$=F_n^2-F_{n+1}F_{n-1}=-D_n$. & \mk{A}{1} & \\
+So if $D_n=(-1)^n$ then $D_{n+1}=(-1)^{n+1}$; by induction true for all $n\ge1$. & \mk{E}{1} & \\
+\mpart{The addition formula}
+Let $\mathrm P(k)$ be: $F_{n+k}=F_kF_{n+1}+F_{k-1}F_n$ \emph{for every} $n\ge1$. & \mk{E}{1} & quantification over $n$ \\
+$k=1$: the right side is $F_1F_{n+1}+F_0F_n=F_{n+1}$, so $\mathrm P(1)$ holds. & \mk{B}{1}\mk{B}{1} & \\
+Assume $\mathrm P(k)$ and replace $n$ by $n+1$: & \mk{M}{1} & \\
+$F_{n+k+1}=F_kF_{n+2}+F_{k-1}F_{n+1}$ & \mk{A}{1} & \\
+$=F_k(F_{n+1}+F_n)+F_{k-1}F_{n+1}$ & \mk{M}{1} & \\
+$=(F_k+F_{k-1})F_{n+1}+F_kF_n$ & \mk{A}{1} & \\
+$=F_{k+1}F_{n+1}+F_kF_n$, which is $\mathrm P(k+1)$. & \mk{A}{1} & \\
+By induction the formula holds for all positive integers $n$ and $k$. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Induction on $k$ with $n$ fixed needs \emph{two} base cases ($k=1,2$) and assumes $\mathrm P(k)$,
+$\mathrm P(k-1)$. It earns full marks if both bases are shown; with only one, lose a B mark and the final E mark.
+\item Binet's formula, or $\begin{pmatrix}1&1\\1&0\end{pmatrix}^n$ (whose determinant is $D_n$), is a valid
+``otherwise'' for both results if the formula used is proved.
+\end{examnotes}
+\verified{$F_2$ to $F_7$, $D_n$ for $n<40$ and the addition formula for $n,k<25$
+(\texttt{verify\_1996\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{An integral by two substitutions}
+\provenance{adapted}{S.~Siklos, \emph{Advanced Problems in Mathematics}, Problem 39 (CC BY 4.0). His version uses
+$x=\sin4t$; the first part here is rewritten for the printed paper's substitution $x=\cos t$. The reduction to
+$\int(8\cos^2u-8+\sec^2u)\,\dd u$ follows his. Mark allocation and guidance are ours.}
+\qsummary{Prove a quartic formula for $\cos4u$; turn $\int_{-1}^1\dd x/(\sqrt{1+x}+\sqrt{1-x}+2)$ into a
+trigonometric integral with $x=\cos t$; then evaluate it.}
+
+\begin{marktable}
+$\cos4u=2\cos^22u-1=2(2\cos^2u-1)^2-1$ & \mk{M}{1} & \\
+$=8\cos^4u-8\cos^2u+1$. & \mk{A}{1} & AG \\
+\mpart{The first substitution}
+$x=\cos t$, $\dd x=-\sin t\,\dd t$; $x=-1,1$ give $t=\pi,0$. & \mk{M}{1}\mk{A}{1} & \\
+$\sqrt{1+\cos t}=\sqrt2\cos\frac t2$, \ $\sqrt{1-\cos t}=\sqrt2\sin\frac t2$ & \mk{M}{1}\mk{A}{1} & \\
+(positive roots since $0\le\frac t2\le\frac\pi2$). & \mk{E}{1} & \\
+Sum $=2\cos\bigl(\frac t2-\frac\pi4\bigr)$. & \mk{M}{1}\mk{A}{1} & \\
+Denominator $=2\bigl(1+\cos(\tfrac t2-\tfrac\pi4)\bigr)=4\cos^2\bigl(\tfrac t4-\tfrac\pi8\bigr)$, & \mk{A}{1} & \\
+and reversing the limits removes the minus sign: $I=\displaystyle\int_0^\pi\frac{\sin t\,\dd t}{4\cos^2(\frac t4-\frac\pi8)}$.
+& \mk{A}{1} & AG \\
+\mpart{The second substitution}
+$u=\frac t4-\frac\pi8$: $\dd t=4\,\dd u$, limits $\mp\frac\pi8$, $\sin t=\sin(4u+\frac\pi2)=\cos4u$. & \mk{M}{1}\mk{A}{1} & \\
+$I=\displaystyle\int_{-\pi/8}^{\pi/8}\frac{\cos4u}{\cos^2u}\,\dd u$ & \mk{A}{1} & \\
+$=\displaystyle\int_{-\pi/8}^{\pi/8}\bigl(8\cos^2u-8+\sec^2u\bigr)\dd u$ & \mk{M}{1}\mk{A}{1} & \\
+$=\displaystyle\int_{-\pi/8}^{\pi/8}\bigl(4\cos2u-4+\sec^2u\bigr)\dd u$ & \mk{M}{1} & \\
+$=\bigl[2\sin2u-4u+\tan u\bigr]_{-\pi/8}^{\pi/8}$ & \mk{A}{1} & \\
+$=4\sin\frac\pi4-\pi+2\tan\frac\pi8$ & \mk{M}{1} & \\
+$=4\sqrt2-\pi-2$. & \mk{A}{1} & AG; uses $\tan\frac\pi8=\sqrt2-1$ \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The integrand is even in $x$, so $I=2\int_0^1$ is also a valid first step.
+\item The answer is given: each term of the antiderivative and the substitution of limits must be visible.
+Numerically $I\approx0.515$.
+\end{examnotes}
+\verified{$\cos4u$, and numerical values of the original, $t$, $u$ and Siklos's forms against $4\sqrt2-\pi-2$
+(\texttt{verify\_1996\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{The equation $z^4+z^3+z^2+z+1=0$}
+\provenance{self}{Written for this project.}
+\qsummary{Solve $z^4+z^3+z^2+z+1=0$ using $u=z+1/z$; show its roots satisfy $z^5=1$; write them in
+modulus--argument form and deduce $\sin\frac{2\pi}5$ and $\cos\frac{2\pi}5$.}
+
+\begin{marktable}
+$z=0$ is not a root, so divide by $z^2$: $z^2+z+1+z^{-1}+z^{-2}=0$. & \mk{M}{1} & \\
+$z^2+z^{-2}=u^2-2$, so $u^2+u-1=0$, & \mk{M}{1}\mk{A}{1} & \\
+$u=\dfrac{-1\pm\sqrt5}2$. & \mk{A}{1} & \\
+Then $z^2-uz+1=0$, \ $z=\dfrac{u\pm\ii\sqrt{4-u^2}}2$. & \mk{M}{1}\mk{A}{1} & \\
+$z=\dfrac{-1+\sqrt5\pm\ii\sqrt{10+2\sqrt5}}4$ & \mk{A}{1} & unsimplified forms accepted \\
+$z=\dfrac{-1-\sqrt5\pm\ii\sqrt{10-2\sqrt5}}4$. & \mk{A}{1} & \\
+\mpart{Fifth roots}
+$(z-1)(z^4+z^3+z^2+z+1)=z^5-1$, & \mk{M}{1} & \\
+so every root of $(\ast)$ satisfies $z^5-1=0$. & \mk{A}{1} & AG \\
+$z^5=1$ and $z\ne1$ (as $z=1$ gives $5\ne0$), & \mk{E}{1} & \\
+so $z=\cos\theta+\ii\sin\theta$ ($r=1$) & \mk{B}{1} & \\
+with $\theta=\dfrac{2\pi}5,\ \dfrac{4\pi}5,\ \dfrac{6\pi}5,\ \dfrac{8\pi}5$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{The deductions}
+$\cos\frac{2\pi}5+\ii\sin\frac{2\pi}5$ is in the first quadrant: both parts are positive. & \mk{M}{1}\mk{E}{1} & \\
+Of the four surd forms only $\dfrac{-1+\sqrt5+\ii\sqrt{10+2\sqrt5}}4$ has both parts positive. & \mk{E}{1} &
+the identification must be justified \\
+Equating parts: & \mk{M}{1} & \\
+$\sin\dfrac{2\pi}5=\dfrac{\sqrt{10+2\sqrt5}}4$, & \mk{A}{1} & AG \\
+$\cos\dfrac{2\pi}5=\dfrac{-1+\sqrt5}4$. & \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Matching by $z+z^{-1}=2\cos\frac{2\pi}5>0$, so $\cos\frac{2\pi}5=u_+/2$, then
+$\sin=+\sqrt{1-\cos^2}$, is equally good.
+\item $(10-2\sqrt5)$ belongs to $\theta=\frac{4\pi}5,\frac{6\pi}5$.
+\end{examnotes}
+\verified{the four explicit roots numerically, that they are $\ee^{2\pi\ii k/5}$, and both surd values
+(\texttt{verify\_1996\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Counting proper factors}
+\provenance{self}{Written for this project.}
+\qsummary{Count the proper factors (excluding $1$ and $N$) of $12$, $16$ and of a general $N$ from its prime
+factorisation; find the smallest $N$ with exactly $12$, and with at least $12$, proper factors.}
+
+\begin{marktable}
+$12$: $2,3,4,6$ (four). \ $16$: $2,4,8$ (three). & \mk{B}{1} & \\
+Every divisor of $N$ has the form $p_1^{k_1}\cdots p_r^{k_r}$ with $0\le k_i\le m_i$, & \mk{M}{1}\mk{E}{1} & \\
+and by unique factorisation different choices give different divisors, & \mk{E}{1} & \\
+so there are $(m_1+1)(m_2+1)\cdots(m_r+1)$ divisors, & \mk{A}{1} & \\
+and $\prod(m_i+1)-2$ proper factors ($1$ and $N$ removed). & \mk{A}{1} & \\
+\mpart{(i)}
+$\prod(m_i+1)=14$, so the exponents are $\{13\}$ or $\{6,1\}$. & \mk{M}{1}\mk{A}{1} & \\
+Smallest choices: $2^{13}=8192$ or $2^6\cdot3=192$ (larger exponent on the smaller prime). & \mk{M}{1}\mk{A}{1} & \\
+Smallest: $192$. & \mk{A}{1} & \\
+\mpart{(ii)}
+Now need $\prod(m_i+1)\ge14$. Candidate $120=2^3\cdot3\cdot5$ has $16$ divisors, $14$ proper factors. &
+\mk{M}{1}\mk{A}{1} & \\
+Show nothing below $120$ works. For $N<120$: & \mk{M}{1} & a complete case analysis \\
+with one prime, $\prod(m_i+1)\le7$ ($2^6=64$); & \mk{A}{1} & \\
+with two primes, at most $12$: $(5,1)$ is $96$, $(3,2)$ is $72$, while $(6,1)$ needs $192$ and $(4,2)$ needs $144$; &
+\mk{M}{1}\mk{A}{1} & \\
+with three primes, $(1,1,1)$ gives $8$, $(2,1,1)$ gives $12$, while $(3,1,1)$ needs $120$; & \mk{A}{1} & \\
+four or more primes need $N\ge210$. & \mk{A}{1} & \\
+So the smallest is $120$. & \mk{E}{1} & conclusion with justification \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A correct alternative for (ii): every $N<120$ has at most $12$ divisors (e.g. $60,72,84,90,96,108$ have
+exactly $12$); accept with a clear argument that these are the maxima, not merely a list of examples.
+\item Answering $192$ for (ii) is the standard error.
+\end{examnotes}
+\verified{the formula against brute force for $N<1500$, and both minima by search
+(\texttt{verify\_1996\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{A locus defined by distances to the sides of a square}
+\provenance{self}{Written for this project.}
+\qsummary{$p,q,r,s$ are the distances of $P$ from the lines $AB$, $BC$, $CD$, $DA$ of a square. Show that
+$pr=qs$ holds exactly on two straight lines and a circle.}
+
+\begin{center}
+\begin{tikzpicture}[scale=2.4]
+  \draw[thick] (0,0) node[left=4pt]{$A$} -- (1,0) node[right=4pt]{$B$} -- (1,1) node[right=4pt]{$C$} -- (0,1) node[left=4pt]{$D$} -- cycle;
+  \draw[provself,thick] (-0.3,-0.3) -- (1.3,1.3);
+  \draw[provself,thick] (-0.3,1.3) -- (1.3,-0.3);
+  \draw[provself,thick] (0.5,0.5) circle (0.7071);
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+Take $A(0,0)$, $B(d,0)$, $C(d,d)$, $D(0,d)$ and $P(x,y)$. & \mk{M}{1}\mk{A}{1} & any side length; $d=1$ loses nothing \\
+$p=|y|$, $q=|x-d|$, & \mk{B}{1} & moduli essential \\
+$r=|y-d|$, $s=|x|$. & \mk{B}{1} & \\
+$pr=qs \iff |y(y-d)|=|x(x-d)|$ & \mk{M}{1}\mk{A}{1} & \\
+$\iff y(y-d)=\pm\,x(x-d)$. & \mk{M}{1}\mk{E}{1} & both signs \\
+\mpart{Plus sign}
+$y^2-x^2-d(y-x)=0$ & \mk{M}{1} & \\
+$\iff (y-x)(y+x-d)=0$, & \mk{A}{1} & \\
+so $y=x$ or $x+y=d$: the lines $AC$ and $BD$. & \mk{A}{1}\mk{A}{1} & \\
+\mpart{Minus sign}
+$x^2+y^2-dx-dy=0$ & \mk{M}{1} & \\
+$\iff (x-\tfrac d2)^2+(y-\tfrac d2)^2=\tfrac{d^2}2$, & \mk{A}{1} & \\
+the circle through $A$, $B$, $C$, $D$. & \mk{A}{1} & \\
+\mpart{Sufficiency}
+Each step above is reversible: & \mk{M}{1} & or substitute back \\
+on either line, $y(y-d)=x(x-d)$; & \mk{E}{1} & \\
+on the circle, $y(y-d)=-x(x-d)$; & \mk{E}{1} & \\
+in both cases taking moduli gives $pr=qs$, so every point of the two lines and the circle occurs. & \mk{E}{1}\mk{E}{1} &
+including points outside the square \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Dropping the moduli finds only one of the two cases (which one depends on the signs used): at most
+$10$ marks.
+\item Squaring, $(pr)^2=(qs)^2$, and factorising $y^2(y-d)^2-x^2(x-d)^2$ as a difference of squares is the
+neatest route.
+\end{examnotes}
+\verified{the factorisation $(pr)^2-(qs)^2$ into the two diagonals and the circumcircle, and sample points
+(\texttt{verify\_1996\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{A differential equation involving $\mathrm f(-x)$}
+\provenance{self}{Written for this project.}
+\qsummary{Given $\mathrm f''(x)+\mathrm f(-x)=x+3\cos2x$, $\mathrm f(0)=1$, $\mathrm f'(0)=-1$, solve for the
+even and odd combinations $\mathrm g=\mathrm f(x)+\mathrm f(-x)$, $\mathrm h=\mathrm f(x)-\mathrm f(-x)$ and hence
+for $\mathrm f$.}
+
+\begin{marktable}
+$\g(0)=2\f(0)=2$. & \mk{B}{1} & \\
+$\g'(x)=\f'(x)-\f'(-x)$, so $\g'(0)=0$. & \mk{M}{1}\mk{A}{1} & AG \\
+Replace $x$ by $-x$: $\f''(-x)+\f(x)=-x+3\cos2x$. & \mk{M}{1}\mk{A}{1} & the key step \\
+$\g''(x)=\f''(x)+\f''(-x)$; adding the two equations, $\g''+\g=6\cos2x$. & \mk{A}{1} & AG \\
+Complementary function $A\cos x+B\sin x$; & \mk{B}{1} & \\
+particular integral $-2\cos2x$. & \mk{M}{1}\mk{A}{1} & \\
+$\g(0)=2$, $\g'(0)=0$ give $A=4$, $B=0$: & \mk{M}{1} & \\
+$\g(x)=4\cos x-2\cos2x$. & \mk{A}{1} & \\
+\mpart{The odd part}
+$\h(0)=0$ and $\h'(0)=2\f'(0)=-2$. & \mk{B}{1}\mk{B}{1} & \\
+$\h''(x)=\f''(x)-\f''(-x)$; subtracting the equations, $\h''-\h=2x$. & \mk{M}{1}\mk{A}{1} & sign of $\h$ \\
+General solution $C\cosh x+D\sinh x-2x$. & \mk{M}{1}\mk{A}{1} & \\
+The conditions give $C=D=0$: $\h(x)=-2x$. & \mk{A}{1} & \\
+\mpart{Conclusion}
+$\f=\frac12(\g+\h)$ & \mk{M}{1} & \\
+$=2\cos x-\cos2x-x$. & \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Verifying the given $\f$ in the original equation without deriving $\g$ and $\h$ earns at most the last two
+marks.
+\item The common slip is $\h''+\h=2x$, from forgetting that $\f(-x)-\f(x)=-\h$.
+\end{examnotes}
+\verified{that the final $\f$ satisfies the equation and both initial conditions, and the forms of $\g$ and $\h$
+(\texttt{verify\_1996\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Stability of a cone joined to a hemisphere}
+\provenance{self}{Written for this project.}
+\qsummary{A uniform solid made of a cone (height $\lambda a$) and a hemisphere (radius $a$) joined base to base.
+Show it rights itself on its curved end if $\lambda<\sqrt3$ but may topple if $\lambda>\sqrt3$, and that resting
+on the conical surface it stays put for every $\lambda$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (-1,0) arc (180:360:1) -- (0,2.2) -- cycle;
+  \draw[dashed] (-1,0) -- (1,0);
+  \draw[dash dot] (0,-1.2) -- (0,2.4);
+  \fill (0,0) circle (1.2pt) node[above left]{$O$};
+  \node[right] at (1,0){$R$};
+  \node[right] at (0,2.2){$V$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+Let $O$ be the centre of the common face. Masses are proportional to the volumes: cone $\frac13\pi\lambda a^3$,
+hemisphere $\frac23\pi a^3$, i.e. $\lambda:2$. & \mk{M}{1}\mk{A}{1} & \\
+Centres of mass: cone at $+\frac14\lambda a$, hemisphere at $-\frac38a$ (measured from $O$ towards the apex $V$). &
+\mk{B}{1} & \\
+$\overline y=\dfrac{\lambda\cdot\frac14\lambda a-2\cdot\frac38a}{\lambda+2}$ & \mk{M}{1} & \\
+$=\dfrac{a(\lambda^2-3)}{4(\lambda+2)}$. & \mk{A}{1} & \\
+\mpart{On the hemisphere}
+The reaction at the point of contact $P$ is along the normal, so it passes through $O$ and is vertical. & \mk{M}{1}\mk{E}{1} & \\
+Tilt the axis at angle $\phi$ to the vertical; then $G$ is a horizontal distance $|\overline y|\sin\phi$ from the
+line $OP$. & \mk{M}{1} & \\
+If $\lambda<\sqrt3$, $G$ is below $O$ on the hemisphere side: the moment of the weight about $P$ reduces $\phi$, & \mk{E}{1} & \\
+for every $\phi\ne0$ with $P$ on the hemisphere, so it returns to upright. & \mk{E}{1} & ``always'' \\
+If $\lambda>\sqrt3$, $G$ is above $O$: the moment increases $\phi$, so the upright position is unstable and the toy
+may overbalance. & \mk{E}{1} & \\
+\mpart{On the conical surface}
+Contact is along a generator from the rim point $R$ to the apex $V$ (the whole solid lies on one side of the
+tangent plane to the cone). & \mk{B}{1} & \\
+It stays at rest if the vertical through $G$ meets the table between $R$ and $V$, i.e. the foot of the
+perpendicular from $G$ to $RV$ lies on the segment. & \mk{M}{1}\mk{E}{1} & \\
+With radial and axial coordinates, $R=(a,0)$, $V=(0,\lambda a)$, $G=(0,\overline y)$, the foot is $R+t(V-R)$ with &
+\mk{M}{1} & \\
+$t=\dfrac{(G-R)\cdot(V-R)}{|V-R|^2}=\dfrac{a^2+\lambda a\overline y}{a^2(1+\lambda^2)}$. & \mk{A}{1} & \\
+$t>0$: \ $1+\lambda\overline y/a=\dfrac{\lambda^3+\lambda+8}{4(\lambda+2)}>0$. & \mk{M}{1}\mk{A}{1} & \\
+$t<1$: \ $\overline y<\lambda a$ since $G$ is inside the solid, below the apex. & \mk{E}{1} & \\
+Hence $0<t<1$ for all $\lambda>0$ and the toy remains there. & \mk{E}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An energy argument is equally good: on the hemisphere the height of $G$ is $a+\overline y\cos\phi$, which is
+least at $\phi=0$ if $\overline y<0$ and greatest there if $\overline y>0$.
+\item On the cone, comparing angles ($\angle$ at $R$ and at $V$ between $RV$ and the lines to $G$ both acute) is
+also accepted.
+\end{examnotes}
+\verified{the position of $G$, the expression for $t$ and $0<t<1$ for values of $\lambda$ from $0.05$ to $30$
+(\texttt{verify\_1996\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Letting go of a fairground wheel}
+\provenance{self}{Written for this project.}
+\qsummary{A rider clings to the rim of a wheel of radius $a$ turning at $\omega$ and lets go. Find the largest
+$\omega_0$ for which she cannot rise above the top, and show that for $\omega>\omega_0$ the greatest height above
+the top is $\frac a2(\omega/\omega_0-\omega_0/\omega)^2$.}
+
+\begin{marktable}
+Release where the radius makes angle $\theta$ with the horizontal, on the rising side. Height above the centre
+$a\sin\theta$; & \mk{M}{1}\mk{B}{1} & diagram or definition \\
+speed $a\omega$ along the tangent, & \mk{B}{1}\mk{B}{1} & speed; direction \\
+vertical component $a\omega\cos\theta$. & \mk{M}{1}\mk{A}{1} & \\
+Greatest height above the centre: $a\sin\theta+\dfrac{a^2\omega^2\cos^2\theta}{2g}$. & \mk{M}{1}\mk{A}{1} & \\
+With $s=\sin\theta$, height above the top is
+$H(s)=a(s-1)+\dfrac{a^2\omega^2}{2g}(1-s^2)$ & \mk{M}{1} & \\
+$=a(1-s)\Bigl[\dfrac{a\omega^2}{2g}(1+s)-1\Bigr]$. & \mk{A}{1} & \\
+\mpart{The critical speed}
+$H>0$ for some $s<1$ iff $\dfrac{a\omega^2}{2g}(1+s)>1$ for some $s<1$ & \mk{M}{1} & \\
+iff $a\omega^2/g>1$. & \mk{E}{1} & \\
+So $\omega_0=\sqrt{g/a}$. & \mk{A}{1} & \\
+\mpart{Maximum for $\omega>\omega_0$}
+$H'(s)=a-\dfrac{a^2\omega^2}{g}s=0$ & \mk{M}{1} & \\
+at $s=\dfrac{g}{a\omega^2}=\dfrac{\omega_0^2}{\omega^2}$, & \mk{A}{1} & \\
+which is less than $1$, and is a maximum since $H$ is a downward parabola in $s$. & \mk{E}{1} & \\
+$H=a\Bigl(\dfrac{\omega_0^2}{\omega^2}-1\Bigr)+\dfrac{a\,\omega^2}{2\omega_0^2}\Bigl(1-\dfrac{\omega_0^4}{\omega^4}\Bigr)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac a2\Bigl(\dfrac{\omega^2}{\omega_0^2}-2+\dfrac{\omega_0^2}{\omega^2}\Bigr)$ & \mk{A}{1} & \\
+$=\dfrac a2\Bigl(\dfrac\omega{\omega_0}-\dfrac{\omega_0}\omega\Bigr)^2$. & \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Releasing at the top gives height $0$ for every $\omega$; candidates who only consider release from the
+level of the centre or from the top have not maximised and earn at most the set-up marks.
+\item On the descending side the initial velocity is downward, so those release points are never better.
+\end{examnotes}
+\verified{the maximum over a fine grid of release angles for several $\omega$ on both sides of $\omega_0$
+(\texttt{verify\_1996\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A particle on an elastic string in a lift}
+\provenance{self}{Written for this project.}
+\qsummary{A particle hangs on an elastic string (natural length $l$, equilibrium extension $a$) in a lift which
+then descends with acceleration $f<g/2$ for a time $T$ and afterwards at constant velocity. Derive the equation
+of motion and find the amplitude in each phase, showing the string stays taut.}
+
+Here $y$ is the extension of the string beyond its natural length $l$ (see the note on the paper's wording on
+page~1).
+
+\begin{marktable}
+Equilibrium at rest: the tension at extension $a$ is $mg$, so tension $=mgy/a$. & \mk{M}{1}\mk{A}{1} & \\
+The particle's downward acceleration relative to the ground is $f+\ddot y$: & \mk{M}{1}\mk{A}{1} & lift plus relative \\
+$mg-\dfrac{mgy}a=m(f+\ddot y)$, \ i.e. $\ddot y+\dfrac ga y=g-f$. & \mk{A}{1} & AG \\
+Solution $y=a\Bigl(1-\dfrac fg\Bigr)+A\cos\omega t+B\sin\omega t$, \ $\omega^2=g/a$. & \mk{M}{1}\mk{A}{1} & \\
+At $t=0$: $y=a$, $\dot y=0$, so $A=af/g$, $B=0$. & \mk{M}{1}\mk{A}{1} & \\
+Amplitude $af/g$. & \mk{A}{1} & AG \\
+Least extension $a-2af/g>0$ since $f<g/2$: never slack. & \mk{E}{1}\mk{E}{1} & \\
+\mpart{After time $T$}
+The equation becomes $\ddot y+\omega^2y=g$: oscillation about $y=a$. & \mk{M}{1} & \\
+$y$ and $\dot y$ are continuous at $t=T$: & \mk{E}{1} & \\
+$y-a=-\dfrac{af}g(1-\cos\omega T)$, \quad $\dot y=-\dfrac{af}g\,\omega\sin\omega T$. & \mk{A}{1}\mk{A}{1} & \\
+Amplitude$^2=(y-a)^2+\dot y^2/\omega^2$ & \mk{M}{1} & \\
+$=\Bigl(\dfrac{af}g\Bigr)^2(2-2\cos\omega T)=\dfrac{4a^2f^2}{g^2}\sin^2\tfrac12\omega T$, so it is
+$\dfrac{2af}g\bigl|\sin\tfrac12\omega T\bigr|$. & \mk{A}{1} & AG \\
+Least extension $\ge a-2af/g>0$, & \mk{M}{1} & \\
+so again the string never becomes slack. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who takes $y$ from the equilibrium position gets $\ddot y+\omega^2y=-f$. That is correct
+physics for that $y$ and earns full marks if clearly defined, with $\eta=y+a$ to recover the printed equation.
+\item Note that the string is taut throughout the first phase as well when $T$ is short; the bound holds anyway.
+\end{examnotes}
+\verified{the two-phase motion integrated numerically for five pairs $(f,T)$: taut throughout and both amplitudes
+(\texttt{verify\_1996\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{The largest of $n$ uniform variables; the first of $n$ failures}
+\provenance{self}{Written for this project.}
+\qsummary{Find the density and show the variance of the largest of $n$ independent $U[0,1]$ variables. For $n$
+lamps with exponential lifetimes of mean $\lambda$, show the expected time to the first failure is $\lambda/n$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(Y<y)=\displaystyle\prod_j\Prob(X_j<y)=y^n$ for $0\le y\le1$, by independence. & \mk{M}{1}\mk{A}{1} & \\
+Density $ny^{n-1}$ on $[0,1]$, & \mk{M}{1}\mk{A}{1} & \\
+and $0$ elsewhere. & \mk{B}{1} & \\
+$\E(Y)=\displaystyle\int_0^1ny^n\,\dd y=\frac n{n+1}$. & \mk{M}{1}\mk{A}{1} & \\
+$\E(Y^2)=\displaystyle\int_0^1ny^{n+1}\,\dd y=\frac n{n+2}$. & \mk{M}{1}\mk{A}{1} & \\
+$\Var(Y)=\dfrac n{n+2}-\dfrac{n^2}{(n+1)^2}$ & \mk{M}{1} & \\
+$=\dfrac{n[(n+1)^2-n(n+2)]}{(n+2)(n+1)^2}=\dfrac n{(n+2)(n+1)^2}$. & \mk{A}{1} & AG \\
+\mpart{(ii)}
+Let $S$ be the time of the first failure. $S>t$ iff every lamp is still alight at $t$: & \mk{M}{1}\mk{E}{1} & \\
+$\Prob(S>t)=\bigl(\ee^{-t/\lambda}\bigr)^n=\ee^{-nt/\lambda}$. & \mk{M}{1}\mk{A}{1} & independence used \\
+Density $\dfrac n\lambda\ee^{-nt/\lambda}$, $t>0$. & \mk{M}{1}\mk{A}{1} & \\
+$\E(S)=\displaystyle\int_0^\infty t\,\frac n\lambda\ee^{-nt/\lambda}\,\dd t$ & \mk{M}{1} & \\
+$=\Bigl[-t\ee^{-nt/\lambda}\Bigr]_0^\infty+\displaystyle\int_0^\infty\ee^{-nt/\lambda}\dd t$ & \mk{M}{1} & \\
+$=\lambda/n$. & \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (ii), $\E(S)=\int_0^\infty\Prob(S>t)\,\dd t$ is valid and earns the last three marks in one line.
+Quoting the mean of an exponential distribution with rate $n/\lambda$ is also acceptable.
+\end{examnotes}
+\verified{mean and variance symbolically for $n\le11$, and (ii) by simulation (\texttt{verify\_1996\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Two random walkers on a street grid}
+\provenance{self}{Written for this project.}
+\qsummary{Prove $\sum\binom nr\binom n{n-r}=\binom{2n}n$. Two walkers start $n$ blocks west and $n$ north apart
+and head randomly towards each other's side; find where and with what probability they meet, also when one starts
+$2k$ minutes late, and when $n=1$ and the delay is one minute.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw[black!30] (-3,0) grid (0,3);
+  \draw[provself,thick,dashed] (0,3) -- (-3,0);
+  \foreach \i in {0,...,3} \fill[provself] (-\i,3-\i) circle (2.6pt);
+  \fill (0,0) circle (2.6pt) node[below right]{my hotel};
+  \fill (-3,3) circle (2.6pt) node[above left]{friend's hotel};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+The coefficient of $t^n$ on the right is $\binom{2n}n$; on the left it is $\sum_r\binom nr\binom n{n-r}$. &
+\mk{B}{1}\mk{B}{1} & AG \\
+Take my hotel as origin. After $m$ minutes my (north) minus (west) displacements give $y-x=m$; my friend has
+$y-x=2n-m$. & \mk{M}{1} & or any equivalent argument \\
+They can only meet when $m=n$, & \mk{A}{1} & \\
+at the $n+1$ intersections $(-i,\,n-i)$, $0\le i\le n$: the diagonal joining the point $n$ north of me to the point
+$n$ west. & \mk{B}{1} & sketch or description \\
+I reach $(-i,n-i)$ with probability $\binom ni2^{-n}$; & \mk{M}{1} & \\
+my friend needs $n-i$ steps east, probability $\binom n{n-i}2^{-n}$. & \mk{A}{1} & \\
+$\Prob(\text{meet})=\displaystyle\sum_{i=0}^n\binom ni\binom n{n-i}4^{-n}=\binom{2n}n4^{-n}$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{Delay of $2k$ minutes}
+At time $t\ge2k$: $y-x=t-2k$ for me and $2n-t$ for my friend, so they can meet only at $t=n+k$ ($\ge2k$). &
+\mk{M}{1}\mk{A}{1} & \\
+I have then taken $n-k$ steps and my friend $n+k$; with $i$ of mine west, hers must include $n-i$ east. & \mk{M}{1} & \\
+$\Prob=\displaystyle\sum_{i=0}^{n-k}\binom{n-k}i\binom{n+k}{n-i}2^{-(n-k)}2^{-(n+k)}$ & \mk{A}{1} & \\
+$=\dbinom{2n}n4^{-n}$ \; (coefficient of $t^n$ in $(1+t)^{n-k}(1+t)^{n+k}$). & \mk{M}{1}\mk{A}{1} & \\
+Comment: the answer does not depend on $k$. Only the total of $2n$ independent choices matters, not how it is
+split between us. & \mk{E}{1} & \\
+\mpart{$n=1$, delay one minute}
+Now $y-x$ agrees only at $t=\frac32$ minutes: any meeting is half way along a block, not at an intersection. &
+\mk{M}{1}\mk{E}{1} & \\
+My friend is then on an intersection next to my hotel. She must walk towards my hotel (probability $\frac12$)
+while I set off along that same block (probability $\frac12$). & \mk{M}{1} & \\
+Probability $\frac14$. & \mk{A}{1} & the sum for even delays does not apply \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Probability $0$, because we are never at the same intersection at the same time'' misses the crossing in
+mid-block: award the first M1 of the last part only.
+\item For the delayed case, note that my friend cannot reach my hotel before I leave, since that takes at least
+$2n>2k$ minutes.
+\end{examnotes}
+\verified{Vandermonde's identity, and exact enumeration of all path pairs (including mid-block crossings) for small
+$n$ and delays (\texttt{verify\_1996\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{A uniform variable truncated at both ends}
+\provenance{self}{Written for this project.}
+\qsummary{$Y$ is $X\sim U[0,1]$ clipped to $[\frac14,\frac34]$. Find $\E(Y^n)$, compare the moments of $X$ and
+$Y$, and find $K$ with $\Prob(Y_1+\cdots+Y_{240000}<K)=\frac34$ approximately.}
+
+\begin{marktable}
+$\Prob(Y=\frac14)=\Prob(Y=\frac34)=\frac14$, with density $1$ on $(\frac14,\frac34)$. & \mk{B}{1}\mk{B}{1} &
+the two atoms \\
+$\E(Y^n)=\dfrac14\Bigl(\dfrac14\Bigr)^n+\dfrac14\Bigl(\dfrac34\Bigr)^n+\displaystyle\int_{1/4}^{3/4}y^n\,\dd y$ &
+\mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{1}{4^{n+1}}\Bigl[1+3^n+\dfrac{3^{n+1}-1}{n+1}\Bigr]$. & \mk{A}{1} & oe \\
+$n=1$: $\E(Y)=\frac1{16}(4+4)=\frac12=\E(X)$. & \mk{B}{1} & AG \\
+$\E(Y^2)=\frac1{64}\bigl(10+\frac{26}3\bigr)=\frac7{24}$, \ $\E(X^2)=\frac13$, & \mk{M}{1} & \\
+difference $\frac1{24}$. & \mk{A}{1} & AG \\
+\mpart{Higher moments}
+$\E(X^n)=\dfrac1{n+1}$, so we need $4^{n+1}>(n+1)(1+3^n)+3^{n+1}-1$. & \mk{M}{1}\mk{A}{1} & \\
+$4^{n+1}=(3+1)^{n+1}=3^{n+1}+(n+1)3^n+\displaystyle\sum_{r=2}^{n}\binom{n+1}r3^{n+1-r}+1$. & \mk{M}{1}\mk{A}{1} & \\
+The difference of the two sides is $\displaystyle\sum_{r=2}^n\binom{n+1}r3^{n+1-r}+1-n$, & \mk{A}{1} & \\
+and for $n\ge2$ the $r=n$ term alone is $3(n+1)>n-1$, so it is positive. & \mk{E}{1} & AG \\
+\mpart{The sum}
+$\Var(Y)=\frac7{24}-\frac14=\frac1{24}$. & & credit within the variance of $S$ \\
+By the central limit theorem $S=\sum Y_i$ is approximately normal & \mk{E}{1} & \\
+with mean $240000\times\frac12=120000$ & \mk{A}{1} & \\
+and variance $240000\times\frac1{24}=10000$. & \mk{A}{1} & \\
+$\Phi\Bigl(\dfrac{K-120000}{100}\Bigr)=\frac34$ gives $\dfrac{K-120000}{100}\approx0.6745$, & \mk{M}{1}\mk{A}{1} & \\
+$K\approx120067$. & \mk{A}{1} & accept $120067$ to $120068$ \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A continuity correction is not appropriate (the sum is continuous apart from negligible atoms).
+\item Induction on $n$ for the moment inequality is a valid alternative. An argument from convexity (conditional
+expectation) must be fully justified to earn the four marks.
+\end{examnotes}
+\verified{the closed form, $\E(Y)$, the difference of second moments, the inequality for $n<200$, the mean,
+variance and $K$ (\texttt{verify\_1996\_S2.py}, Q14).}
+
+\end{document}

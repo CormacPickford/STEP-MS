@@ -1,0 +1,630 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\emergencystretch=3em
+\setpaper{1995}{II}{https://step.maths.org/sites/default/files/stepdbquestions/95/95-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/95/95-S2.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1995}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database, or the scan of the printed paper:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}
+\end{tabular}\\[1pt]
+\quad Printed paper: \url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/1995\%20STEP\%202.pdf}}
+
+\textbf{Provenance.} No official mark scheme or solutions booklet for 1995 has been found, and no Freedom of
+Information release of one. The only 1995 question in S.~Siklos, \emph{Advanced Problems in Mathematics} (Open Book
+Publishers), is from Paper~I. Every scheme in this document is therefore \textbf{self-generated}: the solutions were
+worked from first principles. Every final answer and key intermediate result was checked by computer algebra, exact
+enumeration, simulation or numerical integration (\texttt{1995/verify/verify\_1995\_S2.py}, all checks pass).
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\gradeboundaries{}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}); none are invented here.}
+
+\subsection*{Transcription errata (read before marking)}
+The database copy is a retyped version of the paper. It was compared page by page with a scan of the printed paper.
+\textbf{Two database slips change the mathematics}; this scheme follows the printed paper.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q6:} the database asks candidates to show that $\alpha$ is a root of $z^6-1=0$. The printed paper has
+$z^7-1=0$. (As retyped the statement is false.)
+\item \textbf{Q9:} the database says ``explain why we must have $l\le d$''. The printed paper has $l\ge d$. (As retyped the
+statement is false, and contradicts the later case $l=2d$.)
+\item \textbf{Q7(ii):} the paper \emph{as first printed} omitted the factor $\frac1{16}$ in the factorised form of
+$\Delta^2$. A correction slip was issued to supervisors (it is page~2 of the scan); the database has the corrected
+version, which is used here.
+\item Cosmetic only: Q1 ``$-n/2$ is $n$ is even''; Q3 ``five states'' (stages); Q9 ``bards'' (bars); Q12 ``Cuthbert always
+his target'' (always \emph{hits} his target) and ``changes of winning''. The three choices in Q5 are lettered (a)--(c)
+on the printed paper and numbered (i)--(iii) in the database.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Alternating sums & $A=B=\frac12$: $\sum(-1)^{k-1}k^2=(-1)^{n-1}\frac12n(n+1)$.\\
+2 & Painting fence posts & $r_n+s_n=2^{n-1}$, $r_{n+1}+r_n=2^{n-1}$; circle: $2^n+2(-1)^n$.\\
+3 & A cycle tour & Barthes 15, Camus 13, Diderot 12, Eluard 11; Barthes was 5th (last) in the final stage.\\
+4 & $\int_0^{\pi/2}\sin^nt\,\dd t$ & $nu_n=(n-1)u_{n-2}$; $nu_nu_{n-1}=\frac\pi2$; $nu_n^2\to\frac\pi2$.\\
+5 & Swim or run round a pool & Swim if $k<\frac\pi2$, run if $k>\frac\pi2$ (either if equal); never the mixture.\\
+6 & Seventh roots of unity & $z^2+z+2=0$; sine sum $=\frac{\sqrt7}2$.\\
+7 & Inradius, Heron, sphere in a hole & Height $\sqrt{R^2-\dfrac{(s-a)(s-b)(s-c)}{s}}$.\\
+8 & Bacteria with harvesting & $x\to2K$; with removal, $\dot y=y(2\alpha-y)$ and $x\to K+\alpha$.\\
+9 & Rod between two bars & $\mu_{\min}=\dfrac{d\tan\alpha}{2l-d}$.\\
+10 & Three spheres & $m_1=\dfrac{m_2(m_2+m_3)}{em_2-(1+e+e^2)m_3}$; moving case: velocity $u$.\\
+11 & Two particles with drag & Separation $d+\frac uk(1-\ee^{-kt})\to d+\frac uk$.\\
+12 & Duels with bread rolls & Win chances $\frac4{19}$, $0$, $\frac{226}{475}$: miss deliberately.\\
+13 & Overbooking & $v_k=A-B\,\Prob(R\le k)$; take the least $k$ with $\Prob(R\le k)\ge A/B$.\\
+14 & Testing a hypothesis & $A=1/\sqrt{2\pi}$; both results should shake faith ($\approx4.2$ s.d.\ in (ii)).\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Alternating sums from a geometric series}
+\provenance{self}{Written for this project.}
+\qsummary{Prove the sum of a finite geometric series; differentiate it to evaluate $1-2+3-\dots+(-1)^{n-1}n$; then
+show $1^2-2^2+\dots+(-1)^{n-1}n^2=(-1)^{n-1}(An^2+Bn)$ and find $A$, $B$.}
+
+\begin{marktable}
+\mpart{(i)}
+$(1+x+\dots+x^n)(1-x)=(1+x+\dots+x^n)-(x+x^2+\dots+x^{n+1})$ & \mk{M}{1} & Expanding and cancelling. \\
+$=1-x^{n+1}$. & \mk{A}{1} & \\
+Since $x\ne1$ we may divide by $1-x$, giving the result. & \mk{E}{1} & AG. \\
+\mpart{(ii)}
+Left side: $1+2x+3x^2+\dots+nx^{n-1}$. & \mk{B}{1} & \\
+Right side: $\dfrac{-(n+1)x^n(1-x)+(1-x^{n+1})}{(1-x)^2}=\dfrac{1-(n+1)x^n+nx^{n+1}}{(1-x)^2}$.
+& \mk{M}{1}\mk{A}{1} & M1 quotient or product rule. \\
+At $x=-1$: $1-2+3-\dots+(-1)^{n-1}n=\dfrac{1-(-1)^n(2n+1)}{4}$. & \mk{M}{1}\mk{A}{1} & \\
+$n$ even: $\dfrac{1-(2n+1)}4=-\dfrac n2$. & \mk{A}{1} & AG. \\
+$n$ odd: $\dfrac{1+(2n+1)}4=\dfrac{n+1}2$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+Let $T_n=\sum_{k=1}^n(-1)^{k-1}k^2$. For $n$ even, take the terms in pairs: & \mk{M}{1} & \\
+$(2j-1)^2-(2j)^2=-(4j-1)$. & \mk{A}{1} & \\
+$T_n=-\sum_{j=1}^{n/2}(4j-1)=-\Bigl(4\cdot\tfrac12\cdot\tfrac n2\bigl(\tfrac n2+1\bigr)-\tfrac n2\Bigr)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=-\tfrac12n(n+1)$. & \mk{A}{1} & \\
+For $n$ odd: $T_n=T_{n-1}+n^2=-\tfrac12(n-1)n+n^2$ & \mk{M}{1} & \\
+$=\tfrac12n(n+1)$. & \mk{A}{1} & \\
+So for every $n$, $T_n=(-1)^{n-1}\bigl(\tfrac12n^2+\tfrac12n\bigr)$, & \mk{E}{1} & Both parities combined. \\
+$A=\tfrac12$, \quad $B=\tfrac12$. & \mk{A}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (iii) by a second differentiation: multiply the derivative in (ii) by $x$, differentiate, and put $x=-1$. Award
+M1 A1 for the new identity, M1 A1 A1 for the value at $-1$, then M1 A1 E1 for simplifying both parities, A1 A1.
+\item (iii) by induction is equally acceptable if $A$, $B$ are first found (e.g.\ from $n=1,2$) and then proved. Finding
+$A$, $B$ from small cases without proof earns at most the two A marks for the constants.
+\item Using the infinite series at $x=-1$ (it diverges) earns no marks.
+\end{examnotes}
+\verified{the differentiated identity; the closed forms in (ii) and (iii) for $n=1,\dots,200$
+(\texttt{verify\_1995\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Painting fence posts}
+\provenance{self}{Written for this project.}
+\qsummary{$n$ posts in a row are painted with three colours so that neighbours differ. $r_n$ counts paintings with
+first and last posts red, $s_n$ those with first red and last not red. Explain $r_{n+1}=s_n$, find $r_n+s_n$ and
+$r_{n+1}+r_n$, prove a formula for $r_n$ by induction, and count paintings of $n\ge3$ posts in a circle.}
+
+\begin{marktable}
+\mpart{The relations}
+In a painting counted by $r_{n+1}$, post $n+1$ is red, so post $n$ is not red; deleting post $n+1$ leaves a painting
+counted by $s_n$. & \mk{E}{1}\mk{E}{1} & \\
+Conversely each painting counted by $s_n$ extends in exactly one way (add a red post). So $r_{n+1}=s_n$.
+& \mk{E}{1} & One-to-one correspondence. \\
+$r_n+s_n$ counts all paintings with post 1 red: each later post has 2 choices, & \mk{M}{1} & \\
+so $r_n+s_n=2^{n-1}$. & \mk{A}{1} & \\
+Replacing $s_n$ by $r_{n+1}$: $r_{n+1}+r_n=2^{n-1}$ for all $n\ge1$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{Induction}
+$n=1$: a single red post, so $r_1=1$; the formula gives $\frac{1+2}{3}=1$. & \mk{B}{1} & \\
+Assume $r_k=\frac13\bigl(2^{k-1}+2(-1)^{k-1}\bigr)$. & \mk{M}{1} & \\
+Then $r_{k+1}=2^{k-1}-r_k=\frac13\bigl(3\cdot2^{k-1}-2^{k-1}-2(-1)^{k-1}\bigr)$ & \mk{M}{1} & \\
+$=\frac13\bigl(2^k+2(-1)^k\bigr)$, & \mk{A}{1} & \\
+which is the formula with $n=k+1$. True for $n=1$, so by induction true for all $n\ge1$. & \mk{E}{1} & \\
+\mpart{Posts in a circle}
+Choose the colour of post 1 first; by symmetry count the case ``post 1 red'' and multiply by 3. & \mk{M}{1} & \\
+Posts $n$ and $1$ are now neighbours, so post $n$ is not red: there are $s_n$ such paintings. & \mk{E}{1} & \\
+$s_n=r_{n+1}$ & \mk{M}{1}\mk{A}{1} & or $s_n=2^{n-1}-r_n$. \\
+$=\frac13\bigl(2^n+2(-1)^n\bigr)$. & \mk{M}{1}\mk{A}{1} & \\
+Total $=3s_n=2^n+2(-1)^n$. & \mk{M}{1}\mk{A}{1} & $n=3$ gives $6=3!$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Posts in the circle are distinguishable (rotations count as different). ``Using three colours'' allows fewer, as the
+question states for the line: when $n$ is even the answer includes two-colour paintings.
+\item The standard chromatic-polynomial result $(3-1)^n+(-1)^n(3-1)$ quoted without derivation: award at most 3 of the
+last 8 marks.
+\end{examnotes}
+\verified{$r_n$, $s_n$ and the circular count by exhaustive enumeration for $n\le12$ (\texttt{verify\_1995\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{The Tour de Clochemerle}
+\provenance{self}{Written for this project.}
+\qsummary{Five riders (A, B, C, D, E) contest five stages scoring 5 down to 1. Totals are all different and in
+alphabetical order, A scoring 24. C finished in the same position in four stages; E was third in stage 4 and won stage 5.
+Show E scored 11, find the totals of B, C, D, and find B's position in the final stage.}
+
+\begin{marktable}
+\mpart{Eluard}
+Each stage awards $15$ points, so the totals sum to $75$. & \mk{B}{1} & \\
+$A=24$ means four wins and one second place. & \mk{B}{1} & \\
+E won stage 5, so A was second there and won stages 1--4. & \mk{E}{1} & \\
+E has at least $3+5$ from stages 4, 5 and at least 1 from each other stage, so $E\ge11$. & \mk{M}{1}\mk{A}{1} & \\
+If $E\ge12$ then $D\ge13$, $C\ge14$, $B\ge15$, so $B+C+D+E\ge54$. But $B+C+D+E=75-24=51$. & \mk{M}{1} & \\
+Hence $E=11$. & \mk{E}{1} & AG. \\
+So E was last in each of stages 1--3. & \mk{B}{1} & \\
+\mpart{The other totals}
+$B+C+D=75-24-11=40$, with $11<D<C<B$. & \mk{M}{1}\mk{A}{1} & \\
+$D\ge12$ gives $C\ge13$; and $40\ge(C+1)+C+12$ gives $C\le13$. & \mk{M}{1} & \\
+So Camus scored $13$, Diderot $12$ (as $11<D<13$) & \mk{A}{1}\mk{A}{1} & \\
+and Barthes $40-13-12=15$. & \mk{A}{1} & \\
+\mpart{Barthes in the final stage}
+Points left for B, C, D: stages 1--3, $\{4,3,2\}$; stage 4, $\{4,2,1\}$; stage 5, $\{3,2,1\}$. & \mk{B}{1} & \\
+C scored the same $p$ in four stages. $p=4$ gives at least 17; $p=2$ would need $13-8=5$ in the fifth stage;
+$p=5$ or $1$ is impossible four times. So $p=3$ (stages 1, 2, 3, 5), with 1 point in stage 4. & \mk{M}{1}\mk{A}{1}
+& All cases must be dealt with. \\
+B and D therefore share $\{4,2\}$ in each of stages 1--4 and $\{2,1\}$ in stage 5. & \mk{M}{1} & \\
+B's first four scores are even and his or her total $15$ is odd, so B scored 1 in stage 5. & \mk{A}{1} & \\
+Barthes came \textbf{fifth (last)} in the final stage. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The totals of B, C and D follow from the ordering alone; Camus's consistency is needed only for the last part.
+Solutions that use it earlier are fine.
+\end{examnotes}
+\verified{exhaustive computer search of the stage results (\texttt{verify\_1995\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Integrals of powers of sine}
+\provenance{self}{Written for this project.}
+\qsummary{With $u_n=\int_0^{\pi/2}\sin^nt\,\dd t$: find a reduction formula by parts, deduce
+$nu_nu_{n-1}=\frac\pi2$, sketch $\sin^nt$ and $\sin^{n-1}t$, trap $nu_n^2$ between bounds and find its limit.}
+
+\begin{marktable}
+\mpart{Reduction formula}
+$u_n=\int_0^{\pi/2}\sin t\,\sin^{n-1}t\,\dd t
+=\bigl[-\cos t\sin^{n-1}t\bigr]_0^{\pi/2}+(n-1)\int_0^{\pi/2}\cos^2t\,\sin^{n-2}t\,\dd t$ & \mk{M}{1}\mk{A}{1} & \\
+The bracket is zero for $n\ge2$; use $\cos^2t=1-\sin^2t$. & \mk{M}{1} & \\
+$u_n=(n-1)(u_{n-2}-u_n)$, so $nu_n=(n-1)u_{n-2}$. & \mk{A}{1} & \\
+Multiplying by $u_{n-1}$: $nu_nu_{n-1}=(n-1)u_{n-1}u_{n-2}$. & \mk{B}{1} & AG. \\
+\mpart{The constant}
+So $w_n=nu_nu_{n-1}$ satisfies $w_n=w_{n-1}=\dots=w_1=u_1u_0$. & \mk{M}{1} & \\
+$u_0=\frac\pi2$, $u_1=1$. & \mk{B}{1} & \\
+Hence $nu_nu_{n-1}=\frac\pi2$ (for all $n\ge1$). & \mk{A}{1} & \\
+\mpart{Graphs and inequalities}
+Both curves increase to 1 at $t=\frac\pi2$ (and start at 0 when the power is positive). & \mk{B}{1} & \\
+$\sin^nt$ lies below $\sin^{n-1}t$. & \mk{B}{1} & \\
+$0\le\sin t\le1$ with strict inequalities inside, so $0<\sin^nt<\sin^{n-1}t$ there; integrating, $0<u_n<u_{n-1}$.
+& \mk{E}{1} & \\
+$nu_n^2<nu_nu_{n-1}=\frac\pi2$ & \mk{M}{1}\mk{A}{1} & \\
+and $\frac\pi2=nu_nu_{n-1}<nu_{n-1}^2$. & \mk{M}{1}\mk{A}{1} & AG. \\
+The identity and both inequalities are valid from $n=1$ (where $u_0=\frac\pi2$). & \mk{E}{1} & \\
+Replacing $n$ by $n+1$ in the right-hand inequality: $\frac\pi2<(n+1)u_n^2$, & \mk{M}{1} & \\
+so $\dfrac{n}{n+1}\cdot\dfrac\pi2<nu_n^2<\dfrac\pi2$. & \mk{A}{1} & AG. \\
+As $n\to\infty$, $\dfrac n{n+1}\to1$, & \mk{M}{1} & \\
+so $nu_n^2$ is squeezed to the limit $\frac\pi2$. & \mk{E}{1} & \\
+\end{marktable}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.5\linewidth,height=3.3cm,axis lines=left,xmin=0,xmax=1.7,ymin=0,ymax=1.15,
+  xtick={1.5708},xticklabels={$\pi/2$},ytick={1},xlabel={$t$},samples=80,domain=0:1.5708,
+  legend pos=outer north east,legend style={font=\footnotesize}]
+\addplot[thick] {sin(deg(x))^3};\addlegendentry{$\sin^{n-1}t$}
+\addplot[thick,dashed] {sin(deg(x))^4};\addlegendentry{$\sin^{n}t$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\qtotal
+\verified{reduction formula, product and bounds numerically for $n\le60$ (\texttt{verify\_1995\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Swim, or run round the pool}
+\provenance{self}{Written for this project.}
+\qsummary{From point $A$ on a circular pool she must reach the opposite point $B$: (a) swim straight; (b) run round to
+a point $X$ with $\angle AOX=\theta$ ($0<\theta<\pi$), then swim $XB$; (c) run all the way. She runs $k$ times as fast
+as she swims. Which is quickest for each $k$, and is one never chosen?}
+
+\begin{marktable}
+Take radius $a$ and swimming speed $v$. Time (a): $\dfrac{2a}{v}$. & \mk{B}{1} & \\
+Time (c): $\dfrac{\pi a}{kv}$. & \mk{B}{1} & \\
+$\angle XOB=\pi-\theta$, so $XB=2a\sin\frac{\pi-\theta}2=2a\cos\frac\theta2$. & \mk{M}{1}\mk{A}{1} & \\
+$T(\theta)=\dfrac av\Bigl(\dfrac\theta k+2\cos\dfrac\theta2\Bigr)$ & \mk{A}{1} & \\
+and $T(0)$, $T(\pi)$ are the times for (a) and (c). & \mk{B}{1} & \\
+$\dfrac{\dd T}{\dd\theta}=\dfrac av\Bigl(\dfrac1k-\sin\dfrac\theta2\Bigr)$. & \mk{M}{1}\mk{A}{1} & \\
+If $k\le1$ then $T'>0$ on $(0,\pi)$: $T$ increases. & \mk{E}{1} & \\
+If $k>1$ there is one stationary point, where $\sin\frac\theta2=\frac1k$. & \mk{M}{1}\mk{A}{1} & \\
+$T'$ changes from positive to negative there (equivalently $T''=-\frac a{2v}\cos\frac\theta2<0$), so it is a
+\emph{maximum}. & \mk{M}{1}\mk{A}{1} & \\
+So for every $k$ the least value of $T$ on $[0,\pi]$ is at an end point, & \mk{E}{1} & \\
+and every $0<\theta<\pi$ is strictly slower than the better end: she \textbf{never chooses (b)}. & \mk{E}{1} & \\
+Compare $2$ with $\dfrac\pi k$: they are equal when $k=\frac\pi2$. & \mk{M}{1}\mk{A}{1} & \\
+$k<\frac\pi2$: swim directly, (a). & \mk{A}{1} & \\
+$k>\frac\pi2$: run all the way, (c). & \mk{A}{1} & \\
+$k=\frac\pi2$: (a) and (c) take equal times (either will do). & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Concavity of $T$ on $[0,\pi]$ alone (from $T''<0$) proves that the minimum is at an end: it earns all of the marks
+from $T'$ to ``never (b)'' when stated clearly.
+\item The common error is to take the stationary point $\theta=2\sin^{-1}(1/k)$ as the best route: lose the last eight
+marks except any earned for a correct comparison of (a) and (c).
+\end{examnotes}
+\verified{chord length, derivative, nature of the stationary point, and a grid minimisation of $T$ for many $k$
+(\texttt{verify\_1995\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{A quadratic from seventh roots of unity}
+\provenance{self}{Written for this project.}
+\qsummary{Relate the coefficients of $z^2+az+b=0$ to its roots. With $\alpha=\ee^{2\pi\ii/7}$, give the roots of
+$z^7=1$, find the real quadratic satisfied by $\alpha+\alpha^2+\alpha^4$, show the three cosines of
+$\frac{2\pi}7,\frac{4\pi}7,\frac{8\pi}7$ sum to $-\frac12$, and evaluate the corresponding sine sum.}
+
+\begin{marktable}
+$z^2+az+b\equiv(z-u)(z-v)=z^2-(u+v)z+uv$, & \mk{M}{1} & \\
+so comparing coefficients, $a=-u-v$, $b=uv$. & \mk{A}{1} & \\
+$\alpha^7=\cos2\pi+\ii\sin2\pi=1$ (de Moivre). & \mk{B}{1} & \\
+The roots of $z^7-1=0$ are $1,\alpha,\alpha^2,\dots,\alpha^6$. & \mk{B}{1} & \\
+Let $\beta=\alpha+\alpha^2+\alpha^4$. As $A,B$ are real and $\beta$ is not, the other root is
+$\beta^*=\alpha^6+\alpha^5+\alpha^3$ (since $\alpha^*=\alpha^{-1}$). & \mk{M}{1}\mk{A}{1} & \\
+$1+\alpha+\dots+\alpha^6=0$ (as $\alpha\ne1$), so $\beta+\beta^*=-1$, & \mk{M}{1}\mk{A}{1} & \\
+giving $A=1$. & \mk{A}{1} & \\
+$\beta\beta^*=(\alpha+\alpha^2+\alpha^4)(\alpha^3+\alpha^5+\alpha^6)
+=3+(\alpha+\alpha^2+\dots+\alpha^6)$ & \mk{M}{1}\mk{A}{1} & \\
+$=2$, so $B=2$. & \mk{A}{1} & \\
+\mpart{The trigonometric sums}
+The roots of $z^2+z+2=0$ are $\dfrac{-1\pm\ii\sqrt7}{2}$. & \mk{M}{1}\mk{A}{1} & \\
+Real part of $\beta$: $\cos\frac{2\pi}7+\cos\frac{4\pi}7+\cos\frac{8\pi}7=-\frac12$. & \mk{E}{1} & AG. \\
+Imaginary part: the sine sum is $\pm\dfrac{\sqrt7}2$. & \mk{A}{1} & Identifying it with $\operatorname{Im}\beta$. \\
+$\sin\frac{8\pi}7=-\sin\frac\pi7$. & \mk{M}{1} & \\
+$\sin\frac{2\pi}7>\sin\frac\pi7$ (both angles acute) & \mk{E}{1} & \\
+and $\sin\frac{4\pi}7>0$, so the sum is positive: & \mk{E}{1} & \\
+$\sin\frac{2\pi}7+\sin\frac{4\pi}7+\sin\frac{8\pi}7=\dfrac{\sqrt7}{2}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Deciding the sign from a calculator value alone does not ``make it clear'': award the final A1 only.
+\item Candidates working from the database wording $z^6-1=0$ cannot show the statement (it is false). Those who
+correct it to $z^7-1=0$ lose nothing.
+\end{examnotes}
+\verified{the quadratic, both sums to 50 digits and the sign (\texttt{verify\_1995\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Inradius, Heron's formula and a sphere in a triangular hole}
+\provenance{self}{Written for this project.}
+\qsummary{For triangle $ABC$ with inradius $r$, semi-perimeter $s$ and area $\Delta$: show $\Delta=rs$; derive Heron's
+formula from $\Delta=\frac12bc\sin\alpha$ and the cosine rule; then find the height above a level table of the centre
+of a sphere of radius $R$ resting in a triangular hole of this shape.}
+
+\begin{marktable}
+\mpart{(i)}
+Each radius to a point of contact is perpendicular to that side, so $[BIC]=\frac12ar$, and similarly $\frac12br$,
+$\frac12cr$. & \mk{M}{1}\mk{A}{1} & \\
+Adding, $\Delta=\frac12(a+b+c)r=rs$. & \mk{E}{1} & AG. \\
+\mpart{(ii)}
+$\Delta^2=\frac14b^2c^2\sin^2\alpha=\frac14b^2c^2(1-\cos^2\alpha)$ & \mk{M}{1} & \\
+$=\frac1{16}\bigl(4b^2c^2-(2bc\cos\alpha)^2\bigr)$. & \mk{A}{1} & AG. \\
+$2bc\cos\alpha=b^2+c^2-a^2$, so $16\Delta^2=(2bc)^2-(b^2+c^2-a^2)^2$ & \mk{M}{1} & \\
+$=(2bc-b^2-c^2+a^2)(2bc+b^2+c^2-a^2)$ & \mk{M}{1}\mk{A}{1} & \\
+$=\bigl(a^2-(b-c)^2\bigr)\bigl((b+c)^2-a^2\bigr)$. & \mk{A}{1} & AG (with the $\frac1{16}$). \\
+$=(a-b+c)(a+b-c)(b+c-a)(b+c+a)$ & \mk{M}{1}\mk{A}{1} & \\
+$=2(s-b)\cdot2(s-c)\cdot2(s-a)\cdot2s$, & \mk{A}{1} & \\
+so, as $\Delta>0$, $\Delta=\sqrt{s(s-a)(s-b)(s-c)}$. & \mk{E}{1} & AG. \\
+\mpart{(iii)}
+The sphere touches all three edges of the hole, so its centre is equidistant from them and lies vertically above the
+incentre $I$. & \mk{E}{1} & \\
+The point of contact on an edge is $R$ from the centre, and is $r$ horizontally from $I$. & \mk{M}{1} & \\
+So $h^2+r^2=R^2$, \; $h=\sqrt{R^2-r^2}$. & \mk{M}{1}\mk{A}{1} & \\
+$r^2=\dfrac{\Delta^2}{s^2}=\dfrac{(s-a)(s-b)(s-c)}{s}$. & \mk{M}{1}\mk{A}{1} & \\
+$h=\sqrt{R^2-\dfrac{(s-a)(s-b)(s-c)}{s}}$, valid when $R>r$ (otherwise the sphere falls through). & \mk{B}{1} &
+Positive root: the centre is above the table. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (ii) The printed paper originally omitted the $\frac1{16}$ (corrected by a slip). A candidate who reproduces the
+uncorrected formula with a fudge loses the relevant A1 and the E1.
+\end{examnotes}
+\verified{$\Delta=rs$, Heron's factorisation and the sphere's distance to each edge for random triangles
+(\texttt{verify\_1995\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Logistic growth, with and without harvesting}
+\provenance{self}{Written for this project.}
+\qsummary{A population $x$ grows at rate $(2K-x)x$. From $x(0)=K$, derive $x(t)$, sketch it and give its limit. Then
+remove bacteria at a constant rate $L<K^2$, put $\alpha=\sqrt{K^2-L}$, and show that $x\to K+\alpha$.}
+
+\begin{marktable}
+$\displaystyle\int\frac{\dd x}{x(2K-x)}=\int\dd t$ & \mk{M}{1} & \\
+$\dfrac1{x(2K-x)}=\dfrac1{2K}\Bigl(\dfrac1x+\dfrac1{2K-x}\Bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+$\dfrac1{2K}\ln\dfrac{x}{2K-x}=t+c$ & \mk{A}{1} & \\
+$x(0)=K$ gives $c=0$. & \mk{M}{1} & \\
+$\dfrac x{2K-x}=\ee^{2Kt}$, so $x=\dfrac{2K}{1+\ee^{-2Kt}}$ & \mk{M}{1} & \\
+$=K+K\,\dfrac{1-\ee^{-2Kt}}{1+\ee^{-2Kt}}$. & \mk{A}{1} & AG. \\
+\mpart{Sketch and limit}
+Starts at $(0,K)$; & \mk{B}{1} & Initial gradient $K^2$. \\
+increasing and concave (since $K\le x<2K$, $\dot x$ is positive and decreasing); & \mk{B}{1} & \\
+horizontal asymptote $x=2K$. & \mk{B}{1} & \\
+$x(t)\to2K$ as $t\to\infty$. & \mk{B}{1} & \\
+\mpart{With removal}
+$\dfrac{\dd x}{\dd t}=(2K-x)x-L$. & \mk{B}{1} & \\
+$(2K-x)x-L=\alpha^2-(x-K)^2$; with $y=x-K+\alpha$: & \mk{M}{1} & \\
+$\dfrac{\dd y}{\dd t}=\alpha^2-(y-\alpha)^2=(2\alpha-y)y$. & \mk{A}{1} & \\
+$y(0)=\alpha$. & \mk{B}{1} & \\
+This is the first problem with $K$ replaced by $\alpha$, & \mk{M}{1}\mk{M}{1} & Or integrate again. \\
+so $y=\dfrac{2\alpha}{1+\ee^{-2\alpha t}}$. & \mk{A}{1} & \\
+Since $\alpha>0$, $y\to2\alpha$, & \mk{E}{1} & \\
+and therefore $x=y+K-\alpha\to K+\alpha$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.45\linewidth,height=2.8cm,axis lines=left,xmin=0,xmax=3,ymin=0,ymax=2.4,
+  xtick=\empty,ytick={1,2},yticklabels={$K$,$2K$},xlabel={$t$},ylabel={$x$},samples=80,domain=0:2.9]
+\addplot[thick] {2/(1+exp(-2*x))};
+\addplot[dashed,domain=0:2.9] {2};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\qtotal
+\begin{examnotes}
+\item $K>0$ is implied. A phase-line argument for $y\to2\alpha$ ($\dot y>0$ for $0<y<2\alpha$, and $y$ cannot cross
+$2\alpha$) is acceptable for the last five marks if stated carefully.
+\end{examnotes}
+\verified{both solutions symbolically and numerically (\texttt{verify\_1995\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A rod held between two bars}
+\provenance{self}{Written for this project.}
+\qsummary{A uniform rod rests in a plane at angle $\alpha$, over a fixed bar at $Y$ and under a fixed bar at $Z$
+($YZ=d$, $XZ=l$, $X$ the centre of the rod, lowest of the three points). Explain why $l\ge d$, find the least
+coefficient of friction, and check the case $l=2d$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,rotate=30,>=Stealth]
+\draw[very thick] (-1.2,0)--(6,0);
+\fill (1,0) node[below right] {$X$} circle (1.6pt);
+\fill (3,-0.12) circle (2.6pt) node[below right=1pt] {$Y$};
+\fill (5,0.12) circle (2.6pt) node[above left=1pt] {$Z$};
+\draw[->,thick] (3,0)--(3,1.3) node[above] {$N_1$};
+\draw[->,thick] (5,0)--(5,-1.3) node[below] {$N_2$};
+\draw[->,thick] (1,0)--++(240:1.5) node[below] {$mg$};
+\draw[->,thick] (3.1,0.18)--(4.1,0.18) node[above] {$F_1$};
+\draw[->,thick] (5.1,-0.18)--(6.1,-0.18) node[below] {$F_2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+Normal reactions: $N_1$ on the rod at $Y$ (away from the bar, ``upwards''), & \mk{B}{1} & \\
+$N_2$ at $Z$ (``downwards''); friction $F_1$, $F_2$ along the rod. & \mk{B}{1} & \\
+Moments about $Y$: $N_2d=mg\cos\alpha\,(l-d)$. & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+A bar can only push, so $N_2\ge0$, & \mk{E}{1} & \\
+hence $l\ge d$. & \mk{E}{1} & AG. \\
+Perpendicular to the rod: $N_1=N_2+mg\cos\alpha$ & \mk{M}{1}\mk{A}{1} & or moments about $Z$. \\
+so $N_1=mg\cos\alpha\,\dfrac ld$. & \mk{A}{1} & \\
+Along the rod: $F_1+F_2=mg\sin\alpha$. & \mk{M}{1}\mk{A}{1} & \\
+$|F_1|\le\mu N_1$ and $|F_2|\le\mu N_2$, & \mk{M}{1}\mk{A}{1} & \\
+so $mg\sin\alpha\le\mu(N_1+N_2)=\mu\,mg\cos\alpha\,\dfrac{2l-d}{d}$. & \mk{M}{1}\mk{A}{1} & \\
+$\mu\ge\dfrac{d\tan\alpha}{2l-d}$, & \mk{A}{1} & \\
+and this value suffices: take $F_1=\mu N_1$, $F_2=\mu N_2$, both up the slope. So the least $\mu$ is
+$\dfrac{d\tan\alpha}{2l-d}$. & \mk{E}{1} & \\
+$l=2d$: $\dfrac{d\tan\alpha}{3d}=\frac13\tan\alpha$, so $\mu\ge\frac13\tan\alpha$. & \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Friction forces act along the rod, so they have no moment about points on it.
+\item Writing $F_1=\mu N_1$ and $F_2=\mu N_2$ without saying this is limiting equilibrium at both bars can still earn
+all but the E1 for sufficiency and the A1 of the inequality pair.
+\end{examnotes}
+\verified{equilibrium equations solved symbolically; limiting friction balances exactly
+(\texttt{verify\_1995\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Two collisions among three spheres}
+\provenance{self}{Written for this project.}
+\qsummary{Sphere 1 (speed $u$) hits sphere 2 at rest, which then hits sphere 3 at rest, after which sphere 2 again has
+velocity $u$. Find $m_1$, deduce $m_2e>m_3(1+e+e^2)$, and use this to find sphere 2's velocity after the two
+collisions when spheres 2 and 3 initially move at $v<u$.}
+
+\begin{marktable}
+\mpart{First collision (velocities $w_1,w_2$ after)}
+$m_1u=m_1w_1+m_2w_2$ & \mk{M}{1} & \\
+$w_2-w_1=eu$ & \mk{M}{1} & \\
+$w_2=\dfrac{m_1(1+e)u}{m_1+m_2}$. & \mk{A}{1} & \\
+\mpart{Second collision (velocities $V_2,V_3$ after)}
+$m_2w_2=m_2V_2+m_3V_3$ & \mk{M}{1} & \\
+$V_3-V_2=ew_2$ & \mk{M}{1} & \\
+$V_2=\dfrac{(m_2-em_3)w_2}{m_2+m_3}$. & \mk{A}{1} & \\
+$V_2=u$: \; $m_1(1+e)(m_2-em_3)=(m_1+m_2)(m_2+m_3)$ & \mk{M}{1} & \\
+$m_1\bigl[(1+e)(m_2-em_3)-m_2-m_3\bigr]=m_2(m_2+m_3)$ & \mk{M}{1}\mk{A}{1} & \\
+$m_1=\dfrac{m_2(m_2+m_3)}{em_2-(1+e+e^2)m_3}$. & \mk{A}{1} & \\
+\mpart{Deduction}
+$m_1>0$ and the numerator is positive, & \mk{E}{1}\mk{E}{1} & \\
+so the denominator is positive: $m_2e>m_3(1+e+e^2)$. & \mk{A}{1} & AG. \\
+\mpart{All moving}
+View the motion from a frame moving with velocity $v$. & \mk{M}{1} & \\
+Relative velocities, hence the restitution law, are unchanged, & \mk{E}{1} & \\
+and momentum is still conserved in this frame. & \mk{E}{1} & Since total mass times $v$ cancels. \\
+There the initial velocities are $u-v>0,\,0,\,0$, with the same masses. & \mk{B}{1} & \\
+The formula for $m_1$ does not involve the speed, so the first part applies with $u$ replaced by $u-v$: & \mk{E}{1} & \\
+sphere 2 has velocity $u-v$ in the moving frame, & \mk{M}{1} & \\
+so its velocity on the table is $(u-v)+v=u$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The last part may be done by direct calculation, but the question asks for an argument from the first part: a full
+recalculation earns at most M1, B1, M1, A1 of the last seven.
+\end{examnotes}
+\verified{both collisions symbolically, and the moving case with random values (\texttt{verify\_1995\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{Two particles with linear resistance}
+\provenance{self}{Written for this project.}
+\qsummary{Unit-mass particles in a medium with resistance $k\times$speed: one dropped from $A$ and, simultaneously, one
+thrown up at speed $u$ from $B$, a distance $d$ above $A$. Find their separation at time $t$ and show it tends to
+$d+u/k$.}
+
+\begin{marktable}
+\mpart{Particle from $A$ (velocity $w$ measured downwards)}
+$\dot w=g-kw$, \; $w(0)=0$ & \mk{M}{1}\mk{A}{1} & \\
+$w=\dfrac gk\bigl(1-\ee^{-kt}\bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+distance fallen $\dfrac{gt}k-\dfrac g{k^2}\bigl(1-\ee^{-kt}\bigr)$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{Particle from $B$ (velocity $V$ measured upwards)}
+$\dot V=-g-kV$, \; $V(0)=u$ & \mk{M}{1}\mk{A}{1} & Holds on the way up and down. \\
+$V=\Bigl(u+\dfrac gk\Bigr)\ee^{-kt}-\dfrac gk$ & \mk{M}{1}\mk{A}{1} & \\
+height gained $\dfrac1k\Bigl(u+\dfrac gk\Bigr)\bigl(1-\ee^{-kt}\bigr)-\dfrac{gt}k$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{Separation}
+Separation $=d+{}$(height gained by second)${}+{}$(distance fallen by first) & \mk{M}{1}\mk{M}{1} & \\
+The terms in $gt$ cancel, as do the other terms in $g$: & \mk{A}{1} & \\
+$z(t)=d+\dfrac uk\bigl(1-\ee^{-kt}\bigr)$. & \mk{A}{1}\mk{A}{1} & \\
+$z>0$, so this is the distance apart. & \mk{E}{1} & \\
+As $t\to\infty$, $\ee^{-kt}\to0$ (as $k>0$), & \mk{M}{1} & \\
+so $z\to d+\dfrac uk$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Elegant alternative: subtracting the equations of motion, gravity cancels, so $\ddot z=-k\dot z$ with $z(0)=d$,
+$\dot z(0)=u$. Then $\dot z=u\ee^{-kt}$ and $z=d+\frac uk(1-\ee^{-kt})$. Award M1 A1 for each equation of motion
+(both), M1 A1 A1 for the relative equation and conditions, M1 A1 M1 A1 A1 for $\dot z$, M1 A1 M1 A1 A1 for $z$,
+E1 M1 A1 for the conclusion.
+\end{examnotes}
+\verified{both equations of motion and the separation symbolically and by numerical integration
+(\texttt{verify\_1995\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Duels with bread rolls}
+\provenance{self}{Written for this project.}
+\qsummary{Two duellists alternate (success chances $p$, $r$): find the first thrower's chance of winning. Then a
+three-way duel A, B, C with chances $\frac25$, $\frac35$, $1$, where B and C aim at each other while both remain. Find
+A's chance if A's first throw hits C, hits B, or misses; advise A and obtain $\frac{226}{475}$.}
+
+\begin{marktable}
+\mpart{Two players}
+Percy wins at once, or both miss and the position repeats: $P=p+(1-p)(1-r)P$. & \mk{M}{1}\mk{A}{1} & or sum a GP. \\
+$P=\dfrac{p}{1-(1-p)(1-r)}=\dfrac{p}{p+r-pr}$. & \mk{A}{1} & AG. \\
+\mpart{(i) A hits C}
+B throws next, in a duel B v.\ A with B first. & \mk{M}{1} & \\
+$\Prob(\text{B wins})=\dfrac{3/5}{3/5+2/5-6/25}=\dfrac{15}{19}$ & \mk{M}{1}\mk{A}{1} & \\
+so A wins with probability $\dfrac4{19}$. & \mk{A}{1} & \\
+\mpart{(ii) A hits B}
+C throws next and never misses, aiming at A. & \mk{B}{1} & \\
+A's chance is $0$. & \mk{B}{1} & \\
+\mpart{(iii) A misses}
+B throws at C. If B hits (prob.\ $\frac35$), A throws first against B: & \mk{M}{1} & \\
+A wins with probability $\dfrac{2/5}{19/25}=\dfrac{10}{19}$. & \mk{M}{1}\mk{A}{1} & \\
+If B misses (prob.\ $\frac25$), C removes B; A then has exactly one throw at C: chance $\frac25$. & \mk{M}{1}\mk{A}{1} & \\
+Total $\dfrac35\cdot\dfrac{10}{19}+\dfrac25\cdot\dfrac25$ & \mk{M}{1} & \\
+$=\dfrac6{19}+\dfrac4{25}=\dfrac{226}{475}$. & \mk{A}{1} & AG. \\
+\mpart{Advice}
+Aiming at C: hit (prob.\ $\frac25$) gives (i), miss gives (iii):
+$\frac25\cdot\frac4{19}+\frac35\cdot\frac{226}{475}=\frac{878}{2375}\approx0.370$. & \mk{M}{1}\mk{A}{1} & \\
+Aiming at B: $\frac35\cdot\frac{226}{475}=\frac{678}{2375}\approx0.285$. & \mk{A}{1} & \\
+Missing on purpose: $\frac{226}{475}=\frac{1130}{2375}\approx0.476$, the largest. Algernon should \textbf{deliberately
+miss}. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A frequent error treats (i)--(iii) as the choices ``aim at C / aim at B / miss'' without allowing for A missing
+when aiming. The advice marks require the probabilities $\frac25$ and $\frac35$ to be included.
+\item After the first round at most one of B and C survives, so A never has to choose again.
+\end{examnotes}
+\verified{exact solution of the game as a Markov chain for all three first-shot strategies, and a simulation
+(\texttt{verify\_1995\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Selling more tickets than seats}
+\provenance{self}{Written for this project.}
+\qsummary{An airline with $N$ seats sells $N+k$ tickets; each passenger fails to show with small probability
+$\epsilon$. Justify the Poisson model ($\lambda=N\epsilon$), explain the profit $A(N+k)-B\max(0,k-r)$ ($B>A>0$),
+find the expected profit $u_k$ and its increments $v_k$, and advise on the best $k$.}
+
+\begin{marktable}
+Assuming passengers act independently, the number missing is $\mathrm B(N+k,\epsilon)$. & \mk{B}{1}\mk{E}{1}
+& Independence must be stated. \\
+$N+k$ is large, $\epsilon$ small, and the mean $(N+k)\epsilon\approx N\epsilon=\lambda$: Poisson approximation. & \mk{E}{1} & \\
+The airline takes $A$ on each of $N+k$ tickets. & \mk{B}{1} & \\
+$N+k-r$ turn up, so $\max(0,k-r)$ cannot fly, each costing $B$. & \mk{E}{1} & AG. \\
+Writing $p_r=\ee^{-\lambda}\lambda^r/r!$: \; $u_0=AN$, & \mk{B}{1} & \\
+$u_1=A(N+1)-B\ee^{-\lambda}$, & \mk{B}{1} & \\
+$u_2=A(N+2)-B\ee^{-\lambda}(2+\lambda)$, & \mk{B}{1} & \\
+$u_3=A(N+3)-B\ee^{-\lambda}\bigl(3+2\lambda+\tfrac12\lambda^2\bigr)$. & \mk{B}{1} & \\
+In general $u_k=A(N+k)-B\sum_{r=0}^{k}(k-r)p_r$, & \mk{M}{1} & \\
+so $v_k=A-B\Bigl[\sum_{r=0}^{k}(k+1-r)p_r-\sum_{r=0}^{k}(k-r)p_r\Bigr]$ & \mk{M}{1} & \\
+$=A-B\sum_{r=0}^kp_r=A-B\,\Prob(R\le k)$. & \mk{A}{1} & \\
+$v_k-v_{k+1}=Bp_{k+1}>0$, so $v_k>v_{k+1}$. & \mk{M}{1}\mk{A}{1} & \\
+$\sum_{r=0}^\infty p_r=1$, & \mk{M}{1} & \\
+so $v_k\to A-B$. & \mk{A}{1} & AG. \\
+$v_k$ decreases strictly towards $A-B<0$, so $u_k$ rises while $v_k>0$ and falls afterwards. & \mk{E}{1} & \\
+Choose the smallest $k$ with $v_k\le0$, & \mk{M}{1} & \\
+i.e.\ the smallest $k$ with $\displaystyle\sum_{r=0}^k\frac{\lambda^r\ee^{-\lambda}}{r!}\ge\frac AB$. & \mk{A}{1} & \\
+In particular do not overbook ($k=0$) if $\ee^{-\lambda}\ge A/B$; if $v_k=0$ exactly, $k$ and $k+1$ are equally good.
+& \mk{B}{1} & Either observation. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The model counts $A$ for every ticket sold, including those of passengers who do not travel.
+\item The Poisson model assumes $k\ll N$; the optimal $k$ is of the order of $\lambda$, so this is consistent.
+\end{examnotes}
+\verified{$u_0,\dots,u_3$, the formula for $v_k$, monotonicity, and the optimal rule against brute force for many
+$(A,B,\lambda)$ (\texttt{verify\_1995\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Should the result shake your faith?}
+\provenance{self}{Written for this project.}
+\qsummary{$X$ has density $Ax^2\ee^{-x^2/2}$; find $A$. You believe this; others believe the density is shifted by
+$\mu\ne0$. Decide, with reasons, whether (i) a single value 87.3, (ii) a mean of $0.23$ from $1000$ independent trials,
+should shake your belief.}
+
+\begin{marktable}
+$\displaystyle\int_{-\infty}^{\infty}x^2\ee^{-x^2/2}\dd x
+=\bigl[-x\ee^{-x^2/2}\bigr]+\int_{-\infty}^{\infty}\ee^{-x^2/2}\dd x=\sqrt{2\pi}$ & \mk{M}{1}\mk{M}{1} & \\
+so $A=\dfrac1{\sqrt{2\pi}}$. & \mk{A}{1} & \\
+Under your hypothesis $\E(X)=0$ (symmetry), & \mk{B}{1} & \\
+$\Var(X)=\E(X^2)=\E(Z^4)=3$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{(i)}
+For $a>0$, by parts, $\Prob(X\ge a)=a\phi(a)+\Prob(Z\ge a)$, ($\phi$ the standard normal density) & \mk{M}{1}
+& Any sound bound. \\
+so $\Prob(|X|\ge87.3)$ is of order $10^{-1650}$: effectively impossible. & \mk{A}{1} & \\
+If $\mu$ is near $87.3\pm\sqrt2$ (a peak of $\f(x-\mu)$), the same result is quite ordinary. & \mk{E}{1}\mk{E}{1}
+& Compare the two hypotheses. \\
+Yes: it destroys confidence in $\mu=0$ (unless the observation itself is a blunder). & \mk{B}{1} & \\
+\mpart{(ii)}
+By the Central Limit Theorem the mean of 1000 trials is approximately $\mathrm N\bigl(0,\frac3{1000}\bigr)$
+& \mk{M}{1}\mk{A}{1} & \\
+with standard deviation $\approx0.0548$. & \mk{A}{1} & \\
+$0.23$ is $\dfrac{0.23}{0.0548}\approx4.2$ standard deviations from 0, & \mk{M}{1}\mk{A}{1} & \\
+$\Prob(|\bar X|\ge0.23)\approx3\times10^{-5}$. & \mk{A}{1} & \\
+It is typical if $\mu\approx0.23$, which the other group's hypothesis allows. & \mk{E}{1} & \\
+So yes, the result should shake your faith. & \mk{E}{1} & A reasoned verdict. \\
+This relies on the trials being independent and free of systematic error. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Quoting ``reject at the 5\% level'' with no argument earns little, as the question warns.
+\item Chebyshev's inequality gives only $\Prob(|\bar X|\ge0.23)\le0.057$. It is rigorous but weak; a candidate using it
+may earn M1 A1 A1 for mean and spread, and the reasoning marks if the conclusion is honestly stated.
+\item (ii) A candidate may argue that faith should depend on how plausible a shift as small as $0.23$ was beforehand.
+Credit this if the evidence is first quantified.
+\end{examnotes}
+\verified{normalisation, variance, both tail probabilities, and a simulation of 1000-trial means
+(\texttt{verify\_1995\_S2.py}, Q14).}
+
+\end{document}

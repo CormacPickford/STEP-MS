@@ -120,7 +120,7 @@ and the box together. The year's README has a "Grade boundaries" section too.
   Community solutions (forums) may be used only as a cross-check, never as a source.
 - **Official hints, answers and mark schemes:** the STEP Support Programme's public Google Drive folder
   ["Mark schemes etc"](https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt) (linked from
-  step.maths.org/questions) has scanned *Hints and Answers* for 1998 (II, III), 1999 (II) and 2000 to 2003 (II, III),
+  step.maths.org/questions) has scanned *Hints and Answers* for 1998 (II, III), 1999 (II; a III booklet existed but is not there) and 2000 to 2003 (II, III),
   and official mark schemes, hints and examiners' reports from 2004. Read the page images (OCR garbles the
   mathematics). Nothing official was found for 1987 to 1997. If such a document exists for a year but cannot be
   read, stop and report rather than finishing with self-generated schemes.

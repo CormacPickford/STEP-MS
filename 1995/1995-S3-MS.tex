@@ -1,0 +1,582 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\emergencystretch=3em
+\setpaper{1995}{III}{https://step.maths.org/sites/default/files/stepdbquestions/95/95-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/95/95-S3.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1995}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database, or the scan of the printed paper:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}
+\end{tabular}\\[1pt]
+\quad Printed paper: \url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/1995\%20STEP\%203.pdf}}
+
+\textbf{Provenance.} No official mark scheme or solutions booklet for 1995 has been found, and no Freedom of
+Information release of one. No 1995 Paper~III question is solved in S.~Siklos, \emph{Advanced Problems in
+Mathematics} (Open Book Publishers). Every scheme in this document is therefore \textbf{self-generated}: the
+solutions were worked from first principles. Every final answer and key intermediate result was checked by computer
+algebra, exact enumeration, simulation or numerical integration (\texttt{1995/verify/verify\_1995\_S3.py}, all checks
+pass).
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\gradeboundaries{}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}); none are invented here.}
+
+\subsection*{Transcription notes}
+The database copy is a retyped version of the paper. It was compared page by page with a scan of the printed paper. No
+difference that affects the mathematics was found (Q13 has ``wold'' for ``would'' in the database).
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Three linear equations & Unique iff $a(ab-1)\ne0$; $a=0,b=1$: line; $a=b=1$: plane; otherwise none.\\
+2 & A reduction formula & $\mathrm I_n=\dfrac{\pi a^{n+2}(2n+1)!}{4^{n+1}n!\,(n+2)!}$.\\
+3 & Damped oscillations & $\alpha=\ee^{-k\pi/\sqrt{1-k^2}}$.\\
+4 & Sums of cosines and sines & $\mathrm S_n=\sin\frac{n\theta}2\sin\frac{(n+1)\theta}2\big/\sin\frac\theta2$.\\
+5 & Maclaurin series of $\sin^2(m\sin^{-1}x)$ & $\displaystyle\sum_{j\ge1}\frac{2^{2j-1}m^2\prod_{i=1}^{j-1}(i^2-m^2)}{(2j)!}x^{2j}$.\\
+6 & Loci in the Argand diagram & $|z|=2\sin\theta$; $1/z$ on $\operatorname{Im}=-\frac12$; $C$: $|w+\frac12|=\frac12$, $w\ne0$.\\
+7 & Which sets are groups? & (i), (iii), (iv), (vi) are; only (i)$\,\cong\,$(iii).\\
+8 & Two circles on one sphere & $\mathbf r_1+\lambda\mathbf n_1=\mathbf r_2\pm\lambda\mathbf n_2$ and two consequences.\\
+9 & A loaded disc & $v^2_{\max}=\dfrac{3\sqrt{10}}8gr$.\\
+10 & Range on an inclined plane & Angle $\frac\pi4+\frac\beta2$ to the horizontal; range $\dfrac{u^2}{g(1+\sin\beta)}$.\\
+11 & A patrolling aircraft & Outward $\dfrac{15(k+\sqrt2)}{k}$ minutes; $\dfrac{d_w}{d_c}$ as given.\\
+12 & Radially symmetric densities & $U/V$ has density $\dfrac1{\pi(1+k^2)}$.\\
+13 & A noisy binary channel & $p_0^{10^k}$; $q\approx6.9\times10^{-7}$; with booster $\approx1/\sqrt2$.\\
+14 & Times with a gamma density & $\dfrac{u^{2n-1}\ee^{-u}}{(2n-1)!}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Three linear equations with two parameters}
+\provenance{self}{Written for this project.}
+\qsummary{Solve $a^2x+ay+z=a^2$, \ $ax+y+bz=1$, \ $a^2bx+y+bz=b$ for every pair of real numbers $a$, $b$.}
+
+\begin{marktable}
+Subtract the second equation from the third: & \mk{M}{1} & \\
+$a(ab-1)x=b-1$. \hfill$(\ast)$ & \mk{A}{1} & \\
+\mpart{The general case $a\ne0$, $ab\ne1$}
+$x=\dfrac{b-1}{a(ab-1)}$. & \mk{A}{1} & \\
+Then $y+bz=1-ax=\dfrac{b(a-1)}{ab-1}$, \quad $ay+z=a^2-a^2x=\dfrac{a(a^2b-a-b+1)}{ab-1}$. & \mk{M}{1}\mk{A}{1} & \\
+Eliminating: & \mk{M}{1} & \\
+$z=\dfrac{a(1-a)}{ab-1}$, & \mk{A}{1} & \\
+$y=\dfrac{b(a^2-1)}{ab-1}$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{$a=0$}
+The first equation gives $z=0$; the others give $y=1$ and $y=b$. & \mk{M}{1} & \\
+If $b=1$: $x$ arbitrary, $y=1$, $z=0$. & \mk{A}{1}\mk{A}{1} & \\
+If $b\ne1$: no solutions. & \mk{A}{1} & \\
+\mpart{$ab=1$}
+The left side of $(\ast)$ is $0$, so there are solutions only if $b=1$, when $a=1$. & \mk{M}{1}\mk{A}{1} & \\
+If $ab=1$ and $b\ne1$: no solutions. & \mk{A}{1} & Includes $a=b=-1$. \\
+If $a=b=1$: all three equations are $x+y+z=1$, & \mk{A}{1} & \\
+so the solutions are $x=\lambda$, $y=\mu$, $z=1-\lambda-\mu$. & \mk{A}{1} & A two-parameter family. \\
+\mpart{Completeness}
+The cases $a(ab-1)\ne0$ (unique solution), $a=0$, and $ab=1$ & \mk{E}{1} & \\
+cover all real $(a,b)$. & \mk{E}{1} & A clear summary or case structure. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The determinant of the coefficient matrix is $a(ab-1)^2$. Finding it earns the first M1 A1; the singular cases
+still need the consistency analysis.
+\end{examnotes}
+\verified{the general solution symbolically, the determinant, and the rank test in every special case
+(\texttt{verify\_1995\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{A reduction formula}
+\provenance{self}{Written for this project.}
+\qsummary{For $\mathrm I_n=\int_0^ax^{n+1/2}(a-x)^{1/2}\dd x$, show $\mathrm I_0=\pi a^2/8$, prove
+$(2n+4)\mathrm I_n=(2n+1)a\mathrm I_{n-1}$ and find $\mathrm I_n$.}
+
+\begin{marktable}
+\mpart{$\mathrm I_0$}
+Put $x=a\sin^2\theta$, $\dd x=2a\sin\theta\cos\theta\,\dd\theta$, $\theta$ from $0$ to $\frac\pi2$. & \mk{M}{1} & \\
+$\mathrm I_0=2a^2\int_0^{\pi/2}\sin^2\theta\cos^2\theta\,\dd\theta$ & \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{a^2}2\int_0^{\pi/2}\sin^22\theta\,\dd\theta$ & \mk{A}{1} & \\
+$=\dfrac{\pi a^2}8$. & \mk{E}{1} & AG. Or: area of a semicircle of radius $a/2$. \\
+\mpart{Recurrence ($n\ge1$)}
+Differentiate $x^{n+1/2}(a-x)^{3/2}$: & \mk{M}{1} & or integrate $\mathrm I_n$ by parts. \\
+$(n+\tfrac12)x^{n-1/2}(a-x)^{3/2}-\tfrac32x^{n+1/2}(a-x)^{1/2}$. & \mk{M}{1}\mk{A}{1} & \\
+Integrating from $0$ to $a$, the left side vanishes at both limits. & \mk{E}{1} & \\
+Write $(a-x)^{3/2}=(a-x)(a-x)^{1/2}$: & \mk{M}{1} & \\
+$0=(n+\tfrac12)(a\mathrm I_{n-1}-\mathrm I_n)-\tfrac32\mathrm I_n$, & \mk{A}{1} & \\
+so $(2n+4)\mathrm I_n=(2n+1)a\mathrm I_{n-1}$. & \mk{A}{1} & AG. \\
+\mpart{Evaluation}
+$\mathrm I_n=\dfrac{(2n+1)a}{2n+4}\,\mathrm I_{n-1}$, & \mk{M}{1} & \\
+so $\mathrm I_n=\dfrac{\pi a^{n+2}}8\displaystyle\prod_{j=1}^n\frac{2j+1}{2j+4}$. & \mk{M}{1}\mk{A}{1} & \\
+$\prod(2j+1)=\dfrac{(2n+1)!}{2^nn!}$ and $\prod(2j+4)=2^{n-1}(n+2)!$, & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+hence $\mathrm I_n=\dfrac{\pi a^{n+2}\,(2n+1)!}{4^{n+1}\,n!\,(n+2)!}$. & \mk{A}{1} & oe. \\
+Check: $n=0$ gives $\pi a^2/8$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An answer left as an explicit product (with first term and last term clear) earns all but the three marks for
+the factorial form; a correct closed form in any shape is accepted.
+\end{examnotes}
+\verified{$\mathrm I_0$, the recurrence and the closed form by numerical integration for several $a$ and $n\le12$
+(\texttt{verify\_1995\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Damped simple harmonic motion}
+\provenance{self}{Written for this project.}
+\qsummary{Give the general solution of $\ddot x+2k\dot x+x=0$ for $k>1$, $k=1$, $0<k<1$. In the last case with
+$x(0)=0$, show successive extreme values have a constant ratio $\alpha$ in size, and express $k^2$ in terms of
+$\alpha$.}
+
+\begin{marktable}
+\mpart{General solutions}
+Auxiliary equation $m^2+2km+1=0$, $m=-k\pm\sqrt{k^2-1}$. & \mk{M}{1} & \\
+(i) $x=A\ee^{(-k+\sqrt{k^2-1})t}+B\ee^{(-k-\sqrt{k^2-1})t}$. & \mk{A}{1} & \\
+(ii) $x=(A+Bt)\ee^{-t}$. & \mk{B}{1}\mk{B}{1} & \\
+(iii) $x=\ee^{-kt}(A\cos\omega t+B\sin\omega t)$, $\omega=\sqrt{1-k^2}$. & \mk{B}{1}\mk{B}{1} & \\
+\mpart{The extreme values}
+$x(0)=0$ gives $x=B\ee^{-kt}\sin\omega t$ \; ($B\ne0$). & \mk{M}{1}\mk{A}{1} & \\
+$\dot x=B\ee^{-kt}(\omega\cos\omega t-k\sin\omega t)$. & \mk{M}{1}\mk{A}{1} & \\
+$\dot x=0 \iff \tan\omega t=\omega/k$, & \mk{M}{1}\mk{A}{1} & \\
+so $t_n=\dfrac{\gamma+(n-1)\pi}{\omega}$ with $\gamma=\tan^{-1}(\omega/k)$; these are alternately maxima and minima. &
+\mk{E}{1} & \\
+$x_n=B\ee^{-kt_n}\sin(\gamma+(n-1)\pi)=(-1)^{n-1}B\sin\gamma\,\ee^{-kt_n}$. & \mk{M}{1}\mk{A}{1} & \\
+$\Bigl|\dfrac{x_{n+1}}{x_n}\Bigr|=\ee^{-k(t_{n+1}-t_n)}=\ee^{-k\pi/\omega}$, & \mk{A}{1} & \\
+which does not depend on $n$; this is $\alpha$. & \mk{E}{1} & \\
+$\ln\alpha=-\dfrac{k\pi}{\sqrt{1-k^2}}$ & \mk{M}{1} & \\
+$(1-k^2)(\ln\alpha)^2=k^2\pi^2$ & \mk{M}{1} & \\
+so $k^2=\dfrac{(\ln\alpha)^2}{\pi^2+(\ln\alpha)^2}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Accept the amplitude-phase form $x=C\ee^{-kt}\cos(\omega t+\phi)$ in (iii).
+\item Only $t>0$ is meant: the sequence starts at the first maximum (or minimum) after $t=0$.
+\end{examnotes}
+\verified{all three general solutions, the stationary times and the ratio numerically for several $k$
+(\texttt{verify\_1995\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Sums of cosines and sines}
+\provenance{self}{Written for this project.}
+\qsummary{For $\mathrm C_n=\sum_{k=0}^n\cos k\theta$ and $\mathrm S_n=\sum_{k=0}^n\sin k\theta$ ($0<\theta<2\pi$):
+prove the closed form of $\mathrm C_n$, find that of $\mathrm S_n$, and bound $|\mathrm C_n-\frac12|$.}
+
+\begin{marktable}
+\mpart{The sums}
+$\mathrm C_n+\ii\,\mathrm S_n=\displaystyle\sum_{k=0}^n\ee^{\ii k\theta}$ & \mk{M}{1} & \\
+$=\dfrac{\ee^{\ii(n+1)\theta}-1}{\ee^{\ii\theta}-1}$, & \mk{M}{1}\mk{A}{1} & \\
+valid since $\ee^{\ii\theta}\ne1$ for $0<\theta<2\pi$. & \mk{E}{1} & \\
+Take out half-angles: & \mk{M}{1} & \\
+$=\dfrac{\ee^{\ii(n+1)\theta/2}\cdot2\ii\sin\frac12(n+1)\theta}{\ee^{\ii\theta/2}\cdot2\ii\sin\frac12\theta}$
+& \mk{A}{1}\mk{A}{1} & \\
+$=\ee^{\ii n\theta/2}\,\dfrac{\sin\frac12(n+1)\theta}{\sin\frac12\theta}$. & \mk{A}{1} & \\
+Real part: $\mathrm C_n=\dfrac{\cos\frac12n\theta\,\sin\frac12(n+1)\theta}{\sin\frac12\theta}$. & \mk{M}{1}\mk{A}{1}\mk{E}{1} & AG. \\
+Imaginary part: $\mathrm S_n=\dfrac{\sin\frac12n\theta\,\sin\frac12(n+1)\theta}{\sin\frac12\theta}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{The bound}
+By the product formula, $\cos\frac12n\theta\sin\frac12(n+1)\theta=\frac12\bigl[\sin(n+\tfrac12)\theta+\sin\tfrac12\theta\bigr]$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\mathrm C_n-\frac12=\dfrac{\sin(n+\frac12)\theta}{2\sin\frac12\theta}$. & \mk{A}{1} & \\
+$\sin\frac12\theta>0$ for $0<\theta<2\pi$, & \mk{E}{1} & \\
+and $|\sin(n+\frac12)\theta|\le1$, & \mk{M}{1} & \\
+so $\Bigl|\mathrm C_n-\dfrac12\Bigr|\le\dfrac1{2\sin\frac12\theta}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Telescoping $2\sin\frac\theta2\cos k\theta=\sin(k+\frac12)\theta-\sin(k-\frac12)\theta$ gives $\mathrm C_n$ directly
+(and the bound at once); induction is also valid for the given formula but not for finding $\mathrm S_n$ unless the
+result is stated first.
+\end{examnotes}
+\verified{both closed forms and the bound for random $\theta$ and $n\le60$ (\texttt{verify\_1995\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{The Maclaurin series of \texorpdfstring{$\sin^2(m\sin^{-1}x)$}{sin squared (m arcsin x)}}
+\provenance{self}{Written for this project.}
+\qsummary{Show that $y=\sin^2(m\sin^{-1}x)$ satisfies a given second-order equation, deduce a relation between
+$y^{(n+2)}$, $y^{(n+1)}$, $y^{(n)}$, and derive the Maclaurin series with its general term.}
+
+\begin{marktable}
+\mpart{Differential equation ($u=m\sin^{-1}x$)}
+$y'=2\sin u\cos u\cdot\dfrac{m}{\sqrt{1-x^2}}$, i.e.\ $\sqrt{1-x^2}\,y'=m\sin2u$. & \mk{M}{1}\mk{A}{1} & \\
+Differentiate: $\sqrt{1-x^2}\,y''-\dfrac{xy'}{\sqrt{1-x^2}}=\dfrac{2m^2\cos2u}{\sqrt{1-x^2}}$. & \mk{M}{1}\mk{A}{1} & \\
+$\cos2u=1-2y$, so $(1-x^2)y''=xy'+2m^2(1-2y)$. & \mk{A}{1} & AG. \\
+\mpart{Differentiating $n$ times (Leibniz)}
+$\bigl[(1-x^2)y''\bigr]^{(n)}=(1-x^2)y^{(n+2)}-2nx\,y^{(n+1)}-n(n-1)y^{(n)}$ & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\bigl[xy'\bigr]^{(n)}=x\,y^{(n+1)}+n\,y^{(n)}$ & \mk{M}{1}\mk{A}{1} & \\
+For $n\ge1$ the right side also gives $-4m^2y^{(n)}$. & \mk{B}{1} & \\
+Collecting: $(1-x^2)y^{(n+2)}=(2n+1)xy^{(n+1)}+(n^2-4m^2)y^{(n)}$. & \mk{A}{1} & AG. \\
+\mpart{The series}
+$y(0)=0$, $y'(0)=0$, & \mk{B}{1} & \\
+$y''(0)=2m^2$. & \mk{B}{1} & \\
+At $x=0$: $y^{(n+2)}(0)=(n^2-4m^2)\,y^{(n)}(0)$. & \mk{M}{1}\mk{A}{1} & \\
+So all odd derivatives vanish at $0$, & \mk{E}{1} & \\
+and for $j\ge1$: $y^{(2j)}(0)=2m^2\displaystyle\prod_{i=1}^{j-1}4(i^2-m^2)$. & \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle y=\sum_{j=1}^\infty\frac{2^{2j-1}m^2(1^2-m^2)(2^2-m^2)\cdots\bigl((j-1)^2-m^2\bigr)}{(2j)!}\,x^{2j}$ &
+\mk{A}{1} & First terms $m^2x^2+\frac13m^2(1-m^2)x^4$; the empty product is 1. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The series converges for $|x|\le1$; no discussion of convergence is required. If $m$ is a non-zero integer the
+series terminates.
+\item Giving only the first few terms, with no general term, loses the last three marks.
+\end{examnotes}
+\verified{the differential equation and recurrence symbolically; the series against Taylor expansion and numerical
+values for several non-integer and integer $m$ (\texttt{verify\_1995\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Loci of $z$ and $1/z$}
+\provenance{self}{Written for this project.}
+\qsummary{$z\ne0$ with $|z-\ii|=1$: find $|z|$ in terms of $\arg z=\theta$ and the modulus and argument of $1/z$, draw
+both loci, and find the locus of $w$ with $\operatorname{Re}(1/w)=-1$.}
+
+\begin{marktable}
+$z=r\ee^{\ii\theta}$: \; $|r\cos\theta+\ii(r\sin\theta-1)|^2=1$ & \mk{M}{1} & \\
+$r^2-2r\sin\theta=0$ & \mk{A}{1} & \\
+$r=2\sin\theta$ ($r\ne0$), & \mk{A}{1} & \\
+with $0<\theta<\pi$. & \mk{B}{1} & \\
+$\Bigl|\dfrac1z\Bigr|=\dfrac1{2\sin\theta}=\tfrac12\cosec\theta$, & \mk{B}{1} & \\
+$\arg\dfrac1z=-\theta$. & \mk{B}{1} & \\
+Hence $\dfrac1z=\dfrac{\cos\theta-\ii\sin\theta}{2\sin\theta}=\tfrac12\cot\theta-\tfrac12\ii$. & \mk{M}{1}\mk{A}{1} & \\
+Sketch: $z$ lies on the circle centre $\ii$, radius $1$, & \mk{B}{1} & \\
+with the point $0$ excluded. & \mk{B}{1} & \\
+$1/z$ lies on the line $\operatorname{Im}=-\tfrac12$, & \mk{B}{1} & \\
+and takes every point of it, as $\cot\theta$ takes all real values. & \mk{E}{1} & \\
+\mpart{The locus $C$}
+$w=x+\ii y\ne0$: \; $\dfrac1w=\dfrac{x-\ii y}{x^2+y^2}$ & \mk{M}{1}\mk{A}{1} & \\
+$\operatorname{Re}\dfrac1w=-1 \iff \dfrac{x}{x^2+y^2}=-1$ & \mk{M}{1}\mk{A}{1} & \\
+$\iff (x+\tfrac12)^2+y^2=\tfrac14$ & \mk{M}{1}\mk{A}{1} & \\
+and $(x,y)\ne(0,0)$: & \mk{B}{1} & \\
+$C$ is the circle centre $-\frac12$, radius $\frac12$, without the origin (both directions hold). & \mk{E}{1} & \\
+\end{marktable}
+\begin{center}
+\begin{tikzpicture}[scale=1.5,>=Stealth]
+\draw[->] (-1.6,0)--(1.6,0) node[right] {Re};
+\draw[->] (0,-0.9)--(0,2.3) node[above] {Im};
+\draw[thick] (0,1) circle (1);
+\draw[thick,dashed] (-1.5,-0.5)--(1.5,-0.5) node[right] {$1/z$};
+\draw[fill=white] (0,0) circle (1.6pt);
+\fill (0,1) circle (1pt) node[right] {$\ii$};
+\node at (1.1,1.6) {$z$};
+\node[left] at (0,-0.66) {$-\tfrac12\ii$};
+\end{tikzpicture}
+\end{center}
+\qtotal
+\begin{examnotes}
+\item The open circle at $0$ is needed for the second B1 of the sketch; the same omission is penalised once more for $C$.
+\end{examnotes}
+\verified{$|z|=2\sin\theta$, $\operatorname{Im}(1/z)=-\frac12$ and $\operatorname{Re}(1/w)=-1$ on the claimed loci
+(\texttt{verify\_1995\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Which sets are groups?}
+\provenance{self}{Written for this project.}
+\qsummary{Decide whether six sets under multiplication are groups (unit complex numbers; integers mod 4; plane
+rotation matrices; $\{1,3,5,7\}$ mod 8; integer $2\times2$ matrices; $\{1,2,3,4\}$ mod 5), then decide which of the
+groups are isomorphic.}
+
+\begin{marktable}
+\mpart{(i) Unit complex numbers: a group}
+Closed, since $|zw|=|z||w|=1$; identity $1$; & \mk{B}{1}\mk{E}{1} & \\
+inverse $1/z=z^*$, which has modulus $1$. & \mk{E}{1} & \\
+\mpart{(ii) Integers mod 4: not a group}
+The identity is $1$, & \mk{B}{1} & \\
+but $0$ (or $2$) has no inverse. & \mk{E}{1} & \\
+\mpart{(iii) Rotation matrices: a group}
+$\mathrm M(\theta)\mathrm M(\phi)=\mathrm M(\theta+\phi)$ (angle reduced mod $2\pi$): closed; & \mk{M}{1}\mk{A}{1} & \\
+identity $\mathrm M(0)$; inverse $\mathrm M(2\pi-\theta)$, and $\mathrm M(0)$ for $\theta=0$. & \mk{E}{1} & \\
+\mpart{(iv) $\{1,3,5,7\}$ mod 8: a group}
+$3\cdot5\equiv7$, $3\cdot7\equiv5$, $5\cdot7\equiv3$: closed; & \mk{M}{1}\mk{A}{1} & or full table. \\
+identity $1$, and $3^2\equiv5^2\equiv7^2\equiv1$, so each is its own inverse. & \mk{E}{1} & \\
+\mpart{(v) Integer matrices: not a group}
+The identity is $\mathrm I$, but the zero matrix (or $2\mathrm I$) has no inverse in the set. & \mk{B}{1}\mk{E}{1} & \\
+\mpart{(vi) $\{1,2,3,4\}$ mod 5: a group}
+Closed (no product is a multiple of 5), identity $1$; inverses: $2\leftrightarrow3$, $4$ and $1$ self-inverse.
+& \mk{B}{1}\mk{E}{1} & \\
+\mpart{Isomorphisms}
+(i) $\cong$ (iii): $\phi(\ee^{\ii\theta})=\mathrm M(\theta)$, $0\le\theta<2\pi$, is a bijection & \mk{M}{1} & \\
+with $\phi(zw)=\phi(z)\phi(w)$. & \mk{A}{1} & \\
+Neither (i) nor (iii) is isomorphic to (iv) or (vi): infinite sets cannot biject with sets of 4 elements. & \mk{E}{1}
+& Covers four pairs. \\
+(iv) $\not\cong$ (vi): in (vi) the element $2$ has order $4$, & \mk{M}{1} & \\
+while every element of (iv) has order at most $2$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Associativity may be assumed (the question says so). A verdict with no reason earns no marks for that set.
+\end{examnotes}
+\verified{group axioms for the finite sets by exhaustion; rotation composition symbolically; element orders
+(\texttt{verify\_1995\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{A sphere through two circles}
+\provenance{self}{Written for this project.}
+\qsummary{For the plane $\mathbf r\cdot\mathbf n=p$ ($\mathbf n$ a unit vector) give the normal through $X$ and its
+distance from the plane. For unit circles with centres $\mathbf r_i$ in planes $\mathbf r\cdot\mathbf n_i=p_i$, prove a
+necessary condition for both to lie on one sphere, deduce two further conditions and interpret them.}
+
+\begin{marktable}
+Normal through $X$: $\mathbf r=\mathbf x+t\mathbf n$. & \mk{B}{1} & \\
+It meets the plane where $(\mathbf x+t\mathbf n)\cdot\mathbf n=p$, $t=p-\mathbf x\cdot\mathbf n$. & \mk{M}{1}\mk{A}{1} & \\
+Distance $=|p-\mathbf x\cdot\mathbf n|$. & \mk{A}{1} & Modulus required. \\
+\mpart{The sphere}
+If the sphere with centre $\mathbf c$, radius $R$, contains $C_i$, the foot of the perpendicular from $\mathbf c$ to
+$\pi_i$ is equidistant from all points of $C_i$ (Pythagoras), so it is the centre of $C_i$. & \mk{E}{1}\mk{E}{1} & \\
+Hence $\mathbf c=\mathbf r_i+\lambda_i\mathbf n_i$ for some $\lambda_i$. & \mk{A}{1} & \\
+Then $R^2=1+\lambda_i^2$ for $i=1,2$, & \mk{M}{1}\mk{A}{1} & \\
+so $\lambda_2=\pm\lambda_1$, and with $\lambda=\lambda_1$: $\mathbf r_1+\lambda\mathbf n_1=\mathbf r_2\pm\lambda\mathbf n_2$.
+& \mk{A}{1} & AG. \\
+\mpart{First condition}
+$\mathbf r_1-\mathbf r_2=\lambda(\varepsilon\mathbf n_2-\mathbf n_1)$, $\varepsilon=\pm1$; dot with $\mathbf
+n_1\times\mathbf n_2$, which is perpendicular to both: & \mk{M}{1} & \\
+$(\mathbf r_1-\mathbf r_2)\cdot(\mathbf n_1\times\mathbf n_2)=0$. & \mk{A}{1} & AG. \\
+\mpart{Second condition ($c=\mathbf n_1\cdot\mathbf n_2$; note $\mathbf n_i\cdot\mathbf r_i=p_i$)}
+Dot with $\mathbf n_1$: $p_1-\mathbf n_1\cdot\mathbf r_2=\lambda(\varepsilon c-1)$. & \mk{M}{1}\mk{A}{1} & \\
+Dot with $\mathbf n_2$: $\mathbf n_2\cdot\mathbf r_1-p_2=\lambda(\varepsilon-c)$. & \mk{A}{1} & \\
+Since $\varepsilon c-1=-\varepsilon(\varepsilon-c)$: $p_1-\mathbf n_1\cdot\mathbf r_2=\varepsilon(p_2-\mathbf n_2\cdot\mathbf r_1)$,
+& \mk{M}{1} & \\
+so the squares are equal. & \mk{A}{1} & AG. \\
+\mpart{Interpretation}
+The first says the two axes (normals through the centres) are coplanar, & \mk{B}{1} & \\
+i.e.\ they intersect (at the sphere's centre) or are parallel. & \mk{B}{1} & \\
+The second says the centre of each circle is the same distance from the plane of the other circle. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Only necessity is asked for. (The condition with $\lambda$ is also sufficient.)
+\end{examnotes}
+\verified{both conditions for randomly constructed spheres and circles, with each sign
+(\texttt{verify\_1995\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A disc with a particle on its rim}
+\provenance{self}{Written for this project.}
+\qsummary{A disc (mass $m$, radius $r$, centre $C$) turns about a horizontal axis at a rim point $O$; a particle $P$ of
+mass $m$ is on the rim with $\angle OCP=2\alpha\le\pi$. Find the equilibrium angle of $OC$; for density $\rho x/r$ find
+the disc's moment of inertia about $O$; released with $OQ$ horizontal ($Q$ the mid-point of $CP$), find the speed of
+$C$ when $P$ is below $O$, and its greatest value.}
+
+\begin{marktable}
+\mpart{(i)}
+The centre of mass of disc and particle is $Q$, the mid-point of $CP$. & \mk{M}{1} & \\
+In stable equilibrium $Q$ is vertically below $O$, so $\beta=\angle COQ$. & \mk{E}{1} & \\
+In triangle $OCQ$ ($OC=r$, $CQ=\frac r2$, angle $2\alpha$ at $C$):
+$\tan\beta=\dfrac{\frac r2\sin2\alpha}{r-\frac r2\cos2\alpha}$ & \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{\sin2\alpha}{2-\cos2\alpha}$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$m=\displaystyle\int_0^r\frac{\rho x}r\,2\pi x\,\dd x=\frac23\pi\rho r^2$ & \mk{M}{1}\mk{A}{1} & \\
+$I_C=\displaystyle\int_0^r\frac{\rho x}r\,2\pi x^3\,\dd x=\frac25\pi\rho r^4=\frac35mr^2$ & \mk{M}{1}\mk{A}{1} & \\
+Parallel axes: $I_O=\frac35mr^2+mr^2=\frac85mr^2$. & \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(iii)}
+$OP=2r\sin\alpha$. & \mk{B}{1} & \\
+$I=\frac85mr^2+4mr^2\sin^2\alpha=\frac45mr^2(2+5\sin^2\alpha)$. & \mk{M}{1}\mk{A}{1} & \\
+When $P$ is below $O$, the depth of $Q$ below $O$ is the component of $\overrightarrow{OQ}=\frac12(\overrightarrow{OC}+
+\overrightarrow{OP})$ along $OP$. As $\angle COP=\frac\pi2-\alpha$, this is $\frac12(r\sin\alpha+2r\sin\alpha)=\frac32r\sin\alpha$.
+& \mk{M}{1}\mk{A}{1} & $Q$ starts level with $O$. \\
+Energy: $\frac12I\omega^2=2mg\cdot\frac32r\sin\alpha$, & \mk{M}{1} & \\
+and $v=r\omega$ gives $v^2=\dfrac{15gr\sin\alpha}{2(2+5\sin^2\alpha)}$. & \mk{A}{1} & AG. \\
+$f(s)=\dfrac{s}{2+5s^2}$ has $f'(s)=\dfrac{2-5s^2}{(2+5s^2)^2}$: maximum at $s=\sin\alpha=\sqrt{2/5}$ (allowed,
+since $0<s\le1$). & \mk{M}{1} & \\
+$v^2_{\max}=\dfrac{3\sqrt{10}}{8}\,gr$. & \mk{A}{1} & $\approx1.19gr$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (iii) the disc has the non-uniform density of (ii): use $\frac85mr^2$.
+\item The centre of mass of the disc is at $C$, so (i) does not depend on how its mass is distributed.
+\end{examnotes}
+\verified{the angle, both integrals, the energy equation from coordinates, and the maximum
+(\texttt{verify\_1995\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Greatest range up an inclined plane}
+\provenance{self}{Written for this project.}
+\qsummary{A ball is fired with speed $u$ from the foot of a plane inclined at $\beta$. Find the angle of projection
+giving the greatest distance up the plane and show that this distance is $u^2/\bigl(g(1+\sin\beta)\bigr)$.}
+
+\begin{marktable}
+Fire at angle $\theta$ to the horizontal ($\theta>\beta$): & \mk{M}{1} & \\
+$x=ut\cos\theta$, \; $y=ut\sin\theta-\frac12gt^2$. & \mk{A}{1}\mk{A}{1} & \\
+It lands where $y=x\tan\beta$, & \mk{M}{1} & \\
+$t=\dfrac{2u(\sin\theta-\cos\theta\tan\beta)}{g}=\dfrac{2u\sin(\theta-\beta)}{g\cos\beta}$. & \mk{A}{1} & \\
+Distance up the plane $R=x/\cos\beta$ & \mk{M}{1} & \\
+$=\dfrac{2u^2\cos\theta\sin(\theta-\beta)}{g\cos^2\beta}$. & \mk{A}{1} & \\
+$2\cos\theta\sin(\theta-\beta)=\sin(2\theta-\beta)-\sin\beta$, & \mk{M}{1} & or differentiate in $\theta$. \\
+so $R=\dfrac{u^2\bigl[\sin(2\theta-\beta)-\sin\beta\bigr]}{g\cos^2\beta}$. & \mk{A}{1} & \\
+This is greatest when $\sin(2\theta-\beta)=1$, & \mk{M}{1}\mk{E}{1} & Maximum justified. \\
+$2\theta-\beta=\frac\pi2$, $\theta=\dfrac\pi4+\dfrac\beta2$ to the horizontal & \mk{A}{1} & \\
+(that is, $\frac\pi4-\frac\beta2$ to the plane). & \mk{B}{1} & Reference line stated. \\
+$\theta$ lies between $\beta$ and $\frac\pi2$, so it is an admissible direction. & \mk{E}{1} & \\
+$R_{\max}=\dfrac{u^2(1-\sin\beta)}{g\cos^2\beta}$ & \mk{M}{1}\mk{A}{1} & \\
+$\cos^2\beta=(1-\sin\beta)(1+\sin\beta)$, & \mk{M}{1}\mk{A}{1} & \\
+so $R_{\max}=\dfrac{u^2}{g(1+\sin\beta)}$. & \mk{A}{1} & AG. \\
+Check: $\beta=0$ gives angle $45^\circ$ and range $u^2/g$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Axes along and normal to the plane are equally good: $t=2u\sin\phi/(g\cos\beta)$ with $\phi=\theta-\beta$,
+$R=ut\cos\phi-\frac12gt^2\sin\beta$.
+\end{examnotes}
+\verified{the landing distance and a numerical maximisation over $\theta$ for many $\beta$
+(\texttt{verify\_1995\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{An aircraft patrolling to the north-west of a ship}
+\provenance{self}{Written for this project.}
+\qsummary{A ship sails west at $V$; a plane of airspeed $kV$ ($k>\sqrt2$) stays on the line north-west of it and
+returns every 30 minutes. With a wind from the north of speed $V$, how long is the outward leg? Then compare the
+greatest distances from the ship with and without the wind.}
+
+\begin{marktable}
+Axes east, north. Unit vector north-west: $\mathbf e=\frac1{\sqrt2}(-1,1)$. & \mk{M}{1} & \\
+Relative velocity $w\mathbf e=\mathbf a+(0,-V)-(-V,0)$, where $\mathbf a$ is the air velocity, $|\mathbf a|=kV$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\mathbf a=w\mathbf e-(V,-V)=(w+\sqrt2V)\,\mathbf e$, & \mk{M}{1} & \\
+so $|w+\sqrt2V|=kV$. & \mk{M}{1}\mk{A}{1} & \\
+Outward speed $(k-\sqrt2)V$; & \mk{A}{1} & \\
+return speed $(k+\sqrt2)V$. & \mk{A}{1} & \\
+Equal distances, total time $\frac12$ h: $(k-\sqrt2)T_1=(k+\sqrt2)\bigl(\tfrac12-T_1\bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+$T_1=\dfrac{k+\sqrt2}{4k}$ hours $=\dfrac{15(k+\sqrt2)}{k}$ minutes. & \mk{A}{1} & \\
+$d_w=(k-\sqrt2)V\,T_1=\dfrac{(k^2-2)V}{4k}$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{No wind}
+$\mathbf a=w\mathbf e-(V,0)$, so $w^2+\sqrt2Vw+V^2=k^2V^2$ & \mk{M}{1}\mk{A}{1} & \\
+$w=\dfrac V2\bigl(-\sqrt2\pm\sqrt{4k^2-2}\bigr)$: speeds $w_o,\,w_i=\dfrac V2\bigl(\sqrt{4k^2-2}\mp\sqrt2\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$d_c=\tfrac12\cdot\dfrac{w_ow_i}{w_o+w_i}=\dfrac{(k^2-1)V}{2\sqrt{4k^2-2}}$. & \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{d_w}{d_c}=\dfrac{(k^2-2)\sqrt{4k^2-2}}{2k(k^2-1)}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A correct velocity triangle with the sine or cosine rule (angle $45^\circ$ or $135^\circ$ between the wind-less
+quantities) earns the same marks.
+\item Speeds in knots give distances in nautical miles; the ratio is unit free.
+\end{examnotes}
+\verified{the outward and return speeds from the vector equations, both distances and the ratio for many $k$
+(\texttt{verify\_1995\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Radially symmetric densities and a ratio}
+\enlargethispage{3\baselineskip}
+\provenance{self}{Written for this project.}
+\qsummary{Give the joint density of independent standard normals and explain radial symmetry. For any radially
+symmetric joint density of $U$, $V$, show $\Prob(U/V<k)=2\,\Prob(U<kV,V>0)$ and find the density of $U/V$.}
+
+\begin{marktable}
+By independence $\f(x,y)$ is the product of the two densities, & \mk{M}{1} & \\
+$\f(x,y)=\dfrac1{2\pi}\ee^{-\frac12(x^2+y^2)}$. & \mk{A}{1} & AG. \\
+Radially symmetric: the density depends only on $\sqrt{x^2+y^2}$, the distance from the origin; & \mk{B}{1} & \\
+it is unchanged by any rotation about the origin (contours are circles). & \mk{B}{1} & \\
+$\{U/V<k\}=\{U<kV,\ V>0\}\cup\{U>kV,\ V<0\}$, & \mk{M}{1}\mk{A}{1} & Sign of $V$ reverses the inequality. \\
+(the event $V=0$ has probability zero). & \mk{B}{1} & \\
+Rotation by $\pi$, $(U,V)\to(-U,-V)$, preserves the distribution and swaps the two sets, & \mk{M}{1}\mk{E}{1} & \\
+so $\Prob(U/V<k)=2\,\Prob(U<kV,\ V>0)$. & \mk{A}{1} & AG. \\
+\mpart{The sector}
+$\{v>0,\ u<kv\}$ is a sector bounded by the negative $u$-axis and the half-line $u=kv$, $v>0$. & \mk{M}{1} & Diagram. \\
+Its angle is $\dfrac\pi2+\tan^{-1}k$. & \mk{M}{1}\mk{A}{1} & \\
+By radial symmetry the polar angle of $(U,V)$ is uniform on $[0,2\pi)$, & \mk{E}{1} & \\
+so the probability of the sector is its angle divided by $2\pi$. & \mk{M}{1} & \\
+$\Prob\Bigl(\dfrac UV<k\Bigr)=2\cdot\dfrac{\frac\pi2+\tan^{-1}k}{2\pi}$ & \mk{A}{1} & \\
+$=\dfrac12+\dfrac{\tan^{-1}k}{\pi}$. & \mk{A}{1} & \\
+Differentiating with respect to $k$: $\g(k)=\dfrac{1}{\pi(1+k^2)}$, & \mk{M}{1}\mk{A}{1} & AG. \\
+valid for all real $k$, positive or negative. & \mk{E}{1} & \\
+\end{marktable}
+\begin{center}
+\begin{tikzpicture}[scale=0.75,>=Stealth]
+\fill[provself!15] (0,0)--(30:1.8) arc (30:180:1.8)--cycle;
+\draw[->] (-2,0)--(2,0) node[right] {$u$};
+\draw[->] (0,-0.5)--(0,2.1) node[above] {$v$};
+\draw[thick] (0,0)--(30:2) node[right] {$u=kv$};
+\node at (-0.8,0.8) {$u<kv$};
+\end{tikzpicture}
+\end{center}
+\qtotal
+\begin{examnotes}
+\item Polar coordinates with density $h(r)$, $\int_0^\infty h(r)r\,\dd r=1/(2\pi)$, is an equally good route.
+\end{examnotes}
+\verified{the sector probability by numerical integration for two radial densities and simulation of the Cauchy
+distribution (\texttt{verify\_1995\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{A noisy binary channel}
+\provenance{self}{Written for this project.}
+\qsummary{$10^k$ bits are sent; 0 and 1 arrive correctly with probabilities $p_0$, $p_1$; each is 1 with probability
+$\alpha$. Find the chance the message is correct; when a received bit is 1 with probability $\alpha$; the chance an
+all-zero received message is correct; the $q$ giving even odds for $10^6$ bits; and the effect of a mid-point booster
+when $q$ is proportional to length squared.}
+
+\begin{marktable}
+A digit is received correctly with probability $\alpha p_1+(1-\alpha)p_0$. & \mk{M}{1}\mk{A}{1} & \\
+With independent digits the message is correct with probability $\bigl(\alpha p_1+(1-\alpha)p_0\bigr)^{10^k}$. &
+\mk{A}{1} & \\
+Independence of the digits and of the errors stated. & \mk{B}{1} & \\
+$\beta=\alpha p_1+(1-\alpha)q_0$. & \mk{M}{1}\mk{A}{1} & \\
+$\beta=\alpha\iff\alpha(1-q_1)+(1-\alpha)q_0=\alpha$ & \mk{M}{1} & \\
+$\iff q_0=\alpha(q_0+q_1)\iff\alpha=\dfrac{q_0}{q_0+q_1}$. & \mk{A}{1}\mk{E}{1} & AG; both directions. \\
+\mpart{All zeros received}
+$\Prob(\text{sent }0\mid\text{received }0)=\dfrac{(1-\alpha)p_0}{1-\beta}$ & \mk{M}{1}\mk{A}{1} & Bayes. \\
+$=p_0$, as $\beta=\alpha$; & \mk{A}{1} & \\
+so the message is correct with probability $p_0^{10^k}$. & \mk{A}{1} & \\
+\mpart{Fifty-fifty}
+$(1-q)^{10^6}=\tfrac12$ & \mk{M}{1}\mk{A}{1} & \\
+$q=1-2^{-10^{-6}}\approx10^{-6}\ln2\approx6.9\times10^{-7}$. & \mk{A}{1} & \\
+\mpart{Booster}
+Each half has error probability $q/4$. & \mk{B}{1} & \\
+A digit is wrong overall if exactly one half errs: $2\cdot\frac q4\bigl(1-\frac q4\bigr)\approx\frac q2$. & \mk{M}{1} & \\
+Message correct with probability $(1-q/2)^{10^6}\approx\ee^{-\frac12\cdot10^6q}$ & \mk{M}{1} & \\
+$=\ee^{-\frac12\ln2}=\dfrac1{\sqrt2}\approx0.707$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The condition $\beta=\alpha$ with $p_0$, $p_1$ near 1 assumes $q_0+q_1>0$.
+\item Two errors on the same digit cancel; their probability is of order $q^2$ and is neglected, as instructed.
+\end{examnotes}
+\verified{the algebra, Bayes' theorem by enumeration of a short message, and the numerical values
+(\texttt{verify\_1995\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Moment generating functions and total times}
+\provenance{self}{Written for this project.}
+\qsummary{Each question takes time $T$ with density $t\ee^{-t}$, independently. Find the mgf of $T$ and of the total
+$U$ for two questions, show $U$ has density $\frac16u^3\ee^{-u}$, and find the density of the total for $n$ questions.}
+
+\begin{marktable}
+$\mathrm M_T(s)=\E(\ee^{sT})=\displaystyle\int_0^\infty t\,\ee^{-(1-s)t}\,\dd t$ & \mk{M}{1} & \\
+$=\Bigl[-\dfrac{t\ee^{-(1-s)t}}{1-s}\Bigr]_0^\infty+\dfrac1{1-s}\displaystyle\int_0^\infty\ee^{-(1-s)t}\dd t$ & \mk{M}{1} & \\
+$=\dfrac1{(1-s)^2}$, & \mk{A}{1} & \\
+for $s<1$. & \mk{B}{1} & \\
+By independence $\mathrm M_U(s)=\mathrm M_T(s)^2$ & \mk{M}{1}\mk{E}{1} & \\
+$=(1-s)^{-4}$. & \mk{A}{1} & \\
+The mgf of the density $\g(u)=\frac16u^3\ee^{-u}$ is $\frac16\displaystyle\int_0^\infty u^3\ee^{-(1-s)u}\dd u$ &
+\mk{M}{1}\mk{A}{1} & \\
+$=\frac16\cdot\dfrac{3!}{(1-s)^4}=(1-s)^{-4}$. & \mk{M}{1}\mk{A}{1} & \\
+A moment generating function (finite near 0) determines the distribution, & \mk{E}{1} & \\
+so $U$ has density $\g$. & \mk{E}{1} & AG. \\
+\mpart{$n$ questions}
+The total has mgf $(1-s)^{-2n}$. & \mk{M}{1}\mk{A}{1} & \\
+Candidate density $\dfrac{u^{2n-1}\ee^{-u}}{(2n-1)!}$ & \mk{M}{1}\mk{A}{1} & \\
+since $\displaystyle\int_0^\infty\frac{u^{2n-1}\ee^{-(1-s)u}}{(2n-1)!}\dd u=(1-s)^{-2n}$. & \mk{M}{1}\mk{A}{1} & \\
+So the density is $\dfrac{u^{2n-1}\ee^{-u}}{(2n-1)!}$ for $u\ge0$ (and $0$ otherwise). & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The convolution $\int_0^ut\ee^{-t}(u-t)\ee^{-(u-t)}\dd t=\frac16u^3\ee^{-u}$ is a valid proof of the given density.
+The question says ``hence'' only for the mgf of $U$.
+\end{examnotes}
+\verified{the mgfs, the convolution for $n\le6$ and a simulation (\texttt{verify\_1995\_S3.py}, Q14).}
+
+\end{document}

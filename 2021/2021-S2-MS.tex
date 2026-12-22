@@ -1,0 +1,609 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}}
+\setpaper{2021}{2}{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2021\%20STEP\%202.pdf}{}
+\newcommand{\MS}{Cambridge Assessment Admissions Testing, \emph{STEP Mathematics 2 2021: Examiner's Report and Mark Scheme}}
+\newcommand{\fr}[1]{\{#1\}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 2, 2021}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. The STEP Support Programme's question database stops
+at 2018, so use a copy of the 2021 paper (9470), for example:\\
+{\footnotesize\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2021\%20STEP\%202.pdf}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, in \MS{} (34 pages, Cambridge
+branding). The copy read is not on a Cambridge site:\\
+{\footnotesize\url{https://mathsaurus.com/wp-content/uploads/2024/05/STEP-2-2021-Examiners-Report-and-Mark-Scheme.pdf}}\\
+Physics \& Maths Tutor hosts the mark scheme pages on their own under the file name ``2021 STEP 2 Solutions''; the text of
+the two copies is the same. Every page of the mark scheme and the report on every question were read. Every mark comes
+from the official scheme; its graph marks (G) are shown here as B marks. The working has been written out in full for this
+project. The official scheme prints little marker guidance, so most of the guidance column is this project's. Where the
+official scheme has a slip or a gap, the correct working is given and the difference is stated. Notes marked ``project
+note'' are this project's additions, not Cambridge's. Final answers and key intermediate results were checked by computer
+algebra, numerical computation, simulation or exhaustive enumeration (\texttt{2021/verify/verify\_2021\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{92}{67}{54}{28}{5.9&21.6&38.2&82.0}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2021} (\url{https://www.ocr.org.uk/Images/696512-explanation-of-results-for-step-2021.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata in the official scheme}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count. No misprint was found in the question paper. No final answer in the official scheme was found to be wrong, but it
+has these slips and gaps:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q10(iv), sign error.} It prints $\dot x^2+\dot y^2=2(ax+gy)$; it should be $2(ax-gy)$. The next line is right.
+\item \textbf{Q6(iv), wrong intermediate line.} It prints $d-w\approx\dfrac{\cos\alpha}{1-\cos\alpha}\cdot\dfrac wR$; it
+should be $d-w\approx\dfrac{w\cos\alpha}{1-\cos\alpha}$. Its last line writes $S$ where it means $S\div$ (friend's path).
+\item \textbf{Q6(iii):} ``$1-\cos\alpha>\frac12$'' should be $\ge\frac12$ (equality at $\alpha=\frac\pi3$).
+\item \textbf{Q7(ii), gap.} The case $a+d=1$, which makes the coefficient of $\mathbf S$ vanish, is not dealt with.
+\item \textbf{Q11:} in (iii) the base case is called $n=1$ (it is $n=2$); in (iv) the summand printed as $Q_{n-k+1}$ in a
+sum over $r$ should be $Q_r$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.25\linewidth} p{0.60\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Product-to-sum equations & (i) $x=\frac\pi8,\frac\pi3,\frac{3\pi}8,\frac{5\pi}8,\frac{2\pi}3,\frac{7\pi}8$; (ii) $x=0,\frac\pi{18},\frac{5\pi}{18},\frac{7\pi}{18},\frac{11\pi}{18},\frac{13\pi}{18},\frac{17\pi}{18},\pi$.\\
+2 & Power sums and cubics & (iii) other roots $a,b$; (iv) $1,\;1+\ii,\;1-\ii$.\\
+3 & Integer and fractional parts & $(4.6,-1.1)$; $(1.1,2.2,3.8)$; $(1.1,1.1,3.8)$ and $(1.1,1.6,2.8)$.\\
+4 & $x\ee^x$ and its inverse g & $g(\frac15)$; none; $\ee^{g(-1/3)}$ (larger); $\ee^{-g(-1/3)}$ (smaller); $\ee^{g(\ln10)}$.\\
+5 & A tangent property & $y=x-(x-1)\ln|x-1|$; minimum $(0,0)$, maximum $(2,2)$.\\
+6 & A circular road & $d=\dfrac{w(2R+w)}{2(R-(R+w)\cos\alpha)}$; $\sin(\alpha-\theta)=\dfrac{d\sin\alpha}{R+d}$.\\
+7 & Rotation matrices & $\phi=120^\circ,240^\circ$; $\mathbf S$ is a rotation through $120^\circ$ or $240^\circ$.\\
+8 & Integrals that approximate e & $T_0=\ee-1$, $T_1=3-\ee$; $-a_n/b_n\to\ee$.\\
+9 & Three hanging particles & proofs; $QR:SP=(m_1^2+m_2^2):m_1m_2$.\\
+10 & Bead on a wire in a train & $b=a^2k/g^2$; greatest speed $a\sqrt{k/(2g)}$ at $x=ak/(2g)$.\\
+11 & Train seating & $P_n=\frac12$; $Q_2=\frac12$, $Q_n=\frac23$ for $n\ge3$.\\
+12 & Games and matches & $\dfrac{p^3}{p^2+q^2}$ (cautious), $p^2$ (bold).\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Product-to-sum equations}
+\provenance{official}{\MS, Q1. Working written out here.}
+\qsummary{Prove a product-to-sum identity for $\cos a\cos3a$ and find one for $\sin a\cos3a$. Use them to solve a
+trigonometric equation on $[0,\pi]$, and to solve an equation linking $\tan x,\tan2x,\tan3x,\tan4x$.}
+
+\begin{marktable}
+$\cos4a=\cos3a\cos a-\sin3a\sin a$, $\cos2a=\cos3a\cos a+\sin3a\sin a$ & \mk{M}{1} & Both expansions of $\cos(A\pm B)$.\\
+Adding: $\cos a\cos3a=\frac12(\cos4a+\cos2a)$. & \mk{A}{1} & AG.\\
+$\sin a\cos3a=\frac12(\sin4a-\sin2a)$ & \mk{B}{1} & From $\sin(3a\pm a)$.\\
+\mpart{(i)}
+$2\cos2x\,(2\cos x\cos3x)=1\;\Rightarrow\;2\cos2x(\cos4x+\cos2x)=1$ & \mk{M}{1} & Uses the identity.\\
+$2\cos2x\,(2\cos^22x+\cos2x-1)=1$ & \mk{M}{1} & An equation in $\cos2x$ only.\\
+$4c^3+2c^2-2c-1=(2c^2-1)(2c+1)=0$, $c=\cos2x$ & \mk{M}{1}\mk{A}{1} & Factorisation.\\
+$\cos^22x=\frac12$: $x=\frac\pi8,\frac{3\pi}8,\frac{5\pi}8,\frac{7\pi}8$ & \mk{A}{1} & All four.\\
+$\cos2x=-\frac12$: $x=\frac\pi3,\frac{2\pi}3$ & \mk{A}{1} & Both.\\
+\mpart{(ii)}
+$2\cos x\sin3x=\sin4x+\sin2x$ & \mk{B}{1} & The companion identity.\\
+$\sin x\cos2x\cos3x\cos4x=\cos x\sin2x\sin3x\sin4x$ & \mk{M}{1} & Sines and cosines, fractions cleared.\\
+$(2\sin x\cos3x)\cos2x\cos4x=(2\cos x\sin3x)\sin2x\sin4x$ & \mk{M}{1} & Pairs the factors.\\
+$(\sin4x-\sin2x)\cos2x\cos4x=(\sin4x+\sin2x)\sin2x\sin4x$, so
+$\sin4x(\cos2x\cos4x-\sin2x\sin4x)=\sin2x(\cos2x\cos4x+\sin2x\sin4x)$ & \mk{M}{1} & Collects.\\
+$\sin4x\cos6x=\sin2x\cos2x$ & \mk{M}{1} & Compound angles.\\
+$\sin4x\cos6x=\frac12\sin4x$ & \mk{M}{1} & Double angle.\\
+$\sin4x\,(2\cos6x-1)=0$, so $\cos6x=\frac12$ or $\sin4x=0$. & \mk{A}{1} & AG.\\
+$\cos6x=\frac12$: $x=\frac\pi{18},\frac{5\pi}{18},\frac{7\pi}{18},\frac{11\pi}{18},\frac{13\pi}{18},\frac{17\pi}{18}$ & \mk{A}{1} & All six.\\
+$\sin4x=0$: $x=0,\frac\pi4,\frac\pi2,\frac{3\pi}4,\pi$ & \mk{A}{1} & All five candidates.\\
+$\tan x$ is undefined at $x=\frac\pi2$ & \mk{B}{1} & Rejects $\frac\pi2$.\\
+$\tan2x$ is undefined at $x=\frac\pi4,\frac{3\pi}4$, leaving
+$x=0,\frac\pi{18},\frac{5\pi}{18},\frac{7\pi}{18},\frac{11\pi}{18},\frac{13\pi}{18},\frac{17\pi}{18},\pi$. & \mk{B}{1} & Rejects the other two.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: in (i) it is not necessary to reduce to a polynomial in $\cos x$, which gives a much harder
+equation. In (ii) most candidates who found the two cases then failed to reject the values where a tangent is undefined.
+\end{examnotes}
+\verified{both identities; the solution set of (i) by root finding; (ii) on the grid of multiples of $\pi/72$ and by root
+finding, excluding points where any tangent is undefined.}
+
+%% =====================================================================
+\question{2}{Power sums and cubics}
+\provenance{official}{\MS, Q2. Working written out here.}
+\qsummary{For possibly complex numbers: a relation between the first three power sums of two numbers, and its converse;
+for three numbers, a cubic that has $c$ as a root and a relation involving $abc$; finally, find three numbers with given
+power sums and product.}
+
+\begin{marktable}
+\mpart{(i)}
+$3pq-p^3=3(a+b)(a^2+b^2)-(a+b)^3$ & \mk{M}{1} & Substitutes.\\
+$=2a^3+2b^3=2r$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Let $a,b$ be the roots of $2x^2-2px+(p^2-q)=0$ (they exist, possibly complex). & \mk{M}{1} & Roots of the given quadratic.\\
+$a+b=p$ & \mk{B}{1} & \\
+$2ab=p^2-q$ & \mk{B}{1} & \\
+$a^2+b^2=(a+b)^2-2ab=p^2-(p^2-q)=q$ & \mk{B}{1} & \\
+$a^3+b^3=(a+b)^3-3ab(a+b)=p^3-\tfrac32p(p^2-q)=\tfrac12(3pq-p^3)=r$ & \mk{B}{1} & Uses the given relation.\\
+So there are numbers $a,b$ satisfying all three equations. & \mk{E}{1} & The converse must be concluded.\\
+\mpart{(iii)}
+$a+b=s-c$, $a^2+b^2=t-c^2$, $a^3+b^3=u-c^3$ & \mk{M}{1} & The roles of $p,q,r$.\\
+By (i): $3(s-c)(t-c^2)-(s-c)^3=2(u-c^3)$ & \mk{M}{1} & \\
+$6c^3-6sc^2+3(s^2-t)c+3st-s^3-2u=0$ & \mk{A}{1} & \\
+So $c$ is a root of the given cubic. & \mk{E}{1} & AG.\\
+By symmetry the other two roots are $a$ and $b$. & \mk{B}{1} & \\
+The product of the roots is $-\dfrac{3st-s^3-2u}{6}$ & \mk{M}{1} & Must come from the cubic.\\
+$6abc=s^3-3st+2u$, so $s^3-3st+2u=6v$. & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+$s=3$, $t=1$, $u=-3$ (and $v=2$ satisfies $s^3-3st+2u=6v$): $a,b,c$ are roots of & \mk{M}{1} & Uses (iii).\\
+$6x^3-18x^2+24x-12=0$ & \mk{A}{1} & \\
+$6(x-1)(x^2-2x+2)=0$ & \mk{M}{1} & \\
+$\{a,b,c\}=\{1,\,1+\ii,\,1-\ii\}$ & \mk{A}{1} & Any order.\\
+Check: the sum is 3; squares $1+2\ii-2\ii=1$; cubes $1+(-2+2\ii)+(-2-2\ii)=-3$; product $1(1+\ii)(1-\ii)=2$. & \mk{B}{1} & All four checked.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: in (ii) do not assume $p=a+b$ and $q=a^2+b^2$, and do not argue from the discriminant (the roots
+may be complex). In (iii) expanding in $a,b,c$ does not earn the marks: part (i) must be used. Few candidates verified
+their answer to (iv), and the last mark needs it.
+\end{examnotes}
+\verified{the identities in (i)--(iii) by expansion; the converse for the general roots of the quadratic; all four
+equations in (iv).}
+
+%% =====================================================================
+\question{3}{Integer and fractional parts}
+\provenance{official}{\MS, Q3. Working written out here.}
+\qsummary{With $\fl x$ the integer part and $\fr x$ the fractional part ($0\le\fr x<1$), solve three systems of linear
+equations that mix $x$, $\fl x$ and $\fr x$: one in two unknowns and two in three.}
+
+\begin{marktable}
+\mpart{(i)}
+$\fl x+\fr y=4.9$, so $\fl x=4$ and $\fr y=0.9$ & \mk{B}{1} & \\
+$\fr x+\fl y=-1.4$, so $\fr x=0.6$ and $\fl y=-2$ & \mk{B}{1} & The fractional part is positive.\\
+Uses $x=\fl x+\fr x$ & \mk{M}{1} & \\
+$x=4.6$, $y=-1.1$ & \mk{A}{1} & Official: if none of these four marks is earned, B1 for $x+y=3.5$.\\
+\mpart{(ii)} \textit{Label the equations 1, 2, 3.}\\
+$2+3-1$: & \mk{M}{1} & \\
+$y+\fr y-\fl y+z+\fl z-\fr z=6.4$, i.e.\ $2\fr y+2\fl z=6.4$ & \mk{M}{1} & \\
+$\fr y+\fl z=3.2$ & \mk{A}{1} & AG.\\
+$1+2-3$: $\fr x+\fl y=2.1$; $\quad1+3-2$: $\fl x+\fr z=1.8$ & \mk{M}{1}\mk{A}{1} & Similar combinations; both equations right.\\
+$\fr y=0.2$, $\fl z=3$ & \mk{B}{1} & \\
+$\fr x=0.1$, $\fl y=2$, $\fl x=1$, $\fr z=0.8$ & \mk{B}{1} & \\
+$x=1.1$, $y=2.2$, $z=3.8$ & \mk{A}{1} & \\
+\mpart{(iii)}
+$2+3-1$: $2\fr y+\fl z=3.2$ & \mk{B}{1} & \\
+$1+3-2$: $\fl x+\fr z=1.8$ & \mk{B}{1} & \\
+$1+2-3$: $\fr x+2\fl y=2.1$ & \mk{B}{1} & \\
+The values of (ii) give one solution: $x=1.1$, $y=1.1$, $z=3.8$ & \mk{B}{1} & $\fr y=0.1$, $\fl z=3$.\\
+Since $2\fr y\in[0,2)$, $2\fr y$ can also be $1.2$ & \mk{M}{1} & Evidence that a second case exists.\\
+$\fr y=0.6$ and $\fl z=2$ & \mk{A}{1} & \\
+$\fr x=0.1$ and $\fl y=1$ (and, as before, $\fl x=1$, $\fr z=0.8$) & \mk{A}{1} & \\
+Second solution: $x=1.1$, $y=1.6$, $z=2.8$ & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: some solvers forgot that $\fr x\ge0$. Splitting (ii) into the eight carry cases works but cases
+were often missed. In (iii) many found only the ``halved'' solution.
+\end{examnotes}
+\verified{all three systems by exhaustive exact search over $x,y,z$ in steps of 0.1: one, one and two solutions.}
+
+%% =====================================================================
+\question{4}{The function $x\ee^x$ and its inverse}
+\provenance{official}{\MS, Q4. Working written out here; sketches redrawn for this project.}
+\qsummary{Sketch $y=x\ee^x$, restrict it so that it has an inverse g and sketch g, express a real root of four equations
+in terms of values of g (or show there is none, and compare with any other root), and solve $x^x=10$ in terms of g.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{\dd y}{\dd x}=(x+1)\ee^x$ & \mk{M}{1} & \\
+One stationary point, $\left(-1,-\dfrac1\ee\right)$ & \mk{A}{1} & Coordinates.\\
+Sketch: $y\to\infty$ as $x\to\infty$, $y\to0^-$ as $x\to-\infty$; & \mk{B}{1} & Official G1.\\
+through $O$, with the stationary point marked. & \mk{B}{1} & Official G1.\\
+\mpart{(ii)}
+$a=-1$ & \mk{B}{1} & \\
+Sketch of $y=g(x)$: the part $x\ge-1$ reflected in $y=x$; domain $[-\frac1\ee,\infty)$, range $[-1,\infty)$ & \mk{B}{1} & Official G1.\\
+\mpart{(iii)(a)}
+$\ee^{-x}=5x\iff x\ee^x=\frac15$ & \mk{M}{1} & \\
+$f(x)>0$ here, so there is only one root: $x=g(\frac15)$ & \mk{A}{1} & \\
+\mpart{(b)}
+Put $u=\ln x$: & \mk{M}{1} & \\
+$u\ee^u=-\frac12$ & \mk{M}{1} & \\
+The least value of $u\ee^u$ is $-\frac1\ee>-\frac12$, so there is no real root. & \mk{E}{1} & \\
+\mpart{(c)}
+$u\ee^u=-\frac13$ & \mk{M}{1} & \\
+$-\frac1\ee<-\frac13<0$, so there are two roots $u$; $g(-\frac13)$ is the larger. & \mk{E}{1} & \\
+$x=\ee^{g(-1/3)}$ is the larger root. & \mk{A}{1} & \\
+\mpart{(d)}
+$x=3\ln x$ with $u=\ln x$ gives $u\ee^{-u}=\frac13$ & \mk{M}{1} & \\
+$(-u)\ee^{-u}=-\frac13$, and $g(-\frac13)$ is the larger of the two values of $-u$ & \mk{M}{1} & As in (c).\\
+$x=\ee^{-g(-1/3)}$ is a root, and it is the smaller one, & \mk{A}{1} & \\
+because it gives the smaller value of $u$ and $x=\ee^u$ is increasing. & \mk{E}{1} & The official scheme shows the E1 without wording.\\
+\mpart{(iv)}
+$x\ln x=\ln10$, so with $u=\ln x$: $u\ee^u=\ln10$ & \mk{M}{1} & \\
+$x=\ee^{g(\ln10)}$ & \mk{A}{1} & Equivalently $x=\ln10/g(\ln10)$.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.44\linewidth,axis lines=middle,xmin=-4.5,xmax=1.4,ymin=-0.8,ymax=2.6,xtick={-1},ytick={1},
+  xlabel={$x$},ylabel={$y$},tick label style={font=\footnotesize}]
+\addplot[thick,domain=-4.5:0.95,samples=100] {x*exp(x)};
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-1,-0.3679)};
+\node[font=\footnotesize] at (axis cs:-1.7,-0.62) {$(-1,-1/e)$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.44\linewidth,axis lines=middle,xmin=-0.8,xmax=4,ymin=-1.3,ymax=1.6,xtick={2},ytick={-1,1},
+  xlabel={$x$},ylabel={$y$},tick label style={font=\footnotesize}]
+\addplot[thick,no marks,domain=-1:1.1,samples=150] ({x*exp(x)},{x});
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(-0.3679,-1)};
+\node[font=\footnotesize] at (axis cs:0.55,-1.12) {$(-1/e,-1)$};
+\node[font=\footnotesize] at (axis cs:2.3,0.5) {$y=g(x)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: the graph of $g$ should be vertical where it starts, and the part of $f$ with $x<-1$ must not be
+reflected. No formula for $g$ exists or is wanted. Where a root exists it must be \emph{given}, not merely counted.
+\end{examnotes}
+\verified{the stationary point; each stated root by substitution; the absence of roots in (b) and the ordering of the two
+roots in (c) and (d) numerically.}
+
+%% =====================================================================
+\question{5}{A tangent property}
+\provenance{official}{\MS, Q5. Working written out here; sketches redrawn for this project.}
+\qsummary{Solve $(x-a)y'=y-x$ by substitution. A curve's tangent at $(t,f(t))$ passes through $(1,t)$: find the curve on
+each side of $x=1$ from a given point, and sketch it with its stationary points.}
+
+\begin{marktable}
+\mpart{(i)}
+$y=(x-a)u\;\Rightarrow\;y'=(x-a)u'+u$ & \mk{M}{1}\mk{A}{1} & \\
+$(x-a)^2u'=-x$, so $u=\displaystyle\int\frac{-(x-a)-a}{(x-a)^2}\,\dd x$ & \mk{M}{1} & Separates and splits the integrand.\\
+$u=-\ln|x-a|+\dfrac a{x-a}+c$ & \mk{A}{1} & Modulus needed.\\
+$y=a-(x-a)\ln|x-a|+c(x-a)$ & \mk{A}{1} & ft their $u$; the constant is multiplied too.\\
+\mpart{(ii)(a)}
+Gradient of the line from $(1,t)$ to $(t,f(t))$: $f'(t)=\dfrac{f(t)-t}{t-1}$ & \mk{M}{1} & \\
+This is (i) with $a=1$: $f(x)=1-(x-1)\ln|x-1|+c(x-1)$ & \mk{B}{1} & ft.\\
+$f(0)=0$ gives $c=1$: $f(x)=x-(x-1)\ln|x-1|$ for $x<1$ & \mk{B}{1} & ft.\\
+$f'(x)=-\ln|x-1|$ & \mk{M}{1} & \\
+$f'=0$ only at $x=0$ (as $x<1$), where $y=0$ & \mk{A}{1} & ft.\\
+As $x\to1^-$, $y\to1$ and $\dfrac{\dd y}{\dd x}\to\infty$ & \mk{B}{1} & ft.\\
+Sketch: approaches $(1,1)$ with a vertical tangent; & \mk{B}{1} & Official G1 ft.\\
+minimum at $(0,0)$; & \mk{B}{1} & Official G1 ft.\\
+$y\to\infty$ as $x\to-\infty$. & \mk{B}{1} & Official G1 ft.\\
+\mpart{(b)}
+$f(2)=2$ gives $c=1$, so $f(x)=x-(x-1)\ln|x-1|$ again & \mk{B}{1} & The constant must be found afresh.\\
+$f'=0$ only at $x=2$, where $y=2$ & \mk{B}{1} & ft.\\
+As $x\to1^+$, $y\to1$ and $\dfrac{\dd y}{\dd x}\to\infty$ & \mk{B}{1} & ft.\\
+Sketch: leaves $(1,1)$ with a vertical tangent; & \mk{B}{1} & Official G1 ft.\\
+maximum at $(2,2)$; & \mk{B}{1} & Official G1 ft.\\
+crosses the $x$-axis at some $x>2$ and $y\to-\infty$ as $x\to\infty$. & \mk{B}{1} & Official G1 ft.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.44\linewidth,axis lines=middle,xmin=-2.4,xmax=1.6,ymin=-0.3,ymax=2,xtick={-2,1},ytick={1},
+  xlabel={$x$},ylabel={$y$},tick label style={font=\footnotesize}]
+\addplot[thick,domain=-2.2:0.999,samples=200] {x-(x-1)*ln(1-x)};
+\addplot[only marks,mark=o,mark size=1.6pt] coordinates {(1,1)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.44\linewidth,axis lines=middle,xmin=-0.3,xmax=5.5,ymin=-1,ymax=2.5,xtick={1,2,4},ytick={1,2},
+  xlabel={$x$},ylabel={$y$},tick label style={font=\footnotesize}]
+\addplot[thick,domain=1.001:5,samples=250] {x-(x-1)*ln(x-1)};
+\addplot[only marks,mark=o,mark size=1.6pt] coordinates {(1,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: leaving out the modulus caused trouble later; assuming without reason that the same formula
+holds in (b) as in (a) was common.
+\end{examnotes}
+\verified{the general solution on both sides of $x=a$; the tangent property, $f(0)$, $f(2)$, the derivative, the two
+turning points and the location of the second intercept (about $x=4.6$).}
+
+%% =====================================================================
+\question{6}{A circular road}
+\provenance{official}{\MS, Q6. Working written out here.}
+\qsummary{A road lies between concentric circles of radii $R$ and $R+w$, and $A,B$ are on the outer edge with
+$\angle AOB=2\alpha$, $\frac\pi3\le\alpha\le\frac\pi2$. Show a straight ride leaves the road; analyse a circular-arc path
+from $A$ to $B$ touching the inner edge (radius $R+d$, centre $O'$, angle $2\theta$); approximate the distance saved when
+$w\ll R$.}
+
+\begin{marktable}
+\mpart{(i)}
+The distance from $O$ to the line $AB$ is $(R+w)\cos\alpha$ & \mk{B}{1} & \\
+$0\le\cos\alpha\le\frac12$ on the given range & \mk{M}{1} & \\
+$(R+w)\cos\alpha<\frac12(R+R)=R$, so the midpoint of $AB$ is inside the inner circle. & \mk{E}{1} & Uses $w<R$.\\
+\mpart{(ii)(a)}
+$O'$ lies beyond $O$ with $OO'=d$. In triangle $AOO'$: $(R+d)^2=(R+w)^2+d^2-2d(R+w)\cos(\pi-\alpha)$ & \mk{M}{1}\mk{A}{1} & Cosine rule.\\
+$2Rd=2Rw+w^2+2d(R+w)\cos\alpha$ & \mk{M}{1} & \\
+$d=\dfrac{w(2R+w)}{2\bigl(R-(R+w)\cos\alpha\bigr)}$ & \mk{A}{1} & \\
+\mpart{(b)}
+$\angle O'AO=\alpha-\theta$, and by the sine rule $\dfrac{\sin(\alpha-\theta)}{d}=\dfrac{\sin(\pi-\alpha)}{R+d}$ & \mk{M}{1} & \\
+$\sin(\alpha-\theta)=\dfrac{d\sin\alpha}{R+d}$ & \mk{A}{1} & \\
+\mpart{(iii)}
+$\dfrac dR=\dfrac{\frac wR(2+\frac wR)}{2\bigl(1-(1+\frac wR)\cos\alpha\bigr)}$ & \mk{M}{1} & In terms of $w/R$.\\
+$\approx\dfrac1{1-\cos\alpha}\cdot\dfrac wR$ & \mk{A}{1} & \\
+$1-\cos\alpha\ge\frac12$, so $\dfrac dR$ is also much less than 1. & \mk{E}{1} & The bound on $1-\cos\alpha$ matters.\\
+$\sin(\alpha-\theta)=\dfrac{(d/R)\sin\alpha}{1+d/R}<\dfrac dR$ & \mk{M}{1} & \\
+so $\sin(\alpha-\theta)$ is small and $\alpha-\theta$ is a small (acute) angle, & \mk{M}{1} & \\
+so $\alpha-\theta\approx\sin(\alpha-\theta)$ is much less than 1. & \mk{E}{1} & \\
+\mpart{(iv)}
+$S=2\alpha(R+w)-2\theta(R+d)=2(R+d)(\alpha-\theta)+2\alpha(w-d)$ & \mk{B}{1} & AG.\\
+$\alpha-\theta\approx\dfrac{w\sin\alpha}{R(1-\cos\alpha)}$ & \mk{M}{1} & \\
+$d-w\approx\dfrac{w\cos\alpha}{1-\cos\alpha}$ & \mk{M}{1} & Official line has an extra $1/R$.\\
+$\dfrac{S}{2\alpha(R+w)}=\dfrac{R+d}{R+w}\cdot\dfrac{\alpha-\theta}{\alpha}+\dfrac{w-d}{R+w}
+\approx\dfrac{\sin\alpha}{\alpha(1-\cos\alpha)}\dfrac wR-\dfrac{\cos\alpha}{1-\cos\alpha}\dfrac wR$ & \mk{M}{1} & Divides by the friend's length.\\
+$=\left(\dfrac{\sin\alpha-\alpha\cos\alpha}{\alpha(1-\cos\alpha)}\right)\dfrac wR$ & \mk{A}{1} & AG; only first-order terms kept.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: ``much less than 1'' calls for small-quantity approximations; letting variables ``tend to 0''
+often scored nothing. In (iv) candidates jumped to the printed result without showing the steps.
+\end{examnotes}
+\verified{(i), (ii) and the exact form of $S$ on random data built from coordinates; the leading-order fraction and
+$d-w$ numerically with $w/R=10^{-6}$ at three values of $\alpha$.}
+
+%% =====================================================================
+\question{7}{Rotation matrices}
+\provenance{official}{\MS, Q7. Working written out here.}
+\qsummary{Find the rotations $\mathbf R$ for which $\mathbf R+\mathbf I$ is also a rotation; show that a real $2\times2$
+matrix with $\mathbf S^3=\mathbf I\ne\mathbf S$ has determinant 1 and trace $-1$; deduce that if in addition
+$\mathbf S+\mathbf I$ is a rotation then so is $\mathbf S$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\mathbf R=\begin{pmatrix}\cos\phi&-\sin\phi\\ \sin\phi&\cos\phi\end{pmatrix}$ & \mk{M}{1} & \\
+$\mathbf R+\mathbf I=\begin{pmatrix}1+\cos\phi&-\sin\phi\\ \sin\phi&1+\cos\phi\end{pmatrix}$ & \mk{A}{1} & \\
+It has the form of a rotation only if $(1+\cos\phi)^2+\sin^2\phi=1$ & \mk{M}{1} & Or determinant 1 with that form.\\
+$\cos\phi=-\frac12$: $\phi=120^\circ$ or $240^\circ$ & \mk{A}{1} & \\
+Three such rotations make a whole number of turns, so $\mathbf R^3=\mathbf I$. & \mk{E}{1} & AG.\\
+\mpart{(ii)}
+$(\det\mathbf S)^3=\det(\mathbf S^3)=1$, so $\det\mathbf S=1$ ($\det\mathbf S$ is real). & \mk{B}{1} & AG.\\
+$\mathbf S^2=\begin{pmatrix}a^2+bc&(a+d)b\\ (a+d)c&bc+d^2\end{pmatrix}$, with $bc=ad-1$: $a^2+bc=a(a+d)-1$, $bc+d^2=d(a+d)-1$ & \mk{M}{1} & \\
+$\mathbf S^2=(a+d)\mathbf S-\mathbf I$ & \mk{A}{1} & AG.\\
+$\mathbf S^3=(a+d)\mathbf S^2-\mathbf S$ & \mk{M}{1} & \\
+$\mathbf I=(a+d)\bigl((a+d)\mathbf S-\mathbf I\bigr)-\mathbf S$ & \mk{M}{1} & \\
+$\bigl((a+d)^2-1\bigr)\mathbf S=(a+d+1)\mathbf I$ & \mk{A}{1} & \\
+Suppose $a+d\ne-1$. Then $(a+d-1)\mathbf S=\mathbf I$, so $b=c=0$ (and $a+d\ne1$, else $\mathbf 0=\mathbf I$) & \mk{B}{1} & Official: both brackets non-zero gives $b=c=0$.\\
+and then $ad=1$ & \mk{M}{1} & \\
+and $a=d$ with $a^3=1$, so $a=d=1$, & \mk{A}{1} & \\
+i.e.\ $\mathbf S=\mathbf I$, which is excluded. & \mk{E}{1} & \\
+Hence $a+d=-1$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+If $\mathbf S=\mathbf I$ then $\mathbf S+\mathbf I=2\mathbf I$ is not a rotation, so $a+d=-1$. Let $\mathbf S+\mathbf I$ be the rotation through $\theta$: $a+1=d+1=\cos\theta$, $(a+1)+(d+1)=1$, so $a=d=-\frac12$ & \mk{M}{1} & Uses (ii) and the rotation form.\\
+$b=-c$ and $\det\mathbf S=1$ (or $\sin^2\theta=\frac34$) give $b^2=c^2=\frac34$ & \mk{M}{1} & \\
+$\mathbf S=\begin{pmatrix}-\frac12&\mp\frac{\sqrt3}2\\ \pm\frac{\sqrt3}2&-\frac12\end{pmatrix}$, a rotation & \mk{A}{1} & \\
+through $120^\circ$ or $240^\circ$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the official argument in (ii) assumes that both $(a+d)^2-1$ and $a+d+1$ are non-zero and does not
+mention $a+d=1$, where the equation reads $\mathbf 0=2\mathbf I$. A complete answer disposes of it, as above.
+\item Examiner's report: a zero product of matrices does not force a zero factor; $\mathbf I$ is not the number 1. Many
+assumed in (ii) that $\mathbf S$ is a rotation, which is not given (e.g.
+$\bigl(\begin{smallmatrix}0&-2\\ 1/2&-1\end{smallmatrix}\bigr)$ satisfies (ii)). In (iii) determinant 1 alone does not
+make a matrix a rotation.
+\end{examnotes}
+\verified{the only angles in whole degrees; $\mathbf R+\mathbf I$ orthogonal with determinant 1; $\mathbf R^3=\mathbf I$;
+the identity $\mathbf S^2=(\mathrm{tr}\,\mathbf S)\mathbf S-(\det\mathbf S)\mathbf I$; the non-rotation example.}
+
+%% =====================================================================
+\question{8}{Integrals that approximate e}
+\provenance{official}{\MS, Q8. Working written out here.}
+\qsummary{Differentiate $t^n(1-t)^n$ twice; derive a recurrence for
+$T_n=\int_0^1 t^n(1-t)^n\ee^t/n!\,\dd t$; show $T_n=a_n+b_n\ee$ with integers $a_n,b_n$; bound $T_n$ and deduce that
+$-a_n/b_n\to\ee$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{\dd}{\dd t}\bigl(t^n(1-t)^n\bigr)=nt^{n-1}(1-t)^n-nt^n(1-t)^{n-1}$ & \mk{M}{1} & \\
+Second derivative: $n(n-1)t^{n-2}(1-t)^n-2n^2t^{n-1}(1-t)^{n-1}+n(n-1)t^n(1-t)^{n-2}$ & \mk{A}{1} & \\
+$=nt^{n-2}(1-t)^{n-2}\bigl[(n-1)(1-t)^2-2nt(1-t)+(n-1)t^2\bigr]$ & \mk{M}{1} & \\
+$=nt^{n-2}(1-t)^{n-2}\bigl[(n-1)-2(2n-1)t(1-t)\bigr]$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Integrate by parts with $u=t^n(1-t)^n$, $v=\ee^t/n!$ & \mk{M}{1} & \\
+$T_n=-\dfrac1{n!}\displaystyle\int_0^1\Bigl(\tfrac{\dd}{\dd t}t^n(1-t)^n\Bigr)\ee^t\,\dd t$ (the bracket vanishes at 0 and 1) & \mk{M}{1} & The vanishing term must be noted.\\
+By parts again: $T_n=\dfrac1{n!}\displaystyle\int_0^1\Bigl(\tfrac{\dd^2}{\dd t^2}t^n(1-t)^n\Bigr)\ee^t\,\dd t$ & \mk{M}{1} & Boundary term again zero ($n\ge2$).\\
+Insert (i) & \mk{M}{1} & \\
+$=\displaystyle\int_0^1\Bigl[\frac{t^{n-2}(1-t)^{n-2}}{(n-2)!}-2(2n-1)\frac{t^{n-1}(1-t)^{n-1}}{(n-1)!}\Bigr]\ee^t\,\dd t$ & \mk{M}{1} & Factorials shown.\\
+$T_n=T_{n-2}-2(2n-1)T_{n-1}$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$T_0=\displaystyle\int_0^1\ee^t\,\dd t=\ee-1$ & \mk{B}{1} & \\
+$T_1=\displaystyle\int_0^1 (t-t^2)\ee^t\,\dd t$, with $\int_0^1t\ee^t=1$ & \mk{M}{1} & \\
+and $\displaystyle\int_0^1t^2\ee^t\,\dd t=\ee-2$ & \mk{M}{1} & \\
+$T_1=3-\ee$ & \mk{A}{1} & \\
+$T_0,T_1$ have the form $a+b\ee$ with integers $a,b$ & \mk{B}{1} & Base cases.\\
+$a_n=a_{n-2}-2(2n-1)a_{n-1}$ and $b_n=b_{n-2}-2(2n-1)b_{n-1}$ are then integers, so the form holds for all $n$. & \mk{E}{1} & Two-step induction.\\
+\mpart{(iv)}
+For $0\le t\le1$: $0\le t^n(1-t)^n\le1$ & \mk{M}{1} & \\
+and $0<\ee^t\le\ee$ & \mk{M}{1} & \\
+The integrand lies between 0 and $\ee/n!$, strictly inside except at isolated points, so $0<T_n<\ee/n!$. & \mk{E}{1} & Strictness justified.\\
+$T_n\to0$, so $a_n+b_n\ee\to0$; as $b_n$ is a non-zero integer, $|b_n|\ge1$ and
+$-\dfrac{a_n}{b_n}-\ee=-\dfrac{T_n}{b_n}\to0$. & \mk{E}{1} & Project note: $|b_n|\ge1$ is the point; the official line omits it.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: with printed results, the manipulations must be shown; it must be clear why $a_n$ and $b_n$ are
+integers.
+\end{examnotes}
+\verified{(i) for $n=2,3,6$; $T_0$ to $T_5$ exactly, the recurrence and the bounds; the convergence of $-a_n/b_n$.}
+
+%% =====================================================================
+\question{9}{Three hanging particles}
+\provenance{official}{\MS, Q9. Working written out here.}
+\qsummary{A string over two smooth pulleys at the same height carries masses $m_1>m_2$ at its ends and a mass $M$ fixed
+between the pulleys. In equilibrium, bound $M$, find the ratio in which the point above $M$ divides the line of the
+pulleys, and treat the case $M^2=m_1^2+m_2^2$.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+At $P$: weight $Mg$ down, tensions & \mk{M}{1} & \\
+$m_1g$ towards $Q$ and $m_2g$ towards $R$ (the pulleys are smooth), forming a closed triangle of forces & \mk{A}{1} & \\
+Triangle inequality, strict because the strings are not vertical & \mk{M}{1} & Official dM1.\\
+$M<m_1+m_2$ & \mk{A}{1} & AG.\\
+$m_1^2=m_2^2+M^2-2m_2M\cos\theta_2$ & \mk{M}{1} & Cosine rule.\\
+$\theta_2$ is acute, so $\cos\theta_2>0$ and $m_1^2<m_2^2+M^2$ & \mk{E}{1} & Acuteness must be used.\\
+$M>\sqrt{m_1^2-m_2^2}$ & \mk{A}{1} & AG.\\
+\mpart{(b)}
+$QS=SP\tan\theta_1$ and $SR=SP\tan\theta_2$, so $r=\dfrac{\tan\theta_1}{\tan\theta_2}$ & \mk{M}{1} & \\
+Sine rule (or resolving horizontally): $m_1\sin\theta_1=m_2\sin\theta_2$ & \mk{M}{1} & \\
+$\cos\theta_1=\dfrac{M^2+m_1^2-m_2^2}{2m_1M}$ & \mk{M}{1} & \\
+$\cos\theta_2=\dfrac{M^2+m_2^2-m_1^2}{2m_2M}$ & \mk{M}{1} & \\
+$r=\dfrac{\sin\theta_1}{\sin\theta_2}\cdot\dfrac{\cos\theta_2}{\cos\theta_1}$ & \mk{M}{1} & Official dM1.\\
+$=\dfrac{m_2}{m_1}\cdot\dfrac{m_1}{m_2}\cdot\dfrac{M^2+m_2^2-m_1^2}{M^2+m_1^2-m_2^2}=\dfrac{M^2-m_1^2+m_2^2}{M^2-m_2^2+m_1^2}$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$M^2=m_1^2+m_2^2$: the triangle of forces is right-angled between the two tensions, so $\theta_1+\theta_2=90^\circ$. & \mk{B}{1} & AG.\\
+By (i)(b), $r=m_2^2/m_1^2$ & \mk{M}{1} & \\
+Write $QS=m_2^2\lambda$, $SR=m_1^2\lambda$ & \mk{M}{1} & \\
+Triangles $PSQ$ and $RSP$ are similar, & \mk{M}{1} & Since $\angle QPR=90^\circ$.\\
+so $\dfrac{SP}{QS}=\dfrac{RS}{SP}$ & \mk{M}{1} & \\
+$SP^2=m_1^2m_2^2\lambda^2$, $SP=m_1m_2\lambda$ & \mk{A}{1} & \\
+$QR:SP=(m_1^2+m_2^2):m_1m_2$ & \mk{A}{1} & In terms of $m_1,m_2$ only.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (ii): $QR:SP=\tan\theta_1+\tan\theta_2$ with $\tan\theta_1=m_2/m_1$ and $\tan\theta_2=m_1/m_2$.
+\item Examiner's report: marks were often lost for not justifying the triangle inequality, for not using acuteness, and
+for not saying that the tension is the same on both sides of a pulley.
+\end{examnotes}
+\verified{equilibrium and the formula for $r$ on 200 random mass triples; (ii) on a numerical case.}
+
+%% =====================================================================
+\question{10}{Bead on a wire in an accelerating train}
+\provenance{official}{\MS, Q10. Working written out here.}
+\qsummary{A bead slides on a smooth parabolic wire $ky=x^2$ fixed in a train accelerating westwards at $a$ ($x$ pointing
+east). Explain why it cannot stay at the origin, find an energy-like integral, the greatest height reached and the greatest
+speed relative to the train.}
+
+\begin{marktable}
+\mpart{(i)}
+To stay at rest in the train the bead would need the train's horizontal acceleration $a$. & \mk{E}{1} & \\
+At the origin the wire is horizontal, so its reaction is vertical: no horizontal force acts. & \mk{E}{1} & \\
+\mpart{(ii)}
+Acceleration of the bead relative to the ground: $(\ddot x-a,\;\ddot y)$ & \mk{B}{1} & Sign from the westward motion.\\
+Resolve along the wire (tangent at angle $\psi$ to the horizontal; the reaction has no component) & \mk{M}{1} & \\
+$m(\ddot x-a)\cos\psi+m\ddot y\sin\psi=-mg\sin\psi$ & \mk{A}{1}\mk{A}{1} & Each side.\\
+$\dot y=\dot x\tan\psi$ & \mk{M}{1} & \\
+$\dot x(\ddot x-a)+\dot x\tan\psi\,(\ddot y+g)=0$ & \mk{M}{1} & \\
+$\dot x(\ddot x-a)+\dot y(\ddot y+g)=0$ & \mk{A}{1} & AG.\\
+$\dfrac{\dd}{\dd t}\Bigl(\tfrac12(\dot x^2+\dot y^2)-ax+gy\Bigr)=\dot x(\ddot x-a)+\dot y(\ddot y+g)=0$ & \mk{M}{1} & Or integrates.\\
+so the bracket is constant. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Initially all terms are zero: $\tfrac12(\dot x^2+\dot y^2)-ax+gy=0$ throughout & \mk{M}{1} & \\
+At maximum height $\dot y=0$; since $\dot y=2x\dot x/k$ and $x\neq0$ there, $\dot x=0$ & \mk{M}{1} & \\
+$ax=gy$, so $g^2y^2=a^2x^2=a^2ky$ & \mk{M}{1} & \\
+$b=\dfrac{a^2k}{g^2}$ & \mk{A}{1} & \\
+\mpart{(iv)}
+$\dot x^2+\dot y^2=2(ax-gy)$ & \mk{M}{1} & Official line prints $+gy$.\\
+$=2\Bigl(ax-\dfrac{gx^2}k\Bigr)=-\dfrac{2g}k\Bigl(x-\dfrac{ak}{2g}\Bigr)^2+\dfrac{a^2k}{2g}$ & \mk{M}{1}\mk{A}{1} & Or differentiation.\\
+Greatest speed $a\sqrt{\dfrac k{2g}}$ & \mk{A}{1} & \\
+at $x=\dfrac{ak}{2g}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: (iv) may be done with a fictitious force $ma$ eastwards in the train frame; (ii) is then the energy
+equation, but the printed differential relation must still be obtained.
+\item Examiner's report: the commonest error was to claim $\ddot x=a$ and $\ddot y=-g$, as if the wire exerted no force.
+\end{examnotes}
+\verified{simulation of the bead from rest for three sets of $(a,k,g)$: the invariant, the greatest height, the greatest
+speed and where it occurs.}
+
+%% =====================================================================
+\question{11}{Train seating}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{$n$ passengers with allocated seats board in order; the first sits at random, and each later one takes their own
+seat if free and otherwise a random free seat. Find the probability that the last, and then the last but one, gets their
+own seat.}
+
+\begin{marktable}
+\mpart{(i)}
+$P_2=\frac12$ & \mk{B}{1} & \\
+$T_3$ gets $S_3$ if $T_1$ takes $S_1$, or $T_1$ takes $S_2$ and $T_2$ then takes $S_1$ & \mk{M}{1} & \\
+$P_3=\frac13+\frac13\cdot\frac12=\frac12$ & \mk{A}{1} & \\
+\mpart{(ii)}
+If $T_1$ sits in $S_k$ ($1<k<n$), then $T_2,\dots,T_{k-1}$ all get their own seats. & \mk{E}{1} & \\
+When $T_k$ arrives the position is that of a train with $n-k+1$ seats, with $T_k$ as the first passenger and $S_1$ as
+``their'' seat. & \mk{E}{1} & \\
+$T_1$ sits in $S_1$ with probability $\frac1n$, and then everyone else gets their own seat: contribution $\frac1n$ & \mk{M}{1} & \\
+$\Prob(T_1\text{ in }S_k\text{ and }T_n\text{ in }S_n)=\frac1nP_{n-k+1}$ & \mk{M}{1} & $T_1$ in $S_n$ contributes 0.\\
+$P_n=\dfrac1n+\displaystyle\sum_{k=2}^{n-1}\frac1nP_{n-k+1}=\frac1n\Bigl(1+\sum_{r=2}^{n-1}P_r\Bigr)$ & \mk{A}{1} & AG; reindexing shown.\\
+\mpart{(iii)}
+$P_n=\frac12$ & \mk{B}{1} & \\
+True for $n=2$. Suppose $P_r=\frac12$ for all $2\le r<n$: & \mk{M}{1} & Strong induction.\\
+$P_n=\frac1n\bigl(1+(n-2)\cdot\frac12\bigr)=\frac12$ & \mk{A}{1} & \\
+so by (strong) induction $P_n=\frac12$ for all $n\ge2$. & \mk{E}{1} & Conclusion correctly worded.\\
+\mpart{(iv)}
+$Q_2=\frac12$ & \mk{B}{1} & \\
+For $1<k<n-1$: $\Prob(T_{n-1}\text{ in }S_{n-1}\mid T_1\text{ in }S_k)=Q_{n-k+1}$ & \mk{M}{1} & \\
+It is 1 if $T_1$ takes $S_1$ or $S_n$, and 0 if $T_1$ takes $S_{n-1}$ & \mk{M}{1} & \\
+$Q_n=\dfrac1n\Bigl(2+\displaystyle\sum_{k=2}^{n-2}Q_{n-k+1}\Bigr)=\frac1n\Bigl(2+\sum_{r=3}^{n-1}Q_r\Bigr)$ & \mk{A}{1} & \\
+$Q_3=\frac23$ (only $T_1$ in $S_2$ displaces $T_2$) & \mk{B}{1} & Base case.\\
+Suppose $Q_r=\frac23$ for $3\le r<n$: & \mk{M}{1} & \\
+$Q_n=\frac1n\bigl(2+(n-3)\cdot\frac23\bigr)=\frac23$ & \mk{A}{1} & \\
+so $Q_n=\frac23$ for all $n\ge3$ (and $Q_2=\frac12$). & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: a symmetry argument gives the same values (the last passenger's seat is decided by which of $S_1,S_n$
+is taken first; for $T_{n-1}$, by which of $S_1,S_{n-1},S_n$). The question asks for induction in (iii).
+\item Examiner's report: some read $P_n$ as tied to one fixed train size; the difference between weak and strong induction
+cost many the last mark of (iii).
+\end{examnotes}
+\verified{$P_n$ and $Q_n$ for $n=2,\dots,8$ by exact enumeration of every possible boarding.}
+
+%% =====================================================================
+\question{12}{Games and matches}
+\provenance{official}{\MS, Q12. Working written out here.}
+\qsummary{Probability of winning a match in which games can be drawn, then one decided by a two-game lead; then compare a
+``cautious'' and a ``bold'' one-player token game.}
+
+\begin{marktable}
+\mpart{(i)}
+A wins at game $n$ with probability $p_{\rm A}(1-p_{\rm A}-p_{\rm B})^{n-1}$ & \mk{B}{1} & \\
+Sum over $n\ge1$ & \mk{M}{1} & \\
+a geometric series with first term $p_{\rm A}$ & \mk{M}{1} & \\
+and ratio $1-p_{\rm A}-p_{\rm B}$, which lies strictly between 0 and 1 & \mk{M}{1} & \\
+$\dfrac{p_{\rm A}}{p_{\rm A}+p_{\rm B}}$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+The difference in games won starts at 0 and changes by exactly 1 each game, & \mk{E}{1} & \\
+so it can be $\pm2$ only after an even number of games. & \mk{E}{1} & \\
+Take the games in pairs while the difference is 0: & \mk{M}{1} & \\
+AA wins for A ($p^2$), BB wins for B ($q^2$), AB or BA leaves things level & \mk{M}{1} & This is (i) with $p_{\rm A}=p^2$, $p_{\rm B}=q^2$.\\
+$0<p^2+q^2<1$ (for $0<p<1$) & \mk{M}{1} & \\
+$\Prob(\text{A wins})=\dfrac{p^2}{p^2+q^2}$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Cautious: the first round must be won (probability $p$) & \mk{M}{1} & \\
+Then, from 2 tokens, the player needs a lead of two either way, as in (ii) & \mk{M}{1} & \\
+$\Prob(\text{win})=\dfrac{p^3}{p^2+q^2}$ & \mk{A}{1} & \\
+Bold: the only way to win is to double twice in a row & \mk{M}{1} & \\
+$\Prob(\text{win})=p^2$ & \mk{A}{1} & \\
+$p^2-\dfrac{p^3}{p^2+q^2}=\dfrac{2p^4-3p^3+p^2}{p^2+q^2}$ & \mk{M}{1} & Difference of the two.\\
+$=\dfrac{p^2(2p-1)(p-1)}{p^2+q^2}$ & \mk{M}{1} & Factorises.\\
+For $\frac12<p<1$ this is negative: the cautious version is more likely to be won. & \mk{E}{1} & AG.\\
+For $0<p<\frac12$ it is positive: the bold version is more likely to be won. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: dividing $\Prob(\text{A wins a game})$ by $\Prob(\text{someone wins it})$ needs much more
+justification than was usually given. The implications in the last part must run \emph{from} the condition on $p$
+\emph{to} the comparison, not the reverse.
+\end{examnotes}
+\verified{the series in (i) numerically; both match probabilities against a solved Markov chain for five values of $p$;
+the factorisation.}
+
+\end{document}

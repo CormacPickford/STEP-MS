@@ -1,0 +1,835 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1993}{II}{https://step.maths.org/sites/default/files/stepdbquestions/93/93-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/93/93-S2.tex}
+
+\newcommand{\self}{\provenance{self}{Written for this project. No official scheme or published solution by a recognised
+source was found for this question.}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1993}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Scan of the original: & \href{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/Old-Format/1993\%20STEP\%202\%20-\%20Further\%20A.pdf}{Physics \& Maths Tutor, ``1993 STEP 2 -- Further A''}
+\end{tabular}}\\[2pt]
+The database copy is retyped; every question was checked against the scan.
+
+\textbf{Provenance.} No official mark scheme, hints or solutions for 1993 were found, and S.~Siklos, \emph{Advanced
+Problems in Mathematics}, has no 1993 Paper II question in its contents. Every scheme in this document is
+\textbf{self-generated}: the solutions were worked from first principles. Final answers and key intermediate results
+were checked by computer algebra, exhaustive search or numerical work (\texttt{1993/verify/verify\_1993\_S2.py},
+59 checks, all pass). K.~McNulty's unreviewed worked solutions (\emph{Beyond STEP}, 1993) were consulted afterwards on
+Question~4 only, as a cross-check; no text or method was taken from them.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\gradeboundaries{}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}); none are invented here.}
+
+\subsection*{Errata and cautions}
+\textbf{Slips in the database copy} (the original printing is correct):
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q8:} ``put $b_1=a_2$'' should read $b_1=a_1$.
+\item \textbf{Q13:} $P_3$ is free to move ``between $P_1$ and $P_3$''; it should be between $P_1$ and $P_2$.
+\item Cosmetic: ``socres'' (Q1), ``resectively'' (Q12), ``the bus arrive empty'' (Q16). The database numbers the parts
+of Q3 and Q16 as (i), (ii); the original uses (a), (b).
+\end{itemize}
+\textbf{A difficulty in the original paper:}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q4(iii):} the value one is evidently meant to find, $d=1$, needs $v_2=-v_1/(2\sqrt{10})<0$, which is not
+possible if $v_2$ is a speed. See the question for how to mark it.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule\endhead
+1 & Colonel Blotto & $(9,0,0)$ never wins; no triple beats both of Adam's pair.\\
+2 & Two integrals & $2\pi,\ \pi,\ 0$; $\sqrt{x^2+x}+\ln(\sqrt x+\sqrt{x+1})+C$.\\
+3 & Two Riccati equations & $y=\dfrac{2c-3\ee^{5x}}{3(\ee^{5x}+c)}$;\quad $y=\dfrac{kx^2+1}{x(kx^2-1)}$.\\
+4 & Skew lines and two aircraft & (i) 1; (iii) 1 (needs $v_2<0$), otherwise $\sqrt{26}/5$.\\
+5 & Equiangular spiral & one turn $\sec\alpha\,(\ee^{2\pi\cot\alpha}-1)$; inner part $\sec\alpha$.\\
+6 & Matrix assertions & false, false, true, false.\\
+7 & $2a^2+b^2=5c^2$ & only $a=b=c=0$ (descent).\\
+8 & AM--GM inequality & proof.\\
+9 & Arguments of complex numbers & proof.\\
+10 & Reducing a conic & $\vect a=(1,-1)^{\mathsf T}$, $c=\frac15$.\\
+11 & Motion in a liquid & proofs.\\
+12 & Sphere in a wedge & proofs.\\
+13 & Charged beads on a wire & proofs.\\
+14 & Ball in a room & proof.\\
+15 & Rounding and truncation & $0.180$; $\approx1$; 443 numbers.\\
+16 & Passengers and buses & $\frac14(\frac34)^{n-1}$; $\ee^{-20}20^m/m!$; method (value $\approx0.19$).\\
+\bottomrule
+\end{longtable}}
+\tableofcontents
+
+%% =====================================================================
+\question{1}{The game of Colonel Blotto}
+\self
+\qsummary{Two players split 9 into three non-negative integers; components are compared one by one. Show Betty can
+always win if she sees Adam's triple, that Adam has a triple that never wins, and that two given triples together
+cannot both be beaten by one reply.}
+\begin{marktable}
+\mpart{Betty can always win}
+Let $a_i$ be a largest component of Adam's triple. Since the sum is 9, $a_i\ge3$.
+& \mk{B}{1} & Any component $\ge2$ is enough. \\
+Betty takes $b_i=a_i-2$, and adds 1 to each of the other two: $b_j=a_j+1$, $b_k=a_k+1$.
+& \mk{M}{1}\mk{A}{1} & Any valid general strategy (cases are fine if complete). \\
+These are non-negative and sum to $9$, so the choice is legal;
+& \mk{E}{1} & Legality must be addressed. \\
+Betty scores on $j$ and $k$, Adam only on $i$: Betty wins $2$--$1$.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\mpart{A triple with which Adam never wins}
+Choose $(9,0,0)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Adam can score at most one point (the first). If $b_1<9$ then Betty has $b_2+b_3>0$, so she scores at least one
+point;
+& \mk{M}{1}\mk{E}{1} & \\
+if $b_1=9$ no point is scored. So Adam never wins.
+& \mk{E}{1} & Both cases needed. \\
+\mpart{The two triples $(5,3,1)$ and $(3,1,5)$}
+To beat $(a_1,a_2,a_3)$ with the same total, Betty must exceed it in exactly two places: exceeding in only one and
+losing none is impossible with equal totals, and exceeding in three is impossible.
+& \mk{M}{1}\mk{E}{1} & The key reduction. \\
+To beat $(5,3,1)$ she needs two of $b_1\ge6,\ b_2\ge4,\ b_3\ge2$.
+& \mk{B}{1} & \\
+To beat $(3,1,5)$ she needs two of $b_1\ge4,\ b_2\ge2,\ b_3\ge6$.
+& \mk{B}{1} & \\
+The pairs $\{b_1\ge6,b_2\ge4\}$ and $\{b_1\ge4,b_3\ge6\}$ already total at least $10$, so are impossible.
+& \mk{M}{1}\mk{A}{1} & \\
+Remaining combinations force: $(b_1,b_2,b_3)\ge(6,2,2)$, total $\ge10$;\quad $(6,0,6)$, total $\ge12$;\quad
+$(4,4,2)$, total $\ge10$;\quad $(0,4,6)$, total $\ge10$.
+& \mk{M}{1}\mk{A}{1} & All four cases. \\
+All exceed 9, so no triple beats both, and Adam wins.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Other never-winning triples exist and earn full marks if justified.
+\item Checking particular replies only, in the last part, earns at most the B marks.
+\end{examnotes}
+\verified{exhaustive search over all 55 triples: the strategy, $(9,0,0)$, and that no reply beats both.}
+
+%% =====================================================================
+\question{2}{Two integrals}
+\self
+\qsummary{Evaluate $\int_0^{2\pi}\cos mx\cos nx\,\dd x$ for all integers $m,n$, and integrate $\sqrt{1+1/x}$.}
+\begin{marktable}
+\mpart{(i)}
+$\cos mx\cos nx=\tfrac12\bigl[\cos(m-n)x+\cos(m+n)x\bigr]$.
+& \mk{M}{1}\mk{A}{1} & \\
+For integer $k\ne0$, $\int_0^{2\pi}\cos kx\,\dd x=\bigl[\tfrac{\sin kx}k\bigr]_0^{2\pi}=0$; for $k=0$ it is $2\pi$.
+& \mk{M}{1}\mk{E}{1} & \\
+$m\ne\pm n$: the integral is $0$.
+& \mk{A}{1} & \\
+$m=\pm n\ne0$: the integral is $\pi$.
+& \mk{B}{1}\mk{B}{1} & Both $m=n$ and $m=-n$. \\
+$m=n=0$: the integral is $2\pi$.
+& \mk{B}{1} & \\
+\mpart{(ii), for $x>0$}
+Substitute $x=\sinh^2t$ $(t>0)$, $\dd x=2\sinh t\cosh t\,\dd t$;
+& \mk{M}{1}\mk{A}{1} & Or $u=\sqrt{1+1/x}$ then partial fractions. \\
+$\sqrt{1+1/x}=\coth t$,
+& \mk{A}{1} & \\
+$I=\displaystyle\int2\cosh^2t\,\dd t$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\displaystyle\int(1+\cosh2t)\,\dd t$
+& \mk{M}{1} & \\
+$=t+\sinh t\cosh t+C$
+& \mk{A}{1} & \\
+$t=\arsinh\sqrt x=\ln\bigl(\sqrt x+\sqrt{x+1}\bigr)$,\quad $\sinh t\cosh t=\sqrt{x(x+1)}$.
+& \mk{M}{1}\mk{A}{1} & Return to $x$. \\
+$I=\sqrt{x^2+x}+\ln\bigl(\sqrt x+\sqrt{x+1}\bigr)+C$.
+& \mk{A}{1}\mk{A}{1} & Each term. Equivalent: $\tfrac12\ln\lvert2x+1+2\sqrt{x^2+x}\rvert$. Penalise a missing $+C$ by one. \\
+\mpart{The range $x<-1$}
+There the same bracket with the opposite sign is an antiderivative:
+$I=-\Bigl[\sqrt{x^2+x}+\tfrac12\ln\lvert2x+1+2\sqrt{x^2+x}\rvert\Bigr]+C$.
+& \mk{B}{1} & The integrand also exists for $x\le-1$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item With $u=\sqrt{1+1/x}$: $I=\dfrac{u}{u^2-1}+\dfrac12\ln\left|\dfrac{u+1}{u-1}\right|+C$.
+\item It is likely that only $x>0$ was expected; the last B1 rewards completeness.
+\end{examnotes}
+\verified{(i) by quadrature for all $m,n\in[-4,4]$; (ii) derivatives on both ranges.}
+
+%% =====================================================================
+\question{3}{Two Riccati equations}
+\self
+\qsummary{Solve two first-order non-linear differential equations using the substitutions given.}
+\begin{marktable}
+\mpart{(i)}
+$y=-\dfrac{u'}{3u}\Rightarrow y'=-\dfrac{u''}{3u}+\dfrac{u'^2}{3u^2}$
+& \mk{M}{1}\mk{A}{1} & \\
+$y'-y-3y^2=-\dfrac{u''}{3u}+\dfrac{u'}{3u}=-2$
+& \mk{M}{1}\mk{A}{1} & The squared terms cancel. \\
+$u''-u'-6u=0$
+& \mk{A}{1} & \\
+$u=A\ee^{3x}+B\ee^{-2x}$
+& \mk{M}{1}\mk{A}{1} & \\
+$y=-\dfrac{3A\ee^{3x}-2B\ee^{-2x}}{3\bigl(A\ee^{3x}+B\ee^{-2x}\bigr)}$
+& \mk{A}{1} & \\
+Only the ratio matters: with $c=B/A$, $y=\dfrac{2c-3\ee^{5x}}{3(\ee^{5x}+c)}$, together with $y=\frac23$ (the case
+$A=0$).
+& \mk{E}{1} & One arbitrary constant. \\
+\mpart{(ii)}
+$y'=-\dfrac1{x^2}-\dfrac{v'}{v^2}$
+& \mk{M}{1} & \\
+$x^2y'+xy+x^2y^2=-1-\dfrac{x^2v'}{v^2}+1+\dfrac xv+1+\dfrac{2x}v+\dfrac{x^2}{v^2}$
+& \mk{M}{1}\mk{A}{1} & \\
+Setting this equal to 1 and multiplying by $v^2/x^2$: $v'-\dfrac{3v}x=1$.
+& \mk{M}{1}\mk{A}{1} & Linear equation. \\
+Integrating factor $x^{-3}$: $\bigl(vx^{-3}\bigr)'=x^{-3}$,
+& \mk{M}{1}\mk{A}{1} & \\
+$v=Cx^3-\tfrac12x$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y=\dfrac1x+\dfrac{1}{Cx^3-\frac12x}=\dfrac{kx^2+1}{x(kx^2-1)}$ with $k=2C$.
+& \mk{A}{1} & Any equivalent form. \\
+The solution $y=1/x$ (limit $k\to\infty$, ``$v=\infty$'') also satisfies the equation.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Two arbitrary constants left in the answer to (i) loses the final E mark.
+\item The special solutions $y=\frac23$ and $y=1/x$ are lost by a single-constant formula; reward noticing them.
+\end{examnotes}
+\verified{both general solutions and the special solutions substituted back symbolically.}
+
+%% =====================================================================
+\question{4}{Skew lines and two aircraft}
+\self
+\qsummary{Justify the formula for the distance between two skew lines and use it; derive the closest distance between
+two aircraft flying along such lines; then find how close the second pilot can get by choosing the speed.}
+\begin{marktable}
+\mpart{The sketch and explanation}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[thick] (0,0)--(5,0.6) node[right]{$\ell_1$};
+\draw[thick] (1,3.4)--(5,2.2) node[right]{$\ell_2$};
+\draw[thick,dashed] (2.5,0.3)--(2.5,2.95);
+\fill (2.5,0.3) circle(1.6pt) node[below]{$F_1$};
+\fill (2.5,2.95) circle(1.6pt) node[above]{$F_2$};
+\fill (0.8,0.096) circle(1.6pt) node[below]{$\vect p_1$};
+\fill (4.4,2.38) circle(1.6pt) node[above]{$\vect p_2$};
+\draw[-{Stealth}] (0.8,0.096)--(4.4,2.38);
+\node[right] at (2.5,1.9) {$\parallel\vect m_1\times\vect m_2$};
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1} & Common perpendicular shown meeting both lines at right angles. \\
+The shortest join $F_1F_2$ is perpendicular to both lines, so is parallel to
+$\vect n=\vect m_1\times\vect m_2\ne\vect0$,
+& \mk{E}{1} & \\
+and its length is the projection of $\vect p_1-\vect p_2$ (or of any join) on $\hat{\vect n}$:
+$\dfrac{|(\vect p_1-\vect p_2)\cdot\vect n|}{|\vect n|}$.
+& \mk{E}{1} & AG. \\
+\mpart{(i)}
+$\vect m_1\times\vect m_2=\dfrac{1}{5\sqrt{10}}(3,-4,-12)$, \quad $\vect p_1-\vect p_2=(1,1,1)$
+& \mk{M}{1}\mk{A}{1} & \\
+distance $=\dfrac{|3-4-12|}{13}=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+Write $\vect P=\vect p_1-\vect p_2$, $\vect V=v_1\vect m_1-v_2\vect m_2\ne\vect0$. Separation at time $t$:
+$\vect P+t\vect V$.
+& \mk{M}{1} & \\
+$|\vect P+t\vect V|^2=|\vect P|^2+2t\,\vect P\cdot\vect V+t^2|\vect V|^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+least when $t=-\vect P\cdot\vect V/|\vect V|^2$,
+& \mk{M}{1} & Complete the square or differentiate. \\
+$d^2=\dfrac{|\vect P|^2|\vect V|^2-(\vect P\cdot\vect V)^2}{|\vect V|^2}$.
+& \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$|\vect P|^2=3$, $\vect P\cdot\vect V=v_1\bigl(\tfrac75+\tfrac{2w}{\sqrt{10}}\bigr)$,
+$|\vect V|^2=v_1^2\bigl(1+\tfrac{18w}{5\sqrt{10}}+w^2\bigr)$, where $w=v_2/v_1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$d^2=3-f(w)$, \ $f(w)=\dfrac{\bigl(\frac75+\frac{2w}{\sqrt{10}}\bigr)^2}{1+\frac{18w}{5\sqrt{10}}+w^2}$; set
+$f'(w)=0$.
+& \mk{M}{1} & Differentiate with respect to $v_2$ (or $w$). \\
+$f'(w)\propto-\bigl(\tfrac75+\tfrac{2w}{\sqrt{10}}\bigr)\Bigl(\tfrac{26}{25\sqrt{10}}+\tfrac{52}{25}w\Bigr)$
+& \mk{M}{1}\mk{A}{1} & The first factor gives the maximum of $d$. \\
+so the minimum of $d^2$ over all real $w$ is at $w=-\dfrac1{2\sqrt{10}}$, where $f=2$ and $d=1$.
+& \mk{A}{1} & \\
+But $w<0$ means $A_2$ moving in the direction $-\vect m_2$. For a speed $v_2\ge0$, $d^2$ increases with $v_2$, so the
+least value is at $v_2=0$: $d=\dfrac{\sqrt{26}}5\approx1.02$.
+& \mk{E}{1}\mk{A}{1} & See the note below: do not penalise an answer of $1$ twice. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{The difficulty.} $d=1$ requires both aircraft to reach the feet of the common perpendicular at the same
+time; $A_1$ passes its foot at $t=-20/(13v_1)<0$ and $A_2$ would pass its foot at a \emph{positive} time unless $v_2<0$.
+Part (iii) was presumably meant to give $1$. A candidate who finds $v_2=-v_1/(2\sqrt{10})$ and states $d=1$ should, in
+our judgement, lose at most the final E and A marks, and not even those if $v_2$ is explicitly treated as a signed
+velocity component. A candidate who finds $\sqrt{26}/5$ with a correct argument earns full marks.
+\item Saying ``$1$, by part (i)'' without showing that some $v_2$ attains it earns at most 1 mark in (iii).
+\item The flight is taken to include times before $t=0$ (as the formula in (ii) requires). With $t\ge0$ only, the
+aircraft are never closer than $\sqrt3$ for any $v_2\ge0$; credit a clear statement of this.
+\end{examnotes}
+\verified{(i); formula (ii) at random speeds; the stationary value, its location, and the monotonic increase for
+$v_2\ge0$.}
+
+%% =====================================================================
+\question{5}{The equiangular spiral}
+\self
+\qsummary{Use a small right-angled triangle to find the angle between a polar curve and the radius; apply this to
+$r=\ee^{\theta\cot\alpha}$, sketch it, and find two arc lengths.}
+\begin{marktable}
+\mpart{The angle}
+$QR=(r+\delta r)\sin\delta\theta$, \quad $PR=(r+\delta r)\cos\delta\theta-r$.
+& \mk{B}{1}\mk{B}{1} & \\
+$\tan\angle QPR=\dfrac{(r+\delta r)\sin\delta\theta}{(r+\delta r)\cos\delta\theta-r}
+\approx\dfrac{r\,\delta\theta}{\delta r}$ to first order,
+& \mk{M}{1}\mk{A}{1} & $\sin\delta\theta\approx\delta\theta$, $\cos\delta\theta\approx1$. \\
+and as $Q\to P$ the chord $PQ$ tends to the tangent, so the curve cuts $OP$ at $\tan^{-1}\bigl(r\,\dfrac{\dd\theta}{\dd r}\bigr)$.
+& \mk{E}{1} & AG. The limit must be mentioned. \\
+\mpart{The spiral}
+$\dfrac{\dd r}{\dd\theta}=r\cot\alpha$,
+& \mk{B}{1} & \\
+so $r\dfrac{\dd\theta}{\dd r}=\tan\alpha$ and the angle is $\alpha$ for every $\theta$.
+& \mk{M}{1}\mk{E}{1} & AG. \\
+\mpart{Sketch}
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\draw[->] (-5.2,0)--(5.6,0); \draw[->] (0,-4)--(0,3.4);
+\draw[thick,domain=-14:7.6,samples=300,variable=\t] plot ({exp(0.18*\t)*cos(\t r)},{exp(0.18*\t)*sin(\t r)});
+\fill (1,0) circle(2.5pt) node[below right]{$1$};
+\node[below left] at (-0.1,-0.5) {$O$}; \draw[very thin] (-0.25,-0.55)--(0,0);
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1}\mk{B}{1} & Outward spiral, anticlockwise with $\theta$; winds infinitely often into $O$. \\
+\mpart{Lengths}
+$\Bigl(\dfrac{\dd s}{\dd\theta}\Bigr)^2=r^2(1+\cot^2\alpha)$,
+& \mk{M}{1} & \\
+$\dfrac{\dd s}{\dd\theta}=\dfrac{r}{\sin\alpha}$.
+& \mk{A}{1} & \\
+One turn from $r=1$ is $0\le\theta\le2\pi$:
+& \mk{B}{1} & \\
+$s=\dfrac1{\sin\alpha}\displaystyle\int_0^{2\pi}\ee^{\theta\cot\alpha}\,\dd\theta$
+& \mk{M}{1} & \\
+$=\dfrac{\tan\alpha}{\sin\alpha}\bigl(\ee^{2\pi\cot\alpha}-1\bigr)$
+& \mk{A}{1} & \\
+$=\sec\alpha\,\bigl(\ee^{2\pi\cot\alpha}-1\bigr)$.
+& \mk{A}{1} & \\
+$r\le1$ is $-\infty<\theta\le0$:
+& \mk{B}{1} & \\
+$s=\dfrac1{\sin\alpha}\displaystyle\int_{-\infty}^{0}\ee^{\theta\cot\alpha}\,\dd\theta$,
+& \mk{M}{1}\mk{E}{1} & Improper integral; the limit must converge. \\
+$=\sec\alpha$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The inner part has finite length although it goes round $O$ infinitely often.
+\end{examnotes}
+\verified{the angle numerically at three points; both lengths by quadrature.}
+
+%% =====================================================================
+\question{6}{Four assertions about $2\times2$ matrices}
+\self
+\qsummary{Decide, with proof or counterexample, four statements about non-zero real $2\times2$ matrices.}
+\begin{marktable}
+\mpart{(i) False}
+$\vect A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$, $\vect B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$.
+& \mk{M}{1}\mk{A}{1} & Any valid pair. \\
+$\vect{AB}=\vect0$
+& \mk{A}{1} & \\
+but $\vect{BA}=\begin{pmatrix}0&0\\1&0\end{pmatrix}\ne\vect0$.
+& \mk{E}{1} & \\
+State: false.
+& \mk{B}{1} & \\
+\mpart{(ii) False}
+$(\vect A-\vect B)(\vect A+\vect B)=\vect A^2+\vect{AB}-\vect{BA}-\vect B^2$
+& \mk{M}{1}\mk{A}{1} & \\
+so it fails whenever $\vect{AB}\ne\vect{BA}$; e.g.\ $\vect A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$,
+$\vect B=\begin{pmatrix}0&0\\1&0\end{pmatrix}$,
+& \mk{M}{1}\mk{A}{1} & A specific example is required. \\
+where $\vect{AB}-\vect{BA}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\ne\vect0$. False.
+& \mk{E}{1} & \\
+\mpart{(iii) True}
+If $\det\vect A\ne0$ then $\vect{AX}=\vect0\Rightarrow\vect X=\vect A^{-1}\vect0=\vect0$.
+& \mk{M}{1}\mk{E}{1} & ``Only if''. \\
+If $\det\vect A=0$, write $\vect A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $ad=bc$, and take
+$\vect X=\begin{pmatrix}-b&0\\a&0\end{pmatrix}$, or $\begin{pmatrix}d&0\\-c&0\end{pmatrix}$ if $a=b=0$.
+& \mk{M}{1}\mk{A}{1} & ``If''. \\
+Then $\vect{AX}=\vect0$ and $\vect X\ne\vect0$ since $\vect A\ne\vect0$. True.
+& \mk{E}{1} & \\
+\mpart{(iv) False}
+Take $\vect A=\vect I$, $\vect B=-2\vect I$:\quad $\vect X^2+\vect X-2\vect I=\vect0$.
+& \mk{M}{1}\mk{A}{1} & Any valid counterexample. \\
+$\vect X=\vect I$, $-2\vect I$ and $\begin{pmatrix}1&0\\0&-2\end{pmatrix}$ all satisfy it,
+& \mk{M}{1}\mk{A}{1} & At least three solutions exhibited. \\
+so there are more than two solutions (in fact infinitely many, e.g.\
+$\bigl(\begin{smallmatrix}1&t\\0&-2\end{smallmatrix}\bigr)$). False.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The matrices $\vect A$, $\vect B$, $\vect X$ must be non-zero; a counterexample using a zero matrix earns no credit.
+\end{examnotes}
+\verified{all counterexamples; the construction in (iii) on random singular matrices.}
+
+%% =====================================================================
+\question{7}{$2a^2+b^2=5c^2$}
+\self
+\qsummary{Using residues modulo 5 and repeated divisibility, show that the equation has only the zero solution in
+integers.}
+\begin{marktable}
+\mpart{$5\mid a$ and $5\mid b$}
+$2a^2+b^2\equiv0\pmod5$.
+& \mk{M}{1}\mk{A}{1} & \\
+Squares modulo 5 are $0,1,4$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $2a^2\equiv0,2,3$
+& \mk{A}{1} & \\
+and $-b^2\equiv0,4,1$.
+& \mk{A}{1} & Or a table of all residue pairs. \\
+The only common value is $0$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $a\equiv b\equiv0\pmod5$.
+& \mk{E}{1} & AG. \\
+\mpart{Only the zero solution}
+Put $a=5a'$, $b=5b'$: then $25(2a'^2+b'^2)=5c^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $c^2=5(2a'^2+b'^2)$, and since 5 is prime, $5\mid c$.
+& \mk{M}{1}\mk{E}{1} & Primality used. \\
+With $c=5c'$: $2a'^2+b'^2=5c'^2$, the same equation.
+& \mk{M}{1}\mk{A}{1} & \\
+Suppose $(a,b,c)\ne(0,0,0)$, and let $5^k$ be the highest power of 5 dividing all three (finite).
+& \mk{M}{1}\mk{E}{1} & \\
+Then $(a,b,c)/5^k$ is a solution, so by the above all three are divisible by 5,
+& \mk{M}{1}\mk{E}{1} & \\
+contradicting the choice of $k$. Hence $a=b=c=0$.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``We can keep dividing for ever'' is acceptable for the descent if it is said why this forces zero.
+\end{examnotes}
+\verified{all residue pairs; no non-zero solution with $|a|,|b|\le400$.}
+
+%% =====================================================================
+\question{8}{The AM--GM inequality by induction}
+\self
+\qsummary{Prove the two-number inequality, extend it to $2^m$ positive numbers by induction, then to any number of
+them by padding the list with their mean.}
+\begin{marktable}
+\mpart{Two numbers}
+$\Bigl(\dfrac{a_1+a_2}2\Bigr)^2-a_1a_2=\dfrac{(a_1-a_2)^2}4\ge0$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Induction}
+The case $m=1$ is the result above.
+& \mk{B}{1} & \\
+Assume $(*)$ for every list of $2^m$ positive numbers, and take $2^{m+1}$ numbers with half-sums $S_1,S_2$.
+& \mk{M}{1} & \\
+$a_1\cdots a_{2^{m+1}}\le\Bigl(\dfrac{S_1}{2^m}\Bigr)^{2^m}\Bigl(\dfrac{S_2}{2^m}\Bigr)^{2^m}$
+& \mk{M}{1}\mk{A}{1} & Hypothesis on each half. \\
+$=\Bigl(\dfrac{S_1}{2^m}\cdot\dfrac{S_2}{2^m}\Bigr)^{2^m}$
+& \mk{A}{1} & \\
+$\le\biggl(\Bigl(\dfrac{S_1+S_2}{2^{m+1}}\Bigr)^2\biggr)^{2^m}$
+& \mk{M}{1}\mk{A}{1} & Two-number result. \\
+$=\Bigl(\dfrac{S_1+S_2}{2^{m+1}}\Bigr)^{2^{m+1}}$, so $(*)$ holds for $m+1$ and, by induction, for all $m\ge1$.
+& \mk{E}{1} & Conclusion stated. \\
+\mpart{General $n$}
+Choose $m$ with $2^m>n$ (if $n=2^m$, $(*)$ is already the result).
+& \mk{B}{1}\mk{B}{1} & Both cases of $n$ covered. \\
+$\sum b_i=nA+(2^m-n)A=2^mA$
+& \mk{M}{1}\mk{A}{1} & \\
+and all $b_i>0$, so $(*)$ gives $a_1\cdots a_n\,A^{2^m-n}\le\Bigl(\dfrac{2^mA}{2^m}\Bigr)^{2^m}=A^{2^m}$.
+& \mk{M}{1}\mk{E}{1}\mk{A}{1} & AG. \\
+Divide by $A^{2^m-n}>0$:\quad $a_1\cdots a_n\le A^n$.
+& \mk{M}{1}\mk{A}{1} & \\
+Take positive $n$th roots: $(a_1\cdots a_n)^{1/n}\le\dfrac{a_1+\cdots+a_n}{n}$.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The hypothesis must be applied to \emph{arbitrary} positive numbers, not only the first $2^m$ of the list.
+\end{examnotes}
+\verified{the padding step and the final inequality on random lists of length 1 to 11.}
+
+%% =====================================================================
+\question{9}{Arguments of sums and products}
+\self
+\qsummary{For three complex numbers in the upper half plane, show with a diagram where the argument of their sum lies,
+and prove it can never equal the argument of their product.}
+\begin{marktable}
+If $\operatorname{Im}z>0$ then $0<\arg z<\pi$.
+& \mk{B}{1}\mk{B}{1} & Strict inequalities. \\
+\mpart{Diagram}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\draw[->] (-3,0)--(4,0) node[right]{Re}; \draw[->] (0,-0.2)--(0,4) node[above]{Im};
+\draw[-{Stealth},thick] (0,0)--(2,0.6) node[midway,below]{$z_1$};
+\draw[-{Stealth},thick] (2,0.6)--(2.7,2.2) node[midway,right]{$z_2$};
+\draw[-{Stealth},thick] (2.7,2.2)--(1.3,3.3) node[midway,above right]{$z_3$};
+\draw[-{Stealth},thick,blue] (0,0)--(1.3,3.3) node[pos=0.62,left]{$z_1+z_2+z_3$};
+\draw[dashed] (0,0)--(3.6,1.08) node[right]{\footnotesize ray $\arg z_1$};
+\draw[dashed] (0,0)--(-2.8,2.2) node[above]{\footnotesize ray $\arg z_3$};
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & Sum of three vectors; the two bounding rays; sum drawn between them. \\
+The wedge between the rays of $z_1$ and $z_3$ has angle less than $\pi$, so it is convex and contains all three
+vectors, and therefore their sum, strictly inside: $\theta_1<\phi<\theta_3$.
+& \mk{E}{1}\mk{E}{1}\mk{E}{1} & Where $\theta_i=\arg z_i$, $\phi=\arg\sum z_i$. Some words explaining the diagram. \\
+\mpart{Proof}
+$\arg(z_1z_2z_3)\equiv\Theta=\theta_1+\theta_2+\theta_3\pmod{2\pi}$,
+& \mk{M}{1}\mk{A}{1} & \\
+with $0<\Theta<3\pi$.
+& \mk{A}{1} & \\
+\textbf{Case $\Theta<2\pi$:} $\arg(z_1z_2z_3)=\Theta$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $\Theta=\theta_3+(\theta_1+\theta_2)>\theta_3>\phi$.
+& \mk{M}{1}\mk{E}{1} & \\
+\textbf{Case $\Theta\ge2\pi$:} $\arg(z_1z_2z_3)=\Theta-2\pi$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $\Theta-2\pi=\theta_1-(\pi-\theta_2)-(\pi-\theta_3)<\theta_1<\phi$.
+& \mk{M}{1}\mk{E}{1} & \\
+In both cases $\arg(z_1z_2z_3)\ne\arg(z_1+z_2+z_3)$.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Treating $\arg(z_1z_2z_3)$ as $\Theta$ without reducing modulo $2\pi$ earns nothing for the second case.
+\end{examnotes}
+\verified{both cases on $10^5$ random ordered triples.}
+
+%% =====================================================================
+\question{10}{Reducing a conic to standard form}
+\self
+\qsummary{Show $\vect{PAP}$ is diagonal for given matrices, then translate and rotate coordinates to reduce a general
+quadratic equation to $3x_1^2-y_1^2=c$.}
+\begin{marktable}
+$\vect{AP}=\begin{pmatrix}15&-10\\30&5\end{pmatrix}$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\vect{PAP}=\begin{pmatrix}75&0\\0&-25\end{pmatrix}$, which is diagonal.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+\mpart{Substituting}
+$\vect P^{\mathsf T}=\vect P$, so $\vect x^{\mathsf T}=\vect x_1^{\mathsf T}\vect P+\vect a^{\mathsf T}$.
+& \mk{B}{1} & \\
+$\vect x^{\mathsf T}\vect{Ax}=\vect x_1^{\mathsf T}\vect{PAP}\,\vect x_1+2\vect a^{\mathsf T}\vect{AP}\,\vect x_1+\vect a^{\mathsf T}\vect{Aa}$
+& \mk{M}{1}\mk{A}{1} & Uses $\vect A^{\mathsf T}=\vect A$ to combine cross terms. \\
+$\vect b^{\mathsf T}\vect x=\vect b^{\mathsf T}\vect{Px}_1+\vect b^{\mathsf T}\vect a$.
+& \mk{B}{1} & \\
+The linear terms are $(2\vect{Aa}+\vect b)^{\mathsf T}\vect{Px}_1$,
+& \mk{M}{1} & \\
+so choose $2\vect{Aa}+\vect b=\vect0$ (the form $3x_1^2-y_1^2$ has no linear terms).
+& \mk{M}{1}\mk{E}{1} & \\
+$\det\vect A=-75$, $\vect a=-\tfrac12\vect A^{-1}\vect b=\begin{pmatrix}1\\-1\end{pmatrix}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\vect a^{\mathsf T}\vect{Aa}=-6$,
+& \mk{B}{1} & \\
+$\vect b^{\mathsf T}\vect a=12$,
+& \mk{B}{1} & \\
+so the constant term is $-6+12-11=-5$.
+& \mk{M}{1}\mk{A}{1} & \\
+The equation is $75x_1^2-25y_1^2-5=0$,
+& \mk{A}{1} & \\
+that is $3x_1^2-y_1^2=c$ with $c=\dfrac15$.
+& \mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The columns of $\vect P$ are perpendicular but of length $\sqrt5$, so the substitution includes an enlargement;
+dividing by 25 is needed to reach the stated form.
+\end{examnotes}
+\verified{$\vect{PAP}$, $\vect a$, and the full substituted equation symbolically.}
+
+%% =====================================================================
+\question{11}{Motion through a buoyant, resisting liquid}
+\self
+\qsummary{A body enters a pool, with buoyancy $\frac65$ of its weight and resistance $2mv^2$. Bound the sinking time;
+for entry speed 1 find the depth reached, the speed on return to the surface and the total time. ($g=10$.)}
+\begin{marktable}
+\mpart{Going down}
+$m\dot v=10m-12m-2mv^2$,
+& \mk{M}{1}\mk{A}{1} & Signs of all three forces. \\
+so $\dot v=-2(1+v^2)$.
+& \mk{A}{1} & \\
+$\tan^{-1}v=\tan^{-1}u-2t$, where $u$ is the entry speed.
+& \mk{M}{1}\mk{A}{1} & Separate variables. \\
+It stops when $t=\tfrac12\tan^{-1}u<\tfrac12\cdot\tfrac\pi2=\tfrac\pi4$, whatever $u$ is.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\mpart{Depth, $u=1$}
+$v\dfrac{\dd v}{\dd x}=-2(1+v^2)$,
+& \mk{M}{1} & \\
+depth $=\displaystyle\int_0^1\frac{v\,\dd v}{2(1+v^2)}=\tfrac14\ln2$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Coming up}
+Resistance now acts downwards: $m\dot v=12m-10m-2mv^2$,
+& \mk{M}{1}\mk{E}{1} & The change of direction must be seen. \\
+so $\dot v=v\dfrac{\dd v}{\dd y}=2(1-v^2)$.
+& \mk{A}{1} & \\
+$-\tfrac14\ln(1-v^2)=y$,
+& \mk{M}{1}\mk{A}{1} & \\
+at $y=\tfrac14\ln2$: $v^2=\tfrac12$, $v=\dfrac1{\sqrt2}$.
+& \mk{A}{1} & AG. \\
+\mpart{Total time}
+Time down $=\tfrac12\tan^{-1}1=\dfrac\pi8$.
+& \mk{B}{1} & \\
+Time up $=\displaystyle\int_0^{1/\sqrt2}\frac{\dd v}{2(1-v^2)}=\tfrac14\ln\frac{1+1/\sqrt2}{1-1/\sqrt2}$
+& \mk{M}{1}\mk{A}{1} & Partial fractions or $\tanh^{-1}$. \\
+so total $=\dfrac\pi8+\tfrac14\ln\dfrac{\sqrt2+1}{\sqrt2-1}$ seconds.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using one equation of motion for both directions earns no marks after the depth.
+\end{examnotes}
+\verified{numerical integration of both equations of motion for several entry speeds.}
+
+%% =====================================================================
+\question{12}{A loaded sphere between a wall and a plane}
+\self
+\qsummary{A heavy sphere with a particle attached at one end of its horizontal diameter rests between a vertical wall
+and an inclined plane. Find the mass of the particle for limiting friction at both contacts, and for rolling about the
+lower contact.}
+\begin{marktable}
+\mpart{Forces}
+\begin{center}
+\begin{tikzpicture}[scale=2.0,font=\footnotesize]
+\draw[thick] (0,-2.55)--(0,1.3) node[left]{$W_1$};
+\draw[thick] (0,-2.55)--(-2.9,0.9) node[above]{$W_2$};
+\coordinate (C) at (-1,0);
+\draw (C) circle(1);
+\coordinate (Q1) at (0,0); \coordinate (Q2) at (-1.766,-0.643);
+\draw[dotted] (-2,0)--(0,0);
+\fill (C) circle(0.8pt) node[above]{$C$}; \fill (Q1) circle(0.8pt) node[right]{$Q_1$};
+\fill (Q2) circle(0.8pt) node[below=2pt]{$Q_2$}; \fill (-2,0) circle(1.2pt) node[left]{$P$};
+\draw[-{Stealth},red] (C)--(-1,-0.75) node[right]{$Mg$};
+\draw[-{Stealth},red] (-2,0)--(-2,-0.32) node[left]{$mg$};
+\draw[-{Stealth},blue] (Q1)--(-0.55,0) node[below]{$N_1$};
+\draw[-{Stealth},blue] (Q1)--(0,-0.55) node[right]{$F_1$};
+\draw[-{Stealth},blue] (Q2)--(-1.344,-0.29) node[right]{$N_2$};
+\draw[-{Stealth},blue] (Q2)--(-2.04,-0.316) node[pos=0.6,below left=-1pt]{$F_2$};
+\draw (0,-1.9) arc (90:130:0.65); \node at (-0.18,-1.75) {$\alpha$};
+\end{tikzpicture}
+\end{center}
+The sphere tends to turn anticlockwise (particle on the left), so $F_1$ acts \emph{down} the wall and $F_2$ \emph{up}
+the plane.
+& \mk{B}{1}\mk{B}{1}\mk{E}{1} & All forces; friction directions justified. \\
+\mpart{Limiting at both contacts}
+$F_1=\mu_1N_1$, $F_2=\mu_2N_2$.
+& \mk{B}{1} & \\
+Moments about $C$: $mgr=(F_1+F_2)r$
+& \mk{M}{1}\mk{A}{1} & \\
+Horizontally: $N_1=N_2\cos\alpha-F_2\sin\alpha=N_2(\cos\alpha-\mu_2\sin\alpha)$
+& \mk{M}{1}\mk{A}{1} & \\
+Vertically: $N_2\sin\alpha+F_2\cos\alpha=F_1+(M+m)g$
+& \mk{M}{1}\mk{A}{1} & \\
+From moments: $mg=N_2(\mu_2+\mu_1\cos\alpha-\mu_1\mu_2\sin\alpha)=N_2X$.
+& \mk{M}{1}\mk{A}{1} & \\
+From vertical: $(M+m)g=N_2(\sin\alpha+\mu_2\cos\alpha-\mu_1\cos\alpha+\mu_1\mu_2\sin\alpha)=N_2Y$.
+& \mk{A}{1} & \\
+$\dfrac{m}{M+m}=\dfrac XY\Rightarrow m=\dfrac{X}{Y-X}M$
+& \mk{M}{1} & Eliminate $N_2$. \\
+$=\dfrac{\mu_2+\mu_1\cos\alpha-\mu_1\mu_2\sin\alpha}{(2\mu_1\mu_2+1)\sin\alpha+(\mu_2-2\mu_1)\cos\alpha-\mu_2}M$.
+& \mk{A}{1} & AG. \\
+\mpart{Rolling about $Q_2$}
+Contact at $Q_1$ is about to be lost: $N_1=F_1=0$.
+& \mk{B}{1}\mk{E}{1} & \\
+Moments about $Q_2$, whose horizontal distance from $C$ is $r\cos\alpha$ (to the left):
+& \mk{M}{1} & \\
+$Mg\,r\cos\alpha=mg\,r(1-\cos\alpha)$,
+& \mk{A}{1} & \\
+so $m=\dfrac{M\cos\alpha}{1-\cos\alpha}=\dfrac{M}{\sec\alpha-1}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A wrong friction direction can still earn the method marks for resolving and taking moments, but not the final
+accuracy mark.
+\end{examnotes}
+\verified{the formula substituted into both force equations and the moment equation for 200 random cases.}
+
+%% =====================================================================
+\question{13}{Charged beads on a wire}
+\self
+\qsummary{A charged bead moves between two fixed charged beads. Find its equilibrium position and the period of small
+oscillations.}
+\begin{marktable}
+\mpart{Equilibrium}
+The two repulsions on $P_3$ act in opposite directions:
+$\dfrac{kQ_1Q_3}{a^2}=\dfrac{kQ_2Q_3}{(d-a)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Taking positive roots: $\sqrt{Q_1}\,(d-a)=\sqrt{Q_2}\,a$,
+& \mk{M}{1}\mk{E}{1} & $0<a<d$. \\
+$a=\dfrac{d\sqrt{Q_1}}{\sqrt{Q_1}+\sqrt{Q_2}}$.
+& \mk{A}{1} & AG. \\
+\mpart{Small oscillations}
+Let $P_3$ be at distance $a+y$ from $P_1$, and $b=d-a$.
+& \mk{B}{1} & \\
+$m\ddot y=\dfrac{kQ_1Q_3}{(a+y)^2}-\dfrac{kQ_2Q_3}{(b-y)^2}$
+& \mk{M}{1}\mk{A}{1} & \\
+$\approx kQ_3\Bigl[Q_1\Bigl(\dfrac1{a^2}-\dfrac{2y}{a^3}\Bigr)-Q_2\Bigl(\dfrac1{b^2}+\dfrac{2y}{b^3}\Bigr)\Bigr]$
+& \mk{M}{1}\mk{A}{1} & Note the sign for the second term. \\
+$=-2kQ_3\Bigl(\dfrac{Q_1}{a^3}+\dfrac{Q_2}{b^3}\Bigr)y$,
+& \mk{M}{1}\mk{A}{1} & Constant terms cancel. \\
+of the form $\ddot y=-\omega^2y$ with $\omega^2>0$, so the motion is approximately simple harmonic.
+& \mk{E}{1} & AG. \\
+With $S=\sqrt{Q_1}+\sqrt{Q_2}$: $a=d\sqrt{Q_1}/S$, $b=d\sqrt{Q_2}/S$,
+& \mk{M}{1} & \\
+$\dfrac{Q_1}{a^3}+\dfrac{Q_2}{b^3}=\dfrac{S^3}{d^3}\Bigl(\dfrac1{\sqrt{Q_1}}+\dfrac1{\sqrt{Q_2}}\Bigr)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{S^4}{d^3\sqrt{Q_1Q_2}}$,
+& \mk{A}{1} & \\
+$\omega^2=\dfrac{2kQ_3S^4}{md^3\sqrt{Q_1Q_2}}$,
+& \mk{A}{1} & \\
+period $=\dfrac{2\pi}{\omega}$
+& \mk{M}{1} & \\
+$=\dfrac{\pi d}{S^2}\sqrt{\dfrac{2md\sqrt{Q_1Q_2}}{kQ_3}}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Equivalent: $\omega^2=-F'(a)/m$.
+\end{examnotes}
+\verified{equilibrium and period numerically.}
+
+%% =====================================================================
+\question{14}{A ball bouncing between floor and ceiling}
+\self
+\qsummary{A ball is thrown up in a room with restitution at floor and ceiling. Find the kinetic energy just before the
+$n$th ceiling impact and bound the number of such impacts.}
+\begin{marktable}
+Let $E_n=mgh\,e_n$ be the kinetic energy just before the $n$th ceiling impact. Energy from the floor gives
+$E_1=\tfrac12m(2kgh)-mgh=mgh(k-1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Each impact multiplies the speed by $a$, hence the kinetic energy by $a^2$.
+& \mk{B}{1} & $0<a<1$. \\
+After the ceiling: $a^2E_n$; before the floor: $a^2E_n+mgh$;
+& \mk{M}{1}\mk{A}{1} & \\
+after the floor: $a^2(a^2E_n+mgh)$; before the ceiling again, subtract $mgh$.
+& \mk{M}{1}\mk{A}{1} & \\
+$e_{n+1}=a^4e_n-(1-a^2)$.
+& \mk{A}{1} & \\
+\mpart{Solving}
+Fixed value $e^*=-\dfrac{1-a^2}{1-a^4}=-\dfrac1{1+a^2}$,
+& \mk{M}{1}\mk{A}{1} & Or sum the geometric series. \\
+so $e_n-e^*=a^{4(n-1)}(e_1-e^*)$,
+& \mk{M}{1}\mk{A}{1} & \\
+$e_n=a^{4n-4}(k-1)+\dfrac{a^{4n-4}-1}{a^2+1}$.
+& \mk{A}{1} & AG. \\
+\mpart{Number of impacts}
+The $n$th impact happens only if $E_n\ge0$,
+& \mk{M}{1}\mk{E}{1} & \\
+that is $a^{4n-4}\Bigl(k-1+\dfrac1{1+a^2}\Bigr)\ge\dfrac1{1+a^2}$,
+& \mk{M}{1} & \\
+$a^{4n-4}\ge\dfrac{1}{a^2(k-1)+k}$.
+& \mk{A}{1} & \\
+$(4n-4)\ln a\ge-\ln\bigl(a^2(k-1)+k\bigr)$,
+& \mk{M}{1} & \\
+and $\ln a<0$ reverses the inequality: $n\le1-\dfrac{\ln\bigl(a^2(k-1)+k\bigr)}{4\ln a}$.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The reversal of the inequality must be visible for the last E mark.
+\end{examnotes}
+\verified{simulation of the bounces for 3000 random $(a,k)$: the energy formula, and that the number of impacts is the
+integer part of the bound.}
+
+%% =====================================================================
+\question{15}{Adding rounded and truncated numbers}
+\self
+\qsummary{One computer rounds and another truncates before adding 1500 numbers. Find the probability each total is in
+error by more than 15, and how many numbers the rounding machine can add while keeping the error below 10 with
+probability at least 0.9.}
+\begin{marktable}
+\mpart{LEP (rounding)}
+Each error is uniform on $(-\tfrac12,\tfrac12)$, with mean $0$ and variance $\tfrac1{12}$.
+& \mk{B}{1}\mk{B}{1} & \\
+By the central limit theorem, the total error $E\approx N(0,\,1500/12)=N(0,125)$.
+& \mk{M}{1}\mk{A}{1} & Independence used. \\
+$\Prob(|E|>15)=2\bigl[1-\Phi(15/\sqrt{125})\bigr]$
+& \mk{M}{1} & Both tails. \\
+$=2[1-\Phi(1.342)]\approx0.180$.
+& \mk{A}{1} & $0.179$--$0.181$. No continuity correction: $E$ is continuous. \\
+\mpart{VOZ (truncation)}
+Each error (true $-$ truncated) is uniform on $(0,1)$: mean $\tfrac12$, variance $\tfrac1{12}$.
+& \mk{B}{1}\mk{B}{1} & \\
+Total $\approx N(750,125)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(\text{error}>15)\approx\Prob\bigl(Z>-65.7\bigr)$
+& \mk{M}{1} & \\
+$\approx1$.
+& \mk{A}{1} & With a comment that it is certain for practical purposes. \\
+\mpart{How many numbers for LEP}
+With $n$ numbers $E\approx N(0,n/12)$; require $\Prob(|E|<10)\ge0.9$.
+& \mk{M}{1}\mk{A}{1} & \\
+$2\Phi\bigl(10\sqrt{12/n}\bigr)-1\ge0.9$,
+& \mk{M}{1} & \\
+$10\sqrt{12/n}\ge1.645$,
+& \mk{B}{1}\mk{A}{1} & B1 for 1.645. \\
+$n\le\dfrac{1200}{1.645^2}\approx443.45$,
+& \mk{M}{1}\mk{A}{1} & \\
+so up to \textbf{443} numbers.
+& \mk{A}{1} & Accept ``442 additions'' with the reason that adding 443 numbers takes 442 additions. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question's wording ``additions'' was evidently meant as ``numbers added''; either reading earns the mark.
+\end{examnotes}
+\verified{the normal probabilities; a simulation of $10^5$ totals; that $0.9$ is crossed between $n=443$ and $444$.}
+
+%% =====================================================================
+\question{16}{Passengers waiting for the first bus}
+\self
+\qsummary{Passengers arrive as a Poisson process and a bus comes each minute with probability $\frac14$. Find the
+distribution of the first bus time and of the queue at 8:05, and explain how to compute the probability that the first
+bus, holding 25, cannot take everyone.}
+\begin{marktable}
+\mpart{(i)}
+No bus for $n-1$ minutes, then one:
+& \mk{M}{1}\mk{E}{1} & Independence. \\
+$\Prob(N=n)=\Bigl(\dfrac34\Bigr)^{n-1}\dfrac14$, $n\ge1$.
+& \mk{A}{1}\mk{A}{1} & Formula; range. \\
+\mpart{(ii)}
+Arrivals in 5 minutes are Poisson with mean $4\times5=20$,
+& \mk{M}{1}\mk{A}{1} & \\
+independent of the buses, so $\Prob(M=m)=\ee^{-20}\dfrac{20^m}{m!}$, $m=0,1,2,\dots$
+& \mk{E}{1}\mk{A}{1} & \\
+\mpart{(iii)}
+Required: $\Prob(M\ge26)=\displaystyle\sum_{n=1}^\infty\Prob(N=n)\,\Prob(X_n\ge26)$, where
+$X_n\sim\mathrm{Po}(4n)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Law of total probability; ``more than 25''. \\
+For small $n$ the term is negligible ($n\le3$: under $0.001$).
+& \mk{B}{1} & \\
+For moderate $n$ find $\Prob(X_n\ge26)$ from cumulative Poisson tables, or, where the mean is beyond the tables, from
+$\Phi\bigl((4n-25.5)/\sqrt{4n}\bigr)$
+& \mk{M}{1}\mk{A}{1} & Normal approximation. \\
+with the continuity correction $25.5$ (or compute the Poisson terms recursively on the calculator).
+& \mk{B}{1} & \\
+The sum is infinite: stop at $N$ where $\Prob(X_n\ge26)\approx1$ for $n>N$,
+& \mk{M}{1} & \\
+and add the geometric tail $\displaystyle\sum_{n>N}\tfrac14\bigl(\tfrac34\bigr)^{n-1}=\Bigl(\frac34\Bigr)^N$.
+& \mk{M}{1}\mk{A}{1} & \\
+Taking $N=12$ (where $\Prob(X_{12}\ge26)>0.999$) gives an error far below what affects two significant figures.
+& \mk{E}{1}\mk{E}{1} & A justified cut-off and accuracy. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item No numerical value is asked for. For the marker: the probability is $0.19$ (more precisely $0.1904$), with
+$\Prob(X_n\ge26)=0.013,\,0.112,\,0.368,\,0.673,\,0.877,\,0.966,\,0.992,\,0.999,\,1.000$ for $n=4,\dots,12$.
+\item Using the mean waiting time (4 minutes, so $\mathrm{Po}(16)$) instead of summing over $n$ earns nothing in (iii).
+\end{examnotes}
+\verified{the series (exactly, truncated, and with the normal approximation: all $0.19$) and a simulation of
+$4\times10^5$ mornings.}
+\end{document}

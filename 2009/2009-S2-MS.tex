@@ -1,0 +1,871 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2009}{II}{https://step.maths.org/sites/default/files/stepdbquestions/09/09-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/09/09-S2.tex}
+\newcommand{\MS}{Cambridge Assessment, \emph{STEP 2 2009 Mark Scheme} (STEP Mathematics Paper II, 9470, June 2009)}
+\newcommand{\SOL}{Cambridge Assessment, \emph{STEP 2009 Solutions}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP 2009 Examiners' Report}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2009}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/09/09-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (17 typed pages, text-extractable). It is
+not on the Cambridge website; a copy is in the STEP Support Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file ``STEP 2 2009 Mark Scheme.pdf''). The same folder
+has the \SOL{} and the \ER{} (22 pages). Every final answer here agrees with the Solutions booklet, and the report's comments are summarised in the notes to each question. The scheme gives outline working, so the full working shown here was
+written for this project and checked against the scheme. Notes marked ``project note'' are this project's additions, not Cambridge's.
+Every final answer and key intermediate result was also checked by computer algebra, exact arithmetic, simulation or numerical computation (\texttt{2009/verify/verify\_2009\_S2.py}, 69 checks, all pass).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{98}{71}{61}{39}{9.1&29.6&47.3&80.9}{Source: official \ER, ``Explanation of Results''. Full reference and URL: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read}
+The questions were read from the database's \LaTeX{} source (\texttt{09-S2.tex}), downloaded directly. Paper II has thirteen questions
+(eight pure, three mechanics, two probability and statistics); the six best answers count.
+
+\smallskip
+\textbf{Misprint on the paper sat (Q11).} The \ER{} and Solutions booklet record that a late change left the factor $(n+1)$ out of the denominator of the given expression for $X$ on the printed paper. The database source has the correct formula, used here.
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles (from the scheme): a correct method other than the one shown earns full credit, with marks for equivalent stages.
+Where the question gives an answer (``ANSWER GIVEN'' in the scheme, AG here), the final A mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & A rectangle from two curves & $B=(\beta,\alpha)$, $C=(-\alpha,-\beta)$, $D=(-\beta,-\alpha)$; area $2(\alpha^2-\beta^2)=2\sqrt{u-2v^2}$; $u=81$, $v=4$: $14$.\\
+2 & Stationary points of $a^{\sin(\pi\ee^x)}$ & $x=\ln(n+\frac12)$; $y=a$ ($n$ even), $\frac1a$ ($n$ odd); $y\approx1-\pi x\ln a$; area $\frac{a^2+1}{2a}\ln\bigl(1+(k-\frac34)^{-1}\bigr)$.\\
+3 & Exact values of tangents & $\tan\frac18\pi=\sqrt2-1$; $\tan\frac{11}{24}\pi=2+\sqrt2+\sqrt3+\sqrt6$; $\tan\frac1{48}\pi=\sqrt{16+10\sqrt2+8\sqrt3+6\sqrt6}-2-\sqrt2-\sqrt3-\sqrt6$.\\
+4 & A polynomial with repeated factors & $\mathrm{p}(1)=1$; $\mathrm{p}(x)=\frac1{128}(35x^9-180x^7+378x^5-420x^3+315x)$.\\
+5 & Nested square roots & $x+2\sqrt{x-1}$; (i) $10$; (ii) $\frac14+4=4\frac14$; (iii) $2(\sqrt{11}+1)$.\\
+6 & Reciprocal Fibonacci sum & $F_3,\dots,F_{10}=2,3,5,8,13,21,34,55$; $3<S<3\frac23$; $3.2<3\frac7{30}<S<3\frac{29}{60}<3.5$ ($S\approx3.3599$).\\
+7 & Integrals by recognising a derivative & $\mathrm{q}(x)=bx^3+(n+1-ab)x^2+(b-a)x+n-ab$; (i) $(x-4)^{15}\ee^{4x}\sqrt{1+x^2}$; (ii) $(x-1)^{23}\ee^{12x}\sqrt{1+x^2}$; (iii) $x(x-2)^7\ee^{4x}\sqrt{1+x^2}$ ($+C$).\\
+8 & A line through a fixed point & $\mu=1/\lambda$; $PQ$ passes through $\vect d=-\vect a+\vect b+\vect c$ (at $t=\frac1{1-\lambda}$); $ABDC$ is a parallelogram.\\
+9 & Centre of mass of a tank & (i) $7$\,cm; (ii) $\frac{3(140+11d)}{5(12+d)}$\,cm; filled, $d=20$: $\frac{27+105k}{4+15k}$\,cm.\\
+10 & Simultaneous collisions on two axes & $v_1=\frac{(m_1-em_2)u}{m_1+m_2}$, $v_2=\frac{m_1(1+e)u}{m_1+m_2}$ (and similarly); $\frac{m_2}{m_1}=\frac{m_3}{m_4}$; $OP_2=OP_3$.\\
+11 & A train at maximum power & $a=\frac{P-(n+1)Rv}{(n+1)Mv}$; $T=-\frac{MP}{(n+1)R^2}\ln\bigl(1-\frac{(n+1)RV}P\bigr)-\frac{MV}R$; $PT\approx\frac12(n+1)MV^2$ (work $=$ KE, $R=0$); $(n+1)RX=PT-\frac12(n+1)MV^2$.\\
+12 & A half-normal distribution & $k=\frac4{\sqrt{2\pi}}$; $\E(X)=\frac1{\sqrt{2\pi}}$; $\Var(X)=\frac14-\frac1{2\pi}$; median $0.337$.\\
+13 & Repair costs for two rockets & Basingstoke $6Kp(1+q+q^2+q^3-9q^4+6q^5)$; $p=0,\frac12,1$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{A rectangle from two curves}
+\provenance{official}{\MS, Q1 (p.~1): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{State the lines of symmetry of $x^4+y^4=u$ and of $xy=v$ ($u,v>0$). The curves meet at $A,B,C,D$ (anticlockwise), with
+$A=(\alpha,\beta)$, $\alpha>\beta>0$: give $B$, $C$, $D$, show $ABCD$ is a rectangle, find its area in terms of $u$ and $v$, and verify
+that it is $14$ when $u=81$, $v=4$.}
+
+\begin{marktable}
+\mpart{Lines of symmetry}
+$x^4+y^4=u$: the $x$-axis and the $y$-axis,
+& \mk{B}{1} & \\
+and $y=x$,
+& \mk{B}{1} & \\
+and $y=-x$.
+& \mk{B}{1} & \\
+$xy=v$: $y=x$ and $y=-x$.
+& \mk{B}{1} & B0 if incorrect extra lines are included. \\
+\mpart{The other points}
+Reflecting $A$ in $y=x$: $B=(\beta,\alpha)$;
+& \mk{B}{1} & Give both B1s for $C$, $D$ if the wrong way round, but\\
+rotating $A$ through $\pi$: $C=(-\alpha,-\beta)$;
+& \mk{B}{1} & penalise later gradients or lengths that are wrong as a \\
+and $D=(-\beta,-\alpha)$.
+& \mk{B}{1} & result. \\
+\mpart{$ABCD$ is a rectangle}
+Gradients: $CB$ and $DA$: $\dfrac{\alpha+\beta}{\beta+\alpha}$; \ $BA$ and $DC$: $\dfrac{\alpha-\beta}{\beta-\alpha}$.
+& \mk{M}{1} & Method for the gradient of either pair, in $\alpha$, $\beta$. \\
+$m_{CB}=m_{DA}=1$,
+& \mk{A}{1} & \\
+$m_{BA}=m_{DC}=-1$.
+& \mk{A}{1} & \\
+Opposite sides are parallel, and $1\times(-1)=-1$, so adjacent sides are perpendicular: $ABCD$ is a rectangle.
+& \mk{E}{1} & Must be noted or explained. B1 only (of these 4) for proving just a parallelogram, by lengths or equal vectors. \\
+\mpart{Area}
+$CB=DA=\sqrt{(\alpha+\beta)^2+(\alpha+\beta)^2}=(\alpha+\beta)\sqrt2$;
+& \mk{B}{1} & These four marks can be scored in the \\
+$BA=DC=(\alpha-\beta)\sqrt2$.
+& \mk{B}{1} & parallelogram-only case. \\
+Area $=(\alpha+\beta)\sqrt2\times(\alpha-\beta)\sqrt2$
+& \mk{M}{1} & Multiplying the two lengths. \\
+$=2(\alpha^2-\beta^2)$.
+& \mk{A}{1} & \\
+$(\alpha^2-\beta^2)^2=\alpha^4+\beta^4-2\alpha^2\beta^2=u-2v^2$, since $A$ lies on both curves.
+& \mk{M}{1}\mk{A}{1} & \\
+As $\alpha>\beta>0$, $\alpha^2-\beta^2>0$, so Area $=2\sqrt{u-2v^2}$.
+& \mk{A}{1} & \\
+\mpart{Verification}
+$u=81$, $v=4$: Area $=2\sqrt{81-2\times16}$
+& \mk{M}{1} & Substituting into their area expression. \\
+$=2\sqrt{49}=14$.
+& \mk{A}{1} & AG; legitimately obtained. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} Half the candidates avoided it. Many showed both pairs of opposite sides equal without realising that this proves only a parallelogram; the surds-within-surds route for $\alpha$, $\beta$ defeated almost everyone.
+\item \textbf{Alternative for the area} (official, Alt.~1.1): M1 for eliminating $y$ to get $x^8-ux^4+v^4=0$ and solving the quadratic in
+$x^4$; A1 for $\alpha^4=\frac12\bigl(u+\sqrt{u^2-4v^4}\bigr)$, $\beta^4=\frac12\bigl(u-\sqrt{u^2-4v^4}\bigr)$. The scheme's author ``can't see
+them sorting this out any more simply'', so the next A mark is lost (A0), but the candidate can still substitute $u=81$, $v=4$ into their
+area expression for the final 2 marks.
+\item Project note: the curves meet in four distinct points only if $u^2>4v^4$, i.e.\ $u>2v^2$, which is also what makes the area real.
+\end{examnotes}
+\verified{the four intersection points for $u=81$, $v=4$ numerically; the gradients $\pm1$; the side lengths; area $=2(\alpha^2-\beta^2)=
+2\sqrt{u-2v^2}=14$; the identity $(\alpha^2-\beta^2)^2=u-2v^2$ for random $u>2v^2$ (\texttt{verify\_2009\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Stationary points of $a^{\sin(\pi\ee^x)}$}
+\provenance{official}{\MS, Q2 (pp.~2--3): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{For $y=a^{\sin(\pi\ee^x)}$ with $a>1$: (i) find the stationary points; (ii) use small-$t$ approximations of $\ee^t$ and $\sin t$ to
+show $y\approx1-\pi x\ln a$ near $x=0$; (iii) sketch the curve; (iv) joining consecutive stationary points by straight lines, show that the
+area under the curve between the $k$th and $(k+1)$th maxima is about $\frac{a^2+1}{2a}\ln\bigl(1+(k-\frac34)^{-1}\bigr)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\ln y=\sin(\pi\ee^x)\ln a$,
+& \mk{M}{1} & Taking logs. \\
+so $\dfrac1y\dfrac{\dd y}{\dd x}=\pi\ee^x\cos(\pi\ee^x)\ln a$.
+& \mk{M}{1}\mk{A}{1} & M1 implicit differentiation (M2 if differentiated directly). \\
+$\dfrac{\dd y}{\dd x}=0$: since $y$, $\ee^x$ and $\ln a$ are non-zero, $\cos(\pi\ee^x)=0$, so $\pi\ee^x=(n+\frac12)\pi$, $n=0,1,2,\dots$
+& \mk{M}{1} & No need to note that the other factors are non-zero. May be just $n=0$, $1$ to begin with. \\
+$x=\ln\bigl(n+\tfrac12\bigr)$,
+& \mk{A}{1} & \\
+$y=a$ (maxima) for $n$ even, $y=\dfrac1a$ (minima) for $n$ odd.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+For small $x$, $\ee^x\approx1+x$, so $\sin(\pi\ee^x)\approx\sin(\pi+\pi x)$
+& \mk{M}{1} & \\
+$=-\sin(\pi x)\approx-\pi x$.
+& \mk{M}{1} & Via $\sin(A+B)$, for instance. \\
+So $y\approx a^{-\pi x}=\ee^{-\pi x\ln a}\approx1-\pi x\ln a$.
+& \mk{A}{1} & AG; legitimately obtained (the last step uses $\ee^t\approx1+t$ again). \\
+\mpart{(iii) Sketch}
+Asymptote $y=1$: as $x\to-\infty$, $\pi\ee^x\to0^+$, so $y\to1^+$.
+& \mk{B}{1} & \\
+For $x>0$ the curve oscillates between $a$ and $\dfrac1a$,
+& \mk{M}{1} & \\
+with the stationary points getting ever closer together (since $\ln(n+\frac32)-\ln(n+\frac12)\to0$).
+& \mk{A}{1} & \\
+The first maximum, $y=a$, is at $x=\ln\frac12<0$ (least $n$ is $0$, since $n+\frac12>0$).
+& \mk{B}{1} & \\
+Near $x=0$ the curve is approximately a line of negative gradient through $(0,1)$.
+& \mk{B}{1} & Approximately linear, negative gradient, through the $y$-intercept $1$. \\
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.95\linewidth,height=4.6cm,axis lines=middle,xlabel=$x$,ylabel=$y$,xtick={-0.693},xticklabels={$\ln\frac12$},ytick={0.5,1,2},yticklabels={$\frac1a$,$1$,$a$},ymin=0,ymax=2.5,xmin=-4,xmax=2.1]
+\addplot[domain=-4:1.9,samples=700,thick]{2^(sin(deg(pi*exp(x))))};
+\addplot[domain=-4:2,dashed]{1};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+(drawn for $a=2$)
+& & \\
+\mpart{(iv)}
+The maxima are at $n=0,2,4,\dots$: the $k$th maximum is at $n=2k-2$. So the $k$th maximum, the next minimum and the $(k+1)$th maximum are at
+$x_1=\ln(2k-\frac32)$, $x_2=\ln(2k-\frac12)$, $x_3=\ln(2k+\frac12)$.
+& \mk{B}{1} & \\
+Area $\approx$ two trapezia $=\tfrac12\bigl(a+\tfrac1a\bigr)(x_2-x_1)+\tfrac12\bigl(\tfrac1a+a\bigr)(x_3-x_2)$
+& \mk{M}{1} & \\
+$=\tfrac12\bigl(a+\tfrac1a\bigr)(x_3-x_1)$.
+& \mk{A}{1} & \\
+$x_3-x_1=\ln\dfrac{4k+1}{4k-3}$
+& \mk{M}{1} & Combining logs. \\
+$=\ln\Bigl(1+\dfrac4{4k-3}\Bigr)=\ln\Bigl(1+\bigl(k-\tfrac34\bigr)^{-1}\Bigr)$.
+& \mk{M}{1} & \\
+So the area is approximately $\Bigl(\dfrac{a^2+1}{2a}\Bigr)\ln\Bigl(1+\bigl(k-\tfrac34\bigr)^{-1}\Bigr)$.
+& \mk{A}{1} & AG; legitimately. The area may also be found as rectangle minus triangle. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} Most differentiated, although the stationary points follow from the maxima and minima of sine alone. Sketches were poor, especially for $x<0$, and unclear $x$-values spoiled (iv).
+\item \textbf{Alternative for (i)} (official, Alt.~2.1): M1 maxima occur where $\sin(\pi\ee^x)=1$, i.e.\ $\pi\ee^x=(2n+\frac12)\pi$; A1
+$x=\ln(2n+\frac12)$, $n=0,1,\dots$ (be relaxed about which $n$ are used); A1 $y_{\max}=a$. M1 minima where $\sin(\pi\ee^x)=-1$, i.e.\
+$\pi\ee^x=(2n-\frac12)\pi$; A1 $x=\ln(2n-\frac12)$, $n=1,2,\dots$; A1 $y_{\min}=\frac1a$.
+\item Project note: the curve crosses $y=1$ wherever $\ee^x$ is a positive integer, i.e.\ at $x=\ln m$; it never meets the $x$-axis, so
+``the area between $C$ and the $x$-axis'' is the area under $C$.
+\end{examnotes}
+\verified{the derivative and every stationary point ($x=\ln(n+\frac12)$, alternating $a$, $1/a$) symbolically; the small-$x$ expansion
+$y=1-\pi x\ln a+O(x^2)$; the trapezium area against the closed form for $k=1,\dots,8$ and several $a$, and against the exact area as a sanity
+check (\texttt{verify\_2009\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Exact values of tangents}
+\provenance{official}{\MS, Q3 (pp.~4--5): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{Prove $\tan(\frac14\pi-\frac12x)\equiv\sec x-\tan x$ $(*)$. (i) Use $(*)$ to find $\tan\frac18\pi$, and hence show
+$\tan\frac{11}{24}\pi=\frac{\sqrt3+\sqrt2-1}{\sqrt3-\sqrt6+1}$. (ii) Show that this equals $2+\sqrt2+\sqrt3+\sqrt6$. (iii) Use $(*)$ to show
+$\tan\frac1{48}\pi=\sqrt{16+10\sqrt2+8\sqrt3+6\sqrt6}-2-\sqrt2-\sqrt3-\sqrt6$.}
+
+\begin{marktable}
+\mpart{The identity $(*)$}
+Write $c=\cos\frac12x$, $s=\sin\frac12x$. \ LHS $=\dfrac{1-\tan\frac12x}{1+\tan\frac12x}$
+& \mk{B}{1} & Compound-angle formula with $\tan\frac14\pi=1$. \\
+$=\dfrac{c-s}{c+s}$
+& \mk{M}{1} & \\
+$=\dfrac{c-s}{c+s}\times\dfrac{c-s}{c-s}$
+& \mk{M}{1} & \\
+$=\dfrac{c^2+s^2-2sc}{c^2-s^2}=\dfrac{1-2sc}{c^2-s^2}$ \ (since $c^2+s^2=1$)
+& \mk{M}{1} & \\
+$=\dfrac{1-\sin x}{\cos x}$
+& \mk{M}{1} & Double-angle formulae. \\
+$=\sec x-\tan x=$ RHS.
+& \mk{A}{1} & \\
+\mpart{(i)}
+$x=\frac14\pi$ in $(*)$: $\tan\frac18\pi=\sec\frac14\pi-\tan\frac14\pi=\sqrt2-1$.
+& \mk{M}{1}\mk{A}{1} & Must use $(*)$. \\
+$\tan\frac{11}{24}\pi=\tan\bigl(\frac13\pi+\frac18\pi\bigr)=\dfrac{\tan\frac13\pi+\tan\frac18\pi}{1-\tan\frac13\pi\tan\frac18\pi}$
+& \mk{M}{1} & $\tan(A+B)$ with $A=\frac13\pi$, $B=\frac18\pi$. \\
+$=\dfrac{\sqrt3+(\sqrt2-1)}{1-\sqrt3(\sqrt2-1)}$
+& \mk{M}{1} & $\tan\frac13\pi=\sqrt3$ and their $\tan\frac18\pi$. \\
+$=\dfrac{\sqrt3+\sqrt2-1}{\sqrt3-\sqrt6+1}$.
+& \mk{A}{1} & AG; legitimately. Allow ``or otherwise'' approaches for the last 3 marks. \\
+\mpart{(ii)}
+Rationalise the denominator: $\dfrac{\sqrt3+\sqrt2-1}{(\sqrt3+1)-\sqrt6}\times\dfrac{(\sqrt3+1)+\sqrt6}{(\sqrt3+1)+\sqrt6}
+=\dfrac{2+4\sqrt2+2\sqrt3}{2\sqrt3-2}=\dfrac{1+2\sqrt2+\sqrt3}{\sqrt3-1}$
+& \mk{M}{1} & \\
+then again: $\times\dfrac{\sqrt3+1}{\sqrt3+1}$ gives $\dfrac{4+2\sqrt2+2\sqrt3+2\sqrt6}{2}$
+& \mk{M}{1} & Twice. \\
+$=2+\sqrt2+\sqrt3+\sqrt6$.
+& \mk{A}{1} & AG; legitimately. \\
+\mpart{(iii)}
+$x=\frac{11}{24}\pi$ in $(*)$: $\tan\frac1{48}\pi=\sec\frac{11}{24}\pi-\tan\frac{11}{24}\pi$,
+& \mk{M}{1} & \\
+$=\sqrt{1+t^2}-t$ with $t=\tan\frac{11}{24}\pi$ (the positive root, as $0<\frac{11}{24}\pi<\frac12\pi$).
+& \mk{M}{1} & \\
+$t^2=(2+\sqrt2+\sqrt3+\sqrt6)^2=4+2+3+6+4\sqrt2+4\sqrt3+4\sqrt6+2\sqrt6+4\sqrt3+6\sqrt2$
+& \mk{M}{1} & Good attempt at squaring. \\
+$=15+10\sqrt2+8\sqrt3+6\sqrt6$.
+& \mk{A}{1}\mk{A}{1} & One A1 for each correct pair of terms. \\
+So $\tan\frac1{48}\pi=\sqrt{16+10\sqrt2+8\sqrt3+6\sqrt6}-\bigl(2+\sqrt2+\sqrt3+\sqrt6\bigr)$.
+& \mk{A}{1} & AG; legitimately obtained. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} The highest-scoring question on the paper. Most trouble came in proving the identity itself. In (ii) many rationalised twice when multiplying across would verify the result.
+\item \textbf{Alternative for $(*)$} (official, Alt.~3.1, also 6 marks): B1 LHS $=\frac{1-t}{1+t}$ with $t=\tan\frac12x$; M1 half-angle formula
+for $\cos x$ on the RHS, $\frac{1+t^2}{1-t^2}$; M1 half-angle formula for $\tan x$, $\frac{2t}{1-t^2}$; M1 M1 factorising numerator and
+denominator, $\frac{(1-t)^2}{(1-t)(1+t)}$; A1 $=\frac{1-t}{1+t}$.
+\item \textbf{Alternative for (ii)} (official): M2 A1 for verification, $(\sqrt3-\sqrt6+1)(2+\sqrt2+\sqrt3+\sqrt6)=\sqrt3+\sqrt2-1$.
+\end{examnotes}
+\verified{$(*)$ symbolically and at random points; $\tan\frac18\pi=\sqrt2-1$; both closed forms for $\tan\frac{11}{24}\pi$ and their equality
+(exact, by radical simplification); the expansion of $t^2$; the closed form for $\tan\frac1{48}\pi$ to 30 digits (\texttt{verify\_2009\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{A polynomial with repeated factors}
+\provenance{official}{\MS, Q4 (p.~5): mark allocation and marker notes. Working written out in full here.}
+\qsummary{$\mathrm{p}(x)$ has degree 9 and $\mathrm{p}(x)-1$ is divisible by $(x-1)^5$. (i) Find $\mathrm{p}(1)$. (ii) Show that
+$\mathrm{p}'(x)$ is divisible by $(x-1)^4$. (iii) If also $\mathrm{p}(x)+1$ is divisible by $(x+1)^5$, find $\mathrm{p}(x)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\mathrm{p}(x)-1\equiv\mathrm{q}(x)(x-1)^5$, where $\mathrm{q}$ is a quartic polynomial.
+& \mk{M}{1} & \\
+Putting $x=1$: $\mathrm{p}(1)=1$.
+& \mk{A}{1} & B1 only if they get $\mathrm{p}(1)=1$ by taking $\mathrm{q}$ constant, for instance. \\
+\mpart{(ii)}
+Differentiating with the product and chain rules:
+& \mk{M}{1} & \\
+$\mathrm{p}'(x)\equiv5\mathrm{q}(x)(x-1)^4+\mathrm{q}'(x)(x-1)^5$
+& \mk{A}{1} & Correct, unsimplified. \\
+$\equiv(x-1)^4\bigl\{5\mathrm{q}(x)+(x-1)\mathrm{q}'(x)\bigr\}$, so $\mathrm{p}'(x)$ is divisible by $(x-1)^4$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+In the same way, $\mathrm{p}'(x)$ is divisible by $(x+1)^4$,
+& \mk{B}{1} & \\
+and $\mathrm{p}(-1)=-1$.
+& \mk{B}{1} & \\
+So $\mathrm{p}'(x)$ is divisible by $(x+1)^4(x-1)^4\equiv(x^2-1)^4$.
+& \mk{B}{1} & \\
+But $\mathrm{p}'(x)$ is a polynomial of degree 8,
+& \mk{M}{2} & \\
+so $\mathrm{p}'(x)\equiv k(x^2-1)^4$ for some constant $k$.
+& \mk{A}{2} & A1 if $k=1$ is assumed. \\
+Expanding: $\mathrm{p}'(x)\equiv k(x^8-4x^6+6x^4-4x^2+1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Integrating term by term: $\mathrm{p}(x)\equiv k\bigl(\frac19x^9-\frac47x^7+\frac65x^5-\frac43x^3+x\bigr)+C$.
+& \mk{M}{1}\mk{A}{1} & Ignore a missing $+C$ here. \\
+$\mathrm{p}(1)=1$: $\frac{128}{315}k+C=1$; \ $\mathrm{p}(-1)=-1$: $-\frac{128}{315}k+C=-1$.
+& \mk{M}{1}\mk{M}{1} & One M1 for using each condition to find $k$ and $C$. \\
+$k=\dfrac{315}{128}$, \ $C=0$: \ $\mathrm{p}(x)=\dfrac1{128}\bigl(35x^9-180x^7+378x^5-420x^3+315x\bigr)$.
+& \mk{A}{1}\mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} Popular but very poorly done: few used both repeated factors of $\mathrm{p}'(x)$ together, and some assumed a leading coefficient of 1.
+\item Project note: $\mathrm{p}$ is odd, as it must be: $-\mathrm{p}(-x)$ satisfies the same conditions, and the polynomial is unique.
+\end{examnotes}
+\verified{$\mathrm{p}(x)-1$ divisible by $(x-1)^5$ and $\mathrm{p}(x)+1$ by $(x+1)^5$ (polynomial remainder zero); $\mathrm{p}'(x)=\frac{315}{128}(x^2-1)^4$;
+the general degree-9 solution of the ten linear conditions is unique (\texttt{verify\_2009\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Nested square roots}
+\provenance{official}{\MS, Q5 (pp.~6--7): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{Expand $(\sqrt{x-1}+1)^2$. (i) Evaluate $\int_5^{10}\frac{\sqrt{x+2\sqrt{x-1}}+\sqrt{x-2\sqrt{x-1}}}{\sqrt{x-1}}\,\dd x$. (ii) Find the
+total area between $y=\frac{\sqrt{x-2\sqrt{x-1}}}{\sqrt{x-1}}$ and the $x$-axis from $x=\frac54$ to $x=10$. (iii) Evaluate
+$\int_{5/4}^{10}\frac{\sqrt{x+2\sqrt{x-1}}+\sqrt{x-2\sqrt{x+1}+2}}{\sqrt{x^2-1}}\,\dd x$.}
+
+\begin{marktable}
+\mpart{Expansion}
+$(\sqrt{x-1}+1)^2=x-1+2\sqrt{x-1}+1=x+2\sqrt{x-1}$.
+& \mk{B}{1} & \\
+\mpart{(i)}
+$\sqrt{x+2\sqrt{x-1}}=\sqrt{x-1}+1$
+& \mk{B}{1} & \\
+and, since $(\sqrt{x-1}-1)^2=x-2\sqrt{x-1}$ and $\sqrt{x-1}\ge1$ for $x\ge2$, \ $\sqrt{x-2\sqrt{x-1}}=\sqrt{x-1}-1$ on $[5,10]$.
+& \mk{B}{1} & \\
+So the integrand is $\dfrac{2\sqrt{x-1}}{\sqrt{x-1}}=2$, and $I=\displaystyle\int_5^{10}2\,\dd x=\bigl[2x\bigr]_5^{10}$
+& \mk{M}{1} & Integrating a constant. \\
+$=10$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+$\sqrt{x-2\sqrt{x-1}}=\bigl|\sqrt{x-1}-1\bigr|$, which is $1-\sqrt{x-1}$ for $x<2$: the curve meets the $x$-axis in $(\frac54,10)$, at $x=2$.
+& \mk{B}{1} & Noting this at any point. \\
+Area $=\displaystyle\int_{5/4}^{2}\frac{1-\sqrt{x-1}}{\sqrt{x-1}}\,\dd x+\int_2^{10}\frac{\sqrt{x-1}-1}{\sqrt{x-1}}\,\dd x$
+& \mk{M}{1} & Splitting the area into two parts. \\
+$=\displaystyle\int_{5/4}^{2}\bigl((x-1)^{-1/2}-1\bigr)\dd x+\int_2^{10}\bigl(1-(x-1)^{-1/2}\bigr)\dd x$
+& \mk{M}{1}\mk{M}{1} & \\
+$=\Bigl[2\sqrt{x-1}-x\Bigr]_{5/4}^{2}+\Bigl[x-2\sqrt{x-1}\Bigr]_2^{10}=\frac14+4$
+& \mk{A}{1}\mk{A}{1} & ft; correct integration. \\
+$=4\frac14$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+$(\sqrt{x+1}-1)^2=x+2-2\sqrt{x+1}$, so $\sqrt{x-2\sqrt{x+1}+2}=\sqrt{x+1}-1$ for all $x\ge0$.
+& \mk{B}{1} & \\
+$I=\displaystyle\int_{5/4}^{10}\frac{(\sqrt{x-1}+1)+(\sqrt{x+1}-1)}{\sqrt{x-1}\,\sqrt{x+1}}\,\dd x$
+& \mk{M}{1}\mk{M}{1} & Numerator; factorising the denominator. \\
+$=\displaystyle\int_{5/4}^{10}\Bigl((x+1)^{-1/2}+(x-1)^{-1/2}\Bigr)\dd x$
+& \mk{A}{1}\mk{A}{1} & \\
+$=\Bigl[2\sqrt{x+1}+2\sqrt{x-1}\Bigr]_{5/4}^{10}$
+& \mk{A}{1}\mk{A}{1} & Correct integration. \\
+$=(2\sqrt{11}+6)-(3+1)=2\bigl(\sqrt{11}+1\bigr)$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} The most popular question. Marks were lost almost entirely in (ii), through writing $\sqrt{X^2}=X$ instead of $|X|$.
+\item In (ii), integrating just one piece (usually from $\frac54$ to $10$) scores at most B0 M0 M0 M1 A1 A0.
+\item \textbf{Alternative for (iii)} (official, Alt.~5.1): M1 substitutions $u^2=x-1$ and $v^2=x+1$; M1 $(u+1)^2=x+2\sqrt{x-1}$; M1
+$(v-1)^2=x+2-2\sqrt{x+1}$; A1 A1 $I=\int\frac{(u+1)+(v-1)}{uv}\,\dd x=\int\bigl(\frac1u+\frac1v\bigr)\dd x$; A1 A1
+$=\int_{0.5}^{3}2\,\dd u+\int_{1.5}^{\sqrt{11}}2\,\dd v$; A1 $=2(3-\frac12)+2(\sqrt{11}-\frac32)=2(\sqrt{11}+1)$.
+\end{examnotes}
+\verified{the two square-root identities on their ranges; all three integrals by numerical quadrature against $10$, $\frac{17}4$ and
+$2(\sqrt{11}+1)$; the root of the curve in (ii) at $x=2$ (\texttt{verify\_2009\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Bounds for the sum of reciprocal Fibonacci numbers}
+\provenance{official}{\MS, Q6 (pp.~7--8): mark allocation, suggested marks for (ii), alternative and marker notes. Working written out in full here.}
+\qsummary{With $F_1=F_2=1$, $F_{n+1}=F_n+F_{n-1}$: list $F_3,\dots,F_{10}$, and let $S=\sum_{i\ge1}1/F_i$. (i) Show $\frac1{F_i}>\frac1{2F_{i-1}}$
+for $i\ge4$ and deduce $S>3$; show also $S<3\frac23$. (ii) Show $3.2<S<3.5$.}
+
+\begin{marktable}
+\mpart{Values}
+$F_3=2$, $F_4=3$, $F_5=5$, $F_6=8$,
+& \mk{B}{1} & \\
+$F_7=13$, $F_8=21$, $F_9=34$, $F_{10}=55$.
+& \mk{B}{1} & \\
+\mpart{(i) $S>3$}
+For $i\ge4$, $F_i=F_{i-1}+F_{i-2}<2F_{i-1}$, so $\dfrac1{F_i}>\dfrac1{2F_{i-1}}$,
+& \mk{M}{1} & Use of the recurrence. \\
+since $F_{i-2}<F_{i-1}$ for $i\ge4$.
+& \mk{E}{1} & \\
+So $S>\dfrac1{F_1}+\dfrac1{F_2}+\dfrac1{F_3}\Bigl(1+\dfrac12+\dfrac14+\cdots\Bigr)$
+& \mk{M}{1} & Splitting off the first few terms. \\
+\quad (applying the inequality repeatedly: $\frac1{F_i}>\frac1{2^{i-3}F_3}$ for $i\ge4$),
+& \mk{M}{1} & Next term $\times$ sum to infinity of a GP. \\
+$=1+1+\frac12\times2=3$.
+& \mk{A}{1} & Condone non-deduced approaches that just add enough terms to exceed 3. \\
+\mpart{(i) $S<3\frac23$}
+Similarly, $F_i=F_{i-1}+F_{i-2}\ge2F_{i-2}$ (strictly for $i\ge4$), so $\dfrac1{F_i}\le\dfrac1{2F_{i-2}}$ for $i\ge3$.
+& \mk{M}{1}\mk{A}{1} & \\
+Split off the first few terms,
+& \mk{M}{1} & \\
+then separate odd and even $i$:
+& \mk{M}{1} & Or equivalent. \\
+$S<\Bigl(\dfrac1{F_1}+\dfrac1{F_3}\bigl(1+\tfrac12+\tfrac14+\cdots\bigr)\Bigr)+\Bigl(\dfrac1{F_2}+\dfrac1{F_4}\bigl(1+\tfrac12+\tfrac14+\cdots\bigr)\Bigr)$
+& \mk{M}{1} & Sum to infinity of the GPs. \\
+$=1+\tfrac12\times2+1+\tfrac13\times2=3\tfrac23$.
+& \mk{A}{1} & AG; legitimately. \\
+\mpart{(ii) $S>3.2$}
+Taking more terms before the geometric bound, e.g.\ $S>\dfrac1{F_1}+\dfrac1{F_2}+\dfrac1{F_3}+\dfrac1{F_4}+\dfrac1{F_5}\bigl(1+\tfrac12+\cdots\bigr)$
+& \mk{M}{1} & Attempting to take more terms. \\
+(one more term than in (i) gives only $1+1+\frac12+\frac13\times2=3\frac16$, not enough)
+& \mk{M}{1} & Sufficiently many terms. \\
+$=1+1+\tfrac12+\tfrac13+\tfrac15\times2=3\tfrac7{30}>3.2$.
+& \mk{A}{1} & Legitimately obtained. Simply adding reciprocals, with helpful inequalities such as $\frac18>\frac1{10}$, is also fine. \\
+\mpart{(ii) $S<3.5$}
+Taking more terms before the geometric bound in each of the odd and even sums:
+& \mk{M}{1} & Attempting to take more terms. \\
+$S<\Bigl(1+\tfrac12+\tfrac15\bigl(1+\tfrac12+\cdots\bigr)\Bigr)+\Bigl(1+\tfrac13+\tfrac18\bigl(1+\tfrac12+\cdots\bigr)\Bigr)$
+& \mk{M}{1} & Sufficiently many. (One fewer term gives $3\frac{17}{30}$, not enough.) \\
+$=1+1+\tfrac12+\tfrac13+\tfrac15\times2+\tfrac18\times2=3\tfrac{29}{60}<3\tfrac12$.
+& \mk{A}{2} & Legitimately obtained. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} Popular, with the lowest mean of the pure questions (about 7). Adding terms until a bound is passed is valid, though it may not score full marks in (i), where a particular approach is asked for.
+\item The scheme's marks for (ii) are ``suggested'': other comparable approaches may be valid for one or both parts.
+\item \textbf{Alternative for the upper bounds} (official, Alt.~6.1): if done correctly at any stage it earns $6+4=10$ marks, since it covers both
+upper bounds. M1 since $F_{i-2}<F_{i-1}$ for $i\ge4$, M1 $F_i<2F_{i-1}$, so $3F_i<2F_i+2F_{i-1}=2F_{i+1}$; A1 so $F_{i+1}>\frac32F_i$ and
+$\frac1{F_{i+1}}<\frac23\cdot\frac1{F_i}$ for $i\ge4$. M1 splitting off the first few terms, $S<1+1+\frac12+\frac13\bigl(1+\frac23+\cdots\bigr)$;
+M1 sum to infinity of the GP, $=2\frac12+\frac13\cdot\frac1{1-\frac23}$; A1 $=3\frac12$.
+\item Project note: $S=3.35988566\ldots$ (the reciprocal Fibonacci constant).
+\end{examnotes}
+\verified{$F_3,\dots,F_{10}$; both inequalities between consecutive terms for $i\le60$; each bound $3$, $3\frac23$, $3\frac7{30}$, $3\frac{29}{60}$,
+$3\frac12$ in exact arithmetic, and that $S=3.3598856\ldots$ (to 15 digits) lies inside them; the two ``not enough'' bounds $3\frac16$, $3\frac{17}{30}$
+(\texttt{verify\_2009\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Integrals by recognising a derivative}
+\provenance{official}{\MS, Q7 (pp.~8--9): mark allocation and marker notes. Working written out in full here.}
+\qsummary{For $y=(x-a)^n\ee^{bx}\sqrt{1+x^2}$ ($b\ne0$), show $\frac{\dd y}{\dd x}=\frac{(x-a)^{n-1}\ee^{bx}\mathrm{q}(x)}{\sqrt{1+x^2}}$ with $\mathrm{q}$
+cubic. Hence find three integrals of the form $\int\frac{(x-c)^m\ee^{kx}\,\mathrm{r}(x)}{\sqrt{1+x^2}}\,\dd x$, with $\mathrm{r}(x)=4x^3-1$,
+$12x^4-x^2-11$ and $4x^4+x^3-2$.}
+
+\begin{marktable}
+\mpart{The derivative}
+Product rule for a product of three factors:
+& \mk{M}{1} & \\
+$\dfrac{\dd y}{\dd x}=(x-a)^n\ee^{bx}\dfrac{x}{\sqrt{1+x^2}}+b(x-a)^n\ee^{bx}\sqrt{1+x^2}+n(x-a)^{n-1}\ee^{bx}\sqrt{1+x^2}$
+& \mk{A}{3} & One A1 for each term correct, unsimplified. \\
+$=\dfrac{(x-a)^{n-1}\ee^{bx}}{\sqrt{1+x^2}}\Bigl\{x(x-a)+b(x-a)(1+x^2)+n(1+x^2)\Bigr\}$, so
+$\mathrm{q}(x)=bx^3+(n+1-ab)x^2+(b-a)x+(n-ab)$, a cubic since $b\ne0$.
+& \mk{M}{1} & Factorising out the given terms, to get $\mathrm{q}$ or note that it is cubic. Condone slightly wrong coefficients. \\
+\mpart{(i)}
+Use $n=15$, $a=b=4$:
+& \mk{M}{1} & \\
+then $\mathrm{q}(x)=4x^3+0x^2+0x+(15-16)=4x^3-1$.
+& \mk{A}{1} & May be implicit. \\
+$I=(x-4)^{15}\ee^{4x}\sqrt{1+x^2}+C$.
+& \mk{A}{1} & Condone a missing $+C$. \\
+\mpart{(ii)}
+$12x^4-x^2-11\equiv(x-1)(12x^3+12x^2+11x+11)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so the integrand has $(x-1)^{22}$: use $n=23$, $a=1$, $b=12$.
+& \mk{M}{1} & \\
+Then $\mathrm{q}(x)=12x^3+12x^2+11x+11$.
+& \mk{A}{1} & May be implicit. \\
+$I=(x-1)^{23}\ee^{12x}\sqrt{1+x^2}+C$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+Try $n=8$, $a=2$, $b=4$:
+& \mk{M}{1} & \\
+$\dfrac{\dd y_8}{\dd x}=\dfrac{(x-2)^7\ee^{4x}}{\sqrt{1+x^2}}\bigl(4x^3+x^2+2x\bigr)$
+& \mk{A}{1} & \\
+$=\dfrac{(x-2)^6\ee^{4x}}{\sqrt{1+x^2}}\bigl(4x^4-7x^3-4x\bigr)$.
+& \mk{A}{1} & \\
+Also $n=7$, $a=2$, $b=4$:
+& \mk{M}{1} & Give both M1s if they use $a=2$, $b=4$ and attempt something with both $n=7$ and $n=8$. \\
+$\dfrac{\dd y_7}{\dd x}=\dfrac{(x-2)^6\ee^{4x}}{\sqrt{1+x^2}}\bigl(4x^3+2x-1\bigr)$.
+& \mk{A}{1} & \\
+$4x^4+x^3-2=(4x^4-7x^3-4x)+2(4x^3+2x-1)$, so $I=\displaystyle\int\Bigl(\frac{\dd y_8}{\dd x}+2\frac{\dd y_7}{\dd x}\Bigr)\dd x=y_8+2y_7$
+& \mk{M}{1} & \\
+$=x(x-2)^7\ee^{4x}\sqrt{1+x^2}+C$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} The mark for the cubic was given to anyone who observed that what remained was a cubic. (iii) was where candidates were found out.
+\item Project note: differentiating the answer is a complete check, and candidates who guess the form of the answer in (iii) and verify it by
+differentiation have a valid method.
+\end{examnotes}
+\verified{the general $\mathrm{q}(x)$ symbolically; each answer by differentiating it and comparing with the integrand; the factorisation in (ii);
+the decomposition in (iii) (\texttt{verify\_2009\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{A line through a fixed point}
+\provenance{official}{\MS, Q8 (pp.~9--10): mark allocation and marker notes. Working written out in full here.}
+\qsummary{$\vect p=\lambda\vect a+(1-\lambda)\vect b$ and $\vect q=\mu\vect a+(1-\mu)\vect c$ with $0<\lambda<1<\mu$, for non-collinear $A$, $B$, $C$.
+Draw a diagram. Given $CQ\times BP=AB\times AC$, find $\mu$ in terms of $\lambda$, show that $PQ$ always passes through $D$ with
+$\vect d=-\vect a+\vect b+\vect c$, and say what $ABDC$ is.}
+
+\begin{marktable}
+\mpart{Diagram}
+$P$ on $AB$,
+& \mk{B}{1} & \\
+between $A$ and $B$ (as $0<\lambda<1$);
+& \mk{B}{1} & \\
+$Q$ on the line $AC$,
+& \mk{B}{1} & \\
+on the other side of $A$ from $C$ (as $\mu>1$).
+& \mk{B}{1} & \\
+\begin{center}
+\begin{tikzpicture}[scale=0.62]
+\coordinate (A) at (0,0); \coordinate (B) at (4,0); \coordinate (C) at (1,2.5);
+\coordinate (P) at (2,0); \coordinate (Q) at (-1,-2.5); \coordinate (D) at (5,2.5);
+\draw (A)--(B)--(C)--cycle; \draw (A)--(Q);
+\draw[dashed] (Q)--(D); \draw[dashed] (B)--(D)--(C);
+\foreach \n/\pos in {A/above left,B/below right,C/above,P/below right,Q/below left,D/above right}
+  {\fill (\n) circle (2pt); \node[\pos] at (\n) {$\n$};}
+\end{tikzpicture}
+\end{center}
+($D$ is needed only for the last part)
+& & \\
+\mpart{$\mu$ in terms of $\lambda$}
+$\vect q-\vect c=\mu(\vect a-\vect c)$, so $CQ=\mu\,AC$;
+& \mk{B}{1} & \\
+$\vect p-\vect b=\lambda(\vect a-\vect b)$, so $BP=\lambda\,AB$.
+& \mk{B}{1} & \\
+Substituting into $CQ\times BP=AB\times AC$: $\mu AC\cdot\lambda AB=AB\cdot AC$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\lambda\mu=1$, i.e.\ $\mu=\dfrac1\lambda$.
+& \mk{A}{1} & \\
+\mpart{The line $PQ$}
+$\vect r=t\vect p+(1-t)\vect q=t\lambda\vect a+t(1-\lambda)\vect b+(1-t)\mu\vect a+(1-t)(1-\mu)\vect c$
+& \mk{M}{1} & Attempt at the equation of $PQ$, or equivalent. \\
+Substituting $\mu=\frac1\lambda$:
+& \mk{M}{1} & \\
+$\vect r=\Bigl(t\lambda+\dfrac{1-t}\lambda\Bigr)\vect a+t(1-\lambda)\vect b-\dfrac{(1-t)(1-\lambda)}\lambda\vect c$.
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & One for each component. \\
+\mpart{The fixed point}
+From the $\vect b$-component, take $t=\dfrac1{1-\lambda}$ (then $1-t=-\dfrac\lambda{1-\lambda}$); or equate $\vect r$ to $-\vect a+\vect b+\vect c$.
+& \mk{M}{1} & If $t$ is the other way round in the line equation, $t=-\frac\lambda{1-\lambda}$. \\
+$\vect a$: $\dfrac{\lambda}{1-\lambda}-\dfrac1{1-\lambda}=-1$; \ $\vect b$: $1$; \ $\vect c$: $\dfrac{\lambda}{1-\lambda}\cdot\dfrac{1-\lambda}{\lambda}=1$.
+So $\vect r=-\vect a+\vect b+\vect c=\vect d$ for every $\lambda$.
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & One for each component shown correct. \\
+\mpart{The quadrilateral}
+$ABDC$ is a parallelogram,
+& \mk{B}{1} & \\
+since $\vect d-\vect c=\vect b-\vect a$: $CD$ and $AB$ are equal and parallel.
+& \mk{E}{1} & Justified, e.g.\ one pair of opposite sides equal and parallel. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} The least popular pure question. Many diagrams omitted the lines, and many treated $CQ$ and the other lengths as vectors; nonsense statements were marked harshly.
+\item Do not reward phoney vector work such as $\mu(\vect a-\vect c)\times\lambda(\vect a-\vect b)=(\vect b-\vect a)\times(\vect c-\vect a)$, which ``cancels''
+to the right result by treating vectors as scalars, whether ``$\times$'' is read as scalar multiplication, the scalar product or the vector product.
+Working with $|\vect a-\vect c|$ etc.\ is correct.
+\end{examnotes}
+\verified{$CQ=\mu AC$ and $BP=\lambda AB$ for random points; that $D$ lies on $PQ$ (zero cross product) for random $A$, $B$, $C$ and $\lambda$,
+with $\mu=1/\lambda$; $t=\frac1{1-\lambda}$ gives $\vect d$ exactly; $\vect d-\vect c=\vect b-\vect a$ (\texttt{verify\_2009\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Centre of mass of a tank}
+\provenance{official}{\MS, Q9 (pp.~10--11): mark allocation and marker notes. Working written out in full here.}
+\qsummary{(i) A uniform trapezium lamina $OXYZ$, right-angled at $O$ and $Z$, with $OX=9$, $XY=41$, $YZ=18$, $ZO=40$ (cm): show its centre of
+mass is $7$\,cm from $OZ$. (ii) An open tank of thin sheet metal has two such trapezium ends, a rectangular base, back and front, and width
+$d$\,cm: show its centre of mass is $\frac{3(140+11d)}{5(12+d)}$\,cm from the back. Filled with liquid of density $k$ times the metal's mass
+per unit area, find the distance of the centre of mass from the back when $d=20$.}
+
+\begin{marktable}
+\mpart{(i) Take $\rho$ = mass per unit area (it cancels throughout)}
+Rectangle $9\times40$: mass $360\rho$, centre of mass $4\frac12$ from $OZ$.
+& \mk{B}{1} & \\
+Triangle with base $40$ and width $18-9=9$: mass $180\rho$, centre of mass $9+\frac13\times9=12$ from $OZ$.
+& \mk{B}{1} & \\
+Trapezium: mass $540\rho$, at $\bar x$ (or work by subtraction).
+& \mk{B}{1} & For the relative masses $2:1:3$. \\
+$\bar x=\dfrac{\sum m_ix_i}{\sum m_i}$
+& \mk{M}{1} & \\
+$=\dfrac{360\times\frac92+180\times12}{540}=\dfrac{1620+2160}{540}=\dfrac{3780}{540}$
+& \mk{A}{1} & Correct, unsimplified. \\
+$=7$.
+& \mk{A}{1} & AG; legitimately. \\
+\mpart{(ii) Empty tank: distances from the back $OTWZ$}
+Ends: $2\times540\rho$ at $7$; back: $40d\rho$ at $0$; base: $9d\rho$ at $\frac92$;
+& \mk{B}{1} & \\
+front: $41d\rho$ at $\frac{27}2$ (midpoint of $XY$).
+& \mk{B}{1}\mk{B}{1} & B1 all areas/masses; B1 all other distances. The back's line may not appear explicitly. \\
+$\bar x_E=\dfrac{\sum m_ix_i}{\sum m_i}$, with at least most of these.
+& \mk{M}{1} & \\
+$=\dfrac{2\times540\times7+41d\times\frac{27}2+9d\times\frac92}{1080+90d}$
+& \mk{A}{1} & Correct, unsimplified. \\
+$=\dfrac{7560+594d}{90(12+d)}=\dfrac{18(420+33d)}{90(12+d)}$
+& \mk{M}{1} & Decent factorising attempt. \\
+$=\dfrac{3(140+11d)}{5(12+d)}$.
+& \mk{A}{1} & AG; legitimately. \\
+\mpart{(ii) Filled tank, $d=20$}
+Tank: mass $1080\rho+1800\rho=2880\rho$,
+& \mk{B}{1} & \\
+at $\dfrac{3\times360}{5\times32}=\dfrac{27}4$.
+& \mk{B}{1} & \\
+Liquid: volume $540\times20$, mass $10800k\rho$,
+& \mk{B}{1} & \\
+at $7$ (its centre of mass is above that of the trapezium cross-section).
+& \mk{B}{1} & \\
+$\bar x_F=\dfrac{2880\times\frac{27}4+10800k\times7}{2880+10800k}$
+& \mk{M}{1}\mk{A}{1} & A1 for unsimplified. \\
+$=\dfrac{27+105k}{4+15k}$\,cm.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} The most popular applied question and one of the highest scoring (mean 12); the last part brought less confident algebra.
+\item Project note: as $k\to\infty$ the answer tends to $7$ (the liquid dominates), and at $k=0$ it is $\frac{27}4$, as it should be.
+\end{examnotes}
+\verified{the trapezium's side $XY=41$ and centroid ($\bar x=7$) by the polygon centroid formula; the empty-tank formula for $d=1,\dots,50$ in exact
+arithmetic; the filled-tank formula symbolically in $k$ (\texttt{verify\_2009\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Simultaneous collisions on two axes}
+\provenance{official}{\MS, Q10 (pp.~11--12): mark allocation and marker notes. Working written out in full here.}
+\qsummary{On smooth perpendicular axes, $P_1$ (mass $m_1$, speed $u$) hits stationary $P_2$ ($m_2$) on one axis at the same moment as $P_4$
+($m_4$, speed $u$) hits stationary $P_3$ ($m_3$) on the other, all moving towards $O$. Then $P_2$ and $P_3$ collide at $O$, and later so do
+$P_1$ and $P_4$. With coefficient of restitution $e>0$, show that $P_2$ and $P_3$ start equidistant from $O$.}
+
+\begin{marktable}
+\mpart{Collision of $P_1$ and $P_2$ (velocities towards $O$ positive)}
+CLM: $m_1u=m_1v_1+m_2v_2$;
+& \mk{B}{1} & \\
+NEL: $eu=v_2-v_1$.
+& \mk{B}{1} & \\
+Solving: $v_1=\dfrac{(m_1-em_2)u}{m_1+m_2}$,
+& \mk{M}{1}\mk{A}{1} & ft sign errors in NEL, for example. \\
+$v_2=\dfrac{m_1(1+e)u}{m_1+m_2}$.
+& \mk{A}{1} & \\
+\mpart{Collision of $P_4$ and $P_3$}
+CLM: $m_4u=m_4v_4+m_3v_3$;
+& \mk{B}{1} & \\
+NEL: $eu=v_3-v_4$.
+& \mk{B}{1} & \\
+Solving: $v_3=\dfrac{m_4(1+e)u}{m_3+m_4}$,
+& \mk{M}{1}\mk{A}{1} & These may be written down from the first results (give M3 A1 A1). \\
+$v_4=\dfrac{(m_4-em_3)u}{m_3+m_4}$.
+& \mk{A}{1} & \\
+\mpart{Equidistance; let $X=OP_2$ and $Y=OP_3$ initially}
+Time from the first collisions to the collision at $O$:
+& \mk{M}{1} & \\
+$\dfrac{(m_1+m_2)X}{m_1(1+e)u}=\dfrac{(m_3+m_4)Y}{m_4(1+e)u}$.
+& \mk{A}{1} & \\
+Time to the second collision at $O$ (both $P_1$ and $P_4$ also start from the collision points, distances $X$ and $Y$ from $O$):
+& \mk{M}{1} & \\
+$\dfrac{(m_1+m_2)X}{(m_1-em_2)u}=\dfrac{(m_3+m_4)Y}{(m_4-em_3)u}$.
+& \mk{A}{1} & \\
+Cancelling the $u$s and the $(1+e)$s: $\dfrac{(m_1+m_2)X}{m_1}=\dfrac{(m_3+m_4)Y}{m_4}$ and $\dfrac{(m_1+m_2)X}{m_1-em_2}=\dfrac{(m_3+m_4)Y}{m_4-em_3}$ \quad $(*)$
+& \mk{M}{1} & \\
+Dividing these (or equating expressions for $X/Y$): $\dfrac{m_1-em_2}{m_1}=\dfrac{m_4-em_3}{m_4}$,
+& \mk{M}{1} & \\
+i.e.\ $1-\dfrac{em_2}{m_1}=1-\dfrac{em_3}{m_4}$
+& \mk{M}{1} & Simplifying. \\
+so, as $e>0$, $\dfrac{m_2}{m_1}=\dfrac{m_3}{m_4}$.
+& \mk{A}{1} & Or equivalent; cso. \\
+Substituting back into one equation of $(*)$: $X\Bigl(1+\dfrac{m_2}{m_1}\Bigr)=Y\Bigl(1+\dfrac{m_3}{m_4}\Bigr)$,
+& \mk{M}{1} & \\
+so $X=Y$.
+& \mk{A}{1} & AG; legitimately. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} Candidates who noticed that restitution and the collision times suffice (see below) almost always gained full marks.
+\item \textbf{Alternative without momentum} (official Solutions booklet and report; full marks for any correct method): restitution gives $v_2-v_1=eu=v_3-v_4$. Equal times to each collision at $O$ give $Xv_3=Yv_2$ and $Xv_4=Yv_1$. Subtracting, $X(v_3-v_4)=Y(v_2-v_1)$, so $X=Y$.
+\item Project note: $P_1$ and $P_4$ must still move towards $O$ after the first collisions, so $m_1>em_2$ and $m_4>em_3$; the question's statement
+that they later meet at $O$ guarantees this, and it makes the divisions above legitimate.
+\end{examnotes}
+\verified{both pairs of post-collision velocities from CLM and NEL symbolically; for random masses with $m_3/m_4=m_2/m_1$ and $X=Y$, a simulation of
+the motion confirms both meetings at $O$; the elimination gives $m_2m_4=m_1m_3$ and $X=Y$ (\texttt{verify\_2009\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A train at maximum power}
+\provenance{official}{\MS, Q11 (pp.~12--14): mark allocation and marker notes. Working written out in full here.}
+\qsummary{A train (engine and $n$ trucks, each of mass $M$ and resistance $R$) runs at maximum power $P$. Find its acceleration at speed $v$; from rest,
+find the time $T$ to reach speed $V$ and show this needs $P>(n+1)RV$. (i) For small $(n+1)RV/P$, use $\ln(1-x)\approx-x-\frac12x^2$ to show
+$PT\approx\frac12(n+1)MV^2$, and interpret. (ii) Write down, with explanation, an equation linking the distance $X$ moved in time $T$ to $P$, $T$,
+$M$, $V$, $R$, $n$, and show $X=\frac{2PT-(n+1)MV^2}{2(n+1)R}$.}
+
+\begin{marktable}
+\mpart{Acceleration}
+N2L for the whole train: $F_T-(n+1)R=(n+1)Ma$,
+& \mk{M}{1}\mk{A}{1} & Attempt at N2L with tractive force (or $P$), $R$ and $a$. \\
+with $P=F_Tv$:
+& \mk{M}{1} & Used in their N2L. \\
+$a=\dfrac{\frac Pv-(n+1)R}{(n+1)M}=\dfrac{P-(n+1)Rv}{(n+1)Mv}$.
+& \mk{A}{1} & \\
+The train speeds up only while $a>0$, i.e.\ $P>(n+1)Rv$; so speed $V$ is achievable only if $P>(n+1)RV$.
+& \mk{B}{1} & From correct working. \\
+\mpart{Time $T$ to reach speed $V$}
+$\dfrac{\dd v}{\dd t}=\dfrac{P-(n+1)Rv}{(n+1)Mv}$
+& \mk{M}{1} & Use of their $a=\frac{\dd v}{\dd t}$. \\
+Separating variables: $\dfrac{(n+1)Mv}{P-(n+1)Rv}\,\dd v=\dd t$,
+& \mk{M}{1} & \\
+so $T=\displaystyle\int_0^V\frac{(n+1)Mv}{P-(n+1)Rv}\,\dd v$.
+& \mk{M}{1} & Suitable limits noted or used. \\
+Substitute $s=P-(n+1)Rv$, $\dd s=-(n+1)R\,\dd v$:
+& \mk{M}{1} & Method for the integral, e.g.\ by substitution. \\
+$T=-\dfrac M{(n+1)R^2}\displaystyle\int_P^{P-(n+1)RV}\frac{P-s}{s}\,\dd s$
+& \mk{M}{1} & Completely eliminating $v$. \\
+$=-\dfrac M{(n+1)R^2}\Bigl[P\ln s-s\Bigr]_P^{P-(n+1)RV}$
+& \mk{M}{1} & Integrating to a log term and a linear term. \\
+$=-\dfrac M{(n+1)R^2}\Bigl\{P\ln\bigl(P-(n+1)RV\bigr)-P\ln P+(n+1)RV\Bigr\}$
+& \mk{M}{1} & Correct use of limits. \\
+$T=-\dfrac{MP}{(n+1)R^2}\ln\Bigl(\dfrac{P-(n+1)RV}{P}\Bigr)-\dfrac{MV}R$.
+& \mk{A}{1} & \\
+\mpart{(i)}
+$T=-\dfrac{MP}{(n+1)R^2}\ln\Bigl(1-\dfrac{(n+1)RV}P\Bigr)-\dfrac{MV}R$
+& \mk{M}{1} & Rearranging into the form $\ln(1-x)$. \\
+$\approx\dfrac{MP}{(n+1)R^2}\Bigl(\dfrac{(n+1)RV}P+\dfrac12\Bigl(\dfrac{(n+1)RV}P\Bigr)^2\Bigr)-\dfrac{MV}R=\dfrac{MV}R+\dfrac{(n+1)MV^2}{2P}-\dfrac{MV}R$,
+& \mk{M}{1} & Using the given approximation. \\
+so $PT\approx\tfrac12(n+1)MV^2$.
+& \mk{A}{1} & AG; legitimately. \\
+This is ``work done by the engine $=$ gain in kinetic energy'',
+& \mk{E}{1} & \\
+as in the case $R=0$ (resistance negligible).
+& \mk{E}{1} & \\
+\mpart{(ii)}
+When $R\ne0$: work done against resistance $=$ work done by the engine $-$ gain in kinetic energy, i.e.\ $(n+1)RX=PT-\frac12(n+1)MV^2$
+& \mk{M}{1} & With explanation. \\
+so $X=\dfrac{2PT-(n+1)MV^2}{2(n+1)R}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} The least popular question on the paper (mean 6); few wrote a correct statement of Newton's second law.
+\item \textbf{The misprint:} examiners gave the final mark to candidates who explained correctly and then removed $(n+1)$ to match the printed paper, but not to those who omitted the factor without acknowledging it.
+\item Project note: (ii) can be checked by computing $X=\int_0^Tv\,\dd t=\int_0^V\frac{(n+1)Mv^2}{P-(n+1)Rv}\,\dd v$ directly; the two agree.
+\end{examnotes}
+\verified{the acceleration; $T$ by symbolic integration and by numerically integrating the equation of motion; the series giving $PT\approx\frac12(n+1)MV^2$
+(leading term); $X$ from the direct integral against the work--energy formula (\texttt{verify\_2009\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{A half-normal distribution}
+\provenance{official}{\MS, Q12 (pp.~14--15): mark allocation and marker notes. Working written out in full here.}
+\qsummary{$X$ has density $k\ee^{-2x^2}$ for $x\ge0$ (zero for $x<0$). (i) Sketch it. (ii) Find $k$. (iii) Find $\E(X)$ and $\Var(X)$. (iv) Use tables to find
+the median to 3 significant figures.}
+
+\begin{marktable}
+\mpart{(i)}
+Graph starts at $(0,k)$ with zero gradient (the top half of a bell shape),
+& \mk{B}{1} & \\
+and decreases to $0$ as $x\to\infty$ (asymptote the $x$-axis); $\f(x)=0$ for $x<0$.
+& \mk{B}{1} & Ignore lack of emphasis of zero for $x<0$, but penalise a non-zero graph there. \\
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.7\linewidth,height=3.8cm,axis lines=middle,xlabel=$x$,ylabel=$\f(x)$,xtick=\empty,ytick={1.596},yticklabels={$k$},xmin=-0.6,xmax=2.2,ymin=0,ymax=2]
+\addplot[domain=0:2,samples=100,thick]{1.596*exp(-2*x^2)};
+\addplot[domain=-0.6:0,very thick]{0};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+& & \\
+\mpart{(ii)}
+From the standard Normal distribution, $\displaystyle\int_0^\infty\frac1{\sqrt{2\pi}}\ee^{-\frac12t^2}\,\dd t$
+& \mk{M}{1} & Attempted use. \\
+$=\frac12$.
+& \mk{M}{1} & Equating their integral to $\frac12$. \\
+Substituting $t=2x$, $\dd t=2\,\dd x$: $\displaystyle\int_0^\infty\frac2{\sqrt{2\pi}}\ee^{-2x^2}\,\dd x=\frac12$, so $\displaystyle\int_0^\infty\ee^{-2x^2}\,\dd x=\frac{\sqrt{2\pi}}4$.
+& \mk{M}{1} & \\
+Total probability $1$: $k\dfrac{\sqrt{2\pi}}4=1$,
+& \mk{M}{1} & \\
+$k=\dfrac4{\sqrt{2\pi}}$ \ $\bigl(=\sqrt{8/\pi}\approx1.596\bigr)$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+$\E(X)=k\displaystyle\int_0^\infty x\ee^{-2x^2}\,\dd x$
+& \mk{M}{1} & \\
+$=k\Bigl[-\tfrac14\ee^{-2x^2}\Bigr]_0^\infty$
+& \mk{A}{1} & \\
+$=\dfrac k4=\dfrac1{\sqrt{2\pi}}$.
+& \mk{A}{1} & ft their $k$. \\
+$\E(X^2)=k\displaystyle\int_0^\infty x\times x\ee^{-2x^2}\,\dd x$
+& \mk{M}{1} & \\
+$=k\Bigl\{\Bigl[-\tfrac14x\ee^{-2x^2}\Bigr]_0^\infty+\tfrac14\displaystyle\int_0^\infty\ee^{-2x^2}\,\dd x\Bigr\}$
+& \mk{M}{1} & Integration by parts, or equivalent. \\
+$=k\Bigl(0+\tfrac14\times\dfrac{\sqrt{2\pi}}4\Bigr)=\dfrac14$.
+& \mk{A}{1} & ft $k$ (it should still be $\frac14$). \\
+$\Var(X)=\E(X^2)-\bigl(\E(X)\bigr)^2$
+& \mk{M}{1} & \\
+$=\dfrac14-\dfrac1{2\pi}=\dfrac{\pi-2}{4\pi}$ \ $(\approx0.0908)$.
+& \mk{A}{1} & cao. \\
+\mpart{(iv)}
+The median $m$ satisfies $\displaystyle\frac12=\int_0^m\frac4{\sqrt{2\pi}}\ee^{-2x^2}\,\dd x$.
+& \mk{M}{1} & \\
+Transforming back ($t=2x$): $=2\displaystyle\int_0^{2m}\frac1{\sqrt{2\pi}}\ee^{-\frac12t^2}\,\dd t$
+& \mk{M}{1} & Or equivalent. \\
+$\frac12=2\bigl\{\Phi(2m)-\frac12\bigr\}$, i.e.\ $\Phi(2m)=\frac34$.
+& \mk{M}{1} & Correct use of the standard Normal distribution. \\
+From tables, $2m=0.6745$ ($0.675$-ish),
+& \mk{M}{1} & \\
+$m=0.337$.
+& \mk{A}{1} & Accept $0.337$ or $0.338$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} The lowest-scoring question on the paper (mean 5): without spotting the half-Normal distribution little progress was possible.
+\item Project note: $X$ is distributed as $\frac12|Z|$ with $Z\sim\mathrm N(0,1)$; this gives all the results at once. The exact median is $0.33724\ldots$.
+\end{examnotes}
+\verified{$k$, $\E(X)$, $\E(X^2)$ and $\Var(X)$ by exact symbolic integration; the median from the Normal quantile ($0.33724$) and by solving the CDF numerically
+(\texttt{verify\_2009\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Repair costs for two rockets}
+\provenance{official}{\MS, Q13 (pp.~15--17): mark allocation, alternatives and marker notes. Working written out in full here.}
+\qsummary{Each engine fails independently with probability $p$ ($q=1-p$); replacing an engine costs $K$. The Andover (4 engines) has all engines replaced if
+more than one fails, otherwise only the failed one: show its expected repair cost is $4Kp(1+q+q^2-2q^3)$. The Basingstoke (6 engines) has all replaced if
+more than two fail, otherwise only the failed ones: find its expected cost in a similar form. Find $p$ for which the Andover's cost is $\frac23$ of the
+Basingstoke's.}
+
+\begin{marktable}
+\mpart{Andover}
+P(all replaced) $=$ P(more than one fails)
+& \mk{M}{1} & \\
+$=1-p_0-p_1$
+& \mk{M}{1} & \\
+$=1-q^4-4q^3p$.
+& \mk{A}{1} & \\
+E(repair) $=\sum x\,\mathrm P(x)$
+& \mk{M}{1} & \\
+$=0\cdot q^4+K\cdot4q^3p+4K(1-q^4-4q^3p)$
+& \mk{M}{1} & Use of the above result. \\
+$=4K\bigl[(1-q)(1+q+q^2+q^3)+q^3p-4q^3p\bigr]=4Kp\bigl[1+q+q^2+q^3-3q^3\bigr]=4Kp(1+q+q^2-2q^3)$.
+& \mk{A}{1} & AG; legitimately. \\
+\mpart{Basingstoke}
+P(all replaced) $=$ P(more than two fail)
+& \mk{M}{1} & \\
+$=1-p_0-p_1-p_2$
+& \mk{M}{1} & \\
+$=1-q^6-6q^5p-15q^4p^2$.
+& \mk{A}{1} & \\
+E(repair) $=\sum x\,\mathrm P(x)$
+& \mk{M}{1} & \\
+$=0\cdot q^6+K\cdot6q^5p+2K\cdot15q^4p^2+6K(1-q^6-6q^5p-15q^4p^2)$
+& \mk{M}{1} & Use of the above result. \\
+$=6K\bigl[q^5p+5q^4p^2+(1-q)(1+q+q^2+q^3+q^4+q^5)-6q^5p-15q^4p^2\bigr]$
+& \mk{M}{1} & Decent attempt to find a factor. \\
+$=6Kp\bigl[1+q+q^2+q^3+q^4+q^5-5q^5-10q^4(1-q)\bigr]$
+& \mk{M}{1} & Extracting $p$ and writing the rest in terms of $q$ only. \\
+$=6Kp\bigl(1+q+q^2+q^3-9q^4+6q^5\bigr)$.
+& \mk{A}{1} & \\
+\mpart{Equal-ratio condition}
+$4Kp(1+q+q^2-2q^3)=\tfrac23\times6Kp(1+q+q^2+q^3-9q^4+6q^5)$
+& \mk{M}{1} & \\
+$p=0$ is a solution (both costs are zero);
+& \mk{M}{1} & The case $p=0$ noted or explained. \\
+otherwise $0=3q^3-9q^4+6q^5=3q^3(1-3q+2q^2)$
+& \mk{M}{1} & Factorising the rest. \\
+$=3q^3(1-q)(1-2q)$.
+& \mk{M}{1}\mk{A}{1} & M1 factorising the quadratic; A1 all correct. \\
+So $q=0$, $1$ or $\frac12$: \ $p=1$, $0$ or $\frac12$.
+& \mk{A}{1} & Allow those who discard $p=0$ and $p=1$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Examiners' report:} Those who attempted it scored well (mean almost 11); errors were mainly slips with minus signs.
+\item \textbf{Alternative for the Andover} (official, Alt.~13.1): M1 E(repair) $=0\cdot q^4+K\cdot4q^3p+4K(6p^2q^2+4p^3q+p^4)$; M2 A1 for these terms;
+M1 factorising and using $p=1-q$; A1 $4Kp(1+q+q^2-2q^3)$.
+\item \textbf{Alternative for the Basingstoke} (official, Alt.~13.2): M1 E(repair) $=0\cdot q^6+K\cdot6q^5p+2K\cdot15q^4p^2+6K(20q^3p^3+15q^2p^4+6qp^5+p^6)$; M2 A1 for
+these terms; M1 using $p=1-q$ throughout; M1 for the extra terms; M1 good attempt at collecting terms; A1 $6Kp(1+q+q^2+q^3-9q^4+6q^5)$.
+\end{examnotes}
+\verified{both expected costs by direct summation over the binomial distribution, symbolically in $p$; the factorisation $3q^3(1-q)(1-2q)$; the three solutions
+$p=0,\frac12,1$ (\texttt{verify\_2009\_S2.py}, Q13).}
+
+\end{document}

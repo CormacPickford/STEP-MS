@@ -1,0 +1,644 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.0}}
+\raggedbottom
+\setlist[itemize]{itemsep=0pt,topsep=2pt}
+\setpaper{2022}{2}{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2022\%20STEP\%202.pdf}{}
+\newcommand{\MS}{Cambridge Assessment Admissions Testing, \emph{STEP Mathematics 2 2022: Examiners' Report and Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 2, 2022}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. The STEP Support Programme's question database stops
+at 2018, so use a copy of the 2022 paper (9470), for example:\\
+{\footnotesize\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2022\%20STEP\%202.pdf}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, in \MS{} (32 pages, Cambridge
+branding). The copy read is on Physics \& Maths Tutor, not a Cambridge site (no Cambridge-hosted copy was found):\\
+{\footnotesize\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2022\%20STEP\%202\%20Examiners'\%20Report\%20and\%20Mark\%20Scheme.pdf}}\\
+Every page of the mark scheme and the report on every question were read. The marks are the official ones; its graph
+marks (G) are shown here as B marks and its E marks are kept. The one exception is in Q4(iii), where the official table
+awards 5 marks but lists only 3, so the other 2 are allocated by this project. The working has been written out in full
+for this project. The official scheme prints little marker guidance, so most of the guidance column is this project's.
+Where the official scheme has a slip or a gap, the correct working is given and the difference is stated. Notes marked
+``project note'' are this project's additions, not Cambridge's. Final answers and key intermediate results were checked
+by computer algebra, numerical computation or simulation (\texttt{2022/verify/verify\_2022\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{81}{62}{52}{30}{7.1&22.9&37.1&75.7}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2022} (\url{https://www.ocr.org.uk/Images/696513-explanation-of-results-for-step-2022.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata in the official scheme}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count. No misprint was found in the question paper. No final answer in the official scheme was found to be wrong, but it
+has these slips and gaps:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q1(iii)(c), short argument.} It says the smaller of $m,n$ must lie in $(0,1)$; pairs of negative integers
+are excluded only because $\ee^x/x$ is one-to-one for $x<0$, which should be said.
+\item \textbf{Q2(iii):} a line prints $-t_n+kn^3$ where $+\,t_n+kn^3$ is meant.
+\item \textbf{Q3(i):} prints $F_{n-1}\le F_n$ where the step needs $F_{r-1}\le F_r$.
+\item \textbf{Q4(iii), missing rows.} The part is marked out of 5 but only the three sketch marks are listed.
+\item \textbf{Q5(iii)(b):} the area is printed with $\tfrac12c(b\lambda)$; it should be $\tfrac12c(c\lambda)$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.24\linewidth} p{0.61\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Integration by parts & $2x\sqrt{1+x^3}+c$; $-\dfrac{\sin x+x\cos x}{x^2}+c$; minimum $(1,\ee)$; $a=\ln2$.\\
+2 & Degree of a sequence & $v_n=p(n-1)(n-2)$; $w_n=\frac a3n^3+(b-a)n^2+(\frac23a-3b)n+2b$.\\
+3 & Fibonacci sums & $\sum F_r10^{-r}=\frac{10}{89}$; digits $0.011235$; $\dfrac rs=\dfrac1{9899}$.\\
+4 & Modulus functions & $g=2|x|-|x-5|+5$; $k=x^2-|x(x-5)|-5|x-5|+25$.\\
+5 & Distances from a point to the sides & least sum $2\Delta/a$; least sum of squares $\dfrac{4\Delta^2}{a^2+b^2+c^2}$; greatest $4\Delta^2/c^2$.\\
+6 & Orthogonal trajectories & $(x^2-y^2)y'=2xy$; $y^2=\tfrac12x^2-x^2\ln x+C$.\\
+7 & Roots on the unit circle & $a_1+a_2+a_3=-\frac1n$, $a_1a_2a_3=\frac2n$; four roots.\\
+8 & Invariant lines & other gradient $\dfrac{c}{a-d}$; (iii) $b+c=0$.\\
+9 & Plank, prism and wall & $\mu\ge\dfrac{d\sec^3\theta-x}{x\tan\theta}$ if $x<d\sec^3\theta$.\\
+10 & Projectiles on a slope & $\dfrac{u^2}{g(1-\sin\theta)}$ down the plane; road $\dfrac{2u^2}{g}$; $r=\dfrac{u^2\tan\theta\sec\theta}{g}$, length $\dfrac{2u^2\sec\theta}{g}$.\\
+11 & Testing a batch & loss $Dq^T-(N-T+D)q^N$.\\
+12 & Mean, median, mode & $\mu=\dfrac{n+1}{n+3}$; $\mu<$ median $<$ mode $=\dfrac{n}{n+1}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Integration by parts, and the graph of $\mathrm e^x/x$}
+\provenance{official}{\MS, Q1. Working written out here; sketch redrawn for this project.}
+\qsummary{Find two indefinite integrals in which integrating one term by parts removes the awkward part of the other.
+Sketch $y=\ee^x/x$, find the limit $a$ for which two related integrals over $[a,2a]$ are equal, and show that no two
+distinct integers make the corresponding integrals equal.}
+
+\begin{marktable}
+\mpart{(i)}
+$\displaystyle\int\frac{3x^3}{\sqrt{1+x^3}}\dd x=\int x\cdot\frac{3x^2}{\sqrt{1+x^3}}\dd x$, by parts & \mk{M}{1} & Splits as $u\,v'$.\\
+$=x\cdot k\sqrt{1+x^3}-\int k\sqrt{1+x^3}\dd x$ & \mk{M}{1} & $v$ a multiple of $\sqrt{1+x^3}$.\\
+$=2x\sqrt{1+x^3}-\int2\sqrt{1+x^3}\dd x$ & \mk{A}{1} & \\
+The integral is $2x\sqrt{1+x^3}+c$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$(x^2+2)\dfrac{\sin x}{x^3}=\dfrac{\sin x}{x}+\dfrac{2\sin x}{x^3}$ & \mk{M}{1} & Splits the integrand.\\
+$\displaystyle\int\frac{2\sin x}{x^3}\dd x=-\frac{\sin x}{x^2}+\int\frac{\cos x}{x^2}\dd x$ & \mk{M}{1} & First parts.\\
+$=-\dfrac{\sin x}{x^2}-\dfrac{\cos x}{x}-\displaystyle\int\frac{\sin x}{x}\dd x$ & \mk{M}{1} & Second parts.\\
+The integral is $-\dfrac{\sin x+x\cos x}{x^2}+c$. & \mk{A}{1} & \\
+\mpart{(iii)(a)}
+$\dfrac{\dd y}{\dd x}=\dfrac{(x-1)\ee^x}{x^2}$ & \mk{M}{1} & \\
+Stationary point $(1,\ee)$ & \mk{A}{1} & \\
+Sketch with the vertical asymptote $x=0$ & \mk{B}{1} & Official G1.\\
+Minimum in the first quadrant; $y\to\infty$ as $x\to\infty$ & \mk{B}{1} & Official G1.\\
+For $x<0$: $y<0$, $y\to0$ as $x\to-\infty$ and $y\to-\infty$ as $x\to0^-$ & \mk{B}{1} & Official G1.\\
+\mpart{(b)}
+By parts, $\displaystyle\int_a^{2a}\frac{\ee^x}{x^2}\dd x=\Bigl[-\frac{\ee^x}{x}\Bigr]_a^{2a}+\int_a^{2a}\frac{\ee^x}{x}\dd x$ & \mk{M}{1}\mk{A}{1} & M for the form; A for both terms correct.\\
+So equality needs $\Bigl[-\dfrac{\ee^x}{x}\Bigr]_a^{2a}=0$ & \mk{M}{1} & \\
+$-\dfrac{\ee^{2a}}{2a}+\dfrac{\ee^a}{a}=\dfrac{\ee^a}{2a}\bigl(2-\ee^a\bigr)=0$ & \mk{M}{1} & Substitutes limits.\\
+$a=\ln2$ & \mk{A}{1} & \\
+\mpart{(c)}
+As in (b), equality would need $\dfrac{\ee^n}{n}=\dfrac{\ee^m}{m}$ & \mk{B}{1} & \\
+From the graph, two different values of $x$ with the same $\ee^x/x$ must both be positive (the function is
+decreasing, so one-to-one, for $x<0$), with one in $(0,1)$ and the other in $(1,\infty)$. There is no integer in
+$(0,1)$, so there are no such integers. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.55\linewidth,height=0.34\linewidth,axis lines=middle,xmin=-4,xmax=3.6,ymin=-6,ymax=11,xtick={1},ytick={2.718},
+  yticklabels={$\ee$},xlabel={$x$},ylabel={$y$},tick label style={font=\footnotesize}]
+\addplot[thick,domain=-4:-0.17,samples=120] {exp(x)/x};
+\addplot[thick,domain=0.095:3.4,samples=160] {exp(x)/x};
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(1,2.718)};
+\node[font=\footnotesize] at (axis cs:1.2,1.3) {$(1,\ee)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: in (iii)(a) many assumed the $x$-axis is an asymptote on both sides. In (iii)(c) the link with
+the graph was often missed, and other arguments were rarely complete enough for the final mark.
+\item Project note: if $m<0<n$ the integrals are not defined (the integrand is unbounded at $0$), so only pairs of the
+same sign need considering.
+\end{examnotes}
+\verified{both antiderivatives by differentiation; the stationary point; $a=\ln2$ by quadrature; no equal values of
+$\ee^x/x$ among distinct non-zero integers in $[-40,40]$.}
+
+%% =====================================================================
+\question{2}{The degree of a sequence}
+\provenance{official}{\MS, Q2. Working written out here.}
+\qsummary{A sequence has degree $d$ if it is a polynomial in $n$ of degree $d$. Show that a sequence whose terms are the
+average of their neighbours has degree at most 1; then, with an extra constant and then an extra linear term in the
+recurrence, show the degrees are 2 and 3 and find the sequences that start with two zeros.}
+
+\begin{marktable}
+\mpart{(i)}
+$2u_{n+1}=u_{n+2}+u_n\ \Rightarrow\ u_{n+2}-u_{n+1}=u_{n+1}-u_n$ & \mk{M}{1} & \\
+So successive differences are constant. & \mk{A}{1} & AG.\\
+With difference $d$, $u_n=u_1+(n-1)d$, of degree at most 1. & \mk{B}{1} & \\
+\mpart{(ii)}
+$t_{n+1}+p(n+1)^2=\tfrac12\bigl(t_{n+2}+p(n+2)^2+t_n+pn^2\bigr)-p$ & \mk{M}{1} & Substitutes.\\
+$t_{n+1}=\tfrac12(t_{n+2}+t_n)$ & \mk{A}{1} & \\
+So by (i) $t_n$ has degree at most 1, & \mk{A}{1} & \\
+and since $p\ne0$, $v_n$ has degree 2. & \mk{A}{1} & $p\ne0$ must be used.\\
+$v_n=pn^2+qn+r$ with $v_1=v_2=0$: $p+q+r=0$, $4p+2q+r=0$ & \mk{M}{1} & \\
+$q=-3p$ & \mk{A}{1} & \\
+$r=2p$, so $v_n=p(n^2-3n+2)=p(n-1)(n-2)$. & \mk{A}{1} & \\
+\mpart{(iii)}
+Put $w_n=t_n+kn^3$ & \mk{B}{1} & $k$ undetermined.\\
+$t_{n+1}+k(n+1)^3=\tfrac12\bigl(t_{n+2}+k(n+2)^3+t_n+kn^3\bigr)-an-b$ & \mk{M}{1} & \\
+Both sides contain $kn^3+3kn^2$: & \mk{A}{1} & \\
+$t_{n+1}=\tfrac12(t_{n+2}+t_n)+(3k-a)n-(b-3k)$ & \mk{A}{1} & \\
+Choose $k=\tfrac13a$, & \mk{A}{1} & \\
+giving case (ii) with $p=b-a$: $t_n$ has degree at most 2, so $w_n$ has degree 3 as $a\ne0$; & \mk{A}{1} & \\
+unless $b=a$, when case (i) applies: $t_n$ has degree at most 1, and $w_n$ still has degree 3. & \mk{A}{1} & The case $p=0$ must be seen.\\
+$w_n=\tfrac13an^3+(b-a)n^2+qn+r$ with $w_1=w_2=0$: $b-\tfrac23a+q+r=0$, $-\tfrac43a+4b+2q+r=0$ & \mk{M}{1} & \\
+$q=\tfrac23a-3b$ & \mk{A}{1} & \\
+$r=2b$, so $w_n=\tfrac13an^3+(b-a)n^2+(\tfrac23a-3b)n+2b$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: in (i), arguing that higher powers cannot give a common difference was generally not
+successful. In (ii) some did not observe that $p\ne0$. In (iii) many assumed the coefficient of $n^3$ is $a$, and the
+two cases $b\ne a$ and $b=a$ were often not both dealt with.
+\item Project note: $w_n=\tfrac13(n-1)(n-2)(an+3b)$ is an equivalent form of the final answer.
+\end{examnotes}
+\verified{both formulae against the recurrences computed term by term for random $p$, $a$, $b$ (including $b=a$), and the
+factorised form.}
+
+%% =====================================================================
+\question{3}{Fibonacci numbers and decimal expansions}
+\provenance{official}{\MS, Q3. Working written out here.}
+\qsummary{Bound the growth of the Fibonacci numbers, derive an identity for the partial sums of $F_r/10^r$, use it to sum
+the series and to read off the first six decimal digits of $1/89$, and find a fraction with small numerator and
+denominator whose expansion begins with a given string of Fibonacci pairs.}
+
+\begin{marktable}
+\mpart{(i)}
+Fix $n\ge1$ and use induction on $r$. $r=n$: $F_n\le2^{0}F_n$. & \mk{B}{1} & Base case.\\
+For $r\ge n$, $F_{r-1}\le F_r$, so assuming $F_r\le2^{r-n}F_n$: & \mk{M}{1} & \\
+$F_{r+1}=F_r+F_{r-1}\le2F_r\le2^{(r+1)-n}F_n$ & \mk{A}{1} & \\
+So the result holds for all $r\ge n$ by induction. & \mk{A}{1} & Complete logical structure and conclusion.\\
+\mpart{(ii)}
+$\displaystyle\sum_{r=1}^n\frac{F_{r+1}}{10^{r-1}}=100\sum_{r=1}^n\frac{F_{r+1}}{10^{r+1}}$, $\displaystyle\sum_{r=1}^n\frac{F_r}{10^{r-1}}=10S_n$ & \mk{M}{1} & Rescales each sum.\\
+$=100\displaystyle\sum_{s=2}^{n+1}\frac{F_s}{10^s}$, and $\displaystyle\sum_{r=1}^n\frac{F_{r-1}}{10^{r-1}}=\sum_{s=0}^{n-1}\frac{F_s}{10^s}$ & \mk{M}{1} & Changes the index.\\
+$=100\Bigl(S_n-\dfrac{F_1}{10}+\dfrac{F_{n+1}}{10^{n+1}}\Bigr)-10S_n-\Bigl(S_n+F_0-\dfrac{F_n}{10^n}\Bigr)$ & \mk{A}{1} & \\
+$=89S_n-10F_1-F_0+\dfrac{F_n}{10^n}+\dfrac{F_{n+1}}{10^{n-1}}$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Since $F_{r+1}-F_r-F_{r-1}=0$ the left side of (ii) is zero, so
+$89S_n=10F_1+F_0-\dfrac{F_n}{10^n}-\dfrac{F_{n+1}}{10^{n-1}}$ & \mk{M}{1} & \\
+By (i), $F_n\le2^{n-1}$, so $\dfrac{F_n}{10^n},\dfrac{F_{n+1}}{10^{n-1}}\to0$ & \mk{B}{1} & The limit must be justified.\\
+$F_0=0$, so $\displaystyle\sum_{r=1}^\infty\frac{F_r}{10^r}=\frac{10}{89}$ & \mk{A}{1} & AG.\\
+$\displaystyle\sum_{r=7}^\infty\frac{F_r}{10^r}\le\frac{F_7}{10^7}\sum_{s=0}^\infty\Bigl(\frac2{10}\Bigr)^s=\frac{13}{8\times10^6}<2\times10^{-6}$ & \mk{M}{1} & Uses (i) from $n=7$.\\
+$\dfrac1{89}=\dfrac1{10}\displaystyle\sum_{r=1}^\infty\frac{F_r}{10^r}=\dfrac1{10}\Bigl(\dfrac1{10}+\dfrac1{10^2}+\dfrac2{10^3}+\dfrac3{10^4}+\dfrac5{10^5}+\dfrac8{10^6}\Bigr)+\varepsilon$ $=0.0112358+\varepsilon$ & \mk{A}{1} & \\
+with $0<\varepsilon<2\times10^{-7}$, so $0.0112358<\frac1{89}<0.0112360$ and the first six digits after the point are
+$011235$. & \mk{A}{1} & The bound must be used to fix the digits.\\
+\mpart{(iv)}
+Let $T_n=\displaystyle\sum_{r=1}^n\frac{F_r}{100^r}$ & \mk{M}{1} & Base $100$.\\
+$0=\displaystyle\sum_{r=1}^n\frac{F_{r+1}-F_r-F_{r-1}}{100^{r-1}}=10^4\Bigl(T_n+\frac{F_{n+1}}{100^{n+1}}-\frac1{100}\Bigr)-100T_n-\Bigl(T_n-\frac{F_n}{100^n}\Bigr)$ & \mk{M}{1} & Repeats (ii).\\
+$9899\,T_n=100-\dfrac{F_n}{100^n}-\dfrac{F_{n+1}}{100^{n-1}}$ & \mk{A}{1} & \\
+$T_\infty=\dfrac{100}{9899}$, so the required number is $\dfrac1{9899}=\dfrac{T_\infty}{100}$ & \mk{A}{1} & $r=1$, $s=9899$.\\
+$\dfrac1{9899}=\displaystyle\sum_{r=1}^\infty\frac{F_r}{100^{r+1}}=0.0001010203050813213455+\varepsilon$ & \mk{M}{1} & Terms up to $F_{10}=55$.\\
+where $\varepsilon\le\dfrac{F_{11}}{100^{12}}\cdot\dfrac1{1-\frac2{100}}=\dfrac{89}{0.98}\times10^{-24}<10^{-22}$, so
+those digits are correct. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: in (i) many did not see which variable to use for the induction. In (iii) some care was needed
+to show that the second sum makes the first six digits certain. In (iv) the justification often did not bound the error.
+\end{examnotes}
+\verified{the bound in (i) for $n\le30$, $r\le60$; the identity in (ii) exactly for $n\le30$; both series and tail bounds
+with exact rationals; the digits of $1/89$ and $1/9899$.}
+
+%% =====================================================================
+\question{4}{Functions written with modulus signs}
+\provenance{official}{\MS, Q4. Working written out here; sketches redrawn for this project. Two marks in (iii) are
+allocated by this project.}
+\qsummary{Show that $|x|-|x-5|+1$ is a given piecewise linear function and sketch it; write a second piecewise linear
+function with modulus signs; sketch a function mixing quadratics and moduli; and write a piecewise function with linear
+and quadratic pieces as one formula, verifying it.}
+
+\begin{marktable}
+\mpart{(i)}
+$x\le0$: $|x|=-x$, $|x-5|=5-x$; $0\le x\le5$: $|x|=x$, $|x-5|=5-x$; $x\ge5$: $|x|=x$, $|x-5|=x-5$ & \mk{M}{1} & The three cases.\\
+$f=-4$, $2x-4$ and $6$ respectively & \mk{A}{1} & AG; all three.\\
+Sketch: horizontal at $-4$ for $x\le0$, a segment through $(2,0)$, horizontal at $6$ for $x\ge5$ & \mk{B}{1} & Official G1: shape.\\
+with $-4$, $2$, $5$ and $6$ marked & \mk{B}{1} & Official G1: key values.\\
+\mpart{(ii)}
+Put $g(x)=a|x|+b|x-5|+c$ & \mk{M}{1} & \\
+The gradients are $-a-b$, $a-b$, $a+b$ on the three intervals & \mk{M}{1} & \\
+$a-b=3$, $a+b=1$, so $a=2$, $b=-1$, $c=5$: $\;g(x)=2|x|-|x-5|+5$ & \mk{A}{1} & \\
+\mpart{(iii)}
+$x\le0$: $h=x^2-x+4x+x(x-5)=2x(x-1)$; $x\ge5$: $h=x^2-x-4x+x(x-5)=2x(x-5)$ & \mk{M}{1} & Project allocation.\\
+$0\le x\le5$: $h=x^2-x-4x-x(x-5)=0$ & \mk{A}{1} & Project allocation.\\
+Sketch: two convex quadratic arcs with no vertex inside $x<0$ or $x>5$ & \mk{B}{1} & Official G1.\\
+a horizontal section on $[0,5]$, with a sudden change of gradient at each end & \mk{B}{1} & Official G1.\\
+the right arc visibly steeper than the left (gradients $10$ and $-2$ at the joins) & \mk{B}{1} & Official G1: asymmetry.\\
+\mpart{(iv)}
+The change in the quadratic terms at $0$ and $5$ suggests $k(x)=x^2-|x(x-5)|+{}$linear terms & \mk{M}{1} & \\
+Consider $k(x)-x^2+|x(x-5)|$ & \mk{M}{1} & \\
+$x\le0$: $10x-x^2+x(x-5)=5x$; $0\le x\le5$: $2x^2-x^2-x(x-5)=5x$; $x\ge5$: $50-x^2+x(x-5)=50-5x$ & \mk{A}{1} & \\
+This is linear with one corner at $5$, so set it equal to $a+b|x-5|$ & \mk{M}{1} & \\
+Substituting on each side of $5$ to find $a$ and $b$ & \mk{M}{1} & \\
+$a=25$, $b=-5$ & \mk{A}{1} & \\
+Verification that the formula gives $10x$, $2x^2$ and $50$ on the three intervals & \mk{A}{1} & Explicitly asked for.\\
+$k(x)=x^2-|x(x-5)|+25-5|x-5|$ & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.46\linewidth,axis lines=middle,xmin=-3,xmax=8,ymin=-6,ymax=8,xtick={2,5},ytick={-4,6},
+  xlabel={$x$},ylabel={$y$},tick label style={font=\footnotesize},title={\footnotesize (i) $y=f(x)$}]
+\addplot[thick,no marks] coordinates {(-3,-4) (0,-4) (5,6) (8,6)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.46\linewidth,axis lines=middle,xmin=-3,xmax=7.6,ymin=-6,ymax=30,xtick={5},ytick=\empty,
+  xlabel={$x$},ylabel={$y$},tick label style={font=\footnotesize},title={\footnotesize (iii) $y=h(x)$}]
+\addplot[thick,domain=-3:0,samples=60] {2*x*(x-1)};
+\addplot[thick,domain=0:5] {0};
+\addplot[thick,domain=5:7,samples=60] {2*x*(x-5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: explanations in (i) were often thin. In (iii) many sketches made the two quadratic sections
+symmetrical. In (iv) some answers were not verified although the question asks for it.
+\item Project note: (iv) may be written in other equivalent ways; any formula verified on all three intervals earns the
+last four marks.
+\end{examnotes}
+\verified{all four formulae on a fine grid and at the joins; the one-sided gradients of $h$.}
+
+%% =====================================================================
+\question{5}{Perpendicular distances to the sides of a triangle}
+\provenance{official}{\MS, Q5. Working written out here.}
+\qsummary{Prove a simple weighted-sum inequality; for a point in or on an acute triangle with sides $a>b>c$ and
+distances $x,y,z$ to them, use the area to minimise the sum of the distances; prove a sum-of-squares identity; and find
+the least and greatest values of the sum of the squared distances, with where they occur.}
+
+\begin{marktable}
+\mpart{(i)}
+$y,z\ge0$ and $a>b,c$ give $by\le ay$ and $cz\le az$, so $ax+by+cz\le a(x+y+z)$. & \mk{B}{1} & AG.\\
+\mpart{(ii)(a)}
+$\Delta=\tfrac12(ax+by+cz)$ & \mk{B}{1} & Three triangles with vertex $P$.\\
+\mpart{(b)}
+By (i), $a(x+y+z)\ge2\Delta$ & \mk{M}{1} & \\
+The least value is $\dfrac{2\Delta}{a}$ & \mk{A}{1} & \\
+attained at $(x,y,z)=\Bigl(\dfrac{2\Delta}{a},0,0\Bigr)$, that is, with $P$ at the vertex $A$. & \mk{A}{1} & Attainment is needed.\\
+\mpart{(iii)(a)}
+Expands at least two of $(a^2+b^2+c^2)(x^2+y^2+z^2)$, the three squares of differences, and $(ax+by+cz)^2$ with the
+right number of terms & \mk{M}{1} & \\
+Fully correct expansions & \mk{A}{1} & \\
+Cross terms $\mp2abxy$, $\mp2bcyz$, $\mp2cazx$ cancel, giving the identity. & \mk{A}{1} & AG.\\
+\mpart{(b)}
+$(a^2+b^2+c^2)(x^2+y^2+z^2)=(bx-ay)^2+(cy-bz)^2+(az-cx)^2+4\Delta^2$ & \mk{M}{1} & Uses (ii)(a).\\
+The least value of $x^2+y^2+z^2$ is $\dfrac{4\Delta^2}{a^2+b^2+c^2}$ & \mk{A}{1} & \\
+It occurs when $bx=ay$, $cy=bz$ and $az=cx$ & \mk{M}{1} & All squares zero.\\
+that is, $\dfrac xa=\dfrac yb=\dfrac zc=\lambda>0$ & \mk{M}{1} & \\
+Then $\Delta=\tfrac12\lambda(a^2+b^2+c^2)$ & \mk{M}{1} & Uses the area.\\
+$\lambda=\dfrac{2\Delta}{a^2+b^2+c^2}$ & \mk{A}{1} & \\
+The minimum is at $(x,y,z)=(a\lambda,b\lambda,c\lambda)$. & \mk{A}{1} & \\
+\mpart{(iv)}
+$(ax+by+cz)^2\ge(cx+cy+cz)^2$ & \mk{M}{1} & Mirror image of (i).\\
+$=c^2(x+y+z)^2\ge c^2(x^2+y^2+z^2)$ & \mk{M}{1} & $x,y,z\ge0$.\\
+So $x^2+y^2+z^2\le\dfrac{4\Delta^2}{c^2}$ & \mk{M}{1} & \\
+Greatest value $\dfrac{4\Delta^2}{c^2}$ & \mk{A}{1} & \\
+at $(x,y,z)=\Bigl(0,0,\dfrac{2\Delta}{c}\Bigr)$, with $P$ at the vertex $C$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: inequalities were often written as strict. The incentre was a common wrong guess. Squaring the
+answer to (ii)(b) does not answer (iii)(b). In (iii) and (iv) candidates often did not show where the extreme value is
+attained.
+\item Project note: the minimising point in (iii)(b) is the symmedian point, which lies inside every triangle.
+\end{examnotes}
+\verified{the identity by expansion; all three extreme values by constrained numerical optimisation over random acute
+triangles.}
+
+%% =====================================================================
+\question{6}{Families of curves that cross at right angles}
+\provenance{official}{\MS, Q6. Working written out here.}
+\qsummary{In the first quadrant, find differential equations for two families of circles and show that they cross at right
+angles, including on the line $y=x$; find the family orthogonal to $y=c\ln x$; and show that a family of parabolas is
+orthogonal to itself.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+$2x+2yy'=2a$, so $x^2+y^2=x(2x+2yy')$, i.e.\ $2xyy'=y^2-x^2$. & \mk{B}{1} & AG.\\
+Second family: $2x+2yy'=2by'$ & \mk{M}{1} & \\
+$y(2x+2yy')=(x^2+y^2)y'$ & \mk{A}{1} & $b$ eliminated.\\
+$(x^2-y^2)y'=2xy$ & \mk{A}{1} & \\
+\mpart{(b)}
+If $x\ne y$ the product of the gradients is $\dfrac{y^2-x^2}{2xy}\cdot\dfrac{2xy}{x^2-y^2}=-1$, so the tangents are
+perpendicular. & \mk{B}{1} & $x\ne y$ justifies the division.\\
+At $(c,c)$: first family $2c^2y'=0$, so $y'=0$; second family $0\cdot y'=2c^2$, so the tangent is vertical & \mk{M}{1} & \\
+The curves are $(x-c)^2+y^2=c^2$ and $x^2+(y-c)^2=c^2$, with tangents $y=c$ and $x=c$ at $(c,c)$. & \mk{A}{1} & Both equations.\\
+These are perpendicular, so it is also true on $y=x$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$y'=c/x$ & \mk{M}{1} & \\
+Eliminating $c$: $x\ln x\,y'=y$ & \mk{A}{1} & \\
+Orthogonal family: replace $y'$ by $-1/y'$: $yy'=-x\ln x$ & \mk{A}{1} & \\
+Separates variables: $\displaystyle\int y\dd y=\int-x\ln x\dd x$ & \mk{M}{1} & \\
+$\displaystyle\int-x\ln x\dd x=-\tfrac12x^2\ln x+\int\tfrac12x^2\cdot\tfrac1x\dd x$ & \mk{M}{1} & By parts.\\
+$=-\tfrac12x^2\ln x+\tfrac14x^2$ & \mk{A}{1} & \\
+$\tfrac12y^2=-\tfrac12x^2\ln x+\tfrac14x^2+C$ & \mk{A}{1} & Constant required.\\
+\mpart{(iii)}
+Curves with parameters $k_1\ne k_2$ meet where $4k_1(x+k_1)=4k_2(x+k_2)$ & \mk{M}{1} & \\
+$x=-(k_1+k_2)$ & \mk{A}{1} & \\
+$y^2=-4k_1k_2$ & \mk{A}{1} & \\
+On any curve, $2yy'=4k$ & \mk{M}{1} & \\
+Product of gradients $=\dfrac{2k_1}{y}\cdot\dfrac{2k_2}{y}=\dfrac{4k_1k_2}{y^2}=-1$. & \mk{A}{1} & Official: CSO.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: a common slip was to omit $y'$ after differentiating $2by$. In (i)(b) many did not justify
+dividing by $x^2-y^2$. In (ii) failing to eliminate $c$ usually limited candidates to one mark.
+\end{examnotes}
+\verified{both differential equations symbolically on the families; the tangents at $(c,c)$; the ODE in (ii) for the
+solution family; perpendicularity in (iii) for random $k_1>0>k_2$.}
+
+%% =====================================================================
+\question{7}{Roots of a polynomial on the unit circle}
+\provenance{official}{\MS, Q7. Working written out here.}
+\qsummary{For $h(z)=nz^6+z^5+z+n$ with integer $n\ge2$: express $|w^5|$ for a root $w$ in a given form, deduce $|w|=1$,
+factorise $h$ into three real quadratics, find the sum and product of their middle coefficients, and count the roots with
+negative real part.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+$h(w)=0$ gives $w^5=-\dfrac{w+n}{nw+1}$ & \mk{M}{1} & $nw+1\ne0$, as $w=-1/n$ is not a root.\\
+$|w^5|=\sqrt{\dfrac{w+n}{nw+1}\cdot\overline{\Bigl(\dfrac{w+n}{nw+1}\Bigr)}}$ & \mk{M}{1} & Uses $|z|^2=z\bar z$.\\
+$=\sqrt{\dfrac{w\bar w+n(w+\bar w)+n^2}{n^2w\bar w+n(w+\bar w)+1}}$ & \mk{A}{1} & \\
+$=\sqrt{f(w)/g(w)}$, as $w+\bar w=2\,\mathrm{Re}(w)$. & \mk{A}{1} & AG.\\
+\mpart{(b)}
+$f(w)-g(w)=(n^2-1)(1-|w|^2)$ & \mk{M}{1} & \\
+$n>1$, so if $|w|<1$ then $f(w)-g(w)>0$ & \mk{A}{1} & \\
+$g(w)=|nw+1|^2>0$ (and $f(w)=|w+n|^2\ge0$), so $f(w)>g(w)>0$ & \mk{A}{1} & Positivity must be stated.\\
+Then $|w|=(f/g)^{1/10}>1$, a contradiction. So $|w|\ge1$. & \mk{A}{1} & \\
+\mpart{(c)}
+Suppose $|w|>1$; then $f(w)-g(w)<0$ & \mk{M}{1} & \\
+so $f(w)/g(w)<1$ & \mk{A}{1} & \\
+and $|w|=(f/g)^{1/10}<1$, a contradiction: $|w|\le1$. & \mk{A}{1} & \\
+With (b), $|w|=1$. & \mk{A}{1} & \\
+\mpart{(ii)(a)}
+The coefficients of $h$ are real and no root is real, so the six roots are three conjugate pairs. & \mk{B}{1} & Real coefficients must be mentioned.\\
+A pair $p\pm\ii q$ gives the factor $z^2-2pz+p^2+q^2$, and $p^2+q^2=|z|^2=1$ & \mk{M}{1} & \\
+So the factors are $z^2-a_iz+1$ with $a_i=2p$ real; comparing $z^6$, the constant is $n$. & \mk{A}{1} & AG.\\
+\mpart{(b)}
+$a_1+a_2+a_3$ is the sum of the six roots, $-\dfrac1n$. & \mk{B}{1} & \\
+\mpart{(c)}
+The $z^3$ coefficient of $h/n$ is $-a_1a_2a_3-2(a_1+a_2+a_3)$ & \mk{M}{1} & \\
+It is zero, so $a_1a_2a_3=\dfrac2n$. & \mk{A}{1} & \\
+\mpart{(d)}
+The sum of the $a_i$ is negative, so they are not all positive; the product is positive, so exactly two are negative. & \mk{B}{1} & \\
+Each negative $a_i$ gives two roots with real part $a_i/2<0$: exactly four roots. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: many did not spot the useful rearrangement for $w^5$; many of the stronger attempts lost a mark
+by not saying $g(w)>0$ before dividing; some did not mention that the coefficients are real.
+\end{examnotes}
+\verified{for $n=2,\dots,30$ the numerical roots have modulus 1, none is real, the $a_i$ have the stated sum and product,
+and four roots have negative real part.}
+
+%% =====================================================================
+\question{8}{Invariant lines of a $2\times2$ matrix}
+\provenance{official}{\MS, Q8. Working written out here.}
+\qsummary{For a real matrix with $a\ne d$ and exactly two invariant lines through the origin: find the equation for their
+gradients, the condition that the lines are at $45^\circ$, a necessary and sufficient condition for them to make equal
+angles with $y=x$, and an example with both properties.}
+
+\begin{marktable}
+\mpart{(i)}
+For an invariant line $y=mx$: $\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}1\\m\end{pmatrix}=\lambda\begin{pmatrix}1\\m\end{pmatrix}$ & \mk{M}{1} & \\
+$a+bm=\lambda$, $c+dm=\lambda m$; eliminate $\lambda$ & \mk{M}{1} & \\
+$c+dm=m(a+bm)$, so $bm^2+(a-d)m-c=0$. & \mk{A}{1} & AG.\\
+If the $y$-axis is invariant then $\mathbf M(0,1)^{\mathsf T}=(b,d)^{\mathsf T}$ lies on it, so $b=0$ & \mk{M}{1} & \\
+and the other gradient satisfies $(a-d)m=c$: $m=\dfrac{c}{a-d}$. & \mk{A}{1} & \\
+\mpart{(ii)}
+If $b\ne0$ and the lines are at $45^\circ$, then $\cos^2\theta=\tfrac12$ & \mk{B}{1} & \\
+$(1+m_1m_2)^2=\tfrac12(1+m_1^2)(1+m_2^2)$ & \mk{B}{1} & Scalar product of $(1,m_i)$.\\
+$(1+m_1m_2)^2+4m_1m_2=(m_1+m_2)^2$ & \mk{M}{1} & \\
+With $m_1+m_2=\frac{d-a}b$, $m_1m_2=-\frac cb$: $\bigl(1-\frac cb\bigr)^2-\frac{4c}b=\frac{(a-d)^2}{b^2}$, i.e.\ $(a-d)^2=(b-c)^2-4bc$ & \mk{A}{1} & AG.\\
+If $b=0$, the directions are $(0,1)$ and $(a-d,c)$: $c^2=\tfrac12\bigl((a-d)^2+c^2\bigr)$ & \mk{M}{1} & The separate case.\\
+$c^2=(a-d)^2$, which is the result with $b=0$. & \mk{A}{1} & \\
+\mpart{(iii)}
+If $b\ne0$, the lines make equal angles with $y=x$ iff $(1,m_1)$ and $(1,m_2)$ make equal angles with $(1,1)$ & \mk{B}{1} & \\
+$\dfrac{(1+m_1)^2}{2(1+m_1^2)}=\dfrac{(1+m_2)^2}{2(1+m_2^2)}$ & \mk{M}{1} & \\
+$(m_1-m_2)(1-m_1m_2)=0$ & \mk{A}{1} & \\
+$m_1\ne m_2$, so the condition is $m_1m_2=1$ & \mk{B}{1} & \\
+that is, $b+c=0$. & \mk{A}{1} & \\
+If $b=0$, the second line must be the $x$-axis: $(1,0)^{\mathsf T}$ invariant & \mk{M}{1} & \\
+so $c=0$: the same condition, $c=-b$. & \mk{A}{1} & Necessary and sufficient.\\
+\mpart{(iv)}
+Needs $c=-b$ and $(a-d)^2=8b^2$ & \mk{M}{1} & \\
+e.g.\ $\begin{pmatrix}2\sqrt2&1\\-1&0\end{pmatrix}$ & \mk{A}{1} & Any valid matrix.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: many looked for invariant points, or allowed lines not through the origin. When one line is the
+$y$-axis the other need not be the $x$-axis. The angle between lines is not always the angle between chosen direction
+vectors. Some found the right conditions in (iv) but did not write down a matrix.
+\item Official examples also include $\bigl(\begin{smallmatrix}\sqrt2&1\\-1&-\sqrt2\end{smallmatrix}\bigr)$ and
+$\bigl(\begin{smallmatrix}\sqrt2&-2\\2&5\sqrt2\end{smallmatrix}\bigr)$.
+\end{examnotes}
+\verified{the angle conditions on random matrices built from prescribed invariant lines, including $b=0$; all three
+example matrices.}
+
+%% =====================================================================
+\question{9}{Plank resting on a prism and a wall}
+\provenance{official}{\MS, Q9. Working written out here; diagram redrawn for this project.}
+\qsummary{A light plank at angle $\theta$ rests on a smooth edge of a fixed prism and against a rough vertical wall a
+distance $d$ away, carrying a particle at distance $x$ along the plank from the wall. Show when there is no friction,
+find the inequalities the coefficient of friction $\mu$ must satisfy, bound $x/d$, and deduce $\tan\theta<\mu$ if the
+particle lies between wall and edge.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\draw (-0.3,0) -- (6.2,0);
+\draw (0,0) -- (0,3.6);
+\draw (2.2,0) rectangle (4.0,1.985);
+\draw[thick] (0,0.9) -- (4.6,3.17);
+\fill (3.4,2.577) circle (3pt);
+\draw[->,thick] (3.4,2.577) -- (3.4,1.45) node[right]{$mg$};
+\draw[->,thick] (2.2,1.985) -- ++(116.3:0.8) node[left]{$R$};
+\draw[->,thick] (0,0.9) -- (1.05,0.9) node[right]{$N$};
+\draw[->,thick] (0,0.9) -- (0,1.95) node[left]{$F$};
+\draw[<->] (0,-0.3) -- (2.2,-0.3) node[midway,below]{$d$};
+\draw (0.6,0.9) -- (0,0.9);
+\node[font=\footnotesize] at (0.85,1.13) {$\theta$};
+\draw[dotted] (0,0.9) -- ++(116.3:1.15);
+\draw[dotted] (3.4,2.577) -- ++(116.3:1.15);
+\draw[<->] (-0.487,1.886) -- (2.913,3.563) node[midway,above]{$x$};
+\end{tikzpicture}
+\end{center}
+\begin{marktable}
+\mpart{Setting up}
+Diagram with plank, prism and wall correctly placed & \mk{B}{1} & Official G1.\\
+and all forces shown ($R$ perpendicular to the plank) & \mk{B}{1} & Official G1.\\
+Vertically: $F+R\cos\theta=mg$ & \mk{B}{1} & $F$ taken upwards.\\
+Horizontally: $N=R\sin\theta$ & \mk{B}{1} & \\
+Moments about the wall contact: $R\,d\sec\theta=mgx\cos\theta$ & \mk{B}{1} & \\
+$R=\dfrac{mgx\cos^2\theta}{d}$, $N=\dfrac{mgx\sin\theta\cos^2\theta}{d}$ & \mk{M}{1} & \\
+$F=mg\Bigl(1-\dfrac{x\cos^3\theta}{d}\Bigr)$ & \mk{A}{1} & \\
+\mpart{(i)}
+If $x=d\sec^3\theta$ then $F=0$. & \mk{B}{1} & AG. Argue forwards, not from $F=0$.\\
+\mpart{(ii)}
+$x>d\sec^3\theta$: $F<0$, so need $|F|\le\mu N$: $mg\Bigl(\dfrac{x\cos^3\theta}{d}-1\Bigr)\le\mu\dfrac{mgx\sin\theta\cos^2\theta}{d}$ & \mk{M}{1} & Magnitude of $F$.\\
+$\mu\ge\dfrac{x-d\sec^3\theta}{x\tan\theta}$ & \mk{A}{1} & AG.\\
+$x<d\sec^3\theta$: $F>0$: $mg\Bigl(1-\dfrac{x\cos^3\theta}{d}\Bigr)\le\mu\dfrac{mgx\sin\theta\cos^2\theta}{d}$ & \mk{M}{1} & \\
+$\mu\ge\dfrac{d\sec^3\theta-x}{x\tan\theta}$ & \mk{A}{1} & \\
+\mpart{(iii)}
+If $x/d\ge\sec^3\theta$ then certainly $x/d\ge\dfrac{\sec^3\theta}{1+\mu\tan\theta}$ & \mk{B}{1} & \\
+If $x/d<\sec^3\theta$ then $\mu\ge\dfrac{d\sec^3\theta-x}{x\tan\theta}$ & \mk{M}{1} & \\
+so $x(1+\mu\tan\theta)\ge d\sec^3\theta$: the first result holds in all cases. & \mk{A}{1} & AG.\\
+With $\mu<\cot\theta$: if $x/d\le\sec^3\theta$ then $x/d\le\dfrac{\sec^3\theta}{1-\mu\tan\theta}$ & \mk{B}{1} & $1-\mu\tan\theta>0$.\\
+If $x/d>\sec^3\theta$ then $\mu\ge\dfrac{x-d\sec^3\theta}{x\tan\theta}$ & \mk{M}{1} & \\
+so $x(1-\mu\tan\theta)\le d\sec^3\theta$: the second result holds. & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+Between wall and edge means $x<d\sec\theta$, so by (iii) $\sec\theta>\dfrac{\sec^3\theta}{1+\mu\tan\theta}$ & \mk{M}{1} & \\
+$\mu\tan\theta>\sec^2\theta-1=\tan^2\theta$, so $\tan\theta<\mu$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: many argued backwards in (i), or assumed friction always equals $\mu N$. In (ii) it was often
+unclear that magnitudes were being used. In (iii) the two results were often each shown for only one range of $x$.
+\end{examnotes}
+\verified{the equilibrium equations by solving them symbolically; the inequalities in (ii)--(iv) on random admissible
+values of $\theta$, $\mu$ and $x$.}
+
+%% =====================================================================
+\question{10}{Projectiles on a sloping plane}
+\provenance{official}{\MS, Q10. Working written out here.}
+\qsummary{Derive the trajectory equation; a cannon on the plane $z=y\tan\theta$ fires with speed $u$: find the region of
+the plane it can reach, the furthest points directly up and down the slope, the length of a road along the $x$-axis it
+can reach, and the position up the slope that reaches most road.}
+
+\begin{marktable}
+\mpart{(i)}
+$h=ut\sin\alpha-\tfrac12gt^2$ and $s=ut\cos\alpha$ & \mk{B}{1} & \\
+$t=\dfrac{s}{u\cos\alpha}$ gives $h=s\tan\alpha-\dfrac{gs^2}{2u^2\cos^2\alpha}$. & \mk{B}{1} & AG.\\
+\mpart{(ii)}
+With $s^2=x^2+y^2$, $h=y\tan\theta$: $y\tan\theta=s\tan\alpha-\dfrac{gs^2}{2u^2}(1+\tan^2\alpha)$ & \mk{M}{1} & \\
+A quadratic in $\tan\alpha$: $\dfrac{gs^2}{2u^2}\tan^2\alpha-s\tan\alpha+\Bigl(\dfrac{gs^2}{2u^2}+y\tan\theta\Bigr)=0$ & \mk{A}{1} & \\
+Real roots: $s^2\ge4\cdot\dfrac{gs^2}{2u^2}\Bigl(\dfrac{gs^2}{2u^2}+y\tan\theta\Bigr)$ & \mk{M}{1} & Discriminant.\\
+$\dfrac{u^4}{g^2}\ge x^2+y^2+\dfrac{2u^2y}{g}\tan\theta$ & \mk{A}{1} & \\
+Completing the square: $x^2+\Bigl(y+\dfrac{u^2\tan\theta}g\Bigr)^2\le\dfrac{u^4\sec^2\theta}{g^2}$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+On $x=0$: $\Bigl(y+\dfrac{u^2\tan\theta}g\Bigr)^2\le\dfrac{u^4\sec^2\theta}{g^2}$ & \mk{M}{1} & \\
+$y$ lies between $-\dfrac{u^2}g(\tan\theta+\sec\theta)$ & \mk{A}{1} & \\
+and $\dfrac{u^2}g(\sec\theta-\tan\theta)$ & \mk{A}{1} & \\
+Distance up the plane is $y\sec\theta$ & \mk{M}{1} & Along the slope, not $y$.\\
+greatest value $\dfrac{u^2}{g}\cdot\dfrac{1-\sin\theta}{\cos^2\theta}=\dfrac{u^2}{g(1+\sin\theta)}$ & \mk{A}{1} & AG.\\
+Down the plane: $\dfrac{u^2}{g}\cdot\dfrac{1+\sin\theta}{\cos^2\theta}=\dfrac{u^2}{g(1-\sin\theta)}$ & \mk{A}{1} & \\
+\mpart{(iv)}
+The road is $y=0$: $x^2\le u^4/g^2$ & \mk{M}{1} & \\
+Length of road within reach $=\dfrac{2u^2}{g}$ & \mk{A}{1} & Both sides of the origin.\\
+Cannon moved up the slope: replace $y$ by $y-r\cos\theta$ & \mk{M}{1} & \\
+$x^2+\Bigl(y-r\cos\theta+\dfrac{u^2\tan\theta}{g}\Bigr)^2\le\dfrac{u^4}{g^2}(1+\tan^2\theta)$ & \mk{A}{1} & \\
+On the road $y=0$: $x^2\le\dfrac{u^4}{g^2}\sec^2\theta-\Bigl(\dfrac{u^2\tan\theta}{g}-r\cos\theta\Bigr)^2$ & \mk{M}{1} & \\
+greatest when $r=\dfrac{u^2}{g}\tan\theta\sec\theta$ & \mk{A}{1} & \\
+and the length is then $\dfrac{2u^2}{g}\sec\theta$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: some considered maximum height instead, or had the sign of the acceleration wrong; weakness
+with trigonometric identities cost marks in (ii) and later.
+\end{examnotes}
+\verified{the reachable region against a search over firing angles; the extreme distances in (iii); the optimal $r$ and
+both road lengths.}
+
+%% =====================================================================
+\question{11}{Testing a batch of memory sticks}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{$T$ of $N$ sticks, each infected independently with probability $p=1-q$, are tested and destroyed; the rest are
+used only if all tests are clear. With a disinfection cost $D$ and a gain per clean stick, find the expected net loss,
+the value of $q$ that makes it greatest and that greatest value, and show that for small $p$ it is best not to test.}
+
+\begin{marktable}
+\mpart{(i)}
+The rest are used with probability $q^T$ & \mk{M}{1} & \\
+If used: all clean with probability $q^{N-T}$ (gain $N-T$), otherwise loss $D$ & \mk{M}{1} & \\
+$L=q^T\bigl(D(1-q^{N-T})-(N-T)q^{N-T}\bigr)=Dq^T-(N-T+D)q^N$ & \mk{A}{1} & \\
+\mpart{(ii)}
+$DT\ge0$ and $N(N-T+D)>0$, so $\alpha\ge0$ & \mk{B}{1} & \\
+$N(N-T+D)-DT=(N+D)(N-T)>0$, so $\alpha<1$ & \mk{B}{1} & \\
+Sets $\dfrac{\dd L}{\dd q}=0$ & \mk{M}{1} & \\
+$DTq^{T-1}-N(N-T+D)q^{N-1}=0$ & \mk{A}{1} & \\
+$N(N-T+D)q^{T-1}\bigl(\alpha-q^{N-T}\bigr)=0$ & \mk{A}{1} & \\
+The only stationary value with $0<q<1$ is $q=\alpha^{1/(N-T)}$, i.e.\ $q^{N-T}=\alpha$ & \mk{A}{1} & AG.\\
+$\dfrac{\dd^2L}{\dd q^2}=T(T-1)Dq^{T-2}-N(N-1)(N-T+D)q^{N-2}$ & \mk{M}{1} & Or a sign change of $L'$.\\
+At the root this is $N(N-T+D)q^{T-2}\bigl((T-1)\alpha-(N-1)q^{N-T}\bigr)$ & \mk{M}{1} & \\
+$=N(N-T+D)q^{T-2}\alpha\bigl((T-1)-(N-1)\bigr)$ & \mk{M}{1} & Uses $q^{N-T}=\alpha$.\\
+$=-N(N-T+D)(N-T)q^{N-2}<0$, so it is a maximum. & \mk{A}{1} & \\
+The greatest loss is $q^T\bigl(D-\alpha(N-T+D)\bigr)$ & \mk{M}{1} & \\
+$=\dfrac{Dq^T}{N}(N-T)=\dfrac{D(N-T)\alpha^k}{N}$, as $q^T=\bigl(q^{N-T}\bigr)^{T/(N-T)}=\alpha^k$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$L$ increases with $T$ if $L(T+1)-L(T)>0$ & \mk{M}{1} & $T$ is an integer: compare successive values.\\
+$L(T+1)-L(T)=Dq^{T+1}-Dq^T+q^N=q^T\bigl(q^{N-T}-Dp\bigr)$ & \mk{A}{1} & \\
+which is positive for every $T$ if $q^N>Dp$ & \mk{A}{1} & As $q^{N-T}\ge q^N$.\\
+As $p\to0$, $q^N\to1$ and $Dp\to0$, so there is $\beta>0$ with $q^N>Dp$ for all $p<\beta$ & \mk{E}{1} & $\beta$ must not depend on $T$.\\
+So for $p<\beta$ the loss is least at $T=0$: testing no sticks is best. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: some showed only one side of $0\le\alpha<1$. The final deduction was often unconvincing.
+\item Project note: when $T=0$, $\alpha=0$ and the maximum is at the end point $q=0$, where $L=D$; the formula still
+holds with $0^0=1$. The official scheme does not mention this case.
+\end{examnotes}
+\verified{the expected loss by exact enumeration for small $N$; the maximising $q$ and greatest value numerically for a
+range of $N$, $T$, $D$; monotonicity in $T$ for small $p$.}
+
+%% =====================================================================
+\question{12}{Mean, median and mode of a density}
+\provenance{official}{\MS, Q12. Working written out here.}
+\qsummary{For the density $kx^n(1-x)$ on $[0,1]$ with integer $n>1$: find $k$ and the mean, show that the mean is less
+than the median, and, given that $(1+1/x)^{x+1}$ decreases, show that the mode exceeds the median.}
+
+\begin{marktable}
+\mpart{(i)}
+$\displaystyle\int_0^1kx^n(1-x)\dd x=\frac{k}{(n+1)(n+2)}=1$, so $k=(n+1)(n+2)$ & \mk{B}{1} & AG.\\
+$\mu=k\displaystyle\int_0^1x^{n+1}(1-x)\dd x=\frac{k}{(n+2)(n+3)}$ & \mk{M}{1} & \\
+$=\dfrac{n+1}{n+3}$ & \mk{A}{1} & \\
+\mpart{(ii)}
+$\mu<$ median if $\displaystyle\int_0^\mu kx^n(1-x)\dd x<\tfrac12$ & \mk{M}{1} & \\
+i.e.\ if $k\Bigl(\dfrac{\mu^{n+1}}{n+1}-\dfrac{\mu^{n+2}}{n+2}\Bigr)<\tfrac12$ & \mk{A}{1} & \\
+i.e.\ if $2\Bigl((n+2)-\dfrac{(n+1)^2}{n+3}\Bigr)<\Bigl(\dfrac{n+3}{n+1}\Bigr)^{n+1}$ & \mk{A}{1} & \\
+The left side is $2\Bigl(3-\dfrac4{n+3}\Bigr)=6-\dfrac8{n+3}$ and $\dfrac{n+3}{n+1}=1+\dfrac2{n+1}$ & \mk{A}{1} & AG.\\
+All terms of the expansion are positive, so it is enough that the first four exceed the left side: &
+\mk{M}{1} & Direction of logic matters.\\
+$3+\dfrac{2n}{n+1}+\dfrac{4n(n-1)}{3(n+1)^2}>6-\dfrac8{n+3}$ & \mk{A}{1} & \\
+$6n(n+1)(n+3)+4n(n-1)(n+3)>9(n+3)(n+1)^2-24(n+1)^2$ & \mk{M}{1} & Clears fractions.\\
+$2n(n+3)(5n+1)>3(3n+1)(n+1)^2$ & \mk{A}{1} & \\
+$n^3+11n^2-9n-3>0$ & \mk{A}{1} & \\
+$(n-1)(n^2+12n+3)>0$ & \mk{A}{1} & \\
+This is true for $n>1$, so the median is greater than $\mu$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+The mode $m$ satisfies $f'(m)=k\bigl(nm^{n-1}-(n+1)m^n\bigr)=0$ & \mk{M}{1} & \\
+$m=\dfrac{n}{n+1}$ & \mk{A}{1} & \\
+$\displaystyle\int_0^mf\dd x=m^{n+1}\bigl((n+2)-(n+1)m\bigr)$ & \mk{M}{1} & \\
+$=2\Bigl(\dfrac{n}{n+1}\Bigr)^{n+1}$ & \mk{A}{1} & \\
+Since $(1+1/x)^{x+1}$ decreases, $\Bigl(\dfrac{n+1}{n}\Bigr)^{n+1}<2^2=4$ for $n>1$ & \mk{M}{1} & Uses the value at $x=1$.\\
+so $\displaystyle\int_0^mf\dd x>\tfrac12$: the mode is greater than the median. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: many tried to compute the median instead of comparing $F(\mu)$ with $\tfrac12$, and many argued
+the converse; where the steps were reversible, many of the marks were still given.
+\end{examnotes}
+\verified{$k$ and $\mu$; the inequality and its polynomial form for $n$ up to 60; $\mu<$ median $<$ mode numerically for
+$n=2,\dots,200$.}
+
+\end{document}

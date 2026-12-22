@@ -1,0 +1,718 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.0}}
+\raggedbottom
+\addtolength{\textheight}{14mm}
+\setlist[itemize]{itemsep=0pt,topsep=2pt}
+\linespread{0.94}
+\AtBeginDocument{\setlength{\parskip}{3pt}}
+\setpaper{2025}{3}{https://www.ocr.org.uk/Images/750486-2025-past-papers.zip}{}
+\newcommand{\MS}{Cambridge, \emph{Sixth Term Examination Paper Mathematics 3 [9475] 2025: Examiners' Report and Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 3, 2025}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Paper 9475 is in OCR's official archive of the 2025
+STEP papers (file \emph{STEP 3 2025 Question paper.pdf} inside the zip):\\
+{\footnotesize\url{https://www.ocr.org.uk/Images/750486-2025-past-papers.zip}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, in \MS{} (115 pages), read from
+the same official OCR zip.\\
+The mark scheme pages for every question and the examiners' report were read. The marks are the official ones (the
+official G marks, for graphs, are shown here as B). The working has been written out for this project, and the guidance
+column summarises the official guidance in our own words. Where the official scheme has a slip, the correct working is
+given and the difference is stated. Notes marked ``project note'' are this project's additions, not Cambridge's. Final
+answers and key intermediate results were checked by computer algebra, numerical computation or exhaustive search
+(\texttt{2025/verify/verify\_2025\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{86}{61}{49}{27}{9.51&30.34&46.72&84.60}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2025} (\url{https://www.ocr.org.uk/Images/741440-explanation-of-results-for-step-2025.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata in the official scheme}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count. No misprint was found in the question paper. The official scheme has these slips; none changes a mark or a final
+answer:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q1(v), alternative:} the expansion of $2^{10}\sin^4\theta\cos^6\theta$ has $2\cos2\theta$ where
+$4\cos2\theta$ is meant.
+\item \textbf{Q4(ii)(b):} the sketch labels a line ``reflection of $x=0$ asymptote''; it is the reflection of $y=0$.
+\item \textbf{Q4(iii):} ``$y=\sin(2x-y)$'' is printed for $y=\sin(x-2y)$.
+\item \textbf{Q5(ii), alternative:} ``$OL:OA$'' is printed three times where $OL:OA$, $OM:OB$, $ON:OC$ are meant.
+\item \textbf{Q6(ii), alternative:} ``$3ab^2+3ab^2$'' is printed for $3a^2b+3ab^2$. \textbf{Q6(iii):}
+``$x^2-(a+b)+ac=0$'' is printed for $x^2-(a+b)x+ab=0$.
+\item \textbf{Q8(i):} in the second induction, $+(z^{2k}-z^{-2k})$ should be $-(z^{2k}-z^{-2k})$, and the line that
+follows has the same sign error. The final identity is correct.
+\item \textbf{Q9(i), alternative:} the divisor should be $\pi r^{2-2n}$, not $\pi r^{2n-2}$, and a factor $2$ is missing
+from the line giving $B$.
+\item \textbf{Q10(ii):} $\ddot x$ is printed where $\ddot y$ is meant.
+\item \textbf{Q11(iv):} $\lambda U(\alpha)=\ln\bigl(1-(1-\alpha)^{1/n}\bigr)$ has the wrong sign; it is
+$-\ln\bigl(1-(1-\alpha)^{1/n}\bigr)$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.26\linewidth} p{0.59\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & The Beta function & $\displaystyle\int_0^\infty\frac{t^{3/2}}{(1+t)^6}\,\dd t=\frac{3\pi}{256}$.\\
+2 & Iterating $7-2|x|$ & $ff(x)=x$: $\frac73,-7,-\frac75,\frac{21}5$; $fff(x)=x$ also
+$1,5,-3,-\frac79,\frac{49}9,-\frac{35}9$ with $\frac73,-7$.\\
+3 & Chords and means & $m=\frac{af(b)+bf(a)}{f(a)+f(b)}$; $f=x^{-n}$;
+$c=\frac{bf(a)^{1/3}+af(b)^{1/3}}{f(a)^{1/3}+f(b)^{1/3}}$.\\
+4 & Matrices and graphs & $y=2x$; horizontal tangents $(\frac\pi2+2,1)$, $(\frac{3\pi}2-2,-1)$; vertical
+$(\frac{2\pi}3+\sqrt3,\frac{\sqrt3}2)$, $(\frac{4\pi}3-\sqrt3,-\frac{\sqrt3}2)$.\\
+5 & Vectors in a tetrahedron & $\overrightarrow{OX}=\frac{\beta\vect b+\gamma\vect c}{\beta+\gamma}$; $X,Y,Z$ are
+midpoints.\\
+6 & Power sums of complex numbers & $a=-1\pm\sqrt3$, $b=-1\mp\sqrt3$.\\
+7 & $\sqrt{x^2+1}-x$ & $\displaystyle\int_0^1k=\frac{\pi+2\ln2}8$; $\displaystyle\int_{-1}^0g=\frac{3\pi-2\ln2}8$.\\
+8 & $z^{2n}-z^{-2n}$ & $\displaystyle\Bigl(z+\frac1z\Bigr)\sum_{r=1}^n(-1)^{n+r}\Bigl(z^{2r-1}-\frac1{z^{2r-1}}\Bigr)$.\\
+9 & Solid of revolution & $\bar y=\frac{nr}{2(n+1)}$; centre of mass of the double solid at height $\frac{3r}{35}$.\\
+10 & Particle on a lifted plank & $N=mg(1-k\sin\omega t)\cos\omega t$, $F=mgsk+N\tan\omega t$.\\
+11 & Largest of $n$ exponentials & $U(\alpha)=-\frac1\lambda\ln\bigl(1-(1-\alpha)^{1/n}\bigr)$.\\
+12 & A random chain & $\E(X_2)=\frac34$; $\E(X_n)=1-2^{-n}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{The Beta function}
+\provenance{official}{\MS, Q1. Working written out here.}
+\qsummary{For $b(p,q)=\int_0^1x^{p-1}(1-x)^{q-1}\dd x$ prove symmetry, a recurrence, a trigonometric form and an
+integral over $(0,\infty)$, then evaluate $\int_0^\infty t^{3/2}(1+t)^{-6}\dd t$. Convergence may be ignored.}
+
+\begin{marktable}
+\mpart{(i)}
+Put $u=1-x$: $b(p,q)=\displaystyle\int_1^0-(1-u)^{p-1}u^{q-1}\,\dd u$ & \mk{M}{1} & Sight of the limit swap or the
+factor $-1$.\\
+$=\displaystyle\int_0^1u^{q-1}(1-u)^{p-1}\,\dd u=b(q,p)$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$b(p+1,q)+b(p,q+1)=\displaystyle\int_0^1x^{p-1}(1-x)^{q-1}\bigl(x+(1-x)\bigr)\dd x$ & \mk{M}{1} & Common factor.\\
+$=b(p,q)$. & \mk{A}{1} & AG.\\
+With $q=p$, and $b(p,p+1)=b(p+1,p)$ by (i): $b(p+1,p)=\frac12b(p,p)$. & \mk{B}{1} & Both steps needed.\\
+\mpart{(iii)}
+$x=\sin^2\theta$, $\dd x=2\sin\theta\cos\theta\,\dd\theta$ & \mk{M}{1} & \\
+$b(p,q)=2\displaystyle\int_0^{\pi/2}(\sin\theta)^{2p-1}(\cos\theta)^{2q-1}\,\dd\theta$. & \mk{A}{1} & AG.\\
+$b(p,p)=2\displaystyle\int_0^{\pi/2}\frac{(\sin2\theta)^{2p-1}}{2^{2p-1}}\,\dd\theta$ & \mk{M}{1} & $q=p$ and
+$\sin2\theta$.\\
+$t=2\theta$: $b(p,p)=\dfrac1{2^{2p-1}}\displaystyle\int_0^\pi(\sin t)^{2p-1}\,\dd t$ & \mk{M}{1} & \\
+By symmetry about $\frac\pi2$ this is $\dfrac2{2^{2p-1}}\displaystyle\int_0^{\pi/2}(\sin t)^{2p-1}\,\dd t$
+& \mk{B}{1} & The symmetry must be mentioned or shown.\\
+$=\dfrac1{2^{2p-1}}\,b\bigl(p,\tfrac12\bigr)$, since $(\cos t)^0=1$. & \mk{A}{1} & AG. Or finish with
+$u=\sin^2t$ (M1 A1).\\
+\mpart{(iv)}
+$x=\dfrac t{1+t}$, so $1-x=\dfrac1{1+t}$, $\dd x=\dfrac{\dd t}{(1+t)^2}$, limits $0$ to $\infty$. & \mk{M}{1} &
+$t=\tan^2\theta$ and other routes allowed.\\
+$b(p,q)=\displaystyle\int_0^\infty\Bigl(\frac t{1+t}\Bigr)^{p-1}\Bigl(\frac1{1+t}\Bigr)^{q-1}\frac{\dd t}{(1+t)^2}$
+& \mk{M}{1} & \\
+$=\displaystyle\int_0^\infty\frac{t^{p-1}}{(1+t)^{p+q}}\,\dd t$. & \mk{A}{1} & AG.\\
+\mpart{(v)}
+The integral is $b\bigl(\frac52,\frac72\bigr)$ & \mk{B}{1} & \\
+$=b\bigl(\frac72,\frac52\bigr)$ by (i) & \mk{B}{1} & \\
+$=\frac12b\bigl(\frac52,\frac52\bigr)$ by (ii) & \mk{B}{1} & \\
+$=\dfrac1{2^5}\,b\bigl(\frac52,\frac12\bigr)$ by (iii) & \mk{B}{1} & \\
+$=\dfrac1{2^4}\displaystyle\int_0^{\pi/2}\sin^4\theta\,\dd\theta=\frac1{64}\int_0^{\pi/2}
+\Bigl(\frac32-2\cos2\theta+\frac{\cos4\theta}2\Bigr)\dd\theta$ & \mk{M}{1} & Reduce to multiple angles.\\
+$=\dfrac{3\pi}{256}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative (v), 6 marks: $2\int_0^{\pi/2}\sin^4\theta\cos^6\theta\,\dd\theta$ (B1 M1), then
+$\frac1{256}\int(\cos10\theta+2\cos8\theta-3\cos6\theta-8\cos4\theta+2\cos2\theta+6)$ via $z=\ee^{\ii\theta}$
+(M1 M1), integrated to $\frac{3\pi}{256}$ (M1 A1).
+\end{examnotes}
+\verified{each identity numerically for several $(p,q)$; the value of the integral and the alternative integrand.}
+
+%% =====================================================================
+\question{2}{Iterating $f(x)=7-2|x|$}
+\provenance{official}{\MS, Q2. Working written out here; graphs redrawn.}
+\qsummary{For $f(x)=7-2|x|$ and $u_n=f(u_{n-1})$, $u_0=a$: sketch $f$ and its second and third iterates, solve
+$ff(x)=x$ and $fff(x)=x$, and study starting values that lead into cycles of period $2$ or $3$.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+$y=f(x)$: two lines of gradient $\pm2$ meeting at $(0,7)$. & \mk{B}{1} & \\
+$y=ff(x)$: four segments of gradient $\pm4$, & \mk{B}{1} & Twice as steep.\\
+minimum $(0,-7)$ and peaks at height $7$, at $x=\pm\frac72$; & \mk{B}{1} & \\
+it meets $y=f(x)$ at $(\pm7,-7)$ (and at $(\pm\frac73,\frac73)$). & \mk{B}{1} & $(\pm7,-7)$ at the level of the
+minimum.\\
+\mpart{(i)(b)}
+Intersect $y=x$ with $y=4x-7$, $-4x-7$, $4x+21$, $-4x+21$. & \mk{M}{1} & Guided by the graph.\\
+$x=\frac73,\,-\frac75,\,-7,\,\frac{21}5$. & \mk{A}{1}\mk{A}{1} & A1 for three, or if a wrong value is added.\\
+\mpart{(i)(c)}
+Period $2$ needs $f(a)\ne a$ and $ff(a)=a$. & \mk{M}{1} & \\
+$\frac73$ and $-7$ are fixed points; $-\frac75\leftrightarrow\frac{21}5$. So $a=-\frac75,\frac{21}5$. & \mk{A}{1} &
+ft. If period $1$ is counted as period $2$, all four values: M1 A1.\\
+\mpart{(i)(d)}
+$u_0=\frac{28}5$, $u_1=-\frac{21}5$, $u_2=-\frac75$: by (c) the sequence is periodic from here. & \mk{M}{1} & \\
+$u_3=\frac{21}5$, $u_4=-\frac75$, \dots; neither $u_0$ nor $u_1$ equals $u_2$ or $u_3$. & \mk{A}{1} & All four
+comparisons.\\
+\mpart{(ii)(a)}
+$y=fff(x)$: eight segments of gradient $\pm8$; & \mk{B}{1} & \\
+four peaks at height $7$ ($x=\pm\frac74,\pm\frac{21}4$); & \mk{B}{1} & \\
+three minima at height $-7$ ($x=0,\pm\frac72$), meeting $f$ at $x=\pm7$ on that level. & \mk{B}{1} & \\
+\mpart{(ii)(b)}
+Solutions of $f(x)=x$ also solve $fff(x)=x$: $\frac73,-7$. & \mk{B}{1} & ft from (i).\\
+$1\to5\to-3\to1$ and $-\frac79\to\frac{49}9\to-\frac{35}9\to-\frac79$, so $1$ and $-\frac79$ are solutions. &
+\mk{M}{1} & \\
+The other members of these $3$-cycles are also solutions. & \mk{E}{1} & \\
+All eight: $\frac73,-7,1,5,-3,-\frac79,\frac{49}9,-\frac{35}9$. & \mk{A}{1} & The graphs allow no more than eight.\\
+\mpart{(ii)(c)}
+$u_3$ must be in one of the $3$-cycles, & \mk{B}{1} & ft their (b).\\
+with $u_0,u_1,u_2$ outside it: e.g. $a=\frac12$ gives $\frac12,6,-5,-3,1,5,\dots$ & \mk{B}{1} & Any one value.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=5cm,axis lines=middle,xmin=-8.5,xmax=8.5,ymin=-10,ymax=9,
+  xtick={-7,7},ytick={-7,7},title={(i)(a)},ticklabel style={font=\footnotesize},samples at={-8,-7,-3.5,0,3.5,7,8}]
+\addplot[thick] {7-2*abs(x)};
+\addplot[thick,dashed] {7-2*abs(7-2*abs(x))};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=5cm,axis lines=middle,xmin=-8.5,xmax=8.5,ymin=-10,ymax=9,
+  xtick={-7,7},ytick={-7,7},title={(ii)(a)},ticklabel style={font=\footnotesize},
+  samples at={-7.5,-7,-5.25,-3.5,-1.75,0,1.75,3.5,5.25,7,7.5}]
+\addplot[thick] {7-2*abs(x)};
+\addplot[thick,dashed] {7-2*abs(7-2*abs(7-2*abs(x)))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\footnotesize Solid: $y=f(x)$. Dashed: the iterate.}
+\begin{examnotes}
+\item Possible starting values in (ii)(c), from the official list: $\pm a$ for
+$a=\frac12$, $\frac32$, $\frac52$, $\frac92$, $\frac{11}2$, $\frac{13}2$, $\frac7{18}$, $\frac{35}{18}$,
+$\frac{49}{18}$, $\frac{77}{18}$, $\frac{91}{18}$, $\frac{119}{18}$. If a fixed point is counted as period $3$
+(consistently with (i)(c)), also $a=\frac72$, $\frac76$, $\frac{35}6$.
+\item Examiner's report: sketches of $ff$ often lost features; the two fixed points were often left out in (ii)(b).
+\end{examnotes}
+\verified{all solutions of $ff(x)=x$ and $fff(x)=x$ piece by piece with exact rationals; the whole list of starting
+values in (ii)(c).}
+
+%% =====================================================================
+\question{3}{Chords, means and a fitted cubic}
+\provenance{official}{\MS, Q3. Working written out here.}
+\qsummary{The line from $A(a,f(a))$ to $B(b,-f(b))$ ($0<a<b$, $f>0$) meets the $x$-axis at $(m,0)$. Find $m$, choose
+$f$ to give particular means, deduce AM $>$ GM $>$ HM, and compare $m$ with the root $c$ of a curve $y=p(c-x)^3$
+through $A$ and $B$.}
+
+\begin{marktable}
+\mpart{(i)}
+Line $AB$: $y-f(a)=-\dfrac{f(a)+f(b)}{b-a}(x-a)$ & \mk{M}{1} & \\
+Put $y=0$, $x=m$ & \mk{M}{1} & \\
+$m=\dfrac{bf(a)+af(b)}{f(a)+f(b)}$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$f=\sqrt x$: $m=\dfrac{b\sqrt a+a\sqrt b}{\sqrt a+\sqrt b}=\sqrt{ab}$. & \mk{B}{1} & AG.\\
+Set $\dfrac{bf(a)+af(b)}{f(a)+f(b)}=\dfrac{a^{n+1}+b^{n+1}}{a^n+b^n}$ and cross-multiply & \mk{M}{1} & \\
+$(b-a)\bigl(a^nf(a)-b^nf(b)\bigr)=0$, so $a^nf(a)=b^nf(b)$ & \mk{A}{1} & \\
+e.g. $f(x)=x^{-n}$. & \mk{E}{1} & Or state $f$ and verify it (E1, then M1 A1).\\
+\mpart{(iii)}
+$M_1>M_2$ becomes $(b-a)\bigl(g_1(a)g_2(b)-g_2(a)g_1(b)\bigr)>0$ after cross-multiplying. & \mk{M}{1} & At least one
+line of simplification.\\
+$g_1/g_2$ decreasing and $b>a$: $\dfrac{g_1(b)}{g_2(b)}<\dfrac{g_1(a)}{g_2(a)}$, & \mk{M}{1} & No derivatives:
+$g_i$ need not be differentiable.\\
+so the bracket is positive and $M_1>M_2$. & \mk{A}{1} & \\
+$g_1=1$, $g_2=\sqrt x$ give $M_1=\frac{a+b}2$, $M_2=\sqrt{ab}$ & \mk{M}{1} & \\
+$g_1/g_2=x^{-1/2}$ is decreasing, so $\frac{a+b}2>\sqrt{ab}$. & \mk{A}{1} & The decreasing statement is needed.\\
+Then $1>\frac{2\sqrt{ab}}{a+b}$, so $\sqrt{ab}>\frac{2ab}{a+b}$. & \mk{B}{1} & Or $g_1=\sqrt x$, $g_2=x$.\\
+\mpart{(iv)}
+$f(a)=p(c-a)^3$, $-f(b)=p(c-b)^3$ & \mk{M}{1} & \\
+divide: $\dfrac{c-a}{b-c}=\Bigl(\dfrac{f(a)}{f(b)}\Bigr)^{1/3}$. & \mk{A}{1} & AG.\\
+$c=\dfrac{bf(a)^{1/3}+af(b)^{1/3}}{f(a)^{1/3}+f(b)^{1/3}}$ & \mk{B}{1} & \\
+$c<m$: cross-multiply and simplify & \mk{M}{1} & \\
+$\iff(b-a)\bigl(f(a)^{1/3}f(b)-f(b)^{1/3}f(a)\bigr)<0\iff f(b)^{2/3}<f(a)^{2/3}$. & \mk{A}{1} & Equivalences both
+ways.\\
+$f$ is positive and decreasing, so $f^{2/3}$ is decreasing & \mk{M}{1} & With justification; derivatives earn M only.\\
+hence $f(b)^{2/3}<f(a)^{2/3}$ and $c<m$. & \mk{A}{1} & cso.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for the last four marks: write $c=ka+(1-k)b$, $m=qa+(1-q)b$ with $k=\bigl(1+(f(a)/f(b))^{1/3}
+\bigr)^{-1}$, $q=\bigl(1+f(a)/f(b)\bigr)^{-1}$, and show $k>q$ from $f(a)/f(b)>1$.
+\item Report: many wrongly differentiated. The official guidance also allows E1 in (ii) for $f(x)=(a+b-x)^n$. \emph{Project note:} that function is not
+positive for all $x>0$, which the question requires (and the examiner's report says positivity was needed); $x^{-n}$
+is the safe choice.
+\end{examnotes}
+\verified{$m$ and $c$ symbolically; (ii) for several $n$; (iii), (iv) on random data.}
+
+%% =====================================================================
+\question{4}{Matrices acting on graphs}
+\provenance{official}{\MS, Q4. Working written out here; graphs redrawn.}
+\qsummary{Use matrices to relate pairs of curves: a $45^\circ$ rotation of an ellipse, a reflection applied to
+$y=2^x$, and a shear taking $y=\sin x$ to $y=\sin(x-2y)$, including the latter's horizontal and vertical tangents.}
+
+\begin{marktable}
+\mpart{(i)}
+$(x_1,y_1)$ on $G_1$: $\dfrac{x_1^2}9+\dfrac{y_1^2}4=1$. & \mk{B}{1} & \\
+Inverting, $x_1=\dfrac{x_2+y_2}{\sqrt2}$, $y_1=\dfrac{-x_2+y_2}{\sqrt2}$ & \mk{M}{1} & Or substitute forwards into
+$G_2$.\\
+so $(x_2,y_2)$ satisfies the equation of $G_2$. & \mk{A}{1} & Correct direction of implication.\\
+The matrix is rotation by $45^\circ$ anticlockwise, so $G_2$ is $G_1$ so rotated. & \mk{B}{1} & \\
+\mpart{(ii)(a)}
+$\begin{pmatrix}-0.6&0.8\\0.8&0.6\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}x\\y\end{pmatrix}$
+& \mk{M}{1} & Points fixed, not merely an invariant line.\\
+gives $y=2x$. & \mk{A}{1} & Only this line.\\
+\mpart{(ii)(b)}
+Let $(x_1,y_1)=M(x_2,y_2)$ with $M$ the reflection matrix ($M^{-1}=M$). & \mk{M}{1} & \\
+$y_1=2^{x_1}$ becomes $0.8x_2+0.6y_2=2^{-0.6x_2+0.8y_2}$: the curves are reflections in $y=2x$. & \mk{A}{1} & \\
+Sketch: $y=2^x$ and its image in an oblique line of positive gradient; & \mk{B}{1} & Max B2 ft if the line is
+wrong but oblique.\\
+image asymptotic to $y=-\frac43x$ (the reflected $x$-axis) as $y\to-\infty$; & \mk{B}{1} & \\
+the curves meet twice, at $(1,2)$ and $(2,4)$ on $y=2x$. & \mk{B}{1} & Labels, if given, correct.\\
+\mpart{(iii)}
+$\begin{pmatrix}x_1\\y_1\end{pmatrix}=\begin{pmatrix}1&-2\\0&1\end{pmatrix}\begin{pmatrix}x_2\\y_2\end{pmatrix}$, a
+shear & \mk{M}{1} & \\
+$y_1=\sin x_1$ becomes $y_2=\sin(x_2-2y_2)$. & \mk{A}{1} & \\
+Sketch: each point of $y=\sin x$ moved $2y$ to the right: same axis crossings $0,\pi,2\pi$, $-1\le y\le1$,
+& \mk{B}{1} & Smooth, correct intercepts.\\
+folding back so that some $x$ have several $y$, with vertical tangents. & \mk{B}{1} & \\
+$\dfrac{\dd y}{\dd x}=\dfrac{\cos(x-2y)}{1+2\cos(x-2y)}$ & \mk{M}{1} & Implicit differentiation.\\
+Horizontal: $\cos(x-2y)=0$ & \mk{M}{1} & \\
+$\bigl(\frac\pi2+2,\,1\bigr)$ and $\bigl(\frac{3\pi}2-2,\,-1\bigr)$. & \mk{A}{1} & Or shear $(\frac\pi2,1)$,
+$(\frac{3\pi}2,-1)$ (B1 B1).\\
+Vertical: $\cos(x-2y)=-\frac12$, $x-2y=\frac{2\pi}3,\frac{4\pi}3$ & \mk{M}{1} & \\
+$\bigl(\frac{2\pi}3+\sqrt3,\,\frac{\sqrt3}2\bigr)$ and $\bigl(\frac{4\pi}3-\sqrt3,\,-\frac{\sqrt3}2\bigr)$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.42\linewidth,height=5.6cm,axis equal image,axis lines=middle,xmin=-4,xmax=6.5,ymin=-3,ymax=7,
+  xtick={1,2},ytick={2,4},title={(ii)(b)},ticklabel style={font=\footnotesize},samples=100]
+\addplot[thick,domain=-4:2.75]{2^x};
+\addplot[thick,dashed,domain=-6:2.75,variable=\t] ({-0.6*t+0.8*2^t},{0.8*t+0.6*2^t});
+\addplot[thin,dotted,domain=-1.4:3.4]{2*x};
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(1,2) (2,4)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.56\linewidth,height=4.4cm,axis lines=middle,xmin=-0.3,xmax=6.6,ymin=-1.3,ymax=1.4,
+  xtick={3.1416,6.2832},xticklabels={$\pi$,$2\pi$},ytick={-1,1},title={(iii)},ticklabel style={font=\footnotesize},
+  samples=200]
+\addplot[thin,dashed,domain=0:6.2832]{sin(deg(x))};
+\addplot[thick,domain=0:6.2832,variable=\t] ({t+2*sin(deg(t))},{sin(deg(t))});
+\addplot[only marks,mark=*,mark size=1.1pt] coordinates {(3.571,1) (2.712,-1) (3.826,0.866) (2.457,-0.866)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: invariant lines were often confused with a line of invariant points; in (iii) the matrix was
+often applied the wrong way round.
+\end{examnotes}
+\verified{the substitutions symbolically; fixed line; the two intersections (and that there are no others); all four
+tangent points.}
+
+%% =====================================================================
+\question{5}{Vectors in a tetrahedron}
+\provenance{official}{\MS, Q5. Working written out here.}
+\qsummary{$O$ lies above a horizontal triangle $ABC$ and $P$ has position $\alpha\vect a+\beta\vect b+\gamma\vect c$
+with positive coefficients of sum less than $1$. Lines through $P$ join an edge from $O$ to the opposite edge of $ABC$.
+Locate the points, and find when the three points on $OA,OB,OC$ form a horizontal plane.}
+
+\begin{marktable}
+\mpart{(i)}
+With $\overrightarrow{OL}=\delta\vect a$:
+$\overrightarrow{OX}=\overrightarrow{OL}+\mu\overrightarrow{LP}
+=\delta\vect a+\mu\bigl((\alpha-\delta)\vect a+\beta\vect b+\gamma\vect c\bigr)$ & \mk{M}{1} & \\
+Also $\overrightarrow{OX}=\vect c+\nu(\vect b-\vect c)$. & \mk{M}{1} & Or two equations for $\overrightarrow{LX}$ or
+$\overrightarrow{OP}$.\\
+Compare: $\delta+\mu(\alpha-\delta)=0$, $\mu\beta=\nu$, $\mu\gamma=1-\nu$; so $\mu=\dfrac1{\beta+\gamma}$
+& \mk{M}{1} & $\vect a,\vect b,\vect c$ independent.\\
+$\overrightarrow{OX}=\dfrac{\beta\vect b+\gamma\vect c}{\beta+\gamma}$ & \mk{A}{1} & \\
+$\delta=\dfrac{\mu\alpha}{\mu-1}$ & \mk{M}{1} & \\
+$=\dfrac\alpha{1-\beta-\gamma}=\dfrac\alpha{k+\alpha}$, so $\overrightarrow{OL}=\dfrac\alpha{k+\alpha}\vect a$.
+& \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Similarly $\overrightarrow{OM}=\frac\beta{k+\beta}\vect b$, $\overrightarrow{ON}=\frac\gamma{k+\gamma}\vect c$. $LMN$
+is horizontal iff $\overrightarrow{LM},\overrightarrow{LN}$ are combinations of $\vect b-\vect a$, $\vect c-\vect a$.
+& \mk{E}{1} & Or: iff $\frac{OL}{OA}=\frac{OM}{OB}=\frac{ON}{OC}$.\\
+\multicolumn{3}{@{}l}{\textit{Horizontal $\Rightarrow$ $OP$ meets $ABC$ at $G$:}}\\*
+$\overrightarrow{LM}=-\frac\alpha{k+\alpha}\vect a+\frac\beta{k+\beta}\vect b=r(\vect b-\vect a)+s(\vect c-\vect a)$
+& \mk{M}{1} & \\
+so $s=0$ and $\frac\alpha{k+\alpha}=r=\frac\beta{k+\beta}$ & \mk{M}{1} & \\
+$k\alpha=k\beta$ and $k>0$, so $\alpha=\beta$. & \mk{A}{1} & $k\ne0$ must be used.\\
+Similarly $\alpha=\gamma$. & \mk{A}{1} & \\
+Plane $ABC$ is $(1-x-y)\vect a+x\vect b+y\vect c$; $\lambda(\vect a+\vect b+\vect c)$ is on it when
+$\lambda=\frac13$: so $OP$ meets it at $G$. & \mk{B}{1} & \\
+\multicolumn{3}{@{}l}{\textit{$OP$ meets $ABC$ at $G$ $\Rightarrow$ horizontal:}}\\*
+$OP$ through $G$ forces $\alpha=\beta=\gamma$. & \mk{M}{1} & \\
+Then $\overrightarrow{LM}=\frac\alpha{k+\alpha}(\vect b-\vect a)$ & \mk{M}{1} & \\
+and $\overrightarrow{LN}=\frac\alpha{k+\alpha}(\vect c-\vect a)$ & \mk{M}{1} & \\
+so $LMN$ is horizontal. & \mk{A}{1} & \\
+\multicolumn{3}{@{}l}{\textit{Where $X,Y,Z$ are:}}\\*
+$\overrightarrow{OX}=\frac\beta{\beta+\gamma}\vect b+\frac\gamma{\beta+\gamma}\vect c=\frac12(\vect b+\vect c)$
+& \mk{M}{1} & \\
+$X$ is the midpoint of $BC$; & \mk{A}{1} & M1 A1 for just stating it.\\
+$Y$ and $Z$ are the midpoints of $CA$ and $AB$. & \mk{B}{1} & \\
+\mpart{(iii)}
+$P$ is strictly inside the tetrahedron $OABC$. & \mk{B}{1} & Not on a face.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The official scheme also allows: a cross-product (normal vector) argument for (ii); and
+$x/(k+x)$ strictly increasing to deduce $\alpha=\beta=\gamma$.
+\item Examiner's report: both directions were often attempted in one chain without justification.
+\end{examnotes}
+\verified{$X$, $L$ and the collinearity, on random tetrahedra; $LMN$ parallel to $ABC$ exactly when
+$\alpha=\beta=\gamma$.}
+
+%% =====================================================================
+\question{6}{Sums of powers of complex numbers}
+\provenance{official}{\MS, Q6. Working written out here.}
+\qsummary{Study non-zero complex numbers with zero sum and zero sum of squares or cubes (three or four of them), and
+show that five real numbers with distinct sizes can have zero sum and zero sum of cubes.}
+
+\begin{marktable}
+\mpart{(i)}
+If all were real and non-zero, $a^2+b^2+c^2>0$. & \mk{B}{1} & ``Non-zero'' matters.\\
+$2(ab+bc+ca)=(a+b+c)^2-(a^2+b^2+c^2)=0$ & \mk{M}{1} & \\
+so $ab+bc+ca=0$. & \mk{A}{1} & \\
+$a,b,c$ are then the roots of $z^3-abc=0$ & \mk{M}{1} & Or $a^2=bc$, $b^2=ca$, \dots\\
+so $|a|^3=|b|^3=|c|^3=|abc|$: equal moduli. & \mk{A}{1} & All three.\\
+\mpart{(ii)}
+$a^3+b^3+c^3=(a+b+c)(a^2+b^2+c^2)-\sum_{\text{sym}}a^2b$ & \mk{M}{1} & \\
+so $ab^2+ac^2+ba^2+bc^2+ca^2+cb^2=0$ & \mk{M}{1} & \\
+$=ab(a+b)+bc(b+c)+ca(c+a)=-3abc$ & \mk{M}{1} & Use $a+b+c=0$.\\
+so $abc=0$, & \mk{A}{1} & Alternative: $c=-(a+b)$, expand, $ab(a+b)=0$.\\
+contradicting $a,b,c\ne0$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$a+b=-(c+d)$ & \mk{M}{1} & \\
+so $a^3+b^3+3ab(a+b)=-\bigl(c^3+d^3+3cd(c+d)\bigr)$ & \mk{M}{1} & \\
+and with $a^3+b^3=-(c^3+d^3)$: $(a+b)(ab-cd)=0$. & \mk{A}{1} & \\
+If $a=-b$ then $|a|=|b|$. & \mk{M}{1} & \\
+Otherwise $ab=cd$: then $x^2-(a+b)x+ab=0$ and $x^2+(c+d)x+cd=0$ are the same equation, & \mk{M}{1} & \\
+so $a$ is $-c$ or $-d$, and two moduli are equal. & \mk{A}{1} & \\
+\mpart{(iv)}
+With $c=1,d=-2,e=3$: need $a+b=-2$, $a^3+b^3=-20$. & \mk{M}{1} & \\
+$a^3+b^3=(a+b)(a^2-ab+b^2)$, so $a^2-ab+b^2=10$. & \mk{M}{1} & \\
+$b=-2-a$: $3a^2+6a-6=0$ & \mk{M}{1} & \\
+$a=-1+\sqrt3$, $b=-1-\sqrt3$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The moduli are $\sqrt3-1\approx0.73$, $\sqrt3+1\approx2.73$, $1$, $2$, $3$: all different (worth saying).
+\item Examiner's report: splitting into real and imaginary parts led nowhere and earned nothing.
+\end{examnotes}
+\verified{the identities symbolically; the five numbers in (iv); random solutions of the conditions in (i), (iii).}
+
+%% =====================================================================
+\question{7}{The functions $\sqrt{x^2+1}-x$ and $\arctan$}
+\provenance{official}{\MS, Q7. Working written out here; graphs redrawn.}
+\qsummary{Approximate and sketch $f(x)=\sqrt{x^2+1}-x$; compare $g=\arctan f$ with $k(x)=\frac12\arctan\frac1x$,
+sketch both, and integrate.}
+
+\begin{marktable}
+\mpart{(i)}
+$\sqrt{x^2+1}=|x|\Bigl(1+\dfrac1{x^2}\Bigr)^{1/2}$ & \mk{M}{1} & A small quantity to expand in; or
+$\sqrt{x^2+1}-|x|=\frac1{\sqrt{x^2+1}+|x|}$.\\
+$\approx|x|\Bigl(1+\dfrac1{2x^2}\Bigr)=|x|+\dfrac1{2|x|}$. & \mk{A}{1} & AG.\\
+Sketch: decreasing through $(0,1)$, tending to $0$ as $x\to\infty$, & \mk{B}{1} & No stationary points.\\
+and like the line $y=-2x$ as $x\to-\infty$. & \mk{B}{1} & B0 if a wrong asymptote is stated.\\
+\mpart{(ii)(a)}
+$f(x)f(-x)=1$, so $\tan g(x)\tan g(-x)=1$. & \mk{M}{1} & \\
+$g(x),g(-x)\in(0,\frac\pi2)$ since $f>0$, so $g(x)+g(-x)=\frac\pi2$. & \mk{A}{1} & The range must be used.\\
+\mpart{(ii)(b)}
+$\arctan$ is odd, so $k(-x)=-k(x)$: $k(x)+k(-x)=0$. & \mk{E}{1} & \\
+\mpart{(ii)(c)}
+For $x>0$, $\tan2k=\dfrac1x$ & \mk{M}{1} & \\
+$\dfrac{2\tan k}{1-\tan^2k}=\dfrac1x$ & \mk{M}{1} & \\
+$\tan^2k+2x\tan k-1=0$, $\tan k=-x\pm\sqrt{x^2+1}$ & \mk{M}{1} & \\
+$\tan k>0$, so $\tan k=\sqrt{x^2+1}-x=\tan g(x)$. & \mk{A}{1} & Root choice justified.\\
+\mpart{(ii)(d)}
+$g$: decreasing from $\frac\pi2$ to $0$, through $(0,\frac\pi4)$; & \mk{B}{1} & Correct asymptotes.\\
+$k=g$ for $x>0$; & \mk{B}{1} & \\
+$k=g-\frac\pi2$ for $x<0$, from $0$ down to $-\frac\pi4$. & \mk{B}{1} & \\
+\mpart{(ii)(e)}
+$\displaystyle\int_0^1k=\frac12\Bigl[x\arctan\frac1x\Bigr]_0^1+\frac12\int_0^1\frac x{1+x^2}\,\dd x$ & \mk{M}{1} &
+By parts.\\
+$=\dfrac\pi8+\dfrac14\bigl[\ln(1+x^2)\bigr]_0^1$ & \mk{M}{1} & \\
+$=\dfrac{\pi+2\ln2}8$. & \mk{A}{1} & \\
+$g(-x)=\frac\pi2-g(x)=\frac\pi2-k(x)$ for $x>0$ & \mk{M}{1} & Or read it from the sketch.\\
+$\displaystyle\int_{-1}^0g=\frac\pi2-\int_0^1k$ & \mk{A}{1} & \\
+$=\dfrac{3\pi-2\ln2}8$. & \mk{A}{1} & ft.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.44\linewidth,height=4.6cm,axis lines=middle,xmin=-3.2,xmax=5,ymin=-0.5,ymax=6.5,
+  xtick=\empty,ytick={1},title={(i)},ticklabel style={font=\footnotesize},samples=100]
+\addplot[thick,domain=-3:5]{sqrt(x^2+1)-x};
+\addplot[thin,dashed,domain=-3:0]{-2*x};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.52\linewidth,height=4.6cm,axis lines=middle,xmin=-4,xmax=4,ymin=-1,ymax=1.8,
+  xtick=\empty,ytick={-0.785,0.785,1.571},yticklabels={$-\frac\pi4$,$\frac\pi4$,$\frac\pi2$},
+  title={(ii)(d)},ticklabel style={font=\footnotesize},samples=100]
+\addplot[thick,domain=-4:4]{rad(atan(sqrt(x^2+1)-x))};
+\addplot[thick,dashed,domain=-4:-0.001]{0.5*rad(atan(1/x))};
+\addplot[thick,dashed,domain=0.001:4]{0.5*rad(atan(1/x))};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+{\footnotesize Right: solid $y=g(x)$, dashed $y=k(x)$ (they coincide for $x>0$).}
+\begin{examnotes}
+\item Other official routes for (ii)(a): $\tan(g(x)+g(-x))$ has zero denominator and $0<g(x)+g(-x)<\pi$; or
+$\arctan u+\arctan\frac1u=\frac\pi2$ for $u>0$. For (ii)(c): half-angle formulae, with the signs justified.
+\item Examiner's report: ranges of inverse trigonometric functions were often ignored.
+\end{examnotes}
+\verified{(i) numerically; (ii)(a)--(c) on a grid; both integrals by quadrature.}
+
+%% =====================================================================
+\question{8}{Factorising $z^{2n}-z^{-2n}$}
+\provenance{official}{\MS, Q8. Working written out here.}
+\qsummary{Prove by induction two factorisations of $z^{2n}-z^{-2n}$, turn them into trigonometric identities, and use
+these to evaluate sums of cosines and sines.}
+
+\begin{marktable}
+\mpart{(i)}
+Expanding, $\bigl(z-\frac1z\bigr)\bigl(z^m+z^{-m}\bigr)+z^{m-1}-z^{1-m}=z^{m+1}-z^{-m-1}$. & \mk{B}{1} & All terms
+shown.\\
+$n=1$: $z^2-z^{-2}=\bigl(z-\frac1z\bigr)\bigl(z+\frac1z\bigr)$. & \mk{M}{1} & Base case.\\
+Assume for $k$; take $m=2k+1$: $z^{2k+2}-z^{-2k-2}=\bigl(z-\frac1z\bigr)\bigl(z^{2k+1}+z^{-2k-1}\bigr)+
+\bigl(z^{2k}-z^{-2k}\bigr)$, and use the hypothesis. & \mk{M}{1} & \\
+This gives $\bigl(z-\frac1z\bigr)\sum_{r=1}^{k+1}\bigl(z^{2r-1}+z^{1-2r}\bigr)$: true by induction. & \mk{A}{1} & \\
+For the other: $\bigl(z+\frac1z\bigr)\bigl(z^m-z^{-m}\bigr)-\bigl(z^{m-1}-z^{1-m}\bigr)=z^{m+1}-z^{-m-1}$,
+& \mk{M}{1} & \\
+whence $z^{2n}-z^{-2n}=\bigl(z+\frac1z\bigr)\displaystyle\sum_{r=1}^n(-1)^{n+r}\bigl(z^{2r-1}-z^{1-2r}\bigr)$.
+& \mk{A}{1} & The alternating sign must be right.\\
+\mpart{(ii)(a)}
+$z=\ee^{\ii\theta}$ in the first: $2\ii\sin2n\theta=2\ii\sin\theta\sum2\cos(2r-1)\theta$ & \mk{M}{1} & \\
+$\sin2n\theta=2\sin\theta\displaystyle\sum_{r=1}^n\cos(2r-1)\theta$. & \mk{A}{1} & AG.\\
+\mpart{(ii)(b)}
+$n=2$, $\theta=\frac\pi5$: $\sin\frac{4\pi}5=2\sin\frac\pi5\bigl(\cos\frac\pi5+\cos\frac{3\pi}5\bigr)$ & \mk{M}{1} & \\
+$\sin\frac{4\pi}5=\sin\frac\pi5$, so $\cos\frac\pi5+\cos\frac{3\pi}5=\frac12$ & \mk{M}{1} & \\
+and $\cos\frac{3\pi}5=-\cos\frac{2\pi}5$, so $\cos\frac{2\pi}5=\cos\frac\pi5-\frac12$. & \mk{A}{1} & AG; this step
+must be stated.\\
+\mpart{(ii)(c)}
+$n=7$, $\theta=\frac\pi{15}$: $\sin\frac{14\pi}{15}=2\sin\frac\pi{15}\displaystyle\sum_{r=1}^7\cos\frac{(2r-1)\pi}{15}$
+& \mk{M}{1} & \\
+$\sin\frac{14\pi}{15}=\sin\frac\pi{15}$, so the sum of the seven cosines is $\frac12$. & \mk{M}{1} & \\
+$\cos\frac{3\pi}{15}=\cos\frac{6\pi}{15}+\frac12$ by (b), and $\cos\frac{5\pi}{15}=\frac12$. & \mk{M}{1} & \\
+$\cos\frac{6\pi}{15}+\cos\frac{9\pi}{15}=0$, so $\cos\frac\pi{15}+\cos\frac{7\pi}{15}+\cos\frac{11\pi}{15}+
+\cos\frac{13\pi}{15}=-\frac12$. & \mk{M}{1} & \\
+Each is minus the cosine of its supplement: $\cos\frac{2\pi}{15}+\cos\frac{4\pi}{15}+\cos\frac{8\pi}{15}+
+\cos\frac{16\pi}{15}=\frac12$. & \mk{A}{1} & AG; identities explained.\\
+\mpart{(iii)}
+$z=\ee^{\ii\theta}$ in the second identity: $\sin2n\theta=2\cos\theta\displaystyle\sum_{r=1}^n(-1)^{n+r}\sin(2r-1)\theta$
+& \mk{M}{1} & ft allowed for M marks.\\
+i.e. $2\cos\theta\bigl(\sin(2n-1)\theta-\sin(2n-3)\theta+\dots+(-1)^{n+1}\sin\theta\bigr)$ & \mk{M}{1} & \\
+$n=3$, $\theta=\frac\pi{14}$: $\sin\frac{3\pi}7=2\cos\frac\pi{14}\bigl(\sin\frac{5\pi}{14}-\sin\frac{3\pi}{14}+
+\sin\frac\pi{14}\bigr)$ & \mk{M}{1} & \\
+and $\sin\frac{3\pi}7=\cos\frac\pi{14}$, giving the result. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The official guidance notes that $n=3$, $\theta=\frac\pi7$ also works: this is through (ii)(a), which gives
+$\cos\frac\pi7+\cos\frac{3\pi}7+\cos\frac{5\pi}7=\frac12$, the same statement.
+\item Examiner's report: the alternating sum was often wrong; answer-given steps in (ii) were skipped.
+\end{examnotes}
+\verified{both factorisations symbolically for $n\le8$; every trigonometric statement at high precision.}
+
+%% =====================================================================
+\question{9}{Centre of mass and balancing of a solid of revolution}
+\provenance{official}{\MS, Q9. Working written out here.}
+\qsummary{Find the centre of mass of the solid obtained by rotating $r^{n-1}y=r^n-x^n$ about the $y$-axis, the point
+where a normal meets that axis, and show that a double solid can rest on a table in three tilted positions.}
+
+\begin{marktable}
+\mpart{(i)}
+$\bar y=A/B$ with $A=\pi\displaystyle\int_0^rx^2y\,\dd y$, $B=\pi\int_0^rx^2\,\dd y$ & \mk{M}{1} & $x^2\,\dd y$, not
+$y^2\,\dd x$.\\
+$x^2=r^{2-2/n}(r-y)^{2/n}$; by parts for $A$ & \mk{M}{1} & \\
+$A=\dfrac{\pi r^4n^2}{(n+2)(2n+2)}$ & \mk{A}{1} & \\
+$B$: integrate $r^{2-2/n}(r-y)^{2/n}$ & \mk{M}{1} & \\
+$B=\dfrac{\pi nr^3}{n+2}$ & \mk{A}{1} & \\
+$\bar y=\dfrac{nr}{2(n+1)}$. & \mk{A}{1} & AG. Shells: $A=\pi\int_0^rxy^2\dd x$, $B=2\pi\int_0^rxy\,\dd x$ (same
+split).\\
+\mpart{(ii)}
+$\dfrac{\dd y}{\dd x}=-\dfrac{nx^{n-1}}{r^{n-1}}=-np^{n-1}$ at $x=rp$ & \mk{M}{1} & \\
+normal $y-r(1-p^n)=\dfrac{x-rp}{np^{n-1}}$; at $x=0$, $Y=r\Bigl(1-p^n-\dfrac1{np^{n-2}}\Bigr)$. & \mk{A}{1} & AG.\\
+$n=4$: $\dfrac{\dd Y}{\dd p}=r\Bigl(-4p^3+\dfrac1{2p^3}\Bigr)=0$ & \mk{M}{1} & \\
+$p^2=\frac12$, $Y=\dfrac r4$ & \mk{A}{1} & \\
+The derivative changes from positive to negative there, so $\frac r4$ is the greatest value. & \mk{E}{1} & \\
+\mpart{(iii)}
+Volumes: upper part ($n=4$) $\frac23\pi r^3$, lower part ($n=2$, reflected) $\frac12\pi r^3$ & \mk{B}{1} & \\
+centres at heights $\frac25r$ and $-\frac13r$. & \mk{B}{1} & Negative sign needed.\\
+$\bar y=\dfrac{\frac23\cdot\frac25r-\frac12\cdot\frac13r}{\frac23+\frac12}$ & \mk{M}{1} & \\
+$=\dfrac{6r}{70}=\dfrac{3r}{35}$. & \mk{A}{1} & \\
+Equilibrium on a smooth point of the surface: the normal there passes through $G$. Upper surface:
+$r\bigl(1-p^4-\frac1{4p^2}\bigr)=\frac{3r}{35}$ & \mk{M}{1} & \\
+i.e. $140p^6-128p^2+35=0$ & \mk{A}{1} & \\
+It is $35$ at $p=0$, negative at $p^2=\frac12$, and $47$ at $p=1$: two roots in $(0,1)$. & \mk{E}{1} & \\
+Lower surface: $-r\bigl(1-p^2-\frac12\bigr)=\frac{3r}{35}$ & \mk{M}{1} & Minus sign essential.\\
+$p^2=\dfrac{41}{70}$, one more position. So there are three non-zero angles. & \mk{A}{1} & Positive root only.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \emph{Project note:} the three angles are different. Measured from the upward vertical, the upper-surface
+positions have $\overrightarrow{AB}$ at $\pi-\arctan4p^3$ (two different obtuse angles) and the lower one at
+$\arctan2p\approx57^\circ$.
+\item \emph{Project note:} there is also a fourth tilted equilibrium, which the question does not ask for. The solid has
+a sharp rim, and $G$ can stand vertically above a point of it (angle about $85^\circ$), because that direction lies
+between the normals of the two surfaces there.
+\end{examnotes}
+\verified{the volumes and centres by quadrature; the maximum of $Y$; the number of roots; the three angles and the rim
+position.}
+
+%% =====================================================================
+\question{10}{A particle on a plank being lifted}
+\provenance{official}{\MS, Q10. Working written out here; diagram added.}
+\qsummary{End $A$ of a plank of length $L$ is raised so that its height is $h$ with $\ddot h=-\omega^2h$,
+$\dot h(0)=\omega L$, while $B$ slides on the ground. A particle stays at $C$, $AC=sL$. Find its motion and the forces,
+and show it slips before the plank reaches the friction angle.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\draw[->] (0,0) -- (5.2,0) node[right]{$x$}; \draw[->] (0,0) -- (0,2.6) node[above]{$y$};
+\coordinate (A) at (0,2); \coordinate (B) at (4.2,0); \coordinate (C) at ($(A)!0.45!(B)$);
+\draw[very thick] (A) node[left]{$A$} -- (B) node[below]{$B$};
+\fill (C) circle (2pt) node[below left]{$C$};
+\draw (3.5,0) arc (180:154.5:0.7) node[midway,left]{\small$\omega t$};
+\draw[->] (C) -- ++(0.43,0.9) node[right]{$N$};
+\draw[->] (C) -- ++(-0.9,0.43) node[above]{$F$};
+\draw[->] (C) -- ++(0,-0.9) node[right]{$mg$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+General solution $h=P\cos\omega t+Q\sin\omega t$ & \mk{M}{1} & \\
+$h(0)=0$, $\dot h(0)=\omega L$: $h=L\sin\omega t$. & \mk{A}{1} & \\
+The plank makes angle $\omega t$ with the ground; similar triangles give $x=sL\cos\omega t$ & \mk{M}{1} & Diagram or
+equivalent. AG.\\
+and $y=(1-s)L\sin\omega t$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\ddot x=-sL\omega^2\cos\omega t$ & \mk{B}{1} & \\
+$\ddot y=-(1-s)L\omega^2\sin\omega t$ & \mk{B}{1} & \\
+\mpart{(iii)}
+Horizontally: Newton's law with $N,F$ and $\ddot x$ & \mk{M}{1} & \\
+$N\sin\omega t-F\cos\omega t=-msL\omega^2\cos\omega t$ & \mk{A}{1} & \\
+Vertically & \mk{M}{1} & \\
+$N\cos\omega t+F\sin\omega t-mg=-m(1-s)L\omega^2\sin\omega t$ & \mk{A}{1} & \\
+Eliminate $F$ & \mk{M}{1} & Or resolve along and perpendicular to the plank (same split).\\
+$N=mg(1-k\sin\omega t)\cos\omega t$ & \mk{A}{1} & AG.\\
+Eliminate $N$ & \mk{M}{1} & \\
+$F=mg\sin\omega t(1-k\sin\omega t)+msL\omega^2=mgsk+N\tan\omega t$. & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+At $t=0$: $F=mgsk$, $N=mg$; no slip needs $F<\mu N$ & \mk{M}{1} & \\
+i.e. $sk<\tan\alpha$. & \mk{A}{1} & \\
+Consider $t=\alpha/\omega$. & \mk{B}{1} & \\
+There $F-\mu N=mgsk+N\tan\alpha-N\tan\alpha=mgsk>0$. & \mk{M}{1} & \\
+$F-\mu N$ changes sign, so it vanishes at a first $t^*<\alpha/\omega$: the particle slips at a plank angle less than
+$\alpha$. & \mk{A}{1} & \\
+At $t^*$: $0=mgsk+N(\tan\omega t^*-\tan\alpha)$, so $N=\dfrac{mgsk}{\tan\alpha-\tan\omega t^*}>0$. & \mk{E}{1} &
+Both bullet points.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the height of $C$ was often taken as $sL\sin\omega t$; (iv) was rarely completed.
+\end{examnotes}
+\verified{the accelerations and both forces symbolically; (iv) numerically for many $s,k,\alpha$.}
+
+%% =====================================================================
+\question{11}{The largest of $n$ exponential variables}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{For the maximum $Y$ of $n$ independent exponential($\lambda$) variables, find the distribution function and
+quantiles $L(\alpha)$, $U(\alpha)$, approximate them for large $n$, and describe how the median and spread behave.}
+
+\begin{marktable}
+\mpart{(i)}
+$F(x)=\displaystyle\int_0^x\lambda\ee^{-\lambda t}\,\dd t=1-\ee^{-\lambda x}$ & \mk{B}{1} & \\
+$G(y)=\Prob(\text{all }X_i\le y)=F(y)^n$ & \mk{M}{1} & Independence.\\
+$=(1-\ee^{-\lambda y})^n$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$(1-\ee^{-\lambda L})^n=\alpha$, so $\ee^{-\lambda L}=1-\alpha^{1/n}$ & \mk{M}{1} & \\
+$L(\alpha)=-\frac1\lambda\ln\bigl(1-\alpha^{1/n}\bigr)$. & \mk{A}{1} & AG.\\
+$1-(1-\ee^{-\lambda U})^n=\alpha$, so $\ee^{-\lambda U}=1-(1-\alpha)^{1/n}$ & \mk{M}{1} & \\
+$U(\alpha)=-\frac1\lambda\ln\bigl(1-(1-\alpha)^{1/n}\bigr)$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$\alpha^{1/n}=\ee^{(\ln\alpha)/n}\approx1+\dfrac{\ln\alpha}n$ & \mk{M}{1} & \\
+$\lambda L\approx-\ln\Bigl(-\dfrac{\ln\alpha}n\Bigr)$ & \mk{M}{1} & \\
+$=\ln n-\ln\Bigl(\ln\dfrac1\alpha\Bigr)$. & \mk{A}{1} & AG. A0 if $=$ is used for $\approx$.\\
+\mpart{(iv)}
+The median is $L(\frac12)$ & \mk{M}{1} & \\
+$\approx\frac1\lambda\bigl(\ln n-\ln\ln2\bigr)\to\infty$. & \mk{A}{1} & AG.\\
+Similarly $(1-\alpha)^{1/n}\approx1+\dfrac{\ln(1-\alpha)}n$ & \mk{M}{1} & \\
+$\lambda U\approx\ln n-\ln\Bigl(\ln\dfrac1{1-\alpha}\Bigr)$ & \mk{A}{1} & \\
+so $U-L\to\dfrac1\lambda\Bigl(\ln\ln\dfrac1\alpha-\ln\ln\dfrac1{1-\alpha}\Bigr)$, free of $n$. & \mk{B}{1} & The limit
+or $\approx$ must be shown.\\
+\mpart{(v)}
+$\Prob\bigl(L(0.05)<Y<U(0.05)\bigr)=0.9$ & \mk{B}{1} & This statement is required.\\
+Width $\approx\frac1\lambda\bigl(\ln\ln20-\ln\ln\frac{20}{19}\bigr)$ & \mk{M}{1} & \\
+$\ln20\approx3$ & \mk{M}{1} & \\
+$\ln\frac{20}{19}\approx\frac1{19}$, giving $\frac1\lambda(\ln3+\ln19)=\frac1\lambda\ln57$ & \mk{M}{1} & Or
+$\ln\frac{19}{20}\approx-\frac1{20}$.\\
+$=\frac1\lambda\bigl(3+\ln\frac{57}{20}\bigr)\approx\dfrac4\lambda$ since $\frac{57}{20}\approx\ee$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: many wrongly took $\alpha^{1/n}\to0$. Using $U(\alpha)=L(1-\alpha)$ was not penalised,
+although $L$ is only defined in the question for $\alpha\le\frac12$.
+\end{examnotes}
+\verified{the quantiles; the approximations for large $n$; the true limiting width $4.07/\lambda$.}
+
+%% =====================================================================
+\question{12}{A double sum and a random chain}
+\provenance{official}{\MS, Q12. Working written out here.}
+\qsummary{Prove an interchange of summation, then for $X_0=0$ and $X_{n+1}$ uniform on $\{0,\dots,X_n+1\}$ find the
+distribution of $X_2$, a recurrence for the probabilities, and $\E(X_n)$.}
+
+\begin{marktable}
+\mpart{(i)}
+Left side: $f(1)\bigl(g(0)+\dots+g(m)\bigr)+f(2)\bigl(g(1)+\dots+g(m)\bigr)+\dots+f(m+1)g(m)$ & \mk{M}{1} & Or
+induction on $m$:\\
+right side: $g(0)f(1)+g(1)\bigl(f(1)+f(2)\bigr)+\dots+g(m)\bigl(f(1)+\dots+f(m+1)\bigr)$ & \mk{M}{1} & relate
+$m=k+1$ to $k$ (M1), use hypothesis (M1),\\
+both contain $f(r)g(s)$ exactly when $1\le r\le s+1\le m+1$, so they are equal. & \mk{A}{1} & conclude with base case
+(A1). AG.\\
+\mpart{(ii)(a)}
+$\E(X_1)=\frac12$. & \mk{B}{1} & \\
+$\Prob(X_2=0)$: condition on $X_1$ & \mk{M}{1} & \\
+$=\frac12\cdot\frac12+\frac12\cdot\frac13=\frac5{12}$ & \mk{A}{1} & \\
+$\Prob(X_2=1)$ likewise & \mk{M}{1} & \\
+$=\frac5{12}$ & \mk{A}{1} & \\
+$\Prob(X_2=2)=\frac12\cdot0+\frac12\cdot\frac13=\frac16$. & \mk{B}{1} & AG.\\
+$\E(X_2)=\frac5{12}+\frac13=\frac34$. & \mk{B}{1} & \\
+\mpart{(ii)(b)}
+$X_{n-1}\in\{0,\dots,n-1\}$, and by total probability $\Prob(X_n=0)=\sum\Prob(X_{n-1}=s)\Prob(X_n=0\mid X_{n-1}=s)$
+& \mk{M}{1} & Correct upper limit.\\
+$=\displaystyle\sum_{s=0}^{n-1}\frac{\Prob(X_{n-1}=s)}{s+2}$. & \mk{A}{1} & AG. Justification required.\\
+For $r\ge1$, $X_n=r$ needs $X_{n-1}+1\ge r$: & \mk{M}{1} & Total probability.\\
+lower limit $s=r-1$ & \mk{M}{1} & \\
+$\Prob(X_n=r)=\displaystyle\sum_{s=r-1}^{n-1}\frac{\Prob(X_{n-1}=s)}{s+2}$. & \mk{A}{1} & \\
+\mpart{(ii)(c)}
+$\E(X_n)=\displaystyle\sum_{r=1}^nr\sum_{s=r-1}^{n-1}\frac{\Prob(X_{n-1}=s)}{s+2}=
+\sum_{s=0}^{n-1}\frac{\Prob(X_{n-1}=s)}{s+2}\sum_{r=1}^{s+1}r$ by (i) & \mk{M}{1} & \\
+$=\displaystyle\sum_{s=0}^{n-1}\Prob(X_{n-1}=s)\,\frac{s+1}2$ & \mk{M}{1} & \\
+$=\frac12\bigl(\E(X_{n-1})+1\bigr)$. & \mk{A}{1} & AG.\\
+$\E(X_n)-1=\frac12\bigl(\E(X_{n-1})-1\bigr)$ & \mk{M}{1} & Any sound method.\\
+$\E(X_0)=0$, so $\E(X_n)=1-2^{-n}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: (i) was not a product of two sums; in (ii)(b) writing the answer without the conditioning
+earned nothing.
+\end{examnotes}
+\verified{(i) for random $f,g$; the exact distribution of $X_n$ for $n\le12$ against (ii)(b), (c); simulation.}
+
+\end{document}

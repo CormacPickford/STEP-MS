@@ -1,0 +1,619 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}}
+\setpaper{2018}{III}{https://step.maths.org/sites/default/files/stepdbquestions/18/18-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/18/18-S3.tex}
+\newcommand{\MS}{Cambridge Assessment Admissions Testing, \emph{STEP 3 2018: Examiner's Report, Hints and Solutions, Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2018}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/18/18-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (62 pages; mark scheme on
+pp.~33--61). A copy is in the STEP Support Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file
+``STEP 3\_Examiners Report\_Hints \_ Solutions\_Mark Schemes 2018.pdf''). Every mark scheme page was read. Every mark
+and mark type comes from that scheme; its graph marks (G) are shown here as B marks. The scheme prints no marker
+guidance for this paper, so the guidance column is this project's. The working has been written out in full for this
+project. Where the scheme's working has a slip or a gap, the correct working is given and the difference is stated.
+Notes marked ``project note'' are this project's additions, not Cambridge's. Marker comments also draw on the
+examiner's report in the same document. Final answers and key intermediate results were checked by computer algebra or
+numerical computation (\texttt{2018/verify/verify\_2018\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{87}{59}{49}{27}{}{Source: secondary table (\url{https://mathsaurus.com/step-grade-boundaries/});
+no official boundary table for 2018 was found. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and errata}
+The questions were read from the database's \LaTeX{} source (\texttt{18-S3.tex}). Paper III has \textbf{thirteen} questions
+(eight pure, three mechanics, two probability and statistics); the six best answers count.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item No error was found in any final answer of the official scheme.
+\item Typos in the official working: Q7(i) prints $(\cot\theta-1)$ for $(\cot\theta-\ii)$; Q13(ii) prints $t^2$ for $t^4$ in
+the series for $G_Z(t)$.
+\item Points the official working passes over, completed here: Q2(ii) (the case $n=1$ of the induction uses
+$y_0'=2xy_0-y_1$, which (i) states only for $n\ge1$), Q7(i) (why the $n$ values are all the roots), Q8(i) (the two
+integrals that are subtracted both diverge, so partial sums are used here).
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Two curves and a quadratic & $(-1,-1)$; $(-2,-\frac{15}4)$, $(1,3)$; greatest value $3$.\\
+2 & Derivatives of $\ee^{-x^2}$ & $y_{n+1}=2xy_n-2ny_{n-1}$; $y_n^2>y_{n-1}y_{n+1}$.\\
+3 & A factorised differential operator & $y=Cx^{p+q}+Dx^{p-q}$ or $x^p(A\ln x+B)$; with $x^n$: two cases.\\
+4 & Tangents to a hyperbola & midpoint is $P$; $x^2+y^2=a^2-b^2$.\\
+5 & AM--GM by induction & $A_n\ge G_n$, equality iff all $a_i$ equal.\\
+6 & Chords of the unit circle & $p(q+q^*)=2$.\\
+7 & Sum of $1/m^2$ & $\sum\cot^2\frac{m\pi}{2n+1}=\frac{n(2n-1)}3$; $\frac{\pi^2}6$.\\
+8 & Integrals of periodic functions & $1-\ln2$; $2-\ln\frac{16}3$.\\
+9 & Repeated collisions & $A=3v_0-17u_0$, $B=18u_0-3v_0$.\\
+10 & Compound pendulum & $\sin\beta=\frac m{M+m}$; period $3\pi\sqrt{\frac{3a}{5g}}$.\\
+11 & String going slack & $V^2=bg\cos\alpha$; $\tan\beta=3\tan\alpha$.\\
+12 & Order statistics & $\E(Y_k)=\frac k{n+1}$.\\
+13 & Thinned Poisson variables & $\E(Y)=\lambda\tanh\lambda<\lambda$; $\E(Z)<\lambda$ is false at $\lambda=\frac{3\pi}2$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Two curves and a quadratic}
+\provenance{official}{\MS, Q1 (pp.~33--34). Working written out here; sketches redrawn.}
+\qsummary{Find the stationary points and sketch $\f(\beta)=\beta-\beta^{-1}-\beta^{-2}$ and
+$\g(\beta)=\beta+3\beta^{-1}-\beta^{-2}$. With $u,v$ the roots of $x^2+\alpha x+\beta=0$, express two symmetric
+functions, then bound one given the value of the other ($-1$, then $3$).}
+
+\begin{marktable}
+\mpart{(i)}
+$\f'(\beta)=1+\beta^{-2}+2\beta^{-3}=0\Rightarrow\beta^3+\beta+2=0$ & \mk{M}{1} & \\
+$(\beta+1)(\beta^2-\beta+2)=0$ and $\beta^2-\beta+2=(\beta-\frac12)^2+\frac74>0$ & \mk{E}{1} & Only one stationary point, justified.\\
+$\Rightarrow$ the stationary point is $(-1,-1)$. & \mk{A}{1} & \\
+Sketch of $\f$: asymptotes $\beta=0$ and $y=\beta$; maximum $(-1,-1)$; $\f\to-\infty$ on both sides of $0$. & \mk{B}{2} & Official G2.\\
+$\g'(\beta)=1-3\beta^{-2}+2\beta^{-3}=\dfrac{(\beta-1)^2(\beta+2)}{\beta^3}$ & \mk{M}{1} & \\
+Stationary points $(-2,-\frac{15}4)$ (maximum) and $(1,3)$ (horizontal inflection). & \mk{A}{1} & \\
+Sketch of $\g$: same asymptotes, both points shown. & \mk{B}{2} & Official G2.\\
+\mpart{(ii)}
+$u+v=-\alpha$, $uv=\beta$: \ $u+v+\dfrac1{uv}=-\alpha+\dfrac1\beta$, \ $\dfrac1u+\dfrac1v+uv=-\dfrac\alpha\beta+\beta$. & \mk{B}{1} & Both.\\
+\mpart{(iii)}
+$-\alpha+\frac1\beta=-1\Rightarrow\alpha=1+\frac1\beta$, so $\dfrac1u+\dfrac1v+uv=\beta-\dfrac1\beta-\dfrac1{\beta^2}=\f(\beta)$. & \mk{M}{1} & \\
+Real roots: $\alpha^2-4\beta\ge0$, i.e.\ $4\beta^3-\beta^2-2\beta-1\le0$ (multiplying by $\beta^2>0$), & \mk{M}{1} & \\
+$(\beta-1)(4\beta^2+3\beta+1)\le0$. & \mk{A}{1} & \\
+$4\beta^2+3\beta+1=(2\beta+\frac34)^2+\frac7{16}>0$, & \mk{E}{1} & \\
+so $\beta\le1$ ($\beta\ne0$). & \mk{B}{1} & \\
+From the sketch, for $\beta\le1$: $\f(\beta)\le-1$. & \mk{E}{1} & AG. Both branches: max $-1$ for $\beta<0$; $\f(1)=-1$.\\
+\mpart{(iv)}
+$\alpha=\frac1\beta-3$, so $\dfrac1u+\dfrac1v+uv=\beta+\dfrac3\beta-\dfrac1{\beta^2}=\g(\beta)$. & \mk{M}{1} & \\
+$(\frac1\beta-3)^2\ge4\beta\Rightarrow4\beta^3-9\beta^2+6\beta-1\le0$, & \mk{M}{1} & \\
+$(\beta-1)^2(4\beta-1)\le0$: \ $\beta\le\frac14$ or $\beta=1$. & \mk{A}{1} & $\beta=1$ must not be lost.\\
+On $\beta\le\frac14$, $\g\le-\frac{15}4$; $\g(1)=3$. Greatest value $3$. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[name=ff,width=7.6cm,height=6.5cm,axis lines=middle,xlabel={$\beta$},ylabel={$y$},xmin=-5,xmax=5,ymin=-9,ymax=7,
+xtick=\empty,ytick=\empty,title={$y=\f(\beta)$},restrict y to domain=-30:30]
+\addplot[thick,provofficial,domain=-5:-0.25,samples=200] {x-1/x-1/(x^2)};
+\addplot[thick,provofficial,domain=0.25:5,samples=200] {x-1/x-1/(x^2)};
+\addplot[dashed,domain=-5:5] {x};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-1,-1)};
+\node[font=\footnotesize] (lf) at (axis cs:-2.8,-5.5) {$(-1,-1)$};
+\draw[very thin] (lf)--(axis cs:-1,-1);
+\end{axis}
+\begin{axis}[at={(ff.right of south east)},xshift=8mm,width=7.6cm,height=6.5cm,axis lines=middle,xlabel={$\beta$},ylabel={$y$},
+xmin=-5,xmax=5,ymin=-9,ymax=7,xtick=\empty,ytick=\empty,title={$y=\g(\beta)$},restrict y to domain=-30:30]
+\addplot[thick,provofficial,domain=-5:-0.2,samples=200] {x+3/x-1/(x^2)};
+\addplot[thick,provofficial,domain=0.15:5,samples=300] {x+3/x-1/(x^2)};
+\addplot[dashed,domain=-5:5] {x};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-2,-3.75) (1,3)};
+\node[font=\footnotesize] (lg) at (axis cs:-3,-7) {$(-2,-\frac{15}4)$};
+\draw[very thin] (lg)--(axis cs:-2,-3.75);
+\node[above left,font=\footnotesize] at (axis cs:1,3) {$(1,3)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Project note: $\f(\beta)-\beta=-(\beta+1)/\beta^2$, so the graph of $\f$ \emph{crosses} its asymptote at the maximum
+$(-1,-1)$; $\g$ crosses it at $\beta=\frac13$.
+\item Examiner's report: sketches often missed the asymptote or the inflection; many ignored the condition for $u,v$ to be real.
+\end{examnotes}
+\verified{both derivatives and factorisations; the stationary values; the two bounds by sampling real pairs $(u,v)$ that
+satisfy each condition.}
+
+%% =====================================================================
+\question{2}{Derivatives of $\ee^{-x^2}$}
+\provenance{official}{\MS, Q2 (pp.~35--36). Working written out here.}
+\qsummary{$y_n=(-1)^nz^{-1}z^{(n)}$ with $z=\ee^{-x^2}$. Show $y_n'=2xy_n-y_{n+1}$; prove by induction
+$y_{n+1}=2xy_n-2ny_{n-1}$; deduce an identity for $y_{n+1}^2-y_ny_{n+2}$ and show $y_n^2>y_{n-1}y_{n+1}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$y_n'=(-1)^n\dfrac{\dd}{\dd x}\Bigl(\ee^{x^2}z^{(n)}\Bigr)=(-1)^n\Bigl(2x\ee^{x^2}z^{(n)}+\ee^{x^2}z^{(n+1)}\Bigr)$ & \mk{M}{1} & Product rule.\\
+$=2x(-1)^n\dfrac{z^{(n)}}z-(-1)^{n+1}\dfrac{z^{(n+1)}}z$ & \mk{M}{1} & \\
+$=2xy_n-y_{n+1}$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Suppose $y_{k+1}=2xy_k-2ky_{k-1}$ for some $k\ge1$. & \mk{B}{1} & Hypothesis.\\
+Differentiate: $y_{k+1}'=2xy_k'+2y_k-2ky_{k-1}'$. & \mk{M}{1} & \\
+By (i): $2xy_{k+1}-y_{k+2}=2x(2xy_k-y_{k+1})+2y_k-2k(2xy_{k-1}-y_k)$ & \mk{M}{1} & \\
+and $2ky_{k-1}=2xy_k-y_{k+1}$, so the right side is\newline
+$4x^2y_k-2xy_{k+1}+2(k+1)y_k-2x(2xy_k-y_{k+1})=2(k+1)y_k$. & \mk{M}{1} & Hypothesis used to remove $y_{k-1}$.\\
+So $y_{k+2}=2xy_{k+1}-2(k+1)y_k$: true for $k+1$. & \mk{A}{1} & \\
+$y_0=1$, $y_1=-z'/z=2x$ & \mk{B}{1} & \\
+$y_2=z''/z=4x^2-2$ & \mk{M}{1}\mk{A}{1} & \\
+$2xy_1-2y_0=4x^2-2=y_2$: true for $n=1$. & \mk{A}{1} & \\
+Hence true for all $n\ge1$ by induction. & \mk{A}{1} & Conclusion.\\
+\mpart{Deduction}
+$y_{n+2}=2xy_{n+1}-2(n+1)y_n$ and $y_{n+1}=2xy_n-2ny_{n-1}$, & \mk{M}{1} & Both written.\\
+so $y_{n+1}^2-y_ny_{n+2}=y_{n+1}(2xy_n-2ny_{n-1})-y_n\bigl(2xy_{n+1}-2(n+1)y_n\bigr)$ & \mk{M}{1} & $x$ eliminated.\\
+$=2n\bigl(y_n^2-y_{n-1}y_{n+1}\bigr)+2y_n^2$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Suppose $y_k^2-y_{k-1}y_{k+1}>0$ for some $k\ge1$. & \mk{B}{1} & \\
+Since $2y_k^2\ge0$, the identity gives $y_{k+1}^2-y_ky_{k+2}>0$. & \mk{E}{1} & \\
+$y_1^2-y_0y_2=4x^2-(4x^2-2)=2>0$. & \mk{B}{1} & Base case.\\
+So $y_n^2-y_{n-1}y_{n+1}>0$ for all $n\ge1$. & \mk{B}{1} & Conclusion.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the step from $k=1$ uses $y_{0}'=2xy_0-y_1$, true directly since $y_0'=0$. Do not deduct if a candidate
+does not comment.
+\item Examiner's report: working from the original definition rather than (i) rarely succeeded; (iii) needs an induction.
+\end{examnotes}
+\verified{$y_n$ for $n\le10$ generated from the definition; the three identities symbolically; positivity on a grid.}
+
+%% =====================================================================
+\question{3}{A factorised differential operator}
+\provenance{official}{\MS, Q3 (pp.~37--38). Working written out here.}
+\qsummary{Write $x^2y''+(1-2p)xy'+(p^2-q^2)y=\f(x)$ as $x^a\bigl(x^b(x^cy)'\bigr)'=\f(x)$; hence solve it in all cases
+for $\f=0$, and for $q=0$ with $\f=x^n$.}
+
+\begin{marktable}
+\mpart{Stem}
+$x^a\bigl(x^b(x^cy)'\bigr)'=x^a\bigl(x^{b+c}y'+cx^{b+c-1}y\bigr)'$ & \mk{M}{1} & \\
+$=x^{a+b+c}y''+(b+2c)x^{a+b+c-1}y'+c(b+c-1)x^{a+b+c-2}y$. & \mk{M}{1}\mk{A}{1} & \\
+Match: $a+b+c=2$, \ $b+2c=1-2p$, \ $c(b+c-1)=p^2-q^2$. & \mk{M}{1} & \\
+Eliminating $b$: $c^2+2pc+p^2=q^2$, so $c+p=\pm q$. & \mk{M}{1} & \\
+$c=q-p,\;b=1-2q,\;a=1+p+q$ (or with $q\to-q$). & \mk{A}{1} & Explicit $a,b,c$.\\
+\mpart{(i)}
+$\bigl(x^b(x^cy)'\bigr)'=0\Rightarrow x^b(x^cy)'=A$, so $(x^cy)'=Ax^{-b}$. & \mk{M}{1} & \\
+If $b\ne1$: $x^cy=\dfrac{Ax^{1-b}}{1-b}+B$. & \mk{B}{1} & \\
+$b\ne1$ means $q\ne0$, and then $y=Cx^{p+q}+Dx^{p-q}$. & \mk{M}{1}\mk{A}{1} & In terms of $p,q$.\\
+If $b=1$: $x^cy=A\ln x+B$, & \mk{M}{1} & \\
+so for $q=0$: $y=x^p(A\ln x+B)$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+Here $q=0$: $c=-p$, $b=1$, $a=1+p$. & \mk{B}{1} & \\
+$\bigl(x(x^{-p}y)'\bigr)'=x^{n-p-1}$. If $n\ne p$: $x(x^{-p}y)'=\dfrac{x^{n-p}}{n-p}+A$; & \mk{M}{1} & \\
+if $n=p$: $x(x^{-p}y)'=\ln x+A$. & \mk{B}{1} & The exceptional case.\\
+$n\ne p$: $x^{-p}y=\dfrac{x^{n-p}}{(n-p)^2}+A\ln x+B$. & \mk{M}{1} & Second integration.\\
+$n=p$: $x^{-p}y=\tfrac12(\ln x)^2+A\ln x+B$. & \mk{M}{1} & \\
+$n\ne p$: $y=\dfrac{x^n}{(n-p)^2}+Ax^p\ln x+Bx^p$. & \mk{A}{1} & \\
+$n=p$: $y=x^p\bigl(\tfrac12(\ln x)^2+A\ln x+B\bigr)$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Solutions are for $x>0$. Examiner's report: many did not solve explicitly for $a,b,c$ and so missed the split into the
+two cases; either sign choice gives the same general solutions.
+\end{examnotes}
+\verified{the operator identity for both choices of $(a,b,c)$; each general solution substituted into its equation.}
+
+%% =====================================================================
+\question{4}{Tangents to a hyperbola}
+\provenance{official}{\MS, Q4 (pp.~39--41). Working written out here, with a shorter final simplification.}
+\qsummary{Show the tangent at $(a\sec\theta,b\tan\theta)$ is $bx-ay\sin\theta=ab\cos\theta$. It meets the asymptotes at
+$S,T$: relate the midpoint of $ST$ to $P$. For perpendicular tangents at $P,Q$, find $x^2,y^2$ of the intersection and show
+$x^2+y^2=a^2-b^2$.}
+
+\begin{marktable}
+\mpart{Stem}
+$\dfrac{2x}{a^2}-\dfrac{2y}{b^2}\dfrac{\dd y}{\dd x}=0$ (or parametrically) & \mk{M}{1} & \\
+At $P$: $\dfrac{\dd y}{\dd x}=\dfrac b{a\sin\theta}$. & \mk{A}{1} & \\
+$y-b\tan\theta=\dfrac b{a\sin\theta}(x-a\sec\theta)$ & \mk{M}{1} & \\
+$\Rightarrow bx-ay\sin\theta=ab\Bigl(\dfrac1{\cos\theta}-\dfrac{\sin^2\theta}{\cos\theta}\Bigr)=ab\cos\theta$. & \mk{A}{1} & AG.\\
+\mpart{(i)}
+$S$: put $y=bx/a$. & \mk{M}{1} & \\
+$S=\Bigl(\dfrac{a\cos\theta}{1-\sin\theta},\dfrac{b\cos\theta}{1-\sin\theta}\Bigr)$ & \mk{A}{1} & \\
+$T$: put $y=-bx/a$: \ $T=\Bigl(\dfrac{a\cos\theta}{1+\sin\theta},\dfrac{-b\cos\theta}{1+\sin\theta}\Bigr)$. & \mk{M}{1}\mk{A}{1} & \\
+Midpoint: $x=\tfrac12a\cos\theta\Bigl(\dfrac1{1-\sin\theta}+\dfrac1{1+\sin\theta}\Bigr)=a\sec\theta$, & \mk{M}{1} & \\
+$y=\tfrac12b\cos\theta\Bigl(\dfrac1{1-\sin\theta}-\dfrac1{1+\sin\theta}\Bigr)=b\tan\theta$. & \mk{M}{1} & \\
+The midpoint is $P$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\dfrac b{a\sin\theta}\cdot\dfrac b{a\sin\phi}=-1$, i.e.\ $a^2\sin\theta\sin\phi+b^2=0$. & \mk{B}{1} & \\
+Solve $bx-ay\sin\theta=ab\cos\theta$, $bx-ay\sin\phi=ab\cos\phi$: & \mk{M}{1} & \\
+$x=\dfrac{a(\sin\phi\cos\theta-\sin\theta\cos\phi)}{\sin\phi-\sin\theta}$, \ so $x^2=a^2\dfrac{\sin^2(\phi-\theta)}{(\sin\phi-\sin\theta)^2}$. & \mk{A}{1} & \\
+$y=\dfrac{b(\cos\theta-\cos\phi)}{\sin\phi-\sin\theta}$, and $b^2=-a^2\sin\theta\sin\phi$ gives\newline
+$y^2=-a^2\sin\theta\sin\phi\dfrac{(\cos\theta-\cos\phi)^2}{(\sin\phi-\sin\theta)^2}$. & \mk{A}{1} & In terms of $a,\theta,\phi$.\\
+$\sin\theta\sin\phi=-b^2/a^2<0$, so $\sin\theta\ne\sin\phi$: the denominator is not zero. & \mk{E}{1} & \\
+The numerator of $(x^2+y^2)/a^2$, with $s=\sin\theta$, $t=\sin\phi$, is\newline
+$(t\cos\theta-s\cos\phi)^2-st(\cos\theta-\cos\phi)^2$ & \mk{M}{1} & \\
+$=t\cos^2\theta\,(t-s)+s\cos^2\phi\,(s-t)$ & \mk{M}{1} & Cross terms cancel.\\
+$=(t-s)\bigl(t(1-s^2)-s(1-t^2)\bigr)=(t-s)^2(1+st)$. & \mk{M}{1} & \\
+So $x^2+y^2=a^2(1+st)=a^2-b^2$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Some solutions find one coordinate of the midpoint and argue that the point lies on the tangent; this is valid.
+\item Examiner's report: very few justified that $\sin\theta\ne\sin\phi$.
+\end{examnotes}
+\verified{the tangent equation; $S$, $T$ and the midpoint; the intersection and $x^2+y^2$ for random perpendicular pairs.}
+
+%% =====================================================================
+\question{5}{The AM--GM inequality}
+\provenance{official}{\MS, Q5 (pp.~42--43). Working written out here.}
+\qsummary{Positive $a_i$ with arithmetic and geometric means $A_n,G_n$. Show $(k+1)(A_{k+1}-G_{k+1})\ge k(A_k-G_k)$
+iff $\lambda^{k+1}-(k+1)\lambda+k\ge0$, with $\lambda^{k+1}=a_{k+1}/G_k$; analyse $x^{k+1}-(k+1)x+k$; deduce
+$A_n\ge G_n$ and the equality condition.}
+
+\begin{marktable}
+\mpart{(i)}
+$(k+1)A_{k+1}-kA_k=a_{k+1}$, so the inequality is $a_{k+1}+kG_k-(k+1)G_{k+1}\ge0$ & \mk{M}{1} & \\
+$\iff\dfrac{a_{k+1}}{G_k}+k\ge(k+1)\dfrac{G_{k+1}}{G_k}$, & \mk{M}{1} & \\
+since $G_k>0$. & \mk{E}{1} & Direction preserved; each step reversible.\\
+$\dfrac{G_{k+1}}{G_k}=\dfrac{(G_k^ka_{k+1})^{1/(k+1)}}{G_k}=\Bigl(\dfrac{a_{k+1}}{G_k}\Bigr)^{1/(k+1)}=\lambda_k$. & \mk{B}{1} & \\
+So it is $\lambda_k^{k+1}+k\ge(k+1)\lambda_k$, & \mk{M}{1} & \\
+i.e.\ $\lambda_k^{k+1}-(k+1)\lambda_k+k\ge0$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\f'(x)=(k+1)(x^k-1)$, \ $\f''(x)=(k+1)kx^{k-1}>0$. & \mk{M}{1}\mk{M}{1} & \\
+For $x>0$ the only stationary point is at $x=1$ and it is a minimum; & \mk{E}{1} & \\
+$\f(1)=0$, so $\f(x)\ge0$ with equality iff $x=1$. & \mk{E}{1} & AG, both parts.\\
+\mpart{(iii)(a)}
+Assume $A_k\ge G_k$. & \mk{B}{1} & \\
+By (ii) the condition in (i) holds, so $(k+1)(A_{k+1}-G_{k+1})\ge k(A_k-G_k)\ge0$. & \mk{E}{1} & Why (i) and (ii) apply.\\
+$A_1=G_1=a_1$. & \mk{B}{1} & \\
+By induction $A_n\ge G_n$ for all $n$. & \mk{B}{1} & \\
+\mpart{(iii)(b)}
+If $A_n=G_n$ then $0=n(A_n-G_n)\ge(n-1)(A_{n-1}-G_{n-1})\ge0$, using (a), & \mk{E}{1} & \\
+so $A_{n-1}=G_{n-1}$ and equality holds in (i), so $\f(\lambda_{n-1})=0$ and $\lambda_{n-1}=1$, & \mk{E}{1} & \\
+that is, $a_n=G_{n-1}$. & \mk{B}{1} & \\
+Repeating: $A_k=G_k$ and $a_k=G_{k-1}$ for every $k\le n$. & \mk{E}{1} & \\
+$A_1=G_1=a_1$, so $a_2=a_1$, \ldots & \mk{B}{1} & \\
+hence $a_1=a_2=\cdots=a_n$. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Quoting AM--GM, or another proof of it, is circular or does not ``deduce'', and earns nothing in (i) or (iii).
+(Examiner's report.)
+\end{examnotes}
+\verified{the equivalence in (i) and the sign of $\f$ on random data; the inequalities for random sequences.}
+
+%% =====================================================================
+\question{6}{Chords of the unit circle}
+\provenance{official}{\MS, Q6 (pp.~44--45). Working written out here.}
+\qsummary{Collinear $a,q,c$ in the Argand diagram: derive $q+acq^*=a+c$ when $|a|=|c|=1$. For $A,B,C,D$ on the unit
+circle, find relations for the intersection $q$ of $AC$, $BD$; for the intersection $p$ of $AB$, $CD$ with $p$ real, show
+$p(q+q^*)=2$.}
+
+\begin{marktable}
+\mpart{(i)}
+$q-a$ is a real multiple of $c-a$ (collinear), so $\dfrac{q-a}{c-a}$ is real. & \mk{E}{1} & \\
+So $\dfrac{q-a}{c-a}=\Bigl(\dfrac{q-a}{c-a}\Bigr)^*$ & \mk{M}{1} & \\
+$=\dfrac{q^*-a^*}{c^*-a^*}$, & \mk{M}{1} & \\
+giving $(c-a)(q^*-a^*)=(c^*-a^*)(q-a)$. & \mk{A}{1} & AG.\\
+$a^*=1/a$, $c^*=1/c$: \ $(c-a)\Bigl(q^*-\dfrac1a\Bigr)=\Bigl(\dfrac1c-\dfrac1a\Bigr)(q-a)$ & \mk{M}{1} & \\
+Multiply by $ac$: $(c-a)(acq^*-c)=-(c-a)(q-a)$ & \mk{M}{1} & \\
+and $c-a\ne0$, & \mk{E}{1} & \\
+so $q+acq^*=a+c$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$Q$ is on $AC$ and on $BD$: $q+acq^*=a+c$, \ $q+bdq^*=b+d$. & \mk{M}{1} & \\
+Subtract: $(ac-bd)q^*=(a+c)-(b+d)$. & \mk{M}{1} & AG.\\
+$bd\times$ first $-\;ac\times$ second: $(ac-bd)q=ac(b+d)-bd(a+c)$. & \mk{M}{1} & Or take the conjugate.\\
+Add the two results & \mk{M}{1} & \\
+and rearrange: $(ac-bd)(q+q^*)=(a-b)(1+cd)+(c-d)(1+ab)$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$P$ is on $AB$: $p+abp^*=a+b$. & \mk{M}{1} & \\
+$p=p^*$, so $p(1+ab)=a+b$. & \mk{M}{1} & AG.\\
+Similarly $p(1+cd)=c+d$. & \mk{M}{1} & \\
+$p(ac-bd)(q+q^*)=(a-b)\,p(1+cd)+(c-d)\,p(1+ab)$ & \mk{M}{1} & \\
+$=(a-b)(c+d)+(c-d)(a+b)$ & \mk{M}{1} & \\
+$=2(ac-bd)$, and $ac-bd\ne0$, & \mk{E}{1} & \\
+so $p(q+q^*)=2$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: treating complex numbers as scalar multiples of each other was a common error.
+\end{examnotes}
+\verified{all the identities for random points on the unit circle, including a construction with $p$ real.}
+
+%% =====================================================================
+\question{7}{The sum of $1/m^2$}
+\provenance{official}{\MS, Q7 (pp.~46--47). Working written out here.}
+\qsummary{Use de Moivre to relate $(\cot\theta\pm\ii)^{2n+1}$ to $\sin(2n+1)\theta$; deduce the roots of a polynomial and
+$\sum\cot^2\frac{m\pi}{2n+1}$; bound $1/\theta^2$ and hence show $\sum1/m^2=\pi^2/6$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{(\cot\theta+\ii)^{2n+1}-(\cot\theta-\ii)^{2n+1}}{2\ii}=\dfrac{(\cos\theta+\ii\sin\theta)^{2n+1}-(\cos\theta-\ii\sin\theta)^{2n+1}}{2\ii\sin^{2n+1}\theta}$ & \mk{M}{1} & \\
+$=\dfrac{2\ii\sin(2n+1)\theta}{2\ii\sin^{2n+1}\theta}$ by de Moivre & \mk{M}{1} & \\
+$=\dfrac{\sin(2n+1)\theta}{\sin^{2n+1}\theta}$. & \mk{A}{1} & AG.\\
+With $y=\cot\theta$ the left side is $\dfrac{(y+\ii)^{2n+1}-(y-\ii)^{2n+1}}{2\ii}$ & \mk{M}{1} & \\
+Expanding both binomially, alternate terms cancel: & \mk{M}{1} & \\
+$=\dbinom{2n+1}1y^{2n}-\dbinom{2n+1}3y^{2n-2}+\cdots+(-1)^n$. & \mk{M}{1} & \\
+For $\theta=\frac{m\pi}{2n+1}$, $m=1,\ldots,n$: $\sin\theta\ne0$ and $\sin(2n+1)\theta=0$. & \mk{E}{1} & \\
+So $x=\cot^2\frac{m\pi}{2n+1}$ solves the equation; these are $n$ different values ($\theta\in(0,\frac\pi2)$), hence all the roots of this degree-$n$ equation. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+The sum is the sum of the roots & \mk{M}{1} & \\
+$=\dbinom{2n+1}3\Big/\dbinom{2n+1}1$ & \mk{A}{1} & \\
+$=\dfrac{(2n)!}{(2n-2)!\,3!}=\dfrac{n(2n-1)}3$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$0<\sin\theta<\theta<\tan\theta\Rightarrow\dfrac1{\sin^2\theta}>\dfrac1{\theta^2}>\dfrac1{\tan^2\theta}$ & \mk{M}{1} & All positive.\\
+$\cosec^2\theta>\dfrac1{\theta^2}>\cot^2\theta$ & \mk{M}{1} & \\
+$\Rightarrow\cot^2\theta<\dfrac1{\theta^2}<1+\cot^2\theta$. & \mk{M}{1} & AG.\\
+Put $\theta=\frac{m\pi}{2n+1}$ and sum over $m=1,\ldots,n$: & \mk{M}{1} & \\
+$\dfrac{n(2n-1)}3<\dfrac{(2n+1)^2}{\pi^2}\displaystyle\sum_{m=1}^n\frac1{m^2}<n+\dfrac{n(2n-1)}3$ & \mk{M}{1} & \\
+$\dfrac{n(2n-1)\pi^2}{3(2n+1)^2}<\displaystyle\sum_{m=1}^n\frac1{m^2}<\dfrac{n(2n+2)\pi^2}{3(2n+1)^2}$ & \mk{M}{1} & \\
+As $n\to\infty$ the lower bound $\to\pi^2/6$ & \mk{M}{1} & \\
+and so does the upper bound, & \mk{M}{1} & \\
+so $\displaystyle\sum_{m=1}^\infty\frac1{m^2}=\frac{\pi^2}6$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the official scheme does not say that the $n$ values are distinct. It is needed to conclude that they are
+all the solutions; the scheme gives no separate mark for it.
+\item Examiner's report: a common error was summing over the wrong index when applying the bounds.
+\end{examnotes}
+\verified{the identity and the roots for $n\le8$; the sum of roots; the two bounds for large $n$.}
+
+%% =====================================================================
+\question{8}{Integrals of periodic functions}
+\provenance{official}{\MS, Q8 (pp.~48--49). Working written out here, using partial sums.}
+\qsummary{Ignoring convergence: write $\int_0^1\f(x^{-1})/(1+x)\,\dd x$ as a sum of integrals over $[n,n+1]$; if $\f$ has
+period 1 reduce it to $\int_0^1\f(x)/(1+x)\,\dd x$; evaluate it for the fractional parts of $x^{-1}$ and $2x^{-1}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\displaystyle\sum_{n=1}^\infty\int_n^{n+1}\frac{\f(y)}{y(1+y)}\,\dd y=\int_1^\infty\frac{\f(y)}{y(1+y)}\,\dd y$ & \mk{M}{1} & \\
+Substitute $y=x^{-1}$, $\dfrac{\dd y}{\dd x}=-x^{-2}$ & \mk{M}{1} & \\
+$=\displaystyle\int_1^0\frac{\f(x^{-1})}{x^{-1}(1+x^{-1})}(-x^{-2})\,\dd x$ & \mk{M}{1} & \\
+$=\displaystyle\int_0^1\frac{\f(x^{-1})}{1+x}\,\dd x=I$. & \mk{A}{1} & AG.\\
+$\dfrac1{y(1+y)}=\dfrac1y-\dfrac1{1+y}$ & \mk{M}{1} & Partial fractions.\\
+In $\int_n^{n+1}\f(y)/y\,\dd y$ put $y=x+1$ and use $\f(x+1)=\f(x)$: it is $\int_{n-1}^n\f(x)/(x+1)\,\dd x$. & \mk{M}{1} & \\
+So the $n$th term is $\displaystyle\int_{n-1}^n\frac{\f(x)}{1+x}\,\dd x-\int_n^{n+1}\frac{\f(x)}{1+x}\,\dd x$, & \mk{M}{1} & \\
+and the sum to $N$ terms telescopes to $\displaystyle\int_0^1\frac{\f(x)}{1+x}\,\dd x-\int_N^{N+1}\frac{\f(x)}{1+x}\,\dd x$, & \mk{M}{1} & \\
+so $I=\displaystyle\int_0^1\frac{\f(x)}{1+x}\,\dd x$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\{x\}$ has period 1: $\displaystyle\int_0^1\frac{\{x^{-1}\}}{1+x}\,\dd x=\int_0^1\frac{\{x\}}{1+x}\,\dd x$ & \mk{M}{1} & \\
+$=\displaystyle\int_0^1\Bigl(1-\frac1{1+x}\Bigr)\dd x$ & \mk{M}{1} & \\
+$=\bigl[x-\ln(1+x)\bigr]_0^1$ & \mk{M}{1} & \\
+$=1-\ln2$. & \mk{A}{1} & \\
+$\{2(x+1)\}=\{2x\}$, so (i) applies to $\f(x)=\{2x\}$. & \mk{E}{1} & \\
+$\displaystyle\int_0^1\frac{\{2x^{-1}\}}{1+x}\,\dd x=\int_0^1\frac{\{2x\}}{1+x}\,\dd x$ & \mk{M}{1} & \\
+$=\displaystyle\int_0^{1/2}\frac{2x}{1+x}\,\dd x+\int_{1/2}^1\frac{2x-1}{1+x}\,\dd x$ & \mk{M}{1}\mk{A}{1} & Range split.\\
+$=2\bigl[x-\ln(1+x)\bigr]_0^{1/2}+\bigl[2x-3\ln(1+x)\bigr]_{1/2}^1$ & \mk{dM}{1} & \\
+$=1-2\ln\tfrac32+1-3\ln2+3\ln\tfrac32$ & \mk{M}{1} & Limits.\\
+$=2-\ln\tfrac{16}3$. & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the official scheme subtracts $\int_1^\infty\f/(1+x)$ from $\int_0^\infty\f/(1+x)$, both of which diverge
+for $\f=\{x\}$. The question says to ignore convergence, so give full marks for that route.
+\end{examnotes}
+\verified{both integrals by summing the exact integral over each continuity interval, with a tail estimate.}
+
+%% =====================================================================
+\question{9}{Repeated collisions}
+\provenance{official}{\MS, Q9 (pp.~50--51). Working written out here.}
+\qsummary{$P$ (mass $m$) hits $Q$ (mass $km$) moving away from a wall; $Q$ then alternates between the wall (elastic) and
+$P$. Show a three-term recurrence for the velocities of $P$; for $e=\frac12$, $k=\frac1{34}$ find the constants in its
+solution and show $u_n<0$ eventually if $0<6u_0<v_0$.}
+
+\begin{marktable}
+\mpart{(i)}
+Before the $(n{-}1)$th collision $Q$ has velocity $-v_{n-2}$. Restitution: $v_{n-1}-u_{n-1}=e(u_{n-2}+v_{n-2})$ & \mk{M}{1} & Signs.\\
+Momentum: $kv_{n-1}+u_{n-1}=u_{n-2}-kv_{n-2}$ & \mk{M}{1} & \\
+Eliminate $v_{n-2}$ ($k\times$ first $+\;e\times$ second): & \mk{M}{1} & \\
+$k(1+e)v_{n-1}+(e-k)u_{n-1}=e(1+k)u_{n-2}$. & \mk{A}{1} & \\
+$n$th collision: $v_n-u_n=e(u_{n-1}+v_{n-1})$ & \mk{M}{1} & \\
+and $kv_n+u_n=u_{n-1}-kv_{n-1}$. & \mk{M}{1} & \\
+Eliminate $v_n$: \ $(1+k)u_n=(1-ke)u_{n-1}-k(1+e)v_{n-1}$ \ $(**)$ & \mk{A}{1} & \\
+Substitute for $k(1+e)v_{n-1}$ from the first result: & \mk{M}{1} & \\
+$(1+k)u_n=(1+e-k-ke)u_{n-1}-e(1+k)u_{n-2}$ & \mk{M}{1} & \\
+$\Rightarrow(1+k)u_n-(1-k)(1+e)u_{n-1}+e(1+k)u_{n-2}=0$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+First collision, from $(**)$: $\bigl(1+\tfrac1{34}\bigr)u_1=\bigl(1-\tfrac1{68}\bigr)u_0-\tfrac1{34}\cdot\tfrac32v_0$ & \mk{M}{1} & \\
+$70u_1=67u_0-3v_0$. & \mk{A}{1} & \\
+$n=0$: $u_0=A+B$. & \mk{M}{1} & \\
+$n=1$: $\tfrac7{10}A+\tfrac57B=u_1$, i.e.\ $49A+50B=67u_0-3v_0$. & \mk{M}{1} & \\
+$A=3v_0-17u_0$, $B=18u_0-3v_0$. & \mk{M}{1}\mk{A}{1} & \\
+$u_n=\bigl(\tfrac57\bigr)^n\Bigl(A\bigl(\tfrac{49}{50}\bigr)^n+B\Bigr)$ & \mk{M}{1} & Dominant term identified.\\
+$v_0>6u_0$ gives $B=3(6u_0-v_0)<0$. & \mk{M}{1} & \\
+$\bigl(\tfrac{49}{50}\bigr)^n\to0$ as $n\to\infty$, & \mk{E}{1} & \\
+so the bracket $\to B<0$: $u_n<0$ for large $n$. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: sign errors in the velocities were the main loss; showing that the given form satisfies $(*)$ was
+not asked for.
+\end{examnotes}
+\verified{the recurrence against a step-by-step collision simulation; the roots $\frac7{10},\frac57$; $A$, $B$; the sign of
+$u_n$.}
+
+%% =====================================================================
+\question{10}{A disc with an attached particle}
+\provenance{official}{\MS, Q10 (pp.~52--53). Working written out here; diagram added.}
+\qsummary{A disc swings about a horizontal axis at a point $A$ of its rim, with a particle $P$ fixed on the rim; in
+equilibrium $OP$ is horizontal. Find the tilt $\beta$ and $AP$, show an energy expression is constant, and find the period
+of small oscillations when $m=\frac32M$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.6]
+\coordinate (A) at (0,0); \coordinate (O) at (-0.6,-0.8); \coordinate (P) at (0.4,-0.8); \coordinate (G) at (0,-0.8);
+\draw (O) circle(1);
+\draw (A)--(O)--(P)--(A); \draw[dashed] (A)--(0,-1.9);
+\fill (A) circle(0.04) node[above]{$A$}; \fill (O) circle(0.04) node[left]{$O$};
+\fill (P) circle(0.07) node[right]{$P$}; \fill (G) circle(0.04) node[below right]{$G$};
+\draw (0,-0.35) arc (270:233:0.35); \node at (-0.12,-0.45){\footnotesize$\beta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Equilibrium}
+Centre of mass $G$ of disc and particle: $(M+m)\,OG=ma$, on $OP$. & \mk{M}{1} & \\
+$G$ is vertically below $A$, so $\sin\beta=\dfrac{OG}{OA}=\dfrac m{M+m}$. & \mk{A}{1} & \\
+Cosine rule in $OAP$, with angle $AOP=\frac\pi2-\beta$: & \mk{M}{1} & \\
+$AP^2=2a^2-2a^2\cos\bigl(\tfrac\pi2-\beta\bigr)=2a^2(1-\sin\beta)$ & \mk{M}{1} & \\
+$=2a^2\Bigl(1-\dfrac m{M+m}\Bigr)$ & \mk{M}{1} & \\
+so $\dfrac{AP}a=\sqrt{\dfrac{2M}{M+m}}$. & \mk{A}{1} & AG.\\
+\mpart{Energy}
+Disc: kinetic energy $\tfrac12I\dot\theta^2$. & \mk{B}{1} & \\
+Particle: $\tfrac12m(AP\,\dot\theta)^2$ & \mk{B}{1} & \\
+$=(1-\sin\beta)ma^2\dot\theta^2$. & \mk{M}{1} & \\
+$AG=a\cos\beta$; zero level at the equilibrium position of $G$. & \mk{B}{1} & \\
+Potential energy $(M+m)ga\cos\beta\,(1-\cos\theta)$. & \mk{M}{1} & \\
+By conservation of energy the given sum is constant. & \mk{E}{1} & AG.\\
+\mpart{Small oscillations}
+Differentiate: $I\dot\theta\ddot\theta+2(1-\sin\beta)ma^2\dot\theta\ddot\theta+(M+m)ga\cos\beta\sin\theta\,\dot\theta=0$ & \mk{M}{1}\mk{A}{1} & \\
+$m=\frac32M$: $\sin\beta=\frac35$, $\cos\beta=\frac45$ ($\beta$ acute). & \mk{B}{1} & \\
+$\bigl(\tfrac32+\tfrac65\bigr)Ma^2\ddot\theta+2Mga\sin\theta=0$ & \mk{M}{1} & \\
+$\sin\theta\approx\theta$ & \mk{M}{1} & \\
+$\ddot\theta\approx-\dfrac{20g}{27a}\theta$ & \mk{A}{1} & \\
+Period $=2\pi\sqrt{\dfrac{27a}{20g}}$ & \mk{M}{1} & \\
+$=3\pi\sqrt{\dfrac{3a}{5g}}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the kinetic and potential energy terms were often not justified, with no zero level stated.
+\end{examnotes}
+\verified{the geometry in coordinates; the energy against the exact height of the centre of mass; the period from the
+linearised equation and from numerical integration at small amplitude.}
+
+%% =====================================================================
+\question{11}{A particle on a string going slack}
+\provenance{official}{\MS, Q11 (pp.~54--56). Working written out here.}
+\qsummary{A particle on a string of length $b$ is struck from the lowest point; the string goes slack at angle $\alpha$
+to the upward vertical. Find the speed $V$ then, show the string tightens after $T$ with $gT=4V\sin\alpha$, with
+$\tan\beta=3\tan\alpha$, and find when the particle then stops.}
+
+\begin{marktable}
+\mpart{Slack point}
+Towards $O$: $T_s+mg\cos\theta=\dfrac{mv^2}b$ & \mk{M}{1} & \\
+Slack when $T_s=0$ at $\theta=\alpha$: $g\cos\alpha=V^2/b$ & \mk{M}{1} & \\
+$V=\sqrt{bg\cos\alpha}$. & \mk{A}{1} & \\
+\mpart{Flight}
+$x=b\sin\alpha-Vt\cos\alpha$ & \mk{M}{1} & From $O$.\\
+$y=b\cos\alpha+Vt\sin\alpha-\tfrac12gt^2$ & \mk{M}{1} & \\
+Taut again when $x^2+y^2=b^2$: & \mk{M}{1} & \\
+$(b\sin\alpha-VT\cos\alpha)^2+(b\cos\alpha+VT\sin\alpha-\frac12gT^2)^2=b^2$ & \mk{A}{1} & \\
+Expanding, $V^2T^2-bgT^2\cos\alpha-gVT^3\sin\alpha+\tfrac14g^2T^4=0$ & \mk{M}{1} & \\
+and $bg\cos\alpha=V^2$, so two terms cancel: & \mk{M}{1} & \\
+$T\ne0$, so $gT=4V\sin\alpha$. & \mk{A}{1} & AG.\\
+\mpart{Direction}
+$\dot x=-V\cos\alpha$ & \mk{B}{1} & \\
+$\dot y=V\sin\alpha-gt$ & \mk{B}{1} & \\
+At $T$: $\tan\beta=\dfrac{V\sin\alpha-4V\sin\alpha}{-V\cos\alpha}$ & \mk{M}{1} & \\
+$=3\tan\alpha$. & \mk{A}{1} & AG.\\
+\mpart{Coming to rest}
+All the momentum is destroyed iff the motion is along the string: $y/x=3\tan\alpha$ at $T$. & \mk{M}{1} & \\
+$x=b\sin\alpha-4b\sin\alpha\cos^2\alpha$ & \mk{M}{1} & \\
+$y=b\cos\alpha-4b\cos\alpha\sin^2\alpha$ & \mk{M}{1} & \\
+$3\tan\alpha=\dfrac{\cos\alpha(1-4\sin^2\alpha)}{\sin\alpha(1-4\cos^2\alpha)}$ & \mk{M}{1} & \\
+$3\sin^2\alpha(1-4\cos^2\alpha)=\cos^2\alpha(1-4\sin^2\alpha)$, i.e.\ $8\sin^4\alpha-4\sin^2\alpha-1=0$ & \mk{M}{1} & \\
+$\sin^2\alpha=\dfrac{1\pm\sqrt3}4$; positive, so $\sin^2\alpha=\dfrac{1+\sqrt3}4$. & \mk{A}{1} & AG; steps reversible (iff).\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: wrong initial coordinates for the free flight were the usual block; some confused displacements
+with velocities.
+\end{examnotes}
+\verified{the flight returns to radius $b$ at $T$; $\tan\beta$; the velocity is radial exactly at the stated $\alpha$.}
+
+%% =====================================================================
+\question{12}{Order statistics of uniform numbers}
+\provenance{official}{\MS, Q12 (pp.~57--58). Working written out here.}
+\qsummary{$Y_k$ is the $k$th smallest of $n$ independent uniform numbers. Show the form of $\Prob(Y_k\le y)$, two binomial
+identities, the density of $Y_k$, the value of $\int_0^1y^{k-1}(1-y)^{n-k}\dd y$, and find $\E(Y_k)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$Y_k\le y$ exactly when at least $k$ of the numbers are $\le y$. & \mk{E}{1} & Link to the problem.\\
+Exactly $m$ are $\le y$ with probability $\dbinom nmy^m(1-y)^{n-m}$. & \mk{M}{1} & \\
+Sum over $m=k,\ldots,n$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$m\dbinom nm=\dfrac{n!}{(n-m)!\,(m-1)!}$ & \mk{B}{1} & \\
+$=n\,\dfrac{(n-1)!}{((n-1)-(m-1))!\,(m-1)!}$ & \mk{M}{1} & \\
+$=n\dbinom{n-1}{m-1}$. & \mk{A}{1} & AG.\\
+$(n-m)\dbinom nm=\dfrac{n!}{(n-m-1)!\,m!}$ & \mk{M}{1} & \\
+$=n\dbinom{n-1}m$. & \mk{A}{1} & \\
+\mpart{Density}
+$\f(y)=\dfrac{\dd}{\dd y}\displaystyle\sum_{m=k}^n\binom nmy^m(1-y)^{n-m}$ & \mk{M}{1} & \\
+$=\displaystyle\sum_{m=k}^nm\binom nmy^{m-1}(1-y)^{n-m}-\sum_{m=k}^n(n-m)\binom nmy^m(1-y)^{n-m-1}$ & \mk{M}{1} & Product rule.\\
+The $m=n$ term of the second sum is zero. & \mk{M}{1} & \\
+Use both identities: $n\displaystyle\sum_{m=k}^n\binom{n-1}{m-1}y^{m-1}(1-y)^{n-m}-n\sum_{m=k}^{n-1}\binom{n-1}my^m(1-y)^{n-m-1}$ & \mk{M}{1} & \\
+Re-index the second sum as $\displaystyle n\sum_{m=k+1}^n\binom{n-1}{m-1}y^{m-1}(1-y)^{n-m}$: & \mk{M}{1} & \\
+only $m=k$ survives: $\f(y)=n\dbinom{n-1}{k-1}y^{k-1}(1-y)^{n-k}$. & \mk{A}{1} & AG.\\
+A density integrates to 1, & \mk{E}{1} & \\
+so $\displaystyle\int_0^1y^{k-1}(1-y)^{n-k}\,\dd y=\frac1{n\binom{n-1}{k-1}}$. & \mk{B}{1} & \\
+\mpart{(iii)}
+$\E(Y_k)=n\dbinom{n-1}{k-1}\displaystyle\int_0^1y^k(1-y)^{n-k}\,\dd y$ & \mk{M}{1} & \\
+This is the same integral with $n\to n+1$, $k\to k+1$, & \mk{M}{1} & \\
+so it equals $\dfrac1{(n+1)\binom nk}$. & \mk{M}{1} & \\
+$\E(Y_k)=\dfrac k{n+1}$. & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: (i) was often only a description of the formula; integration by parts in (iii) is also accepted.
+\end{examnotes}
+\verified{the distribution function by simulation; the identities, density, integral and mean exactly for all $k\le n\le8$.}
+
+%% =====================================================================
+\question{13}{Poisson variables restricted to a residue class}
+\provenance{official}{\MS, Q13 (pp.~59--61). Working written out here.}
+\qsummary{For a pgf $G$, show $\Prob(X \text{ even})=\frac12(G(1)+G(-1))$ and find the Poisson pgf. $Y$ is $X$
+conditioned on being even: find its pgf and show $\E(Y)<\lambda$. $Z$ is $X$ conditioned on being a multiple of 4: is
+$\E(Z)<\lambda$ always?}
+
+\begin{marktable}
+\mpart{Stem}
+$G(1)=p_0+p_1+p_2+\cdots$, \ $G(-1)=p_0-p_1+p_2-\cdots$ & \mk{M}{1} & \\
+$G(1)+G(-1)=2(p_0+p_2+p_4+\cdots)$ & \mk{M}{1} & \\
+so $\Prob(X\text{ even})=\tfrac12\bigl(G(1)+G(-1)\bigr)$. & \mk{A}{1} & AG.\\
+$G(t)=\displaystyle\sum_{r=0}^\infty t^r\ee^{-\lambda}\frac{\lambda^r}{r!}$ & \mk{M}{1} & \\
+$=\ee^{-\lambda}\ee^{\lambda t}=\ee^{-\lambda(1-t)}$. & \mk{A}{1} & AG.\\
+\mpart{(i)}
+$\sum\Prob(Y=r)=k\cdot\tfrac12\bigl(1+\ee^{-2\lambda}\bigr)=k\,\ee^{-\lambda}\cosh\lambda=1$ & \mk{M}{1} & \\
+$k=\ee^\lambda/\cosh\lambda$. & \mk{A}{1} & \\
+$G_Y(t)=k\ee^{-\lambda}\Bigl(1+\dfrac{(\lambda t)^2}{2!}+\dfrac{(\lambda t)^4}{4!}+\cdots\Bigr)$ & \mk{M}{1} & \\
+$=\dfrac1{\cosh\lambda}\cdot\dfrac{\ee^{\lambda t}+\ee^{-\lambda t}}2$ & \mk{M}{1} & \\
+$=\dfrac{\cosh\lambda t}{\cosh\lambda}$. & \mk{A}{1} & AG.\\
+$\E(Y)=G_Y'(1)$, with $G_Y'(t)=\dfrac{\lambda\sinh\lambda t}{\cosh\lambda}$ & \mk{M}{1} & \\
+$\E(Y)=\lambda\tanh\lambda$ & \mk{M}{1} & \\
+and $\tanh\lambda<1$, so $\E(Y)<\lambda$ for $\lambda>0$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\Prob(X\equiv0\ (\mathrm{mod}\ 4))=\tfrac14\bigl(G(1)+G(-1)+G(\ii)+G(-\ii)\bigr)=\dfrac{\cosh\lambda+\cos\lambda}{2\ee^\lambda}$ & \mk{M}{1} & \\
+so $c=\dfrac{2\ee^\lambda}{\cosh\lambda+\cos\lambda}$. & \mk{A}{1} & \\
+$G_Z(t)=c\ee^{-\lambda}\Bigl(1+\dfrac{(\lambda t)^4}{4!}+\dfrac{(\lambda t)^8}{8!}+\cdots\Bigr)=\dfrac{c\ee^{-\lambda}}2(\cosh\lambda t+\cos\lambda t)$ & \mk{M}{1} & \\
+$=\dfrac{\cosh\lambda t+\cos\lambda t}{\cosh\lambda+\cos\lambda}$. & \mk{A}{1} & ft their $c$.\\
+$\E(Z)=G_Z'(1)=\dfrac{\lambda(\sinh\lambda-\sin\lambda)}{\cosh\lambda+\cos\lambda}$ & \mk{M}{1} & \\
+Take $\lambda=\frac{3\pi}2$: $\E(Z)=\lambda\dfrac{\sinh\lambda+1}{\cosh\lambda}$ & \mk{M}{1} & A specific value.\\
+and $\sinh\lambda+1=\cosh\lambda+(1-\ee^{-\lambda})>\cosh\lambda$, so $\E(Z)>\lambda$: \textbf{no}. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: quoting the Poisson pgf is not ``showing'' it; the last part wants an explicit counterexample, not
+an appeal to behaviour as $\lambda\to\infty$.
+\end{examnotes}
+\verified{the probabilities, pgfs and means by summing the Poisson series; $\E(Z)>\lambda$ at $\lambda=\frac{3\pi}2$.}
+
+\end{document}

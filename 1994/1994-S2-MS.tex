@@ -1,0 +1,759 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1994}{II}{https://step.maths.org/sites/default/files/stepdbquestions/94/94-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/94/94-S2.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1994}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }p{0.8\linewidth}@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Original scan: & \url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/1994\%20STEP\%202.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1994 has been published, and none was found. Every scheme in this
+document is \textbf{self-generated}: the solutions were worked from first principles for this project. Every final
+answer and key intermediate result was checked by computer algebra, exact enumeration, simulation or numerical
+integration (\texttt{1994/verify/verify\_1994\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\gradeboundaries{}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}); none are invented here.}
+
+\subsection*{Transcription notes}
+The questions were read from the database's \LaTeX{} source (\texttt{94-S2.tex}) and compared, page by page, with a
+scan of the original printed paper. The database is a retyped copy. Its slips are:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q4:} the database defines the first two regions with ``$=1$''; the original has ``$\le1$'' (a region, not a
+curve). This scheme uses ``$\le1$''.
+\item \textbf{Q7:} ``centres of $(x_{ij},y_{ij})$'' for ``centres at''.
+\item \textbf{Q14:} ``lands with $a/\sqrt{10}$'' for ``within''; ``to show that a good sport he is'' for ``what a good
+sport''; ``What values of $m$'' for ``What value''.
+\end{itemize}
+No error was found in the mathematics of the original paper.
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Forcing the digits of a multiple & Last digit $1,3,7,9$: multiply by $1,7,3,9$; strip factors of $2,5$ to reach $1000\ldots$; concatenate the multiples $N,2N,\ldots,9N$.\\
+2 & Derivatives of $(x^2-1)^n$ & $\int_{-1}^1x^m\Prob_n=0$ $(m<n)$; $\int_{-1}^1x^n\Prob_n\,\dd x=\dfrac{2^{2n+1}(n!)^3}{(2n+1)!}$.\\
+3 & A functional equation & $\f(a)=0$; even; $\f(2a)=-1$; period $4a$; $\cos x$ for $a=\frac\pi2$, $\cos\frac{\pi x}4$ for $a=-2$.\\
+4 & Areas of crossed ellipses & $4ab\arcsin\dfrac{b}{\sqrt{a^2+b^2}}$.\\
+5 & Counting roots & (i), (ii): $2,1,0$ as $c>,=,<2$; (iii): $2$, infinitely many, $0$; (iv): always $1$.\\
+6 & A tangent series & $\tan x=\cot x-2\cot2x$; the sum telescopes; limit $\frac1\theta-\cot\theta$.\\
+7 & Flagpoles and Apollonius circles & Centre $\Bigl(\dfrac{h_2^2u_1-h_1^2u_2}{h_2^2-h_1^2},\ldots\Bigr)$; equal heights give the perpendicular bisector; centres collinear.\\
+8 & Stock control & Profit $pX-\dfrac{bX^2}{2r}-a-cT$, greatest at $X=pr/b$.\\
+9 & Rod hung by two strings & $\tan\theta=\dfrac{a}{3\sqrt{b^2-a^2}}$; tension in $OA$ is $\dfrac{3mgb}{\sqrt{9b^2-8a^2}}$.\\
+10 & Truck and trailer & Taut for $\pi\sqrt{lm/\lambda}$, then closes $l$ at relative speed $u$.\\
+11 & An exploding firework & $2uv/g$ if $u\le v$; $(u^2+v^2)/g$ if $v\le u$.\\
+12 & Craps & $\frac29$; conditional probability $=\dfrac{\frac1{72}(\frac34)^{n-2}+\frac2{81}(\frac{13}{18})^{n-2}+\frac{25}{648}(\frac{25}{36})^{n-2}}{\frac16(\frac34)^{m-1}+\frac29(\frac{13}{18})^{m-1}+\frac5{18}(\frac{25}{36})^{m-1}}$ for $n>m$.\\
+13 & Collecting cards & $\dfrac{n}{n-r}$; about $n\ln n$ packets.\\
+14 & Darts & $\Var R=a^2/18$; buy $m=2$ throws.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Forcing the digits of a multiple}
+\provenance{self}{Written for this project.}
+\qsummary{About positive integers in base ten. (a) If $n$ ends in neither 5 nor an even digit, show some multiple of
+$n$ ends in 1. (b) For any $n$, show some multiple ends in 1, or in 1 followed by zeros. (c) If $n$ already ends like
+that, show some multiple of $n$ contains all ten digits.}
+
+\begin{marktable}
+\mpart{(a)}
+The last digit of $n$ is $1,3,7$ or $9$.
+& \mk{B}{1} & \\
+The last digit of $nm$ depends only on the last digits of $n$ and $m$.
+& \mk{E}{1} & \\
+Take $m=1,7,3,9$ respectively: $1\times1=1$, $3\times7=21$, $7\times3=21$, $9\times9=81$. In every case $nm$ ends
+in~1.
+& \mk{M}{1}\mk{A}{2} & A1 for two or three correct cases; A2 for all four. \\
+\mpart{(b)}
+Write $n=2^\alpha5^\beta k$ where $k$ is divisible by neither 2 nor 5.
+& \mk{M}{1}\mk{A}{1} & Any clear way of removing the factors 2 and 5. \\
+Let $c=\max(\alpha,\beta)$. Then $n\cdot2^{c-\alpha}5^{c-\beta}=10^c k$.
+& \mk{M}{1}\mk{A}{1} & Pairing each 2 with a 5. \\
+$k$ ends in $1,3,7$ or $9$, so by (a) there is $m'$ with $km'$ ending in 1.
+& \mk{M}{1} & \\
+Then $m=2^{c-\alpha}5^{c-\beta}m'$ gives $nm=10^c\,(km')$, which ends in 1 followed by $c$ zeros (or just in 1 if
+$c=0$).
+& \mk{A}{1}\mk{E}{1} & Both cases $c=0$, $c>0$ covered. \\
+\mpart{(c)}
+Write $n=N\times10^c$, where $N$ ends in 1. Then $jN$ ends in the digit $j$ for $j=1,2,\ldots,9$.
+& \mk{M}{1}\mk{A}{1} & The key observation. \\
+Let $N$ have $d$ digits and put $L=d+1$, so that $jN\le9N<10^{L}$. Take
+\[m=\sum_{j=1}^{9}j\cdot10^{jL}.\]
+& \mk{M}{2}\mk{A}{1} & M2 for placing multiples in separate blocks of digits; A1 for a block length that is long enough. \\
+Then $Nm=\sum_{j=1}^9 (jN)\,10^{jL}$. Since each $jN<10^L$, the blocks do not overlap and there are no carries.
+& \mk{E}{1} & The no-overlap justification. \\
+Block $j$ ends in the digit $j$, giving $1,\ldots,9$; the lowest block consists of $L$ zeros, giving 0.
+& \mk{A}{1} & \\
+Hence $nm=10^c\,Nm$ contains every digit $0,1,\ldots,9$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (b): a pigeonhole argument (two of $1,11,111,\ldots$ leave the same remainder mod $n$, so their difference
+$11\ldots100\ldots0$ is a multiple of $n$) is complete and elegant, and earns all the marks for (b).
+\item (c): many other constructions work, e.g.\ adding suitably shifted copies of $n$ one digit at a time. The
+argument must work for \emph{every} allowed $n$; an example such as $n=1$, $m=1023456789$ earns nothing by itself.
+\item A block length of exactly $d$ is too short: $9N$ may have $d+1$ digits.
+\end{examnotes}
+\verified{the four cases of (a); the construction of (b) for every $n\le2000$; the construction of (c) for every
+suitable $N$ up to 5000, with and without trailing zeros.}
+
+%% =====================================================================
+\question{2}{Derivatives of $(x^2-1)^n$}
+\provenance{self}{Written for this project.}
+\qsummary{Show that the derivative of $(x-a)^m\mathrm{Q}(x)$ keeps a factor $(x-a)^{m-1}$, and explain why the first
+$m-1$ derivatives vanish at $a$. For $\Prob_n=\frac{\dd^n}{\dd x^n}(x^2-1)^n$: show it is a polynomial of degree $n$,
+that $\int_{-1}^1x^m\Prob_n\,\dd x=0$ for $0\le m<n$, and evaluate the case $m=n$.}
+
+\begin{marktable}
+\mpart{Repeated roots}
+$\Prob'(x)=m(x-a)^{m-1}\mathrm{Q}+(x-a)^m\mathrm{Q}'=(x-a)^{m-1}\bigl[m\mathrm{Q}+(x-a)\mathrm{Q}'\bigr]$,
+and the bracket is a polynomial.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+Applying this repeatedly, $\Prob^{(r)}(x)=(x-a)^{m-r}\mathrm{R}_r(x)$ for $r\le m-1$; since $m-r\ge1$,
+$\Prob^{(r)}(a)=0$.
+& \mk{M}{1}\mk{E}{1} & \\
+\mpart{Degree of $\Prob_n$}
+$(x^2-1)^n$ is a polynomial of degree $2n$ with leading term $x^{2n}$.
+& \mk{B}{1} & \\
+So $\Prob_n$ is a polynomial with leading term $\dfrac{(2n)!}{n!}x^n\ne0$: its degree is exactly $n$.
+& \mk{B}{1} & The non-zero leading coefficient must be noted. \\
+\mpart{$m\le n-1$}
+$(x^2-1)^n=(x-1)^n(x+1)^n$, so by the first part $\dfrac{\dd^r}{\dd x^r}(x^2-1)^n$ vanishes at $x=\pm1$ for
+$0\le r\le n-1$.
+& \mk{M}{1}\mk{E}{1} & Both end points. \\
+Let $\mathrm{D}=\dd/\dd x$. By parts,
+\begin{multline*}\int_{-1}^1x^m\Prob_n\,\dd x=\Bigl[x^m\mathrm{D}^{n-1}(x^2-1)^n\Bigr]_{-1}^{1}\\[-2pt]
+-m\int_{-1}^1x^{m-1}\,\mathrm{D}^{n-1}(x^2-1)^n\,\dd x,\end{multline*}
+and the bracket is zero.
+& \mk{M}{2}\mk{A}{1} & \\
+After $m$ such steps the integral is $(-1)^m m!\displaystyle\int_{-1}^1\mathrm{D}^{n-m}(x^2-1)^n\,\dd x$.
+& \mk{M}{1}\mk{A}{1} & \\
+Since $n-m\ge1$, this is $(-1)^mm!\Bigl[\mathrm{D}^{n-m-1}(x^2-1)^n\Bigr]_{-1}^1=0$.
+& \mk{E}{1} & AG. \\
+\mpart{$m=n$}
+After $n$ steps,
+$\displaystyle\int_{-1}^1x^n\Prob_n\,\dd x=(-1)^nn!\int_{-1}^1(x^2-1)^n\,\dd x=n!\int_{-1}^1(1-x^2)^n\,\dd x$.
+& \mk{M}{1}\mk{A}{1} & \\
+Put $x=\sin t$: $\displaystyle\int_{-1}^1(1-x^2)^n\,\dd x=2\int_0^{\pi/2}\cos^{2n+1}t\,\dd t$.
+& \mk{M}{1}\mk{A}{1} & \\
+\[\int_{-1}^1x^n\Prob_n(x)\,\dd x=\frac{2^{2n+1}(n!)^3}{(2n+1)!}.\]
+& \mk{A}{2} & cao. A1 if only one factor (e.g.\ the 2) is lost. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The integral $\int_{-1}^1(1-x)^n(1+x)^n\,\dd x$ may also be done by repeated parts, giving
+$2^{2n+1}(n!)^2/(2n+1)!$ without the hint: full credit.
+\item Quick check: $n=1$ gives $\Prob_1=2x$ and $\int_{-1}^1 2x^2\,\dd x=\tfrac43$.
+\end{examnotes}
+\verified{degree, leading coefficient, all the vanishing integrals and the closed form for $n=1,\ldots,9$; the
+integral in the hint.}
+
+%% =====================================================================
+\question{3}{A functional equation}
+\provenance{self}{Written for this project.}
+\qsummary{$\f(0)=1$ and $\f(x-y)=\f(x)\f(y)-\f(a-x)\f(a+y)$ for all $x,y$. With no further assumptions show $\f(a)=0$,
+then four properties (evenness, $\f(2a)=-1$, an antisymmetry about $a$, period $4a$), and give non-constant examples
+for $a=\pi/2$ and $a=-2$.}
+
+\begin{marktable}
+\mpart{$\f(a)=0$}
+Put $x=y=0$: $\f(0)=\f(0)^2-\f(a)\f(a)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $1=1-\f(a)^2$ and $\f(a)=0$.
+& \mk{A}{1} & AG. \\
+\mpart{(i)}
+Put $x=0$, $y=t$: $\f(-t)=\f(0)\f(t)-\f(a)\f(a+t)=\f(t)$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(ii)}
+Put $x=a$, $y=-a$: $\f(2a)=\f(a)\f(-a)-\f(0)\f(0)=-1$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{(iii)}
+Put $x=2a$, $y=t$: $\f(2a-t)=\f(2a)\f(t)-\f(-a)\f(a+t)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\f(-a)=\f(a)=0$ and $\f(2a)=-1$, so $\f(2a-t)=-\f(t)$.
+& \mk{A}{1} & AG. \\
+\mpart{(iv)}
+By (iii) with $t$ replaced by $-t$, and (i): $\f(2a+t)=-\f(-t)=-\f(t)$.
+& \mk{M}{2}\mk{A}{1} & \\
+Applying this twice, $\f(4a+t)=-\f(2a+t)=\f(t)$.
+& \mk{A}{1} & AG. \\
+\mpart{Examples}
+$a=\frac\pi2$: $\f(x)=\cos x$.
+& \mk{B}{2} & \\
+Check: $\f(\frac\pi2-x)=\sin x$ and $\f(\frac\pi2+y)=-\sin y$, so the right side is
+$\cos x\cos y+\sin x\sin y=\cos(x-y)$.
+& \mk{E}{1} & \\
+$a=-2$: $\f(x)=\cos\dfrac{\pi x}4$.
+& \mk{M}{1}\mk{A}{1} & Scaling the period to $4|a|=8$. \\
+Check: $\f(-2-x)=-\sin\frac{\pi x}4$ and $\f(-2+y)=\sin\frac{\pi y}4$, so the right side is
+$\cos\frac{\pi(x-y)}4$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Using $\f=\cos$ to ``prove'' (i)--(iv) earns nothing for those parts: the question forbids further assumptions.
+\item Any $\cos\dfrac{(2k+1)\pi x}{2a}$ is a valid example.
+\end{examnotes}
+\verified{each substitution symbolically; both examples satisfy the functional equation identically.}
+
+%% =====================================================================
+\question{4}{Areas of crossed ellipses}
+\provenance{self}{Written for this project.}
+\qsummary{Using the area of part of the unit disc, show a formula for $\int_0^c\sqrt{1-x^2}\,\dd x$. Deduce the area of
+the strip $0\le x\le c$ of a quarter ellipse, and then the area common to the ellipse with semi-axes $a,b$ and the same
+ellipse turned through a right angle $(b\le a)$.}
+
+\begin{marktable}
+\mpart{The unit disc}
+The region lies under $y=\sqrt{1-x^2}$ from $0$ to $c$, so its area is $\int_0^c(1-x^2)^{1/2}\,\dd x$.
+& \mk{B}{1} & \\
+Join $O$ to $(c,\sqrt{1-c^2})$. This cuts the region into a right-angled triangle of area $\frac12c\sqrt{1-c^2}$
+& \mk{M}{1}\mk{A}{1} & A diagram is helpful. \\
+and a sector between that radius and the $y$-axis, of angle $\sin^{-1}c$ and area $\frac12\sin^{-1}c$. Adding gives
+the result.
+& \mk{M}{1}\mk{A}{1} & AG. The question says ``by considering the area'': a bare substitution earns at most M1A1 here. \\
+\mpart{The ellipse}
+The map $(x,y)\mapsto(ax,by)$ takes the unit disc to the ellipse and multiplies all areas by $ab$.
+& \mk{M}{1}\mk{E}{1} & Or substitute $x=au$ in $\int_0^c b\sqrt{1-x^2/a^2}\,\dd x$. \\
+It takes $0\le x\le c/a$ to $0\le x\le c$, so the area is
+$\dfrac{ab}2\Bigl[\dfrac ca\sqrt{1-\dfrac{c^2}{a^2}}+\sin^{-1}\dfrac ca\Bigr]$.
+& \mk{A}{1} & AG. \\
+\mpart{The intersection}
+The boundaries meet where $x^2=y^2$ (when $b<a$); in the first quadrant at $(d,d)$ with
+$d=\dfrac{ab}{\sqrt{a^2+b^2}}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Bigl(\dfrac{x^2}{b^2}+\dfrac{y^2}{a^2}\Bigr)-\Bigl(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\Bigr)
+=(x^2-y^2)\Bigl(\dfrac1{b^2}-\dfrac1{a^2}\Bigr)$, so for $x\le y$ the binding condition is that of $E$.
+& \mk{E}{2} & Which boundary bounds which octant. \\
+By symmetry in the axes and in $y=x$, the area is 8 times the area of $\{0\le x\le d,\ x\le y,\ (x,y)\in E\}$.
+& \mk{M}{2} & \\
+That region is the strip area under $E$ from $0$ to $d$, less the triangle below $y=x$, of area $\frac12d^2$.
+& \mk{M}{2} & \\
+Here $\dfrac da=\dfrac b{\sqrt{a^2+b^2}}$ and $\sqrt{1-d^2/a^2}=\dfrac a{\sqrt{a^2+b^2}}$,
+& \mk{A}{1} & \\
+so $\dfrac{ab}2\cdot\dfrac da\sqrt{1-\dfrac{d^2}{a^2}}=\dfrac{a^2b^2}{2(a^2+b^2)}=\dfrac{d^2}2$, which cancels the
+triangle.
+& \mk{A}{1} & \\
+Total area $=8\cdot\dfrac{ab}2\sin^{-1}\dfrac b{\sqrt{a^2+b^2}}=4ab\sin^{-1}\dfrac{b}{\sqrt{a^2+b^2}}$.
+& \mk{A}{2} & AG. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \draw[->] (-2.5,0)--(2.6,0) node[right]{$x$};
+  \draw[->] (0,-2.5)--(0,2.6) node[above]{$y$};
+  \draw[thick,blue!70!black] (0,0) ellipse (2.2 and 1.1);
+  \draw[thick,red!70!black] (0,0) ellipse (1.1 and 2.2);
+  \fill[pattern=north east lines] (0,0) -- (0,1.1) .. controls (0.45,1.1) and (0.75,1.06) .. (0.984,0.984) -- cycle;
+  \draw[dashed] (0,0)--(1.6,1.6) node[right]{$y=x$};
+  \node at (2.3,0.55) {$E$}; \node at (0.85,2.0) {$F$};
+  \fill (0.984,0.984) circle (1.3pt) node[right]{$(d,d)$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item The check $a=b$ gives $\pi a^2$.
+\item Integrating $E$ from $0$ to $d$ and $F$ from $d$ to $b$ (four copies) is equally valid: M2 for the split, then
+the remaining marks for the evaluation and simplification.
+\end{examnotes}
+\verified{the integral; the ellipse strip area and the intersection area by numerical quadrature for several $a,b,c$.}
+
+%% =====================================================================
+\question{5}{How many real roots?}
+\provenance{self}{Written for this project.}
+\qsummary{(i) Show that $(x-1)^4+(x+1)^4=c$ has two, one or no real roots according as $c>2$, $=2$, $<2$. Then, with
+reasons, count the roots of (ii) $(x-3)^4+(x-1)^4=c$, (iii) $|x-3|+|x-1|=c$, (iv) $(x-3)^3+(x-1)^3=c$.}
+
+\begin{marktable}
+\mpart{(i)}
+$(x-1)^4+(x+1)^4=2x^4+12x^2+2$.
+& \mk{M}{1}\mk{A}{1} & \\
+This is even, equals 2 at $x=0$, is strictly increasing for $x>0$ and tends to $\infty$.
+& \mk{M}{1}\mk{E}{1} & Or solve for $x^2=-3+\sqrt{8+c/2}$ and reject the negative root. \\
+So there are no roots if $c<2$, exactly one $(x=0)$ if $c=2$, and exactly two if $c>2$.
+& \mk{A}{2} & AG. \\
+\mpart{(ii)}
+Put $u=x-2$: the equation becomes $(u-1)^4+(u+1)^4=c$,
+& \mk{M}{1}\mk{A}{1} & \\
+so again 2 roots if $c>2$, 1 if $c=2$, none if $c<2$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+\[|x-3|+|x-1|=\begin{cases}4-2x&x\le1,\\2&1\le x\le3,\\2x-4&x\ge3.\end{cases}\]
+& \mk{M}{2}\mk{A}{1} & A labelled sketch is equivalent. \\
+$c<2$: no roots.
+& \mk{B}{1} & \\
+$c=2$: infinitely many roots (every $x$ with $1\le x\le3$).
+& \mk{B}{1} & \\
+$c>2$: exactly two roots, $x=\frac12(4\pm c)$.
+& \mk{B}{1} & \\
+\mpart{(iv)}
+With $u=x-2$: $(u-1)^3+(u+1)^3=2u^3+6u$.
+& \mk{M}{2}\mk{A}{1} & \\
+Its derivative $6u^2+6$ is positive, and it runs from $-\infty$ to $\infty$, so there is exactly one real root for
+every $c$.
+& \mk{E}{1}\mk{A}{1} & Both ``increasing'' and ``takes all values'' (continuity) are needed. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (iii) ``two roots'' for $c=2$ is a common error: the graph has a flat section.
+\end{examnotes}
+\verified{the expansions; root counts found numerically for a range of $c$ in all four parts.}
+
+%% =====================================================================
+\question{6}{A series of tangents}
+\provenance{self}{Written for this project.}
+\qsummary{For $0<\theta<\pi$, prove that $\sum_{r=1}^n2^{-r}\tan(\theta/2^r)=2^{-n}\cot(\theta/2^n)-\cot\theta$, and
+deduce the sum to infinity.}
+
+\begin{marktable}
+\mpart{The key identity}
+$\cot x-\tan x=\dfrac{\cos^2x-\sin^2x}{\sin x\cos x}=2\cot2x$.
+& \mk{M}{2}\mk{A}{2} & Or the equivalent half-angle form $\cot\frac\phi2-\tan\frac\phi2=2\cot\phi$. \\
+\mpart{Base case}
+$n=1$: $\frac12\cot\frac\theta2-\cot\theta=\frac12\bigl(\cot\frac\theta2-2\cot\theta\bigr)=\frac12\tan\frac\theta2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Inductive step}
+Assume true for $n=k$. Then the sum to $k+1$ terms is
+\[\frac1{2^k}\cot\frac\theta{2^k}-\cot\theta+\frac1{2^{k+1}}\tan\frac\theta{2^{k+1}}.\]
+& \mk{M}{2} & \\
+By the identity with $x=\theta/2^{k+1}$,
+$2\cot\dfrac\theta{2^k}=\cot\dfrac\theta{2^{k+1}}-\tan\dfrac\theta{2^{k+1}}$,
+& \mk{M}{2}\mk{A}{1} & \\
+so the sum is $\dfrac1{2^{k+1}}\cot\dfrac\theta{2^{k+1}}-\cot\theta$.
+& \mk{A}{1} & \\
+True for $n=1$, and true for $k$ implies true for $k+1$: true for all $n\ge1$.
+& \mk{E}{1} & \\
+\mpart{The infinite sum}
+Put $h=\theta/2^n$. Then $\dfrac1{2^n}\cot\dfrac\theta{2^n}=\dfrac1\theta\cdot\dfrac{h\cos h}{\sin h}$.
+& \mk{M}{2}\mk{A}{1} & \\
+As $n\to\infty$, $h\to0$, $\dfrac{h}{\sin h}\to1$ and $\cos h\to1$,
+& \mk{M}{1}\mk{E}{1} & The limit must be justified, not just asserted. \\
+so $\displaystyle\sum_{r=1}^\infty\frac1{2^r}\tan\frac\theta{2^r}=\frac1\theta-\cot\theta$.
+& \mk{A}{2} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Otherwise'': telescoping $2^{-r}\tan(\theta/2^r)=2^{-r}\cot(\theta/2^r)-2^{-(r-1)}\cot(\theta/2^{r-1})$ earns
+the 4 identity marks and then all 9 induction marks (M4 A3 E2). Differentiating
+$\prod\cos(\theta/2^r)=\sin\theta/(2^n\sin(\theta/2^n))$ logarithmically is also valid.
+\item $\theta=\pi/2$ causes no difficulty: $\cot\theta=0$.
+\end{examnotes}
+\verified{the identity; the finite sum for $n\le12$ at several $\theta$; the limit numerically and symbolically.}
+
+%% =====================================================================
+\question{7}{Flagpoles and circles of Apollonius}
+\provenance{self}{Written for this project.}
+\qsummary{Show $ax^2+ay^2+2gx+2fy+c=0$ $(a>0,\ f^2+g^2>ac)$ is a circle and find its centre. A soldier keeps the
+angles of elevation of two flagpole tops equal: show the path is a circle if the heights differ, and say what happens
+if not. With three poles of different heights, prove a linear relation between the three centres and deduce they are
+collinear.}
+
+\begin{marktable}
+\mpart{The circle}
+Divide by $a$ and complete the square:
+$\Bigl(x+\dfrac ga\Bigr)^2+\Bigl(y+\dfrac fa\Bigr)^2=\dfrac{g^2+f^2-ac}{a^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+The right side is positive, so this is a circle with centre $\Bigl(-\dfrac ga,-\dfrac fa\Bigr)$.
+& \mk{A}{1} & \\
+\mpart{Two flagpoles}
+Let the feet be at $(u_1,v_1)$, $(u_2,v_2)$ and let $r_i$ be the soldier's distance from foot $i$ (taking the eye at
+ground level). Equal elevations: $h_1/r_1=h_2/r_2$,
+& \mk{M}{1}\mk{A}{1} & Any convenient axes, e.g.\ feet at $(0,0)$ and $(d,0)$. \\
+i.e.\ $h_2^2\bigl[(x-u_1)^2+(y-v_1)^2\bigr]=h_1^2\bigl[(x-u_2)^2+(y-v_2)^2\bigr]$.
+& \mk{A}{1} & \\
+If $h_1\ne h_2$ the coefficients of $x^2$ and $y^2$ are equal and non-zero $(h_2^2-h_1^2)$ and there is no $xy$ term,
+with centre
+\[\Bigl(\frac{h_2^2u_1-h_1^2u_2}{h_2^2-h_1^2},\ \frac{h_2^2v_1-h_1^2v_2}{h_2^2-h_1^2}\Bigr)\]
+& \mk{M}{1}\mk{A}{1} & \\
+and radius $\dfrac{h_1h_2d}{|h_1^2-h_2^2|}>0$, so the path is a circle.
+& \mk{E}{1} & The positivity condition must be checked. \\
+If $h_1=h_2$ then $r_1=r_2$: he marches along the straight line that is the perpendicular bisector of the line
+joining the feet.
+& \mk{B}{1} & \\
+\mpart{Three flagpoles}
+From the centre formula, $(h_1^2-h_2^2)x_{12}=h_1^2u_2-h_2^2u_1$, and cyclically.
+& \mk{M}{1}\mk{A}{1} & \\
+Hence
+$h_3^2(h_1^2-h_2^2)x_{12}=h_1^2h_3^2u_2-h_2^2h_3^2u_1$,
+$h_1^2(h_2^2-h_3^2)x_{23}=h_1^2h_2^2u_3-h_1^2h_3^2u_2$,
+$h_2^2(h_3^2-h_1^2)x_{31}=h_2^2h_3^2u_1-h_1^2h_2^2u_3$.
+& \mk{M}{1}\mk{A}{1} & \\
+Adding, everything cancels, giving the stated relation; the same working with $v$'s gives it for the $y_{ij}$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{Collinearity}
+Write $\alpha=h_3^2(h_1^2-h_2^2)$, $\beta=h_1^2(h_2^2-h_3^2)$, $\gamma=h_2^2(h_3^2-h_1^2)$ and $\vect c_{ij}$ for
+the centres. Then $\alpha\vect c_{12}+\beta\vect c_{23}+\gamma\vect c_{31}=\vect0$ and $\alpha+\beta+\gamma=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\alpha(\vect c_{12}-\vect c_{31})+\beta(\vect c_{23}-\vect c_{31})=\vect 0$ with $\alpha,\beta\ne0$: the two
+vectors are parallel, and the three centres lie on a straight line.
+& \mk{M}{1}\mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Deducing collinearity from ``a linear equation connects $x$ and $y$'' without using $\alpha+\beta+\gamma=0$ is
+not enough for the last two marks: that sum is what makes the relation an affine one.
+\item If an eye height $e$ is allowed for, the $h_i$ are replaced by $h_i-e$ and the given identity changes
+accordingly; the question intends $e=0$.
+\end{examnotes}
+\verified{centre and radius; the cyclic identity with general coordinates; $\alpha+\beta+\gamma=0$; collinearity and
+equal elevations on random examples.}
+
+%% =====================================================================
+\question{8}{Stock control at a spares shop}
+\provenance{self}{Written for this project.}
+\qsummary{Every $T$ hours $X$ units are delivered at cost $a+qX$; storage costs $b$ per unit per hour; sales are $r$
+units per hour (while in stock) at price $p+q$; other costs are $c$ per hour. Explain why $X\le rT$; sketch the stock
+level; find the profit per period; show that with $T\ge p/b$ a profit is possible if $p^2>2(a+cT)b/r$.}
+
+\begin{marktable}
+\mpart{Why $X\le rT$}
+At most $rT$ units can be sold between deliveries. Any excess $X-rT$ is left over each time,
+& \mk{B}{1} & \\
+so stock would pile up indefinitely, incurring purchase and storage costs without extra sales.
+& \mk{E}{2} & \\
+\mpart{Sketch of $S(t)$}
+$S(t)=X-rt$ for $0\le t\le X/r$, and $S(t)=0$ for $X/r\le t<T$.
+& \mk{B}{1}\mk{B}{1} & Straight line from $(0,X)$ to $(X/r,0)$; then zero. \\
+The graph repeats with period $T$, jumping back to $X$ at each delivery.
+& \mk{B}{1} & Intercepts labelled. \\
+\mpart{Profit per period}
+Takings: $(p+q)X$. \quad Purchase: $a+qX$. \quad Running costs: $cT$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & \\
+Storage: $\displaystyle b\int_0^{X/r}(X-rt)\,\dd t=\frac{bX^2}{2r}$.
+& \mk{M}{2}\mk{A}{1} & M1 only for $b\times X\times T$. \\
+Profit: $\displaystyle\Pi(X)=pX-\frac{bX^2}{2r}-a-cT$.
+& \mk{A}{1} & \\
+\mpart{Condition for profit}
+$\Pi(X)=\dfrac{p^2r}{2b}-a-cT-\dfrac b{2r}\Bigl(X-\dfrac{pr}b\Bigr)^2$.
+& \mk{M}{2}\mk{A}{1} & Or differentiate. \\
+The best order is $X=pr/b$, which is allowed because $T\ge p/b$ gives $pr/b\le rT$.
+& \mk{E}{2} & This is where the condition on $T$ is used. \\
+Then the profit is $\dfrac{p^2r}{2b}-a-cT$, which is positive if $p^2>\dfrac{2(a+cT)b}r$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1cm]
+  \draw[->] (0,0)--(6.6,0) node[right]{$t$};
+  \draw[->] (0,0)--(0,2.6) node[above]{$S(t)$};
+  \foreach \s in {0,3} {
+    \draw[thick,blue!70!black] (\s,2)--(\s+2,0)--(\s+3,0);
+    \draw[dashed] (\s+3,0)--(\s+3,2);
+  }
+  \node[left] at (0,2) {$X$};
+  \node[below] at (2,0) {$X/r$};
+  \node[below] at (3,0) {$T$};
+  \node[below] at (6,0) {$2T$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item The question says the profit \emph{can} be made positive: exhibiting the one value $X=pr/b$, with its
+admissibility, is sufficient. Claiming the converse is not required.
+\end{examnotes}
+\verified{the storage integral; the completed square; admissibility of the maximiser.}
+
+%% =====================================================================
+\question{9}{A loaded rod hung by two strings}
+\provenance{self}{Written for this project.}
+\qsummary{A light rod $AB$ of length $2a$ hangs from $O$ by strings $OA$, $OB$, each of length $b$, with masses $m$ at
+$A$ and $2m$ at $B$. Show that $\tan\theta=a/(3\sqrt{b^2-a^2})$ for the rod's inclination $\theta$, and find the tension
+in $OA$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+  % rod tilted so that G is vertically below O; B (heavier) lower
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-1.875,-1.556);
+  \coordinate (B) at (0.928,-2.263);
+  \coordinate (M) at ($(A)!0.5!(B)$);
+  \coordinate (G) at ($(A)!0.6667!(B)$);
+  \draw (O)--(A) node[midway,above left]{$b$};
+  \draw (O)--(B) node[midway,right]{$b$};
+  \draw[very thick] (A)--(B);
+  \draw[dashed] (O)--(M) (O)--(G);
+  \fill (A) circle (2pt) node[left]{$A$ $(m)$};
+  \fill (B) circle (2.8pt) node[right]{$B$ $(2m)$};
+  \fill (M) circle (1pt) node[below left]{$M$};
+  \fill (G) circle (1pt) node[below]{$G$};
+  \node[above] at (O) {$O$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Position of equilibrium}
+The centre of mass $G$ of the two particles divides $AB$ with $AG:GB=2:1$.
+& \mk{M}{1}\mk{A}{1} & \\
+Both tensions act along lines through $O$, so taking moments about $O$ for the whole system, the weight $3mg$ must
+act through $O$: $G$ is vertically below $O$.
+& \mk{M}{2}\mk{E}{1} & \\
+With $M$ the midpoint of $AB$: $OM\perp AB$, $OM=\sqrt{b^2-a^2}$ and $MG=\dfrac{4a}3-a=\dfrac a3$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & \\
+The rod makes angle $\theta$ with the horizontal, so $OM$ makes angle $\theta$ with the vertical $OG$.
+& \mk{E}{1} & \\
+$\tan\theta=\dfrac{MG}{OM}=\dfrac{a}{3\sqrt{b^2-a^2}}$, with $B$ the lower end.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Tension in $OA$}
+Take position vectors from $O$. $\vect G=\frac13(\vect a+2\vect b)$ points vertically downwards, and the tensions
+satisfy $T_A\dfrac{\vect a}{b}+T_B\dfrac{\vect b}{b}=3mg\,\dfrac{\vect G}{|\vect G|}$.
+& \mk{M}{2}\mk{A}{1} & Or resolve horizontally and vertically, or Lami's theorem. \\
+$\vect a$ and $\vect b$ are independent, so comparing coefficients $T_A=\dfrac{mgb}{OG}$ (and $T_B=2T_A$).
+& \mk{M}{1}\mk{A}{1} & \\
+$OG^2=OM^2+MG^2=b^2-\dfrac{8a^2}9$.
+& \mk{M}{1}\mk{A}{1} & \\
+\[T_A=\frac{3mgb}{\sqrt{9b^2-8a^2}}.\]
+& \mk{A}{2} & oe, in terms of $m,g,a,b$ only. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Check: as $a\to0$ the tensions are $mg$ and $2mg$.
+\end{examnotes}
+\verified{the force balance solved directly in coordinates for several $a,b$; agreement with both formulae.}
+
+%% =====================================================================
+\question{10}{A truck towing a trailer with an elastic rope}
+\provenance{self}{Written for this project.}
+\qsummary{A truck pulls a trailer of mass $m$ with an elastic rope (natural length $l$, modulus $\lambda$). The trailer
+is at rest when the rope becomes taut; the truck then moves at constant speed $u$; there is no friction. Show that the
+trailer hits the truck $\pi\sqrt{lm/\lambda}+l/u$ after the rope first becomes taut.}
+
+\begin{marktable}
+\mpart{While the rope is taut}
+Let $x$ be the trailer's displacement $t$ after the rope becomes taut; the extension is $e=ut-x$.
+& \mk{M}{1}\mk{A}{1} & \\
+Tension $=\lambda e/l$, so $m\ddot x=\dfrac{\lambda e}l$.
+& \mk{M}{1}\mk{A}{1} & \\
+The truck's speed is constant, so $\ddot e=-\ddot x=-\omega^2e$, where $\omega^2=\dfrac\lambda{ml}$.
+& \mk{M}{1}\mk{A}{1} & SHM in the frame of the truck. \\
+Initially $e=0$ and $\dot e=u$,
+& \mk{B}{1}\mk{B}{1} & \\
+so $e=\dfrac u\omega\sin\omega t$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The rope goes slack}
+This holds while $e\ge0$: the rope slackens at $t=\pi/\omega=\pi\sqrt{lm/\lambda}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Then $\dot e=-u$, so the trailer's speed is $u-\dot e=2u$.
+& \mk{M}{1}\mk{A}{2} & \\
+\mpart{The collision}
+The rope then exerts no force and there is no friction, so the trailer keeps speed $2u$; it gains on the truck at
+relative speed $u$.
+& \mk{E}{2} & \\
+When the rope went slack the trailer was a distance $l$ behind, so the gap closes after a further $l/u$.
+& \mk{M}{1}\mk{A}{1} & \\
+Total time: $\pi\Bigl(\dfrac{lm}\lambda\Bigr)^{1/2}+\dfrac lu$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An energy argument in the truck's frame (the relative speed reverses, keeping magnitude $u$) is acceptable for
+the speed $2u$, but the time in the taut phase still needs SHM.
+\item Truck and trailer are treated as particles, so ``collision'' means zero separation.
+\end{examnotes}
+\verified{the equation of motion integrated numerically for several parameter sets, then free motion to collision.}
+
+%% =====================================================================
+\question{11}{A firework that splits at the top of its path}
+\provenance{self}{Written for this project.}
+\qsummary{A shell fired vertically at speed $v$ explodes at its highest point into two equal fragments with speeds $u$
+in opposite directions. Show that the greatest distance between their landing points is $2uv/g$ if $u\le v$ and
+$(u^2+v^2)/g$ if $v\le u$.}
+
+\begin{marktable}
+\mpart{Set-up}
+Height of the explosion: $H=\dfrac{v^2}{2g}$.
+& \mk{B}{2} & \\
+Let the fragments have velocities $\pm(u\cos\alpha,\ u\sin\alpha)$.
+& \mk{B}{1} & \\
+\mpart{Times of flight}
+$-H=\pm u\sin\alpha\,t-\tfrac12gt^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $t_\pm=\dfrac{\pm u\sin\alpha+\sqrt{u^2\sin^2\alpha+v^2}}g$ (positive roots).
+& \mk{M}{1}\mk{A}{2} & \\
+\mpart{Separation}
+The fragments move opposite ways in one vertical plane, so
+$D=u\cos\alpha\,(t_++t_-)=\dfrac{2u\cos\alpha}g\sqrt{u^2\sin^2\alpha+v^2}$.
+& \mk{M}{2}\mk{A}{2} & \\
+\mpart{Maximising}
+With $s=\cos^2\alpha\in[0,1]$: $D^2=\dfrac{4u^2}{g^2}\,s\,(u^2+v^2-u^2s)$.
+& \mk{M}{1}\mk{A}{1} & \\
+This quadratic in $s$ increases up to $s^*=\dfrac{u^2+v^2}{2u^2}$ and then decreases.
+& \mk{M}{1}\mk{A}{1} & Or differentiate with respect to $\alpha$. \\
+If $u\le v$ then $s^*\ge1$, so the maximum is at $s=1$: $D=\dfrac{2uv}g$.
+& \mk{E}{1}\mk{A}{1} & AG. The end point must be justified. \\
+If $v\le u$ then $s^*\le1$ is attainable: $D=\dfrac{u^2+v^2}g$.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Setting $\dd D/\dd\alpha=0$ and ignoring end points gives an impossible $\cos^2\alpha>1$ when $u<v$; the case
+$u<v$ then earns no marks without an end-point argument.
+\end{examnotes}
+\verified{flight times; a numerical maximisation over $\alpha$ for many $(u,v)$ in both regimes.}
+
+%% =====================================================================
+\question{12}{The game of craps}
+\provenance{self}{Written for this project.}
+\qsummary{Craps: a first total of $7$ or $11$ wins, $2$, $3$ or $12$ loses; otherwise roll until the first total recurs
+(win) or a $7$ appears (lose). Find the chance of winning on the first throw; show a formula for the chance of winning on
+throw $n$ given more than one throw; find that chance given more than $m$ throws $(m>1)$.}
+
+\begin{marktable}
+\mpart{First throw}
+$\Prob(7)+\Prob(11)=\dfrac6{36}+\dfrac2{36}=\dfrac29$.
+& \mk{M}{1}\mk{A}{2} & \\
+\mpart{More than one throw}
+The first total (the ``point'') is one of
+\begin{center}\small\begin{tabular}{@{}lccc@{}}
+point & $4,10$ & $5,9$ & $6,8$\\ \midrule
+probability $p$ (each) & $\frac1{12}$ & $\frac19$ & $\frac5{36}$\\
+$q=1-p-\frac16$ & $\frac34$ & $\frac{13}{18}$ & $\frac{25}{36}$
+\end{tabular}\end{center}
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & $q$ is the chance a later throw decides nothing. \\
+and $\Prob(\text{more than one throw})=2\bigl(\frac1{12}+\frac19+\frac5{36}\bigr)=\dfrac23$.
+& \mk{B}{2} & \\
+Winning on throw $n\ge2$ with point of probability $p$: $p\cdot q^{n-2}\cdot p$.
+& \mk{M}{2}\mk{A}{1} & \\
+So $\Prob(\text{wins on }n\text{th})=\frac1{72}\bigl(\frac34\bigr)^{n-2}+\frac2{81}\bigl(\frac{13}{18}\bigr)^{n-2}
++\frac{25}{648}\bigl(\frac{25}{36}\bigr)^{n-2}$.
+& \mk{A}{1} & \\
+Dividing by $\frac23$ gives
+$\frac1{48}\bigl(\frac34\bigr)^{n-2}+\frac1{27}\bigl(\frac{13}{18}\bigr)^{n-2}+\frac{25}{432}\bigl(\frac{25}{36}\bigr)^{n-2}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Given more than $m$ throws}
+The game lasts more than $m$ throws if the point has not been decided after $m-1$ further throws:
+$\Prob(N>m)=\sum p\,q^{m-1}$
+& \mk{M}{2} & $q^{m}$ is the standard off-by-one error. \\
+$\phantom{\Prob(N>m)}=\frac16\bigl(\frac34\bigr)^{m-1}+\frac29\bigl(\frac{13}{18}\bigr)^{m-1}+\frac5{18}\bigl(\frac{25}{36}\bigr)^{m-1}$.
+& \mk{A}{1} & \\
+For $n>m$ the required probability is
+\[\frac{\frac1{72}\bigl(\frac34\bigr)^{n-2}+\frac2{81}\bigl(\frac{13}{18}\bigr)^{n-2}+\frac{25}{648}\bigl(\frac{25}{36}\bigr)^{n-2}}
+{\frac16\bigl(\frac34\bigr)^{m-1}+\frac29\bigl(\frac{13}{18}\bigr)^{m-1}+\frac5{18}\bigl(\frac{25}{36}\bigr)^{m-1}},\]
+& \mk{M}{1}\mk{A}{1} & \\
+and it is $0$ for $n\le m$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The conditional probability is \emph{not} the previous answer with $n$ shifted by $m$: the mixture of points
+changes as the game goes on. That error loses the last six marks.
+\end{examnotes}
+\verified{exact enumeration of the game tree with rationals for $n,m\le12$; a Monte Carlo simulation.}
+
+%% =====================================================================
+\question{13}{Collecting a set of cards}
+\provenance{self}{Written for this project.}
+\qsummary{Each packet contains one of $n$ cards at random. Show that with $r$ different cards the expected number of
+packets to get a new one is $n/(n-r)$. Show $\frac1{r+1}\le\int_r^{r+1}\frac{\dd x}x\le\frac1r$ and deduce bounds for
+$\ln n$; estimate the expected number of packets for the whole set when $n$ is large.}
+
+\begin{marktable}
+\mpart{Expected wait}
+Each packet is new with probability $p=\dfrac{n-r}n$, independently.
+& \mk{B}{1} & \\
+The number of packets needed is geometric:
+$\E=\displaystyle\sum_{k\ge1}k\,p(1-p)^{k-1}=\frac1p=\frac n{n-r}$.
+& \mk{M}{2}\mk{A}{1} & AG. Quoting the geometric mean $1/p$ with the distribution named is enough for full credit. \\
+\mpart{The inequality}
+$1/x$ is decreasing, so on $r\le x\le r+1$ we have $\dfrac1{r+1}\le\dfrac1x\le\dfrac1r$.
+& \mk{M}{1}\mk{A}{1} & Or a diagram with the two rectangles of width 1. \\
+Integrating over an interval of length 1 gives the result $(r\ge1)$.
+& \mk{E}{2} & AG. \\
+\mpart{Bounds for $\ln n$}
+Sum from $r=1$ to $n-1$: $\displaystyle\sum_{r=1}^{n-1}\frac1{r+1}\le\int_1^n\frac{\dd x}x\le\sum_{r=1}^{n-1}\frac1r$,
+& \mk{M}{2}\mk{A}{1} & \\
+i.e.\ $\displaystyle\sum_{r=2}^{n}\frac1r\le\ln n\le\sum_{r=1}^{n-1}\frac1r$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{The whole set}
+Expected total $=\displaystyle\sum_{r=0}^{n-1}\frac n{n-r}=n\sum_{k=1}^n\frac1k$.
+& \mk{M}{2}\mk{A}{2} & \\
+By the bounds, $\ln n+\dfrac1n\le\displaystyle\sum_{k=1}^n\frac1k\le\ln n+1$,
+& \mk{M}{1}\mk{A}{1} & \\
+so for large $n$ I should expect to eat about $n\ln n$ packets.
+& \mk{A}{1} & Accept $n(\ln n+\gamma)$, $\gamma\approx0.577$. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=4.4cm,axis lines=left,xmin=0.6,xmax=2.6,ymin=0,ymax=1.3,
+  xtick={1,2},xticklabels={$r$,$r{+}1$},ytick={0.5,1},yticklabels={$\frac1{r+1}$,$\frac1r$},clip=false]
+  \addplot[thick,blue!70!black,domain=0.8:2.5,samples=60]{1/x};
+  \addplot[dashed] coordinates {(1,0) (1,1) (2,1) (2,0)};
+  \addplot[dashed] coordinates {(1,0.5) (2,0.5)};
+  \node at (axis cs:2.4,0.55) {$y=1/x$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item The estimate is the same as the number of packets bought: the story about the spouse only fixes that every
+packet bought is eaten, by one person.
+\end{examnotes}
+\verified{the geometric mean; the bounds for $n\le2000$; the expected total by simulation.}
+
+%% =====================================================================
+\question{14}{Darts on a circular board}
+\provenance{self}{Written for this project.}
+\qsummary{Darts land uniformly on a disc of radius $a$. (i) Show that the distance $R$ from the centre has variance
+$a^2/18$. (ii) $m$ throws cost $12+m$ pounds, chosen in advance; if any lands within $a/\sqrt{10}$ of the centre, 12
+pounds is returned. Which $m$ minimises the expected loss?}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(R\le r)=\dfrac{\pi r^2}{\pi a^2}=\dfrac{r^2}{a^2}$ for $0\le r\le a$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $R$ has density $2r/a^2$.
+& \mk{A}{1} & \\
+$\E(R)=\displaystyle\int_0^a\frac{2r^2}{a^2}\,\dd r=\frac{2a}3$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\E(R^2)=\displaystyle\int_0^a\frac{2r^3}{a^2}\,\dd r=\frac{a^2}2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Var(R)=\dfrac{a^2}2-\dfrac{4a^2}9=\dfrac{a^2}{18}$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+A throw succeeds with probability $\bigl(1/\sqrt{10}\bigr)^2=\dfrac1{10}$.
+& \mk{B}{2} & \\
+$\Prob(\text{at least one success})=1-0.9^m$.
+& \mk{B}{1} & \\
+Expected loss $L(m)=12+m-12\,(1-0.9^m)=m+12(0.9)^m$.
+& \mk{M}{2}\mk{A}{1} & \\
+$L(m+1)-L(m)=1-1.2\,(0.9)^m$,
+& \mk{M}{2} & Or locate the minimum of the continuous function, then test the integers on each side. \\
+which is negative for $m=1$ (and $m=0$) and positive for every $m\ge2$, since $0.9^m\le0.81<\frac56$.
+& \mk{E}{1}\mk{A}{1} & \\
+$L(1)=11.8$, $L(2)=11.72$, $L(3)=11.748$, so he should buy $m=2$ throws.
+& \mk{A}{2} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The minimum of $x+12(0.9)^x$ is at $x=\ln(12\ln\frac{10}9)/\ln\frac{10}9\approx2.23$; rounding without comparing
+$L(2)$ and $L(3)$ loses the last A2.
+\item $m=0$ would ``cost'' 12 pounds for nothing and he has decided to play; in any case $L(0)=12>L(2)$.
+\end{examnotes}
+\verified{mean and variance; $L(m)$ for $m\le60$; a Monte Carlo simulation of $\Var R$ and $L(2)$.}
+
+\end{document}

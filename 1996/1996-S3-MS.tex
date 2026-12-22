@@ -1,0 +1,606 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\emergencystretch=3em
+\setpaper{1996}{III}{https://step.maths.org/sites/default/files/stepdbquestions/96/96-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/96/96-S3.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1996}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database, or the scan of the printed paper:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}
+\end{tabular}\\[1pt]
+\quad Printed paper: \url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/1996\%20STEP\%203.pdf}}
+
+\textbf{Provenance.} No official mark scheme or solutions booklet for 1996 has been found, and no Freedom of
+Information release of one. No 1996 Paper~III question is listed in S.~Siklos, \emph{Advanced Problems in
+Mathematics} (Open Book Publishers). Every scheme in this document is therefore \textbf{self-generated}: the
+solutions were worked from first principles. Every final answer and key intermediate result was checked by computer
+algebra, exact enumeration, simulation or numerical integration (\texttt{1996/verify/verify\_1996\_S3.py}, all checks
+pass).
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\gradeboundaries{}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}); none are invented here.}
+
+\subsection*{Transcription and paper errata}
+The database copy is a retyped version of the paper. It was compared with a scan of the printed paper, and the
+schemes follow the printed paper where they differ.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Q11 (serious).} The database prints the weight term of the equation of motion as $-mg\sin\theta$. The
+printed paper has $-mg\sin2\theta$, which is correct; with $\sin\theta$ the later results do not follow. The
+database also omits that the ring has mass $m$.
+\item \textbf{Q7(i).} The database prints $A\alpha^3+B\alpha\beta+C$; the printed paper has $C\gamma$.
+\item \textbf{Q10(i).} The database asks for $W_1\ge W_2$; the printed paper asks for $W_1>W_2$.
+\item \textbf{Q13 (error in the printed paper).} The last inequality is stated for $k\ge\lambda$, but its right-hand
+side divides by $k^2-\lambda^2$, so it needs $k>\lambda$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\clearpage
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Powers of hyperbolic functions & $a_k=2^{1-n}\binom n{(n-k)/2}$ ($k>0$, $n-k$ even), $a_0=2^{-n}\binom n{n/2}$ ($n$ even), otherwise $0$.\\
+2 & Linear equations with parameters & Unique iff $a\ne0,1$; a line if $a=1$, or if $a=0,b=2$; else none.\\
+3 & $\int\dd x/(1-a\cos x)$ & $\frac{2}{\sqrt{1-a^2}}\tan^{-1}\Bigl(\sqrt{\frac{1+a}{1-a}}\tan\frac\theta2\Bigr)$.\\
+4 & Largest product with a given sum & $k\ge4$; $P(1000)=4\times3^{332}$.\\
+5 & $\tan7\theta$ & $u^3-21u^2+35u-7=0$; product $\sqrt7$; sum $5$.\\
+6 & Groups of matrices & Example: $\{a\mathbf J:a\ne0\}$, $\mathbf J$ the $3\times3$ matrix of ones.\\
+7 & Symmetric functions; Heron & $(1,-3,3)$; $\{0,\frac{1\pm\sqrt5}2\}$; area $8$.\\
+8 & M\"obius transformations & $T^2=$ identity iff $a=d$, or $b=c=0$ and $a=-d$.\\
+9 & Particle leaving a sphere & Leaves at $\cos\theta=\frac23$.\\
+10 & Two cylinders on a slope & $\mu_2\ge\Bigl(\dfrac{2W_2\cot\alpha}{W_1+W_2}+1\Bigr)^{-1}$.\\
+11 & Ring on a wire with two strings & $\lambda=\frac{24}5mg$; period $10\pi\sqrt{a/91g}$.\\
+12 & A Markov chain of theorems & $(a_1,a_2,a_3)=(\frac16,\frac13,\frac12)$.\\
+13 & Chebyshev's inequality & Upper and lower bounds for $\Prob(|X-\E X|\ge\lambda)$.\\
+14 & Punctures & $\alpha T$; $\dfrac\alpha{\alpha+\beta}\Bigl[T-\dfrac{1-\ee^{-(\alpha+\beta)T}}{\alpha+\beta}\Bigr]$.\\
+\bottomrule
+\end{longtable}}
+
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+%% =====================================================================
+\question{1}{Powers of hyperbolic functions}
+\enlargethispage{4\baselineskip}
+\provenance{self}{Written for this project.}
+\qsummary{From the exponential definitions prove formulae for $\cosh^4x\mp\sinh^4x$; express $\cosh^nx$ as a sum
+of $\cosh kx$; deduce $\cosh^{2m}x\mp\sinh^{2m}x$ in the same form.}
+
+\begin{marktable}
+$\cosh x=\frac12(\ee^x+\ee^{-x})$, \ $\sinh x=\frac12(\ee^x-\ee^{-x})$. & \mk{B}{1} & \\
+$\cosh^2x-\sinh^2x=\ee^x\ee^{-x}=1$, \ $\cosh^2x+\sinh^2x=\frac12(\ee^{2x}+\ee^{-2x})=\cosh2x$. & \mk{M}{1}\mk{A}{1} & \\
+Factorise: $\cosh^4x-\sinh^4x=(\cosh^2x-\sinh^2x)(\cosh^2x+\sinh^2x)=\cosh2x$. & \mk{A}{1} & AG \\
+$\cosh^4x+\sinh^4x=\frac12\bigl[(\cosh^2x-\sinh^2x)^2+(\cosh^2x+\sinh^2x)^2\bigr]$ & \mk{M}{1} & or expand in exponentials \\
+$=\frac12(1+\cosh^22x)=\frac34+\frac14\cosh4x$. & \mk{A}{1} & AG \\
+\mpart{$\cosh^nx$}
+$\cosh^nx=2^{-n}\displaystyle\sum_{r=0}^n\binom nr\ee^{(n-2r)x}$. & \mk{M}{1}\mk{A}{1} & \\
+Pair the terms $r$ and $n-r$ (equal coefficients): & \mk{M}{1} & \\
+$a_k=2^{1-n}\dbinom{n}{(n-k)/2}$ if $k>0$ and $n-k$ is even, & \mk{A}{1} & \\
+$a_0=2^{-n}\dbinom{n}{n/2}$ if $n$ is even, & \mk{A}{1} & the unpaired middle term \\
+$a_k=0$ if $n-k$ is odd. & \mk{B}{1} & \\
+\mpart{$n=2m$, and $\sinh^{2m}x$}
+$\cosh^{2m}x=4^{-m}\Bigl[\dbinom{2m}m+2\displaystyle\sum_{j=1}^m\binom{2m}{m-j}\cosh2jx\Bigr]$. & \mk{M}{1}\mk{A}{1} & \\
+$\sinh^{2m}x=4^{-m}\displaystyle\sum_{r=0}^{2m}(-1)^r\binom{2m}r\ee^{(2m-2r)x}$ & \mk{M}{1} & \\
+$=4^{-m}\Bigl[(-1)^m\dbinom{2m}m+2\displaystyle\sum_{j=1}^m(-1)^{m-j}\binom{2m}{m-j}\cosh2jx\Bigr]$. & \mk{A}{1}\mk{A}{1} & signs \\
+With $\varepsilon_j=(-1)^{m-j}$, \ $\cosh^{2m}x-\sinh^{2m}x=$ & & \\
+\quad$4^{-m}\Bigl[(1-\varepsilon_0)\dbinom{2m}m+2\displaystyle\sum_{j=1}^m(1-\varepsilon_j)\binom{2m}{m-j}\cosh2jx\Bigr]$,
+& \mk{M}{1}\mk{A}{1} & only $m-j$ odd survive \\
+and $\cosh^{2m}x+\sinh^{2m}x=$ & & \\
+\quad$4^{-m}\Bigl[(1+\varepsilon_0)\dbinom{2m}m+2\displaystyle\sum_{j=1}^m(1+\varepsilon_j)\binom{2m}{m-j}\cosh2jx\Bigr]$.
+& \mk{A}{1} & only $m-j$ even survive \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Check with $m=2$: the formulae give $\cosh2x$ and $\frac34+\frac14\cosh4x$.
+\item Splitting into the cases $m$ even and $m$ odd is equally acceptable.
+\end{examnotes}
+\verified{the two identities symbolically, the coefficients $a_k$ for $n\le10$ and the general formulae for $m\le7$
+(\texttt{verify\_1996\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Three linear equations with two parameters}
+\provenance{self}{Written for this project.}
+\qsummary{For all $a$, $b$, solve $x+y+az=2$, \ $x+ay+z=2$, \ $2x+y+z=2b$, or show there is no solution.}
+
+\begin{marktable}
+Subtract the second equation from the first: & \mk{M}{1} & \\
+$(1-a)(y-z)=0$. & \mk{A}{1} & \\
+\mpart{$a\ne1$}
+Then $y=z$, & \mk{A}{1} & \\
+so $x+(1+a)y=2$ \ and \ $x+y=b$. & \mk{M}{1}\mk{A}{1} & \\
+Subtracting: $ay=2-b$. & \mk{M}{1}\mk{A}{1} & \\
+If $a\ne0$: \ $y=z=\dfrac{2-b}a$, & \mk{A}{1} & \\
+$x=b-\dfrac{2-b}a=\dfrac{ab+b-2}a$. & \mk{A}{1} & unique solution \\
+\mpart{$a=0$}
+$0\cdot y=2-b$, so there is no solution if $b\ne2$. & \mk{M}{1}\mk{A}{1} & \\
+If $b=2$: $y=z=t$, $x=2-t$ for any $t$. & \mk{A}{1}\mk{A}{1} & \\
+\mpart{$a=1$}
+The first two equations are both $x+y+z=2$. & \mk{M}{1} & \\
+With the third, $x=2b-2$ & \mk{A}{1} & \\
+and $y+z=4-2b$: & \mk{A}{1} & \\
+solutions $(2b-2,\ t,\ 4-2b-t)$ for any $t$, for every $b$. & \mk{A}{1}\mk{A}{1} & \\
+\mpart{Completeness}
+The cases $a\ne0,1$; $a=0$ (split on $b$); $a=1$ cover all $(a,b)$, & \mk{E}{1} & \\
+and each family satisfies all three equations. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The determinant of the coefficient matrix is $2a(1-a)$. Finding it earns the first M1 A1.
+\item With $a=0$, $b=2$ the solution set may be written $(t,\,2-t,\,2-t)$.
+\end{examnotes}
+\verified{the determinant, the unique solution symbolically, and every special case including inconsistency
+(\texttt{verify\_1996\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{The integral of $1/(1-a\cos x)$}
+\provenance{self}{Written for this project.}
+\qsummary{Evaluate $\int_0^\theta\dd x/(1-a\cos x)$ for $0<\theta<\pi$, $|a|<1$, and deduce two definite
+integrals.}
+
+\begin{marktable}
+Let $t=\tan\frac x2$: \ $\cos x=\dfrac{1-t^2}{1+t^2}$, \ $\dd x=\dfrac{2\,\dd t}{1+t^2}$. & \mk{M}{1}\mk{A}{1} & valid since $x<\pi$ \\
+Integral $=\displaystyle\int_0^{\tan(\theta/2)}\frac{2\,\dd t}{(1+t^2)-a(1-t^2)}$ & \mk{M}{1} & \\
+$=\displaystyle\int_0^{\tan(\theta/2)}\frac{2\,\dd t}{(1-a)+(1+a)t^2}$ & \mk{A}{1} & \\
+$=\dfrac{2}{\sqrt{1-a^2}}\tan^{-1}\Bigl(\sqrt{\dfrac{1+a}{1-a}}\,\tan\dfrac\theta2\Bigr)$. & \mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{A}{1} &
+$\arctan$ form, constant, surd, $\tan\frac\theta2$ \\
+\mpart{First deduction}
+$\displaystyle\int_0^{\pi/2}\frac{\dd x}{2-a\cos x}=\frac12\int_0^{\pi/2}\frac{\dd x}{1-\frac a2\cos x}$ & \mk{M}{1}\mk{A}{1} & \\
+Replace $a$ by $\frac a2$ (needs $|a|<2$) and put $\theta=\frac\pi2$, $\tan\frac\pi4=1$: & \mk{M}{1}\mk{E}{1} & \\
+$=\dfrac12\cdot\dfrac{2}{\sqrt{1-a^2/4}}\tan^{-1}\sqrt{\dfrac{2+a}{2-a}}=\dfrac{2}{\sqrt{4-a^2}}\tan^{-1}\sqrt{\dfrac{2+a}{2-a}}$. &
+\mk{A}{1} & AG \\
+\mpart{Second deduction}
+$\displaystyle\int_0^{3\pi/4}\frac{\dd x}{\sqrt2+\cos x}=\frac1{\sqrt2}\int_0^{3\pi/4}\frac{\dd x}{1-a\cos x}$ with $a=-\frac1{\sqrt2}$. &
+\mk{M}{1}\mk{A}{1} & \\
+Prefactor: $\dfrac1{\sqrt2}\cdot\dfrac{2}{\sqrt{1-\frac12}}=2$. & \mk{A}{1} & \\
+$\sqrt{\dfrac{1+a}{1-a}}=\sqrt{\dfrac{\sqrt2-1}{\sqrt2+1}}=\sqrt2-1$. & \mk{M}{1}\mk{A}{1} & \\
+$\tan\dfrac{3\pi}8=\sqrt2+1$, & \mk{B}{1} & \\
+so the integral is $2\tan^{-1}1=\dfrac\pi2$. & \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Accept the equivalent $\frac{1}{\sqrt{1-a^2}}\cos^{-1}\frac{\cos\theta-a}{1-a\cos\theta}$, correctly derived.
+\end{examnotes}
+\verified{the general formula by numerical integration for several $a$ and $\theta$, and both deductions
+(\texttt{verify\_1996\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{The largest product of integers with a given sum}
+\provenance{self}{Written for this project.}
+\qsummary{Find the integers with $k\le2(k-2)$. Let $P(N)$ be the largest product of positive integers summing to
+$N$; verify $P(5)$ to $P(9)$ and find $P(1000)$ with full reasoning.}
+
+\begin{marktable}
+$k\le2(k-2)\iff k\ge4$: all integers $k\ge4$. & \mk{M}{1}\mk{A}{1} & \\
+There are finitely many ways to write $N$ as such a sum, so a largest product exists. & \mk{E}{1} & \\
+\mpart{No part need exceed $3$}
+Replace a part $k\ge4$ by the two parts $2$ and $k-2$: the sum is unchanged & \mk{M}{1}\mk{E}{1} & \\
+and the product is multiplied by $2(k-2)/k\ge1$. & \mk{A}{1} & uses the first part \\
+\mpart{No part equal to $1$ (for $N\ge2$)}
+Merging a $1$ with another part $m$ gives $m+1>1\cdot m$, strictly better. & \mk{M}{1}\mk{E}{1} & \\
+So some optimal choice uses only $2$s and $3$s. & \mk{A}{1} & \\
+\mpart{At most two $2$s}
+$2+2+2=3+3$ and $2^3=8<9=3^2$. & \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+\mpart{Small cases}
+Hence the optimum is determined by $N$ mod $3$: $P(5)=2\times3$, $P(6)=3^2$, & \mk{M}{1}\mk{A}{1} & \\
+$P(7)=2^2\times3$, $P(8)=2\times3^2$, $P(9)=3^3$. & \mk{A}{1} & AG \\
+\mpart{$N=1000$}
+Write $1000=3q+2m$ with $m\in\{0,1,2\}$ & \mk{M}{1} & \\
+$1000\equiv1\pmod 3$, so $m=2$ & \mk{A}{1}\mk{E}{1} & \\
+and $q=332$. & & \\
+$P(1000)=2^2\times3^{332}=4\times3^{332}$. & \mk{A}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Verifying $P(5)$ to $P(9)$ by listing partitions is acceptable for those three marks, but gives no credit
+towards the general argument.
+\item Using calculus to argue that parts should be ``near $\ee$'' is motivation, not proof: no E marks for it.
+\end{examnotes}
+\verified{the inequality, and $P(N)$ for all $N\le1000$ by dynamic programming (\texttt{verify\_1996\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{$\tan7\theta$ and the roots of two cubics}
+\provenance{self}{Written for this project.}
+\qsummary{Derive $\tan7\theta$ in terms of $t=\tan\theta$; find a cubic with roots $\tan^2(k\pi/7)$ and the
+product $\tan\frac\pi7\tan\frac{2\pi}7\tan\frac{3\pi}7$; evaluate $\tan^2\frac\pi{14}+\tan^2\frac{3\pi}{14}+
+\tan^2\frac{5\pi}{14}$.}
+
+\begin{marktable}
+$\cos7\theta+\ii\sin7\theta=(\cos\theta+\ii\sin\theta)^7$. & \mk{M}{1} & \\
+$\cos7\theta=c^7(1-21t^2+35t^4-7t^6)$, & \mk{M}{1}\mk{A}{1} & $c=\cos\theta$ \\
+$\sin7\theta=c^7(7t-35t^3+21t^5-t^7)$. & \mk{A}{1} & \\
+Divide, and multiply top and bottom by $-1$:
+$\tan7\theta=\dfrac{t(t^6-21t^4+35t^2-7)}{7t^6-35t^4+21t^2-1}$. & \mk{A}{1} & AG \\
+\mpart{(i)}
+$\tan7\theta=0$ for $\theta=k\pi/7$; & \mk{M}{1} & \\
+for $k=1,\dots,6$, $t=\tan\theta\ne0$, so $t^6-21t^4+35t^2-7=0$. & \mk{A}{1} & \\
+With $u=t^2$: $u^3-21u^2+35u-7=0$. & \mk{A}{1} & \\
+$\tan^2\frac{k\pi}7$, $k=1,2,3$, are three \emph{distinct} roots ($0<\frac{k\pi}7<\frac\pi2$), so they are all the roots. &
+\mk{E}{1} & \\
+Product of roots $=7$, & \mk{M}{1} & \\
+and each tangent is positive, so $\tan\frac\pi7\tan\frac{2\pi}7\tan\frac{3\pi}7=\sqrt7$. & \mk{A}{1}\mk{E}{1} & sign justified \\
+\mpart{(ii)}
+For $\theta=\frac{(2j-1)\pi}{14}$, $\cos7\theta=0$ while $\cos\theta\ne0$ ($j=1,2,3$), & \mk{M}{1}\mk{E}{1} & \\
+so $t$ is a root of the denominator: $7t^6-35t^4+21t^2-1=0$. & \mk{A}{1} & \\
+So $\tan^2\frac\pi{14}$, $\tan^2\frac{3\pi}{14}$, $\tan^2\frac{5\pi}{14}$ are the roots of $7u^3-35u^2+21u-1=0$, &
+\mk{M}{1}\mk{A}{1} & \\
+being distinct. & \mk{E}{1} & \\
+Sum $=35/7$ & \mk{M}{1} & \\
+$=5$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (ii) via $\tan\frac\pi{14}=\cot\frac{3\pi}7$ etc.\ is elegant: the sum is $\sum1/u_i$ for the cubic in (i),
+$=35/7=5$. Full marks.
+\end{examnotes}
+\verified{the formula for $\tan7\theta$, the roots of both cubics, the product and the sum
+(\texttt{verify\_1996\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Groups of matrices, including singular ones}
+\provenance{self}{Written for this project.}
+\qsummary{Show that the non-zero multiples of the $2\times2$ all-ones matrix form a group. Show that in any matrix
+group, if one element is singular all are, and give a $3\times3$ example.}
+
+\begin{marktable}
+\mpart{(i)}
+Write $\mathbf M(a)$ for the matrix with all entries $a$. Then $\mathbf M(a)\mathbf M(b)=\mathbf M(2ab)$, &
+\mk{M}{1}\mk{A}{1} & \\
+and $2ab\ne0$, so $S$ is closed. & \mk{E}{1} & \\
+Associativity: matrix multiplication is associative. & \mk{B}{1} & \\
+Identity: $\mathbf M(a)\mathbf M(e)=\mathbf M(a)$ needs $2ae=a$, so $e=\frac12$, & \mk{M}{1}\mk{A}{1} &
+on both sides (commutative) \\
+Inverse: $2ab=\frac12$ gives $\mathbf M(a)^{-1}=\mathbf M\bigl(\frac1{4a}\bigr)\in S$. & \mk{M}{1}\mk{A}{1} & \\
+So $S$ is a group. & \mk{E}{1} & \\
+\mpart{(ii)}
+Let $\mathbf A\in G$ be singular and $\mathbf D$ any element of $G$. & \mk{M}{1} & \\
+Let $\mathbf A'$ be the \emph{group} inverse of $\mathbf A$: $\mathbf{AA}'=\mathbf E$. & \mk{E}{1} & not the matrix inverse, which does not exist \\
+Take $\mathbf B=\mathbf A$, $\mathbf C=\mathbf A'\mathbf D\in G$: then $\mathbf{BC}=\mathbf{ED}=\mathbf D$. &
+\mk{M}{1}\mk{A}{1} & \\
+$\det\mathbf D=\det\mathbf A\,\det\mathbf C=0$, so every element of $G$ is singular. & \mk{M}{1}\mk{E}{1} & \\
+\mpart{Example, $n=3$}
+$G=\{a\mathbf J: a\ne0\}$, where $\mathbf J$ is the $3\times3$ matrix of ones; $\det(a\mathbf J)=0$. & \mk{B}{1}\mk{B}{1} & \\
+$(a\mathbf J)(b\mathbf J)=3ab\,\mathbf J$ (closure); associativity is inherited; & \mk{E}{1} & \\
+identity $\frac13\mathbf J$; & \mk{B}{1} & \\
+inverse of $a\mathbf J$ is $\frac1{9a}\mathbf J$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The other standard example is $\{\operatorname{diag}(a,0,0):a\ne0\}$. The trivial group $\{\mathbf 0\}$ is
+also a group of singular matrices and, with justification, answers the question as set.
+\item Any argument using $\mathbf A^{-1}$ as a matrix, or $\mathbf E=\mathbf I$, scores no marks for (ii) beyond
+the first.
+\end{examnotes}
+\verified{closure, identity and inverses for both families, and $\det\mathbf J=0$
+(\texttt{verify\_1996\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Symmetric functions of three numbers; a triangle from a cubic}
+\provenance{self}{Written for this project.}
+\qsummary{(i) Express $x^3+y^3+z^3$ through the elementary symmetric functions and solve three equations for the
+power sums. (ii) Find the area of the triangle whose sides are the roots of a given cubic.}
+
+\begin{marktable}
+\mpart{(i)}
+$\alpha^3=\sum x^3+3\sum x^2y+6xyz$ \ and \ $\alpha\beta=\sum x^2y+3xyz$, & \mk{M}{1}\mk{A}{1} & \\
+so $x^3+y^3+z^3=\alpha^3-3\alpha\beta+3\gamma$: \ $A=1$, $B=-3$, $C=3$. & \mk{A}{1}\mk{A}{1} & \\
+$\alpha=1$ and $x^2+y^2+z^2=\alpha^2-2\beta=3$, & \mk{M}{1} & \\
+so $\beta=-1$. & \mk{A}{1} & \\
+$4=1+3+3\gamma$, so $\gamma=0$. & \mk{A}{1} & \\
+$x,y,z$ are the roots of $w^3-\alpha w^2+\beta w-\gamma=w^3-w^2-w=0$. & \mk{M}{1}\mk{A}{1} & \\
+$w=0$ or $w=\dfrac{1\pm\sqrt5}2$. & \mk{A}{1}\mk{A}{1} & the zero root; the pair \\
+So $(x,y,z)$ is any of the six permutations of $\Bigl(0,\dfrac{1+\sqrt5}2,\dfrac{1-\sqrt5}2\Bigr)$. & \mk{A}{1}\mk{E}{1} & all six \\
+\mpart{(ii)}
+$a+b+c=16$, so $s=8$. & \mk{M}{1}\mk{A}{1} & \\
+$x^3-16x^2+81x-128\equiv(x-a)(x-b)(x-c)$, & \mk{M}{1} & \\
+so $(s-a)(s-b)(s-c)$ is the value of the cubic at $x=8$: & \mk{M}{1} & \\
+$512-1024+648-128=8$. & \mk{A}{1} & \\
+Area $=\sqrt{8\times8}$ & \mk{M}{1} & \\
+$=8$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The roots are approximately $3.19$, $5.47$, $7.34$: all real, positive and less than $s=8$, so the triangle
+exists. No marks are reserved for this, but a good script notes it.
+\item Solving the cubic numerically and using Heron's formula with decimals earns at most the method marks in (ii).
+\end{examnotes}
+\verified{the identity, all solutions of the system, the reality and size of the three sides and the area
+(\texttt{verify\_1996\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Fractional linear transformations}
+\provenance{self}{Written for this project.}
+\qsummary{For $T(x)=(ax-b)/(cx-d)$ with $ad\ne bc$: find fixed points, the inverse and the image of the domain;
+show compositions have the same form; find when $T^2$ is the identity and give $T_1$, $T_2$ with $T_1^2$, $T_2^2$
+the identity but $(T_2T_1)^2$ not.}
+
+\begin{marktable}
+\mpart{Fixed points}
+$T(x)=x\iff cx^2-(a+d)x+b=0$ (no root has $cx=d$, since $ad\ne bc$). & \mk{M}{1}\mk{A}{1} & \\
+$c\ne0$: $x=\dfrac{(a+d)\pm\sqrt{(a+d)^2-4bc}}{2c}$, none if the discriminant is negative. & \mk{A}{1} & \\
+$c=0$: $x=b/(a+d)$ if $a+d\ne0$; none if $a+d=0\ne b$; every $x$ if $a+d=0=b$. & \mk{A}{1}\mk{A}{1} &
+linear and identity cases \\
+\textbf{Inverse.} $y(cx-d)=ax-b \Rightarrow x=\dfrac{dy-b}{cy-a}$: \ $a'=d$, $b'=b$, $c'=c$, $d'=a$. & \mk{M}{1}\mk{A}{1} &
+or any non-zero multiple \\
+\textbf{Image.} $c\ne0$: $T$ is defined on $S_r$ with $r=d/c$. & \mk{B}{1} & \\
+$T(x)=\dfrac ac+\dfrac{ad-bc}{c(cx-d)}$, which takes every value except $a/c$: $T(S_{d/c})=S_{a/c}$. &
+\mk{M}{1}\mk{A}{1} & both inclusions \\
+$c=0$: $d\ne0$, $T$ is linear with non-zero gradient, defined on all reals and onto all reals. & \mk{A}{1} & \\
+\textbf{Composition.} $T_3(x)=\dfrac{(a_1a_2-b_2c_1)x-(a_2b_1-b_2d_1)}{(a_1c_2-c_1d_2)x-(b_1c_2-d_1d_2)}$, & \mk{M}{1}\mk{A}{1} & \\
+with $a_3d_3-b_3c_3=(a_1d_1-b_1c_1)(a_2d_2-b_2c_2)\ne0$. & \mk{E}{1} & needed for ``same form'' \\
+\mpart{Involutions}
+$T^2(x)=\dfrac{(a^2-bc)x-b(a-d)}{c(a-d)x-(d^2-bc)}$. & \mk{M}{1} & \\
+Identity iff $b(a-d)=0$, $c(a-d)=0$ and $a^2-bc=-(bc-d^2)$, i.e. $a^2=d^2$. & \mk{A}{1} & \\
+So: $a=d$; \ or $a=-d\ne0$ with $b=c=0$ (then $T$ is itself the identity). & \mk{A}{1}\mk{E}{1} &
+sufficiency as well as necessity \\
+\textbf{Example.} $T_1(x)=-x$ \ and \ $T_2(x)=1-x$, both involutions. & \mk{B}{1} & \\
+$T_3(x)=1+x$, and $T_3^2(x)=x+2\ne x$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $T_1=-x$, $T_2=1/x$ does \emph{not} work: $T_3=-1/x$ is again an involution.
+\item Candidates need not comment on where a composition is undefined. The matrix representation of $T$ is a good
+``otherwise'' for composition, determinant and involutions.
+\end{examnotes}
+\verified{the inverse, composition, determinant, involution condition, the image decomposition and the example
+(\texttt{verify\_1996\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A particle sliding off a sphere}
+\provenance{self}{Written for this project.}
+\qsummary{A particle slightly displaced from the top of a smooth fixed sphere of radius $a$ slides off; show it
+reaches the horizontal plane through the centre at distance $a(5\sqrt5+4\sqrt{23})/27$ from the centre.}
+
+\begin{marktable}
+\mpart{On the sphere (angle $\theta$ from the upward vertical)}
+Energy: $\frac12mv^2=mga(1-\cos\theta)$. & \mk{M}{1}\mk{A}{1} & initial speed negligible \\
+Radial: $mg\cos\theta-N=mv^2/a$. & \mk{M}{1}\mk{A}{1} & \\
+Leaves when $N=0$: & \mk{M}{1} & \\
+$\cos\theta=2(1-\cos\theta)$, so $\cos\theta=\frac23$, & \mk{A}{1} & \\
+$v^2=\frac23ga$. & \mk{A}{1} & \\
+Position: horizontal $a\sin\theta=\frac{\sqrt5}3a$, height $\frac23a$. & \mk{B}{1} & \\
+\mpart{Free flight}
+Velocity: horizontal $v\cos\theta=\frac23v$, downward $v\sin\theta=\frac{\sqrt5}3v$. & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Vertically: $\dfrac23a=\dfrac{\sqrt5}3vt+\dfrac12gt^2$. & \mk{M}{1}\mk{A}{1} & \\
+Put $\tau=vt/a$, so $gt^2=\frac{ga^2}{v^2}\tau^2=\frac32a\tau^2$: \ $9\tau^2+4\sqrt5\,\tau-8=0$. & \mk{M}{1}\mk{A}{1} & \\
+Positive root $\tau=\dfrac{-2\sqrt5+2\sqrt{23}}9$. & \mk{A}{1} & reject the negative root \\
+Horizontal distance $X=\dfrac{\sqrt5}3a+\dfrac23vt=a\Bigl(\dfrac{\sqrt5}3+\dfrac23\tau\Bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+$=a\Bigl(\dfrac{\sqrt5}3+\dfrac{4(\sqrt{23}-\sqrt5)}{27}\Bigr)$ & \mk{A}{1} & \\
+$=\dfrac{a(5\sqrt5+4\sqrt{23})}{27}$. & \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The distance is measured in the horizontal plane through the centre, so it is the horizontal displacement;
+$X\approx1.125a$.
+\item The trajectory equation $y=x\tan(-\theta)-gx^2/(2v^2\cos^2\theta)$ is an equally good route.
+\end{examnotes}
+\verified{the leaving angle by numerical integration of the motion from a small displacement, and the landing
+distance from the projectile equations (\texttt{verify\_1996\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Two cylinders on a rough slope}
+\enlargethispage{6\baselineskip}
+\provenance{self}{Written for this project.}
+\qsummary{Two equal-sized cylinders touching along a generator rest on a rough incline. Show equilibrium needs the
+upper one to be heavier, find lower bounds for the friction coefficients between them and with the plane (upper),
+and the corresponding bound for the lower.}
+
+\begin{center}
+\begin{tikzpicture}[rotate=20,scale=0.82,>=Stealth,font=\footnotesize]
+  \draw[thick] (-1.8,-1) -- (3.8,-1);
+  \draw[thick] (0,0) circle (1);
+  \draw[thick] (2,0) circle (1);
+  \node at (0,0.35){$2$};
+  \node at (2,0.35){$1$};
+  \draw[->,provself] (2,-1) -- (2,0) node[right]{$N_1$};
+  \draw[->,provself] (2,-1) -- (2.9,-1) node[below]{$F_1$};
+  \draw[->,provself] (0,-1) -- (0,0) node[left]{$N_2$};
+  \draw[->,provself] (0,-1) -- (0.8,-1) node[below]{$F_2$};
+  \draw[->,provadapted] (1,0) -- (1.8,0) node[below]{$S$};
+  \draw[->,provadapted] (1,0) -- (1,0.9) node[above]{$G$};
+  \draw[->] (2,0) -- ++(250:1.3) node[right]{$W_1$};
+  \draw[->] (0,0) -- ++(250:1.3) node[right]{$W_2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+Forces marked: weights, normal reactions, friction at both plane contacts, and a normal $S\ge0$ and friction $G$
+between the cylinders. & \mk{B}{1}\mk{B}{1} & diagram: $1$ is the upper cylinder \\
+Moments about each axis: $F_1a=Ga$ and $F_2a=Ga$, & \mk{M}{1}\mk{A}{1} & \\
+so $F_1=F_2=G=F$. & \mk{A}{1} & \\
+Upper, along the plane: $S+F=W_1\sin\alpha$. & \mk{M}{1}\mk{A}{1} & \\
+Lower, along the plane: $F=S+W_2\sin\alpha$. & \mk{A}{1} & \\
+Hence $F=\frac12(W_1+W_2)\sin\alpha$, \quad $S=\frac12(W_1-W_2)\sin\alpha$. & \mk{A}{1}\mk{A}{1} & \\
+\mpart{(i)}
+$S\ge0$ (a contact can only push), and $S=0$ would give $G=0$, contradicting $F>0$. So $W_1>W_2$. & \mk{E}{1}\mk{E}{1} & \\
+\mpart{(ii)}
+$|G|\le\mu S$ gives $\mu\ge\dfrac{W_1+W_2}{W_1-W_2}$. & \mk{M}{1}\mk{A}{1} & AG \\
+\mpart{(iii)}
+Perpendicular to the plane, upper: $N_1+G=W_1\cos\alpha$, so $N_1=W_1\cos\alpha-F$. & \mk{M}{1}\mk{A}{1} & \\
+$F\le\mu_1N_1$ gives $\mu_1\ge\dfrac{F}{N_1}=\Bigl(\dfrac{2W_1\cot\alpha}{W_1+W_2}-1\Bigr)^{-1}$ (the bracket must be
+positive, as $N_1>0$). & \mk{A}{1} & AG \\
+\mpart{Lower cylinder}
+$N_2=W_2\cos\alpha+G=W_2\cos\alpha+F$, & \mk{M}{1} & \\
+so $\mu_2\ge\Bigl(\dfrac{2W_2\cot\alpha}{W_1+W_2}+1\Bigr)^{-1}$. & \mk{A}{1}\mk{A}{1} & $N_2$ used; note the $+1$ \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Moments about contact points, or whole-system equations, are equally valid. Assumed friction directions may be
+wrong at the start if the final ones are consistent (up the slope from the plane).
+\end{examnotes}
+\verified{the six equilibrium equations solved symbolically and all three bounds
+(\texttt{verify\_1996\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A ring on a vertical circle with two elastic strings}
+\enlargethispage{4\baselineskip}
+\provenance{self}{Written for this project.}
+\qsummary{A ring of mass $m$ slides on a smooth vertical hoop, tied by strings (natural length $a$, modulus
+$\lambda$) to the top $A$ and bottom $C$. With $\theta=\angle CAB$, derive the equation of motion, find $\lambda$
+if $\sin\theta=\frac35$ is equilibrium, and find the period of small oscillations.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=Stealth]
+  \draw[thick] (0,0) circle (1);
+  \coordinate (A) at (0,1); \coordinate (C) at (0,-1); \coordinate (B) at (0.96,-0.28);
+  \draw[dashed] (A) -- (C);
+  \draw[provself,thick] (A) -- (B) -- (C);
+  \fill (B) circle (1.6pt) node[right]{$B$};
+  \node[above] at (A){$A$}; \node[below] at (C){$C$};
+  \node at (0.13,0.62){$\theta$};
+  \draw[->] (B) -- ++(0,-0.55) node[right]{$mg$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+Angle $ABC=90^\circ$, so $AB=2a\cos\theta$, $CB=2a\sin\theta$. & \mk{B}{1}\mk{B}{1} & \\
+Tensions $T_A=\lambda(2\cos\theta-1)$, \ $T_C=\lambda(2\sin\theta-1)$. & \mk{M}{1}\mk{A}{1}\mk{A}{1} & Hooke's law; one A each \\
+The arc $CB$ subtends $2\theta$ at the centre, so the tangential acceleration is $2a\ddot\theta$. & \mk{M}{1} & \\
+Resolve along the tangent in the direction of increasing $\theta$: & \mk{M}{1} & \\
+$2ma\ddot\theta=T_A\sin\theta-T_C\cos\theta-mg\sin2\theta$ & \mk{A}{1}\mk{A}{1} & \\
+$=\lambda(2\cos\theta-1)\sin\theta-\lambda(2\sin\theta-1)\cos\theta-mg\sin2\theta$ & \mk{M}{1} & \\
+$=\lambda(\cos\theta-\sin\theta)-mg\sin2\theta$. & \mk{A}{1} & AG \\
+\mpart{Equilibrium}
+$\sin\theta=\frac35$, $\cos\theta=\frac45$, $\sin2\theta=\frac{24}{25}$: & \mk{B}{1} & both strings taut \\
+$\lambda\cdot\frac15=\frac{24}{25}mg$, so $5\lambda=24mg$. & \mk{A}{1} & AG \\
+\mpart{Small oscillations}
+Put $\theta=\theta_0+\varepsilon$ and linearise: & \mk{M}{1} & \\
+$2ma\ddot\varepsilon\approx\bigl[-\lambda(\sin\theta_0+\cos\theta_0)-2mg\cos2\theta_0\bigr]\varepsilon$. & \mk{A}{1}\mk{A}{1} & \\
+$\cos2\theta_0=\frac7{25}$, so the bracket is $-\Bigl(\dfrac{168}{25}+\dfrac{14}{25}\Bigr)mg=-\dfrac{182}{25}mg$. &
+\mk{M}{1}\mk{A}{1} & \\
+$\ddot\varepsilon=-\dfrac{91g}{25a}\varepsilon$: simple harmonic, & \mk{E}{1} & \\
+period $2\pi\sqrt{\dfrac{25a}{91g}}=10\pi\sqrt{\dfrac a{91g}}$. & \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The energy method (elastic energy $\frac\lambda{2a}\times$ extension$^2$, height $-a\cos2\theta$,
+kinetic energy $2ma^2\dot\theta^2$) is a complete alternative for the equation of motion.
+\item A candidate who worked from a copy of the question with $mg\sin\theta$ cannot reach $5\lambda=24mg$; mark the
+method.
+\end{examnotes}
+\verified{the equation of motion from the potential energy, $\lambda$, $\omega^2$ and the period by numerical
+integration (\texttt{verify\_1996\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{A Markov chain of theorems}
+\provenance{self}{Written for this project.}
+\qsummary{Theorems are of three types, with given transition probabilities $p_{ij}$. Explain the formula for the
+next theorem's distribution, find the invariant distribution, and find the probabilities of the preceding
+theorem's type.}
+
+\begin{marktable}
+\mpart{(i)}
+The events ``this theorem is of type $i$'' ($i=1,2,3$) are exclusive and exhaustive, & \mk{E}{1} & \\
+and $\Prob(\text{next is }j\mid\text{this is }i)=p_{ij}$, so by the law of total probability
+$b_j=\sum_ia_ip_{ij}$. & \mk{M}{1}\mk{E}{1} & \\
+\mpart{(ii)}
+$a_1=0.3a_1+0.2a_2+0.1a_3$, & \mk{M}{1}\mk{A}{1} & \\
+$a_2=0.3a_1+0.4a_2+0.3a_3$, & \mk{A}{1} & \\
+(the third equation is then automatic) with $a_1+a_2+a_3=1$. & \mk{B}{1} & \\
+From the second: $a_2=0.3(1-a_2)+0.4a_2$, & \mk{M}{1} & \\
+$a_2=\frac13$, & \mk{A}{1} & \\
+$a_1=\frac16$, & \mk{A}{1} & \\
+$a_3=\frac12$. & \mk{A}{1} & \\
+\mpart{(iii)}
+By Bayes, $q_{ij}=\Prob(\text{previous }i\mid\text{this }j)=\dfrac{a_ip_{ij}}{a_j}$ & \mk{M}{1}\mk{M}{1}\mk{A}{1} & \\
+(the $a_i$ are the same for consecutive theorems by (ii)). & \mk{E}{1} & \\
+$(q_{ij})=\begin{pmatrix}3/10&3/20&2/15\\2/5&2/5&4/15\\3/10&9/20&3/5\end{pmatrix}$ & \mk{A}{1}\mk{A}{1}\mk{A}{1} &
+one per column \\
+Each column sums to $1$. & \mk{E}{1}\mk{B}{1} & check stated and correct \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A matrix with rows and columns interchanged earns the method marks and at most one of the column marks.
+\end{examnotes}
+\verified{the invariant distribution (and its uniqueness) and the reversed probabilities exactly
+(\texttt{verify\_1996\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Chebyshev's inequality, and a lower bound}
+\provenance{self}{Written for this project.}
+\qsummary{Define $\E(X)$ and $\Var(X)$ for a finite random variable, derive the laws for $aX+b$, prove
+Chebyshev's inequality, and prove a matching lower bound when $|X-\E(X)|\le k$.}
+
+\begin{marktable}
+Let $p_i=\Prob(X=x_i)$, $\mu=\E(X)=\sum x_ip_i$. & \mk{B}{1} & \\
+$\Var(X)=\sum(x_i-\mu)^2p_i$. & \mk{B}{1} & \\
+$\E(aX+b)=\sum(ax_i+b)p_i=a\sum x_ip_i+b\sum p_i=a\mu+b$. & \mk{M}{1}\mk{A}{1} & uses $\sum p_i=1$ \\
+$\Var(aX+b)=\sum(ax_i+b-a\mu-b)^2p_i$ & \mk{M}{1} & \\
+$=a^2\Var(X)$. & \mk{A}{1} & \\
+\mpart{Upper bound}
+Let $F=\{i:|x_i-\mu|\ge\lambda\}$. & \mk{M}{1} & \\
+$\Var(X)\ge\displaystyle\sum_{i\in F}(x_i-\mu)^2p_i$ \ (all terms are non-negative) & \mk{A}{1}\mk{E}{1} & \\
+$\ge\lambda^2\displaystyle\sum_{i\in F}p_i$ & \mk{M}{1}\mk{A}{1} & \\
+$=\lambda^2\,\Prob(|X-\mu|\ge\lambda)$; divide by $\lambda^2>0$. & \mk{E}{1} & AG \\
+\mpart{Lower bound}
+Split the variance: $\Var(X)=\displaystyle\sum_{i\in F}(x_i-\mu)^2p_i+\sum_{i\notin F}(x_i-\mu)^2p_i$. & \mk{M}{1} & \\
+In $F$: $(x_i-\mu)^2\le k^2$. \ Outside $F$: $(x_i-\mu)^2<\lambda^2$. & \mk{A}{1}\mk{A}{1} & \\
+With $P=\Prob(|X-\mu|\ge\lambda)$: \ $\Var(X)\le k^2P+\lambda^2(1-P)$ & \mk{M}{1}\mk{A}{1} & \\
+$\Rightarrow \Var(X)-\lambda^2\le(k^2-\lambda^2)P$, & \mk{A}{1} & \\
+and for $k>\lambda$ divide by $k^2-\lambda^2>0$ to get the result. & \mk{E}{1}\mk{E}{1} & AG; sign of divisor \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The paper allows $k=\lambda$, where the right-hand side is undefined (see page~1). Do not require candidates
+to notice, but the positivity of $k^2-\lambda^2$ is needed for the last E mark.
+\end{examnotes}
+\verified{both bounds on $20\,000$ random finite distributions (\texttt{verify\_1996\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Punctures on a bicycle journey}
+\provenance{self}{Written for this project.}
+\qsummary{Punctures occur at rate $\alpha$ while cycling and are repaired at rate $\beta$. Give the expected
+number in cycling time $T$; set up and solve the equation for the probability of being mid-repair; find the
+expected repair time in a journey of length $T$ and its limiting fractions.}
+
+\begin{marktable}
+Punctures form a Poisson process of rate $\alpha$ in \emph{cycling} time, so the expected number is $\alpha T$. &
+\mk{M}{1}\mk{A}{1} & \\
+\mpart{The differential equation}
+I am repairing at $t+\delta t$ if I was repairing and did not finish, or was cycling and punctured: & \mk{M}{1} & \\
+$p(t+\delta t)=p(t)(1-\beta\,\delta t)+(1-p(t))\,\alpha\,\delta t+o(\delta t)$. & \mk{A}{1}\mk{A}{1} & \\
+Rearrange and let $\delta t\to0$: & \mk{M}{1} & \\
+$p'(t)=\alpha-(\alpha+\beta)p(t)$. & \mk{A}{1} & \\
+For $p=\frac\alpha{\alpha+\beta}(1-\ee^{-(\alpha+\beta)t})$: $p'=\alpha\ee^{-(\alpha+\beta)t}=\alpha-(\alpha+\beta)p$, &
+\mk{M}{1}\mk{A}{1} & or solve the equation \\
+and $p(0)=0$, since the bike starts in good order. & \mk{B}{1} & \\
+\mpart{Expected time mending, total journey time $T$}
+Expected time $=\displaystyle\int_0^Tp(t)\,\dd t$ & \mk{M}{1}\mk{E}{1} & \\
+$=\dfrac\alpha{\alpha+\beta}\Bigl[T-\dfrac{1-\ee^{-(\alpha+\beta)T}}{\alpha+\beta}\Bigr]$. & \mk{A}{1} & \\
+Fraction, with $\kappa=\alpha+\beta$: \ $\dfrac\alpha\kappa\Bigl[1-\dfrac{1-\ee^{-\kappa T}}{\kappa T}\Bigr]$. & \mk{A}{1} & \\
+\mpart{Limits}
+$\kappa T$ small: $\ee^{-\kappa T}=1-\kappa T+\frac12\kappa^2T^2-\cdots$, & \mk{M}{1}\mk{A}{1} & second order needed \\
+so the fraction is $\approx\dfrac\alpha\kappa\cdot\dfrac{\kappa T}2=\dfrac{\alpha T}2$. & \mk{A}{1} & AG \\
+$\kappa T$ large: $\dfrac{1-\ee^{-\kappa T}}{\kappa T}\approx0$, & \mk{M}{1}\mk{E}{1} & \\
+so the fraction is $\approx\dfrac\alpha{\alpha+\beta}$. & \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question uses $T$ for cycling time in the first part and for the whole journey in the last; do not
+penalise a candidate who comments on this.
+\item Using $\ee^{-\kappa T}\approx1-\kappa T$ for the small case gives fraction $0$: lose the last three marks of
+that limit.
+\end{examnotes}
+\verified{the solution of the equation, the integral, both limits and a simulation of journeys
+(\texttt{verify\_1996\_S3.py}, Q14).}
+
+\end{document}
