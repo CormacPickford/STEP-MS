@@ -1,0 +1,906 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2010}{II}{https://step.maths.org/sites/default/files/stepdbquestions/10/10-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/10/10-S2.tex}
+\newcommand{\OMS}{Cambridge Assessment, \emph{STEP 2 2010 final mark scheme}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2010}}
+\newcommand{\SOL}{Cambridge Assessment, \emph{STEP Solutions 2010}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2010}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/10/10-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance: official.} All thirteen questions follow Cambridge's own mark scheme, \OMS{}, in two files
+(``STEP 2 Final m-s Qs1--8 2010.pdf'' and ``\dots Qs9--13 2010.pdf'') in the STEP Support Programme's public folder of past schemes:
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}. Every page was read as an image. The mark
+allocations, mark types and marker rulings are the official ones. The official scheme gives outline working; the fuller working
+shown here was written for this project. Where the official working contains a slip it is corrected and \emph{said so}.
+Cross-checked against \SOL{} and the \ER. Every final answer and key intermediate result was checked by computer algebra,
+numerical integration, exact arithmetic or simulation (\texttt{2010/verify/verify\_2010\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{105}{79}{64}{40}{9.6&30.2&48.1&82.4}{Source: official \ER, ``Explanation of Results''. Full reference and URL: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, errata, and official-scheme slips}
+The questions were read from the database's \LaTeX{} source (\texttt{10-S2.tex}). Paper II has thirteen questions (eight pure, three
+mechanics, two probability and statistics); the six best answers count.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q2(ii), error in the paper as sat.} The \ER{} says the restriction $0<\alpha<\pi$ was lost at a late stage of printing.
+The official scheme lists only $\alpha=0,\ \frac23\pi,\ \cos^{-1}(-\frac16)$ and says to \emph{ignore any work towards general
+solutions}. The complete solution set is given here as well.
+\item \textbf{Q6(iii), slip in the official working} (repeated in the Solutions booklet). The line $x^2=\frac1{12}+(\frac{\sqrt6}3-x)^2$
+should read $x^2=\frac13+(\frac{\sqrt6}3-x)^2$: the triangle drawn has base $\frac{\sqrt3}6$ (the section through an edge midpoint) but
+the equation needs $PA=\frac{\sqrt3}3$. As printed it gives $x=\frac{3\sqrt6}{16}$, not the stated $\frac{\sqrt6}4$. The final answer
+$r=\frac{\sqrt6}{12}$ is correct.
+\item \textbf{Q9, slip in the official working:} ``$P_1$ at greatest height when $\dot y_2=0$'' should be $\dot y_1=0$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+\par\smallskip{\small This scheme also uses the official \textbf{G} mark (a feature of a graph or sketch) and \textbf{cso} (correct solution only).}
+
+\smallskip
+General principles: a correct method other than those shown earns full credit, with marks for equivalent stages. Where the question
+gives an answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Osculating circle & centre $\bigl(\frac\pi4-\frac12,\ \frac52-\frac\pi4\bigr)$, radius $\frac1{\sqrt2}$.\\
+2 & Eustace's integrals & $\sin3x=3\sin x-4\sin^3x$; $\mathrm I=0$ at $c=1$; Eustace is right iff $\cos\alpha=1,-\frac12,-\frac16$.\\
+3 & A Fibonacci formula & $\lambda,\mu=\frac{1\pm\sqrt5}2$, $a=-b=\frac1{\sqrt5}$; $F_6=8$; $\sum F_n/2^{n+1}=1$.\\
+4 & A symmetric integral & $\frac a2$; $\frac12$; $\frac{\sqrt2\,\pi}4$; $\ln2$.\\
+5 & Vectors and a cone & $\cos2\alpha=\frac13$; $m=2(n+p)$; bisector $(4,1,1)$; double cone, axis $(1,1,1)$.\\
+6 & Regular tetrahedron & $PD=\sqrt{2/3}$; $\cos=\frac13$; $r=\frac{\sqrt6}{12}$.\\
+7 & A cubic & one real root $q^{1/3}+q^{2/3}$; $p^3-3qp-q(1+q)=0$, $p=q^{1/3}+q^{2/3}$.\\
+8 & Damped sine areas & $\mathrm A_n=\frac12(\ee^{2\pi}-1)\ee^{-(4n+1)\pi/2}$; sum $\frac12\ee^{-\pi/2}$.\\
+9 & Colliding projectiles & $2h\cot\beta<b<4h\cot\beta$; $2h\cot\alpha<a<4h\cot\alpha$.\\
+10 & Chain of elastic collisions & $v_A=\frac{2bu}{b+1}$; $\bigl(\frac{2\lambda}{\lambda+1}\bigr)^nu$; $n=7$.\\
+11 & A supported rod & $\cot\alpha=3\tan\theta+2\cot\beta$; $\alpha=15^\circ$.\\
+12 & A two-step density & $\E=\frac{1-2b+ab}{2(a-b)}$; $M=\frac1{2a}$ or $1-\frac1{2b}$; $M<\E$.\\
+13 & Chess challenge & play Pardeep twice; strategy 1 if $q-p>\frac12$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Osculating circle}
+\provenance{official}{\OMS, Q1. Marks as published; working expanded.}
+\qsummary{The osculating circle to a curve at $P$ touches it there and has the same rate of change of gradient. Find its centre and
+radius for $y=1-x+\tan x$ at $x=\frac\pi4$.}
+
+\begin{marktable}
+\mpart{The curve}
+$\dfrac{\dd y}{\dd x}=-1+\sec^2x$
+& \mk{M}{1}\mk{A}{1} & Differentiating. \\
+$\dfrac{\dd^2y}{\dd x^2}=2\sec^2x\tan x$
+& \mk{A}{1} & \\
+At $x=\frac\pi4$: $y=2-\frac\pi4$;
+& \mk{B}{1} & cao. \\
+$\dfrac{\dd y}{\dd x}=1$,
+& \mk{B}{1} & ft. \\
+$\dfrac{\dd^2y}{\dd x^2}=4$.
+& \mk{B}{1} & ft. \\
+\mpart{The circle}
+Let the circle be $(x-a)^2+(y-b)^2=r^2$.
+& \mk{M}{1} & At any stage. \\
+$2(x-a)+2(y-b)\dfrac{\dd y}{\dd x}=0$
+& \mk{M}{1}\mk{A}{1} & \\
+$2+2(y-b)\dfrac{\dd^2y}{\dd x^2}+2\Bigl(\dfrac{\dd y}{\dd x}\Bigr)^2=0$
+& \mk{M}{1}\mk{A}{1} & Product (or quotient) rule. \\
+\mpart{Matching the two at $x=\frac\pi4$}
+$\bigl(\frac\pi4-a\bigr)^2+\bigl(2-\frac\pi4-b\bigr)^2=r^2$
+& \mk{M}{1}\mk{A}{1} & The point is on the circle. \\
+$\dfrac{\dd y}{\dd x}=-\dfrac{x-a}{y-b}=1$
+& \mk{M}{1} & Equal gradients. \\
+so $-\frac\pi4+a=2-\frac\pi4-b$, i.e.\ $a+b=2$.
+& \mk{A}{1} & \\
+$2+2\bigl(2-\frac\pi4-b\bigr)\cdot4+2\cdot1^2=0$
+& \mk{M}{1}\mk{A}{1} & Equal second derivatives. \\
+\mpart{Answers}
+$b=\frac52-\frac\pi4$
+& \mk{A}{1} & cao. \\
+$a=\frac\pi4-\frac12$
+& \mk{A}{1} & cao. \\
+$r^2=\bigl(\frac12\bigr)^2+\bigl(\frac12\bigr)^2$, so $r=\dfrac1{\sqrt2}$; centre $\bigl(\frac\pi4-\frac12,\ \frac52-\frac\pi4\bigr)$.
+& \mk{A}{1} & cso. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The curvature formula $\rho=(1+y'^2)^{3/2}/y''=2^{3/2}/4=\frac1{\sqrt2}$, with centre a distance $\rho$ along the upward normal
+$\frac1{\sqrt2}(-1,1)$, gives the same result; give equivalent credit.
+\item Report: about two-thirds tried it (mean about $11\frac12$). The usual failures were omitting the equal-gradient condition, having no
+usable circle equation, and sign errors in the last three answer marks.
+\end{examnotes}
+\verified{the three derivative values; that the circle found passes through $P$ with the same $y'$ and $y''$; uniqueness of $(a,b,r^2)$
+(\texttt{verify\_2010\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Eustace's integrals}
+\provenance{official}{\OMS, Q2, including its special scheme for candidates who integrate $\sin x$ correctly in (ii).}
+\qsummary{Prove the triple-angle formula for $\cos3x$ and find the one for $\sin3x$. (i) Evaluate
+$\mathrm I(\alpha)=\int_0^\alpha(7\sin x-8\sin^3x)\,\dd x$ in terms of $c=\cos\alpha$. (ii) Eustace thinks
+$\int\sin^nx\,\dd x=\frac{\sin^{n+1}x}{n+1}$; find when his method still gives the right value of $\mathrm I(\alpha)$.}
+
+\begin{marktable}
+\mpart{The triple-angle formulae}
+$\cos3x=\cos(2x+x)=\cos2x\cos x-\sin2x\sin x$
+& \mk{M}{1} & Compound-angle formula with $2x$ and $x$. \\
+$=(2c^2-1)c-2sc\cdot s=(2c^2-1)c-2c(1-c^2)$ \ ($s=\sin x$, $c=\cos x$)
+& \mk{M}{1} & Double-angle formulae and $s^2+c^2=1$. \\
+$=4c^3-3c$.
+& \mk{A}{1} & AG. \\
+$\sin3x=\sin2x\cos x+\cos2x\sin x=2s(1-s^2)+s(1-2s^2)=3s-4s^3$.
+& \mk{A}{1} & If only quoted: M0 M0 A0 A1. de Moivre: M1 M1 A1 A1. \\
+\mpart{(i)}
+Use the result to remove $\sin^3x$: $8s^3=6s-2\sin3x$,
+& \mk{M}{1} & \\
+so $\mathrm I(\alpha)=\displaystyle\int_0^\alpha(\sin x+2\sin3x)\,\dd x$
+& \mk{A}{1} & \\
+$=\Bigl[-\cos x-\tfrac23\cos3x\Bigr]_0^\alpha$
+& \mk{A}{1} & ft, for both $\cos kx$ terms. \\
+$=-c-\tfrac23(4c^3-3c)+1+\tfrac23$
+& \mk{M}{1} & Use of $\cos3x$ to get $c$ only. \\
+$=-\tfrac83c^3+c+\tfrac53$.
+& \mk{A}{1} & AG, from a correct unsimplified form. \\
+$\mathrm I(\alpha)=0$ when $c=1$ $(\alpha=0)$.
+& \mk{B}{1} & \\
+\mpart{(ii) Eustace's value}
+$\mathrm J(\alpha)=\Bigl[\tfrac72\sin^2x-\tfrac84\sin^4x\Bigr]_0^\alpha$
+& \mk{B}{1} & Both terms. \\
+$=\tfrac72(1-c^2)-2(1-c^2)^2$
+& \mk{M}{1} & $c$ only. \\
+$=-2c^4+\tfrac12c^2+\tfrac32$.
+& \mk{A}{1} & Must be simplified (here or later). \\
+At $c=-\frac16$: \ $\mathrm I=\frac{245}{162}$ and $\mathrm J=\frac{245}{162}$, so Eustace is correct for $\beta$.
+& \mk{M}{1}\mk{A}{1} & Substitution into both (may follow the algebra below). \\
+$\mathrm I(\alpha)=\mathrm J(\alpha)$:
+& \mk{M}{1} & Equating the two polynomials. \\
+$0=2c^4-\tfrac83c^3-\tfrac12c^2+c+\tfrac16$, i.e.\ $12c^4-16c^3-3c^2+6c+1=0$,
+$(c-1)^2(2c+1)(6c+1)=0$.
+& \mk{M}{1}\mk{A}{1} & Full factorisation attempted. \\
+$\cos\alpha=-\frac12$: $\alpha=\frac23\pi$.
+& \mk{A}{1} & \\
+$\cos\alpha=-\frac16$: $\alpha=\cos^{-1}(-\frac16)=\pi-\cos^{-1}\frac16$; and $\cos\alpha=1$: $\alpha=0$.
+& \mk{A}{1} & Both. \\
+\end{marktable}
+\qtotal
+\textbf{Special scheme for (ii)} (candidates who use $\int\sin x\,\dd x=-\cos x$; maximum 6 of the 10 marks):
+$\mathrm J=\bigl[-7\cos x-2\sin^4x\bigr]_0^\alpha$ (B0); $=-2c^4+4c^2-7c+5$ (M1, A1 ft); $c=-\frac16$ gives $\frac{245}{162}$ against
+$\frac{4067}{648}$ (M1 A0); equate (M1): $6c^4-8c^3-12c^2+24c-10=0$; factorise (M1), $2(c-1)^3(3c+5)=0$ (A1); no answer marks (A0 A0).
+The question says $n=1,2,3,\dots$, so Eustace's rule \emph{does} apply to $n=1$.
+\begin{examnotes}
+\item \textbf{All solutions.} With no restriction on $\alpha$ (see the erratum on p.~1):
+$\alpha=2k\pi,\ 2k\pi\pm\frac23\pi,\ (2k+1)\pi\pm\cos^{-1}\frac16$. The official scheme says to ignore work towards general solutions, so
+neither their presence nor their absence changes the mark.
+\item Report: the most popular and most successful question (mean almost 15).
+\end{examnotes}
+\verified{both triple-angle identities; $\mathrm I$ and $\mathrm J$ against numerical integration; $\frac{245}{162}$; both
+factorisations; the general solution set; the special-scheme numbers (\texttt{verify\_2010\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{A Fibonacci formula}
+\provenance{official}{\OMS, Q3. Marks as published; working expanded.}
+\qsummary{$F_0=0$, $F_1=1$, $F_2=1$, $F_3=2$ and $F_n=a\lambda^n+b\mu^n$ with $a>0$. (i) Show $\lambda^2+\lambda\mu+\mu^2=2$ and find
+$\lambda,\mu,a,b$. (ii) Use the formula to find $F_6$. (iii) Sum $F_n/2^{n+1}$ over $n\ge0$.}
+
+\begin{marktable}
+\mpart{(i)}
+Substitute $n=0,1,(2),3$ into the formula.
+& \mk{M}{1} & \\
+$F_0=0\Rightarrow a+b=0$, $b=-a$.
+& \mk{A}{1} & \\
+$F_1=1\Rightarrow a(\lambda-\mu)=1$. \ ($F_2=1\Rightarrow a(\lambda^2-\mu^2)=1\Rightarrow\lambda+\mu=1$.)
+& \mk{A}{1} & \\
+$F_3=2\Rightarrow 2=a(\lambda^3-\mu^3)=a(\lambda-\mu)(\lambda^2+\lambda\mu+\mu^2)$
+& \mk{M}{1} & Difference of two cubes. \\
+so $\lambda^2+\lambda\mu+\mu^2=2$.
+& \mk{A}{1} & AG. \\
+Two usable equations, e.g.\ $\lambda+\mu=1$ and $(\lambda+\mu)^2-\lambda\mu=2$ so $\lambda\mu=-1$ (also $\lambda-\mu=\frac1a$).
+& \mk{M}{1} & \\
+Solve simultaneously: $\lambda,\mu$ are the roots of $t^2-t-1=0$.
+& \mk{M}{1} & \\
+$a>0$ means $\lambda>\mu$ and $a=\dfrac1{\lambda-\mu}=\dfrac1{\sqrt5}$, $b=-\dfrac1{\sqrt5}$;
+& \mk{A}{1} & \\
+$\lambda=\frac12(1+\sqrt5)$, $\mu=\frac12(1-\sqrt5)$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+$F_6=a\lambda^6+b\mu^6=\dfrac1{2^6\sqrt5}\Bigl\{(1+\sqrt5)^6-(1-\sqrt5)^6\Bigr\}$
+& \mk{M}{1} & \\
+Binomial expansion:
+& \mk{M}{1} & \\
+$(1+\sqrt5)^6=1+6\sqrt5+75+100\sqrt5+375+150\sqrt5+125=576+256\sqrt5$
+& \mk{A}{1} & \\
+$(1-\sqrt5)^6=576-256\sqrt5$ (the conjugate).
+& \mk{M}{1} & \\
+$F_6=\dfrac{512\sqrt5}{64\sqrt5}=8$.
+& \mk{A}{1} & Legitimately obtained. \\
+\mpart{(iii)}
+$\displaystyle\sum_{n=0}^\infty\frac{F_n}{2^{n+1}}=\sum\frac{a\lambda^n-a\mu^n}{2^{n+1}}$
+& \mk{M}{1} & Use of the formula. \\
+$=\dfrac a2\displaystyle\sum\Bigl(\frac\lambda2\Bigr)^n-\dfrac a2\sum\Bigl(\frac\mu2\Bigr)^n$
+& \mk{M}{1} & Split into two series. \\
+$=\dfrac1{2\sqrt5}\Bigl(\dfrac1{1-\frac14(1+\sqrt5)}-\dfrac1{1-\frac14(1-\sqrt5)}\Bigr)$
+& \mk{M}{1} & Sum to infinity of a GP (at least once). \\
+$=\dfrac1{2\sqrt5}\Bigl(\dfrac4{3-\sqrt5}-\dfrac4{3+\sqrt5}\Bigr)$
+& \mk{M}{1} & Simplifying. \\
+$=\dfrac2{\sqrt5}\Bigl(\dfrac{3+\sqrt5}4-\dfrac{3-\sqrt5}4\Bigr)=\dfrac2{\sqrt5}\cdot\dfrac{2\sqrt5}4$
+& \mk{M}{1} & Rationalising (or equivalent). \\
+$=1$.
+& \mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (ii) may also be done by $F_6=a(\lambda^3-\mu^3)(\lambda^3+\mu^3)=F_3(\lambda^3+\mu^3)$. The question says to use $(*)$, so
+repeated use of the recurrence is not what was asked.
+\item Both series in (iii) converge since $|\lambda/2|\approx0.81<1$ and $|\mu/2|\approx0.31<1$; the official scheme does not require this
+to be said.
+\item Report: second most popular but second-lowest mean (just over 8), mainly from the difference of cubes and the expansions.
+\end{examnotes}
+\verified{$\lambda,\mu,a,b$ (with $a>0$) from the four given terms; the expansion $576+256\sqrt5$; $F_6=8$; the series by exact algebra
+and partial sums (\texttt{verify\_2010\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{A symmetric integral}
+\provenance{official}{\OMS, Q4. Marks as published; working expanded.}
+\qsummary{(i) With $I=\int_0^a\frac{\f(x)}{\f(x)+\f(a-x)}\dd x$, substitute to get a second form and hence evaluate $I$; apply it to
+$\int_0^1\frac{\ln(x+1)}{\ln(2+x-x^2)}\dd x$ and $\int_0^{\pi/2}\frac{\sin x}{\sin(x+\pi/4)}\dd x$. (ii) Evaluate
+$\int_{1/2}^2\frac{\sin x}{x(\sin x+\sin(1/x))}\dd x$.}
+
+\begin{marktable}
+\mpart{(i) The general result}
+Put $y=a-x$,
+& \mk{M}{1} & \\
+with $\dd y=-\dd x$ and limits $(0,a)\to(a,0)$:
+& \mk{M}{1} & Full substitution. \\
+$I=\displaystyle\int_a^0\frac{\f(a-y)}{\f(a-y)+\f(y)}(-\dd y)=\int_0^a\frac{\f(a-x)}{\f(x)+\f(a-x)}\,\dd x$.
+& \mk{A}{1} & AG. \\
+Adding the two forms: $2I=\displaystyle\int_0^a1\,\dd x=a$,
+& \mk{M}{1} & \\
+$I=\frac12a$.
+& \mk{A}{1} & \\
+\mpart{First application}
+Take $\f(x)=\ln(1+x)$,
+& \mk{M}{1} & \\
+and $\ln(2+x-x^2)=\ln[(1+x)(2-x)]$
+& \mk{M}{1} & Factorisation. \\
+$=\ln(1+x)+\ln(2-x)$,
+& \mk{M}{1} & Log work. \\
+where $\ln(2-x)=\ln\bigl(1+[1-x]\bigr)=\f(1-x)$, so $a=1$.
+& \mk{M}{1} & Or shown via $x\to1-x$. \\
+The integral is $\frac12$.
+& \mk{A}{1} & \\
+\mpart{Second application}
+$\sin(x+\frac\pi4)=\frac1{\sqrt2}(\sin x+\cos x)$,
+& \mk{M}{1} & $\sin(A+B)$. \\
+so the integral is $\sqrt2\displaystyle\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}\,\dd x$,
+& \mk{A}{1} & Including the $\sqrt2$. \\
+with $\cos x=\sin(\frac\pi2-x)$, so $\f=\sin$, $a=\frac\pi2$:
+& \mk{M}{1} & \\
+value $\sqrt2\cdot\frac\pi4=\dfrac{\pi\sqrt2}4$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+Put $u=\dfrac1x$,
+& \mk{M}{1} & \\
+$\dd u=-\dfrac{\dd x}{x^2}$, limits $(\frac12,2)\to(2,\frac12)$. With $\dfrac{\dd x}x=-\dfrac{\dd u}u$:
+& \mk{M}{1} & Full substitution. \\
+$I=\displaystyle\int_2^{1/2}\frac{\sin(1/u)}{\sin(1/u)+\sin u}\Bigl(-\frac{\dd u}u\Bigr)$
+& \mk{M}{1} & \\
+$=\displaystyle\int_{1/2}^2\frac{\sin(1/x)}{x\bigl(\sin x+\sin(1/x)\bigr)}\,\dd x$.
+& \mk{A}{1} & \\
+Adding: $2I=\displaystyle\int_{1/2}^2\frac{\dd x}x=\bigl[\ln x\bigr]_{1/2}^2=2\ln2$,
+& \mk{M}{1} & \\
+$I=\ln2$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The denominators are non-zero on each range: in (ii), $x$ and $1/x$ both lie in $[\frac12,2]\subset(0,\pi)$.
+\item Report: mean a little under Q1's. A bare $\frac12$ for the logarithm integral was not credited fully: $\f$ must be identified or shown
+clearly. (ii) needs the \emph{method} of (i) copied, not the result quoted.
+\end{examnotes}
+\verified{all four values by high-precision numerical quadrature, and the general result for test functions (\texttt{verify\_2010\_S2.py},
+Q4).}
+
+%% =====================================================================
+\question{5}{Vectors and a cone}
+\provenance{official}{\OMS, Q5, including its alternative (rhombus) route to the bisector.}
+\qsummary{$A=(1,1,1)$, $B=(5,-1,-1)$, $\angle AOB=2\alpha$. Find $\cos2\alpha$. (i) Find the condition for the line through $O$ with
+direction $(m,n,p)$ to be equally inclined to $OA$ and $OB$, and the values giving the bisector. (ii) Find the condition for direction
+$(u,v,w)$ to make angle $\alpha$ with $OA$, and describe $x^2+y^2+z^2=2(yz+zx+xy)$.}
+
+\begin{marktable}
+$\cos2\alpha=\dfrac{(1,1,1)\cdot(5,-1,-1)}{\sqrt3\sqrt{27}}$
+& \mk{M}{1} & Scalar product over product of moduli. \\
+$=\dfrac13$.
+& \mk{A}{1} & \\
+\mpart{(i) Equally inclined}
+$\dfrac{(m,n,p)\cdot(1,1,1)}{\sqrt{m^2+n^2+p^2}\sqrt3}=\dfrac{(m,n,p)\cdot(5,-1,-1)}{\sqrt{m^2+n^2+p^2}\sqrt{27}}$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Two expressions of this form. \\
+Equate: $3(m+n+p)=5m-n-p$,
+& \mk{M}{1} & \\
+$m=2(n+p)$.
+& \mk{A}{1} & \\
+\mpart{(i) The bisector}
+We also need $\dfrac{m+n+p}{\sqrt{m^2+n^2+p^2}\sqrt3}=\cos\alpha$.
+& \mk{M}{1} & \\
+$\cos2\alpha=2\cos^2\alpha-1=\frac13$, so $\cos\alpha=\sqrt{2/3}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $m+n+p=\sqrt2\sqrt{m^2+n^2+p^2}$; squaring,
+& \mk{M}{1} & \\
+$2mn+2np+2pm=m^2+n^2+p^2$.
+& \mk{A}{1} & \\
+Put $m=2n+2p$:
+& \mk{M}{1} & Or equivalent. \\
+it simplifies to $(n-p)^2=0$, so $p=n$, $m=4n$.
+& \mk{M}{1} & \\
+$(m,n,p)=(4,1,1)$, or any non-zero multiple.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+Inclined at $\alpha$ to $OA$ gives, as above,
+& \mk{M}{1} & \\
+$u^2+v^2+w^2=2(uv+vw+wu)$.
+& \mk{A}{1} & \\
+So $2(xy+yz+zx)=x^2+y^2+z^2$ is made of all lines through $O$ at angle $\cos^{-1}\sqrt{2/3}$ to $OA$:
+& \mk{M}{1} & \\
+it is a cone
+& \mk{M}{1} & Lack of ``double'' ignored for this mark. \\
+a \emph{double} cone, vertex $O$, axis the line $OA$ (through $(1,1,1)$), semi-vertical angle $\alpha\approx35.3^\circ$.
+& \mk{A}{1} & Must say this, including ``double''. \\
+\end{marktable}
+\qtotal
+\textbf{Alternative for the bisector (official):} $|OA|=\sqrt3$, so $3\mathbf a$ and $\mathbf b$ have equal length $3\sqrt3$; in the rhombus
+on them the diagonal $3\mathbf a+\mathbf b=(8,2,2)$ bisects the angle (M2 A1 by this route).
+\begin{examnotes}
+\item The condition of part (ii) is $(u+v+w)^2=2(u^2+v^2+w^2)$; both signs of $u+v+w$ are allowed because a line has two directions,
+which is why both nappes appear.
+\item Report: the least popular question, mean about 7.
+\end{examnotes}
+\verified{$\cos2\alpha$; the equal-inclination condition and bisector (and that $(4,1,1)$ bisects); the cone equation as the locus of
+angle $\alpha$ (\texttt{verify\_2010\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Regular tetrahedron}
+\provenance{official}{\OMS, Q6. Marks as published. One line of the official working is wrong and is corrected (see (iii)).}
+\qsummary{A regular tetrahedron $ABCD$ of side 1 has $ABC$ horizontal and $P$ below $D$. (i) Find $PD$. (ii) Show that the cosine of the
+angle between adjacent faces is $\frac13$. (iii) Find the radius of the inscribed sphere.}
+
+\begin{center}
+\begin{tikzpicture}[scale=3.2,line join=round]
+\coordinate (A) at (0,0); \coordinate (B) at (1,-0.28); \coordinate (C) at (1.25,0.32);
+\coordinate (M) at ($(A)!0.5!(B)$); \coordinate (P) at ($(M)!0.333!(C)$); \coordinate (D) at ($(P)+(0,0.95)$);
+\draw[thick] (A)--(B)--(C)--(D)--cycle (B)--(D);
+\draw[dashed] (A)--(C) (M)--(C) (D)--(P) (A)--(P) (D)--(M);
+\node[left] at (A) {$A$}; \node[below] at (B) {$B$}; \node[right] at (C) {$C$}; \node[above] at (D) {$D$};
+\node[below left] at (M) {$M$}; \node[below right] at (P) {$P$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+Take the midpoint $M$ of $AB$ as origin, $x$-axis along $AB$, $y$-axis along $MC$.
+& \mk{M}{1} & Set-up. \\
+$A=(-\frac12,0,0)$, $B=(\frac12,0,0)$.
+& \mk{A}{1} & \\
+$C=(0,\frac{\sqrt3}2,0)$ (trigonometry or Pythagoras).
+& \mk{M}{1}\mk{A}{1} & \\
+$P$ is the centroid: $P=(0,\frac{\sqrt3}6,0)$.
+& \mk{A}{1} & \\
+$PA=\frac{\sqrt3}3$, so $PD=\sqrt{1-\frac13}=\sqrt{\frac23}=\frac{\sqrt6}3$; $D=(0,\frac{\sqrt3}6,\frac{\sqrt6}3)$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+The angle between faces $ABD$ and $ABC$ is $\angle DMC=\angle DMP$: use $\triangle DMP$ (right-angled at $P$) or $\triangle DMC$.
+& \mk{M}{1} & Suitable triangle. \\
+$\cos\angle DMP=\dfrac{MP}{MD}$, or cosine rule: $\cos\angle DMC=\dfrac{\frac34+\frac34-1}{2\cdot\frac{\sqrt3}2\cdot\frac{\sqrt3}2}$
+& \mk{M}{1} & Method for that triangle. \\
+$=\dfrac{\frac{\sqrt3}6}{\frac{\sqrt3}2}$
+& \mk{A}{1} & Correct unsimplified. \\
+$=\dfrac13$.
+& \mk{A}{1} & AG, legitimately. \\
+\mpart{(iii)}
+The centre $S$ lies on $PD$,
+& \mk{M}{1} & \\
+and is equidistant from every vertex: $SD=SA=x$ say (and $r=SP$).
+& \mk{M}{1} & \\
+Use triangle $SPA$, right-angled at $P$,
+& \mk{M}{1} & Valid triangle. \\
+with $SA=x$, $SP=\frac{\sqrt6}3-x$, $PA=\frac{\sqrt3}3$.
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & Correct relevant lengths. \\
+$x^2=\frac13+\bigl(\frac{\sqrt6}3-x\bigr)^2$
+& \mk{M}{1} & Pythagoras. \textbf{Corrected:} the official line has $\frac1{12}$ for $\frac13$. \\
+$x=\dfrac{\sqrt6}4$.
+& \mk{A}{1} & \\
+$r=SP=\frac{\sqrt6}3-x$ \ (equivalently $r=x\sin(90^\circ-\theta)=\frac13x$, $\theta$ the angle in (ii))
+& \mk{M}{1} & \\
+$r=\dfrac{\sqrt6}{12}$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\textbf{Alternatives in the official scheme} (full marks):
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item In the section $DPM$, the sphere touches face $ABD$ on $DM$: similar triangles give $\dfrac{r}{\frac{\sqrt6}3-r}=\dfrac{PM}{DM}=\dfrac13$.
+\item The line from a vertex of the section to $S$ bisects the angle $\theta$ at $M$: with $t=\tan\frac\theta2$, $\tan\theta=2\sqrt2$ gives
+$\sqrt2t^2+t-\sqrt2=0$, $t=\frac1{\sqrt2}$, and $r=PM\,t=\frac{\sqrt3}6\cdot\frac1{\sqrt2}=\frac{\sqrt6}{12}$.
+\item $S$ is the centre of mass $\frac14(\mathbf a+\mathbf b+\mathbf c+\mathbf d)$, so $r=\frac14PD=\frac{\sqrt6}{12}$.
+\end{itemize}
+\begin{examnotes}
+\item Report: under half tried it although it is one of the easiest; mean under 10.
+\end{examnotes}
+\verified{$PD$, the dihedral angle from face normals, the incentre and its distance to all four faces, $x=\sqrt6/4$; and that the official
+line with $\frac1{12}$ would give $3\sqrt6/16$ (\texttt{verify\_2010\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{A cubic with one real root}
+\provenance{official}{\OMS, Q7, including its alternative routes in (iii).}
+\qsummary{(i) Using turning points, show $y=x^3-3qx-q(1+q)$ ($q>0$, $q\ne1$) crosses the $x$-axis once. (ii) With $x=u+q/u$ find a
+quadratic in $u^3$ and the real root. (iii) For $t^2-pt+q=0$ with roots $\alpha,\beta$, show $\alpha^3+\beta^3=p^3-3qp$; if one root is the
+square of the other, relate $p$ and $q$, and find real $p$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{\dd y}{\dd x}=3x^2-3q$
+& \mk{M}{1} & Differentiating. \\
+$=0$ at the turning points, $x=\pm\sqrt q$.
+& \mk{M}{1} & \\
+Substitute back.
+& \mk{M}{1} & Either or both. \\
+At $x=+\sqrt q$: $y=-q(\sqrt q+1)^2<0$ since $q>0$.
+& \mk{E}{1} & Or all terms negative. \\
+At $x=-\sqrt q$: $y=2q\sqrt q-q-q^2=-q(\sqrt q-1)^2$
+& \mk{M}{1} & Completing the square (or equivalent). \\
+$<0$ since $q>0$ \emph{and} $q\ne1$.
+& \mk{E}{1} & Both conditions needed. \\
+Both turning points are below the axis, so the curve crosses it once only.
+& \mk{E}{1} & A sketch may support it. \\
+\mpart{(ii)}
+$x^3=u^3+3uq+3\dfrac{q^2}u+\dfrac{q^3}{u^3}$
+& \mk{B}{1} & \\
+$0=x^3-3qx-q(1+q)$, substituting:
+& \mk{M}{1} & \\
+$u^3+\dfrac{q^3}{u^3}-q(1+q)=0$,
+& \mk{M}{1} & \\
+$(u^3)^2-q(1+q)u^3+q^3=0$.
+& \mk{A}{1} & \\
+$u^3=\dfrac{q(1+q)\pm\sqrt{q^2(1+q)^2-4q^3}}2$
+& \mk{M}{1} & Quadratic formula. \\
+$=\dfrac q2\bigl\{1+q\pm(1-q)\bigr\}=q$ or $q^2$,
+& \mk{M}{1} & Completing the square. \\
+so $u=q^{1/3}$ or $q^{2/3}$, and either gives $x=q^{1/3}+q^{2/3}$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+$\alpha+\beta=p$, $\alpha\beta=q$, so $\alpha^3+\beta^3=(\alpha+\beta)^3-3\alpha\beta(\alpha+\beta)$
+& \mk{M}{1} & \\
+$=p^3-3qp$.
+& \mk{A}{1} & AG. \\
+One root is the square of the other $\iff(\alpha^2-\beta)(\beta^2-\alpha)=0$.
+& \mk{E}{1} & \\
+$(\alpha^2-\beta)(\beta^2-\alpha)=(\alpha\beta)^2+\alpha\beta-(\alpha^3+\beta^3)$
+& \mk{M}{1} & \\
+so $p^3-3qp-q(1+q)=0$.
+& \mk{A}{1} & \\
+This is the cubic of (ii) with $x=p$; $p$ real, so $p=q^{1/3}+q^{2/3}$.
+& \mk{A}{1} & ft (ii)'s final answer only. \\
+\end{marktable}
+\qtotal
+\textbf{Official alternatives for (iii):} find $\alpha^3+\beta^3$ from $\alpha,\beta=\frac12\bigl(p\pm\sqrt{p^2-4q}\bigr)$; or let the roots
+be $\alpha$, $\alpha^2$, so $q=\alpha^3$, $p=\alpha+\alpha^2=q^{1/3}+q^{2/3}$.
+\begin{examnotes}
+\item Report: second most popular and very successful. The commonest loss was failing to show the second turning value is negative.
+\end{examnotes}
+\verified{both turning values; the quadratic in $u^3$ and its roots; $x=q^{1/3}+q^{2/3}$ as the only real root for several $q$; the
+identity and the factored product in (iii) (\texttt{verify\_2010\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Areas between a damped sine and its envelope}
+\provenance{official}{\OMS, Q8. Marks as published; sketch redrawn.}
+\qsummary{Sketch $y=\ee^{-x}$ and $y=\ee^{-x}\sin x$ ($x>0$). With $x_n$ the $n$th point of contact and $A_n$ the enclosed area between
+$x_n$ and $x_{n+1}$, show $A_n=\frac12(\ee^{2\pi}-1)\ee^{-(4n+1)\pi/2}$ and find $\sum_{n\ge1}A_n$.}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=6cm,axis lines=middle,domain=0:10.5,samples=200,xmin=0,xmax=11,ymin=-1.1,ymax=1.15,
+  xtick={3.14159,6.28318,9.42478},xticklabels={$\pi$,$2\pi$,$3\pi$},ytick={-1,1},xlabel={$x$},ylabel={$y$},
+  xticklabel style={above right,font=\small},clip=false,legend pos=outer north east,legend cell align=left]
+\addplot[thick] {exp(-0.25*x)}; \addlegendentry{$C_1:\ y=\ee^{-x}$}
+\addplot[thick,blue] {exp(-0.25*x)*sin(deg(x))}; \addlegendentry{$C_2:\ y=\ee^{-x}\sin x$}
+\addplot[dashed] {-exp(-0.25*x)}; \addlegendentry{$y=-\ee^{-x}$}
+\end{axis}
+\end{tikzpicture}\\
+{\footnotesize Schematic: the decay is drawn much more slowly than $\ee^{-x}$ so that the features can be seen.}
+\end{center}
+
+\begin{marktable}
+\mpart{Sketch}
+$C_1$: exponential decay from $(0,1)$.
+& \mk{G}{1} & \\
+$C_2$ oscillates,
+& \mk{G}{1} & \\
+crosses the $x$-axis every $\pi$,
+& \mk{G}{1} & \\
+and is enveloped between $C_1$ and $-C_1$ (touching $C_1$).
+& \mk{G}{1} & \\
+\mpart{The points of contact}
+The curves meet when $\sin x=1$,
+& \mk{M}{1} & May be implicit. \\
+$x=2k\pi+\frac\pi2$, $k=0,1,2,\dots$
+& \mk{M}{1} & May be implicit. \\
+$x_n=\dfrac{(4n-3)\pi}2$,
+& \mk{A}{1} & \\
+$x_{n+1}=\dfrac{(4n+1)\pi}2$.
+& \mk{A}{1} & \\
+\mpart{The integral}
+By parts: $J=\int\ee^{-x}\sin x\,\dd x$
+& \mk{M}{1} & \\
+$=-\ee^{-x}\cos x-\int\ee^{-x}\cos x\,\dd x$
+& \mk{A}{1} & \\
+$=-\ee^{-x}\cos x-\Bigl\{\ee^{-x}\sin x+\int\ee^{-x}\sin x\,\dd x\Bigr\}$
+& \mk{M}{1} & Second integration by parts. \\
+so $J=-\ee^{-x}(\cos x+\sin x)-J$
+& \mk{M}{1} & ``Looping''. \\
+$J=-\tfrac12\ee^{-x}(\cos x+\sin x)$.
+& \mk{A}{1} & Wherever it appears. \\
+\mpart{The area}
+$A_n=\displaystyle\int_{x_n}^{x_{n+1}}\bigl(\ee^{-x}-\ee^{-x}\sin x\bigr)\dd x$
+& \mk{M}{1} & Ignore limits here. \\
+$=\Bigl[\tfrac12\ee^{-x}(\cos x+\sin x-2)\Bigr]_{x_n}^{x_{n+1}}$
+& \mk{M}{1} & Using the integral above. \\
+$=\frac12\ee^{-\frac12\pi(4n+1)}(0+1-2)-\frac12\ee^{-\frac12\pi(4n-3)}(0+1-2)$
+& \mk{M}{1} & Use of limits. \\
+$=\frac12\ee^{-\frac12\pi(4n+1)}\bigl(\ee^{2\pi}-1\bigr)$.
+& \mk{A}{1} & AG. \\
+\mpart{The sum}
+$A_1=\frac12\ee^{-\frac52\pi}(\ee^{2\pi}-1)$ and $A_{n+1}=\ee^{-2\pi}A_n$, so the sum is geometric.
+& \mk{M}{1} & \\
+$\displaystyle\sum_{n=1}^\infty A_n=\frac{A_1}{1-\ee^{-2\pi}}$
+& \mk{M}{1} & GP sum to infinity. \\
+$=\frac12\ee^{-\pi/2}$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Report: mean just under 11. Sketches rarely showed the envelope or the regular zeros clearly, and the limits $x_n$, $x_{n+1}$ were
+often wrong (the curves \emph{touch} only where $\sin x=1$; where $\sin x=-1$ they do not meet).
+\end{examnotes}
+\verified{the antiderivative; $A_n$ by quadrature for $n=1,\dots,5$; the sum (\texttt{verify\_2010\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{Colliding projectiles}
+\provenance{official}{\OMS, Q9. Marks as published; one typo in the official working corrected.}
+\qsummary{$P_1$ is fired from $A$ towards $B$ at elevation $\alpha$ and at the same instant $P_2$ from $B$ towards $A$ at elevation $\beta$.
+They collide in the air, a horizontal distance $b$ from $B$ and $a$ from $A$, after $P_1$ has passed its greatest height $h$. Show
+$2h\cot\beta<b<4h\cot\beta$ and $2h\cot\alpha<a<4h\cot\alpha$.}
+
+\begin{marktable}
+\mpart{Set-up, speeds $u$ (for $P_1$) and $v$ (for $P_2$)}
+$y_1=ut\sin\alpha-\frac12gt^2$, $x_1=ut\cos\alpha$; similarly $y_2=vt\sin\beta-\frac12gt^2$, $x_2=vt\cos\beta$ (measured from $B$).
+$P_1$ is highest when $\dot y_1=0$
+& \mk{M}{1} & The official text prints $\dot y_2$: a slip. \\
+$t=\dfrac{u\sin\alpha}g$.
+& \mk{A}{1} & \\
+Substituting in $y_1$:
+& \mk{M}{1} & \\
+$h=\dfrac{u^2\sin^2\alpha}{2g}$,
+& \mk{A}{1} & \\
+$u\sin\alpha=\sqrt{2gh}$.
+& \mk{A}{1} & May be implicit. \\
+\mpart{Equal vertical speeds}
+The particles start at the same height and are at the same height again at the collision time $\tau\ne0$:
+$u\tau\sin\alpha-\frac12g\tau^2=v\tau\sin\beta-\frac12g\tau^2$.
+& \mk{E}{1} & \\
+So $u\sin\alpha=v\sin\beta$.
+& \mk{B}{1} & Anywhere. \\
+\mpart{Bounds on $b$}
+$y_2=0$, $t\ne0$:
+& \mk{M}{1} & \\
+$t=\dfrac{2v\sin\beta}g$ (time of flight).
+& \mk{A}{1} & \\
+Collision at $x_2=b$:
+& \mk{M}{1} & \\
+$t=\dfrac b{v\cos\beta}$.
+& \mk{A}{1} & \\
+It happens after the highest point and before landing (both particles share the same times):
+& \mk{M}{1} & Or by distances. \\
+$\dfrac{v\sin\beta}g<\dfrac b{v\cos\beta}<\dfrac{2v\sin\beta}g$.
+& \mk{A}{1} & \\
+$\dfrac{(v\sin\beta)^2}g\cot\beta<b<\dfrac{2(v\sin\beta)^2}g\cot\beta$
+& \mk{M}{1} & Trigonometric work. \\
+Use $u\sin\alpha=v\sin\beta$
+& \mk{M}{1} & \\
+and $u\sin\alpha=\sqrt{2gh}$:
+& \mk{M}{1} & \\
+$2h\cot\beta<b<4h\cot\beta$.
+& \mk{A}{1} & AG, legitimately. \\
+\mpart{Bounds on $a$}
+The particles reach their greatest heights at the same time (same vertical motion),
+& \mk{M}{1} & \\
+and would reach their full ranges at the same time,
+& \mk{M}{1} & \\
+so the same argument from $A$ gives $2h\cot\alpha<a<4h\cot\alpha$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\textbf{Official ruling for the last part:} ``similarly'' with no reason scores 0. Repeating all the working: M1 for a clear intention to
+repeat it, M1 for actually doing it, A1 for legitimately reaching the result.
+\begin{examnotes}
+\item Report: unpopular, with the lowest mean on the paper (under 7). The key observation is the shared vertical motion.
+\end{examnotes}
+\verified{the bounds by randomised trials over speeds and angles satisfying the collision conditions (\texttt{verify\_2010\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Chain of elastic collisions}
+\provenance{official}{\OMS, Q10. Marks as published; working expanded.}
+\qsummary{(i) A particle $B$ of mass $bm$ ($b>1$) at speed $u$ hits $A$ (mass $m$, at rest) elastically; find $A$'s speed and show it cannot
+reach $2u$. (ii) $B_1,\dots,B_n$ with masses $\lambda^{n+1-i}m$ ($\lambda>1$) lie in line before $A$. Show $A$'s speed is unbounded as $n$
+grows, and for $\lambda=4$ find the least $n$ giving more than $20u$.}
+
+\begin{marktable}
+\mpart{(i)}
+Momentum: $bmu=bmv_B+mv_A$.
+& \mk{M}{1}\mk{A}{1} & \\
+Restitution: $u=v_A-v_B$.
+& \mk{B}{1} & \\
+Solving simultaneously:
+& \mk{M}{1} & \\
+$v_A=\dfrac{2bu}{b+1}$ \ \ \ (also $v_B=\dfrac{(b-1)u}{b+1}$).
+& \mk{A}{1} & \\
+$v_A=\dfrac{2u}{1+1/b}<2u$ for every $b$ (though $v_A\to2u$ as $b\to\infty$).
+& \mk{E}{1} & Convincing argument. \\
+\mpart{(ii)}
+Each collision is (i) with mass ratio $b=\lambda$, so $B_2$ leaves with $u_2=\dfrac{2\lambda}{\lambda+1}u$,
+& \mk{M}{1} & Using (i). \\
+$u_3=\Bigl(\dfrac{2\lambda}{\lambda+1}\Bigr)^2u$,
+& \mk{M}{1} & Repeating. \\
+\dots, $u_n=\Bigl(\dfrac{2\lambda}{\lambda+1}\Bigr)^{n-1}u$ (speed of $B_n$),
+& \mk{M}{1} & All the way down. \\
+and $A$ moves with $v=\dfrac{2\lambda}{\lambda+1}u_n$
+& \mk{A}{1} & \\
+$=\Bigl(\dfrac{2\lambda}{\lambda+1}\Bigr)^nu$.
+& \mk{A}{1} & \\
+Since $\dfrac{2\lambda}{\lambda+1}>1$ when $\lambda>1$,
+& \mk{E}{1} & \\
+$v$ can be made as large as we please by taking $n$ large.
+& \mk{E}{1} & \\
+\mpart{$\lambda=4$}
+$v=(\frac85)^nu>20u$
+& \mk{M}{1} & \\
+$\iff n>\dfrac{\log20}{\log(8/5)}$.
+& \mk{A}{1} & \\
+$\log8=3\log2=0.90309$,
+& \mk{M}{1} & Base 10. \\
+$\log5=1-\log2=0.69897$, so $\log\frac85=0.20412$,
+& \mk{M}{1} & \\
+$\log20=1+\log2=1.30103$.
+& \mk{M}{1} & \\
+$6\times0.20412=1.22472<1.30103<7\times0.20412=1.42884$, so the least $n$ is $7$.
+& \mk{A}{1} & \\
+Stated with that justification.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Each ball after a collision keeps moving forwards, more slowly than the one it struck, so no further collisions interrupt the chain.
+The official scheme does not ask for this.
+\item Report: the difficulty was usually a weak numerical justification of $n=7$.
+\end{examnotes}
+\verified{(i); simulation of the whole chain for several $n$ and $\lambda$ (every collision, to the end); the logarithm values and $n=7$
+(\texttt{verify\_2010\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A supported rod}
+\provenance{official}{\OMS, Q11: both its main (Lami) scheme and its alternative (resolving) scheme.}
+\qsummary{A uniform rod $AB$ (length $4L$, weight $W$) at angle $\theta$ to the horizontal rests with its lower end $A$ on a support and is
+held by a string at $C$, $AC=3L$. The reaction at $A$ makes angle $\alpha$ with $AC$ and the string angle $\beta$ with $CA$. Show
+$\cot\alpha=3\tan\theta+2\cot\beta$, and that $\theta=30^\circ$, $\beta=45^\circ$ give $\alpha=15^\circ$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.5,>=Latex]
+\coordinate (A) at (0,0); \coordinate (G) at (150:2); \coordinate (C) at (150:3); \coordinate (B) at (150:4);
+\draw[very thick] (A)--(B);
+\draw[dashed] (A)--(-3,0);
+\draw[->,thick] (G)--++(0,-1.3) node[below] {$W$};
+\draw[->,thick] (C)--++(15:1.8) node[right] {$T$};
+\draw[->,thick] (A)--(135:3.4) node[above] {$R$};
+\draw (-0.6,0) arc (180:150:0.6); \node at (165:0.82) {$\theta$};
+\draw (150:0.9) arc (150:135:0.9); \node at (143:1.15) {$\alpha$};
+\draw ($(C)+(-30:0.45)$) arc (-30:15:0.45); \node at ($(C)+(-6:0.66)$) {$\beta$};
+\node[right] at (A) {$A$}; \node[above left] at (B) {$B$}; \node[below left] at (C) {$C$}; \node[below left] at (G) {$G$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Forces and angles}
+Three forces in equilibrium: their lines of action are concurrent.
+& \mk{M}{1} & \\
+Above the horizontal, $T$ is at angle $\beta-\theta$; $R$ is at $\theta+\alpha$ (to the left). So the angle between $R$ and $W$ is
+$90^\circ+\theta+\alpha$,
+& \mk{A}{1} & \\
+between $T$ and $W$ is $90^\circ+\beta-\theta$, and between $R$ and $T$ is $180^\circ-(\alpha+\beta)$.
+& \mk{A}{1} & \\
+Lami's theorem (or a triangle of forces and the sine rule):
+$\dfrac{T}{\sin(90^\circ+\theta+\alpha)}=\dfrac{R}{\sin(90^\circ+\beta-\theta)}=\dfrac{W}{\sin(180^\circ-\alpha-\beta)}$
+& \mk{M}{3} & \\
+$\dfrac T{\cos(\theta+\alpha)}=\dfrac R{\cos(\beta-\theta)}=\dfrac W{\sin(\alpha+\beta)}$.
+& \mk{A}{1} & \\
+Moments about $A$: $W\cdot2L\cos\theta=T\cdot3L\sin\beta$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Eliminating}
+$T=\dfrac{2W\cos\theta}{3\sin\beta}=\dfrac{W\cos(\theta+\alpha)}{\sin(\alpha+\beta)}$
+& \mk{M}{1} & \\
+$2\cos\theta\sin(\alpha+\beta)=3\sin\beta\cos(\theta+\alpha)$
+& \mk{M}{1} & \\
+$2\cos\theta\sin\alpha\cos\beta+2\cos\theta\cos\alpha\sin\beta=3\sin\beta\cos\theta\cos\alpha-3\sin\beta\sin\theta\sin\alpha$
+& \mk{M}{1} & Expanding. \\
+Divide by $\cos\theta\cos\alpha\cos\beta$: \ $2\tan\alpha+2\tan\beta=3\tan\beta-3\tan\beta\tan\theta\tan\alpha$,
+so $2\tan\alpha+3\tan\alpha\tan\beta\tan\theta=\tan\beta$
+& \mk{M}{1} & \\
+Divide by $\tan\alpha\tan\beta$:
+& \mk{M}{1} & \\
+$2\cot\beta+3\tan\theta=\cot\alpha$.
+& \mk{A}{1} & AG. \\
+\mpart{$\theta=30^\circ$, $\beta=45^\circ$}
+$\cot\alpha=2+3\cdot\dfrac1{\sqrt3}=2+\sqrt3$.
+& \mk{B}{1} & \\
+With $t=\tan15^\circ$: $\tan30^\circ=\dfrac{2t}{1-t^2}$, so $t^2+2\sqrt3\,t-1=0$,
+& \mk{M}{1} & \\
+$t=-\sqrt3\pm2$.
+& \mk{M}{1} & \\
+$t>0$, so $\tan15^\circ=2-\sqrt3$ and $\cot15^\circ=2+\sqrt3$
+& \mk{M}{1} & \\
+hence $\alpha=15^\circ$ ($\alpha$ acute).
+& \mk{A}{1} & Official alternative: $\tan(60^\circ-45^\circ)=2-\sqrt3$, or verification. \\
+\end{marktable}
+\qtotal
+\textbf{Official alternative for the first 15 marks} (the usual candidate route). Relevant correct angles (M1 A1 A1);
+vertically $T\sin(\beta-\theta)+R\sin(\alpha+\theta)=W$ (M1 A1); horizontally $T\cos(\beta-\theta)=R\cos(\alpha+\theta)$ (M1 A1); moments
+$W\cdot2L\cos\theta=T\cdot3L\sin\beta$ (M1 A1) [9]. Eliminate $R$ and $W$ (M1); expand correctly (M1); divide by
+$\cos\theta\cos\alpha\cos\beta$ (M1); multiply out and collect (M1); divide by $\tan\alpha\tan\beta$ (M1); result (A1) [6].
+\begin{examnotes}
+\item The ``cot rule'' applied to $\triangle$ of the concurrent lines also gives the result and is legitimate (the report mentions it).
+\end{examnotes}
+\verified{the equilibrium equations solved numerically for random $\theta,\beta$ against $\cot\alpha=3\tan\theta+2\cot\beta$; the $15^\circ$
+case (\texttt{verify\_2010\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{A two-step density}
+\provenance{official}{\OMS, Q12. Marks as published; working expanded.}
+\qsummary{$X$ has density $a$ on $[0,k)$ and $b$ on $[k,1]$, $a>b>0$, $0<k<1$. Show $a>1$, $b<1$. (i) Show
+$\E(X)=\frac{1-2b+ab}{2(a-b)}$. (ii) Show the median is $\frac1{2a}$ if $a+b\ge2ab$, and find it otherwise. (iii) Show median $<$ mean.}
+
+\begin{marktable}
+The density is non-zero only on $[0,1]$ and the area under it is 1.
+& \mk{M}{1} & Graph or equivalent. \\
+If $a,b$ were both $\le1$ the area would be $<1$, and if both $\ge1$ it would be $>1$; as $a>b$, we have $a>1>b$.
+& \mk{M}{1} & Area compared with 1. \\
+\mpart{(i)}
+$1=\displaystyle\int_0^ka\,\dd x+\int_k^1b\,\dd x$
+& \mk{M}{1} & Total probability. \\
+$=ak+b-bk$
+& \mk{M}{1} & \\
+$k=\dfrac{1-b}{a-b}$.
+& \mk{A}{1} & \\
+$\E(X)=\displaystyle\int_0^kax\,\dd x+\int_k^1bx\,\dd x$
+& \mk{M}{1} & \\
+$=\dfrac{ak^2}2+\dfrac b2-\dfrac{bk^2}2=\dfrac b2+\dfrac{(a-b)}2\Bigl(\dfrac{1-b}{a-b}\Bigr)^2$
+& \mk{M}{1} & Using $k$ in terms of $a,b$. \\
+$=\dfrac{ab-b^2+1-2b+b^2}{2(a-b)}=\dfrac{1-2b+ab}{2(a-b)}$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$M\in(0,k]$ exactly when $ak\ge\frac12$,
+& \mk{M}{1} & Recognising this. \\
+i.e.\ $\dfrac{a-ab}{a-b}\ge\frac12\iff2a-2ab\ge a-b\iff a+b\ge2ab$.
+& \mk{B}{1} & Condition confirmed. \\
+Then $aM=\frac12$, $M=\dfrac1{2a}$.
+& \mk{A}{1} & AG. \\
+If $ak\le\frac12$, i.e.\ $a+b\le2ab$, then $M\in[k,1)$,
+& \mk{M}{1} & \\
+and $(1-M)b=\frac12$ (or $ak+(M-k)b=\frac12$),
+& \mk{M}{1} & \\
+$M=1-\dfrac1{2b}$.
+& \mk{A}{1} & \\
+\mpart{(iii) Case $a+b\ge2ab$}
+$\E(X)-M=\dfrac{1-2b+ab}{2(a-b)}-\dfrac1{2a}$
+& \mk{M}{1} & Correct case. \\
+$=\dfrac{a-2ab+a^2b-a+b}{2a(a-b)}=\dfrac{b(1-a)^2}{2a(a-b)}$
+& \mk{M}{1} & Single fraction, factorised (or an inequality method). \\
+$>0$ since $a>1$, $a>b>0$; so $M<\E(X)$.
+& \mk{A}{1} & \\
+\mpart{(iii) Case $a+b\le2ab$}
+$\E(X)-M=\dfrac{1-2b+ab}{2(a-b)}-1+\dfrac1{2b}$
+& \mk{M}{1} & Correct case. \\
+$=\dfrac{b-2b^2+ab^2-2ab+2b^2+a-b}{2b(a-b)}=\dfrac{a(1-b)^2}{2b(a-b)}$
+& \mk{M}{1} & Single fraction, factorised. \\
+$>0$ since $b<1$; so again $M<\E(X)$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Report: popular, mean about $10\frac12$; the inequality work in (ii) and (iii) was weak.
+\end{examnotes}
+\verified{$k$, $\E(X)$, both medians and both forms of $\E(X)-M$ symbolically; random $(a,b)$ including both cases
+(\texttt{verify\_2010\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Chess challenge strategies}
+\provenance{official}{\OMS, Q13. Marks as published; working expanded.}
+\qsummary{Rosalind must win at least one game against Pardeep (probability $p$ per game) and one against Quentin ($q$), $0<p<q<1$.
+(i) With three games, show she should play Pardeep twice. (ii) With four games (splits 3--1, 2--2, 1--3), show strategy 1 (Pardeep three
+times) is best if $q-p>\frac12$, and give examples with $q-p<\frac12$ where strategy 2 is better and worse than strategy 1.}
+
+\begin{marktable}
+\mpart{(i)}
+Playing Pardeep twice: $\Prob(W)=\Prob(W_PW_Q)+\Prob(L_PW_QW_P)$
+& \mk{M}{1} & Sum of probabilities (or product). \\
+$=pq+(1-p)qp=pq(2-p)$.
+& \mk{A}{1} & \\
+Similarly, Quentin twice: $pq(2-q)$.
+& \mk{B}{1} & ft. \\
+Difference $pq(2-p)-pq(2-q)=pq(q-p)$
+& \mk{M}{1} & Or comparing two sides of an inequality (likewise below). \\
+$>0$ since $q>p$, so she should always play Pardeep twice.
+& \mk{A}{1} & \\
+\mpart{(ii) The three probabilities}
+S1 (P three times): win Q and at least one of the three against P.
+& \mk{M}{1} & Cases. \\
+$w_1=pq+pq(1-p)+pq(1-p)^2=pq(3-3p+p^2)$.
+& \mk{A}{1} & Unsimplified is enough. \\
+S3: $w_3=pq(3-3q+q^2)$.
+& \mk{B}{1} & ft. \\
+S2: $w_2=[1-(1-p)^2][1-(1-q)^2]$ (or by cases)
+& \mk{M}{1} & \\
+$=pq(2-p)(2-q)=pq(4-2p-2q+pq)$.
+& \mk{A}{1} & \\
+\mpart{Strategy 1 beats strategy 3}
+$w_1-w_3=pq(q-p)\bigl(3-(p+q)\bigr)>0$ since $q>p$ and $p+q<2$.
+& \mk{B}{1} & \\
+\mpart{Strategy 1 against strategy 2 when $q-p>\frac12$}
+$w_1-w_2=pq(p^2-p-1-pq+2q)$
+& \mk{M}{1} & \\
+$=pq\bigl[(2-p)(q-p)-(1-p)\bigr]$
+& \mk{M}{1} & \\
+so $w_1>w_2\iff q-p>\dfrac{1-p}{2-p}=1-\dfrac1{2-p}$.
+& \mk{A}{1} & \\
+$q-p>\frac12$ with $q<1$ forces $0<p<\frac12$, so $1-\frac1{2-p}<\frac12<q-p$: choose strategy 1.
+& \mk{E}{1} & \\
+\mpart{Examples with $q-p<\frac12$}
+$w_1-w_2$ has the sign of $(q-p)-\dfrac{1-p}{2-p}$.
+& \mk{M}{1} & A clear method for deciding. \\
+$p=\frac14$, $q=\frac12$: $q-p=\frac14<\frac37=\dfrac{1-p}{2-p}$, so strategy 2 is better than strategy 1.
+& \mk{M}{1}\mk{A}{1} & \\
+$p=\frac14$, $q=\frac34-\varepsilon$ with $\varepsilon<\frac1{14}$
+& \mk{M}{1} & \\
+e.g.\ $p=\frac14$, $q=\frac{11}{16}$: $q-p=\frac7{16}$, with $\frac37<\frac7{16}<\frac12$, so strategy 1 is better than strategy 2.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\textbf{Official alternative:} put $q=p+\frac12+\varepsilon$ ($\varepsilon>0$):
+$w_1-w_2=p(p+\frac12+\varepsilon)\bigl(\frac12p+(2-p)\varepsilon\bigr)>0$.
+\textbf{Official ruling on the examples:} picking $p,q$ and doing nothing with them scores M0; for the M1 they must show $q-p<\frac12$ and
+attempt both probabilities; for the A1 the numerical working must be visible and correct.
+\begin{examnotes}
+\item The examiners note that $\frac12$ is the least $k$ for which $q-p>k$ \emph{always} makes strategy 1 better than strategy 2, since
+$\frac{1-p}{2-p}\to\frac12$ as $p\to0$.
+\item Report: candidates often did not show that their chosen $p,q$ met the conditions.
+\end{examnotes}
+\verified{all five match probabilities by enumerating every sequence of results; the three differences; both examples in exact fractions
+(\texttt{verify\_2010\_S2.py}, Q13).}
+
+\end{document}
