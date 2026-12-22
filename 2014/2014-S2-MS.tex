@@ -1,0 +1,733 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2014}{II}{https://step.maths.org/sites/default/files/stepdbquestions/14/14-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/14/14-S2.tex}
+\newcommand{\MS}{the official 2014 STEP~2 mark scheme (Cambridge Assessment)}
+\newcommand{\SOL}{Cambridge Assessment, \emph{STEP Solutions 2014}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2014}}
+\pgfplotsset{sk/.style={width=0.9\linewidth,height=5.2cm,axis lines=middle,xlabel={$x$},ylabel={$y$},
+  ticks=none,clip=true,every axis plot/.append style={thick,samples=150}}}
+
+\addtolength{\textheight}{1cm}\addtolength{\topmargin}{-0.5cm}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2014}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/14/14-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme (36 pages; file
+``STEP 2 2014 Mark Scheme.pdf'' in the STEP Support Programme's public Google Drive folder of past mark schemes,
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}; the folder's second copy, ``STEP II
+Mark Scheme 2014 all questions.pdf'', has the same text). The mark values, mark types and notes to markers come from that
+scheme. The working has been rewritten for this project and checked against \SOL{} and by computer
+(\texttt{2014/verify/verify\_2014\_S2.py}).
+
+\textbf{This official scheme has real mathematical errors, including a wrong final answer in Q5.} They are listed below and
+corrected in the working. Notes marked ``project note'' are this project's additions, not Cambridge's.
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{95}{74}{64}{30}{6.7&22.9&33.6&82.2}{Source: official \ER. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{Errors and slips in the official scheme (corrected here)}
+No transcription slip was found in the database paper. In the official mark scheme:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q5(ii), wrong answer:} it gives $(y-1)^2+4(y-1)(x+2)-(x+2)^2=9$, which does not even pass through $(1,1)$.
+The correct curve is $(y+1)^2+4(x-2)(y+1)-(x-2)^2=-5$. \textbf{Do not mark from the printed answer.}
+\item \textbf{Q1(ii):} the discriminant is not $8\sin\alpha\sin\beta$; it is $4\bigl(1-(\sin\alpha-\sin\beta)^2\bigr)$, as the
+official \emph{Solutions} say.
+\item \textbf{Q2(i):} the counterexample argument loses a factor of $n$ in its algebra. $\f(x)=x$ does the job at once.
+\item \textbf{Q3(ii):} ends with $x^2+y^2=1$; it should be $x^2+y^2=a^2$.
+\item \textbf{Q7(iii):} replaces the equation by $|2x-a-b|=|2x-c-d|$, which is a different equation. The conclusion is still right.
+\item \textbf{Q9:} the printed marks add to 19, not 20. One mark (for a force diagram) is added by this project.
+\item \textbf{Q12(iii):} ``$F(t)=0$'' should be $F(a)=0$; in (v) the density is written with $x$ for $t$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Three equal lengths in a triangle & Linear iff $\alpha+\beta=120^\circ$; $x=\sqrt2\pm1$; $x=1/\sqrt3$.\\
+2 & An integral inequality and $\pi$ & $\pi^2\le10$; $\pi\le\frac{22}7$, the better estimate.\\
+3 & Curves whose tangents are a fixed distance from $O$ & $y=mx\pm a\sqrt{1+m^2}$ or $x^2+y^2=a^2$.\\
+4 & Substitutions $u=k/x$ & $0$; $\frac\pi2\ln b$; $\frac{\pi}{4a^3}$.\\
+5 & Homogeneous differential equations & $x^2+4xy-y^2=4$; $x^2-4xy-y^2-8x+6y+6=0$.\\
+6 & Partial sums $\sum\frac1r\sin rx$ & Stationary at $(\frac\pi3,\frac{3\sqrt3}4)$, $(\pi,0)$; $S_n\ge0$.\\
+7 & Equations with moduli & $0,1,2$ solutions; then one, or infinitely many iff $a+b=c+d$.\\
+8 & Greatest binomial coefficient & $7$, $6$; $k$, $k$; $a=1$; greatest value $n$ iff $b\ge n$.\\
+9 & Lamina against a rough wall & Upward friction iff $d>\dfrac{a+b\tan\phi}{\tan\theta+\tan\phi}$.\\
+10 & Envelope of trajectories & $Y=\dfrac{u^2}{2g}-\dfrac{gx^2}{2u^2}$; greatest distance $u^2/g$.\\
+11 & Ring on a rail with a hanging particle & $k=\dfrac{\sin\alpha}{(1-\sin\alpha)^2}$; $\ddot x=-g\tan\alpha$.\\
+12 & Hazard functions & $\frac1{a-t}$; $a/t^2$; $\frac{\lambda t^{\lambda-1}}{\theta^\lambda}\ee^{-(t/\theta)^\lambda}$.\\
+13 & First repeated random integer & $\Prob(X=4)=\bigl(1-\frac1n\bigr)\bigl(1-\frac2n\bigr)\frac3n$; two identities.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Three equal lengths in a triangle}
+\provenance{official}{\MS, Q1. The discriminant in (ii) is wrong there and is corrected here.}
+\qsummary{Triangle $ABC$ has $AB=1$ and base angles $\alpha\le\beta$; $P$ on $AC$ and $Q$ on $BC$ have $AP=PQ=QB=x$, with
+$PQ$ at angle $\theta$ to $AB$. (i) Derive a quadratic $(*)$ for $x$, also when $P,Q$ lie on the sides produced. (ii) When is
+$(*)$ linear? Otherwise show its roots are distinct. (iii) Solve and sketch $\alpha=\beta=45^\circ$ and
+$\alpha=30^\circ,\beta=90^\circ$.}
+
+\begin{marktable}
+\mpart{(i)}
+\begin{tikzpicture}[scale=4.6]
+\coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (C) at (50:1);
+\coordinate (P) at (50:0.487); \coordinate (Q) at ($(1,0)+(115:0.487)$);
+\draw[thick] (A)--(B)--(C)--cycle; \draw[thick,blue!70!black] (P)--(Q);
+\draw[dashed] (P)--++(0.45,0);
+\node[below left] at (A) {\footnotesize$A$}; \node[below right] at (B) {\footnotesize$B$};
+\node[above] at (C) {\footnotesize$C$}; \node[left] at (P) {\footnotesize$P$}; \node[right] at (Q) {\footnotesize$Q$};
+\node at (0.13,0.045) {\footnotesize$\alpha$}; \node at (0.88,0.05) {\footnotesize$\beta$};
+\node at (0.53,0.40) {\footnotesize$\theta$};
+\end{tikzpicture}
+\par
+Projecting onto $AB$: $x\cos\alpha+x\cos\theta+x\cos\beta=1$, so $x\cos\theta=1-x\cos\alpha-x\cos\beta$. & \mk{B}{1} & AG. Lengths marked on a diagram are enough.\\
+Heights above $AB$: $x\sin\alpha+x\sin\theta=x\sin\beta$, & \mk{M}{1} & Vertical distances to $P$ and $Q$.\\
+so $x\sin\theta=x(\sin\beta-\sin\alpha)$. & \mk{A}{1} & \\
+Square and add: $x^2=\bigl(1-x\cos\alpha-x\cos\beta\bigr)^2+x^2(\sin\beta-\sin\alpha)^2$. & \mk{M}{1} & \\
+The right side is $1-2x(\cos\alpha+\cos\beta)+x^2\bigl(2+2\cos\alpha\cos\beta-2\sin\alpha\sin\beta\bigr)$, & \mk{M}{1} & Reaching $\cos(\alpha+\beta)$.\\
+so $\bigl(1+2\cos(\alpha+\beta)\bigr)x^2-2(\cos\alpha+\cos\beta)x+1=0$. \hfill$(*)$ & \mk{A}{1} & AG.\\
+\textbf{$P$, $Q$ on the sides produced:}\par
+\begin{tikzpicture}[scale=1.15]
+\coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (C) at (50:0.778);
+\coordinate (P) at (50:3.5); \coordinate (Q) at ($(1,0)+(130:3.5)$);
+\draw[thick] (A)--(B)--(C)--cycle; \draw (A)--(P); \draw (B)--(Q); \draw[thick,blue!70!black] (P)--(Q);
+\node[below left] at (A) {\footnotesize$A$}; \node[below right] at (B) {\footnotesize$B$};
+\node[right] at (C) {\footnotesize$C$}; \node[right] at (P) {\footnotesize$P$}; \node[left] at (Q) {\footnotesize$Q$};
+\end{tikzpicture}
+& \mk{B}{1} & A suitable diagram (or a convincing argument without one).\\
+With $\theta$ the acute angle as drawn, the horizontal relation is $x\cos\alpha+x\cos\beta-x\cos\theta=1$: \ $x\cos\theta$ has changed sign, & \mk{B}{1} & \\
+while $x\sin\theta=x(\sin\beta-\sin\alpha)$ is unchanged, & \mk{B}{1} & \\
+so squaring and adding gives the same equation $(*)$. & \mk{B}{1} & \\
+\mpart{(ii)}
+$(*)$ is linear iff $\cos(\alpha+\beta)=-\tfrac12$, i.e.\ $\alpha+\beta=120^\circ$. & \mk{B}{1} & \\
+Otherwise $\tfrac14\Delta=(\cos\alpha+\cos\beta)^2-1-2\cos(\alpha+\beta)$ & \mk{M}{1} & Calculating the discriminant.\\
+$\quad=\cos^2\alpha+\cos^2\beta+2\sin\alpha\sin\beta-1=1-(\sin\alpha-\sin\beta)^2$. & \mk{M}{1} & A form that is visibly positive.\\
+$\sin\alpha$ and $\sin\beta$ lie in $(0,1]$, so $|\sin\alpha-\sin\beta|<1$, $\Delta>0$ and the roots are real and distinct. & \mk{A}{1} & \\
+\mpart{(iii)(a) $\alpha=\beta=45^\circ$}
+$x^2-2\sqrt2\,x+1=0$, so $x=\sqrt2\pm1$. & \mk{B}{1} & Two values.\\
+\begin{tikzpicture}[scale=3.2]
+\coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (C) at (0.5,0.5);
+\coordinate (P) at (45:0.414); \coordinate (Q) at ($(1,0)+(135:0.414)$);
+\draw[thick] (A)--(B)--(C)--cycle; \draw[thick,blue!70!black] (P)--(Q);
+\node[below left] at (A) {\footnotesize$A$}; \node[below right] at (B) {\footnotesize$B$};
+\node[above] at (C) {\footnotesize$C$}; \node[left] at (P) {\footnotesize$P$}; \node[right] at (Q) {\footnotesize$Q$};
+\node at (0.5,-0.14) {\footnotesize$x=\sqrt2-1$};
+\end{tikzpicture}
+& \mk{B}{1} & A correct diagram with $PQ$ parallel to $AB$.\\
+\begin{tikzpicture}[scale=1.35]
+\coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (C) at (0.5,0.5);
+\coordinate (P) at (45:2.414); \coordinate (Q) at ($(1,0)+(135:2.414)$);
+\draw[thick] (A)--(B); \draw (A)--(P); \draw (B)--(Q); \draw[thick,blue!70!black] (P)--(Q);
+\node[below left] at (A) {\footnotesize$A$}; \node[below right] at (B) {\footnotesize$B$};
+\node[right=3pt] at (C) {\footnotesize$C$}; \node[right] at (P) {\footnotesize$P$}; \node[left] at (Q) {\footnotesize$Q$};
+\node at (0.5,-0.55) {\footnotesize$x=\sqrt2+1$};
+\end{tikzpicture}
+& \mk{B}{1} & Both diagrams correct.\\
+\mpart{(iii)(b) $\alpha=30^\circ$, $\beta=90^\circ$}
+$\alpha+\beta=120^\circ$, so $(*)$ is linear: $-\sqrt3\,x+1=0$, $x=\dfrac1{\sqrt3}$. & \mk{B}{1} & \\
+\begin{tikzpicture}[scale=3.6]
+\coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (C) at (1,0.577);
+\coordinate (P) at (30:0.577);
+\draw[thick] (A)--(B)--(C)--cycle; \draw[thick,blue!70!black] (P)--(C);
+\fill (P) circle (0.5pt);
+\node[below left] at (A) {\footnotesize$A$}; \node[below right] at (B) {\footnotesize$B$};
+\node[above] at (C) {\footnotesize$C=Q$}; \node[above left] at (P) {\footnotesize$P$};
+\end{tikzpicture}
+& \mk{B}{1} & $P$ the mid-point of $AC$.\\
+$AC=2/\sqrt3$, so $P$ is the mid-point of $AC$; $BC=1/\sqrt3$, so $Q$ is at $C$. & \mk{B}{1} & $Q$ at the same point as $C$.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the coordinates $P=(x\cos\alpha,x\sin\alpha)$, $Q=(1-x\cos\beta,x\sin\beta)$ give $PQ^2=x^2$, and hence
+$(*)$, whether $x<AC$ or not. This is a complete answer to both cases of (i).
+\item The report: many diagrams put $P$ higher than $Q$; the ``produced'' case caused much difficulty; few justified
+$\Delta>0$ (some allowed $\Delta=0$); in (iii) some sketched the quadratic instead of the triangle, and many missed $Q=C$.
+\end{examnotes}
+\verified{$(*)$ against $|PQ|=x$ symbolically; the discriminant identity; positivity on a grid of angles; both special cases and the positions of $P$ and $Q$.}
+
+%% =====================================================================
+\question{2}{An integral inequality and estimates for $\pi$}
+\provenance{official}{\MS, Q2. The counterexample in (i) has been replaced, because the official algebra is wrong.}
+\qsummary{The inequality $(*)$: $\int_0^\pi\f^2\le\int_0^\pi\f'^2$. (i) Show it holds for $\sin nx$, and that it can fail if
+$\f(0)\ne0$ or $\f(\pi)\ne0$. (ii) Assuming it for all $\f$ vanishing at $0$ and $\pi$, use a quadratic and then
+$p\sin\frac x2+q\cos\frac x2+r$ to bound $\pi$, and compare the two bounds.}
+
+\begin{marktable}
+\mpart{(i)}
+$\int_0^\pi\sin^2nx\,\dd x=\tfrac12\int_0^\pi(1-\cos2nx)\,\dd x$ & \mk{M}{1} & Double-angle substitution.\\
+$=\Bigl[\tfrac x2-\tfrac{\sin2nx}{4n}\Bigr]_0^\pi=\dfrac\pi2$. & \mk{A}{1} & \\
+$\f'=n\cos nx$, and $\int_0^\pi n^2\cos^2nx\,\dd x=\dfrac{n^2\pi}2$. & \mk{A}{1} & \\
+$n\ge1$, so $\dfrac\pi2\le\dfrac{n^2\pi}{2}$: $(*)$ is satisfied. & \mk{B}{1} & \\
+\textbf{$\f(0)=0$, $\f(\pi)\ne0$:} take $\f(x)=x$. Evaluate both sides: $\int_0^\pi x^2\dd x=\dfrac{\pi^3}3$ and $\int_0^\pi1\,\dd x=\pi$. & \mk{M}{1} & Integrals must be attempted.\\
+$\dfrac{\pi^3}{3}>\pi$ because $\pi^2>3$, so $(*)$ fails. & \mk{A}{1} & \\
+\textbf{$\f(\pi)=0$, $\f(0)\ne0$:} take $g(x)=\pi-x$. Evaluate both sides for $g$. & \mk{M}{1} & \\
+The integrals are the same as for $x$, so $(*)$ fails again. & \mk{A}{1} & \\
+\mpart{(ii)}
+To use $(*)$ we need $\f(0)=\f(\pi)=0$: take $\f(x)=x^2-\pi x$. & \mk{B}{1} & Any multiple will do.\\
+$\int_0^\pi\f^2=\int_0^\pi(x^4-2\pi x^3+\pi^2x^2)\,\dd x=\dfrac{\pi^5}{30}$. & \mk{B}{1} & \\
+$\int_0^\pi\f'^2=\int_0^\pi(2x-\pi)^2\dd x=\dfrac{\pi^3}3$. & \mk{B}{1} & \\
+$\dfrac{\pi^5}{30}\le\dfrac{\pi^3}{3}$, so $\pi^2\le10$. & \mk{B}{1} & AG.\\
+For $\f=p\sin\frac x2+q\cos\frac x2+r$: \ $\f(0)=q+r=0$ and $\f(\pi)=p+r=0$. & \mk{M}{1} & \\
+So $p=q=-r$; take $p=q=1$, $r=-1$. & \mk{A}{1} & Official takes $p=q=2$, $r=-2$.\\
+$\f^2=2+\sin x-2\sin\frac x2-2\cos\frac x2$; integrate: & \mk{M}{1} & \\
+$\int_0^\pi\f^2=\Bigl[2x-\cos x+4\cos\tfrac x2-4\sin\tfrac x2\Bigr]_0^\pi=2\pi-6$. & \mk{A}{1} & \\
+$\f'=\tfrac12\bigl(\cos\frac x2-\sin\frac x2\bigr)$, $\f'^2=\tfrac14(1-\sin x)$; integrate: & \mk{M}{1} & \\
+$\int_0^\pi\f'^2=\tfrac14(\pi-2)$. & \mk{A}{1} & \\
+$2\pi-6\le\tfrac14(\pi-2)$, so $7\pi\le22$, $\pi\le\dfrac{22}{7}$. & \mk{B}{1} & \\
+$\bigl(\tfrac{22}7\bigr)^2=\tfrac{484}{49}<10$, so this is the better estimate for $\pi^2$. & \mk{B}{1} & Comparison justified.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the official scheme looks for a small non-integer $n$ in $\sin nx$. Its condition should read
+$\sin2n\pi<\dfrac{2\pi n(1-n^2)}{n^2+1}$; the factor $n$ is missing. $\f=\sin\frac x2$ (or $\cos\frac x2$) is a clean
+example: $\int\f^2=\frac\pi2>\int\f'^2=\frac\pi8$. The official \emph{Solutions} use $\f(x)=x$, as above.
+\item The report: popular. Some counterexamples were not shown to have the required end values; many put a general
+quadratic into $(*)$ instead of choosing the coefficients.
+\end{examnotes}
+\verified{all integrals symbolically, the counterexamples numerically, and both bounds.}
+
+%% =====================================================================
+\question{3}{Tangents at a fixed distance from the origin}
+\provenance{official}{\MS, Q3. The final equation in (ii) is misprinted there.}
+\qsummary{(i) Show the distance from $O$ to $y=mx+c$ $(c\ge0)$ is $c/\sqrt{m^2+1}$. (ii) Every tangent to a curve $C$ is at
+distance $a$ from $O$: derive $(y-xy')^2=a^2(1+y'^2)$ and show $C$ is locally a line $y=mx\pm a\sqrt{1+m^2}$ or the circle
+$x^2+y^2=a^2$. (iii) Sketch a continuous $C$, made of an arc and two lines, with no vertical tangent.}
+
+\begin{marktable}
+\mpart{(i)}
+Sketch: the line cuts the axes at $(-c/m,0)$ and $(0,c)$; draw the perpendicular $d$ from $O$. & \mk{B}{1} & Diagram with the shortest distance.\\
+The hypotenuse has length $\dfrac{c}{|m|}\sqrt{m^2+1}$. & \mk{B}{1} & \\
+Similar triangles: $\dfrac{d}{c}=\dfrac{c/|m|}{(c/|m|)\sqrt{m^2+1}}$, & \mk{M}{1} & Or: meet $y=mx+c$ with $y=-x/m$.\\
+so $d=c(m^2+1)^{-1/2}$ (and for $m=0$ the distance is plainly $c$). & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+The tangent at $P$ has gradient $y'$, & \mk{M}{1} & \\
+and meets the $y$-axis at height $y-xy'$. & \mk{A}{1} & \\
+By (i), applied with $|c|$: \ $a=\dfrac{|y-xy'|}{\sqrt{1+y'^2}}$, & \mk{M}{1} & \\
+so $(y-xy')^2=a^2(1+y'^2)$. \hfill$(*)$ & \mk{A}{1} & AG.\\
+Differentiate: $2(y-xy')(y'-y'-xy'')=2a^2y'y''$, & \mk{M}{1} & One side correct.\\
+i.e.\ $-2x(y-xy')\,y''=2a^2y'y''$. & \mk{A}{1} & Both sides correct.\\
+$y''\bigl(a^2y'+x(y-xy')\bigr)=0$. & \mk{B}{1} & Factorised.\\
+\textbf{Case $y''=0$:} $y=mx+c$, & \mk{M}{1} & \\
+and (i) gives $|c|=a\sqrt{1+m^2}$: \ $y=mx\pm a\sqrt{1+m^2}$. & \mk{A}{1} & The negative sign must be justified.\\
+\textbf{Case $a^2y'+x(y-xy')=0$:} $(a^2-x^2)\,y'=-xy$, so $\displaystyle\int\frac{\dd y}{y}=-\int\frac{x}{a^2-x^2}\dd x$. & \mk{M}{1} & Separating variables.\\
+$\ln|ky|=\tfrac12\ln|a^2-x^2|$. & \mk{A}{1} & \\
+$k^2y^2=\pm(a^2-x^2)$. & \mk{M}{1} & Removing logarithms.\\
+Putting this into $(*)$: a real solution needs $|x|<a$ and $k^2=1$, so $x^2+y^2=a^2$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+An arc of $x^2+y^2=a^2$, & \mk{B}{1} & Centre $O$, radius $a$.\\
+that does not reach the points $(\pm a,0)$, where the tangent is vertical, & \mk{B}{1} & No vertical tangent.\\
+continued at each end by the tangent line there.
+\par\smallskip
+\begin{tikzpicture}[scale=1.5]
+\draw[->] (-2,0)--(2,0) node[right] {\footnotesize$x$}; \draw[->] (0,-0.4)--(0,1.5) node[above] {\footnotesize$y$};
+\draw[dashed,black!50] (0,0) circle (1);
+\draw[very thick,blue!70!black] (-1.8,-0.386)--(135:1) arc (135:45:1)--(1.8,-0.386);
+\fill (135:1) circle (1pt) (45:1) circle (1pt);
+\end{tikzpicture}
+& \mk{B}{1} & Lines leave both ends of the arc tangentially.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: without logarithms, put $p=y-xy'$. Then $y'=-xp/a^2$ and $(*)$ gives $p^2(a^2-x^2)=a^4$, so
+$y=p+xy'=p(a^2-x^2)/a^2$ and $y^2=a^2-x^2$. This also fixes the constant.
+\item The report: many found the circle but ignored the case $y''=0$; in (iii) the condition on vertical tangents was
+often missed.
+\end{examnotes}
+\verified{the distance formula; the factorisation symbolically; that both families satisfy $(*)$; and that the sketched curve has distance $a$ from every tangent.}
+
+%% =====================================================================
+\question{4}{Substitutions of the form $u=k/x$}
+\provenance{official}{\MS, Q4.}
+\qsummary{(i) Use $u=1/x$ to show $\int_{1/b}^b\frac{x\ln x}{(a^2+x^2)(a^2x^2+1)}\dd x=0$. (ii) Similarly show
+$\int_{1/b}^b\frac{\arctan x}x\dd x=\frac\pi2\ln b$. (iii) From $\int_0^\infty\frac{\dd x}{a^2+x^2}=\frac\pi{2a}$ and $u=k/x$, show
+$\int_0^\infty\frac{\dd x}{(a^2+x^2)^2}=\frac\pi{4a^3}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$x=1/b$, $b$ become $u=b$, $1/b$. & \mk{B}{1} & Limits.\\
+$\dfrac{\dd x}{\dd u}=-\dfrac1{u^2}$. & \mk{B}{1} & \\
+$I=\displaystyle\int_b^{1/b}\frac{\frac1u\ln\frac1u}{\bigl(a^2+\frac1{u^2}\bigr)\bigl(\frac{a^2}{u^2}+1\bigr)}\Bigl(-\frac1{u^2}\Bigr)\dd u$ & \mk{M}{1} & Substituted throughout.\\
+Multiply numerator and denominator by $u^4$, & \mk{M}{1} & \\
+and use $\ln\frac1u=-\ln u$: $\displaystyle I=-\int_{1/b}^b\frac{u\ln u}{(a^2u^2+1)(a^2+u^2)}\dd u$. & \mk{M}{1} & \\
+So $I=-I$, hence $I=0$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$J=\displaystyle\int_b^{1/b}u\arctan\tfrac1u\Bigl(-\frac1{u^2}\Bigr)\dd u$ & \mk{M}{1} & \\
+$=\displaystyle\int_{1/b}^b\frac{\arctan(1/u)}{u}\dd u$. & \mk{A}{1} & \\
+Since $u>0$, $\arctan\frac1u=\frac\pi2-\arctan u$, & \mk{M}{1} & \\
+so $J=\displaystyle\int_{1/b}^b\Bigl(\frac{\pi}{2u}-\frac{\arctan u}{u}\Bigr)\dd u$, & \mk{A}{1} & \\
+giving $2J=\displaystyle\int_{1/b}^b\frac{\pi}{2u}\dd u$. & \mk{A}{1} & \\
+$2J=\tfrac\pi2\Bigl[\ln u\Bigr]_{1/b}^b=\pi\ln b$, & \mk{M}{1} & \\
+$J=\dfrac{\pi\ln b}2$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+With $u=k/x$: $K=\displaystyle\int_\infty^0\frac{1}{(a^2+k^2/u^2)^2}\Bigl(-\frac k{u^2}\Bigr)\dd u$ & \mk{M}{1} & \\
+$=\displaystyle\int_0^\infty\frac{ku^2}{(a^2u^2+k^2)^2}\dd u$. & \mk{A}{1} & \\
+Choose $k=a^2$: & \mk{B}{1} & \\
+$K=\dfrac1{a^2}\displaystyle\int_0^\infty\frac{u^2}{(a^2+u^2)^2}\dd u$. Split $u^2=(a^2+u^2)-a^2$: & \mk{M}{1} & \\
+$K=\dfrac1{a^2}\displaystyle\int_0^\infty\frac{\dd u}{a^2+u^2}-\int_0^\infty\frac{\dd u}{(a^2+u^2)^2}$. & \mk{A}{1} & \\
+So $K=\dfrac{\pi}{2a^3}-K$, & \mk{M}{1} & Using the given result.\\
+$K=\dfrac{\pi}{4a^3}$. & \mk{A}{1} & AG; a convincing solution.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: (ii) caused most difficulty, especially the relation between $\arctan x$ and $\arctan(1/x)$; many tried
+integration by parts in (iii).
+\end{examnotes}
+\verified{all three integrals by quadrature for several $a$ and $b$.}
+
+%% =====================================================================
+\question{5}{Homogeneous differential equations}
+\provenance{official}{\MS, Q5. \textbf{The official answer to (ii) is wrong}; the working here is corrected.}
+\qsummary{Write down $\dd y/\dd x$ when $y=xu$. (i) Solve $\frac{\dd y}{\dd x}=\frac{2y+x}{y-2x}$ through $(1,1)$, as a
+quadratic in $x,y$. (ii) Shift variables to solve $\frac{\dd y}{\dd x}=\frac{x-2y-4}{2x+y-3}$ through $(1,1)$.}
+
+\begin{marktable}
+$\dfrac{\dd y}{\dd x}=x\dfrac{\dd u}{\dd x}+u$. & \mk{B}{1} & \\
+\mpart{(i)}
+$x\dfrac{\dd u}{\dd x}+u=\dfrac{2xu+x}{xu-2x}$ & \mk{M}{1} & \\
+$=\dfrac{2u+1}{u-2}$. & \mk{A}{1} & $x$ cancelled.\\
+$x\dfrac{\dd u}{\dd x}=\dfrac{2u+1-u(u-2)}{u-2}$ & \mk{M}{1} & \\
+$=\dfrac{1+4u-u^2}{u-2}$. & \mk{A}{1} & \\
+$\displaystyle\int\frac{u-2}{1+4u-u^2}\dd u=\int\frac{\dd x}{x}$ & \mk{M}{1} & Separate and integrate.\\
+$-\tfrac12\ln|1+4u-u^2|=\ln|kx|$. & \mk{A}{1} & \\
+At $(1,1)$, $u=1$: \ $-\tfrac12\ln4=\ln|k|$, & \mk{M}{1} & \\
+$|k|=\tfrac12$. & \mk{A}{1} & \\
+$1+4u-u^2=4/x^2$; put $u=y/x$, & \mk{M}{1} & \\
+$x^2+4xy-y^2=4$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$x=X+a$, $y=Y+b$. Since $\dfrac{\dd X}{\dd x}=1$ and $\dfrac{\dd Y}{\dd x}=\dfrac{\dd y}{\dd x}$, & \mk{M}{1} & Justifying $\frac{\dd Y}{\dd X}=\frac{\dd y}{\dd x}$.\\
+$\dfrac{\dd Y}{\dd X}=\dfrac{\dd y}{\dd x}$. & \mk{A}{1} & \\
+The constants vanish if $a-2b-4=0$ and $2a+b-3=0$. & \mk{B}{1} & \\
+Solving: & \mk{M}{1} & \\
+$a=2$, $b=-1$, so $X=x-2$, $Y=y+1$. & \mk{A}{1} & \\
+$\dfrac{\dd Y}{\dd X}=\dfrac{X-2Y}{2X+Y}$, so $\dfrac{\dd X}{\dd Y}=\dfrac{2X+Y}{X-2Y}$: the equation of (i) with $x\to Y$, $y\to X$. & \mk{B}{1} & \\
+Hence $Y^2+4XY-X^2=c$. & \mk{B}{1} & \\
+At $(x,y)=(1,1)$: $X=-1$, $Y=2$, so $c=4-8-1=-5$. & \mk{M}{1} & Back to $x,y$ and use the point.\\
+$(y+1)^2+4(x-2)(y+1)-(x-2)^2=-5$, i.e.\ $x^2-4xy-y^2-8x+6y+6=0$. & \mk{A}{1} & \textbf{Corrected}; see the note.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{The printed official answer is wrong.} It uses $(y-1)$ and $(x+2)$ where $(y+1)$ and $(x-2)$ are needed, and
+states $c=9$. At $(1,1)$ its left side is $-9$. The official \emph{Solutions} give $a=2$, $b=-1$ correctly.
+\item The report: the most popular question with the highest average. Many got the constant wrong in (i); in (ii) some used
+$(X,Y)=(1,1)$ instead of $(-1,2)$.
+\end{examnotes}
+\verified{both curves satisfy their differential equations (implicit differentiation) and pass through $(1,1)$; the printed official curve does not.}
+
+%% =====================================================================
+\question{6}{A sine series that is never negative}
+\provenance{official}{\MS, Q6.}
+\qsummary{Prove $\cos x+\dots+\cos nx=\frac{\sin(n+\frac12)x-\sin\frac12x}{2\sin\frac12x}$. Let
+$S_n(x)=\sum_{r=1}^n\frac1r\sin rx$ on $[0,\pi]$. (i) Stationary points and sketch of $S_2$. (ii) At a stationary point of
+$S_n$ show $S_n\ge S_{n-1}$, and deduce positivity is inherited. (iii) Prove $S_n\ge0$.}
+
+\begin{marktable}
+$\sin(r+\tfrac12)x-\sin(r-\tfrac12)x$ & \mk{M}{1} & $\sin(A\pm B)$.\\
+$=2\cos rx\,\sin\tfrac12x$. & \mk{A}{1} & \\
+Sum from $r=1$ to $n$; the left side telescopes: $2\sin\tfrac12x\displaystyle\sum_{r=1}^n\cos rx=\sin(n+\tfrac12)x-\sin\tfrac12x$. & \mk{M}{1} & \\
+Divide by $2\sin\frac12x\ne0$. & \mk{A}{1} & AG.\\
+\mpart{(i)}
+$S_2'(x)=\cos x+\cos2x$. & \mk{B}{1} & \\
+$=2\cos^2x+\cos x-1$ & \mk{M}{1} & \\
+$=(2\cos x-1)(\cos x+1)=0$, so $\cos x=\tfrac12$ or $-1$: & \mk{M}{1} & \\
+stationary points $\bigl(\tfrac\pi3,\tfrac{3\sqrt3}4\bigr)$ and $(\pi,0)$. & \mk{A}{1} & \\
+\begin{tikzpicture}\begin{axis}[sk,xmin=-0.2,xmax=3.6,ymin=-0.25,ymax=1.6]
+\addplot[blue!70!black,domain=0:3.1416] {sin(deg(x))+0.5*sin(deg(2*x))};
+\fill (axis cs:1.047,1.299) circle (1.5pt) node[above right] {\footnotesize$(\frac\pi3,\frac{3\sqrt3}4)$};
+\fill (axis cs:3.1416,0) circle (1.5pt) node[above] {\footnotesize$\pi$};
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & Both stationary points and no others; flat at $\pi$.\\
+\mpart{(ii)}
+$S_n'(x)=\cos x+\cos2x+\dots+\cos nx$ & \mk{B}{1} & \\
+$=\dfrac{\sin(n+\frac12)x-\sin\frac12x}{2\sin\frac12x}$. & \mk{B}{1} & Using the stem.\\
+At $x_0$: $\sin(n+\frac12)x_0=\sin\frac12x_0$, so $\sin nx_0\cos\tfrac12x_0+\cos nx_0\sin\tfrac12x_0$ & \mk{M}{1} & \\
+$=\sin\tfrac12x_0$. & \mk{A}{1} & \\
+$0<x_0<\pi$, so $\sin\frac12x_0\ne0$ and $\cos\frac12x_0\ne0$. & \mk{B}{1} & Division justified.\\
+Hence $\sin nx_0=(1-\cos nx_0)\tan\frac12x_0$. & \mk{B}{1} & AG.\\
+$S_n(x)=S_{n-1}(x)+\frac1n\sin nx$. & \mk{B}{1} & \\
+$1-\cos nx_0\ge0$ and $\tan\frac12x_0>0$, so $\sin nx_0\ge0$ and $S_n(x_0)\ge S_{n-1}(x_0)$. & \mk{B}{1} & Clear explanation.\\
+If $S_{n-1}>0$ on $(0,\pi)$: $S_n(0)=S_n(\pi)=0$, and if $S_n$ were $\le0$ somewhere inside, it would have an interior
+minimum $x_0$ with $S_n(x_0)\le0$. But there $S_n(x_0)\ge S_{n-1}(x_0)>0$. So $S_n>0$ on $(0,\pi)$. & \mk{B}{1} & Justification of the deduction.\\
+\mpart{(iii)}
+$S_1(x)=\sin x>0$ on $(0,\pi)$. & \mk{M}{1} & The base case.\\
+By (ii) and induction $S_n>0$ on $(0,\pi)$ for all $n$; with $S_n(0)=S_n(\pi)=0$, $S_n\ge0$ on $[0,\pi]$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: if $S_n$ takes a value $\le0$ inside $(0,\pi)$ then its minimum over $[0,\pi]$ is $\le0$ and can be
+taken at an interior point; this covers the case where the minimum equals the end value $0$.
+\item The report: the first result was done in several ways; many struggled to explain (ii).
+\end{examnotes}
+\verified{the cosine sum, the stationary points, the identity at numerically located stationary points for $n\le10$, and $S_n\ge0$ on a fine grid for $n\le60$.}
+
+%% =====================================================================
+\question{7}{Equations involving moduli}
+\provenance{official}{\MS, Q7. The reasoning for (iii) is wrong there; it is replaced.}
+\qsummary{(i) Sketch $\f(x)=|x-a|+|x-b|$ $(a<b)$ and $|2x-a-b|$, and name a quadrilateral. (ii) Show graphically that
+$|x-a|+|x-b|=|x-c|$ has $0$, $1$ or $2$ solutions. (iii) Count the solutions of $|x-a|+|x-b|=|x-c|+|x-d|$ with $c<d$ and
+$d-c<b-a$.}
+
+\begin{marktable}
+\mpart{(i)}
+\begin{tikzpicture}\begin{axis}[sk,xmin=-1.6,xmax=4.8,ymin=-0.7,ymax=4.6]
+\addplot[blue!70!black,domain=-1:1] {4-2*x}; \addplot[blue!70!black,domain=1:3] {2};
+\addplot[blue!70!black,domain=3:4.3] {2*x-4};
+\addplot[red!70!black,dashed,domain=-0.3:4.3] {abs(2*x-4)};
+\draw (axis cs:1,0)--(axis cs:1,2) (axis cs:3,0)--(axis cs:3,2);
+\node[below] at (axis cs:1,0) {\footnotesize$a$}; \node[below] at (axis cs:3,0) {\footnotesize$b$};
+\node at (axis cs:4.1,1.9) {\footnotesize$y=\f(x)$};
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & $\f$: two sloping parts joined by a horizontal part.\\
+$g(x)=|2x-a-b|$ is a V shape (dashed), & \mk{B}{1} & Two sloping parts.\\
+touching the $x$-axis at $\frac12(a+b)$, & \mk{B}{1} & \\
+with sides parallel to the sloping parts of $\f$, & \mk{B}{1} & \\
+and in fact coinciding with them for $x\le a$ and $x\ge b$. & \mk{B}{1} & Overlap shown.\\
+Gradient $-2$ for $x<a$ and $2$ for $x>b$, & \mk{B}{1} & \\
+$0$ for $a<x<b$. & \mk{B}{1} & \\
+$\f(a)=\f(b)=b-a$, so the quadrilateral is a \textbf{square}. & \mk{B}{1} & Not just ``rectangle''.\\
+\mpart{(ii) $\;y=|x-c|$ is a V with gradients $\pm1$ and vertex $(c,0)$}
+\begin{tikzpicture}\begin{axis}[sk,xmin=-1.6,xmax=5.6,ymin=-0.7,ymax=4.6]
+\addplot[blue!70!black,domain=-0.3:1] {4-2*x}; \addplot[blue!70!black,domain=1:3] {2};
+\addplot[blue!70!black,domain=3:4.5] {2*x-4};
+\addplot[red!70!black,domain=-1.5:5.3] {abs(x-3)};
+\node[below] at (axis cs:3,0) {\footnotesize$c=b$}; \node[below] at (axis cs:1,0) {\footnotesize$a$};
+\fill (axis cs:1,2) circle (1.5pt);
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & The borderline case $c=a$ or $c=b$.\\
+If $c=b$ the V passes through the corner $(a,b-a)$ and meets $\f$ only there: one solution. & \mk{B}{1} & \\
+Likewise $c=a$ gives only $x=b$. & \mk{B}{1} & The second one-solution case.\\
+If $c<a$ the V crosses $\f$ twice (at $x=b-a+c$ or $x=\frac{a+b+c}{3}$, and at $x=a+b-c$): two solutions. & \mk{B}{1} & \\
+If $c>b$, by symmetry: two solutions. & \mk{B}{1} & \\
+If $a<c<b$ the V lies below $\f$ everywhere: no solutions. & \mk{B}{1} & \\
+\mpart{(iii) $\;g(x)=|x-c|+|x-d|$ has the same shape, flat at height $d-c<b-a$}
+\begin{tikzpicture}\begin{axis}[sk,xmin=-1,xmax=8,ymin=-0.7,ymax=8.6,height=5cm]
+\addplot[blue!70!black,domain=-0.8:1] {6-2*x}; \addplot[blue!70!black,domain=1:5] {4};
+\addplot[blue!70!black,domain=5:7] {2*x-6};
+\addplot[red!70!black,domain=0.8:4] {10-2*x}; \addplot[red!70!black,domain=4:6] {2};
+\addplot[red!70!black,domain=6:7.8] {2*x-10};
+\fill (axis cs:3,4) circle (1.5pt);
+\node[below] at (axis cs:1,0) {\footnotesize$a$}; \node[below] at (axis cs:4,0) {\footnotesize$c$};
+\node[below] at (axis cs:5,0) {\footnotesize$b$}; \node[below] at (axis cs:6,0) {\footnotesize$d$};
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & A sketch of a typical case.\\
+Compare $\f(x)=\max\bigl(b-a,\,|2x-a-b|\bigr)$ with $g(x)=\max\bigl(d-c,\,|2x-c-d|\bigr)$. & \mk{B}{1} & Both graphs considered.\\
+Their outer arms are those of $|2x-a-b|$ and $|2x-c-d|$, translates of one another. & \mk{B}{1} & \\
+If the centres agree the outer arms coincide; if not they are parallel, and $\f-g$ changes sign exactly once. So there are either infinitely many solutions or just one. & \mk{B}{1} & \\
+If $a+b=c+d$: infinitely many, namely every $x\le a$ and every $x\ge b$. & \mk{B}{1} & Condition identified.\\
+If $a+b\ne c+d$: exactly one solution. & \mk{B}{1} & All other cases.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note, a proof of ``exactly one''. Let $c+d>a+b$. On $[c,d]$, $g=d-c<b-a\le\f$, and for $x\ge d$,
+$g(x)=2x-c-d<2x-a-b\le\f(x)$; so solutions have $x<c$, where $g=c+d-2x$. If $(c+d)-(a+b)\le2(b-a)$ the solution is
+$x=\frac12(c+d-b+a)$, on the flat part of $\f$; if $(c+d)-(a+b)\ge2(b-a)$ it is $x=\frac14(a+b+c+d)$, on the right arm.
+The two agree at the boundary. The case $c+d<a+b$ follows by $x\to-x$.
+\item The official text, ``consider $|2x-a-b|$ and $|2x-c-d|$'', ignores the flat parts: that equation has different roots.
+\item The report: many called the quadrilateral a rectangle, and few used (i) in (iii).
+\end{examnotes}
+\verified{the number and location of solutions of (ii) and (iii) on large random samples of rational $a,b,c,d$, including every boundary case.}
+
+%% =====================================================================
+\question{8}{The greatest binomial coefficient}
+\provenance{official}{\MS, Q8.}
+\qsummary{$c_r$ is the coefficient of $x^r$ in $(a+bx)^n$ ($a,b,n$ positive integers), greatest at $r=m$. Show
+$\frac{b(n+1)}{a+b}-1\le m\le\frac{b(n+1)}{a+b}$. $G(n,a,b)$ is the (larger) maximising $m$. (i) $G(9,1,3)$, $G(9,2,3)$.
+(ii) $G(2k,a,a)$, $G(2k-1,a,a)$. (iii) A value of $a$ making $G$ greatest. (iv) The greatest $G(n,1,b)$, and for which $b$.}
+
+\begin{marktable}
+$c_r=\dbinom nr a^{n-r}b^r$. & \mk{B}{1} & \\
+$\dfrac{c_{r+1}}{c_r}$ \; for $0\le r<n$: & \mk{M}{1} & \\
+$=\dfrac{b(n-r)}{a(r+1)}$. & \mk{A}{1} & \\
+This exceeds $1$ iff $b(n-r)>a(r+1)$, & \mk{M}{1} & Comparing with 1.\\
+i.e.\ iff $r<\dfrac{nb-a}{a+b}$. & \mk{A}{1} & \\
+It equals $1$ if $r=\frac{nb-a}{a+b}$ and is less than $1$ if $r$ is larger, so $c_r$ rises, then falls. & \mk{B}{1} & \\
+Hence $m$ is the first integer above $\frac{nb-a}{a+b}$ (and, if that number is an integer, it too), so
+$\dfrac{nb-a}{a+b}\le m\le\dfrac{nb-a}{a+b}+1$, i.e.\ $\dfrac{b(n+1)}{a+b}-1\le m\le\dfrac{b(n+1)}{a+b}$. & \mk{B}{1} & AG.\\
+The interval has length $1$: it holds one integer, or two consecutive integers (its end points). & \mk{B}{1} & \\
+\mpart{(i)}
+$\frac{13}{2}\le m\le\frac{15}2$ & \mk{M}{1} & \\
+so $G(9,1,3)=7$. & \mk{A}{1} & \\
+$5\le m\le6$ (and $c_5=c_6$) & \mk{M}{1} & \\
+so $G(9,2,3)=6$. & \mk{A}{1} & The larger value.\\
+\mpart{(ii)}
+$k-\frac12\le m\le k+\frac12$ & \mk{M}{1} & \\
+so $G(2k,a,a)=k$. & \mk{A}{1} & \\
+$k-1\le m\le k$ & \mk{M}{1} & \\
+so $G(2k-1,a,a)=k$. & \mk{A}{1} & The larger value.\\
+\mpart{(iii)}
+$\frac{b(n+1)}{a+b}$ is largest when $a+b$ is smallest, so $a=1$ gives the greatest $G$. & \mk{B}{1} & $a$ is a positive integer.\\
+\mpart{(iv)}
+$G(n,1,b)\le n$. & \mk{B}{1} & \\
+$G=n$ needs $\dfrac{b(n+1)}{1+b}\ge n$, & \mk{M}{1} & \\
+i.e.\ $b\ge n$: the greatest value is $n$, attained exactly when $b\ge n$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Where the interval gives two integers, the two coefficients must be shown (or have been shown) to be equal before the
+larger is taken.
+\item The report: the least popular pure question with the lowest average; some chose $a=0$ although $a$ must be positive.
+\end{examnotes}
+\verified{the bounds, $G$ and every special value by direct computation of all coefficients for $n\le14$, $a,b\le 16$.}
+
+%% =====================================================================
+\question{9}{A lamina held against a rough wall}
+\provenance{official}{\MS, Q9. Its marks add to 19; the diagram mark is this project's addition.}
+\qsummary{A uniform rectangle $ABCD$ ($AB=2b$, $BC=2a$) stands in a vertical plane with corner $A$ on a rough wall, held by
+a string from a point of $AB$ distance $d$ from $A$ to the wall above, at angle $\theta$ to the vertical; $AB$ makes angle
+$\phi$ with the upward vertical. (i) Derive the limiting equation when friction acts up, and (ii) down. (iii) Find the condition
+for upward friction, and show when it is impossible.}
+
+\begin{marktable}
+\mpart{(i)}
+\begin{tikzpicture}[scale=1.35]
+\fill[pattern=north east lines] (-0.25,-1.6) rectangle (0,3.6); \draw (0,-1.6)--(0,3.6);
+\coordinate (A) at (0,0); \coordinate (Bc) at (50:3.2); \coordinate (Dc) at (-40:1.8);
+\coordinate (Cc) at ($(Bc)+(-40:1.8)$);
+\draw[thick] (A)--(Bc)--(Cc)--(Dc)--cycle;
+\coordinate (S) at (50:2.0); \coordinate (W) at (0,3.2);
+\draw (S)--(W);
+\draw[->,thick] (S)--($(S)!0.6!(W)$) node[above] {\footnotesize$T$};
+\draw[->,thick] (A)--(0,1.1) node[above left=1pt] {\footnotesize$F$};
+\draw[->,thick] (A)--(1.0,0) node[below] {\footnotesize$R$};
+\coordinate (G) at ($(A)!0.5!(Cc)$);
+\fill (G) circle (1.5pt); \draw[->,thick] (G)--++(0,-1.7) node[below] {\footnotesize$mg$};
+\node[below left=3pt] at (A) {\footnotesize$A$}; \node[above] at (Bc) {\footnotesize$B$};
+\node[right] at (Cc) {\footnotesize$C$}; \node[below] at (Dc) {\footnotesize$D$};
+\node at (0.22,2.55) {\footnotesize$\theta$}; \node at (0.25,0.65) {\footnotesize$\phi$};
+\end{tikzpicture}
+& \mk{B}{1} & \textbf{Project mark}: a correct force diagram.\\
+Resolve (vertically or horizontally): & \mk{M}{1} & \\
+horizontally $R=T\sin\theta$; & \mk{A}{1} & \\
+vertically $F+T\cos\theta=mg$. & \mk{A}{1} & \\
+The weight acts at horizontal distance $a\cos\phi+b\sin\phi$ from $A$. & \mk{B}{1} & \\
+The perpendicular distance from $A$ to the string is $d\sin(\theta+\phi)$. & \mk{B}{1} & \\
+Moments about $A$: & \mk{M}{1} & \\
+$mg(a\cos\phi+b\sin\phi)=Td\sin(\theta+\phi)$. & \mk{A}{1} & \\
+Limiting: $F=\mu R$. & \mk{B}{1} & \\
+So $mg=T(\cos\theta+\mu\sin\theta)$; eliminate $mg$ and $R$: & \mk{M}{1} & \\
+$d\sin(\theta+\phi)=(\cos\theta+\mu\sin\theta)(a\cos\phi+b\sin\phi)$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Only the sign of $F$ in the vertical equation changes, & \mk{M}{1} & \\
+so $d\sin(\theta+\phi)=(\cos\theta-\mu\sin\theta)(a\cos\phi+b\sin\phi)$. & \mk{A}{1} & Clearly indicated.\\
+\mpart{(iii)}
+Without assuming limiting friction ($F$ positive upwards): & \mk{M}{1} & Eliminate $mg$.\\
+$(F+T\cos\theta)(a\cos\phi+b\sin\phi)=Td\sin(\theta+\phi)$. & \mk{A}{1} & \\
+$F=T\Bigl(\dfrac{d\sin(\theta+\phi)}{a\cos\phi+b\sin\phi}-\cos\theta\Bigr)>0$ & \mk{M}{1} & $F$ the subject, with an inequality.\\
+iff $d>\dfrac{\cos\theta\,(a\cos\phi+b\sin\phi)}{\sin(\theta+\phi)}$, since $T>0$. & \mk{A}{1} & \\
+Divide top and bottom by $\cos\theta\cos\phi$: \ $d>\dfrac{a+b\tan\phi}{\tan\theta+\tan\phi}$. & \mk{B}{1} & Necessary and sufficient.\\
+$d\le2b$ (the string is attached to $AB$), so it cannot hold if $\dfrac{a+b\tan\phi}{\tan\theta+\tan\phi}>2b$, & \mk{B}{1} & \\
+i.e.\ if $b(2\tan\theta+\tan\phi)<a$. & \mk{B}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The official table gives the marks above except the first: (i) 10, (ii) 2, (iii) 7. A marker who wants to stay with the
+official 19 can ignore the project mark.
+\item The report: the lowest average on the paper; in (iii) many kept using $F=\mu R$.
+\end{examnotes}
+\verified{the moment arms by coordinates, both limiting equations, the sign of $F$ on random configurations and the final implication.}
+
+%% =====================================================================
+\question{10}{The envelope of projectile paths}
+\provenance{official}{\MS, Q10.}
+\qsummary{Find the trajectory, in terms of $\lambda=\tan\theta$, of a particle projected at speed $u$. Show that at a given $x$
+the height $y$ takes all values up to a maximum $Y(x)$; sketch $Y$, mark the reachable points, and find the greatest distance
+from $O$ attainable.}
+
+\begin{marktable}
+$x=ut\cos\theta$, so $t=\dfrac{x}{u\cos\theta}$. & \mk{B}{1} & \\
+$y=ut\sin\theta-\tfrac12gt^2$: & \mk{M}{1} & \\
+correct. & \mk{A}{1} & \\
+Eliminate $t$: & \mk{M}{1} & \\
+$y=x\tan\theta-\dfrac{gx^2}{2u^2\cos^2\theta}$. & \mk{A}{1} & \\
+$\sec^2\theta=1+\lambda^2$: & \mk{M}{1} & \\
+$y=\lambda x-\dfrac{gx^2}{2u^2}(1+\lambda^2)$. & \mk{A}{1} & \\
+Complete the square in $\lambda$: & \mk{M}{1} & Or differentiate w.r.t.\ $\lambda$.\\
+$y=-\dfrac{gx^2}{2u^2}\Bigl(\lambda-\dfrac{u^2}{gx}\Bigr)^2+\dfrac{u^2}{2g}-\dfrac{gx^2}{2u^2}$. & \mk{A}{1} & \\
+The greatest $y$ is at $\lambda=u^2/(gx)$: & \mk{M}{1} & \\
+$Y=\dfrac{u^2}{2g}-\dfrac{gx^2}{2u^2}$. & \mk{A}{1} & \\
+$y$ is a continuous quadratic in $\lambda$ with no lower bound, so every value up to $Y$ is taken. & \mk{B}{1} & \\
+\begin{tikzpicture}\begin{axis}[sk,xmin=-0.2,xmax=2.5,ymin=-0.2,ymax=1.35,ylabel={$Y$}]
+\addplot[blue!70!black,domain=0:2,fill=blue!12] {1-x^2/4} \closedcycle;
+\node[left] at (axis cs:0,1) {\footnotesize$\frac{u^2}{2g}$};
+\node[above right] at (axis cs:2,0) {\footnotesize$\frac{u^2}{g}$};
+\node at (axis cs:0.8,0.35) {\footnotesize reachable};
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & A parabola shape.\\
+Vertex at $\bigl(0,\frac{u^2}{2g}\bigr)$. & \mk{B}{1} & \\
+Meets the $x$-axis at $\bigl(\frac{u^2}g,0\bigr)$. & \mk{B}{1} & \\
+The reachable points (above ground, $x\ge0$) are the region bounded by the curve and the axes. & \mk{B}{1} & Region identified.\\
+The farthest point lies on the curve: $d^2=x^2+Y^2$ & \mk{M}{1} & \\
+$=\Bigl(\dfrac{u^2}{2g}+\dfrac{gx^2}{2u^2}\Bigr)^2$. & \mk{A}{1} & \\
+$d$ increases with $x$, so take the largest $x$, namely $u^2/g$: & \mk{M}{1} & End-point of the domain.\\
+greatest distance $=\dfrac{u^2}{g}$. & \mk{A}{1} & Must be supported, not just quoted as the range.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the most popular mechanics question. Some differentiated with respect to $x$ instead of $\lambda$; many
+did not see that the greatest distance occurs at an end point, where the derivative is not zero.
+\end{examnotes}
+\verified{the trajectory, the maximum over $\lambda$, the form of $d^2$, and the greatest distance by sampling all angles and times.}
+
+%% =====================================================================
+\question{11}{A ring on a rail and a hanging particle}
+\provenance{official}{\MS, Q11.}
+\qsummary{A ring $R$ (mass $m$) slides on a smooth horizontal rail; a string of length $L$ from the end $O$ passes through $R$
+to a particle $P$ (mass $km$), and $RP$ keeps a constant angle $\alpha$ to the vertical. With $OR=x$, give the coordinates of
+$P$. (i) Write the equations of motion. (ii) Show $\sin\alpha/(1-\sin\alpha)^2=k$ has a solution for every $k$. (iii) Show
+$\ddot x=-g\tan\alpha$.}
+
+\begin{marktable}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,0)--(6,0); \node[left] at (0,0) {\footnotesize$O$};
+\draw[thick] (3.5,0) circle (0.13); \node[above] at (3.5,0.1) {\footnotesize$R$};
+\node[above] at (1.7,0) {\footnotesize$x$};
+\draw[dashed] (3.5,0)--(3.5,-2.2);
+\draw[thick] (3.5,0)--(5,-2.0); \fill (5,-2) circle (2.5pt); \node[right] at (5,-2) {\footnotesize$P$};
+\node at (3.72,-0.7) {\footnotesize$\alpha$}; \node[right] at (4.3,-0.95) {\footnotesize$L-x$};
+\end{tikzpicture}
+\par
+$P$: $x$-coordinate $x+(L-x)\sin\alpha$, & \mk{B}{1} & \\
+$y$-coordinate $-(L-x)\cos\alpha$. & \mk{B}{1} & \\
+\mpart{(i)}
+Vertical forces on $P$: & \mk{M}{1} & \\
+$T\cos\alpha-kmg$ upwards. & \mk{A}{1} & \\
+Vertical acceleration $\ddot y=\ddot x\cos\alpha$. & \mk{B}{1} & \\
+Newton's second law: & \mk{M}{1} & \\
+$km\ddot x\cos\alpha=T\cos\alpha-kmg$. & \mk{A}{1} & AG.\\
+The horizontal force on $P$ is $T\sin\alpha$, towards $O$. & \mk{B}{1} & \\
+Its horizontal acceleration is $(1-\sin\alpha)\ddot x$. & \mk{B}{1} & \\
+Newton's second law, directions consistent: & \mk{M}{1} & \\
+$T\sin\alpha=-km(1-\sin\alpha)\ddot x$. & \mk{A}{1} & \\
+For $R$, the horizontal forces are $T$ towards $O$ and $T\sin\alpha$ away: & \mk{M}{1} & \\
+$m\ddot x=T\sin\alpha-T$. & \mk{A}{1} & \\
+\mpart{(ii)}
+So $T(1-\sin\alpha)=-m\ddot x$. Eliminate $T$ using $P$'s horizontal equation: & \mk{M}{1} & \\
+$km(1-\sin\alpha)^2\ddot x=m\ddot x\sin\alpha$, and $\ddot x\ne0$ (as $T>0$), so $k=\dfrac{\sin\alpha}{(1-\sin\alpha)^2}$. & \mk{A}{1} & AG.\\
+\begin{tikzpicture}\begin{axis}[sk,xmin=-0.1,xmax=1.3,ymin=-2,ymax=25,xlabel={$s$},height=4.2cm]
+\addplot[blue!70!black,domain=0:0.82] {x/(1-x)^2};
+\draw[dashed] (axis cs:1,0)--(axis cs:1,25); \node[below] at (axis cs:1,0) {\footnotesize$1$};
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & $s/(1-s)^2$ with asymptote at $s=1$.\\
+It rises continuously from $0$ to $\infty$ on $0\le s<1$, so every $k>0$ is taken for some $s=\sin\alpha\in(0,1)$. & \mk{B}{1} & \\
+\mpart{(iii)}
+From $P$'s two equations, $\tan\alpha=-\dfrac{(1-\sin\alpha)\ddot x}{g+\ddot x\cos\alpha}$. & \mk{M}{1} & Eliminate $T$.\\
+$g\tan\alpha+\ddot x\sin\alpha=-\ddot x+\ddot x\sin\alpha$, & \mk{M}{1} & Making $\ddot x$ the subject.\\
+$\ddot x=-g\tan\alpha$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: a diagram was the main difficulty, leading to sign errors; differentiating the coordinates of $P$ gives
+the accelerations directly.
+\end{examnotes}
+\verified{the accelerations by differentiating the coordinates; the three equations of motion solved symbolically for $T$, $\ddot x$ and $k$.}
+
+%% =====================================================================
+\question{12}{Hazard functions}
+\provenance{official}{\MS, Q12.}
+\qsummary{A lifetime $T$ has density $f$, distribution $F$ and hazard $h=f/(1-F)$. (i) Show the chance of death in the next
+$\delta t$ is about $h(t)\delta t$. (ii) Find and sketch $f$, $h$ for $F=t/a$. (iii) Find $f$ if $h=1/t$ for $t>a$. (iv) Show
+$h$ is constant after $b$ and zero before iff $f=k\ee^{-k(t-b)}$. (v) Find $f$ if $h=\lambda t^{\lambda-1}/\theta^\lambda$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(T<t+\delta t\mid T>t)=\dfrac{\Prob(t<T<t+\delta t)}{\Prob(T>t)}$ & \mk{M}{1} & A quotient of probabilities.\\
+$=\dfrac{F(t+\delta t)-F(t)}{1-F(t)}$. & \mk{A}{1} & \\
+For small $\delta t$, $F(t+\delta t)-F(t)\approx f(t)\,\delta t$, & \mk{M}{1} & \\
+so the probability is about $h(t)\,\delta t$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$f(t)=1/a$. & \mk{B}{1} & \\
+$h(t)=\dfrac{1/a}{1-t/a}=\dfrac1{a-t}$. & \mk{A}{1} & \\
+\begin{tikzpicture}\begin{axis}[sk,xmin=-0.1,xmax=1.35,ymin=-0.3,ymax=8,xlabel={$t$},ylabel={},height=4.6cm]
+\addplot[blue!70!black,domain=0:1] {1}; \addplot[red!70!black,domain=0:0.87] {1/(1-x)};
+\draw[dashed] (axis cs:1,0)--(axis cs:1,8); \node[below] at (axis cs:1,0) {\footnotesize$a$};
+\node[above] at (axis cs:0.35,0.9) {\footnotesize$f$}; \node at (axis cs:0.75,5) {\footnotesize$h$};
+\end{axis}\end{tikzpicture}
+& \mk{B}{1} & $f$: horizontal at height $1/a$ on $(0,a)$.\\
+$h$ starts at $1/a$ and increases, & \mk{B}{1} & Shape of $h$.\\
+without bound as $t\to a$. & \mk{B}{1} & Asymptote at $t=a$.\\
+\mpart{(iii)}
+$\dfrac{F'(t)}{1-F(t)}=\dfrac1t$. & \mk{B}{1} & \\
+$-\ln(1-F)=\ln(kt)$: & \mk{M}{1} & \\
+$F=1-\dfrac At$. & \mk{A}{1} & \\
+$F(a)=0$, so $A=a$. & \mk{B}{1} & \\
+$f(t)=\dfrac{a}{t^2}$ for $t>a$. & \mk{B}{1} & \\
+\mpart{(iv)}
+\textbf{Only if:} $-\ln(1-F)=kt+c$ for $t>b$, so $F=1-\ee^{-kt-c}$. & \mk{M}{1} & \\
+$h=0$ for $t<b$ gives $F(b)=0$, so $F=1-\ee^{-k(t-b)}$, & \mk{B}{1} & \\
+and $f(t)=k\ee^{-k(t-b)}$ for $t>b$. & \mk{A}{1} & AG.\\
+\textbf{If:} this $f$ integrates to $1$ over $t>b$, so $f=0$ before $b$; then $1-F=\ee^{-k(t-b)}$, $h=k$ for $t>b$ and $h=0$ otherwise. & \mk{B}{1} & Both directions are needed.\\
+\mpart{(v)}
+$-\ln(1-F)=(t/\theta)^\lambda$ (using $F(0)=0$), so $F=1-\ee^{-(t/\theta)^\lambda}$. & \mk{M}{1} & \\
+$f(t)=\dfrac{\lambda t^{\lambda-1}}{\theta^\lambda}\,\ee^{-(t/\theta)^\lambda}$ for $t>0$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the least popular question. Many did not know how to start (i); in (iv) the ``if and only if'' was often
+shown one way only.
+\end{examnotes}
+\verified{that each density integrates to 1 and has the stated hazard function.}
+
+%% =====================================================================
+\question{13}{The first repeated random integer}
+\provenance{official}{\MS, Q13.}
+\qsummary{Integers are drawn uniformly from $1,\dots,n$; $X$ is the position of the first repeat. Give $\Prob(X=4)$. (i) Find
+$\Prob(X=r)$ and deduce an identity. (ii) Write $\E(X)$. (iii) Write $\Prob(X\ge k)$. (iv) Show $\E(Y)=\sum\Prob(Y\ge k)$ and
+deduce a second identity.}
+
+\begin{marktable}
+The second number differs from the first with probability $1-\frac1n$. & \mk{B}{1} & \\
+Then the third must be new ($1-\frac2n$) and the fourth a repeat ($\frac3n$): & \mk{M}{1} & A tree is fine.\\
+$\Prob(X=4)=\bigl(1-\frac1n\bigr)\bigl(1-\frac2n\bigr)\frac3n$. & \mk{A}{1} & \\
+\mpart{(i)}
+$\Prob(X=r)=\bigl(1-\frac1n\bigr)\bigl(1-\frac2n\bigr)\cdots\bigl(1-\frac{r-2}{n}\bigr)\frac{r-1}{n}$, \ $2\le r\le n+1$. & \mk{B}{1} & \\
+A repeat must occur by position $n+1$, so these add to $1$, which is the identity. & \mk{B}{1} & AG.\\
+\mpart{(ii)}
+$\E(X)=\displaystyle\sum_{r=2}^{n+1}r\,\Prob(X=r)$ & \mk{M}{1} & \\
+$=\frac2n+3\bigl(1-\frac1n\bigr)\frac2n+\dots+(n+1)\bigl(1-\frac1n\bigr)\cdots\bigl(1-\frac{n-1}n\bigr)\frac nn$. & \mk{A}{1} & No simplification needed.\\
+\mpart{(iii)}
+$X\ge k$ means the first $k-1$ numbers are all different. & \mk{B}{1} & \\
+A product of that form: & \mk{M}{1} & Even with the number of factors wrong.\\
+$\Prob(X\ge k)=\bigl(1-\frac1n\bigr)\cdots\bigl(1-\frac{k-2}n\bigr)$ (equal to $1$ for $k=1,2$). & \mk{A}{1} & \\
+\mpart{(iv)}
+$\E(Y)=\displaystyle\sum_{k=1}^Nk\,\Prob(Y=k)$. & \mk{B}{1} & \\
+Write $k\,\Prob(Y=k)$ as $k$ copies of $\Prob(Y=k)$ and regroup, & \mk{M}{1} & \\
+giving $\E(Y)=\displaystyle\sum_{k=1}^N\Prob(Y\ge k)$. & \mk{A}{1} & AG.\\
+Apply this to $X$, using (ii) and (iii): & \mk{M}{1} & \\
+$\displaystyle\sum_rr\,\Prob(X=r)=1$ (from $k=1$) & \mk{A}{1} & \\
+$+1$ (from $k=2$) $+\bigl(1-\frac1n\bigr)+\dots+\bigl(1-\frac1n\bigr)\cdots\bigl(1-\frac{n-1}n\bigr)$. & \mk{A}{1} & Both 1s.\\
+By (i), subtract $\sum_r\Prob(X=r)$ from the left and $1$ from the right: & \mk{M}{1} & \\
+$\displaystyle\sum_{r=2}^{n+1}(r-1)\,\Prob(X=r)=1+\bigl(1-\tfrac1n\bigr)+\bigl(1-\tfrac1n\bigr)\bigl(1-\tfrac2n\bigr)+\cdots$ & \mk{A}{1} & \\
+Move everything to one side, pairing the $j$th terms: & \mk{M}{1} & \\
+$0=\bigl(1-\frac{1^2}n\bigr)+\bigl(1-\frac1n\bigr)\bigl(1-\frac{2^2}n\bigr)+\bigl(1-\frac1n\bigr)\bigl(1-\frac2n\bigr)\bigl(1-\frac{3^2}n\bigr)+\cdots$ & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The series in the final identity stops after the $n$th term: every later term contains the factor $1-\frac nn=0$.
+\item The report: the more popular statistics question, with a low average; some products had the wrong number of factors,
+and the last part needed a clear explanation.
+\end{examnotes}
+\verified{the distribution by exhaustive enumeration for $n\le6$, and both identities exactly for $n\le40$.}
+
+\end{document}

@@ -1,0 +1,585 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2014}{III}{https://step.maths.org/sites/default/files/stepdbquestions/14/14-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/14/14-S3.tex}
+\newcommand{\MS}{the official 2014 STEP~3 mark scheme (Cambridge Assessment)}
+\newcommand{\SOL}{Cambridge Assessment, \emph{STEP Solutions 2014}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2014}}
+
+\addtolength{\textheight}{1cm}\addtolength{\topmargin}{-0.5cm}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2014}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/14/14-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme (22 pages; file
+``STEP 3 2014 Mark Scheme.pdf'' in the STEP Support Programme's public Google Drive folder of past mark schemes,
+\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}; the folder's second copy, ``STEP3 2014
+mark-scheme.pdf'', has the same text). The mark values and mark types come from that scheme. The working has been rewritten
+for this project and checked against \SOL{} and by computer (\texttt{2014/verify/verify\_2014\_S3.py}). Every final answer in
+the official scheme is correct; the slips in its working are listed below. Notes marked ``project note'' are this project's
+additions, not Cambridge's.
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{81}{59}{48}{28}{11.0&35.4&52.2&84.5}{Source: official \ER. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{Slips in the official scheme (corrected here)}
+No transcription slip was found in the database paper. In the official mark scheme (none changes a final answer):
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q1:} the expansion of $(1+ax)(1+bx)$ prints $x^2$ for $abx^2$.
+\item \textbf{Q2(iii):} in the alternative method one term has $-\pi/2$ for $\pi/2$.
+\item \textbf{Q5:} a stray factor $\ii$ on one line of (ii).
+\item \textbf{Q7(ii):} $a_3=-\mu$ should be $a_4=-\mu$.
+\item \textbf{Q10:} $x+y=C\cos\sqrt3\omega t+D\sqrt3\sin\omega t$ should be $C\cos\sqrt3\omega t+D\sin\sqrt3\omega t$.
+\item \textbf{Q12(ii), (iii):} the limits of integration are wrong ($\int_0^{\ln y}$ should be $\int_{-\infty}^{\ln y}$, and
+the range of $Y$ is $y>0$, not all real $y$); the substitution in (iii) is $t=\ln y$, not $y=\ln t$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Power sums of roots & $q$, $r$, $-qr$; $S_2S_7\ne S_9$ when $r\ne0$.\\
+2 & $\int_0^1\dd u/(1+u^4)$ & $\frac1{\sqrt2}\arctan(\sqrt2\sinh x)+C$; $\frac{\pi+2\ln(\sqrt2+1)}{4\sqrt2}$.\\
+3 & Shortest distances to a parabola & $0$ if $mc\le a$; $p$ if $p\le2a$, else $2\sqrt{a(p-a)}$.\\
+4 & Two integral inequalities & $J\ge0$ for $a<\pi/2$; $y=\cos\frac{\pi x}{2}$ at $a=\pi/2$.\\
+5 & Squares on a quadrilateral & $XYZT$ square iff $PQRS$ parallelogram.\\
+6 & Inequalities by integrating twice & $\cos x\cosh x<1$; $\frac1{\cosh x}<\frac{\sin x}x<\frac x{\sinh x}$.\\
+7 & Cyclic quadrilateral and vectors & $a_1a_3(P_1P_3)^2=a_2a_4(P_2P_4)^2$.\\
+8 & Thinning the harmonic series & $\sum r^{-3}\le\frac43$; $\sigma(n)<80$.\\
+9 & Projectile with linear drag & $\mathbf v=\frac{1-\ee^{-kt}}{k}\mathbf g+\ee^{-kt}\mathbf u$; $\beta>\alpha$.\\
+10 & Coupled springs & $x-y=\frac a2\cos\omega t$, $x+y=-\frac a2\cos\sqrt3\omega t$.\\
+11 & Particle on two rotating strings & $mg<T_A\le mgh/\sqrt{h^2-d^2}$.\\
+12 & The log-normal distribution & $y_m=\ee^{x_m}$; $\lambda=\ee^{\mu-\sigma^2}$; $\E(Y)=\ee^{\mu+\sigma^2/2}$.\\
+13 & A game scored by a generating function & $\Prob(N=n)=\frac{ac^n}{(1-b)^{n+1}}=\frac{\mu^n}{(1+\mu)^{n+1}}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Power sums of the roots}
+\provenance{official}{\MS, Q1.}
+\qsummary{$a+b+c=0$ and $(1+ax)(1+bx)(1+cx)=1+qx^2+rx^3$. Identify $q,r$. (i) Show the coefficient of $x^n$ in
+$\ln(1+qx^2+rx^3)$ is $(-1)^{n+1}S_n$, $S_n=(a^n+b^n+c^n)/n$. (ii) Deduce $S_2S_3=S_5$; (iii) $S_2S_5=S_7$; (iv) prove or
+disprove $S_2S_7=S_9$.}
+
+\begin{marktable}
+$(1+ax)(1+bx)(1+cx)=1+(a+b+c)x+(bc+ca+ab)x^2+abcx^3$ & \mk{M}{1} & Expanding fully.\\
+$a+b+c=0$, so equating coefficients $q=bc+ca+ab$, $r=abc$. & \mk{E}{1} & AG.\\
+\mpart{(i)}
+$\ln(1+qx^2+rx^3)=\ln\bigl[(1+ax)(1+bx)(1+cx)\bigr]$ & \mk{M}{1} & Using the stem.\\
+$=\ln(1+ax)+\ln(1+bx)+\ln(1+cx)$ & \mk{M}{1} & \\
+$=\displaystyle\sum_{n\ge1}(-1)^{n+1}\frac{(ax)^n}{n}+\text{(the same in $b$ and $c$)}$. & \mk{M}{1}\mk{A}{1} & Logarithmic series.\\
+The coefficient of $x^n$ is $(-1)^{n+1}\dfrac{a^n+b^n+c^n}{n}=(-1)^{n+1}S_n$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+With $w=qx^2+rx^3$: $\ln(1+w)=w-\frac{w^2}2+\frac{w^3}3-\frac{w^4}4+\cdots$ & \mk{M}{1} & Series in $q,r$.\\
+$=qx^2+rx^3-\tfrac{q^2}{2}x^4-qr\,x^5+\bigl(\tfrac{q^3}{3}-\tfrac{r^2}{2}\bigr)x^6+q^2r\,x^7
++\bigl(qr^2-\tfrac{q^4}{4}\bigr)x^8+\bigl(\tfrac{r^3}{3}-q^3r\bigr)x^9+\cdots$ & \mk{M}{1} & Expanding.\\
+Equate with (i): & \mk{M}{1} & \\
+$S_2=-q$, \ $S_3=r$, \ $S_5=-qr$ & \mk{A}{1} & Coefficients of $x^2,x^3,x^5$: $q$, $r$, $-qr$.\\
+so $S_2S_3=-qr=S_5$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$S_7=q^2r$ & \mk{M}{1} & \\
+$S_2S_5=(-q)(-qr)$ & \mk{M}{1} & \\
+$=q^2r=S_7$. & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+$S_2S_7=(-q)(q^2r)=-q^3r$. & \mk{B}{1} & \\
+$S_9=\dfrac{r^3}{3}-q^3r$. & \mk{B}{1} & \\
+So they differ whenever $r\ne0$: the claim is false. & \mk{B}{1} & \\
+e.g.\ $a=2$, $b=c=-1$: $a+b+c=0$, $r=2\ne0$. & \mk{B}{1} & Any correct example.\\
+Here $q=-3$, $S_2S_7=3\times18=54$ but $S_9=\frac{510}{9}=\frac{170}{3}$. & \mk{E}{1} & The counterexample justified.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the most popular question. Many worked in $a,b,c$ in (ii) instead of using the series in $q,r$, and made
+sign errors.
+\end{examnotes}
+\verified{the coefficients of $\ln(1+qx^2+rx^3)$ up to $x^9$, the power-sum identities symbolically with $c=-a-b$, and the counterexample.}
+
+%% =====================================================================
+\question{2}{An integral by two substitutions}
+\provenance{official}{\MS, Q2.}
+\qsummary{(i) Use $u=\cosh x$ to find $\int\sinh x/\cosh2x\,\dd x$. (ii) Similarly find $\int\cosh x/\cosh 2x\,\dd x$.
+(iii) Hence show $\int_0^1\dd u/(1+u^4)=\dfrac{\pi+2\ln(\sqrt2+1)}{4\sqrt2}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$u=\cosh x$, $\dfrac{\dd u}{\dd x}=\sinh x$. & \mk{B}{1} & May be implied.\\
+$\cosh2x=2u^2-1$, & \mk{M}{1} & ``Double angle''.\\
+so the integral is $\displaystyle\int\frac{\dd u}{2u^2-1}$ & \mk{M}{1} & Complete change of variable.\\
+$=\displaystyle\int\Bigl(\frac{1/2}{\sqrt2u-1}-\frac{1/2}{\sqrt2u+1}\Bigr)\dd u$ & \mk{M}{1} & Partial fractions.\\
+$=\tfrac1{2\sqrt2}\bigl(\ln|\sqrt2u-1|-\ln|\sqrt2u+1|\bigr)+C$ & \mk{M}{1} & Integration and logarithms.\\
+$=\tfrac1{2\sqrt2}\ln\Bigl|\dfrac{\sqrt2u-1}{\sqrt2u+1}\Bigr|+C$ & \mk{A}{1} & \\
+$=\tfrac1{2\sqrt2}\ln\Bigl|\dfrac{\sqrt2\cosh x-1}{\sqrt2\cosh x+1}\Bigr|+C$. & \mk{A}{1} & AG, correct solution only.\\
+\mpart{(ii)}
+$u=\sinh x$, & \mk{M}{1} & \\
+$\dfrac{\dd u}{\dd x}=\cosh x$. & \mk{A}{1} & \\
+$\cosh2x=1+2\sinh^2x$, & \mk{M}{1} & \\
+giving $\displaystyle\int\frac{\dd u}{1+2u^2}$ & \mk{M}{1} & \\
+$=\displaystyle\int\frac{1/2}{\frac12+u^2}\dd u$ & \mk{M}{1} & \\
+$=\tfrac{1}{\sqrt2}\arctan\bigl(\sqrt2\sinh x\bigr)+C$. & \mk{A}{1} & \\
+\mpart{(iii)}
+Let $u=\ee^x$; then $x$ runs from $-\infty$ to $0$. & \mk{M}{1} & \\
+$\displaystyle\int_0^1\frac{\dd u}{1+u^4}=\int_{-\infty}^0\frac{\ee^x}{1+\ee^{4x}}\dd x$ & \mk{M}{1}\mk{A}{1} & \\
+$=\displaystyle\int_{-\infty}^0\frac{\ee^{-x}}{\ee^{-2x}+\ee^{2x}}\dd x$ & \mk{M}{1} & Dividing by $\ee^{2x}$.\\
+$=\tfrac12\displaystyle\int_{-\infty}^0\frac{\cosh x-\sinh x}{\cosh2x}\dd x$ & \mk{M}{1} & \\
+$=\tfrac12\Bigl[\tfrac1{\sqrt2}\arctan(\sqrt2\sinh x)-\tfrac1{2\sqrt2}\ln\Bigl|\tfrac{\sqrt2\cosh x-1}{\sqrt2\cosh x+1}\Bigr|\Bigr]_{-\infty}^0$
+$=\tfrac12\Bigl(-\tfrac1{2\sqrt2}\ln\tfrac{\sqrt2-1}{\sqrt2+1}+\tfrac{\pi}{2\sqrt2}\Bigr)$ & \mk{M}{1} & Both limits.\\
+$\dfrac{\sqrt2-1}{\sqrt2+1}=(\sqrt2+1)^{-2}$, so the value is $\dfrac{\pi+2\ln(\sqrt2+1)}{4\sqrt2}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Special case from the official scheme: if the formula book is used for the integral in (i), award 3 marks in place of
+the partial-fractions M1 and the following M1A1.
+\item Alternative in (iii): $u=\ee^{-x}$ gives $\tfrac12\int_0^\infty\frac{\cosh x+\sinh x}{\cosh2x}\dd x$, the same marks
+(M1 M1 A1 M1 M1 M1 A1).
+\item The report: the most successfully done question (mean about two thirds); modulus signs and the constant were often
+lost, and attempts at (iii) by factorising $1+u^4$ did not use the earlier parts as required.
+\end{examnotes}
+\verified{both antiderivatives by differentiation and the definite integral by quadrature.}
+
+%% =====================================================================
+\question{3}{Shortest distances to a parabola}
+\provenance{official}{\MS, Q3.}
+\qsummary{(i) With $m,c>0$ and $mc>a>0$, show the shortest distance from $y=mx+c$ to $y^2=4ax$ is
+$(mc-a)/(m\sqrt{m^2+1})$; what if $mc\le a$? (ii) Find the shortest distance from $(p,0)$, $p>0$, to the parabola, and hence
+from the circle $(x-p)^2+y^2=b^2$.}
+
+\begin{marktable}
+\mpart{(i)}
+When line and curve do not meet, the closest point of the parabola is where its tangent is parallel to the line. & \mk{M}{1} & \\
+At $(at^2,2at)$ the gradient is $1/t$, so $1/t=m$: & \mk{M}{1} & \\
+the point is $\bigl(\dfrac a{m^2},\dfrac{2a}{m}\bigr)$. & \mk{A}{1} & \\
+Its distance from $mx-y+c=0$ is $\dfrac{|m\cdot a/m^2-2a/m+c|}{\sqrt{m^2+1}}$ & \mk{M}{1} & Perpendicular distance, or intersect the normal with the line.\\
+$=\dfrac{|c-a/m|}{\sqrt{m^2+1}}$ & \mk{M}{1} & Simplifying.\\
+$=\dfrac{mc-a}{m\sqrt{m^2+1}}$, since $mc>a$. & \mk{A}{1} & AG.\\
+Line and parabola: $(mx+c)^2=4ax$ has discriminant $4(mc-2a)^2-4m^2c^2=16a(a-mc)$. & \mk{M}{1} & \\
+It is negative exactly when $mc>a$, so for $mc>a$ they do not meet. & \mk{E}{1} & \\
+If $mc\le a$ they meet, so the shortest distance is $0$. & \mk{B}{1} & \\
+\mpart{(ii)}
+The closest point is either the vertex (distance $p$) or a point where the normal passes through $(p,0)$. & \mk{M}{1} & \\
+The normal at $(at^2,2at)$ is $y-2at=-t(x-at^2)$; & \mk{M}{1} & \\
+through $(p,0)$ with $t\ne0$: $p=2a+at^2$. & \mk{A}{1} & \\
+If $p<2a$ there is no such $t\ne0$: the only normal is $y=0$, & \mk{M}{1} & \\
+and the distance is $p$ (also at $p=2a$). & \mk{A}{1} & $p/a\le2$.\\
+If $p>2a$: $(\text{distance})^2=(at^2-p)^2+4a^2t^2=4a^2+4a(p-2a)$, & \mk{M}{1} & \\
+so the distance is $2\sqrt{a(p-a)}$ (less than $p$). & \mk{A}{1} & \\
+\textbf{Circle}, $p/a\le2$: distance $p-b$ if $p>b$; & \mk{B}{1} & \\
+otherwise $0$. & \mk{B}{1} & \\
+$p/a>2$: distance $2\sqrt{a(p-a)}-b$ if $4a(p-a)>b^2$; & \mk{B}{1} & \\
+otherwise $0$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: $(at^2-p)^2+4a^2t^2$ is a quadratic in $s=t^2\ge0$ with vertex at $s=p/a-2$, which settles both cases
+of (ii) without normals.
+\item Project note: when $b$ is at least the distance from the centre to the parabola, the parabola (which is unbounded)
+must cross the circle, which is why the distance is then $0$.
+\item The report: mean below a quarter of the marks; the second result of (i) was often stated with no justification; few
+used the geometry of the normal.
+\end{examnotes}
+\verified{all distances against numerical minimisation for many random values of $a,m,c,p,b$ covering every case.}
+
+%% =====================================================================
+\question{4}{Two integral inequalities}
+\provenance{official}{\MS, Q4.}
+\qsummary{$y=0$ at $x=1$. (i) With $I=\int_0^1(y'^2-y^2)$ and $I_1=\int_0^1(y'+y\tan x)^2$, show $I=I_1\ge0$, with $I=0$
+only if $y\equiv0$. (ii) Similarly show $J=\int_0^1(y'^2-a^2y^2)\ge0$ for $a<k$, stating $k$, and find $y\not\equiv0$ with
+$J=0$ when $a=k$.}
+
+\begin{marktable}
+\mpart{(i)}
+$I_1=\displaystyle\int_0^1\bigl[y'^2+2yy'\tan x+y^2(\sec^2x-1)\bigr]\dd x$ & \mk{M}{1} & Using $\tan^2=\sec^2-1$.\\
+$=I+\displaystyle\int_0^1\bigl(2yy'\tan x+y^2\sec^2x\bigr)\dd x$ & \mk{A}{1} & \\
+$=I+\bigl[y^2\tan x\bigr]_0^1$ & \mk{A}{1} & \\
+$=I$, since $y(1)=0$ and $\tan0=0$. & \mk{A}{1} & AG.\\
+The integrand of $I_1$ is a square, so $I=I_1\ge0$. & \mk{E}{1} & \\
+$I=0$ iff $y'+y\tan x=0$ on $[0,1]$, & \mk{M}{1} & \\
+whose solutions satisfy $\dfrac{\dd}{\dd x}\Bigl(\dfrac{y}{\cos x}\Bigr)=0$, & \mk{A}{1} & Integrating factor, or separation.\\
+i.e.\ $y=A\cos x$; & \mk{M}{1} & \\
+$y(1)=0$ gives $A=0$, so $y\equiv0$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\displaystyle\int_0^1(y'+ay\tan bx)^2\dd x=\int_0^1\bigl(y'^2+2ayy'\tan bx+a^2y^2\tan^2bx\bigr)\dd x$ & \mk{M}{1} & \\
+$=\displaystyle\int_0^1(y'^2-a^2y^2)\,\dd x+\int_0^1\bigl(2ayy'\tan bx+a^2y^2\sec^2bx\bigr)\dd x$ & \mk{A}{1} & \\
+The second integrand is $\dfrac{\dd}{\dd x}\bigl(ay^2\tan bx\bigr)$ & \mk{A}{1} & \\
+provided $b=a$. & \mk{B}{1} & \\
+Then the integral is $J+\bigl[ay^2\tan ax\bigr]_0^1=J$, & \mk{A}{1} & \\
+so $J\ge0$, & \mk{A}{1} & \\
+valid for $a<\dfrac\pi2$ (so that $\tan ax$ has no discontinuity on $[0,1]$). & \mk{B}{1} & $k=\pi/2$.\\
+For $a=\dfrac\pi2$ take $y=\cos\dfrac{\pi x}{2}$, which vanishes at $x=1$. & \mk{B}{1} & \\
+$J=\displaystyle\int_0^1a^2(\sin^2ax-\cos^2ax)\,\dd x=-a^2\int_0^1\cos\pi x\,\dd x$ & \mk{M}{1} & \\
+$=0$, & \mk{A}{1} & \\
+and $y$ is not identically zero. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: many read the ``only if'' of (i) as ``if''; many functions offered in the last part did not vanish at $x=1$.
+\end{examnotes}
+\verified{$I=I_1$ and the identity with $\tan ax$ for sample functions, and $J=0$ for $\cos(\pi x/2)$.}
+
+%% =====================================================================
+\question{5}{Squares on the sides of a quadrilateral}
+\provenance{official}{\MS, Q5.}
+\qsummary{$ABCD$ (anticlockwise) has vertices $a,b,c,d$. Show it is a parallelogram iff $a+c=b+d$, and then a square iff
+$\ii(a-c)=b-d$. Squares with centres $X,Y,Z,T$ are built outwards on the sides of a convex quadrilateral $PQRS$. (i) Find $X$.
+(ii) Show $XYZT$ is a square iff $PQRS$ is a parallelogram.}
+
+\begin{marktable}
+Parallelogram iff $\overrightarrow{AB}=\overrightarrow{DC}$, & \mk{B}{1} & \\
+i.e.\ iff $b-a=c-d$, & \mk{M}{1} & \\
+i.e.\ $a+c=b+d$. & \mk{A}{1} & AG.\\
+It is then a square iff also $\angle ABC=90^\circ$ and $|AB|=|BC|$, & \mk{M}{1} & \\
+i.e.\ (anticlockwise) $c-b=\ii(b-a)$. & \mk{B}{1} & \\
+Put $u=b-a$, $v=c-b$. Then $b-d=2b-a-c=u-v$, so $\ii(a-c)=b-d$ says $-\ii(u+v)=u-v$, i.e.\ $v=\ii u$. So this is the square condition. & \mk{B}{1} & AG, both directions. Or: diagonals equal and perpendicular.\\
+\mpart{(i)}
+$\angle PXQ=90^\circ$ and $XP=XQ$, so, as in the stem, & \mk{M}{1} & \\
+$q-x=\ii(x-p)$, & \mk{A}{1} & Orientation: $X$ outside the quadrilateral.\\
+$(1+\ii)x=\ii p+q$; multiply by $1-\ii$: & \mk{M}{1} & \\
+$x=\tfrac12\bigl(p(1+\ii)+q(1-\ii)\bigr)$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+By the stem, $XYZT$ is a square iff $x+z=y+t$ & \mk{B}{1} & \\
+and $\ii(x-z)=y-t$. & \mk{B}{1} & \\
+$y=\tfrac12(q(1+\ii)+r(1-\ii))$, and similarly $z$, $t$. & \mk{M}{1} & \\
+$2\,\ii(x-z)=p(\ii-1)+q(1+\ii)-r(\ii-1)-s(1+\ii)$ & \mk{A}{1} & \\
+$2(y-t)=q(1+\ii)+r(1-\ii)-s(1+\ii)-p(1-\ii)$. & \mk{A}{1} & \\
+These are identical for all $p,q,r,s$: & \mk{M}{1} & \\
+the second condition always holds. & \mk{A}{1} & \\
+$x+z=y+t$ reads $p(1+\ii)+q(1-\ii)+r(1+\ii)+s(1-\ii)=q(1+\ii)+r(1-\ii)+s(1+\ii)+p(1-\ii)$, & \mk{M}{1} & \\
+i.e.\ $2\ii(p-q+r-s)=0$, & \mk{A}{1} & \\
+i.e.\ $p+r=q+s$: exactly when $PQRS$ is a parallelogram. & \mk{B}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: ``if and only if'' was often shown in one direction only, and in (ii) one of the two square conditions was
+often forgotten.
+\end{examnotes}
+\verified{the centres, the identity $\ii(x-z)=y-t$ and $x+z-y-t=\ii(p-q+r-s)$ symbolically.}
+
+%% =====================================================================
+\question{6}{Inequalities by integrating twice}
+\provenance{official}{\MS, Q6.}
+\qsummary{From ``a positive integrand gives a positive integral'', show $\f''>0$ on $(0,x_0)$ and $\f(0)=\f'(0)=0$ imply
+$\f>0$. Deduce for $0<x<\pi/2$: (i) $\cos x\cosh x<1$; (ii) $\dfrac1{\cosh x}<\dfrac{\sin x}{x}<\dfrac{x}{\sinh x}$.}
+
+\begin{marktable}
+For $0<t<x_0$, \ $\int_0^t\f''>0$, & \mk{B}{1} & \\
+i.e.\ $\bigl[\f'\bigr]_0^t>0$, & \mk{M}{1} & \\
+$\f'(t)-\f'(0)>0$, & \mk{A}{1} & \\
+so $\f'(t)>0$. & \mk{A}{1} & \\
+Applying the same argument to $\f'$ gives $\f(t)>0$. & \mk{E}{1} & AG.\\
+\mpart{(i)}
+$\f(x)=1-\cos x\cosh x$. & \mk{M}{1} & \\
+$\f'(x)=\sin x\cosh x-\cos x\sinh x$ & \mk{M}{1}\mk{A}{1} & \\
+$\f''(x)=2\sin x\sinh x$; \ $\f(0)=\f'(0)=0$. & \mk{A}{1} & \\
+On $(0,\frac\pi2)$, $\sin x>0$ and $\sinh x>0$, so $\f''>0$. & \mk{B}{1} & \\
+Hence $\f>0$: $\cos x\cosh x<1$. & \mk{A}{1} & AG.\\
+\mpart{(ii) upper bound}
+$g(x)=x^2-\sin x\sinh x$. & \mk{M}{1} & \\
+$g'(x)=2x-\cos x\sinh x-\sin x\cosh x$ & \mk{A}{1} & \\
+$g''(x)=2-2\cos x\cosh x$, & \mk{A}{1} & \\
+which is positive by (i), and $g(0)=g'(0)=0$, so $g>0$. & \mk{E}{1} & \\
+Divide $x^2>\sin x\sinh x$ by $x\sinh x>0$: $\dfrac{\sin x}{x}<\dfrac{x}{\sinh x}$. & \mk{E}{1} & Positivity stated.\\
+\mpart{(ii) lower bound}
+$h(x)=\sin x\cosh x-x$. & \mk{M}{1} & \\
+$h''(x)=2\cos x\sinh x$ (with $h'=\cos x\cosh x+\sin x\sinh x-1$). & \mk{A}{1} & \\
+$h(0)=h'(0)=0$ and $h''>0$ on $(0,\frac\pi2)$, so $h>0$. & \mk{E}{1} & \\
+Divide by $x\cosh x>0$: $\dfrac1{\cosh x}<\dfrac{\sin x}{x}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: graphs and monotonicity claims were not accepted as proofs; the required starting point was often ignored.
+\end{examnotes}
+\verified{every derivative symbolically and all inequalities on a fine grid.}
+
+%% =====================================================================
+\question{7}{A cyclic quadrilateral and vectors}
+\provenance{official}{\MS, Q7.}
+\qsummary{$P_1P_2P_3P_4$ is cyclic and its diagonals meet at $Q$. (i) Show $(P_1Q)(QP_3)=(P_2Q)(QP_4)$. (ii) Show there are
+$a_i$, not all zero, with $\sum a_i=0$ and $\sum a_i\mathbf p_i=\mathbf 0$. (iii) For any such $a_i$ show $a_1+a_3\ne0$, locate
+$Q$, and deduce $a_1a_3(P_1P_3)^2=a_2a_4(P_2P_4)^2$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\angle P_1QP_4=\angle P_2QP_3$ (vertically opposite). & \mk{E}{1} & \\
+$\angle P_1P_4Q=\angle P_1P_3P_2=\angle QP_3P_2$ (same chord $P_1P_2$). & \mk{E}{1} & \\
+So triangles $P_1QP_4$ and $P_2QP_3$ are similar & \mk{E}{1} & \\
+(two, hence three, equal angles). & \mk{E}{1} & Similarity must be justified.\\
+$\dfrac{P_1Q}{QP_4}=\dfrac{P_2Q}{QP_3}$, so $(P_1Q)(QP_3)=(P_2Q)(QP_4)$. & \mk{B}{1} & AG, correct solution only.\\
+\mpart{(ii)}
+$Q$ lies on $P_1P_3$: \ $\mathbf q=\mathbf p_1+\lambda(\mathbf p_3-\mathbf p_1)$ & \mk{M}{1} & \\
+$=(1-\lambda)\mathbf p_1+\lambda\mathbf p_3$, $\lambda\ne0,1$. & \mk{A}{1} & \\
+On $P_2P_4$: \ $\mathbf q=(1-\mu)\mathbf p_2+\mu\mathbf p_4$, $\mu\ne0,1$. & \mk{B}{1} & \\
+Equate and rearrange: & \mk{M}{1} & \\
+$(1-\lambda)\mathbf p_1-(1-\mu)\mathbf p_2+\lambda\mathbf p_3-\mu\mathbf p_4=\mathbf 0$. & \mk{A}{1} & \\
+So $a_1=1-\lambda$, $a_2=\mu-1$, $a_3=\lambda$, $a_4=-\mu$ are non-zero with $\sum a_i=0$. & \mk{A}{1} & \\
+\mpart{(iii)}
+Suppose $a_1+a_3=0$. Then $a_2+a_4=0$, & \mk{E}{1} & \\
+and $(\ast)$ gives $a_1(\mathbf p_1-\mathbf p_3)=a_2(\mathbf p_4-\mathbf p_2)$. & \mk{B}{1} & \\
+$P_1P_3$ and $P_2P_4$ are non-zero and not parallel (they cross at $Q$), & \mk{E}{1} & \\
+so $a_1=a_2=0$, hence all $a_i=0$: contradiction. So $a_1+a_3\ne0$. & \mk{E}{1} & \\
+$\dfrac{a_1\mathbf p_1+a_3\mathbf p_3}{a_1+a_3}=\mathbf p_1+\dfrac{a_3}{a_1+a_3}(\mathbf p_3-\mathbf p_1)$ is on the line $P_1P_3$. & \mk{E}{1} & \\
+By $(\ast)$ it equals $\dfrac{a_2\mathbf p_2+a_4\mathbf p_4}{a_2+a_4}$, on $P_2P_4$; so it is $Q$. & \mk{E}{1} & \\
+Then $P_1Q=\Bigl|\dfrac{a_3}{a_1+a_3}\Bigr|P_1P_3$, $QP_3=\Bigl|\dfrac{a_1}{a_1+a_3}\Bigr|P_1P_3$, and similarly on $P_2P_4$; use (i). & \mk{M}{1} & \\
+$\dfrac{a_1a_3}{(a_1+a_3)^2}(P_1P_3)^2=\dfrac{a_2a_4}{(a_2+a_4)^2}(P_2P_4)^2$ & \mk{A}{1} & ($Q$ is between the ends, so both sides are positive.)\\
+and $(a_1+a_3)^2=(a_2+a_4)^2$, so $a_1a_3(P_1P_3)^2=a_2a_4(P_2P_4)^2$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Here $(\ast)$ is the pair of equations $\sum a_i=0$, $\sum a_i\mathbf p_i=\mathbf 0$.
+\item The report: the lowest scoring question (mean just over 3). Similarity was often asserted without reasons, and (ii) was
+argued loosely.
+\end{examnotes}
+\verified{(i)--(iii) on random quadrilaterals inscribed in a circle.}
+
+%% =====================================================================
+\question{8}{Thinning the harmonic series}
+\provenance{official}{\MS, Q8.}
+\qsummary{For decreasing $\f$, bound $\sum_{r=k^n}^{k^{n+1}-1}\f(r)$ between $k^n(k-1)\f(k^{n+1})$ and $k^n(k-1)\f(k^n)$.
+(i) Deduce bounds for $\sum_1^{2^{N+1}-1}1/r$ and divergence. (ii) Show $\sum r^{-3}\le\frac43$. (iii) Let $S(n)$ be the positive
+integers below $n$ with no digit $2$; count $S(1000)$ and show the sum of reciprocals over $S(n)$ is below $80$.}
+
+\begin{marktable}
+The sum is $\f(k^n)+\f(k^n+1)+\dots+\f(k^{n+1}-1)$ and $\f$ decreases, so each term is at most $\f(k^n)$ and more than $\f(k^{n+1})$. & \mk{M}{1} & \\
+There are $(k^{n+1}-1)-(k^n-1)$ terms: & \mk{M}{1} & \\
+that is $k^n(k-1)$. & \mk{M}{1} & \\
+Hence $k^n(k-1)\f(k^{n+1})\le\displaystyle\sum_{r=k^n}^{k^{n+1}-1}\f(r)\le k^n(k-1)\f(k^n)$. & \mk{A}{1} & AG.\\
+\mpart{(i)}
+$\f(r)=1/r$, $k=2$. & \mk{B}{1} & \\
+Split $\displaystyle\sum_1^{2^{N+1}-1}$ into the blocks $n=0,1,\dots,N$. & \mk{M}{1} & \\
+Upper: $\displaystyle\sum_{n=0}^N2^n\cdot2^{-n}=N+1$. & \mk{M}{1} & \\
+Lower: $\displaystyle\sum_{n=0}^N2^n\cdot2^{-(n+1)}=\dfrac{N+1}{2}$. & \mk{M}{1} & \\
+So $\dfrac{N+1}{2}\le\displaystyle\sum_1^{2^{N+1}-1}\frac1r\le N+1$. & \mk{A}{1} & AG.\\
+The partial sums exceed any number, so the series does not converge. & \mk{E}{1} & Must use the lower bound.\\
+\mpart{(ii)}
+$\f(r)=r^{-3}$, $k=2$, blocks again: & \mk{M}{1} & \\
+$\displaystyle\sum_1^{2^{N+1}-1}\frac1{r^3}\le\sum_{n=0}^N2^n\cdot2^{-3n}$ & \mk{M}{1} & \\
+$=\displaystyle\sum_{n=0}^N4^{-n}=\dfrac{1-4^{-(N+1)}}{1-\frac14}$. & \mk{A}{1} & \\
+Let $N\to\infty$: $\displaystyle\sum_1^\infty\frac1{r^3}\le\frac43$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$S(1000)$: strings of three digits from the nine digits other than $2$, excluding $000$: $9^3-1$ numbers. & \mk{E}{1} & AG.\\
+Those of $S$ with $n+1$ digits, from $10^n$ to $10^{n+1}-1$, number $8\cdot9^n$ (first digit not $0$ or $2$), & \mk{M}{1} & \\
+and each reciprocal is at most $10^{-n}$, so that block adds at most $8\bigl(\frac9{10}\bigr)^n$. & \mk{A}{1} & \\
+Any $\sigma(n)$ is less than the sum over all blocks, & \mk{A}{1} & \\
+$\sigma(n)<8\displaystyle\sum_{n=0}^\infty\Bigl(\frac9{10}\Bigr)^n$ & \mk{M}{1} & \\
+$=\dfrac{8}{1-\frac9{10}}=80$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: the last part was rarely managed. A common logical error was to say that an upper bound tending to
+infinity proves divergence.
+\end{examnotes}
+\verified{the block bounds numerically, $|S(1000)|=728$, and $\sigma(10^6)<80$.}
+
+%% =====================================================================
+\question{9}{A projectile with linear resistance}
+\provenance{official}{\MS, Q9.}
+\qsummary{Force $m\mathbf g-mk\mathbf v$ and $\mathbf r=\dfrac{kt-1+\ee^{-kt}}{k^2}\mathbf g+\dfrac{1-\ee^{-kt}}{k}\mathbf u$. Find
+$\mathbf v$, verify motion and initial conditions. With $T$ the time of return to launch height, show
+$uk\sin\alpha=\bigl(\frac{kT}{1-\ee^{-kT}}-1\bigr)g$, find $\tan\beta$ for the velocity there, and show $\beta>\alpha$.}
+
+\begin{marktable}
+$\mathbf v=\dfrac{\dd\mathbf r}{\dd t}$ & \mk{M}{1} & \\
+$=\dfrac{1-\ee^{-kt}}{k}\mathbf g+\ee^{-kt}\mathbf u$. & \mk{A}{1} & \\
+$\mathbf a=\dfrac{\dd\mathbf v}{\dd t}$ & \mk{M}{1} & \\
+$=\ee^{-kt}\mathbf g-k\ee^{-kt}\mathbf u$. & \mk{A}{1} & \\
+$m\mathbf a=m\mathbf g-m(1-\ee^{-kt})\mathbf g-mk\ee^{-kt}\mathbf u$ & \mk{M}{1} & \\
+Rearrange and substitute: & \mk{M}{1} & \\
+$=m\mathbf g-mk\mathbf v$, so the equation of motion holds. & \mk{A}{1} & \\
+At $t=0$: $\mathbf r=\mathbf 0$ and $\mathbf v=\mathbf u$. & \mk{B}{1} & Both initial conditions.\\
+$\mathbf r\cdot\mathbf j=0$: \ $-\dfrac{kT-1+\ee^{-kT}}{k^2}g+\dfrac{1-\ee^{-kT}}{k}u\sin\alpha=0$. & \mk{M}{1} & \\
+Rearrange: & \mk{M}{1} & \\
+$uk\sin\alpha=\Bigl(\dfrac{kT}{1-\ee^{-kT}}-1\Bigr)g$. & \mk{A}{1} & AG.\\
+At time $T$ the particle is back at launch height, so it is descending. & \mk{E}{1} & Sign of $\mathbf v\cdot\mathbf j$.\\
+$\tan\beta=\dfrac{-\mathbf v\cdot\mathbf j}{\mathbf v\cdot\mathbf i}=\dfrac{\frac{1-\ee^{-kT}}{k}g-\ee^{-kT}u\sin\alpha}{\ee^{-kT}u\cos\alpha}$ & \mk{M}{1} & \\
+$=\dfrac{(\ee^{kT}-1)g}{uk\cos\alpha}-\tan\alpha$. & \mk{A}{1} & AG.\\
+$\tan\beta-\tan\alpha=\dfrac{g}{uk\cos\alpha}\Bigl[(\ee^{kT}-1)-\dfrac{2uk\sin\alpha}{g}\Bigr]$ & \mk{M}{1} & \\
+$=\dfrac{g}{uk\cos\alpha}\Bigl[\ee^{kT}-1-2\Bigl(\dfrac{kT}{1-\ee^{-kT}}-1\Bigr)\Bigr]$ & \mk{M}{1} & Substituting.\\
+$=\dfrac{g\,\bigl[\ee^{kT}-\ee^{-kT}-2kT\bigr]}{uk\cos\alpha\,(1-\ee^{-kT})}$ & \mk{M}{1} & Algebra.\\
+$=\dfrac{2g(\sinh kT-kT)}{uk\cos\alpha\,(1-\ee^{-kT})}>0$. & \mk{A}{1} & AG.\\
+$\alpha$ and $\beta$ are both acute and $\tan$ increases on $(0,\frac\pi2)$, & \mk{M}{1} & \\
+so $\beta>\alpha$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: few checked that the equation of motion was satisfied; many missed that $\beta$ is an angle below the
+horizontal, causing sign errors.
+\end{examnotes}
+\verified{the derivatives symbolically, the two displayed results, and $\beta>\alpha$ for random $u,k,\alpha$ with $T$ solved numerically.}
+
+%% =====================================================================
+\question{10}{Two particles joined by three springs}
+\provenance{official}{\MS, Q10.}
+\qsummary{$X$, $Y$ (mass $m$) are joined to each other and to $P$, $Q$ ($PQ=3a$) by identical springs (length $a$, modulus
+$\lambda$), released from rest with $XP=a$, $YQ=\frac12a$. With $XP=a+x$, $YQ=a+y$, derive the equations of motion, solve
+for $x\pm y$, and show $Y$ never returns to its starting point.}
+
+\begin{marktable}
+Tensions in $PX$ and $QY$ are $\lambda x/a$ and $\lambda y/a$. & \mk{B}{1} & \\
+$XY=a-x-y$, so that spring is compressed: thrust $\lambda(x+y)/a$. & \mk{B}{1} & \\
+$m\ddot x=-\dfrac{\lambda x}{a}-\dfrac{\lambda(x+y)}{a}$ & \mk{M}{1} & \\
+$=-\dfrac{\lambda}{a}(2x+y)$. & \mk{A}{1} & AG.\\
+$m\ddot y=-\dfrac\lambda a(x+2y)$. & \mk{B}{1} & \\
+Subtracting: $m\dfrac{\dd^2(x-y)}{\dd t^2}=-\dfrac\lambda a(x-y)$, & \mk{M}{1} & \\
+so with $ma\omega^2=\lambda$, $(x-y)''=-\omega^2(x-y)$ & \mk{M}{1} & SHM recognised.\\
+and $x-y=A\cos\omega t+B\sin\omega t$. & \mk{A}{1} & AG.\\
+At $t=0$: $x=0$, $y=-\frac a2$, $\dot x=\dot y=0$, & \mk{M}{1} & \\
+so $A=\frac a2$, $B=0$. & \mk{A}{1} & \\
+Adding: $(x+y)''=-3\omega^2(x+y)$, & \mk{M}{1} & \\
+$x+y=C\cos\sqrt3\,\omega t+D\sin\sqrt3\,\omega t$. & \mk{A}{1} & \\
+The conditions give & \mk{M}{1} & \\
+$C=-\frac a2$, $D=0$: \ $x+y=-\frac a2\cos\sqrt3\,\omega t$. & \mk{A}{1} & \\
+$y=\tfrac12\bigl[(x+y)-(x-y)\bigr]$ & \mk{M}{1} & \\
+$=-\dfrac a4\bigl(\cos\sqrt3\,\omega t+\cos\omega t\bigr)$. & \mk{A}{1} & \\
+Return to the start needs $y=-\frac a2$: $\cos\sqrt3\,\omega t+\cos\omega t=2$ for some $t>0$, & \mk{M}{1} & \\
+possible only if both cosines equal $1$. & \mk{M}{1} & \\
+Then $\omega t=2n\pi$ and $\sqrt3\,\omega t=2p\pi$ with $n,p$ positive integers, & \mk{A}{1} & \\
+giving $\sqrt3=p/n$, impossible since $\sqrt3$ is irrational. So $Y$ never returns. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: confusion between extension and length was common, as were lost initial conditions and incomplete final
+logic.
+\end{examnotes}
+\verified{the closed forms against numerical integration of the equations of motion, and that $y+a/2$ stays positive on long time samples.}
+
+%% =====================================================================
+\question{11}{A particle on two rotating strings}
+\provenance{official}{\MS, Q11.}
+\qsummary{$A$ is vertically above $B$; a particle $P$ (mass $m$) on strings $AP$ (length $x$) and $BP$ rotates about $AB$
+with angular velocity $\omega$; $\angle PAB=\alpha$, $\angle PBA=\beta$. Find the tensions and show $\omega^2x\cos\alpha\ge g$.
+If $\omega^2x\cos\alpha=g$, $AB=h$, $BP=d<h$, show $h\cos\alpha\ge\sqrt{h^2-d^2}$ and bound $T_A$.}
+
+\begin{marktable}
+\begin{tikzpicture}[scale=0.9]
+\coordinate (A) at (0,3); \coordinate (B) at (0,0); \coordinate (P) at (2.3,1.1);
+\draw[dashed] (A)--(B); \draw[thick] (A)--(P)--(B); \fill (P) circle (2.5pt);
+\node[left] at (A) {\footnotesize$A$}; \node[left] at (B) {\footnotesize$B$}; \node[right] at (P) {\footnotesize$P$};
+\node at (0.25,2.35) {\footnotesize$\alpha$}; \node at (0.2,0.45) {\footnotesize$\beta$};
+\draw[->,thick] (P)--($(P)!0.4!(A)$) node[right] {\footnotesize$T_A$};
+\draw[->,thick] (P)--($(P)!0.4!(B)$) node[below] {\footnotesize$T_B$};
+\draw[->,thick] (P)--++(0,-1) node[right] {\footnotesize$mg$};
+\end{tikzpicture}
+\par
+Resolve vertically: & \mk{M}{1} & \\
+$T_A\cos\alpha-T_B\cos\beta=mg$. & \mk{A}{1} & \\
+Resolve towards the axis (radius $x\sin\alpha$): & \mk{M}{1} & \\
+$T_A\sin\alpha+T_B\sin\beta=m\omega^2x\sin\alpha$. & \mk{A}{1} & \\
+Solve simultaneously: & \mk{M}{1} & \\
+$T_A=\dfrac{m\,(g\sin\beta+\omega^2x\sin\alpha\cos\beta)}{\sin(\alpha+\beta)}$, & \mk{A}{1} & \\
+$T_B=\dfrac{m\sin\alpha\,(\omega^2x\cos\alpha-g)}{\sin(\alpha+\beta)}$. & \mk{A}{1} & \\
+The strings are taut, $T_B\ge0$, with $\sin\alpha>0$ and $\sin(\alpha+\beta)>0$, & \mk{M}{1} & \\
+so $\omega^2x\cos\alpha\ge g$. & \mk{A}{1} & AG, correct solution only.\\
+Sine rule in $ABP$: $\dfrac{d}{\sin\alpha}=\dfrac{h}{\sin\gamma}$, $\gamma=\angle APB$, & \mk{M}{1} & Or: distance of $B$ from line $AP$.\\
+so $d\ge h\sin\alpha$. & \mk{A}{1} & \\
+$h^2\cos^2\alpha=h^2-h^2\sin^2\alpha\ge h^2-d^2$. & \mk{M}{1} & \\
+Since $\cos\alpha>0$ here ($\omega^2x\cos\alpha=g$), $h\cos\alpha\ge\sqrt{h^2-d^2}$. & \mk{A}{1} & AG.\\
+With $\omega^2x\cos\alpha=g$: $T_A=\dfrac{mg(\sin\beta+\tan\alpha\cos\beta)}{\sin(\alpha+\beta)}$ & \mk{M}{1} & \\
+$=\dfrac{mg}{\cos\alpha}$. & \mk{A}{1} & \\
+$\alpha>0$, so $\cos\alpha<1$; and $\cos\alpha\ge\sqrt{h^2-d^2}/h$. & \mk{M}{1} & \\
+So $1<\dfrac1{\cos\alpha}\le\dfrac{h}{\sqrt{h^2-d^2}}$, & \mk{M}{1} & \\
+$mg<T_A\le\dfrac{mgh}{\sqrt{h^2-d^2}}$. & \mk{A}{1} & AG.\\
+The upper bound is reached when $\sin\gamma=1$: & \mk{M}{1} & \\
+$AP$ and $BP$ are perpendicular. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The figure may show $P$ above or below the level of $B$; the algebra is the same.
+\item The report: the geometric inequality stumped many; the few who did it used the cosine rule and completed the square.
+\end{examnotes}
+\verified{the tensions symbolically, $T_A=mg/\cos\alpha$, and the bounds on random triangles.}
+
+%% =====================================================================
+\question{12}{The exponential of a random variable}
+\provenance{official}{\MS, Q12. Its limits of integration are corrected here.}
+\qsummary{$X$ has density $\f$; $Y=\ee^X$; both have unique modes. (i) Median of $Y$. (ii) Density of $Y$ and the equation for
+its mode $\lambda$. (iii) For $X\sim\mathrm N(\mu,\sigma^2)$ explain why a shifted normal integral is $1$ and find $\E(Y)$.
+(iv) Show mode $<$ median $<$ mean.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(Y<\ee^{x_m})=\Prob(X<x_m)=\tfrac12$, & \mk{M}{1} & \\
+so $y_m=\ee^{x_m}$. & \mk{A}{1} & \\
+\mpart{(ii)}
+For $y>0$: $\Prob(Y<y)=\Prob(X<\ln y)$ & \mk{M}{1} & \\
+$=\displaystyle\int_{-\infty}^{\ln y}\f(x)\,\dd x$. & \mk{A}{1} & \\
+Substitute $x=\ln t$, or differentiate: & \mk{M}{1} & \\
+the density of $Y$ is $\f(\ln y)/y$ for $y>0$. & \mk{A}{1} & AG.\\
+At the mode, $\dfrac{\dd}{\dd y}\Bigl(\dfrac{\f(\ln y)}{y}\Bigr)=0$: & \mk{M}{1} & \\
+$\dfrac{\f'(\ln y)-\f(\ln y)}{y^2}=0$, & \mk{M}{1} & \\
+so $\f'(\ln\lambda)=\f(\ln\lambda)$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+The integrand $\dfrac{1}{\sigma\sqrt{2\pi}}\ee^{-(x-\mu-\sigma^2)^2/(2\sigma^2)}$ is the density of $\mathrm N(\mu+\sigma^2,\sigma^2)$, so it integrates to $1$. & \mk{E}{1} & \\
+$\E(Y)=\displaystyle\int_0^\infty y\,\frac{\f(\ln y)}{y}\dd y$; with $t=\ln y$, & \mk{M}{1} & \\
+$\E(Y)=\displaystyle\frac1{\sigma\sqrt{2\pi}}\int_{-\infty}^\infty\ee^{-(t-\mu)^2/(2\sigma^2)}\,\ee^{t}\,\dd t$. & \mk{A}{1} & \\
+Complete the square: the exponent is $-\dfrac{(t-\mu-\sigma^2)^2}{2\sigma^2}+\dfrac{2\mu\sigma^2+\sigma^4}{2\sigma^2}$, & \mk{M}{1} & \\
+so $\E(Y)=\ee^{\mu+\frac12\sigma^2}$. & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+$\f'(x)=-\dfrac{x-\mu}{\sigma^2}\f(x)$, so (ii) gives $-\dfrac{\ln\lambda-\mu}{\sigma^2}\f(\ln\lambda)=\f(\ln\lambda)$. & \mk{M}{1}\mk{A}{1} & \\
+$\ln\lambda=\mu-\sigma^2$, $\lambda=\ee^{\mu-\sigma^2}$. & \mk{A}{1} & \\
+$x_m=\mu$ by symmetry, & \mk{M}{1} & \\
+so $y_m=\ee^{\mu}$ and $\E(Y)=\ee^{\mu+\frac12\sigma^2}$. & \mk{A}{1} & \\
+$\ee^{\mu-\sigma^2}<\ee^{\mu}<\ee^{\mu+\frac12\sigma^2}$, so $\lambda<y_m<\E(Y)$. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: under 8\% of candidates tried it. The density of $Y$ and the explanation in (iii) caused difficulty.
+\end{examnotes}
+\verified{the density, mean, median and mode for several $\mu,\sigma$ by quadrature and numerical maximisation.}
+
+%% =====================================================================
+\question{13}{A game analysed with a generating function}
+\provenance{official}{\MS, Q13.}
+\qsummary{Each round: the game ends (probability $a$), continues with no score ($b$), or continues scoring one ($c$). $N$ is
+the final score with generating function $G$. (i), (ii) Find $G$ conditional on the first two outcomes. (iii) Show
+$G=a+bG+ctG$ and find $\Prob(N=n)$. (iv) Express it using $\mu=\E(N)$.}
+
+\begin{marktable}
+\mpart{(i)}
+If the game ends at once, $\Prob(N=0)=1$ and $\Prob(N=r)=0$ for $r\ne0$, & \mk{M}{1} & \\
+so the generating function is $1$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Nothing has been scored and the rest of the game is a fresh game, & \mk{M}{1} & \\
+so the conditional generating function is $G(t)$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+If one is scored first, the total is $1$ plus the score of a fresh game, & \mk{M}{1} & \\
+so the conditional generating function is $tG(t)$. & \mk{A}{1} & \\
+Exactly one of the three happens in round one, so (comparing coefficients of $t^n$) & \mk{E}{1} & \\
+$G(t)=a+bG(t)+ctG(t)$. \ Hence & \mk{M}{1} & AG.\\
+$G(t)=\dfrac{a}{1-b-ct}$. & \mk{A}{1} & \\
+$G(t)=\dfrac{a}{1-b}\Bigl(1-\dfrac{ct}{1-b}\Bigr)^{-1}$; expand by the binomial series. & \mk{M}{1}\mk{A}{1} & \\
+The coefficient of $t^n$ gives $\Prob(N=n)=\dfrac{ac^n}{(1-b)^{n+1}}$. & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+$\mu=\E(N)=G'(1)$. & \mk{M}{1} & \\
+$G'(t)=\dfrac{ac}{(1-b-ct)^2}$, & \mk{M}{1}\mk{A}{1} & \\
+and $1-b-c=a$, so $\mu=c/a$. & \mk{A}{1} & \\
+So $c=\mu a$ and $1-b=a+c$ & \mk{M}{1}\mk{A}{1} & \\
+$=a(1+\mu)$: \ $\Prob(N=n)=\dfrac{a(\mu a)^n}{a^{n+1}(1+\mu)^{n+1}}$ & \mk{M}{1} & \\
+$=\dfrac{\mu^n}{(1+\mu)^{n+1}}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The report: candidates tended to score nearly all or nearly nothing; the logic behind $G=a+bG+ctG$ was often shaky.
+\end{examnotes}
+\verified{the distribution by iterating the game exactly for rational $a,b,c$, its mean, and both forms of $\Prob(N=n)$.}
+
+\end{document}
