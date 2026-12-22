@@ -1,0 +1,822 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1993}{III}{https://step.maths.org/sites/default/files/stepdbquestions/93/93-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/93/93-S3.tex}
+
+\newcommand{\self}{\provenance{self}{Written for this project. No official scheme or published solution by a recognised
+source was found for this question.}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1993}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Scan of the original: & \href{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/Old-Format/1993\%20STEP\%203\%20-\%20Further\%20B.pdf}{Physics \& Maths Tutor, ``1993 STEP 3 -- Further B''}
+\end{tabular}}\\[2pt]
+The database copy is retyped; every question was checked against the scan.
+
+\textbf{Provenance.} No official mark scheme, hints or solutions for 1993 were found, and S.~Siklos, \emph{Advanced
+Problems in Mathematics}, has no 1993 Paper III question in its contents. Every scheme in this document is
+\textbf{self-generated}: the solutions were worked from first principles. Final answers and key intermediate results
+were checked by computer algebra, exhaustive search or numerical work (\texttt{1993/verify/verify\_1993\_S3.py},
+67 checks, all pass). K.~McNulty's unreviewed worked solutions (\emph{Beyond STEP}, 1993) were consulted afterwards on
+Questions 11 and 13 only, as a cross-check; they agree with the points made there. No text or method was taken from
+them.
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\gradeboundaries{}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}); none are invented here.}
+
+\subsection*{Errata and cautions}
+\textbf{Slips in the database copy} (the original printing is correct):
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q3:} the values to be shown include $e=1$; it must be, and the original says, $e=-1$.
+\item \textbf{Q11:} a sentence is missing: initially the frame is at rest and no other forces act on it.
+\end{itemize}
+\textbf{Errors in the original paper itself:}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q11(i):} $(1,1,2)^{\mathsf T}$ is the direction of the \emph{moment} of the forces about $O$. A frame pivoted
+at the corner $O$ does not start to turn about that line: its initial axis is $(25,25,32)^{\mathsf T}$.
+\item \textbf{Q13:} the printed tension $\dfrac{5\pi-2}{\pi+7}mg$ is wrong. The correct value is
+$\dfrac{5(\pi+2)}{\pi+7}mg$.
+\end{itemize}
+Each question explains the point and how to mark it.
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule\endhead
+1 & A parametric parabola & volume $\frac{64\pi}{15}$.\\
+2 & The folium $x^3+y^3=3xy$ & $y''=-2xy/(y^2-x)^3$; loop area $\frac32$.\\
+3 & $\vect{LU}$ factorisation & $(x,y,z)=(4,-1,3)$.\\
+4 & Four series & $\ln3$;\ $\dfrac{x^2+x+2}{(1+x)(1+x^2)}$;\ 4;\ $\frac12$.\\
+5 & A group of order 8 & not commutative; $\{A,B,E,F\}$ is cyclic of order 4: isomorphic.\\
+6 & Loci under $w=z/(z-1)$ & $L$: $|w+\ii|=1$; coincide at $z=0$, $1+\ii$.\\
+7 & Simultaneous hyperbolic equations & $t=0.757068$, $y=0.7865$, $x=0.5470$.\\
+8 & A plane section of a pyramid & proof.\\
+9 & Inequalities & proof.\\
+10 & A linear map from a construction & $\det T=-1$.\\
+11 & Forces on a cubical frame & couple $mga(1,1,2)$; $\ddot\theta=\dfrac{2\sqrt3\,g}{7a}$.\\
+12 & Particle on a stretched string & $k=2$; $2p^2-p-17=0$.\\
+13 & Chain over a rough disc & $T=\dfrac{5(\pi+2)}{\pi+7}mg$ (the paper's value is wrong).\\
+14 & Particle on a string, rebounding & first rebound between $A$ and $B$ is nearer $B$.\\
+15 & Two heads and two tails & $\Prob(N=n)=(n-1)(p^2q^{n-2}+q^2p^{n-2})$.\\
+16 & A truncated normal distribution & mean $1.2876\sigma$; (i) $0.0051$; (ii) $0.426$.\\
+\bottomrule
+\end{longtable}}
+\tableofcontents
+
+%% =====================================================================
+\question{1}{A parametric parabola}
+\self
+\qsummary{Identify and sketch the curve $x=\sin\theta$, $y=\cos2\theta$, find its length, and the volume when it is
+rotated about $y=-1$.}
+\begin{marktable}
+\mpart{Cartesian form and sketch}
+$y=\cos2\theta=1-2\sin^2\theta=1-2x^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+with $x=\sin\theta$ running over $[-1,1]$, so $P$ is part of the parabola.
+& \mk{E}{1} & The range must be addressed. \\
+\begin{center}
+\begin{tikzpicture}[scale=1.6,font=\footnotesize]
+\draw[->] (-1.7,0)--(1.8,0) node[right]{$x$}; \draw[->] (0,-1.3)--(0,1.4) node[above]{$y$};
+\draw[thick,domain=-1:1,samples=100] plot (\x,{1-2*\x*\x});
+\fill (-1,-1) circle(0.9pt) node[left]{$(-1,-1)$}; \fill (1,-1) circle(0.9pt) node[right]{$(1,-1)$};
+\node[above right] at (0,1) {$1$};
+\node[above right] at (0.7,0) {$\frac1{\sqrt2}$};
+\node[above left] at (-0.7,0) {$-\frac1{\sqrt2}$};
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & Shape and vertex $(0,1)$; end points, only this arc; crossings at $x=\pm1/\sqrt2$. \\
+\mpart{Length}
+$s=\displaystyle\int_{-1}^{1}\sqrt{1+16x^2}\,\dd x=2\int_0^1\sqrt{1+16x^2}\,\dd x$
+& \mk{M}{1}\mk{A}{1} & \\
+With $4x=\sinh u$: $\;\dfrac12\displaystyle\int_0^{\arsinh4}\cosh^2u\,\dd u$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\tfrac14\displaystyle\int_0^{\arsinh4}(1+\cosh2u)\,\dd u$
+& \mk{M}{1} & \\
+$=\tfrac14\bigl[u+\sinh u\cosh u\bigr]_0^{\arsinh4}$
+& \mk{A}{1} & \\
+$=\tfrac14\bigl(\arsinh4+4\sqrt{17}\bigr)=\sqrt{17}+\tfrac14\arsinh4$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Volume}
+The radius about $y=-1$ is $y+1=2(1-x^2)$,
+& \mk{M}{1}\mk{A}{1} & \\
+$V=\pi\displaystyle\int_{-1}^{1}4(1-x^2)^2\,\dd x$
+& \mk{M}{1}\mk{A}{1} & \\
+$=8\pi\Bigl[x-\tfrac23x^3+\tfrac15x^5\Bigr]_0^1$
+& \mk{M}{1} & \\
+$=\dfrac{64\pi}{15}$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Integrating in $\theta$: $s=\int_{-\pi/2}^{\pi/2}\cos\theta\sqrt{1+16\sin^2\theta}\,\dd\theta$, which is the same integral.
+\end{examnotes}
+\verified{the cartesian form; the length by quadrature of the parametric form; the volume exactly.}
+
+%% =====================================================================
+\question{2}{The folium $x^3+y^3=3xy$}
+\self
+\qsummary{Show that the curve has no point of inflection, and find the area of its loop.}
+\begin{marktable}
+\mpart{(i)}
+$3x^2+3y^2y'=3y+3xy'$, so $y'=\dfrac{y-x^2}{y^2-x}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Differentiate $x^2+y^2y'=y+xy'$:
+$\;2x+2yy'^2+y^2y''=2y'+xy''$,
+& \mk{M}{1}\mk{A}{1} & \\
+$y''=\dfrac{2(y'-x-yy'^2)}{y^2-x}$.
+& \mk{A}{1} & \\
+Substituting $y'$ and clearing denominators, the numerator of $y'-x-yy'^2$ is
+$(y-x^2)(y^2-x)-x(y^2-x)^2-y(y-x^2)^2$
+& \mk{M}{1} & \\
+$=-xy\,(x^3+y^3-3xy+1)=-xy$,
+& \mk{M}{1}\mk{A}{1} & Use of the equation of $C$. \\
+so $y''=-\dfrac{2xy}{(y^2-x)^3}$.
+& \mk{A}{1} & \\
+$xy=0$ on $C$ only at the origin, so $y''\ne0$ everywhere else it exists.
+& \mk{E}{1} & \\
+Where $y^2=x$ (vertical tangent, at $(2^{2/3},2^{1/3})$), use $x$ as a function of $y$: by symmetry
+$x''=-2xy/(x^2-y)^3\ne0$. So there is no inflection.
+& \mk{E}{1} & The exceptional point must be dealt with. \\
+\mpart{(ii)}
+$x=r\cos\theta$, $y=r\sin\theta$: $\;r=\dfrac{3\sin\theta\cos\theta}{\cos^3\theta+\sin^3\theta}$,
+$\;0\le\theta\le\tfrac\pi2$.
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & B1 for the limits of the loop. \\
+Area $=\tfrac12\displaystyle\int_0^{\pi/2}r^2\,\dd\theta$
+& \mk{M}{1} & \\
+$=\dfrac92\displaystyle\int_0^{\pi/2}\frac{\sin^2\theta\cos^2\theta}{(\cos^3\theta+\sin^3\theta)^2}\,\dd\theta$.
+& \mk{A}{1} & \\
+With $t=\tan\theta$ this is $\dfrac92\displaystyle\int_0^\infty\frac{t^2}{(1+t^3)^2}\,\dd t$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac92\Bigl[-\dfrac1{3(1+t^3)}\Bigr]_0^\infty$
+& \mk{M}{1} & \\
+$=\dfrac32$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Neat alternative for (i): with $t=y/x$, $x=\dfrac{3t}{1+t^3}$, $y=\dfrac{3t^2}{1+t^3}$ and
+$\dot x\ddot y-\dot y\ddot x=\dfrac{18}{(1+t^3)^2}\ne0$. This covers vertical tangents automatically: full marks.
+\end{examnotes}
+\verified{the formula for $y''$ modulo the curve; the parametric curvature; the area by quadrature.}
+
+%% =====================================================================
+\question{3}{A triangular factorisation}
+\self
+\qsummary{Show that $\vect M=\vect{AB}$, with $\vect A$ lower and $\vect B$ unit upper triangular, has a unique
+solution, invert both factors, and solve three linear equations.}
+\begin{marktable}
+\mpart{The factors}
+$\vect{AB}=\begin{pmatrix}a&ap&aq\\b&bp+c&bq+cr\\d&dp+e&dq+er+f\end{pmatrix}$
+& \mk{M}{1}\mk{A}{1} & \\
+First column and row: $a=1$, $b=4$, $d=3$, $p=3$, $q=2$.
+& \mk{B}{1}\mk{A}{1} & \\
+Then $c=13-12=1$, $e=8-9=-1$,
+& \mk{A}{1} & \\
+$r=5-8=-3$, $f=7-6-3=-2$.
+& \mk{A}{1} & \\
+Each step determines one unknown uniquely (the divisors $a$, $c$ are 1), so this is the only solution.
+& \mk{E}{1} & AG; uniqueness. \\
+\mpart{Inverses}
+$\vect A^{-1}=\begin{pmatrix}1&0&0\\-4&1&0\\\frac72&-\frac12&-\frac12\end{pmatrix}$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Method; rows 1--2; row 3. \\
+$\vect B^{-1}=\begin{pmatrix}1&-3&-11\\0&1&3\\0&0&1\end{pmatrix}$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{The equations}
+They are $\vect{ABx}=(7,18,25)^{\mathsf T}$,
+& \mk{B}{1} & \\
+so $\vect x=\vect B^{-1}\vect A^{-1}\vect c$
+& \mk{M}{1}\mk{E}{1} & Order of the inverses. \\
+$\vect A^{-1}\vect c=(7,\,-10,\,3)^{\mathsf T}$,
+& \mk{M}{1}\mk{A}{1} & \\
+$x=4$, $y=-1$, $z=3$.
+& \mk{A}{1}\mk{A}{1} & One for $x$; one for $y$ and $z$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The database prints $e=1$; with that value $\vect{AB}\ne\vect M$. A candidate who points this out loses nothing.
+\end{examnotes}
+\verified{the system $\vect{AB}=\vect M$ has exactly one solution; both inverses; the solution.}
+
+%% =====================================================================
+\question{4}{Four infinite series}
+\self
+\qsummary{Sum four infinite series.}
+\begin{marktable}
+\mpart{(i)}
+$\displaystyle\sum_{n\ge0}\frac{x^{2n}}{2n+1}=\frac{\operatorname{artanh}x}{x}=\frac1{2x}\ln\frac{1+x}{1-x}$
+& \mk{M}{1}\mk{A}{1} & Or from $\ln(1\pm x)$. \\
+At $x=\frac12$:
+& \mk{M}{1} & \\
+the sum is $\ln3$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+The coefficients repeat with period 4: $2,-1,0,-1$,
+& \mk{B}{1} & \\
+so $S=(2-x-x^3)(1+x^4+x^8+\cdots)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{2-x-x^3}{1-x^4}$
+& \mk{A}{1} & Valid since $|x|<1$. \\
+$=\dfrac{x^2+x+2}{(1+x)(1+x^2)}=\dfrac1{1+x}+\dfrac1{1+x^2}$.
+& \mk{A}{1} & Any of these forms. \\
+\mpart{(iii)}
+$\displaystyle\sum_{r=2}^\infty\frac{r\,2^{r-2}}{3^{r-1}}=\frac13\sum_{r=2}^\infty rs^{r-2}$, $\;s=\frac23$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\sum_{r=1}^\infty rs^{r-1}=\frac1{(1-s)^2}=9$,
+& \mk{M}{1} & \\
+so $\displaystyle\sum_{r\ge2}rs^{r-2}=\frac{9-1}{s}=12$,
+& \mk{A}{1} & \\
+and the sum is $4$.
+& \mk{A}{1} & \\
+\mpart{(iv)}
+$\dfrac{2}{r(r-1)(r+1)}=\dfrac1{r-1}-\dfrac2r+\dfrac1{r+1}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\Bigl(\dfrac1{r-1}-\dfrac1r\Bigr)-\Bigl(\dfrac1r-\dfrac1{r+1}\Bigr)$; the sum telescopes
+& \mk{M}{1} & \\
+to $\bigl(1-\tfrac12\bigr)$ as $N\to\infty$,
+& \mk{E}{1} & The limit of the remaining terms. \\
+so the sum is $\tfrac12$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\verified{all four sums by high-precision summation.}
+
+%% =====================================================================
+\question{5}{A group of order eight}
+\self
+\qsummary{For a product on pairs of complex numbers, prove associativity and test commutativity; show eight particular
+pairs form a group, and compare a subgroup of order four with a matrix group.}
+\begin{marktable}
+\mpart{Associativity and commutativity}
+Identify $(z_1,z_2)$ with $\mathsf M(z_1,z_2)=\begin{pmatrix}z_1&z_2\\-z_2^*&z_1^*\end{pmatrix}$.
+& \mk{M}{1} & Or expand both triple products. \\
+$\mathsf M(\vect z)\,\mathsf M(\vect w)=\mathsf M(\vect z\circ\vect w)$ (both rows agree),
+& \mk{E}{1} & \\
+and matrix multiplication is associative, so $\circ$ is.
+& \mk{E}{1} & AG. \\
+$(0,1)\circ(\ii,0)=(0,-\ii)$ but $(\ii,0)\circ(0,1)=(0,\ii)$: not commutative.
+& \mk{M}{1}\mk{A}{1} & A specific counterexample. \\
+\mpart{The four products}
+$(zw,0)$;\quad $(0,zw)$;\quad $(0,zw^*)$;\quad $(-zw^*,0)$, in the order asked.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & Three for all four; deduct one per error. \\
+\mpart{$S_1$}
+Elements are $(u,0)$, $(0,u)$ with $u\in\{1,\ii,-1,-\ii\}$; by the four products the result is again of this form
+with a unit entry: closed.
+& \mk{M}{1}\mk{E}{1} & \\
+Identity $A=(1,0)$: $A\circ\vect w=\vect w\circ A=\vect w$.
+& \mk{B}{1} & \\
+Inverses: $(u,0)^{-1}=(u^*,0)$, $(0,u)^{-1}=(0,-u)$: so $A,E$ are self-inverse, $C\leftrightarrow G$,
+$B\leftrightarrow F$, $D\leftrightarrow H$.
+& \mk{M}{1}\mk{A}{1} & \\
+Orders: $A$ 1; $E$ 2; $B,C,D,F,G,H$ 4 (each squares to $E$).
+& \mk{A}{1}\mk{A}{1} & \\
+Closure, associativity (from $S$), identity and inverses: $S_1$ is a group.
+& \mk{E}{1} & AG. \\
+\mpart{The subgroup}
+$B^2=E$, $B^3=F$, $B^4=A$, so $\{A,B,E,F\}=\langle B\rangle$ is a subgroup.
+& \mk{M}{1}\mk{E}{1} & Or a closure table. \\
+$\vect J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ has $\vect J^2=-\vect I$, $\vect J^4=\vect I$: cyclic of order 4.
+& \mk{B}{1} & \\
+Both are cyclic of order 4, so they are isomorphic, $B^n\leftrightarrow\vect J^n$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $S_1$ is the quaternion group.
+\end{examnotes}
+\verified{associativity on random Gaussian integers; closure, identity, inverses and orders by exhaustion.}
+
+%% =====================================================================
+\question{6}{Loci under $w=z/(z-1)$}
+\self
+\qsummary{Derive the equation of a circle in complex form; find the image of a given circle under $w=z/(z-1)$ and under
+conjugation; find where the two images of a point coincide.}
+\begin{marktable}
+\mpart{The circle}
+$|z-k|^2=r^2$, so $(z-k)(z^*-k^*)=r^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+which expands to $zz^*-kz^*-k^*z+kk^*-r^2=0$.
+& \mk{E}{1} & AG. \\
+\mpart{The locus $L$}
+The circle on $OA$ has $k=\ii$, $r=1$: $\;zz^*+\ii z-\ii z^*=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Inverting, $z=\dfrac{w_1}{w_1-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Substitute and multiply by $(w_1-1)(w_1^*-1)$:
+$\;w_1w_1^*+\ii w_1(w_1^*-1)-\ii w_1^*(w_1-1)=0$,
+& \mk{M}{1}\mk{A}{1} & \\
+$w_1w_1^*-\ii w_1+\ii w_1^*=0$,
+& \mk{A}{1} & \\
+i.e.\ $|w_1+\ii|=1$: a circle, centre $-\ii$, radius 1 (through $O$).
+& \mk{A}{1}\mk{B}{1} & Centre and radius. \\
+\mpart{$w_2=z^*$}
+Conjugating the equation of $P$'s circle gives $w_2w_2^*+\ii w_2^*-\ii w_2=0$, the same equation: the locus is $L$.
+& \mk{M}{1}\mk{E}{1} & Or reflection in the real axis. \\
+\mpart{Coincidence}
+$\dfrac z{z-1}=z^*\iff z+z^*=zz^*$,
+& \mk{M}{1}\mk{A}{1} & \\
+i.e.\ $x^2+y^2=2x$. Also $x^2+y^2=2y$, so $x=y$
+& \mk{M}{1}\mk{A}{1} & \\
+and $2x^2=2x$: $\;P$ is at $z=0$ or $z=1+\ii$.
+& \mk{A}{1}\mk{A}{1} & One for each. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The image is the whole circle: every $w\ne1$ on $L$ has the preimage $w/(w-1)$, and $w=1$ is not on $L$.
+\end{examnotes}
+\verified{both images of 200 points; the two coincidence points, and no others on a fine scan.}
+
+%% =====================================================================
+\question{7}{Simultaneous hyperbolic equations}
+\self
+\qsummary{For $\sinh2x=\cosh y$ and $\sinh2y=2\cosh x$, obtain a cubic for $\sinh^2y$, show it gives one solution,
+solve it iteratively and find $x$ and $y$.}
+\begin{marktable}
+\mpart{The cubic}
+$\sinh2y=2\cosh x$ gives $\cosh x=\sinh y\cosh y$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\sinh2x=\cosh y$ then gives $\sinh x=\dfrac{\cosh y}{2\cosh x}=\dfrac1{2\sinh y}$.
+& \mk{A}{1} & \\
+$\cosh^2x-\sinh^2x=1$: $\;t(1+t)-\dfrac1{4t}=1$ with $t=\sinh^2y$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $4t^3+4t^2-4t-1=0$.
+& \mk{E}{1} & AG. \\
+\mpart{At most one solution}
+With $\f(t)=4t^3+4t^2-4t-1$: $\;\f'(t)=4(3t-1)(t+1)$ and $\f(0)=-1<0$,
+& \mk{M}{1}\mk{A}{1} & Or sign changes locating two negative roots. \\
+so $\f$ has exactly one positive root; $t=\sinh^2y\ge0$ rules out the others.
+& \mk{E}{1} & \\
+$\cosh x>0$ forces $\sinh y>0$, so $y>0$ is determined by $t$.
+& \mk{E}{1} & The sign of $y$. \\
+$\f(0.7)=-0.468<0<\f(0.8)=0.408$.
+& \mk{E}{1} & Values needed. \\
+\mpart{Iteration}
+Newton--Raphson $t_{n+1}=t_n-\f(t_n)/\f'(t_n)$, $t_0=0.75$:
+& \mk{M}{1} & Or $t=\sqrt{\frac{4t+1}{4t+4}}$. \\
+$t_1=0.757143$, $t_2=0.757068$, $t_3=0.757068$,
+& \mk{A}{1} & \\
+$t=0.757068$ (6 d.p.).
+& \mk{A}{1} & \\
+\mpart{$x$ and $y$}
+$y=\arsinh\sqrt t=0.7865$,
+& \mk{M}{1}\mk{A}{1} & \\
+$x=\arsinh\dfrac1{2\sinh y}=0.5470$.
+& \mk{M}{1}\mk{A}{1} & $x>0$ since $\sinh x>0$. \\
+Check: $\sinh2x=1.3255=\cosh y$ and $\sinh2y=2.3067=2\cosh x$ (to rounding).
+& \mk{B}{1}\mk{B}{1} & The check is asked for: one per equation. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Taking $x=\pm\operatorname{arcosh}(\ldots)$ without choosing the positive sign loses the final A mark.
+\end{examnotes}
+\verified{uniqueness of the positive root; the iterates; both original equations to $10^{-25}$; the rounded values.}
+
+%% =====================================================================
+\question{8}{A plane section of a square pyramid}
+\self
+\qsummary{A plane through a base vertex cuts two sloping edges at given points; find where it cuts the fourth edge and
+show the section is never a parallelogram.}
+\begin{marktable}
+\mpart{The points (in units of $a$)}
+$AE$: $(1-s,0,s)$, so $P=(\lambda,0,1-\lambda)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$Q=(-\mu,0,1-\mu)$,
+& \mk{B}{1} & \\
+$R=(0,-\gamma,1-\gamma)$,\quad $B=(0,1,0)$.
+& \mk{B}{1} & \\
+\mpart{The plane $BPQ$}
+Take $\alpha x+\beta y+\delta z=1$. From $B$: $\beta=1$.
+& \mk{M}{1}\mk{A}{1} & Or $\vect n=\overrightarrow{BP}\times\overrightarrow{BQ}$. \\
+$\alpha\lambda+\delta(1-\lambda)=1$, \quad $-\alpha\mu+\delta(1-\mu)=1$,
+& \mk{A}{1} & \\
+$\delta=\dfrac{\lambda+\mu}{\lambda+\mu-2\lambda\mu}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The point $R$}
+$-\gamma+\delta(1-\gamma)=1$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\gamma=\dfrac{\delta-1}{\delta+1}$,
+& \mk{A}{1} & \\
+$=\dfrac{2\lambda\mu}{2\lambda+2\mu-2\lambda\mu}=\dfrac{\lambda\mu}{\lambda+\mu-\lambda\mu}$.
+& \mk{E}{1} & AG. \\
+\mpart{Not a parallelogram}
+$BPRQ$ is a parallelogram only if its diagonals bisect each other: $B+R=P+Q$,
+& \mk{M}{1}\mk{E}{1} & Or $\overrightarrow{BP}=\overrightarrow{QR}$. \\
+i.e.\ $(0,\,1-\gamma,\,1-\gamma)=(\lambda-\mu,\,0,\,2-\lambda-\mu)$.
+& \mk{M}{1}\mk{A}{1} & \\
+The $y$-components need $\gamma=1$,
+& \mk{A}{1} & \\
+but $\lambda+\mu-\lambda\mu-\lambda\mu=\lambda(1-\mu)+\mu(1-\lambda)>0$, so $\gamma<1$. Contradiction.
+& \mk{E}{1}\mk{E}{1} & $\gamma<1$ must be justified. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Quicker: $B$ is in the base plane $z=0$, while $R$ has height $a(1-\gamma)>0$; the diagonal mid-points have
+$y$-coordinates $\tfrac12(1-\gamma)a\ne0$.
+\end{examnotes}
+\verified{$\gamma$ from the coplanarity determinant; no admissible $(\lambda,\mu)$ gives $B+R=P+Q$.}
+
+%% =====================================================================
+\question{9}{A family of inequalities}
+\self
+\qsummary{Prove inequalities between sums of squares and sums of products for two, three, four and $n$ real numbers,
+and deduce one for the square of a sum.}
+\begin{marktable}
+\mpart{(i)}
+$a_1^2+a_2^2-2a_1a_2=(a_1-a_2)^2\ge0$.
+& \mk{M}{1}\mk{E}{1} & \\
+\mpart{(ii)}
+Add (i) for the pairs $(1,2)$, $(2,3)$, $(3,1)$:
+& \mk{M}{1} & \\
+$2(a_1^2+a_2^2+a_3^2)\ge2(a_1a_2+a_2a_3+a_3a_1)$; halve.
+& \mk{A}{1}\mk{E}{1} & \\
+\mpart{(iii)}
+Add (i) over all six pairs.
+& \mk{M}{1} & \\
+Each $a_i^2$ occurs three times,
+& \mk{B}{1} & \\
+giving $3\sum a_i^2\ge2\sum_{i<j}a_ia_j$.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+\mpart{(iv)}
+Statement: for $n\ge2$ real numbers, $(n-1)\displaystyle\sum_{i=1}^na_i^2\ge2\sum_{i<j}a_ia_j$.
+& \mk{B}{1}\mk{B}{1} & Correct coefficient; the condition on $n$ and the sum. \\
+There are $\tfrac12n(n-1)$ pairs; add $a_i^2+a_j^2\ge2a_ia_j$ over all of them.
+& \mk{M}{1} & \\
+Each index lies in exactly $n-1$ pairs,
+& \mk{M}{1}\mk{E}{1} & \\
+so the left side is $(n-1)\sum a_i^2$, which proves the statement.
+& \mk{A}{1} & \\
+\mpart{(v)}
+$\Bigl(\sum a_i\Bigr)^2=\sum a_i^2+2\sum_{i<j}a_ia_j$
+& \mk{M}{1}\mk{A}{1} & \\
+$\ge\dfrac{2}{n-1}\sum_{i<j}a_ia_j+2\sum_{i<j}a_ia_j$
+& \mk{M}{1}\mk{A}{1} & Uses (iv). \\
+$=\dfrac{2n}{n-1}\sum_{i<j}a_ia_j$.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Equality holds only when all the numbers are equal; not required.
+\item A proof of (iv) by induction is equally acceptable.
+\end{examnotes}
+\verified{(iv) and (v) on random vectors for $n=2,\dots,8$.}
+
+%% =====================================================================
+\question{10}{A linear map from a geometrical construction}
+\self
+\qsummary{Lines through $P$ with slopes $\pm m$ meet $y=kx$ at $Q$ and $R$; $P'$ completes the parallelogram. Find $Q$
+and $P'$, write the map as a matrix, and show it preserves the size of areas.}
+\begin{marktable}
+\mpart{$Q$}
+The line through $P$ with slope $m$ is $y-y_1=m(x-x_1)$.
+& \mk{M}{1} & \\
+With $y=kx$: $\;x(m-k)=mx_1-y_1$,
+& \mk{M}{1}\mk{A}{1} & \\
+$Q=\Bigl(\dfrac{mx_1-y_1}{m-k},\dfrac{k(mx_1-y_1)}{m-k}\Bigr)$.
+& \mk{E}{1} & AG ($m\ne\pm k$). \\
+\mpart{$R$ and $P'$}
+Changing $m$ to $-m$: $R=\Bigl(\dfrac{mx_1+y_1}{m+k},\dfrac{k(mx_1+y_1)}{m+k}\Bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$PQP'R$ is a parallelogram, so $P'=Q+R-P$.
+& \mk{M}{1}\mk{A}{1} & Diagonals $PP'$, $QR$. \\
+$x'=\dfrac{(mx_1-y_1)(m+k)+(mx_1+y_1)(m-k)}{m^2-k^2}-x_1$
+& \mk{M}{1}\mk{A}{1} & \\
+$x'=\dfrac{(m^2+k^2)x_1-2ky_1}{m^2-k^2}$,
+& \mk{A}{1}\mk{A}{1} & \\
+$y'=k(x'+x_1)-y_1=\dfrac{2km^2x_1-(m^2+k^2)y_1}{m^2-k^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$T=\dfrac1{m^2-k^2}\begin{pmatrix}m^2+k^2&-2k\\2km^2&-(m^2+k^2)\end{pmatrix}$.
+& \mk{B}{1} & \\
+\mpart{Areas}
+$\det T=\dfrac{-(m^2+k^2)^2+4k^2m^2}{(m^2-k^2)^2}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{-(m^2-k^2)^2}{(m^2-k^2)^2}=-1$.
+& \mk{A}{1} & \\
+Areas are multiplied by $|\det T|=1$
+& \mk{E}{1} & The modulus. \\
+(orientation is reversed).
+& \mk{E}{1} & Comment on the negative sign. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The construction assumes $m\ne\pm k$, and $m\ne0$ for a genuine parallelogram.
+\end{examnotes}
+\verified{$Q$, $R$ on their lines; the matrix and its determinant symbolically.}
+
+%% =====================================================================
+\question{11}{Forces on a cubical frame}
+\self
+\qsummary{Six forces act along lines of a cubical framework of twelve rods. Find the axis about which it starts to turn
+when pivoted at a corner; find moments of inertia about a body diagonal and the angular acceleration when that diagonal
+is fixed. No gravity.}
+\begin{marktable}
+\mpart{(i) The forces, with axes along $OA,OB,OC$}
+$2mg(1,0,0)$ and $mg(0,1,1)$ act through $O$; \ $mg(0,1,0)$ and $mg(0,-1,-1)$ act at $A$; \ $2mg(-1,0,0)$ at $B$; \
+$mg(0,-1,0)$ at $C$.
+& \mk{B}{1}\mk{B}{1} & All six vectors. \\
+Moment about $O$: $\;\vect G=\sum\vect r\times\vect F$
+& \mk{M}{1} & \\
+$=mga\bigl[(0,0,1)+(0,1,-1)+(0,0,2)+(1,0,0)\bigr]$
+& \mk{A}{1} & \\
+$=mga\,(1,1,2)^{\mathsf T}$.
+& \mk{A}{1} & \\
+The pivot reaction has no moment about $O$, so the applied moment, in the direction $(1,1,2)^{\mathsf T}$, is what starts
+the rotation.
+& \mk{E}{1} & The intended argument. See the note: the axis is really $(25,25,32)^{\mathsf T}$. \\
+\mpart{(ii) Rod $OA$ about $OO'$}
+The point $(s,0,0)$ is at distance$^2$ $s^2-\tfrac13s^2=\tfrac23s^2$ from $OO'$,
+& \mk{M}{1} & Or $\tfrac13ma^2\sin^2\theta$. \\
+$I=\displaystyle\int_0^a\frac ma\cdot\tfrac23s^2\,\dd s=\dfrac{2ma^2}9$.
+& \mk{A}{1} & AG. \\
+Mid-point: distance$^2=\tfrac23\cdot\tfrac{a^2}4=\tfrac{a^2}6$, so $I_{\text{mid}}=\tfrac29ma^2-\tfrac16ma^2=\tfrac1{18}ma^2$.
+& \mk{M}{1}\mk{A}{1} & Parallel axes. AG. \\
+\mpart{$B'C$ and the frame}
+$B'C$ is parallel to $OA$, with mid-point $(\tfrac a2,0,a)$ at distance$^2$
+$\tfrac54a^2-\tfrac34a^2=\tfrac12a^2$ from $OO'$,
+& \mk{M}{1}\mk{A}{1} & \\
+$I_{B'C}=\dfrac{ma^2}{18}+\dfrac{ma^2}2=\dfrac{5ma^2}9$.
+& \mk{A}{1} & \\
+By symmetry six rods (those meeting $O$ or $O'$) are like $OA$ and the other six like $B'C$:
+& \mk{M}{1}\mk{E}{1} & \\
+$I=6\cdot\dfrac29ma^2+6\cdot\dfrac59ma^2=\dfrac{14}3ma^2$.
+& \mk{A}{1} & AG. \\
+\mpart{Angular acceleration about $OO'$}
+The six forces have zero resultant (a couple), and the component of $\vect G$ along $\hat{\vect n}=(1,1,1)/\sqrt3$ is
+$\dfrac{4mga}{\sqrt3}$.
+& \mk{M}{1}\mk{A}{1} & Only the axial component turns the frame. \\
+$\tfrac{14}3ma^2\,\ddot\theta=\dfrac{4mga}{\sqrt3}$
+& \mk{M}{1} & \\
+$\ddot\theta=\dfrac{6g}{7\sqrt3\,a}=\dfrac{2\sqrt3\,g}{7a}$,
+& \mk{A}{1} & Magnitude; sense as for a right-handed turn about $\overrightarrow{OO'}$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{The error in (i).} For rotation about a fixed \emph{point}, $\vect I_O\dot{\boldsymbol\omega}=\vect G$,
+where $\vect I_O$ is the inertia \emph{tensor}. It is parallel to $\vect G$ only if $\vect G$ lies along a principal
+axis. About $O$ this frame has
+$\vect I_O=ma^2\Bigl(\tfrac{41}3\vect I-3\vect J\Bigr)$ ($\vect J$ = the matrix of ones): $\tfrac{14}3ma^2$ about $OO'$
+but $\tfrac{41}3ma^2$ perpendicular to it. Solving gives $\dot{\boldsymbol\omega}\propto(25,25,32)^{\mathsf T}$, about
+$13^\circ$ from $(1,1,2)^{\mathsf T}$. A candidate who shows this earns all 6 marks for (i). The intended answer also
+earns full marks.
+\item Part (ii) is unaffected: with the axis $OO'$ held fixed only the component of $\vect G$ along it matters.
+\end{examnotes}
+\verified{the resultant and moment from the six vectors; the inertia tensor by quadrature over all twelve rods; both
+angular accelerations.}
+
+%% =====================================================================
+\question{12}{A particle on a stretched elastic string}
+\self
+\qsummary{A string is fixed at its ends and passes over two smooth pegs, with a particle at its mid-point. Find the
+modulus from the equilibrium position, then use energy for a large oscillation and compare tensions.}
+\begin{marktable}
+\mpart{Equilibrium}
+With $P$ a depth $y$ below $BC$, the string has length $2a+2\sqrt{9a^2+y^2}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so extension $=2\sqrt{9a^2+y^2}$ and $T=\dfrac{kmg}{a}\sqrt{9a^2+y^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Vertically: $2T\dfrac{y}{\sqrt{9a^2+y^2}}=mg$, so $\dfrac{2ky}a=1$;
+& \mk{M}{1} & \\
+$y=\tfrac a4$ gives $k=2$.
+& \mk{A}{1} & \\
+\mpart{Energy}
+At $Q$: elastic energy $\dfrac{2mg\,(2\sqrt{9a^2+p^2a^2})^2}{4a}=2mga\,(9+p^2)$,
+& \mk{M}{1}\mk{A}{1} & $\lambda x^2/2l$ with $l=2a$. \\
+and gravitational energy $-mgpa$.
+& \mk{B}{1} & Level $BC$ as zero. \\
+\textbf{Above $BC$ the string leaves the pegs} and runs straight from $A$ to $P$ to $D$.
+& \mk{B}{1}\mk{E}{1} & The crux. \\
+At $R$: $AP=\sqrt{(4a)^2+(3a)^2}=5a$, extension $10a-2a=8a$,
+& \mk{M}{1}\mk{A}{1} & \\
+elastic energy $\dfrac{2mg(8a)^2}{4a}=32mga$; gravitational $+3mga$.
+& \mk{A}{1} & \\
+At rest at both ends: $2(9+p^2)-p=35$,
+& \mk{M}{1} & \\
+so $2p^2-p-17=0$.
+& \mk{E}{1} & AG. \\
+\mpart{Tensions}
+At $R$: $T_R=\dfrac{2mg\cdot8a}{2a}=8mg$. \quad At $Q$: $T_Q=2mg\sqrt{9+p^2}$.
+& \mk{B}{1}\mk{B}{1} & \\
+$2p^2=17+p>17$, so $p^2>7$, hence $\sqrt{9+p^2}>4$
+& \mk{M}{1} & Or $p=\frac{1+\sqrt{137}}4$, $T_Q\approx8.74mg$. \\
+and $T_Q>8mg=T_R$.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Keeping the pegs in the string's path at $R$ gives elastic energy $36mga$ and $2p^2-p-21=0$. This is the expected
+error: it earns no marks for the crux or for the final equation.
+\end{examnotes}
+\verified{$k$ from the potential energy; conservation between $Q$ and $R$ with the string leaving the pegs, that $P$
+reaches $R$, and both tensions.}
+
+%% =====================================================================
+\question{13}{A chain over a rough disc}
+\self
+\qsummary{A heavy chain hangs over a free disc, with a particle added at one end. Use energy to find the speed, then,
+treating one hanging part as a body of changing mass, find the tension where it leaves the disc as the other end arrives.}
+\begin{marktable}
+\mpart{Energy}
+Disc: $I=\tfrac12(4m)a^2=2ma^2$, angular speed $v/a$, so its kinetic energy is $mv^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Chain $\tfrac12(4+\pi)mv^2$ and particle $\tfrac12mv^2$: total $\tfrac12(\pi+7)mv^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+The particle loses $mgx$.
+& \mk{B}{1} & \\
+The semicircle of chain on the disc is always in the same place, so its potential energy does not change.
+& \mk{B}{1} & \\
+Effectively a length $x$ of chain (mass $mx/a$) moves from the bottom of $RS$ to the bottom of $PQ$, falling a distance
+$x$: loss $mgx^2/a$.
+& \mk{M}{1}\mk{A}{1} & Or the two hanging pieces separately. \\
+$\tfrac12(\pi+7)mv^2=mg\Bigl(x+\dfrac{x^2}a\Bigr)$, so $(\pi+7)av^2=2g(x^2+ax)$.
+& \mk{E}{1} & AG. \\
+\mpart{When $S$ reaches $R$}
+$x=2a$.
+& \mk{B}{1} & \\
+Differentiate: $(\pi+7)a\,\dot v=g(2x+a)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\dot v=\dfrac{5g}{\pi+7}$
+& \mk{A}{1} & \\
+and $v^2=\dfrac{12ga}{\pi+7}$.
+& \mk{B}{1} & \\
+\mpart{The tension at $Q$}
+$PQ$ with the particle has mass $M=\dfrac ma(2a+x)+m=5m$ at this instant.
+& \mk{B}{1} & \\
+Its momentum changes through the forces \emph{and} through chain arriving at $Q$, already moving down at speed $v$:
+$\;\dfrac{\dd}{\dd t}(Mv)=Mg-T+\dot M v$,
+& \mk{M}{1}\mk{E}{1} & \\
+so $M\dot v=Mg-T$,
+& \mk{A}{1} & \\
+$T=5m\Bigl(g-\dfrac{5g}{\pi+7}\Bigr)=\dfrac{5(\pi+2)}{\pi+7}mg$.
+& \mk{M}{1}\mk{A}{1} & This is \emph{not} the printed value; see below. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{The printed answer is wrong.} $\dfrac{5\pi-2}{\pi+7}mg$ comes from writing
+$\dfrac{\dd}{\dd t}(Mv)=Mg-T$, which treats the chain joining $PQ$ as if it arrived at rest: it then differs from the
+true value by $mv^2/a=\dfrac{12mg}{\pi+7}$.
+\item \textbf{Independent check.} At this instant $RS$ has no length, so the tension at $R$ is zero. Moments about $O$
+for the disc and the semicircle of chain give $T=(2m+\pi m)\dot v=\dfrac{5(\pi+2)}{\pi+7}mg$.
+\item \textbf{Suggested marking} for a candidate who reaches the printed value through
+$\frac{\dd}{\dd t}(Mv)=Mg-T$: deduct the E mark and the final A mark only (18 available), since the question told them
+to aim for it.
+\end{examnotes}
+\verified{the energy relation by integrating the motion; the tension by two independent methods; that the printed value
+equals the result of omitting the incoming momentum.}
+
+%% =====================================================================
+\question{14}{A particle on a string, rebounding from a table}
+\self
+\qsummary{A particle tied to a point of a table is projected vertically and bounces alternately at two points until the
+string goes slack. Find the height at which this happens, and on which side it first lands in between.}
+\begin{marktable}
+\mpart{Motion while taut}
+The particle moves on a circle of radius $c$, centre $O$. With $\theta$ the angle of the string above the table and $u$
+the launch speed for that swing: $v^2=u^2-2gc\sin\theta$,
+& \mk{M}{1}\mk{A}{1} & \\
+$T+mg\sin\theta=\dfrac{mv^2}c$,
+& \mk{M}{1} & \\
+$T=\dfrac mc\bigl(u^2-3gc\sin\theta\bigr)$.
+& \mk{A}{1} & \\
+So a swing is completed if $u^2>3gc$, and otherwise the string goes slack where $\sin\theta=u^2/3gc$.
+& \mk{E}{1} & \\
+\mpart{The rebounds}
+It returns with speed $u$, vertically; the string gets no jerk, and it leaves with speed $u/2$.
+& \mk{B}{1}\mk{E}{1} & \\
+After $n$ impacts $u_n^2=\dfrac{4096\cdot6gc}{4^n}=6gc\cdot4^{6-n}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$n\le6$: $u_n^2\ge6gc$, complete swings. $n=7$: $u_7^2=\tfrac32gc<3gc$.
+& \mk{A}{1} & \\
+Slack at $\sin\theta=\tfrac12$, height $c/2$.
+& \mk{E}{1} & AG. \\
+\mpart{Where it lands}
+Impacts 1, 3, 5, 7 are at $B$, so this swing starts at $B$. Measure $X$ from $O$ towards $B$: at release
+$X=\tfrac{\sqrt3}2c$, $Y=\tfrac c2$,
+& \mk{B}{1}\mk{B}{1} & \\
+speed $v^2=\tfrac12gc$, velocity $v\bigl(-\tfrac12,\tfrac{\sqrt3}2\bigr)$.
+& \mk{M}{1}\mk{A}{1} & Perpendicular to the string, towards $A$. \\
+Lands when $\tfrac c2+\tfrac{\sqrt3}2vt-\tfrac12gt^2=0$:
+$\;t=\sqrt{\dfrac cg}\,\dfrac{\sqrt3+\sqrt{11}}{2\sqrt2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$X=\tfrac{\sqrt3}2c-\tfrac v2t=\dfrac{(3\sqrt3-\sqrt{11})c}8\approx0.235c$.
+& \mk{M}{1}\mk{A}{1} & \\
+$X>0$: the first rebound between $A$ and $B$ is \textbf{nearer to $B$}.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The string stays slack in flight: the parabola next meets the circle below the level of the table.
+\item It is enough to show that the horizontal displacement by the time of landing is less than $\frac{\sqrt3}2c$.
+\end{examnotes}
+\verified{the number of full swings; release point; landing point; that the particle stays inside the circle in flight.}
+
+%% =====================================================================
+\question{15}{Waiting for two heads and two tails}
+\self
+\qsummary{A biased coin is thrown until there have been at least two heads and two tails. Find the distribution of the
+number of throws and its mean.}
+\begin{marktable}
+\mpart{The distribution}
+$N=n$ means throw $n$ is the second head (with exactly one earlier head and at least two earlier tails)
+& \mk{M}{1}\mk{E}{1} & \\
+or the second tail (similarly).
+& \mk{E}{1} & \\
+Second head on throw $n\ge4$: $(n-1)\,p\,q^{n-2}\cdot p$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(N=n)=(n-1)\bigl(p^2q^{n-2}+q^2p^{n-2}\bigr)$ for $n\ge4$,
+& \mk{A}{1}\mk{A}{1} & \\
+and $0$ for $n<4$.
+& \mk{B}{1} & \\
+\mpart{The mean}
+$\E[N]=\displaystyle\sum_{n\ge4}n(n-1)\bigl(p^2q^{n-2}+q^2p^{n-2}\bigr)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\sum_{n\ge2}n(n-1)x^{n-2}=\frac2{(1-x)^3}$
+& \mk{M}{1}\mk{A}{1} & Differentiate the geometric series twice. \\
+so $\displaystyle\sum_{n\ge4}n(n-1)q^{n-2}=\frac2{p^3}-2-6q$
+& \mk{M}{1}\mk{A}{1} & Removing $n=2,3$. \\
+and $p^2$ times this is $\dfrac2p-2p^2-6p^2q$.
+& \mk{A}{1} & \\
+Adding the term with $p,q$ exchanged:
+& \mk{M}{1} & \\
+$\E[N]=2\Bigl(\dfrac1p+\dfrac1q\Bigr)-2(p^2+q^2)-6pq(p+q)$
+& \mk{A}{1} & \\
+$=\dfrac2{pq}-2(1-2pq)-6pq$
+& \mk{M}{1}\mk{A}{1} & $p+q=1$. \\
+$=2\Bigl(\dfrac1{pq}-1-pq\Bigr)$.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative: condition on the first throws and combine negative binomial means; full marks if complete.
+\end{examnotes}
+\verified{total probability and mean for four values of $p$; $\Prob(N=7)$ by enumeration.}
+
+%% =====================================================================
+\question{16}{A truncated normal setting time}
+\self
+\qsummary{For a normal distribution with mean and standard deviation $\sigma$, truncated at zero: sketch, find the
+constant and the mean; given a mean of 3 hours, find two probabilities.}
+\begin{marktable}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=4.2cm,axis lines=middle,xlabel={$t$},ylabel={$\f(t)$},xtick={1},xticklabels={$\sigma$},
+ytick=\empty,domain=0:4,samples=100,ymin=0,ymax=0.56,xmin=0,xmax=4.3]
+\addplot[thick] {exp(-0.5*(x-1)^2)/(0.8413*sqrt(2*pi))};
+\draw[dashed] (axis cs:1,0)--(axis cs:1,0.4742);
+\end{axis}
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1}\mk{B}{1} & Starts at a positive value at $t=0$; maximum at $t=\sigma$, decaying tail. \\
+\mpart{$k$ and the mean}
+With $z=(t-\sigma)/\sigma$, total probability 1 gives $k=\Prob(Z>-1)=\Phi(1)$
+& \mk{M}{1}\mk{A}{1} & \\
+$\approx0.841$.
+& \mk{E}{1} & AG. \\
+$\E[T]=\dfrac\sigma k\displaystyle\int_{-1}^\infty(1+z)\,\phi(z)\,\dd z$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac\sigma k\bigl(\Phi(1)+\phi(1)\bigr)$
+& \mk{M}{1}\mk{A}{1} & $\int_{-1}^\infty z\phi=\phi(-1)$. \\
+$=\sigma\Bigl(1+\dfrac{\phi(1)}{\Phi(1)}\Bigr)\approx1.29\sigma$.
+& \mk{A}{1} & \\
+Mean 3 hours: $\sigma=3/1.2876\approx2.33$.
+& \mk{B}{1} & \\
+\mpart{(i)}
+$\Prob(T\le4)=\dfrac{\Phi(0.7168)-\Phi(-1)}{k}$
+& \mk{M}{1}\mk{A}{1} & \\
+$\approx0.7186$,
+& \mk{A}{1} & \\
+so for 16 independent questions $0.7186^{16}\approx0.0051$.
+& \mk{M}{1}\mk{A}{1} & Accept $0.0048$--$0.0053$ (table rounding). \\
+\mpart{(ii)}
+``Unsatisfactory after 2 hours'' means $T>2$; required $\Prob(T>4\mid T>2)=\dfrac{\Prob(T>4)}{\Prob(T>2)}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{1-\Phi(0.7168)}{1-\Phi(-0.1416)}$ (the factors $k$ cancel)
+& \mk{M}{1} & \\
+$\approx0.426$.
+& \mk{A}{1} & $0.42$--$0.43$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The truncated distribution is not memoryless: $\Prob(T>2)$ in the denominator is essential.
+\end{examnotes}
+\verified{$k$, the mean, $\sigma$ and both probabilities numerically and by simulation of $3\times10^6$ values.}
+\end{document}
