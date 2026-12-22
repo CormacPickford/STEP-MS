@@ -1,0 +1,658 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}}
+\setpaper{2018}{II}{https://step.maths.org/sites/default/files/stepdbquestions/18/18-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/18/18-S2.tex}
+\newcommand{\MS}{Cambridge Assessment Admissions Testing, \emph{STEP 2 2018: Examiner's Report, Hints and Solutions, Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2018}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/18/18-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (62 pages; mark scheme on
+pp.~33--61). A copy is in the STEP Support Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file
+``STEP 2\_Examiners Report\_Hints \_ Solutions\_Mark Schemes 2018.pdf''). Every mark scheme page was read. Every mark
+comes from that scheme; its graph marks (G) are shown here as B marks. The guidance column condenses its marker notes.
+The working has been written out in full for this project. Where the scheme's working has a slip or a gap, the correct
+working is given and the difference is stated. Notes marked ``project note'' are this project's additions, not
+Cambridge's. Marker comments also draw on the examiner's report in the same document. Final answers and key
+intermediate results were checked by computer algebra or numerical computation
+(\texttt{2018/verify/verify\_2018\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{100}{77}{65}{36}{}{Source: secondary table (\url{https://mathsaurus.com/step-grade-boundaries/});
+no official boundary table for 2018 was found. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and errata}
+The questions were read from the database's \LaTeX{} source (\texttt{18-S2.tex}). Paper II has \textbf{thirteen} questions
+(eight pure, three mechanics, two probability and statistics); the six best answers count.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q8 (database source):} the differential equations are in $t$, but the solutions are then called
+$y_1(x)$ and $y_2(x)$. They are written below as functions of $x$, meaning the independent variable.
+\item \textbf{Q3(i), wrong range in the official scheme.} It prints $-1\le\f'(x)\le\frac12$. The correct range is
+$-1\le\f'(x)\le-\frac12$.
+\item \textbf{Q8(iii), wrong description in the official scheme.} It says both curves have decreasing gradient. Both
+are S-shaped: the gradient starts at zero, rises to a point of inflection and then falls. It also prints
+$0>\ee^{-\beta x/3}$ for $1>\ee^{-\beta x/3}$.
+\item Smaller slips in the official working, none changing a final answer: Q1 ($c$ for $a$ in one line), Q2 (the
+argument that $\f''<0$ implies concavity is incomplete), Q6(ii) (two factors of 7 where there are three).
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & A palindromic quartic & $(a,b)=(\mp4,6)$; exactly three roots iff $(b+2)^2=4a^2$ and $a^2>2b+4$.\\
+2 & Concave functions & $\sum\sin A\le\frac{3\sqrt3}2$; $\prod\sin A\le\frac{3\sqrt3}8$.\\
+3 & Rotational symmetry & $-1\le\f'\le-\frac12$; centre $(\frac\pi4,\frac12)$; integral $\frac\pi{12}$.\\
+4 & Trigonometric equations & $x=\frac\pi5,\frac{3\pi}5,\pi,\frac{7\pi}5,\frac{9\pi}5$; $x=\frac\pi2$; $x=y=\frac\pi3$.\\
+5 & Series and integrals & $\int_0^1\frac{x^p-x^q}{\ln x}\dd x=\ln\frac{1+p}{1+q}$.\\
+6 & Factorial equations & $(n,p)=(2,7),(3,11),(4,29)$; $(n,m)=(1,1),(2,3),(3,6),(4,10)$.\\
+7 & Vectors in a triangle & $\lambda=\mu\nu$.\\
+8 & Differential equations & $y_1=\frac{\alpha^2}{\beta^2}(1-\ee^{-\beta x/2})^2$, $y_2=\frac{\alpha^3}{\beta^3}(1-\ee^{-\beta x/3})^3$.\\
+9 & Two beads on a wire & $u_A=\frac12\sqrt{gh}$, $u_B=\frac{11}2\sqrt{gh}$; $e=\frac13$.\\
+10 & Ant on a stretching string & $uT=a(\ee^k-1)$; return time $T\ee^k$.\\
+11 & Motorbike & $\frac{\mu dg}{b-\mu h}$; otherwise $\frac{(b-d)g}{h}$.\\
+12 & Coin-tossing game & $h=N$; $\frac{hN^h(N+2)^h}{(N+1)^{2h}}$; about \pounds3.\\
+13 & Pass the parcel & $B_n=D_n=\frac14$; $A_n=\frac14+2^{-n-1}$, $C_n=\frac14-2^{-n-1}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{A palindromic quartic}
+\provenance{official}{\MS, Q1 (pp.~33--34). Working written out here.}
+\qsummary{For $x^4+ax^3+bx^2+ax+1=0$: show that roots come in reciprocal pairs. With $a,b$ real and all roots real, find
+$(a,b)$ giving one distinct root; show three distinct roots force $b=\pm2a-2$; solve the case $b=2a-2$; find necessary
+and sufficient conditions for exactly three distinct real roots.}
+
+\begin{marktable}
+\mpart{Opening}
+$k^{-4}+ak^{-3}+bk^{-2}+ak^{-1}+1=\dfrac{1+ak+bk^2+ak^3+k^4}{k^4}$ & \mk{M}{1} & Substitution of $k^{-1}$. (Official prints $ck^{-1}$.)\\
+$k\ne0$ and the numerator is zero, so $k^{-1}$ is a root. & \mk{E}{1} & Explained fully, including $k\ne0$.\\
+\mpart{(i)}
+A single distinct root $k$ must equal $k^{-1}$, so $k=\pm1$. Root $1$: $(x-1)^4$ gives $a=-4$, $b=6$. & \mk{B}{1} & Values only need stating.\\
+Root $-1$: $(x+1)^4$ gives $a=4$, $b=6$. & \mk{B}{1} & \\
+\mpart{(ii)}
+With three distinct roots one is repeated; $k$ and $k^{-1}$ have the same multiplicity, so the repeated root is $\pm1$. & \mk{E}{1} & Identify that a root must be $\pm1$.\\
+Root $1$: $1+a+b+a+1=0$ & \mk{M}{1} & \\
+$\Rightarrow b=-2a-2$. & \mk{A}{1} & AG.\\
+Root $-1$: $1-a+b-a+1=0$ & \mk{M}{1} & \\
+$\Rightarrow b=2a-2$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$x^4+ax^3+(2a-2)x^2+ax+1=(x^2+2x+1)(x^2+kx+1)$ & \mk{M}{1} & Factorised form.\\
+Coefficient of $x^3$: $a=k+2$. & \mk{A}{1} & \\
+The other roots are given by $x^2+(a-2)x+1=0$: & \mk{M}{1} & Quadratic formula.\\
+$x=\dfrac{(2-a)\pm\sqrt{(a-2)^2-4}}2$, together with $x=-1$ (twice). & \mk{A}{1} & cao.\\
+\mpart{Conditions}
+Case $b=2a-2$: the quadratic needs two distinct real roots, so $(a-2)^2-4>0$ & \mk{M}{1} & Discriminant.\\
+i.e.\ $a^2>4a=2b+4$. & \mk{A}{1} & Strict inequality.\\
+Case $b=-2a-2$: $(x-1)^2\bigl(x^2+kx+1\bigr)$ with $a=k-2$ & \mk{M}{1} & Same process for the second case.\\
+needs $(a+2)^2-4>0$, i.e.\ $a^2>-4a=2b+4$. & \mk{A}{1} & \\
+The quadratic $x^2+kx+1$ has a root $\pm1$ only if $k=\pm2$, & \mk{M}{1} & Check for a clash with the repeated root (or with the other value $\mp1$).\\
+which makes its discriminant zero; so in both cases its roots are new and different from $\pm1$. & \mk{A}{1} & Full justification.\\
+Necessary and sufficient: $(b+2)^2=4a^2$ and $a^2>2b+4$. & \mk{A}{1} & Any equivalent form.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: marks were mostly lost through arithmetic, considering only one case, or forgetting that the
+second case has a different discriminant and that the quadratic's roots must not repeat the double root.
+\item Equivalent final answer: $b=2a-2$ with $a<0$ or $a>4$; or $b=-2a-2$ with $a<-4$ or $a>0$.
+\end{examnotes}
+\verified{both single-root quartics; both factorisations symbolically; the final condition tested by counting distinct real
+roots, with all four roots real, over a grid of exact values of $a$ and $b$.}
+
+%% =====================================================================
+\question{2}{Concave functions}
+\provenance{official}{\MS, Q2 (pp.~35--36). Working written out here; the concavity proof is completed by this project.}
+\qsummary{Illustrate the chord definition of a concave function and explain why $\f''<0$ implies concavity. Deduce a
+three-point inequality, then bound $\sin A+\sin B+\sin C$ and $\sin A\sin B\sin C$ for a triangle.}
+
+\begin{marktable}
+\mpart{Stem}
+Sketch: a concave curve with the chord from $(x_1,\f(x_1))$ to $(x_2,\f(x_2))$ entirely below it, $x_1<x_2$, $\f(x_1)<\f(x_2)$. & \mk{E}{1} & Must match the case in the question; see the figure.\\
+$tx_1+(1-t)x_2$ identified as a point of $[x_1,x_2]$. & \mk{E}{1} & In text or on a labelled graph.\\
+$\bigl(tx_1+(1-t)x_2,\;t\f(x_1)+(1-t)\f(x_2)\bigr)$ identified as the point of the chord below or above it. & \mk{E}{1} & \\
+$\f''<0$ means the gradient $\f'$ is decreasing. & \mk{E}{1} & Reference to the behaviour of the gradient.\\
+If the curve fell below the chord at some point, then by the mean value theorem $\f'$ would be less than the chord
+gradient somewhere to its left and greater than it somewhere to its right, contradicting $\f'$ decreasing. So $\f$ is concave. & \mk{E}{1} & A fully clear explanation.\\
+\mpart{(i)}
+Take $x_1=\tfrac{2u+v}3$, $x_2=\tfrac{v+2w}3$, $t=\tfrac12$ (note $\tfrac12(x_1+x_2)=\tfrac{u+v+w}3$), & \mk{M}{1} & Any choice leading to the mean on one side.\\
+so $\f\bigl(\tfrac{u+v+w}3\bigr)\ge\tfrac12\f(x_1)+\tfrac12\f(x_2)$. & \mk{A}{1} & Definition applied.\\
+$u,v$ with $t=\tfrac23$: $\f(x_1)\ge\tfrac23\f(u)+\tfrac13\f(v)$. & \mk{B}{1} & \\
+$v,w$ with $t=\tfrac13$: $\f(x_2)\ge\tfrac13\f(v)+\tfrac23\f(w)$. & \mk{B}{1} & \\
+Combine the three inequalities: & \mk{M}{1} & \\
+$\f\bigl(\tfrac{u+v+w}3\bigr)\ge\tfrac{\f(u)+\f(v)+\f(w)}3$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\f=\sin$ has $\f''=-\sin x$, & \mk{B}{1} & \\
+negative on $(0,\pi)$, so $\sin$ is concave there. & \mk{E}{1} & \\
+$A,B,C\in(0,\pi)$ and $A+B+C=\pi$, so by (i) $\sin\tfrac\pi3\ge\tfrac13(\sin A+\sin B+\sin C)$, & \mk{M}{1} & With justification that (i) applies.\\
+i.e.\ $\sin A+\sin B+\sin C\le\tfrac{3\sqrt3}2$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\f=\ln\sin x$ gives $\f'=\cot x$, & \mk{M}{1} & \\
+$\f''=-\cosec^2x$, & \mk{A}{1} & \\
+negative on $(0,\pi)$: concave. & \mk{E}{1} & \\
+By (i), $\ln\sin\tfrac\pi3\ge\tfrac13\ln(\sin A\sin B\sin C)$, & \mk{M}{1} & \\
+so $\sin A\sin B\sin C\le\bigl(\tfrac{\sqrt3}2\bigr)^3=\tfrac{3\sqrt3}8$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw[->] (0,0)--(5.2,0) node[right]{$x$}; \draw[->] (0,0)--(0,3.4) node[above]{$y$};
+\draw[thick,provofficial,domain=0.3:4.9,samples=80,variable=\u] plot (\u,{3-0.18*(\u-4.3)*(\u-4.3)});
+\draw[thick] (0.9,0.919)--(3.9,2.971);
+\fill (0.9,0.919) circle(0.05); \fill (3.9,2.971) circle(0.05);
+\draw[dashed] (0.9,0.919)--(0.9,0) node[below]{\footnotesize$x_1$};
+\draw[dashed] (3.9,2.971)--(3.9,0) node[below]{\footnotesize$x_2$};
+\draw[dashed] (2.4,2.350)--(2.4,0) node[below]{\footnotesize$tx_1+(1-t)x_2$};
+\fill (2.4,1.945) circle(0.05); \fill (2.4,2.350) circle(0.05);
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Project note: the official scheme's argument says the gradient at $tx_1+(1-t)x_2$ itself must be less than the chord
+gradient. That need not be so at that point; the mean value theorem gives \emph{some} point. Accept any argument that
+correctly uses a decreasing gradient.
+\item Examiner's report: many sketched a convex function; many forgot to show the function used in (ii) and (iii) is concave;
+some chose points outside $(a,b)$.
+\end{examnotes}
+\verified{the choice of points in (i); both second derivatives; both triangle inequalities on random triangles, with
+equality at the equilateral triangle.}
+
+%% =====================================================================
+\question{3}{Curves with rotational symmetry}
+\provenance{official}{\MS, Q3 (pp.~37--38). Working written out here; sketch redrawn. The range of $\f'$ is corrected.}
+\qsummary{For $\f(x)=1/(1+\tan x)$ on $[0,\frac\pi2)$ find $\f'$, its range, and sketch. Characterise rotational symmetry
+of order 2 about $(a,b)$; show $y=1/(1+\tan^kx)$ has such a centre and find $\int_{\pi/6}^{\pi/3}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\f'(x)=-(1+\tan x)^{-2}\sec^2x$ & \mk{M}{1}\mk{A}{1} & Chain or quotient rule; correct derivative.\\
+$=-\dfrac1{(\sin x+\cos x)^2}$ & \mk{M}{1} & Trigonometric identity.\\
+$=-\dfrac1{1+\sin2x}$. & \mk{A}{1} & AG.\\
+$0\le\sin2x\le1$, so $-1\le\f'(x)\le-\tfrac12$. & \mk{B}{1} & Official prints $+\tfrac12$: see note.\\
+Sketch: decreasing; & \mk{B}{1} & Official G1.\\
+from $(0,1)$ towards $(\tfrac\pi2,0)$; & \mk{B}{1} & Official G1.\\
+point of inflection at $x=\tfrac\pi4$; & \mk{B}{1} & Official G1.\\
+all other features correct (gradient $-1$ at both ends, $-\tfrac12$ at the middle: convex then concave). & \mk{B}{1} & Official G1.\\
+\mpart{(ii)}
+A half turn about $(a,b)$ sends $(x,\g(x))$ to $(2a-x,\;2b-\g(x))$. & \mk{E}{1} & Image point identified.\\
+If the curve has this symmetry, the image is on it, so $\g(2a-x)=2b-\g(x)$, i.e.\ $\g(x)+\g(2a-x)=2b$. & \mk{E}{1} & Fully clear.\\
+Conversely, if $\g(x)+\g(2a-x)=2b$, the points at $x$ and $2a-x$ are centred horizontally at $a$ and vertically at $b$, & \mk{E}{1} & The other direction.\\
+so each point's image under the half turn is on the curve: it has the symmetry. & \mk{E}{1} & \\
+$\displaystyle\int_{-1}^1\g(x)\,\dd x=0$. & \mk{B}{1} & \\
+\mpart{(iii)}
+$\tan(\tfrac\pi2-x)=\cot x$ & \mk{B}{1} & \\
+$\f(\tfrac\pi2-x)=\dfrac1{1+\cot^kx}$ & \mk{M}{1} & Substitution to test symmetry.\\
+$=\dfrac{\tan^kx}{\tan^kx+1}=1-\f(x)$. & \mk{M}{1} & \\
+So $\f(x)+\f(\tfrac\pi2-x)=1$: symmetry about $(\tfrac\pi4,\tfrac12)$. & \mk{A}{1} & Point stated.\\
+The interval is centred on $\tfrac\pi4$, so the area equals that of a rectangle of height $\tfrac12$ & \mk{M}{1} & Equivalent area identified.\\
+$=\bigl(\tfrac\pi3-\tfrac\pi6\bigr)\times\tfrac12=\tfrac\pi{12}$. & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=8cm,height=5cm,axis lines=middle,xlabel={$x$},ylabel={$y$},xmin=0,xmax=1.75,ymin=0,ymax=1.15,
+xtick={0.7854,1.5708},xticklabels={$\frac\pi4$,$\frac\pi2$},ytick={0.5,1},yticklabels={$\frac12$,$1$}]
+\addplot[thick,provofficial,domain=0:89.9,samples=120] ({x*pi/180},{1/(1+tan(x))});
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(0.7854,0.5)};
+\addplot[only marks,mark=o,mark size=1.6pt] coordinates {(1.5708,0)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Project note: $\f'(x)=-1/(1+\sin2x)$ is negative everywhere, so the official upper limit $+\frac12$ is a sign slip.
+Award the B1 only for $[-1,-\frac12]$.
+\item Examiner's report: endpoints of the range needed care; in (ii) both directions must be shown; in (iii) a specific centre
+is required, and using the symmetry is intended rather than integrating.
+\end{examnotes}
+\verified{$\f'$ symbolically and its range numerically; the inflection; the symmetry identity and the integral by quadrature
+for several values of $k$.}
+
+%% =====================================================================
+\question{4}{Trigonometric equations}
+\provenance{official}{\MS, Q4 (pp.~39--40). Working written out here.}
+\qsummary{Using the sum-to-product identity: solve $\cos x+3\cos2x+3\cos3x+\cos4x=0$ on $[0,2\pi]$; show that
+$\cos(x+y)+\cos(x-y)-\cos2x=1$ forces $x=y$ or one value of $x$; solve $\cos x+\cos y-\cos(x+y)=\frac32$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\cos x+\cos4x=2\cos\tfrac52x\cos\tfrac32x$, \ $\cos2x+\cos3x=2\cos\tfrac52x\cos\tfrac12x$ & \mk{M}{1} & Terms paired.\\
+$2\cos\tfrac52x\bigl(\cos\tfrac32x+3\cos\tfrac12x\bigr)=0$ & \mk{M}{1} & Factorised.\\
+So $\cos\tfrac52x=0$ or $\cos\tfrac32x+3\cos\tfrac12x=0$. & \mk{A}{1} & Two cases.\\
+$\cos\tfrac52x=0$: one solution, e.g.\ $x=\tfrac\pi5$, & \mk{B}{1} & \\
+and the full set $x=\tfrac\pi5,\tfrac{3\pi}5,\pi,\tfrac{7\pi}5,\tfrac{9\pi}5$. & \mk{B}{1} & \\
+Second case: $(\cos\tfrac32x+\cos\tfrac12x)+2\cos\tfrac12x=2\cos\tfrac12x(\cos x+1)=0$, & \mk{M}{1} & \\
+giving $\cos\tfrac12x=0$ or $\cos x=-1$, i.e.\ $x=\pi$ only: no new solutions. & \mk{A}{1} & Must justify that nothing new arises.\\
+\mpart{(ii)}
+$\cos(x+y)+\cos(x-y)=2\cos x\cos y$ & \mk{M}{1} & Or compound-angle formulae.\\
+$\cos2x=2\cos^2x-1$, so $2\cos x\cos y-2\cos^2x+1=1$ & \mk{M}{1} & \\
+$2\cos x(\cos y-\cos x)=0$. & \mk{M}{1} & Factorised.\\
+If $\cos y=\cos x$ then $x=y$, because cosine is one-to-one on $[0,\pi]$. & \mk{E}{1} & Must refer to the ranges.\\
+Otherwise $\cos x=0$: $x=\tfrac\pi2$. & \mk{A}{1} & cao.\\
+\mpart{(iii)}
+Let $c=\cos\tfrac12(x+y)$, $d=\cos\tfrac12(x-y)$. Then $\cos x+\cos y=2cd$, & \mk{M}{1} & \\
+$\cos(x+y)=2c^2-1$, so $2cd-(2c^2-1)=\tfrac32$ & \mk{M}{1} & Double angle.\\
+$4c^2-4cd+1=0$. & \mk{M}{1} & Three-term quadratic.\\
+$(2c-d)^2+1-d^2=0$ & \mk{M}{1} & Completed square (or discriminant).\\
+$(2c-d)^2+\sin^2\tfrac12(x-y)=0$. & \mk{M}{1} & \\
+Both terms are non-negative, so both vanish. & \mk{M}{1} & Explained.\\
+$\sin\tfrac12(x-y)=0$ with $x,y\in[0,\pi]$ gives $x=y$, & \mk{M}{1} & \\
+then $d=1$, $2c=1$, $\cos x=\tfrac12$: $x=y=\tfrac\pi3$. & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: a sizeable minority missed solutions in the range; (iii) was where most marks were lost, usually
+for not reaching the quadratic.
+\item The marks in (iii) are labelled M in the official scheme even where a result is being reached.
+\end{examnotes}
+\verified{the roots of (i) and the factorisation $8\cos\frac52x\cos^3\frac12x$; the factorisation in (ii); (iii) by minimising over the
+square and locating the only solution.}
+
+%% =====================================================================
+\question{5}{Series and a logarithmic integral}
+\provenance{official}{\MS, Q5 (pp.~41--42). Working written out here.}
+\qsummary{Ignoring convergence: derive the series for $\ln(1+x)$ from that of $1/(1+x)$; use the series of $\ee^{-ax}$ to
+show $\int_0^\infty(1-\ee^{-ax})\ee^{-x}x^{-1}\dd x=\ln(1+a)$; deduce $\int_0^1(x^p-x^q)/\ln x\,\dd x$.}
+
+\begin{marktable}
+\mpart{(i)}
+$(1+x)^{-1}=\displaystyle\sum_{n=0}^\infty(-x)^n$ & \mk{B}{1} & Simplified form.\\
+$\displaystyle\int(1+x)^{-1}\dd x=\ln(1+x)+c$ & \mk{B}{1} & \\
+At $x=0$ both sides vanish, so $c=0$. & \mk{E}{1} & Constant dealt with.\\
+$\ln(1+x)=-\displaystyle\sum_{n=0}^\infty\frac{(-x)^{n+1}}{n+1}=-\sum_{n=1}^\infty\frac{(-x)^n}n$. & \mk{B}{1} & AG; signs right in term-by-term integration.\\
+\mpart{(ii)}
+$\ee^{-ax}=\displaystyle\sum_{n=0}^\infty\frac{(-ax)^n}{n!}$ & \mk{B}{1} & \\
+$\dfrac{(1-\ee^{-ax})\ee^{-x}}x=-\displaystyle\sum_{n=1}^\infty\frac{(-a)^n}{n!}x^{n-1}\ee^{-x}$ & \mk{M}{1} & Substituted.\\
+Let $I_n=\int_0^\infty x^n\ee^{-x}\dd x$; by parts with $u=x^n$, $v'=\ee^{-x}$, & \mk{M}{1}\mk{A}{1} & \\
+$I_n=\bigl[-x^n\ee^{-x}\bigr]_0^\infty+nI_{n-1}$ & \mk{M}{1} & \\
+$=nI_{n-1}$, & \mk{M}{1} & Limits dealt with.\\
+$I_0=1$, & \mk{M}{1} & \\
+so $I_n=n!$. & \mk{A}{1} & \\
+Integral $=-\displaystyle\sum_{n=1}^\infty\frac{(-a)^n}{n!}(n-1)!=-\sum_{n=1}^\infty\frac{(-a)^n}n=\ln(1+a)$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Let $u=-\ln x$, & \mk{M}{1} & \\
+$x=\ee^{-u}$, $\dfrac{\dd x}{\dd u}=-\ee^{-u}$; & \mk{M}{1} & \\
+$x=0,1$ become $u=\infty,0$. & \mk{B}{1} & Limits changed.\\
+Integral $=\displaystyle\int_\infty^0\frac{\ee^{-pu}-\ee^{-qu}}{-u}\,(-\ee^{-u})\,\dd u$ & \mk{M}{1}\mk{A}{1} & \\
+$=\displaystyle\int_0^\infty\frac{(1-\ee^{-pu})-(1-\ee^{-qu})}{u}\,\ee^{-u}\,\dd u$ & \mk{M}{1} & Arranged so that (ii) applies.\\
+$=\ln(1+p)-\ln(1+q)=\ln\dfrac{1+p}{1+q}$. & \mk{A}{1} & Simplification not needed.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: most omitted the constant in (i). In (ii), expanding $\ee^{-x}$ as well leads nowhere. (iii) can be
+attempted using (ii) even if (ii) was not proved.
+\end{examnotes}
+\verified{the series; the integral in (ii) by quadrature for several $a$; $I_n=n!$; (iii) by quadrature for several $(p,q)$.}
+
+%% =====================================================================
+\question{6}{Equations with factorials}
+\provenance{official}{\MS, Q6 (pp.~43--44). Working written out here.}
+\qsummary{Find all positive integers $n$ and primes $p$ with $n!+5=p$. Using two quoted theorems, find all positive
+integers $(n,m)$ with $1!\times3!\times\cdots\times(2n-1)!=m!$.}
+
+\begin{marktable}
+\mpart{(i)}
+If $n\ge5$ then $5\mid n!+5$ and $n!+5>5$, & \mk{E}{1} & Common factor 5.\\
+so $n!+5$ is not prime; only $n<5$ can work ($n=1$ gives 6). & \mk{E}{1} & Larger $n$ ruled out.\\
+$(n,p)=(2,7)$, & \mk{B}{1} & \\
+$(3,11)$, & \mk{B}{1} & \\
+$(4,29)$. & \mk{B}{1} & \\
+\mpart{(ii)}
+For $n\ge7$, theorem 1 gives $m!>(4n)!$, so $m>4n$. & \mk{E}{1} & Use of theorem 1.\\
+By theorem 2 there is a prime $P$ between $2n$ and $4n$, and $P\mid m!$. & \mk{E}{1} & Use of theorem 2.\\
+$P$ is larger than $2n-1$, so it divides none of $1!,3!,\ldots,(2n-1)!$, & \mk{E}{2} & Explicit statement about the prime.\\
+hence not their product. & \mk{E}{1} & \\
+A prime factor of one side is missing from the other: & \mk{E}{1} & Clearly explained.\\
+no solutions with $n\ge7$. & \mk{E}{1} & \\
+\mpart{Small cases}
+$n=1$: $m=1$. & \mk{B}{1} & \\
+$n=2$: $1!\,3!=6$, $m=3$. & \mk{B}{1} & \\
+$n=3$: $3!\,5!=5!\times6=6!$, $m=6$. & \mk{B}{1} & \\
+$n=4$: $3!\,5!\,7!=(2\cdot3)(2\cdot3\cdot4\cdot5)\,7!=8\cdot9\cdot10\cdot7!$ & \mk{M}{1} & Regrouped.\\
+$=10!$, so $m=10$. & \mk{A}{1} & \\
+$n=5$: $3!\,5!\,7!\,9!$ contains $7^2$, so $m\ge14$; & \mk{E}{1} & At least $m\ge11$ shown.\\
+then $m!$ has the factor 11, which the left side lacks. $n=6$: $7^3$ divides the left side, so again $m\ge14$, & \mk{E}{1} & $m\ge13$ shown.\\
+but 13 does not divide the left side. No solutions. & \mk{E}{1} & The missing prime identified (13, or 11 for $n=5$).\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Solutions: $(n,m)=(1,1),(2,3),(3,6),(4,10)$.
+\item Examiner's report: restating the theorems without drawing the consequence earns little; many missed $(4,10)$;
+computing large factorials is not the intended method.
+\item The official scheme says there are two factors of 7 when $n=6$; there are three. The conclusion is unaffected.
+\end{examnotes}
+\verified{exhaustive search of $n!+5$ up to $n=40$ and of the factorial product up to $n=20$; theorem 1 for $7\le n\le60$.}
+
+%% =====================================================================
+\question{7}{Vectors in a triangle}
+\provenance{official}{\MS, Q7 (pp.~45--46). Working written out here; diagram redrawn.}
+\qsummary{$M$ on $OA$, $N$ on $OB$, $AN$ and $BM$ meet at $Q$ with $|MQ|=\mu|QB|$, $|NQ|=\nu|QA|$, $\mu\nu<1$. Find
+$\vect m$; with $L$ on $OB$, $OL=\lambda\,OB$ and $ML\parallel AN$, find $\lambda$ and interpret $\mu\nu<1$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\coordinate (O) at (2,3); \coordinate (A) at (0,0); \coordinate (B) at (6,0);
+\coordinate (M) at ($(O)!0.55!(A)$); \coordinate (N) at ($(O)!0.55!(B)$);
+\coordinate (Q) at (intersection of A--N and B--M);
+\draw (O)--(A)--(B)--cycle; \draw (A)--(N) (B)--(M);
+\node[above] at (O){$O$}; \node[below left] at (A){$A$}; \node[below right] at (B){$B$};
+\node[left] at (M){$M$}; \node[above right] at (N){$N$}; \node[above] at (Q){$Q$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Finding $\vect m$}
+Diagram. & \mk{B}{1} & \\
+Let $\vect m=k\vect a$, $\vect n=l\vect b$; $\overrightarrow{BM}=k\vect a-\vect b$. & \mk{M}{1} & \\
+$\overrightarrow{QM}=\dfrac{\mu}{1+\mu}(k\vect a-\vect b)$. & \mk{A}{1} & \\
+$\overrightarrow{QN}=\dfrac{\nu}{1+\nu}(l\vect b-\vect a)$. & \mk{A}{1} & \\
+$\vect q=\overrightarrow{OM}+\overrightarrow{MQ}$ & \mk{M}{1} & \\
+$=\dfrac{k}{1+\mu}\vect a+\dfrac{\mu}{1+\mu}\vect b$. & \mk{A}{1} & \\
+Also $\vect q=\overrightarrow{ON}+\overrightarrow{NQ}$ & \mk{M}{1} & Second expression.\\
+$=\dfrac{l}{1+\nu}\vect b+\dfrac{\nu}{1+\nu}\vect a$. & \mk{A}{1} & \\
+$\vect a$ and $\vect b$ are not parallel, so coefficients agree: $\dfrac{k}{1+\mu}=\dfrac{\nu}{1+\nu}$ & \mk{M}{1} & Coefficients of $\vect a$.\\
+$\Rightarrow\vect m=\dfrac{(1+\mu)\nu}{1+\nu}\vect a$. & \mk{A}{2} & AG.\\
+\mpart{Finding $\lambda$}
+Coefficients of $\vect b$: $l=\dfrac{(1+\nu)\mu}{1+\mu}$, so $\overrightarrow{AN}=\dfrac{(1+\nu)\mu}{1+\mu}\vect b-\vect a$. & \mk{B}{1} & \\
+$\overrightarrow{OL}=\overrightarrow{OM}+p\,\overrightarrow{AN}$ & \mk{M}{1} & Line through $M$ parallel to $AN$.\\
+$=k\vect a+p\Bigl(\dfrac{(1+\nu)\mu}{1+\mu}\vect b-\vect a\Bigr)$. & \mk{A}{1} & \\
+$L$ is on $OB$, so the coefficient of $\vect a$ is zero: & \mk{M}{1} & \\
+$p=k=\dfrac{(1+\mu)\nu}{1+\nu}$. & \mk{M}{1} & \\
+$\overrightarrow{OL}=k\,l\,\vect b=\mu\nu\,\vect b$ & \mk{M}{1} & Substituted back.\\
+so $\lambda=\mu\nu$. & \mk{A}{2} & \\
+$\mu\nu<1$ means that $L$ lies between $O$ and $B$ (on the side $OB$). & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: $k<1$ exactly when $\mu\nu<1$, and likewise for $l$. So the condition also says that $M$ and $N$ lie between
+$O$ and $A$, and $O$ and $B$, i.e.\ that $BM$ and $AN$ cross inside the triangle. Accept this interpretation.
+\item Examiner's report: other routes (area ratios, similar triangles) were used and earn equivalent marks; the usual block was
+not using $N$ on $OB$ and $M$ on $OA$ as parallel conditions.
+\end{examnotes}
+\verified{the two expressions for $\vect q$ and the values of $k$, $l$, $\lambda$ symbolically; the ratios $MQ{:}QB$ and
+$NQ{:}QA$ in coordinates.}
+
+%% =====================================================================
+\question{8}{Two growth equations}
+\provenance{official}{\MS, Q8 (pp.~47--49). Working written out here; sketch redrawn and its description corrected.}
+\qsummary{Solve $y'=\alpha y^{1/2}-\beta y$ (substituting $v=\sqrt y$) and $y'=\alpha y^{2/3}-\beta y$ for the non-constant
+solutions with $y(0)=0$; for $\alpha=\beta$ sketch both, justifying their relative position.}
+
+\begin{marktable}
+\mpart{(i)}
+$v=y^{1/2}$: $\dfrac{\dd y}{\dd t}=2v\dfrac{\dd v}{\dd t}$ & \mk{M}{1}\mk{A}{1} & \\
+$2v\dfrac{\dd v}{\dd t}=\alpha v-\beta v^2$, so $\dfrac{\dd v}{\dd t}=\tfrac12(\alpha-\beta v)$ & \mk{M}{1} & Substitution completed.\\
+$\displaystyle\int\frac{\dd v}{\alpha-\beta v}=\int\tfrac12\,\dd t$ & \mk{M}{1} & Separated.\\
+$-\dfrac1\beta\ln|\alpha-\beta v|=\tfrac12t+c$ & \mk{M}{1} & Integrated, with constant.\\
+$\alpha-\beta v=A\ee^{-\beta t/2}$ & \mk{M}{1} & Logarithm removed.\\
+$v=\dfrac1\beta\bigl(\alpha-A\ee^{-\beta t/2}\bigr)$ & \mk{A}{1} & \\
+$y(0)=0$: $A=\alpha$, \ $y_1(x)=\dfrac{\alpha^2}{\beta^2}\bigl(1-\ee^{-\beta x/2}\bigr)^2$. & \mk{A}{1} & In the form $y=\ldots$\\
+\mpart{(ii)}
+$v=y^{1/3}$ & \mk{M}{1} & Or $y=v^3$.\\
+$3v^2v'=\alpha v^2-\beta v^3$, so $v'=\tfrac13(\alpha-\beta v)$ & \mk{A}{1} & \\
+$v=\dfrac1\beta\bigl(\alpha-A\ee^{-\beta t/3}\bigr)$ & \mk{A}{1} & \\
+$y_2(x)=\dfrac{\alpha^3}{\beta^3}\bigl(1-\ee^{-\beta x/3}\bigr)^3$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$\alpha=\beta$: $y_1=(1-\ee^{-\beta x/2})^2$, $y_2=(1-\ee^{-\beta x/3})^3$. & \mk{B}{1} & \\
+Sketch: both tend to the asymptote $y=1$; & \mk{B}{1} & Official G1; asymptote shown or clear.\\
+both leave the origin with gradient 0; & \mk{B}{1} & Official G1.\\
+both increasing, with the right shape away from the origin (S-shaped, levelling off). & \mk{B}{1} & Official G1; see note.\\
+For $x>0$: \ $1>\ee^{-\beta x/3}>\ee^{-\beta x/2}>0$ & \mk{E}{1} & Exponentials compared.\\
+so $0<1-\ee^{-\beta x/3}<1-\ee^{-\beta x/2}<1$ & \mk{E}{1} & Bases compared.\\
+so $y_2=(1-\ee^{-\beta x/3})^3<(1-\ee^{-\beta x/3})^2<(1-\ee^{-\beta x/2})^2=y_1$. & \mk{E}{1} & \\
+Sketch has $y_2$ below $y_1$, both correctly labelled. & \mk{B}{1} & Official G1; needs at least one E mark.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=10cm,height=5.5cm,axis lines=middle,xlabel={$x$},ylabel={$y$},xmin=0,xmax=12.8,ymin=0,ymax=1.2,
+xtick=\empty,ytick={1},legend pos=south east,legend style={font=\footnotesize}]
+\addplot[thick,provofficial,domain=0:12,samples=150] {(1-exp(-x/2))^2};\addlegendentry{$y_1$}
+\addplot[thick,provself,domain=0:12,samples=150] {(1-exp(-x/3))^3};\addlegendentry{$y_2$}
+\addplot[dashed,domain=0:12] {1};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Project note: the official guidance asks for an ``increasing function with decreasing gradient'', which contradicts its
+own zero gradient at the origin. The inflections are at $x=\frac{2\ln2}\beta$ ($y_1=\frac14$) and $x=\frac{3\ln3}\beta$
+($y_2=\frac8{27}$). Do not require them to be located.
+\item Examiner's report: many omitted the constant; many tested one value instead of proving $y_1>y_2$; many missed the zero
+gradient. Integrating-factor methods are equally acceptable.
+\end{examnotes}
+\verified{both solutions satisfy their equations and initial conditions; $y_1>y_2$ on a grid; the gradients at 0 and the
+positions of the inflections.}
+
+%% =====================================================================
+\question{9}{Two beads on a vertical wire}
+\provenance{official}{\MS, Q9 (pp.~50--52). Working written out here.}
+\qsummary{Beads of equal mass dropped from $8h$ and $17h$; the lower one bounces ($e=\frac12$) and meets the other at
+height $H$. Show $H=\frac{15}8h$, find both speeds, and, given that the lower bead next reaches the ground at its first
+impact speed, find $e$ between the beads.}
+
+\begin{marktable}
+\mpart{To the collision}
+When $A$ lands, $B$ is $9h$ above $P$ (equal falls). & \mk{B}{1} & May be implied.\\
+$v^2=2g(8h)$ & \mk{M}{1} & \\
+$V=4\sqrt{gh}$. & \mk{A}{1} & \\
+$A$ rebounds upwards at $2\sqrt{gh}$. & \mk{A}{1} & \\
+$B$'s speed relative to $A$ is $6\sqrt{gh}$ (and stays so, both accelerating at $g$). & \mk{B}{1} & May be implied.\\
+$t=\dfrac{9h}{6\sqrt{gh}}$ & \mk{M}{1} & \\
+$=\dfrac32\sqrt{\dfrac hg}$. & \mk{A}{1} & \\
+$H=2\sqrt{gh}\,t-\tfrac12gt^2$ & \mk{M}{1} & \\
+$=3h-\tfrac98h=\tfrac{15}8h$. & \mk{A}{1} & AG.\\
+\mpart{Speeds just before impact}
+$A$: $2\sqrt{gh}-gt$ (upwards) & \mk{M}{1} & \\
+$u_A=\tfrac12\sqrt{gh}$. & \mk{A}{1} & Moving up.\\
+$B$: downwards, $4\sqrt{gh}+gt$ & \mk{M}{1} & \\
+$u_B=\tfrac{11}2\sqrt{gh}$. & \mk{A}{1} & Moving down.\\
+\mpart{Coefficient of restitution (downwards positive)}
+After impact $A$ has velocity $w$ with $16gh=w^2+2g\cdot\tfrac{15}8h$ & \mk{M}{1} & \\
+$w=\pm\tfrac72\sqrt{gh}$ & \mk{A}{1} & Both values.\\
+and $w=+\tfrac72\sqrt{gh}$, since $B$ above can only push $A$ down. & \mk{E}{1} & Sign chosen with a reason.\\
+Momentum: $-\tfrac12\sqrt{gh}+\tfrac{11}2\sqrt{gh}=\tfrac72\sqrt{gh}+z$ & \mk{M}{1} & \\
+$B$: $z=\tfrac32\sqrt{gh}$. & \mk{A}{1} & \\
+$e=\dfrac{\frac72-\frac32}{\frac{11}2+\frac12}$ & \mk{M}{1} & Restitution.\\
+$=\dfrac13$. & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the common failure was sign errors in the final momentum and restitution equations.
+\item Heights may be found by direct kinematics for each bead; award the corresponding marks.
+\end{examnotes}
+\verified{times, height, both speeds, momentum and $e$ symbolically; the speed after impact that gives ground speed $V$.}
+
+%% =====================================================================
+\question{10}{An ant on a stretching string}
+\provenance{official}{\MS, Q10 (pp.~53--54). Working written out here.}
+\qsummary{An elastic string from a peg has its free end pulled at speed $u$ from length $a$. An ant walks at speed $v$
+relative to the string. Set up and solve for its motion to the end, showing $uT=a(\ee^k-1)$ with $k=u/v$, then find the
+time to walk back.}
+
+\begin{marktable}
+\mpart{Out}
+At time $t$ the length is $a+ut$, & \mk{M}{1} & \\
+so the point at distance $x$ moves at $\dfrac{xu}{a+ut}$. & \mk{A}{1} & \\
+$\dfrac{\dd x}{\dd t}=\dfrac{xu}{a+ut}+v$. & \mk{B}{1} & \\
+$\dfrac{\dd}{\dd t}\Bigl(\dfrac x{a+ut}\Bigr)=\dfrac{(a+ut)\dot x-xu}{(a+ut)^2}$ & \mk{M}{1}\mk{A}{1} & Quotient rule.\\
+$=\dfrac{xu+v(a+ut)-xu}{(a+ut)^2}$ & \mk{M}{1} & Substituted.\\
+$=\dfrac v{a+ut}$. & \mk{A}{1} & AG.\\
+\mpart{Time to the end}
+$\dfrac x{a+ut}=\displaystyle\int\frac v{a+ut}\,\dd t$ & \mk{M}{1} & \\
+$=\dfrac vu\ln\bigl(C(a+ut)\bigr)$ & \mk{A}{1} & \\
+$x=0$ at $t=0$ & \mk{M}{1} & \\
+$\Rightarrow C=1/a$. & \mk{A}{1} & \\
+At $t=T$, $x=a+uT$: \ $1=\dfrac vu\ln\Bigl(1+\dfrac{uT}a\Bigr)$ & \mk{M}{1} & \\
+$\Rightarrow uT=a(\ee^k-1)$. & \mk{A}{1} & AG.\\
+\mpart{Back}
+$\dfrac{\dd x}{\dd t}=\dfrac{xu}{a+ut}-v$ & \mk{M}{1} & Same clock: $t$ is not reset.\\
+$\dfrac{\dd}{\dd t}\Bigl(\dfrac x{a+ut}\Bigr)=-\dfrac v{a+ut}$ & \mk{M}{1} & \\
+$\dfrac x{a+ut}=-\dfrac vu\ln\bigl(C(a+ut)\bigr)$ & \mk{A}{1} & \\
+At $t=T$, $x=a+uT$: & \mk{M}{1} & \\
+$C(a+uT)=\ee^{-k}$. & \mk{A}{1} & \\
+$x=0$ when $C(a+ut)=1$: \ $a+ut=(a+uT)\ee^k$ & \mk{M}{1} & \\
+so the return takes $t-T=\dfrac{(a+uT)\ee^k-a}u-\dfrac{a(\ee^k-1)}u=T\ee^k$. & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the common error was restarting the clock for the return. Changing to the frame in which the far
+end is at rest, and using symmetry, is an accepted elegant route.
+\end{examnotes}
+\verified{both solutions satisfy their equations and boundary conditions; numerical integration of the ant's motion out and
+back for several $(a,u,v)$.}
+
+%% =====================================================================
+\question{11}{Accelerating a motorbike}
+\provenance{official}{\MS, Q11 (pp.~55--57). Working written out here; diagram redrawn.}
+\qsummary{Rear-wheel drive, wheelbase $b$, centre of mass $d$ behind the front axle and height $h$, $\mu<b/h$. Show the
+rear wheel slips before the front lifts if $\mu<(b-d)/h$, find the maximum acceleration in that case, and in the other
+case.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\draw (-0.8,0)--(5.3,0);
+\draw (0,0.45) circle(0.45); \draw (4,0.45) circle(0.45);
+\coordinate (G) at (1.6,1.5); \fill (G) circle(0.07) node[above]{$G$};
+\draw[->,thick] (0,0)--(0,1.5) node[above]{$R_F$}; \draw[->,thick] (4,0)--(4,1.5) node[above]{$R_R$};
+\draw[->,thick] (G)--(1.6,0.3) node[right]{$mg$};
+\draw[->,thick] (4,0.02)--(2.9,0.02) node[above]{$F$};
+\draw[<->] (0,-0.3)--(1.6,-0.3) node[midway,below]{$d$};
+\draw[<->] (0,-1)--(4,-1) node[midway,below]{$b$};
+\draw[<->] (5,0)--(5,1.5) node[midway,right]{$h$}; \draw[dashed] (G)--(5,1.5);
+\node[left] at (-0.9,0.45){front};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{First case}
+Forces $R_F$, $R_R$, $mg$, friction $F$ \emph{forwards} at the rear. & \mk{B}{1} & All identified.\\
+Moments about $G$: & \mk{M}{1} & \\
+$R_Fd+Fh$ \ (one sense) & \mk{A}{1} & \\
+$=R_R(b-d)$ \ (the other). & \mk{A}{1} & \\
+$F=\dfrac{R_R(b-d)-R_Fd}h$ & \mk{M}{1} & \\
+(correct form). & \mk{A}{1} & \\
+Front about to lift: $R_F=0$, $R_R=mg$, $F=\dfrac{mg(b-d)}h$. & \mk{B}{1} & \\
+The most friction available then is $\mu mg$. & \mk{B}{1} & \\
+So if $\mu mg<mg(b-d)/h$, i.e.\ $\mu<(b-d)/h$, the wheel has already slipped. & \mk{E}{1} & AG.\\
+\mpart{Maximum acceleration without slipping}
+At the limit $F=\mu R_R$. & \mk{B}{1} & \\
+$R_R(b-d)-R_Fd=\mu hR_R$ & \mk{M}{1} & \\
+Vertically $R_F+R_R=mg$, & \mk{M}{1} & May be seen earlier.\\
+so $R_Rb-mgd=\mu hR_R$ & \mk{M}{1} & $R_F$ eliminated.\\
+$R_R=\dfrac{mgd}{b-\mu h}$. & \mk{A}{1} & \\
+$ma=F=\mu R_R$ & \mk{M}{1} & Newton's second law.\\
+$a=\dfrac{\mu dg}{b-\mu h}$. & \mk{A}{1} & AG.\\
+\mpart{If $(*)$ does not hold}
+From moments, $a=\dfrac{R_Rb-mgd}{mh}$. & \mk{E}{1} & Formula for $a$.\\
+So $a$ increases as $R_R$ increases and $R_F$ decreases; & \mk{E}{1} & \\
+the largest value is as the front wheel is about to leave the road ($R_F=0$), which is reached before the rear slips, & \mk{E}{1} & \\
+giving $a=\dfrac{(b-d)g}h$. & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the common error was friction pointing backwards with a separate ``driving force''.
+\item $\mu<b/h$ makes $b-\mu h>0$.
+\end{examnotes}
+\verified{moment and force equations solved symbolically; the maximum acceleration in both cases by random numerical search.}
+
+%% =====================================================================
+\question{12}{A coin-tossing game}
+\provenance{official}{\MS, Q12 (pp.~58--59). Working written out here.}
+\qsummary{Heads has probability $N/(N+1)$; winnings equal the number of heads if you stop before the game ends. Plan to stop
+at $h$ heads. Game ends at the first tail: maximise. Game ends at two tails running: show the expectation
+$hN^h(N+2)^h/(N+1)^{2h}$ and, for $N=2$, estimate its maximum.}
+
+\begin{marktable}
+\mpart{(i)}
+I win only if the first $h$ tosses are all heads: probability $p^h$. & \mk{M}{1} & \\
+Expected winnings $E_h=hp^h$. & \mk{A}{1} & \\
+$\dfrac{E_{h+1}}{E_h}=\dfrac{N}{N+1}\cdot\dfrac{h+1}h$ & \mk{M}{1} & How $E_h$ changes with $h$.\\
+$=\dfrac{Nh+N}{Nh+h}$. & \mk{A}{1} & \\
+This exceeds 1 when $h<N$, so $E_h$ increases, & \mk{M}{1} & \\
+and is less than 1 when $h>N$, so $E_h$ decreases. & \mk{M}{1} & \\
+$E_N=E_{N+1}$, so the maximum is attained at $h=N$. & \mk{A}{1} & \\
+\mpart{(ii)}
+To win, at most one tail may precede each of the $h$ heads. & \mk{B}{1} & Counting strategy.\\
+Exactly one tail: $h$ places, probability $\dbinom h1\Bigl(\dfrac N{N+1}\Bigr)^h\dfrac1{N+1}$. & \mk{M}{1} & \\
+Exactly $t$ tails: $\dbinom ht\Bigl(\dfrac N{N+1}\Bigr)^h\Bigl(\dfrac1{N+1}\Bigr)^t$. & \mk{M}{1} & General term.\\
+P(win) $=\Bigl(\dfrac N{N+1}\Bigr)^h\displaystyle\sum_{t=0}^h\binom ht\Bigl(\frac1{N+1}\Bigr)^t$ & \mk{M}{1}\mk{A}{1} & \\
+$=\Bigl(\dfrac N{N+1}\Bigr)^h\Bigl(1+\dfrac1{N+1}\Bigr)^h$ & \mk{M}{1} & Binomial expansion recognised.\\
+$=\dfrac{N^h(N+2)^h}{(N+1)^{2h}}$, & \mk{A}{1} & \\
+so the expected winnings are $\dfrac{hN^h(N+2)^h}{(N+1)^{2h}}$. & \mk{A}{1} & AG.\\
+\mpart{$N=2$}
+$E_h=h(\tfrac89)^h$, the form of (i) with $N=8$: maximum at $h=8$ (or 9), value $8^9/9^8$. & \mk{B}{1} & \\
+$\log_3\dfrac{8^9}{9^8}=9\log_38-8\log_39$ & \mk{M}{1} & \\
+$=27\log_32-16$ & \mk{M}{1} & \\
+$\approx27(0.63)-16=1.01$ & \mk{M}{1} & Given approximation used.\\
+so the maximum is about $3^{1.01}\approx\pounds3$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Differentiating in (i) is acceptable only if the neighbouring integers are then compared.
+\item Examiner's report: many misread the payout, or struggled to count the winning sequences in (ii).
+\item $p+(1-p)p=N(N+2)/(N+1)^2$ per head, raised to the power $h$, is a shorter route to the same result.
+\end{examnotes}
+\verified{the game simulated exactly by recursion on states for several $N$, $h$; the maximisers; the value $8^9/9^8=3.118$.}
+
+%% =====================================================================
+\question{13}{Pass the parcel}
+\provenance{official}{\MS, Q13 (pp.~60--61). Working written out here.}
+\qsummary{Four children in a circle; at each whistle the holder passes clockwise or anticlockwise with probability
+$\frac14$ each, else keeps it. Starting with $A$, find the distributions after one and two whistles and then after $n$.}
+
+\begin{marktable}
+\mpart{(i)}
+$A_1=\tfrac12$, $C_1=0$. & \mk{B}{1} & Both.\\
+$B_1=D_1=\tfrac14$. & \mk{B}{1} & Both.\\
+$A_2$: stay--stay, or via $B$, or via $D$ (a tree diagram) & \mk{M}{1}\mk{M}{1} & One case; then all three.\\
+$A_2=\tfrac14+\tfrac1{16}+\tfrac1{16}=\tfrac38$. & \mk{A}{1} & \\
+$B_2=D_2=\tfrac12\cdot\tfrac14+\tfrac14\cdot\tfrac12$ & \mk{M}{1} & \\
+$=\tfrac14$. & \mk{A}{1} & \\
+$C_2=\tfrac14\cdot\tfrac14+\tfrac14\cdot\tfrac14$ & \mk{M}{1} & \\
+$=\tfrac18$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$B_{n+1}=\tfrac12B_n+\tfrac14(A_n+C_n)$ & \mk{M}{1} & Or for $D_n$.\\
+$A_n+B_n+C_n+D_n=1$ & \mk{M}{1} & \\
+$B_n=D_n$ by symmetry, & \mk{M}{1} & \\
+so $A_n+C_n=1-2B_n$, & \mk{M}{1} & $A_n$, $C_n$ eliminated.\\
+$B_{n+1}=\tfrac14$: hence $B_n=D_n=\tfrac14$ for all $n\ge1$. & \mk{A}{1} & \\
+$A_{n+1}=\tfrac12A_n+\tfrac14(B_n+D_n)$ & \mk{M}{1} & \\
+$=\tfrac12A_n+\tfrac18$. & \mk{A}{1} & \\
+$A_{n+1}-\tfrac14=\tfrac12\bigl(A_n-\tfrac14\bigr)$ & \mk{M}{1} & \\
+a geometric sequence with ratio $\tfrac12$. & \mk{M}{1} & \\
+$A_n=\tfrac14+\bigl(\tfrac12\bigr)^{n+1}$. & \mk{A}{1} & Simplified.\\
+$C_n=\tfrac14-\bigl(\tfrac12\bigr)^{n+1}$. & \mk{A}{1} & Simplified.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: well done by those who used symmetry; counting-path arguments did not succeed.
+\end{examnotes}
+\verified{exact matrix powers for $n\le40$ against all four formulae.}
+
+\end{document}
