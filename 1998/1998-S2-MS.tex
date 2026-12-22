@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1998}{II}{https://step.maths.org/sites/default/files/stepdbquestions/98/98-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/98/98-S2.tex}
+
+\providecommand{\h}{\mathrm{h}}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1998}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provadapted!4,colframe=provadapted!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/98/98-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1998 has been found. There is an official set of \emph{Hints and Answers}
+for this paper by S.~Siklos, dated 17~August 1998: outline solutions and final answers, \textbf{with no mark allocations}. A
+scanned copy is file \texttt{1998.docx} in the STEP Support Programme's public folder
+(\url{https://drive.google.com/file/d/1HIICqpcB0Ue4t7oCPQWfN8gOlr2tJs8k/view}). All fourteen schemes here are
+\textbf{adapted} from it: each follows its route, fills in the steps it leaves out, and corrects its slips (listed below).
+\textbf{The mark allocations are this project's judgement, not Cambridge Assessment's.} Final answers and key steps are
+checked in \texttt{1998/verify/verify\_1998\_S2.py}.
+\end{tcolorbox}
+
+\gradeboundaries{120}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}).}
+
+\subsection*{Notes on the paper and on the \emph{Hints and Answers}}
+The paper has fourteen questions (eight pure, three mechanics, three probability and statistics). It was read from the
+database's \LaTeX{} source and compared with a second typeset copy (Physics \& Maths Tutor, typeset 2006).
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Database typo, Q6:} curve (2) is printed with $y_1=-(1+\cos\theta)$; it should be $y_2$.
+\item Q14 is numbered ``16'' in the \emph{Hints and Answers}.
+\item Slips in the \emph{Hints and Answers}, none affecting a final answer: Q1, ``$=532$'' should be $=432$; Q2, two signs in
+the displayed binomial expansions are wrong (the values that follow are right); Q8, the line $PQ$ is written with direction
+$\vect a+\vect b+\vect c-\frac32\vect p$ (a factor $\frac12$ is missing from $\vect a+\vect b+\vect c$), and the test for lying in
+the plane omits that the coefficients must add to $1$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Cubes and divisibility & neither equation has an integer solution.\\
+2 & Binomial approximations & $\sqrt2\approx1.414214$; $\sqrt[3]2\approx1.259921$ from $(1+\frac3{125})^{1/3}$.\\
+3 & Telescoping series & $S_N\to\frac34$; $\dfrac{a_n}{a_1}=\dfrac{6(2n-1)}{n(n+1)(n+2)}$; $\sum a_n=1$.\\
+4 & A recurrence of integrals & $I_n-I_{n-1}=\frac4{n^2}$ ($n$ odd), $0$ ($n$ even); $I_n=\sum_{\text{odd }k\le n}4/k^2$.\\
+5 & Triangle inequality & $\left|\sum a_iz^i\right|<1$ when $|z|\le\frac14$.\\
+6 & Two cycloids & gradients $\mp1$, $\pm1$; normal $(x-\theta)\cos\frac\theta2=y\sin\frac\theta2$.\\
+7 & Inequalities by calculus & $\f'=\tan^2x$, $\g'=\f\cos x$, $\h'(x)=\g(2x)$, $\mathrm F'/\mathrm F=-\h(x)/(3x\sin x\cos x)$.\\
+8 & Vector geometry & $\vect r=\frac13(\vect a+\vect b+\vect c)$, $\vect q=\frac12(\vect a+\vect b+\vect c-\vect p)$.\\
+9 & Hexagonal framework & reaction $1$\,kg upwards; $BE$ in thrust, $1/(2\sqrt3)$\,kg.\\
+10 & Particle on a moving wedge & $y=gMt^2\sin^2\beta/\bigl(2(M+m\cos^2\beta)\bigr)$.\\
+11 & The fielder & $\tan\theta=gt/(2u\cos\alpha)$; running: $gt/\bigl(2(v+u\cos\alpha)\bigr)$.\\
+12 & Two diagnostic tests & $\frac1{11}$; $p=\frac9{100}$.\\
+13 & Exponential service times & $\ee^{-2\lambda t}$; $\frac12$.\\
+14 & A performance-related salary & expected $\dfrac{B(1-(1-p)^{N+1})}{(N+1)p}$; Poisson: $\dfrac{B(1-\ee^{-\lambda})}{\lambda}$, $\lambda=Np$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Cubes and divisibility}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q1: same route. Added: the reason no even $n$ has $n^2\mid54$, and the factor-of-2 steps written out. Its ``$4m^2(2m-36)=532$'' is a misprint for $432$.}
+\qsummary{Show that an integer solution of $(n-3)^3+n^3=(n+3)^3$ must be even with $n^2$ dividing $54$, and deduce there is
+none. Then show that a solution of $(n-6)^3+n^3=(n+6)^3$ must be even, and deduce there is none.}
+
+\begin{marktable}
+\mpart{First equation}
+$(n+3)^3-(n-3)^3=18n^2+54$, so $(*)$ is $n^3=18n^2+54$, that is $n^2(n-18)=54$.
+& \mk{M}{1}\mk{A}{1} & M1 expanding both cubes. \\
+If $n$ is odd, $n^2$ and $n-18$ are both odd, so the left side is odd; but $54$ is even. Hence $n$ is even.
+& \mk{M}{1}\mk{E}{1} & AG. \\
+$n-18$ is an integer, so $54=n^2(n-18)$ shows that $n^2$ is a factor of $54$.
+& \mk{E}{1} & AG. \\
+$n$ even gives $4\mid n^2$, so $4\mid54$, which is false. So no integer satisfies $(*)$.
+& \mk{M}{1}\mk{E}{1}\mk{A}{1} & Or list $54=2\times3^3$: its only square factors are $1$ and $9$, both odd. \\
+\mpart{Second equation}
+$(n+6)^3-(n-6)^3=36n^2+432$, so $(**)$ is $n^2(n-36)=432$.
+& \mk{M}{1}\mk{A}{1} & \\
+If $n$ is odd the left side is odd, but $432$ is even; so $n$ is even.
+& \mk{M}{1}\mk{E}{1} & AG. \\
+Put $n=2m$: $4m^2(2m-36)=432$, i.e.\ $8m^2(m-18)=432$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $m^2(m-18)=54$.
+& \mk{M}{1}\mk{A}{1} & M1 recognising the first equation. \\
+This is exactly the equation of the first part, with $m$ in place of $n$,
+& \mk{E}{1} & \\
+which has no integer solution.
+& \mk{E}{1} & \\
+Therefore $(**)$ has no integer solution.
+& \mk{A}{1}\mk{E}{1} & E1 for a clear conclusion covering all integers. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The deduction needs both facts: $n$ even \emph{and} $n^2\mid54$. Testing a few values of $n$ is not a proof.
+\item A valid alternative for either part: $n^2(n-18)=54>0$ forces $n>18$, so $n^2>54$, which cannot divide $54$. It earns the
+deduction marks, but the ``$n$ even'' marks still require that statement to be proved.
+\item Negative $n$ need no separate treatment: the parity and divisibility arguments hold for every integer.
+\end{examnotes}
+\verified{both expansions; no integer root for $|n|\le 10^4$; the only square factors of $54$ (\texttt{verify\_1998\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Binomial approximations to $\sqrt2$ and $\sqrt[3]2$}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q2: same expansions. Its displayed lines have sign slips (the $x^3$ term of the square root, and ``$1-\frac{8}{1000}$'' for $1+\frac{8}{1000}$ in the cube root); the signs here are corrected.}
+\qsummary{Use four terms of the binomial expansion of $(1-1/50)^{1/2}$, with $1/50=2/100$, to obtain $\sqrt2\approx1.414214$.
+Similarly find $\sqrt[3]2$ to six decimal places from $(1+N/125)^a$ for suitable $a$, $N$.}
+
+\begin{marktable}
+\mpart{Square root}
+$(1-x)^{1/2}=1-\tfrac12x-\tfrac18x^2-\tfrac1{16}x^3-\cdots$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & M1 four terms; A1 two correct, A1 all four. \\
+With $x=\frac2{100}$: $1-0.01-0.00005-0.0000005=0.9899495$.
+& \mk{M}{1}\mk{A}{1} & \\
+Also $\left(\frac{49}{50}\right)^{1/2}=\left(\frac{98}{100}\right)^{1/2}=\frac{7\sqrt2}{10}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\sqrt2\approx\frac{9.899495}{7}=1.4142136\ldots\approx1.414214$.
+& \mk{A}{1} & AG: $7$-figure value of the sum must be seen. \\
+\mpart{Cube root}
+Choose $N=3$, $a=\frac13$: $1+\frac3{125}=\frac{128}{125}=\frac{2^7}{5^3}$.
+& \mk{B}{1}\mk{B}{1} & B1 $a=\frac13$, B1 $N=3$. \\
+$\left(\frac{128}{125}\right)^{1/3}=\frac{4\sqrt[3]2}{5}=\frac{8\sqrt[3]2}{10}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(1+u)^{1/3}=1+\frac13u-\frac19u^2+\frac5{81}u^3-\cdots$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+With $u=\frac3{125}=0.024$: $1+0.008-0.000064+0.00000085=1.00793685\ldots$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & Keep at least 7 decimal places. \\
+$\sqrt[3]2\approx\dfrac{10\times1.0079369}{8}$
+& \mk{M}{1} & \\
+$=1.259921$.
+& \mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Three terms of the cube-root series give $1.259920$, which is wrong in the sixth place: the fourth term is needed.
+\item Quoting $\sqrt2$ or $\sqrt[3]2$ from a calculator earns nothing: the question is the method.
+\item The question says no error justification is needed.
+\end{examnotes}
+\verified{both series sums in exact rational arithmetic and the rounded values against $\sqrt2$, $\sqrt[3]2$ (\texttt{verify\_1998\_S2.py}, Q2).}
+
+%% =====================================================================
+\question{3}{A telescoping series}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q3: same partial fractions, cancellation and comparison $a_n/a_{n-1}=b_n/b_{n-1}$. The product form of $a_n/a_1$ is written out here.}
+\qsummary{Show that $\sum_{n=1}^N\frac{2n-1}{n(n+1)(n+2)}=\frac12\bigl(\frac32+\frac1{N+1}-\frac5{N+2}\bigr)$ and state the limit.
+Given $\frac{a_n}{a_{n-1}}=\frac{(n-1)(2n-1)}{(n+2)(2n-3)}$, find $a_n/a_1$ and evaluate $\sum_1^\infty a_n$ when $a_1=\frac29$.}
+
+\begin{marktable}
+\mpart{The finite sum}
+$b_n=\dfrac{2n-1}{n(n+1)(n+2)}=\dfrac{\alpha}{n}+\dfrac{\beta}{n+1}+\dfrac{\gamma}{n+2}$
+& \mk{M}{1} & \\
+with $\alpha=-\frac12$, $\beta=3$, $\gamma=-\frac52$.
+& \mk{A}{1}\mk{A}{1}\mk{A}{1} & A1 each. \\
+Write $b_n=\frac12\left(\frac1{n+1}-\frac1n\right)-\frac52\left(\frac1{n+2}-\frac1{n+1}\right)$,
+since $-\frac12-\frac52=-3$.
+& \mk{M}{1}\mk{A}{1} & Or cancel terms in a displayed list. \\
+Summing, $S_N=\frac12\left(\frac1{N+1}-1\right)-\frac52\left(\frac1{N+2}-\frac12\right)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac12\left(\dfrac32+\dfrac1{N+1}-\dfrac5{N+2}\right)$.
+& \mk{A}{1} & AG: the cancellation must be shown. \\
+$S_N\to\dfrac34$ as $N\to\infty$.
+& \mk{B}{1} & \\
+\mpart{The second series}
+$\dfrac{a_n}{a_1}=\displaystyle\prod_{k=2}^n\frac{(k-1)(2k-1)}{(k+2)(2k-3)}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{(n-1)!}{(n+2)!/6}\times(2n-1)$
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 the factorials, A1 $2n-1$ from the odd-number product. \\
+$=\dfrac{6(2n-1)}{n(n+1)(n+2)}$.
+& \mk{A}{1} & Check: $n=1$ gives $1$. \\
+So $a_n=6a_1b_n=\frac43b_n$ when $a_1=\frac29$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\sum_{n=1}^\infty a_n=\frac43\times\frac34$
+& \mk{M}{1} & \\
+$=1$.
+& \mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Induction is an equally good proof of the formula for $S_N$: base case $N=1$ ($\frac16$) and the inductive step.
+\item The \emph{Hints and Answers} avoid the product: $b_n/b_{n-1}$ equals the given ratio, so $a_n/a_1=b_n/b_1$ with $b_1=\frac16$.
+This earns the same marks, provided the equality of ratios is actually verified.
+\end{examnotes}
+\verified{partial fractions, $S_N$ for $N\le 300$ in exact arithmetic, the closed form of $a_n$ against the recurrence, and $\sum a_n=1$ (\texttt{verify\_1998\_S2.py}, Q3).}
+
+%% =====================================================================
+\question{4}{A recurrence of integrals}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q4: same difference, sum-to-product formula and integration by parts. $I_0=0$ and the summation are written out here.}
+\qsummary{For $I_n=\int_0^\pi(\frac\pi2-x)\sin(nx+\frac x2)\cosec\frac x2\,\dd x$, evaluate $I_n-I_{n-1}$ and hence express
+$I_n$ as a sum.}
+
+\begin{marktable}
+\mpart{The difference}
+$I_n-I_{n-1}=\displaystyle\int_0^\pi\left(\tfrac\pi2-x\right)\frac{\sin(n+\frac12)x-\sin(n-\frac12)x}{\sin\frac x2}\dd x$.
+& \mk{M}{1} & \\
+$\sin(n+\frac12)x-\sin(n-\frac12)x=2\cos nx\sin\frac x2$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $I_n-I_{n-1}=2\displaystyle\int_0^\pi\left(\tfrac\pi2-x\right)\cos nx\,\dd x$.
+& \mk{A}{1} & \\
+By parts: $2\left[\left(\tfrac\pi2-x\right)\dfrac{\sin nx}{n}\right]_0^\pi+\dfrac2n\displaystyle\int_0^\pi\sin nx\,\dd x$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+The bracket vanishes (as $\sin n\pi=0$), leaving $\left[-\dfrac{2\cos nx}{n^2}\right]_0^\pi$
+& \mk{B}{1}\mk{A}{1} & \\
+$=\dfrac{2\bigl(1-(-1)^n\bigr)}{n^2}$:
+& \mk{A}{1} & \\
+that is, $\dfrac4{n^2}$ if $n$ is odd and $0$ if $n$ is even.
+& \mk{A}{1}\mk{A}{1} & One for each case. \\
+\mpart{Evaluating $I_n$}
+$I_0=\displaystyle\int_0^\pi\left(\tfrac\pi2-x\right)\dd x$, since $\sin\frac x2\cosec\frac x2=1$,
+& \mk{M}{1} & Or $I_1$ computed directly ($=4$). \\
+$=0$.
+& \mk{A}{1} & \\
+$I_n=I_0+\displaystyle\sum_{k=1}^n(I_k-I_{k-1})$.
+& \mk{M}{1}\mk{A}{1} & \\
+$I_n=\displaystyle\sum_{\substack{k=1\\k\text{ odd}}}^n\frac4{k^2}
+=4\left(1+\frac1{3^2}+\cdots\right)$,
+& \mk{A}{1}\mk{A}{1} & A1 value of terms; A1 odd terms only. \\
+ending at $1/n^2$ for odd $n$ and at $1/(n-1)^2$ for even $n$: $I_n=\displaystyle\sum_{r=1}^{\lfloor(n+1)/2\rfloor}\frac4{(2r-1)^2}$.
+& \mk{E}{1}\mk{A}{1} & E1 for treating both parities of $n$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The integrand has a finite limit at $x=0$ (it tends to $\frac\pi2(2n+1)$), so the integral is a proper one; no mark depends on saying so.
+\item $I_n\to4\cdot\frac{\pi^2}{8}=\frac{\pi^2}{2}$, a useful sanity check (not asked).
+\end{examnotes}
+\verified{$I_n$ by numerical quadrature for $n=0,\dots,9$ against the sum; the difference formula (\texttt{verify\_1998\_S2.py}, Q4).}
+
+%% =====================================================================
+\question{5}{The triangle inequality and a polynomial equation}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q5: same geometry, induction and use of $|a_i|\le3$. The final estimate is taken directly at $|z|\le\frac14$, which is shorter than the booklet's rearrangement and avoids its boundary case $z=0$.}
+\qsummary{Define $|z|$ and interpret $|z_1-z_2|$; use it to prove $|z_1+z_2|\le|z_1|+|z_2|$, extend to $n$ terms by induction,
+and show that $a_1z+a_2z^2+\cdots+a_nz^n=1$ has no root with $|z|\le\frac14$ when every $|a_i|\le3$.}
+
+\begin{marktable}
+\mpart{Definition and interpretation}
+For $z=x+\ii y$ ($x,y$ real), $|z|=\sqrt{x^2+y^2}$, the distance of $z$ from $0$ on the Argand diagram.
+& \mk{B}{1}\mk{B}{1} & \\
+$|z_1-z_2|$ is the distance between the points representing $z_1$ and $z_2$.
+& \mk{B}{1} & \\
+\mpart{Two terms}
+Take the triangle with vertices $0$, $z_1$, $-z_2$. Its sides have lengths $|z_1|$, $|-z_2|=|z_2|$ and $|z_1-(-z_2)|=|z_1+z_2|$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+One side of a triangle is at most the sum of the other two, so $|z_1+z_2|\le|z_1|+|z_2|$
+& \mk{E}{1} & \\
+(with equality possible when the three points are collinear, a degenerate triangle).
+& \mk{E}{1} & Degenerate case mentioned. \\
+\mpart{Induction}
+Claim $P(n)$: $|z_1+\cdots+z_n|\le|z_1|+\cdots+|z_n|$. $P(1)$ is trivial and $P(2)$ is proved.
+& \mk{B}{1} & \\
+If $P(k)$ holds, apply $P(2)$ to $w=z_1+\cdots+z_k$ and $z_{k+1}$: $|w+z_{k+1}|\le|w|+|z_{k+1}|$
+& \mk{M}{1}\mk{A}{1} & \\
+$\le|z_1|+\cdots+|z_k|+|z_{k+1}|$, so $P(k+1)$ holds. Hence $P(n)$ for all $n\ge1$.
+& \mk{A}{1}\mk{E}{1} & E1 for a complete induction statement. \\
+\mpart{No root with $|z|\le\frac14$}
+Let $|z|\le\frac14$. Then $\bigl|\sum a_iz^i\bigr|\le\sum_{i=1}^n|a_i|\,|z|^i$,
+& \mk{M}{1}\mk{A}{1} & Uses $P(n)$ and $|ab|=|a||b|$. \\
+$\le3\displaystyle\sum_{i=1}^n\left(\tfrac14\right)^i$
+& \mk{M}{1}\mk{A}{1} & \\
+$=3\cdot\dfrac{\frac14\bigl(1-4^{-n}\bigr)}{\frac34}=1-4^{-n}$
+& \mk{M}{1}\mk{A}{1} & Summing the geometric series. \\
+$<1$. So the left side of the equation can never equal $1$: there is no solution with $|z|\le\frac14$.
+& \mk{E}{1} & AG. The strict inequality must be justified. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The induction must use the two-term result; restating it for $n$ terms without proof scores nothing for that part.
+\item Using the infinite series, $3\sum_1^\infty4^{-i}=1$, needs the remark that the finite sum is \emph{strictly} less.
+\item An algebraic proof of the two-term case (squaring) is correct mathematics, but the question asks for it from the geometrical
+interpretation; give the M1 A1 A1 only if the geometry is used.
+\end{examnotes}
+\verified{$3\sum_1^n4^{-i}=1-4^{-n}$ exactly; the smallest root of random admissible polynomials exceeds $\frac14$, including the extreme case $a_i=3$ (\texttt{verify\_1998\_S2.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Two cycloids: a normal to one touches the other}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q6: same gradients, description of the curves and matching of the two lines. Added: the sketch and the cases $\theta=0,\pi,2\pi$, where a gradient form of the line breaks down.}
+\qsummary{Curves $x=\theta+\sin\theta$, $y=1+\cos\theta$ and $x=\theta-\sin\theta$, $y=-(1+\cos\theta)$: find the gradients at
+$\theta=\frac\pi2,\frac{3\pi}2$, sketch both for $0\le\theta\le2\pi$, find the normal to the first at parameter $\theta$ and show
+it is a tangent to the second.}
+
+\begin{marktable}
+\mpart{Gradients}
+Curve (1): $\dfrac{\dd y}{\dd x}=\dfrac{-\sin\theta}{1+\cos\theta}$. Curve (2): $\dfrac{\dd y}{\dd x}=\dfrac{\sin\theta}{1-\cos\theta}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+At $\theta=\frac\pi2$: $-1$ and $1$. At $\theta=\frac{3\pi}2$: $1$ and $-1$.
+& \mk{A}{1}\mk{A}{1} & One A1 per value of $\theta$. \\
+\mpart{Sketch}
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+\draw[->] (-0.4,0)--(7.1,0) node[right]{$x$};
+\draw[->] (0,-2.5)--(0,2.6) node[above]{$y$};
+\draw[thick,blue,domain=0:6.2832,samples=200,variable=\t] plot ({\t+sin(\t r)},{1+cos(\t r)});
+\draw[thick,red,dashed,domain=0:6.2832,samples=200,variable=\t] plot ({\t-sin(\t r)},{-1-cos(\t r)});
+\foreach \X/\L in {3.1416/{$\pi$},6.2832/{$2\pi$}} \draw (\X,0.08)--(\X,-0.08) node[below right]{\scriptsize\L};
+\node[left] at (0,2) {\scriptsize$2$}; \node[left] at (0,-2) {\scriptsize$-2$};
+\node[blue] at (1.9,2.0) {\scriptsize(1)}; \node[red] at (1.7,-0.45) {\scriptsize(2)};
+\fill (3.1416,0) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 shape of (2): arch from $(0,-2)$ to $(2\pi,-2)$, top $(\pi,0)$; B1 cusps vertical at its ends; B1 (1) from $(0,2)$ to $(2\pi,2)$; B1 its cusp at $(\pi,0)$, meeting (2). \\
+\mpart{Normal to curve (1)}
+Gradient of the normal $=\dfrac{1+\cos\theta}{\sin\theta}=\cot\frac\theta2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$y-(1+\cos\theta)=\dfrac{1+\cos\theta}{\sin\theta}(x-\theta-\sin\theta)$,
+& \mk{M}{1}\mk{A}{1} & \\
+which simplifies to $y=\dfrac{1+\cos\theta}{\sin\theta}(x-\theta)$.
+& \mk{A}{1} & \\
+\mpart{It touches curve (2)}
+Tangent to (2) at parameter $\phi$: $y+1+\cos\phi=\dfrac{\sin\phi}{1-\cos\phi}(x-\phi+\sin\phi)$,
+& \mk{M}{1}\mk{A}{1} & \\
+and since $\dfrac{\sin^2\phi}{1-\cos\phi}=1+\cos\phi$, this is $y=\dfrac{\sin\phi}{1-\cos\phi}(x-\phi)$.
+& \mk{A}{1} & \\
+Because $\dfrac{\sin\theta}{1-\cos\theta}=\dfrac{1+\cos\theta}{\sin\theta}$, taking $\phi=\theta$ makes the two lines identical: the
+normal to (1) at $\theta$ is the tangent to (2) at $\theta$.
+& \mk{M}{1}\mk{E}{1} & AG. \\
+The form $(x-\theta)\cos\frac\theta2=y\sin\frac\theta2$ also covers $\theta=0,\pi,2\pi$.
+& \mk{E}{1} & See note. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Curve (1) is curve (2) translated by $(\pi,2)$ (put $\theta=\phi+\pi$), which is a quick way to justify the sketch.
+\item Special values: at $\theta=0,2\pi$ the normal is vertical and is the tangent at a cusp of (2); at $\theta=\pi$, a cusp of (1),
+the limiting normal is $y=0$, the tangent at the top of (2). The last E1 is for noticing where the gradient formula needs care;
+do not require all three cases.
+\item The database prints $y_1$ for $y_2$ in curve (2).
+\end{examnotes}
+\verified{gradients; the normal and tangent lines agree identically; the point $(\theta-\sin\theta,-1-\cos\theta)$ lies on the normal with matching direction, including $\theta=0,\pi,2\pi$; the translation (\texttt{verify\_1998\_S2.py}, Q6).}
+
+%% =====================================================================
+\question{7}{Inequalities by calculus}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q7: same derivatives and chain of results. The monotonicity arguments and positivity of $\mathrm F$ are spelled out.}
+\qsummary{With $\f=\tan x-x$, $\g=2-2\cos x-x\sin x$, $\h=2x+x\cos2x-\frac32\sin2x$ and $\mathrm F=x(\cos x)^{1/3}/\sin x$:
+show $\f>0$ and $\g>0$ on $(0,\frac\pi2)$, $\h>0$ on $(0,\frac\pi4)$, deduce an inequality, and show $\mathrm F'<0$ on $(0,\frac\pi4)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\f(0)=0$ and $\f'(x)=\sec^2x-1=\tan^2x>0$ for $0<x<\frac\pi2$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & \\
+So $\f$ increases from $0$, hence $\f(x)>0$.
+& \mk{E}{1} & AG. \\
+\mpart{(ii)}
+$\g(0)=2-2=0$; $\g'(x)=2\sin x-\sin x-x\cos x=\sin x-x\cos x$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & \\
+$\g'(x)=\cos x(\tan x-x)=\f(x)\cos x>0$ on $(0,\frac\pi2)$, so $\g(x)>0$.
+& \mk{M}{1}\mk{E}{1} & AG. Must use $\cos x>0$ and (i). \\
+\mpart{(iii)}
+$\h(0)=0$; $\h'(x)=2+\cos2x-2x\sin2x-3\cos2x=2-2\cos2x-2x\sin2x$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\h'(x)=\g(2x)$, and $0<2x<\frac\pi2$, so $\h'(x)>0$ and $\h(x)>0$ on $(0,\frac\pi4)$.
+& \mk{M}{1}\mk{E}{1} & AG. \\
+$\h(x)=x(2+\cos2x)-\frac32\sin2x=x(\sin^2x+3\cos^2x)-3\sin x\cos x>0$.
+& \mk{M}{1}\mk{A}{1} & AG. $2+\cos2x=\sin^2x+3\cos^2x$. \\
+\mpart{(iv)}
+$\ln\mathrm F=\ln x+\frac13\ln\cos x-\ln\sin x$, so $\dfrac{\mathrm F'}{\mathrm F}=\dfrac1x-\dfrac13\tan x-\cot x$.
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{3\sin x\cos x-x\sin^2x-3x\cos^2x}{3x\sin x\cos x}=-\dfrac{\h(x)}{3x\sin x\cos x}<0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Since $\mathrm F(x)>0$ on $(0,\frac\pi4)$, it follows that $\mathrm F'(x)<0$.
+& \mk{E}{1} & AG. E1 needs $\mathrm F>0$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``$\f(0)=0$ and $\f'>0$'' must lead to an explicit conclusion; a derivative alone does not earn the E mark.
+\item $\g'(x)=\sin x-x\cos x$ may also be shown positive by differentiating again: $\g''=x\sin x>0$ with $\g'(0)=0$. Full marks.
+\end{examnotes}
+\verified{the four derivative identities (symbolically), the double-angle form and positivity on fine grids\newline (\texttt{verify\_1998\_S2.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Medians and a related concurrency in three dimensions}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q8: same median and line equations and common points. Its final step has two slips (a missing factor $\frac12$ in the direction of $PQ$, and a plane test without ``coefficients adding to 1''); the last part here is written correctly.}
+\qsummary{Show the medians of triangle $ABC$ meet at a point $R$. For $P$ off the plane, write down the lines through the
+midpoints of $BC$, $CA$, $AB$ parallel to $PA$, $PB$, $PC$, show they meet at a point $Q$, and show $PQ$ meets the plane at $R$.}
+
+\begin{marktable}
+\mpart{The medians}
+Median from $A$: $\vect x=\vect a+\lambda\bigl(\tfrac12(\vect b+\vect c)-\vect a\bigr)$; from $B$:
+$\vect x=\vect b+\mu\bigl(\tfrac12(\vect c+\vect a)-\vect b\bigr)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+$\lambda=\mu=\frac23$ gives in both cases $\vect x=\frac13(\vect a+\vect b+\vect c)$,
+& \mk{M}{1}\mk{A}{1} & \\
+which is symmetrical in $\vect a,\vect b,\vect c$, so the third median passes through it too: the medians meet at $R$,
+$\vect r=\frac13(\vect a+\vect b+\vect c)$.
+& \mk{E}{1}\mk{A}{1} & E1 symmetry, or check the third. \\
+\mpart{The three lines}
+$\vect x=\tfrac12(\vect b+\vect c)+\lambda(\vect a-\vect p)$, \ $\vect x=\tfrac12(\vect c+\vect a)+\mu(\vect b-\vect p)$,
+\ $\vect x=\tfrac12(\vect a+\vect b)+\nu(\vect c-\vect p)$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & One each. \\
+$\lambda=\mu=\nu=\frac12$ gives, on each line, $\vect q=\frac12(\vect a+\vect b+\vect c-\vect p)$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+So the three lines meet at the common point $Q$.
+& \mk{E}{1} & AG. \\
+\mpart{$PQ$ meets the plane at $R$}
+Line $PQ$: $\vect x=\vect p+t(\vect q-\vect p)$, where $\vect q-\vect p=\frac12(\vect a+\vect b+\vect c-3\vect p)$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $t=\frac23$: $\vect x=\vect p+\frac13(\vect a+\vect b+\vect c)-\vect p=\vect r$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $R$ lies on $PQ$ and in the plane $ABC$. The line $PQ$ meets the plane only there, because $P$ is not in the plane.
+& \mk{E}{1}\mk{E}{1} & First E1: $R$ is on both. Second E1: one intersection only ($P$ off the plane). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The plane $ABC$ is $\{\alpha\vect a+\beta\vect b+\gamma\vect c:\alpha+\beta+\gamma=1\}$. ``A linear combination of $\vect a,\vect b,\vect c$'' is not enough: if
+$\vect a,\vect b,\vect c$ are independent, every point is one.
+\item $Q\ne P$, since $Q=P$ would mean $\vect p=\vect r$, which lies in the plane; so the line $PQ$ is well defined.
+\item Position vectors may be taken from any origin; choosing $R$ as origin is a neat and fully acceptable shortcut.
+\end{examnotes}
+\verified{the two median parameters, the common point of the three lines and $\vect r=\vect p+\frac23(\vect q-\vect p)$ symbolically, and a random numerical example (\texttt{verify\_1998\_S2.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A suspended hexagonal framework}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q9: same symmetry and joint resolutions. Added: the diagram and every rod force.}
+\qsummary{A light jointed regular hexagon $ABCDEF$, braced by rods $BD$, $BE$, $BF$, hangs from $A$ with $1$\,kg at $C$. Find
+the supporting force at $A$, mark on a diagram which rods are in thrust and which in tension, and find the force in $BE$.}
+
+Forces below are in kilograms weight ($1$\,kg weight $=g$\,N).
+\begin{marktable}
+\mpart{Support and geometry}
+The only external forces are the support at $A$ and the weight at $C$, so the force at $A$ is $1$\,kg weight, vertically upwards.
+& \mk{B}{1}\mk{B}{1} & B1 magnitude, B1 direction. \\
+For no resultant moment about $A$, $C$ is vertically below $A$. So $AC$ is vertical and $BE$, perpendicular to $AC$, is horizontal.
+& \mk{E}{1}\mk{B}{1} & \\
+\mpart{Diagram}
+\begin{center}
+\begin{tikzpicture}[scale=1.45]
+\coordinate (A) at (120:1.25); \coordinate (B) at (180:1.25); \coordinate (C) at (240:1.25);
+\coordinate (D) at (300:1.25); \coordinate (E) at (0:1.25); \coordinate (F) at (60:1.25);
+\draw[very thick,blue] (A)--(B)--(C)--(D)--(E)--(F)--(A);
+\draw[very thick,red,dashed] (B)--(D) (B)--(E) (B)--(F);
+\foreach \P/\pos in {A/above left,B/left,C/below left,D/below right,E/right,F/above right} {\fill (\P) circle (1pt); \node[\pos] at (\P) {\small$\P$};}
+\draw[-{Latex},thick] (A)--++(0,0.5) node[right]{\scriptsize$1$\,kg};
+\draw[-{Latex},thick] (C)--++(0,-0.5) node[right]{\scriptsize$1$\,kg};
+\node[align=left] at (0,-1.75) {\scriptsize\textcolor{blue}{solid: tension}\quad\textcolor{red}{dashed: thrust}};
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 labelled diagram with $C$ below $A$; B1 the three braces in thrust; B1 sides $AB,BC$ in tension; B1 other four sides in tension. \\
+\mpart{Resolving at the joints (tensions $T$ positive)}
+The framework and loads are symmetrical under reflection in $BE$, so $T_{DE}=T_{EF}$, $T_{CD}=T_{AF}$, $T_{BC}=T_{AB}$, $T_{BD}=T_{BF}$.
+& \mk{M}{1}\mk{E}{1} & \\
+At $E$, horizontally: $T_{BE}+2T_{EF}\cos60^\circ=0$, so $T_{BE}=-T_{EF}$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $F$, along $FE$ ($BF\perp FE$): $T_{EF}-T_{AF}\cos60^\circ=0$, so $T_{AF}=2T_{EF}$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $A$, horizontally: $T_{AF}-T_{AB}\cos60^\circ=0$, so $T_{AB}=2T_{AF}$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $A$, vertically: $T_{AB}\sin60^\circ=1$, so $T_{AB}=\dfrac2{\sqrt3}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Hence $T_{AF}=\frac1{\sqrt3}$, $T_{EF}=\frac1{2\sqrt3}$ and $T_{BE}=-\frac1{2\sqrt3}$: the force in $BE$ is a thrust of
+$\dfrac1{2\sqrt3}$\,kg weight ($\approx0.289g$\,N).
+& \mk{A}{1}\mk{A}{1} & A1 magnitude, A1 thrust. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The other forces: at $F$, perpendicular to $FE$, $T_{BF}=-\frac12$; so $BD$, $BF$ carry thrust $\frac12$; $AB$, $BC$
+tension $\frac2{\sqrt3}$; $AF$, $CD$ tension $\frac1{\sqrt3}$; $DE$, $EF$ tension $\frac1{2\sqrt3}$.
+\item Check at $B$, horizontally: $\frac2{\sqrt3}-\frac{\sqrt3}2+T_{BE}=0$, again giving $T_{BE}=-\frac1{2\sqrt3}$.
+\item A force quoted in newtons as $g/(2\sqrt3)$ is correct.
+\end{examnotes}
+\verified{the full $12\times12$ system of joint equations solved numerically and exactly: all nine rod forces, their signs and the reaction (\texttt{verify\_1998\_S2.py}, Q9).}
+
+%% =====================================================================
+\question{10}{A particle sliding on a free wedge}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q10: same three principles and integration. Added: the principle statements in full, the constancy of $\beta$ and the initial condition.}
+\qsummary{A particle of mass $m$ slides from rest down the smooth face (angle $\alpha$) of a free wedge of mass $M$ on a smooth
+floor; speeds $v$, $V$ and the particle's direction $\beta$ below horizontal. With $y$ the descent, prove three relations and
+show $y=gMt^2\sin^2\beta/\bigl(2(M+m\cos^2\beta)\bigr)$.}
+
+\begin{marktable}
+\mpart{(i)}
+The particle stays on the face, so particle and wedge have equal velocity components normal to the face.
+& \mk{E}{1}\mk{M}{1} & Or: relative velocity is along the face. \\
+The wedge gives $V\sin\alpha$ and the particle $v\sin(\beta-\alpha)$ (towards the wedge), so $V\sin\alpha=v\sin(\beta-\alpha)$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{(ii)}
+No external horizontal force acts on wedge plus particle, so horizontal momentum is conserved (from zero):
+$MV=mv\cos\beta$.
+& \mk{E}{1}\mk{M}{1}\mk{A}{1} & E1 names the principle. \\
+Substituting $V=mv\cos\beta/M$ in (i): $\frac mM\cos\beta\sin\alpha=\sin\beta\cos\alpha-\cos\beta\sin\alpha$.
+& \mk{M}{1} & \\
+Divide by $\cos\beta\cos\alpha$: $\tan\beta=\left(1+\frac mM\right)\tan\alpha$.
+& \mk{A}{1} & AG. \\
+\mpart{(iii)}
+All surfaces are smooth, so mechanical energy is conserved: $mgy=\tfrac12mv^2+\tfrac12MV^2$.
+& \mk{E}{1}\mk{M}{1}\mk{A}{1} & E1 names the principle. \\
+$mgy=\dfrac12mv^2\left(1+\dfrac{m\cos^2\beta}{M}\right)$, so $2gy=\dfrac{v^2(M+m\cos^2\beta)}{M}$.
+& \mk{A}{1} & AG. \\
+\mpart{The differential equation}
+$\dfrac{\dd y}{\dd t}=v\sin\beta=\sin\beta\sqrt{\dfrac{2gMy}{M+m\cos^2\beta}}$.
+& \mk{M}{1}\mk{A}{1} & \\
+By (ii) $\beta$ is constant, so the variables separate:
+& \mk{E}{1} & Must be said. \\
+$2\sqrt y=t\sin\beta\sqrt{\dfrac{2gM}{M+m\cos^2\beta}}+c$,
+& \mk{M}{1}\mk{A}{1} & \\
+with $c=0$ since $y=0$ at $t=0$. Squaring, $y=\dfrac{gMt^2\sin^2\beta}{2(M+m\cos^2\beta)}$.
+& \mk{B}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The equation also has the solution $y\equiv0$; the motion chosen is the one that leaves rest, as the constant
+acceleration shows. No marks depend on this.
+\item An equivalent route: differentiate (iii) with $v=\dot y/\sin\beta$ to get $\ddot y=gM\sin^2\beta/(M+m\cos^2\beta)$ and integrate
+twice with $y=\dot y=0$. Full marks.
+\item Using $v$ as the velocity \emph{relative to the wedge} is a misreading of the diagram; it loses the accuracy marks in (i) to (iii).
+\end{examnotes}
+\verified{the three relations against the Newtonian equations of motion for random $m$, $M$, $\alpha$; the solution of the differential equation (\texttt{verify\_1998\_S2.py}, Q10).}
+
+%% =====================================================================
+\question{11}{Catching a cricket ball}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q11: same coordinates and cancellation. Added: the proof that no other speed works, which the booklet mentions but does not give.}
+\qsummary{A ball struck from the fielder's eye level is caught just in front of her eye: show $\frac{\dd}{\dd t}\tan\theta$ is
+constant ($\theta$ = elevation of the line of sight). For another ball she runs at constant speed $v$ towards the batsman; show
+$v$ should be chosen to keep that rate constant.}
+
+\begin{marktable}
+\mpart{Standing fielder}
+Ball: speed $u$ at angle $\alpha$, so $x=ut\cos\alpha$, $y=ut\sin\alpha-\frac12gt^2$ (no air resistance).
+& \mk{B}{1}\mk{B}{1} & \\
+It returns to eye level when $T=2u\sin\alpha/g$, and the fielder is at distance $d=uT\cos\alpha$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $y=\frac g2t(T-t)$ and her horizontal distance from the ball is $d-x=u\cos\alpha\,(T-t)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\tan\theta=\dfrac{y}{d-x}=\dfrac{gt}{2u\cos\alpha}$ for $0\le t<T$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\dfrac{\dd}{\dd t}\tan\theta=\dfrac{g}{2u\cos\alpha}$, a constant.
+& \mk{A}{1} & AG. \\
+\mpart{Running fielder}
+For the new ball (again $u$, $\alpha$, $T$) she starts a distance $l$ beyond the point where it comes down. To catch it she
+must run $l=vT$.
+& \mk{M}{1}\mk{A}{1} & \\
+Distance from the ball: $(uT\cos\alpha+vT)-vt-ut\cos\alpha=(v+u\cos\alpha)(T-t)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\tan\theta=\dfrac{gt}{2(v+u\cos\alpha)}$ and $\dfrac{\dd}{\dd t}\tan\theta=\dfrac{g}{2(v+u\cos\alpha)}$ is constant.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & AG. \\
+Conversely, at any other speed $w$ her distance from the ball is $D-(w+u\cos\alpha)t$, with $D=(v+u\cos\alpha)T$ her initial
+distance, and it does not vanish at $t=T$.
+& \mk{M}{1}\mk{B}{1} & $D-(w+u\cos\alpha)T\ne0$. \\
+Then $\tan\theta=\dfrac{\frac g2t(T-t)}{D-(w+u\cos\alpha)t}$ is not of the form $kt+c$, as a linear function times the
+denominator would have to vanish at $t=T$. So its derivative is not constant.
+& \mk{E}{1} & \\
+Hence the speed that keeps $\frac{\dd}{\dd t}\tan\theta$ constant is exactly the one that brings her to the ball at time $T$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Most candidates are expected to stop after showing that the catching speed makes the rate constant; that earns 16 of the
+20 marks. The converse is what ``should choose'' strictly requires.
+\item If the ball would land behind her starting point, $v$ is negative (she runs away from the batsman); the algebra is unchanged.
+\item The eye is assumed to stay at the height from which the ball was struck while she runs.
+\end{examnotes}
+\verified{both expressions for $\tan\theta$ symbolically; non-constancy of the derivative for other speeds numerically (\texttt{verify\_1998\_S2.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Two diagnostic tests}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q12: same tree diagram and equation. The independence assumption is stated.}
+\qsummary{Test AL: positive with probability $0.9$ for sufferers, $\frac1{11}$ for others; prevalence $1\%$. Find
+$\Prob(\text{sufferer}\mid\text{AL}+)$. A second test STEP (sensitivity $0.9$, false-positive rate $p$) is given to AL positives;
+half of those positive on both are sufferers. Find $p$.}
+
+\begin{marktable}
+\mpart{First test}
+$\Prob(S\cap AL+)=0.01\times0.9=0.009$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(S'\cap AL+)=0.99\times\frac1{11}=0.09$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(AL+)=0.009+0.09=0.099$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(S\mid AL+)=\dfrac{\Prob(S\cap AL+)}{\Prob(AL+)}$
+& \mk{M}{1}\mk{A}{1} & Bayes. \\
+$=\dfrac{0.009}{0.099}=\dfrac1{11}$.
+& \mk{A}{1} & cao. \\
+\mpart{Second test}
+Assume that, given disease status, the two results are independent.
+& \mk{B}{1} & \\
+$\Prob(S\cap AL+\cap STEP+)=0.009\times0.9$
+& \mk{M}{1}\mk{A}{1} & \\
+$=0.0081$.
+& \mk{A}{1} & \\
+$\Prob(S'\cap AL+\cap STEP+)=0.09p$.
+& \mk{M}{1}\mk{A}{1} & \\
+``Half are sufferers'': $\dfrac{0.0081}{0.0081+0.09p}=\dfrac12$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $0.09p=0.0081$,
+& \mk{M}{1}\mk{A}{1} & \\
+$p=\dfrac9{100}$.
+& \mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Equivalently: after AL the odds on disease are $1:10$, and STEP multiplies them by $0.9/p$; even odds need $0.9/p=10$.
+\item The independence mark may be implied by a correct tree diagram with second-stage branches $0.9$ and $p$.
+\end{examnotes}
+\verified{both probabilities in exact arithmetic and by simulation (\texttt{verify\_1998\_S2.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Exponential service times}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q13: same memorylessness and symmetry argument. The integral for $\Prob(X>t)$ and an integral check of the last answer are added.}
+\qsummary{For $X$ with density $\lambda\ee^{-\lambda x}$ show $\Prob(X>s+t\mid X>t)=\Prob(X>s)$. Two assistants are each
+serving a customer: find the probability both are still busy with them $t$ after I arrive; and, once I am being served, the
+probability I am still being served when the other customer finishes.}
+
+\begin{marktable}
+\mpart{Lack of memory}
+For $t\ge0$, $\Prob(X>t)=\displaystyle\int_t^\infty\lambda\ee^{-\lambda x}\dd x=\ee^{-\lambda t}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(X>s+t\mid X>t)=\dfrac{\Prob(X>s+t)}{\Prob(X>t)}$ for $s\ge0$, since $\{X>s+t\}\subseteq\{X>t\}$.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & E1 for simplifying the intersection. \\
+$=\dfrac{\ee^{-\lambda(s+t)}}{\ee^{-\lambda t}}=\ee^{-\lambda s}=\Prob(X>s)$.
+& \mk{A}{1} & AG. \\
+\mpart{Both still being served}
+By lack of memory, each customer's remaining service time at my arrival has the same exponential distribution, whatever time
+has already been spent.
+& \mk{E}{1}\mk{M}{1} & \\
+The two are independent, so the probability is $\ee^{-\lambda t}\times\ee^{-\lambda t}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\ee^{-2\lambda t}$.
+& \mk{A}{1} & cao. \\
+\mpart{Still being served when the other finishes}
+When my service starts, the other customer's remaining time $Y$ is again exponential($\lambda$)
+& \mk{E}{1}\mk{M}{1} & Lack of memory used a second time. \\
+and independent of my service time $X$.
+& \mk{B}{1} & \\
+The required probability is $\Prob(X>Y)$;
+& \mk{M}{1}\mk{A}{1} & \\
+$X$ and $Y$ are independent with the same continuous distribution, so $\Prob(X>Y)=\Prob(Y>X)$ and $\Prob(X=Y)=0$.
+& \mk{M}{1}\mk{E}{1} & \\
+Hence the probability is $\dfrac12$.
+& \mk{A}{1}\mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Integral alternative: $\Prob(X>Y)=\int_0^\infty\ee^{-\lambda y}\,\lambda\ee^{-\lambda y}\,\dd y=\frac12$. Full marks.
+\item The answer $\frac12$ without any appeal to lack of memory earns at most the last two A marks and the M1 for $\Prob(X>Y)$.
+\end{examnotes}
+\verified{$\Prob(X>t)$ and $\Prob(X>Y)$ by integration; both answers by simulation (\texttt{verify\_1998\_S2.py}, Q13).}
+
+%% =====================================================================
+\question{14}{A performance-related salary}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), numbered 16 there: same summation and Poisson series. The conditions for the Poisson model are sharpened: the booklet's ``e.g.\ $p<\frac15$'' is generous.}
+\qsummary{A lecturer may swap salary $A$ for $B/(1+X)$, where $X\sim\mathrm{B}(N,p)$ counts failing students. Show she should
+accept if $A(N+1)p<B\bigl(1-(1-p)^{N+1}\bigr)$. When could $X$ be Poisson, and what is then the expected salary?}
+
+\begin{marktable}
+\mpart{Binomial model}
+$X\sim\mathrm B(N,p)$, so expected new salary $=\displaystyle\sum_{n=0}^N\frac{B}{1+n}\binom Nnp^n(1-p)^{N-n}$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & \\
+$\dfrac1{n+1}\dbinom Nn=\dfrac1{N+1}\dbinom{N+1}{n+1}$,
+& \mk{M}{1}\mk{A}{1} & The key identity. \\
+so the sum is $\dfrac{B}{(N+1)p}\displaystyle\sum_{k=1}^{N+1}\binom{N+1}kp^k(1-p)^{N+1-k}$ with $k=n+1$,
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{B}{(N+1)p}\bigl[1-(1-p)^{N+1}\bigr]$.
+& \mk{M}{1}\mk{A}{1} & M1 adding and subtracting the $k=0$ term. \\
+She should accept if this exceeds $A$, that is if $A(N+1)p<B\bigl(1-(1-p)^{N+1}\bigr)$.
+& \mk{E}{1} & AG. Criterion: larger expected salary. \\
+\mpart{Poisson model}
+Failures must be independent with a common probability; $N$ large and $p$ small, with $Np=\lambda$ moderate.
+& \mk{B}{1}\mk{B}{1} & B1 large $N$; B1 small $p$. \\
+Then $X\approx\mathrm{Po}(\lambda)$ with $\lambda=Np$.
+& \mk{B}{1} & \\
+Expected salary $=\displaystyle\sum_{n=0}^\infty\frac{B}{1+n}\,\frac{\ee^{-\lambda}\lambda^n}{n!}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{B\ee^{-\lambda}}{\lambda}\displaystyle\sum_{n=0}^\infty\frac{\lambda^{n+1}}{(n+1)!}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{B\ee^{-\lambda}}{\lambda}\left(\ee^\lambda-1\right)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{B(1-\ee^{-\lambda})}{\lambda}$.
+& \mk{A}{1} & cao, $\lambda=Np$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item An integral method, $\E\bigl[\frac1{1+X}\bigr]=\int_0^1\E[s^X]\,\dd s=\int_0^1(1-p+ps)^N\dd s$, is correct and earns full marks.
+\item Comparing the Poisson and binomial results: $(1-p)^{N+1}\approx\ee^{-Np}$, as expected.
+\end{examnotes}
+\verified{the binomial sum for a range of $N$, $p$ in exact arithmetic; the Poisson series (\texttt{verify\_1998\_S2.py}, Q14).}
+
+\end{document}

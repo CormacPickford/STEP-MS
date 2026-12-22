@@ -1,0 +1,767 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1998}{III}{https://step.maths.org/sites/default/files/stepdbquestions/98/98-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/98/98-S3.tex}
+
+\providecommand{\bb}{\mathrm{b}}
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1998}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provadapted!4,colframe=provadapted!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/98/98-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1998 has been found. There is an official set of \emph{Hints and Answers}
+for this paper by S.~Siklos, dated 17~August 1998: outline solutions and final answers, \textbf{with no mark allocations}. A
+scanned copy is file \texttt{1998.docx} in the STEP Support Programme's public folder
+(\url{https://drive.google.com/file/d/1HIICqpcB0Ue4t7oCPQWfN8gOlr2tJs8k/view}). All fourteen schemes here are
+\textbf{adapted} from it: each follows its route, fills in the steps it leaves out, and corrects its slips (listed below;
+one of them changes a final answer). \textbf{The mark allocations are this project's judgement, not Cambridge
+Assessment's.} Final answers and key steps are checked in \texttt{1998/verify/verify\_1998\_S3.py}.
+\end{tcolorbox}
+
+\gradeboundaries{120}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}).}
+
+\subsection*{Errors in the paper}
+The paper was read from the database's \LaTeX{} source and compared with a second typeset copy (Physics \& Maths Tutor,
+typeset 2006); both print the two points below, so it is not known whether the 1998 printed paper did.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q12 is wrong as printed.} The result to be shown reads $P=1-p^2(6p^3-12p^2+3p+4)$; the correct result is
+$P=1-\boldsymbol{p^3}(6p^3-12p^2+3p+4)$. See Q12 for how to mark it.
+\item Q4: ``where $n$ is an integer'' must exclude $n=0$, for which the curve is the unit circle and the area differs.
+\end{itemize}
+
+\subsection*{Slips in the \emph{Hints and Answers}}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q14: $\Var(X_i)$ and $\Var(Z_2)$ are wrong.} It gives $2N^2/(3n)$; the correct values are
+$\Var(X_i)=N^2/12$ and $\Var(Z_2)=N^2/(3n)$. The conclusion (prefer $Z_1$) is unchanged.
+\item Q4: the lobe integral has limits $\pm\pi/n$; they should be $\pm\pi/(4n)$ (the value $\pi/(8n)$ is right).
+\item Q7: $\bb'(x)$ is printed without a factor $\ee^{x/T}$ and with the wrong sign.
+\item Q8(ii): only one of the two tangent planes' conditions, $l=\vect d\cdot\vect n+a$, is given.
+\item Q11: one line has a square root too many.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & A curve and a M\"obius image & $(0,3)$, $(\pi,-1)$, $(2\pi,3)$; $\g=\frac{3a+b}{3c+d}$, $\frac{b-a}{d-c}$.\\
+2 & Beta integrals & $I(a,b)=\dfrac{a!\,b!}{(a+b+1)!}$.\\
+3 & A bond's value & $V_N=(V_0-d/c)(1+c)^N+d/c$; $c=0$: $V_0-Nd$.\\
+4 & Rose curves & circle centre $(\frac12,0)$; $4n$ loops, area $\frac\pi2$ ($n\ne0$); $3$ loops.\\
+5 & Matrix exponentials & rotation by $\theta$; shear; commute iff $\theta=k\pi$.\\
+6 & Tetrahedron and octahedron & $\frac{\sqrt2}{12}$; $\frac{\sqrt2}{3}$; $\frac16$.\\
+7 & The Planck integrand & $m=3$; $B=KT^4$, $K\approx4$--$6$ by estimate (exactly $\pi^4/15\approx6.49$).\\
+8 & Lines, planes and spheres & $a^2=\vect b\cdot\vect b-(\vect b\cdot\vect m)^2$; $|l-\vect d\cdot\vect n|=a$.\\
+9 & A cone as a pendulum & $I_{\text{apex}}=\frac3{20}ma^2+\frac35mh^2$.\\
+10 & Colliding spheres & $v^2-Vv\cos\theta+\frac12kV^2=0$; $k\le\frac12$.\\
+11 & The large-amplitude pendulum & $P\approx2\pi\sqrt{l/g}\,(1+\gamma^2/16)$.\\
+12 & Roads between four villages & $P=1-p^3(6p^3-12p^2+3p+4)$ (paper misprints $p^2$).\\
+13 & Maximum likelihood for coin tosses & $2k-1,\,2k$; $\lfloor k/p\rfloor$, two values $\frac kp-1,\frac kp$ if $k/p$ is an integer.\\
+14 & Estimating a number of submarines & $\Var Z_1=\dfrac{N^2}{n(n+2)}$, $\Var Z_2=\dfrac{N^2}{3n}$; prefer $Z_1$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{A curve and its M\"obius image}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q1: same derivatives and range argument. Added: the sketch and the nature of each stationary point.}
+\qsummary{Sketch $y=\f(x)=\sin^2x+2\cos x+1$ on $[0,2\pi]$ with stationary points; show $\g=\frac{a\f+b}{c\f+d}$ is stationary at
+the same $x$, find those values, and explain why $|\g|$ is bounded if $d/c<-3$ or $d/c>1$.}
+
+\begin{marktable}
+\mpart{The curve}
+$\f'(x)=2\sin x\cos x-2\sin x=2\sin x(\cos x-1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\f'(x)=0$ on $[0,2\pi]$ at $x=0,\pi,2\pi$.
+& \mk{A}{1} & \\
+Stationary points $(0,3)$, $(\pi,-1)$, $(2\pi,3)$: maxima at the ends, minimum at $x=\pi$.
+& \mk{A}{1}\mk{A}{1} & A1 coordinates, A1 nature. \\
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.5cm,height=4.3cm,axis lines=middle,xmin=-0.3,xmax=6.9,ymin=-1.6,ymax=3.8,
+  xtick={2.3921,3.1416,3.891,6.2832},xticklabels={,$\pi$,,$2\pi$},ytick={-1,3},xlabel={$x$},ylabel={$y$},
+  tick label style={font=\scriptsize}]
+\addplot[thick,blue,domain=0:6.2832,samples=200] {sin(deg(x))^2+2*cos(deg(x))+1};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 shape, flat at $0$, $2\pi$; B1 symmetry about $x=\pi$; B1 crosses the axis twice (where $\cos x=1-\sqrt3$). \\
+\mpart{The function $\g$}
+$\g'(x)=\dfrac{a\f'(c\f+d)-c\f'(a\f+b)}{(c\f+d)^2}=\dfrac{(ad-bc)\,\f'(x)}{(c\f(x)+d)^2}$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Since $ad\ne bc$, $\g'(x)=0\iff\f'(x)=0$ (where $\g$ is defined).
+& \mk{E}{1}\mk{E}{1} & E1 both directions, E1 uses $ad\ne bc$. \\
+$\g(0)=\g(2\pi)=\dfrac{3a+b}{3c+d}$, \quad $\g(\pi)=\dfrac{b-a}{d-c}$.
+& \mk{B}{1}\mk{B}{1} & Defined as $d\ne-3c$, $d\ne c$. \\
+\mpart{Boundedness}
+$-1\le\f(x)\le3$ on the whole range.
+& \mk{B}{1} & \\
+$|\g|$ can be large only near a zero of $c\f+d$, that is where $\f=-d/c$.
+& \mk{M}{1}\mk{E}{1} & \\
+If $d/c<-3$ then $-d/c>3$; if $d/c>1$ then $-d/c<-1$. Either way $-d/c$ is outside $[-1,3]$,
+& \mk{A}{1} & \\
+so $|c\f+d|$ is at least a positive constant, while $a\f+b$ is bounded; hence $|\g|$ is bounded.
+& \mk{E}{1} & Must mention the numerator or say $\g$ is continuous on a closed interval. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Near $x=0$, $\f(x)=3-(1-\cos x)^2\approx3-\frac14x^4$: the maxima at the ends are unusually flat. A second-derivative
+test fails there ($\f''(0)=0$); use the sign of $\f'$ or the form $3-(\cos x-1)^2$.
+\item If $c=0$ then $d\ne0$ and $\g$ is a linear function of $\f$; $d/c$ is then not defined, so nothing extra is needed.
+\end{examnotes}
+\verified{stationary points and values; $\g'$ identity and $\g$ at the stationary points symbolically; the bound for sample $c$, $d$ (\texttt{verify\_1998\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{Beta integrals}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q2: same substitution, identity, integration by parts and iteration, written out in full.}
+\qsummary{For $I(a,b)=\int_0^1t^a(1-t)^b\,\dd t$ show $I(a,b)=I(b,a)$, $I(a,b)=I(a+1,b)+I(a,b+1)$ and
+$(a+1)I(a,b)=bI(a+1,b-1)$; hence evaluate $I(a,b)$ for positive integers.}
+
+\begin{marktable}
+\mpart{(i)}
+Put $u=1-t$, $\dd u=-\dd t$; the limits $0,1$ become $1,0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$I(a,b)=\displaystyle\int_0^1(1-u)^au^b\,\dd u=I(b,a)$.
+& \mk{A}{1}\mk{E}{1} & AG. E1: the dummy variable is immaterial. \\
+\mpart{(ii)}
+$I(a+1,b)+I(a,b+1)=\displaystyle\int_0^1t^a(1-t)^b\bigl[t+(1-t)\bigr]\dd t$
+& \mk{M}{1}\mk{A}{1} & \\
+$=I(a,b)$.
+& \mk{A}{1} & AG. \\
+\mpart{(iii) the identity}
+By parts, $I(a,b)=\left[\dfrac{t^{a+1}}{a+1}(1-t)^b\right]_0^1+\dfrac{b}{a+1}\displaystyle\int_0^1t^{a+1}(1-t)^{b-1}\dd t$.
+& \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+The bracket is zero at both ends because $a+1>0$ and $b>0$,
+& \mk{E}{1} & \\
+so $(a+1)I(a,b)=b\,I(a+1,b-1)$.
+& \mk{A}{1} & AG. \\
+\mpart{Positive integers}
+$I(a,b)=\dfrac{b}{a+1}I(a+1,b-1)=\dfrac{b(b-1)}{(a+1)(a+2)}I(a+2,b-2)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\cdots=\dfrac{b(b-1)\cdots1}{(a+1)(a+2)\cdots(a+b)}\,I(a+b,0)$.
+& \mk{A}{1} & \\
+$I(a+b,0)=\displaystyle\int_0^1t^{a+b}\dd t$
+& \mk{M}{1} & \\
+$=\dfrac1{a+b+1}$.
+& \mk{A}{1} & \\
+Hence $I(a,b)=\dfrac{b!\,a!}{(a+b)!}\cdot\dfrac1{a+b+1}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{a!\,b!}{(a+b+1)!}$.
+& \mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The iteration may be presented as induction on $b$; it needs the base case $b=0$ (or $b=1$) and the step.
+\item Note $b-1$ may be $0$ in the last use of the identity: the formula still holds, since $b=1>0$.
+\end{examnotes}
+\verified{all three identities numerically for non-integer $a$, $b$; the factorial formula for $1\le a,b\le8$ (\texttt{verify\_1998\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{The value of a bond}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q3: same trial solution and binomial limit.}
+\qsummary{Given $V_{N+1}=(1+c)V_N-d$ with $c,d>0$, find $V_N$ in terms of $V_0$ (try $Ak^N+B$); solve the case $c=0$ and show it
+is the limit of the general solution as $c\to0$.}
+
+\begin{marktable}
+\mpart{General solution}
+Substituting $V_N=Ak^N+B$: $Ak^{N+1}+B=(1+c)(Ak^N+B)-d$ for all $N$.
+& \mk{M}{1}\mk{A}{1} & \\
+Matching the terms in $k^N$: $k=1+c$ (for $A\ne0$).
+& \mk{M}{1}\mk{A}{1} & \\
+Matching constants: $B=(1+c)B-d$, so $B=d/c$.
+& \mk{M}{1}\mk{A}{1} & \\
+$V_0=A+B$, so $A=V_0-\dfrac dc$.
+& \mk{M}{1}\mk{A}{1} & \\
+$V_N=\left(V_0-\dfrac dc\right)(1+c)^N+\dfrac dc$.
+& \mk{A}{1} & \\
+This satisfies the recurrence and has the given $V_0$; a first-order recurrence has only one such sequence.
+& \mk{E}{1} & \\
+\mpart{$c=0$}
+$V_{N+1}=V_N-d$: an arithmetic progression,
+& \mk{M}{1} & \\
+so $V_N=V_0-Nd$.
+& \mk{A}{1} & \\
+\mpart{The limit}
+$V_N=V_0(1+c)^N+\dfrac dc\left[1-(1+c)^N\right]$
+& \mk{M}{1}\mk{A}{1} & \\
+$(1+c)^N=1+Nc+\binom N2c^2+\cdots+c^N$ (a finite sum),
+& \mk{M}{1}\mk{A}{1} & \\
+so $\dfrac dc\left[1-(1+c)^N\right]=-d\left[N+\binom N2c+\cdots+c^{N-1}\right]$
+& \mk{M}{1}\mk{A}{1} & \\
+$\to-Nd$, and $V_0(1+c)^N\to V_0$. Hence $V_N\to V_0-Nd$, the solution for $c=0$.
+& \mk{A}{1}\mk{E}{1} & AG. E1 for both terms and the comparison. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Summing $V_N=(1+c)^NV_0-d\sum_{r=0}^{N-1}(1+c)^r$ by the geometric series is an equally good route (``or otherwise'').
+\item L'H\^opital's rule, or $\frac{(1+c)^N-1}{c}\to$ the derivative of $x^N$ at $1$, is a valid way to take the limit.
+\end{examnotes}
+\verified{the closed form against the recurrence for sample values; the limit symbolically for $N\le12$ (\texttt{verify\_1998\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Rose curves}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q4: same results. Its lobe integral has the wrong limits ($\pm\pi/n$ for $\pm\pi/(4n)$), corrected here; the sketches, the convention on negative $r$ and the case $n=0$ are added.}
+\qsummary{Show $r=\cos\theta$ is a circle; sketch $r=\cos2\theta$, describe $r=\cos2n\theta$ and show its area is independent of
+$n$; sketch $r=\cos3\theta$.}
+
+The solution takes $r<0$ to mean distance $|r|$ in the direction $\theta+\pi$ (see the notes for the other convention).
+\begin{marktable}
+\mpart{The circle}
+$r=\cos\theta\Rightarrow r^2=r\cos\theta\Rightarrow x^2+y^2=x$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $(x-\frac12)^2+y^2=\frac14$: circle, centre $(\frac12,0)$, radius $\frac12$, traced once for $-\frac\pi2\le\theta\le\frac\pi2$.
+& \mk{A}{1}\mk{E}{1} & E1 for the whole circle. \\
+\mpart{$r=\cos2\theta$}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw[->] (-1.25,0)--(1.3,0); \draw[->] (0,-1.25)--(0,1.3);
+\draw[thick,blue,domain=0:360,samples=240,variable=\t] plot ({cos(2*\t)*cos(\t)},{cos(2*\t)*sin(\t)});
+\node[below] at (1,0) {\scriptsize$1$}; \node[left] at (0,1) {\scriptsize$1$};
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 four equal loops along the axes; B1 length $1$; B1 loops meet at $O$, tangent to $y=\pm x$. \\
+\mpart{$r=\cos2n\theta$}
+$4|n|$ equal loops (petals) of length $1$, one centred on each direction $\theta=\frac{j\pi}{2n}$,
+& \mk{B}{1}\mk{B}{1} & B1 number, B1 equal and symmetrically spaced. \\
+each occupying an angle $\frac\pi{2n}$ at $O$; negative $n$ gives the same curve as $|n|$.
+& \mk{B}{1} & \\
+\mpart{Area}
+One loop: $\displaystyle\int_{-\pi/4n}^{\pi/4n}\tfrac12\cos^22n\theta\,\dd\theta$ \quad($n\ge1$)
+& \mk{M}{1}\mk{A}{1} & \\
+$=\displaystyle\int_{-\pi/4n}^{\pi/4n}\tfrac14(1+\cos4n\theta)\,\dd\theta$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{\pi}{8n}$.
+& \mk{A}{1} & \\
+Total $4n\times\dfrac\pi{8n}=\dfrac\pi2$, independent of $n$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{$r=\cos3\theta$}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\draw[->] (-1.0,0)--(1.3,0); \draw[->] (0,-1.15)--(0,1.2);
+\draw[thick,blue,domain=0:180,samples=240,variable=\t] plot ({cos(3*\t)*cos(\t)},{cos(3*\t)*sin(\t)});
+\node[below] at (1,0) {\scriptsize$1$};
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & B1 three loops; B1 along $\theta=0,\pm\frac{2\pi}3$; B1 each of angle $\frac\pi3$, traced twice. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Other convention ($r\ge0$ only).} Accept, consistently applied: $\cos2\theta$ has two loops (along the $x$-axis);
+$\cos2n\theta$ has $2n$ loops with total area $\frac\pi4$, still independent of $n$; $\cos3\theta$ has three loops.
+\item $n=0$ gives $r=1$, area $\pi$, so the claim needs $n\ne0$. Do not require candidates to say so, but do not penalise
+one who does.
+\end{examnotes}
+\verified{the circle identity; loop and total areas by quadrature for $n=1,\dots,6$ under both conventions; loop counts (\texttt{verify\_1998\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{Exponentials of $2\times2$ matrices}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q5: same matrices and products. It names only $\theta=\pi$ as the non-trivial case; all $\theta=k\pi$ are given here.}
+\qsummary{With $\exp\vect A=\sum\vect A^r/r!$, $\vect M=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ and
+$\vect N=\bigl(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\bigr)$: show $\vect M^2=-\vect I$, evaluate $\exp\theta\vect M$ and
+$\exp s\vect N$ with their geometry, and find when they commute for all $s$.}
+
+\begin{marktable}
+\mpart{$\exp\theta\vect M$}
+$\vect M^2=\begin{pmatrix}0&-1\\1&0\end{pmatrix}^2=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=-\vect I$.
+& \mk{B}{1} & AG. \\
+So $\vect M^{2k}=(-1)^k\vect I$ and $\vect M^{2k+1}=(-1)^k\vect M$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\exp\theta\vect M=\vect I\displaystyle\sum\frac{(-1)^k\theta^{2k}}{(2k)!}+\vect M\sum\frac{(-1)^k\theta^{2k+1}}{(2k+1)!}
+=\vect I\cos\theta+\vect M\sin\theta$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$:
+& \mk{A}{1} & \\
+a rotation about the origin through angle $\theta$ anticlockwise.
+& \mk{B}{1}\mk{B}{1} & B1 rotation about $O$; B1 angle and sense. \\
+\mpart{$\exp s\vect N$}
+$\vect N^2=\vect 0$,
+& \mk{B}{1} & \\
+so $\exp s\vect N=\vect I+s\vect N=\begin{pmatrix}1&s\\0&1\end{pmatrix}$:
+& \mk{M}{1}\mk{A}{1} & \\
+a shear parallel to the $x$-axis, with the $x$-axis fixed; $(x,y)\mapsto(x+sy,\,y)$.
+& \mk{B}{1}\mk{B}{1} & B1 shear; B1 invariant line and factor. \\
+\mpart{Commuting}
+$\exp s\vect N\exp\theta\vect M=\begin{pmatrix}\cos\theta+s\sin\theta&s\cos\theta-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\exp\theta\vect M\exp s\vect N=\begin{pmatrix}\cos\theta&s\cos\theta-\sin\theta\\\sin\theta&s\sin\theta+\cos\theta\end{pmatrix}$.
+& \mk{A}{1} & \\
+Equal for all $s$ iff $\sin\theta=0$, that is $\theta=k\pi$, $k$ an integer.
+& \mk{M}{1}\mk{A}{1} & \\
+Then $\exp\theta\vect M=\pm\vect I$: the rotation is the identity or a half-turn,
+& \mk{B}{1} & \\
+and only these rotations commute with a shear (a half-turn takes a shear along the $x$-axis to the same shear).
+& \mk{E}{1} & Geometrical interpretation. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The geometry of the last part: a half-turn is $-\vect I$, which commutes with every linear map; no other non-trivial rotation
+preserves the direction of the shear.
+\item Giving only $\theta=\pi$, or only $\theta=0,\pi$, loses the accuracy mark for the general solution.
+\end{examnotes}
+\verified{the series against $\cos$, $\sin$ and $\vect I+s\vect N$ with a matrix exponential; both products and the condition symbolically (\texttt{verify\_1998\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{A regular tetrahedron and octahedron in a cube}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q6: same corner-cutting and scaling. The octahedron is computed here as two square pyramids rather than eight corner tetrahedra; a diagram and the regularity proofs are added.}
+\qsummary{Show alternate vertices of a cube form a regular tetrahedron and find the volume of a unit-edged one; find the volume
+of a unit-edged regular octahedron; show the face centres of a cube form a regular octahedron of half the volume of the
+tetrahedron.}
+
+\begin{marktable}
+\mpart{(i)}
+Take a unit cube with vertices having coordinates $0$ or $1$. Alternate vertices: $(0,0,0)$, $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.
+& \mk{M}{1}\mk{A}{1} & \\
+\begin{center}
+\begin{tikzpicture}[x={(2.1cm,0cm)},y={(1.0cm,0.72cm)},z={(0cm,2.1cm)}]
+\draw[gray] (0,0,0)--(1,0,0)--(1,1,0) (1,1,0)--(1,1,1)--(0,1,1)--(0,0,1)--(0,0,0) (1,0,0)--(1,0,1)--(1,1,1) (1,0,1)--(0,0,1);
+\draw[gray,dashed] (0,0,0)--(0,1,0)--(1,1,0) (0,1,0)--(0,1,1);
+\draw[thick,blue] (0,0,0)--(1,1,0)--(1,0,1)--(0,0,0)--(0,1,1)--(1,0,1) (0,1,1)--(1,1,0);
+\foreach \P in {(0,0,0),(1,1,0),(1,0,1),(0,1,1)} \fill[blue] \P circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1} & Clear diagram or coordinates. \\
+Each of the six edges is a face diagonal, of length $\sqrt2$, so the tetrahedron is regular.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+It is the cube less four corner tetrahedra, each with three perpendicular edges of length $1$ and volume $\frac16$.
+& \mk{M}{1}\mk{A}{1} & \\
+Volume $=1-\frac46=\frac13$ for edge $\sqrt2$.
+& \mk{A}{1} & \\
+Scaling by $\frac1{\sqrt2}$: volume for unit edge $=\frac13\cdot\dfrac1{2\sqrt2}=\dfrac{\sqrt2}{12}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+A unit octahedron is two square pyramids of base side $1$; a slant edge is $1$ and the half-diagonal is $\frac1{\sqrt2}$,
+& \mk{M}{1} & \\
+so each height is $\sqrt{1-\frac12}=\frac1{\sqrt2}$.
+& \mk{A}{1} & \\
+Volume $=2\times\frac13\times1\times\frac1{\sqrt2}=\dfrac{\sqrt2}{3}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{(iii)}
+The face centres of the unit cube are $(\frac12,\frac12,\frac12)\pm\frac12$ along each axis.
+& \mk{M}{1} & \\
+The twelve joins of centres of adjacent faces all have length $\sqrt{\frac14+\frac14}=\frac1{\sqrt2}$, and they bound eight
+equilateral triangles (one for each corner of the cube): a regular octahedron.
+& \mk{A}{1}\mk{E}{1} & AG. \\
+Volume $=\dfrac{\sqrt2}{3}\left(\dfrac1{\sqrt2}\right)^3=\dfrac16$,
+& \mk{M}{1}\mk{A}{1} & \\
+half of the volume $\frac13$ of the tetrahedron on the vertices of the same cube.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The tetrahedron of the last part is the one in (i): four (alternate) vertices of the same cube.
+\item Scalar triple products give the same volumes and earn the same marks.
+\item The other valid check for (ii): eight tetrahedra, each with three perpendicular edges $\frac1{\sqrt2}$ meeting at the
+centre, $8\times\frac16\times\frac1{2\sqrt2}=\frac{\sqrt2}3$.
+\end{examnotes}
+\verified{edge lengths and volumes by determinants and a convex hull (\texttt{verify\_1998\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{The Planck integrand}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q7: same substitution and area estimate. Its formula for $\bb'(x)$ is corrected, and the range of acceptable estimates is widened and compared with the exact value.}
+\qsummary{Sketch $\f(s)=\ee^s(s-3)+3$ and find the least positive integer $m$ with $\f(m)>0$; show $\bb(x)=x^3/(\ee^{x/T}-1)$ has
+one turning point and sketch it; show $\int_0^\infty\bb=KT^n$, and given this is about $2\int_0^{Tm}\bb$, estimate $K$.}
+
+\begin{marktable}
+\mpart{The graph of $\f$}
+$\f(0)=0$, $\f'(s)=\ee^s(s-2)$: decreasing to a minimum at $s=2$, $\f(2)=3-\ee^2\approx-4.3$, then increasing without limit.
+& \mk{M}{1}\mk{A}{1} & \\
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=6.5cm,height=3.9cm,axis lines=middle,xmin=-0.2,xmax=3.4,ymin=-5.5,ymax=5,xtick={1,2,3},ytick={-4,3},
+  xlabel={$s$},ylabel={$y$},tick label style={font=\scriptsize}]
+\addplot[thick,blue,domain=0:3.05,samples=120] {exp(x)*(x-3)+3};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1} & Negative initial slope, one minimum, one zero. \\
+$\f(1)<0$, $\f(2)<0$, $\f(3)=3>0$, so $m=3$.
+& \mk{A}{1} & \\
+\mpart{The turning point of $\bb$}
+$\bb'(x)=\dfrac{3x^2(\ee^{x/T}-1)-x^3\ee^{x/T}/T}{(\ee^{x/T}-1)^2}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=-\dfrac{x^2\,\f(x/T)}{(\ee^{x/T}-1)^2}$.
+& \mk{A}{1} & Link with $\f$. \\
+For $x>0$ it vanishes only where $\f(x/T)=0$, and $\f$ has exactly one positive zero (between $2$ and $3$): one turning point.
+& \mk{E}{1}\mk{A}{1} & AG. \\
+Small $x$: $\ee^{x/T}-1\approx x/T$, so $\bb\approx Tx^2$ (starts at $0$ with zero gradient). Large $x$:
+$\bb\approx x^3\ee^{-x/T}\to0$.
+& \mk{B}{1}\mk{B}{1} & \\
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=3.9cm,axis lines=middle,xmin=0,xmax=13,ymin=0,ymax=1.8,xtick={2.821,3},
+  xticklabels={,$3T$},ytick={1.42},yticklabels={$\approx1.4T^3$},xlabel={$x$},ylabel={$\bb$},tick label style={font=\scriptsize}]
+\addplot[thick,blue,domain=0.001:12.5,samples=160] {x^3/(exp(x)-1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+& \mk{B}{1} & Single maximum (near $x\approx2.8T$) and decay to the axis. \\
+\mpart{The integral}
+With $x=Ts$: $B=\displaystyle\int_0^\infty\frac{T^3s^3}{\ee^s-1}\,T\,\dd s$
+& \mk{M}{1}\mk{A}{1} & \\
+$=T^4\displaystyle\int_0^\infty\frac{s^3}{\ee^s-1}\dd s=KT^n$, with $n=4$.
+& \mk{A}{1} & \\
+\mpart{Estimating $K$}
+$B\approx2\displaystyle\int_0^{3T}\bb\,\dd x$, so $K\approx2\int_0^3\frac{s^3}{\ee^s-1}\dd s$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\bb(3T)\approx T^3\dfrac{27}{2.7^3-1}\approx1.4\,T^3$, and the area under the graph from $0$ to $3T$ is, e.g.\ as a triangle $\approx\frac12\times3\times1.4=2.1$ (times $T^4$),
+& \mk{M}{1}\mk{A}{1} & Or trapezium rule: strips of width $1$ give $\approx2.5$. \\
+so $K\approx4$ (triangle) or $K\approx5$ (trapezium rule).
+& \mk{A}{1} & Accept $4\le K\le5.5$ from a sensible area method. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The exact value is $K=\pi^4/15\approx6.49$. It is larger than the estimate because the given $B\approx2\int_0^{Tm}\bb$ is
+itself rough ($2\int_0^3=5.1$). Quoting $\pi^4/15$ is not an estimate from the graph and earns none of the last six marks.
+\item Uniqueness of the zero of $\f$: $\f$ decreases from $0$ on $(0,2)$, so is negative there, and increases on $(2,\infty)$.
+\end{examnotes}
+\verified{$m=3$; $\bb'$ against $\f$; the single turning point; $K=\pi^4/15$, $2\int_0^3=5.1\ldots$ and the two area estimates (\texttt{verify\_1998\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Lines, planes and spheres}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q8: same quadratic and vector arguments. Its tangency condition $l=\vect d\cdot\vect n+a$ covers only one side of the sphere; both are given here. For (iii) the direction the question asks (``if'') is proved.}
+\qsummary{Show $\vect r=\vect b+\lambda\vect m$ ($|\vect m|=1$) meets $\vect r\cdot\vect r=a^2$ twice if
+$a^2>\vect b\cdot\vect b-(\vect b\cdot\vect m)^2$, give the one-point condition and show $\vect m\cdot\vect p=0$; find when a plane
+with unit normal $\vect n$, distance $l$ from $O$, touches a sphere of radius $a$ centre $\vect d$; show the spheres cut at right
+angles if $\vect d\cdot\vect d=2a^2$.}
+
+\begin{marktable}
+\mpart{(i)}
+Substituting: $(\vect b+\lambda\vect m)\cdot(\vect b+\lambda\vect m)=a^2$,
+& \mk{M}{1} & \\
+that is $\lambda^2+2(\vect b\cdot\vect m)\lambda+\vect b\cdot\vect b-a^2=0$ (using $\vect m\cdot\vect m=1$).
+& \mk{A}{1} & \\
+Two distinct real roots, hence two points, iff $4(\vect b\cdot\vect m)^2-4(\vect b\cdot\vect b-a^2)>0$,
+& \mk{M}{1} & \\
+i.e.\ $a^2>\vect b\cdot\vect b-(\vect b\cdot\vect m)^2$.
+& \mk{A}{1} & AG. \\
+Exactly one point iff $a^2=\vect b\cdot\vect b-(\vect b\cdot\vect m)^2$.
+& \mk{B}{1} & \\
+Then $\lambda=-\vect b\cdot\vect m$, so $\vect p=\vect b-(\vect b\cdot\vect m)\vect m$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $\vect m\cdot\vect p=\vect m\cdot\vect b-(\vect b\cdot\vect m)(\vect m\cdot\vect m)=0$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Take $\vect n$ pointing from $O$ towards the plane, so the plane is $\vect r\cdot\vect n=l$.
+& \mk{M}{1}\mk{A}{1} & \\
+A plane touches the sphere iff the distance from the centre to the plane equals the radius.
+& \mk{E}{1}\mk{M}{1} & \\
+Distance from $\vect d$ to the plane is $|l-\vect d\cdot\vect n|$, so the condition is $|l-\vect d\cdot\vect n|=a$,
+& \mk{A}{1} & \\
+that is $l=\vect d\cdot\vect n+a$ or $l=\vect d\cdot\vect n-a$.
+& \mk{A}{1} & Both cases. \\
+\mpart{(iii)}
+At a common point $\vect r$: $\vect r\cdot\vect r=a^2$ and $(\vect r-\vect d)\cdot(\vect r-\vect d)=a^2$.
+& \mk{B}{1} & \\
+Expanding the second and using the first: $2\,\vect r\cdot\vect d=\vect d\cdot\vect d$.
+& \mk{M}{1}\mk{A}{1} & \\
+The radii to $\vect r$ are $\vect r$ and $\vect r-\vect d$, and $\vect r\cdot(\vect r-\vect d)=a^2-\tfrac12\vect d\cdot\vect d$,
+& \mk{M}{1}\mk{A}{1} & \\
+which is $0$ when $\vect d\cdot\vect d=2a^2$: the radii are perpendicular at every point of intersection.
+& \mk{E}{1} & AG. (The spheres do meet, since $|\vect d|=a\sqrt2<2a$.) \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item If the plane is written $\vect r\cdot\vect n=\pm l$ with $\vect n$ arbitrary in sign, the condition is $|\pm l-\vect d\cdot\vect n|=a$; accept it.
+An answer equivalent to $(l-\vect d\cdot\vect n)^2=a^2$ is complete.
+\item In (iii), proving only the converse (perpendicular radii imply $\vect d\cdot\vect d=2a^2$) earns all of (iii) except the E1, unless the
+steps are stated to be reversible.
+\end{examnotes}
+\verified{the quadratic, $\vect m\cdot\vect p=0$, both tangent planes and the right-angle condition numerically for random vectors (\texttt{verify\_1998\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A cone swinging from its apex}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q9: same slicing into discs and theorems. It says ``through the base'' where the axis is through the apex.}
+\qsummary{Show a uniform cone (mass $m$, base radius $a$, height $h$) has moment of inertia $\frac3{10}ma^2$ about its axis, find
+it about an axis through the apex parallel to the base, and show small oscillations about the apex have period
+$2\pi\sqrt{(4h^2+a^2)/(5gh)}$.}
+
+\begin{marktable}
+\mpart{About the axis}
+Density $\rho$; the disc at distance $y$ from the apex has radius $r=ay/h$, thickness $\dd y$ and mass $\pi\rho r^2\dd y$.
+& \mk{M}{1}\mk{A}{1} & \\
+$m=\displaystyle\int_0^h\pi\rho\frac{a^2y^2}{h^2}\dd y=\tfrac13\pi\rho a^2h$.
+& \mk{M}{1}\mk{A}{1} & \\
+A disc has moment of inertia $\frac12\times\text{mass}\times r^2=\frac12\pi\rho r^4\dd y$ about its own axis.
+& \mk{B}{1} & \\
+$I_{\text{axis}}=\displaystyle\int_0^h\tfrac12\pi\rho\frac{a^4y^4}{h^4}\dd y=\tfrac1{10}\pi\rho a^4h$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\tfrac3{10}ma^2$.
+& \mk{A}{1} & AG. \\
+\mpart{Through the apex, parallel to the base}
+Perpendicular axis theorem: a disc's moment about a diameter is half that about its axis, $\frac14\pi\rho r^4\dd y$.
+& \mk{E}{1}\mk{B}{1} & E1 theorem named; B1 value. \\
+Parallel axis theorem: about the required axis, at distance $y$, add $y^2\times\pi\rho r^2\dd y$.
+& \mk{E}{1}\mk{M}{1} & E1 theorem named. \\
+$I=\displaystyle\int_0^h\left(\frac{\pi\rho a^4y^4}{4h^4}+\frac{\pi\rho a^2y^4}{h^2}\right)\dd y
+=\pi\rho\left(\frac{a^4h}{20}+\frac{a^2h^3}{5}\right)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\tfrac3{20}ma^2+\tfrac35mh^2$.
+& \mk{A}{1} & cao. \\
+\mpart{Small oscillations}
+Taking moments about the fixed axis through the apex: $I\ddot\theta=-mg\cdot\tfrac34h\sin\theta$,
+& \mk{M}{1}\mk{A}{1} & \\
+and for small $\theta$, $\sin\theta\approx\theta$: simple harmonic with $\omega^2=\dfrac{3mgh}{4I}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Period $2\pi\sqrt{\dfrac{4I}{3mgh}}=2\pi\sqrt{\dfrac{4}{3gh}\left(\dfrac{3a^2}{20}+\dfrac{3h^2}{5}\right)}=2\pi\sqrt{\dfrac{4h^2+a^2}{5gh}}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The paper asks for theorems used to be stated clearly: the two E marks need them by name (or statement).
+\item The perpendicular axis theorem applies to the lamina (disc), not to the solid cone.
+\end{examnotes}
+\verified{both moments of inertia by symbolic integration and the period formula (\texttt{verify\_1998\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{Collisions of identical spheres}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q10: same vector algebra and elimination.}
+\qsummary{Identical balls collide on a smooth table conserving momentum and kinetic energy: show the relative speed is conserved,
+and that if one was at rest and both move afterwards the velocities are perpendicular. If instead a fraction $k$ of the energy
+is lost and the moving ball (speed $V$) is deflected by $\theta$, find a quadratic for its final speed and show $k\le\frac12$.}
+
+\begin{marktable}
+\mpart{Conservation}
+$\vect v_1+\vect v_2=\vect v_1'+\vect v_2'$,
+& \mk{B}{1} & Mass cancels. \\
+$\vect v_1\cdot\vect v_1+\vect v_2\cdot\vect v_2=\vect v_1'\cdot\vect v_1'+\vect v_2'\cdot\vect v_2'$.
+& \mk{B}{1} & \\
+$|\vect v_1-\vect v_2|^2=2\bigl(|\vect v_1|^2+|\vect v_2|^2\bigr)-|\vect v_1+\vect v_2|^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+and both quantities on the right are unchanged, so the relative speed is conserved.
+& \mk{E}{1} & AG. \\
+\mpart{One ball initially at rest}
+With $\vect v_1=\vect 0$: $\vect v_2=\vect v_1'+\vect v_2'$, so $|\vect v_2|^2=|\vect v_1'|^2+|\vect v_2'|^2+2\vect v_1'\cdot\vect v_2'$.
+& \mk{M}{1}\mk{A}{1} & \\
+By energy $|\vect v_2|^2=|\vect v_1'|^2+|\vect v_2'|^2$, so $\vect v_1'\cdot\vect v_2'=0$:
+& \mk{A}{1} & \\
+both are non-zero, so the velocities are perpendicular.
+& \mk{E}{1} & AG. \\
+\mpart{With energy loss}
+Let $\vect V$ be the initial velocity and $v=|\vect v_2'|$. Momentum: $\vect v_1'=\vect V-\vect v_2'$.
+& \mk{M}{1} & \\
+Energy: $|\vect v_1'|^2+|\vect v_2'|^2=(1-k)V^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\vect V\cdot\vect v_2'=Vv\cos\theta$,
+& \mk{B}{1} & \\
+so $V^2-2Vv\cos\theta+2v^2=(1-k)V^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+$v^2-(V\cos\theta)\,v+\tfrac12kV^2=0$.
+& \mk{A}{1} & oe. \\
+$v$ is a real root, so $V^2\cos^2\theta\ge2kV^2$.
+& \mk{M}{1}\mk{A}{1} & Discriminant. \\
+Hence $k\le\frac12\cos^2\theta\le\frac12$ ($V\ne0$).
+& \mk{A}{1}\mk{E}{1} & AG. E1 for $\cos^2\theta\le1$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The angle $\theta$ is meaningful only if the second ball is still moving ($v>0$); then also $\cos\theta\ge0$, since the
+sum of the roots is $V\cos\theta$ and their product is non-negative. No marks depend on this.
+\item Momentum is still conserved when energy is lost; a candidate who drops it cannot earn the quadratic.
+\end{examnotes}
+\verified{the vector identities and the quadratic on random elastic and inelastic collisions (\texttt{verify\_1998\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{The pendulum with a large amplitude}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q11: same energy equation, substitution and binomial step. One line there has an extra square root, removed here.}
+\qsummary{For a simple pendulum of amplitude $\gamma$ derive $\frac12l\dot\theta^2=g(\cos\theta-\cos\gamma)$ and the period as an
+integral; substitute $\sin\frac\theta2=\sin\frac\gamma2\sin\phi$ and expand to get $P\approx2\pi\sqrt{l/g}\,(1+\gamma^2/16)$.}
+
+\begin{marktable}
+\mpart{Energy}
+Measuring from the point of suspension: $\frac12m(l\dot\theta)^2-mgl\cos\theta=$ constant.
+& \mk{M}{1}\mk{A}{1} & \\
+At $\theta=\gamma$, $\dot\theta=0$, so $\tfrac12l\dot\theta^2=g(\cos\theta-\cos\gamma)$.
+& \mk{A}{1} & AG. \\
+\mpart{The period}
+$\cos\theta-\cos\gamma=2\left(\sin^2\tfrac\gamma2-\sin^2\tfrac\theta2\right)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\dot\theta^2=\dfrac{4g}{l}\left(\sin^2\tfrac\gamma2-\sin^2\tfrac\theta2\right)$ and
+$\dfrac{\dd t}{\dd\theta}=\dfrac12\sqrt{\dfrac lg}\left(\sin^2\tfrac\gamma2-\sin^2\tfrac\theta2\right)^{-1/2}$ (swinging out).
+& \mk{M}{1}\mk{A}{1} & \\
+By symmetry the period is four times the time from $\theta=0$ to $\theta=\gamma$,
+& \mk{E}{1} & \\
+giving $P=2\sqrt{\dfrac lg}\displaystyle\int_0^\gamma\left(\sin^2\tfrac\gamma2-\sin^2\tfrac\theta2\right)^{-1/2}\dd\theta$.
+& \mk{A}{1} & AG. \\
+\mpart{Substitution}
+Let $S=\sin\frac\gamma2$, $\sin\frac\theta2=S\sin\phi$: then $\tfrac12\cos\tfrac\theta2\,\dd\theta=S\cos\phi\,\dd\phi$,
+& \mk{M}{1}\mk{A}{1} & \\
+limits $\phi=0$ to $\frac\pi2$, and the integrand becomes $1/(S\cos\phi)$.
+& \mk{B}{1}\mk{B}{1} & \\
+$P=4\sqrt{\dfrac lg}\displaystyle\int_0^{\pi/2}\frac{\dd\phi}{\sqrt{1-S^2\sin^2\phi}}$.
+& \mk{A}{1} & \\
+\mpart{Small $\gamma$}
+$(1-S^2\sin^2\phi)^{-1/2}\approx1+\tfrac12S^2\sin^2\phi$
+& \mk{M}{1}\mk{A}{1} & \\
+$\approx1+\tfrac18\gamma^2\sin^2\phi$, since $S\approx\frac\gamma2$.
+& \mk{B}{1} & Terms in $\gamma^4$ neglected. \\
+Using $\displaystyle\int_0^{\pi/2}\sin^2\phi\,\dd\phi=\tfrac\pi4$,
+$P\approx4\sqrt{\dfrac lg}\left(\dfrac\pi2+\dfrac{\gamma^2}{8}\cdot\dfrac\pi4\right)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=2\pi\sqrt{\dfrac lg}\left(1+\dfrac{\gamma^2}{16}\right)$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The integral for $P$ is improper at $\theta=\gamma$ but converges; the substitution removes the singularity.
+\item Replacing $\cos\theta$ by $1-\frac12\theta^2$ before substituting gives only the leading term $2\pi\sqrt{l/g}$ and cannot earn
+the last marks.
+\end{examnotes}
+\verified{the energy identity; the period against direct integration of the equation of motion; the next-order error is $O(\gamma^4)$ (\texttt{verify\_1998\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{Snow on the roads between four villages}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q12: same count of disconnecting cases. It stops at the unsimplified sum; the expansion, and the correction of the printed formula, are added here.}
+\qsummary{Six roads join four villages in pairs; each is blocked independently with probability $p$. Show the probability $P$ that
+every village can still be reached is $1-p^k(6p^3-12p^2+3p+4)$, where the paper prints $k=2$ and the correct value is $k=3$.}
+
+\textbf{Misprint.} The printed formula has $p^2$; it is false (at $p=\frac13$ it gives $\frac{46}{81}$, the true value is
+$\frac{208}{243}$). Mark the correct result $P=1-p^3(6p^3-12p^2+3p+4)$.
+\begin{marktable}
+\mpart{Set-up}
+There are six roads; write $q=1-p$. A pattern with exactly $j$ blocked roads has probability $p^jq^{6-j}$.
+& \mk{B}{1}\mk{B}{1} & \\
+Some village is cut off iff the villages split into two groups ($1+3$ or $2+2$) with every road between the groups blocked.
+& \mk{M}{1}\mk{E}{1} & Any clear criterion. \\
+A $1+3$ split needs $3$ particular roads blocked; a $2+2$ split needs $4$.
+& \mk{A}{1} & \\
+\mpart{Counting}
+$j\le2$: never disconnected (every split needs at least $3$ blocked roads).
+& \mk{E}{1} & \\
+$j=3$: disconnected only if the three blocked roads all meet one village: $4$ of the $\binom63=20$ patterns.
+& \mk{M}{1}\mk{A}{1} & \\
+$j=4$: only two roads are open, too few to link four villages: all $\binom64=15$ patterns.
+& \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+$j=5$: all $6$. $j=6$: the $1$ pattern.
+& \mk{B}{1}\mk{B}{1} & \\
+\mpart{The probability}
+$1-P=4p^3q^3+15p^4q^2+6p^5q+p^6$
+& \mk{M}{1}\mk{A}{1} & \\
+$=4p^3(1-3p+3p^2-p^3)+15p^4(1-2p+p^2)+6p^5(1-p)+p^6$
+& \mk{M}{1}\mk{A}{1} & \\
+$=4p^3+3p^4-12p^5+6p^6$,
+& \mk{A}{1}\mk{A}{1} & \\
+so $P=1-p^3(6p^3-12p^2+3p+4)$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who reaches the correct $p^3$ result and says the printed one is wrong earns full marks. One who derives a
+correct unsimplified expression and then ``shows'' the printed $p^2$ form by faulty algebra loses the final A1 only.
+\item Quick checks: $p=0$ gives $P=1$, $p=1$ gives $P=0$; as $p\to0$, $1-P\approx4p^3$ (a village needs all three of its roads
+blocked), which rules out a $p^2$ term.
+\end{examnotes}
+\verified{all $64$ road patterns enumerated; the corrected formula exactly; the printed formula shown to fail \newline(\texttt{verify\_1998\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Maximum likelihood estimates of the number of tosses}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q13: same ratio $\f(n)/\f(n+1)$. The monotonicity argument and the edge cases are added.}
+\qsummary{Give $\Prob(k\text{ heads in }n)$ for a fair coin; with $n$ unknown show one head gives two maximum likelihood
+estimates, find the two for $k$ heads, then find the estimates for a coin with $\Prob(\text{head})=p$ and the condition for
+uniqueness.}
+
+\begin{marktable}
+\mpart{Fair coin}
+$\f(n)=\Prob(k\text{ heads in }n)=\dbinom nk\left(\tfrac12\right)^n$, $n\ge k$.
+& \mk{B}{1} & \\
+\mpart{One head}
+$\f(n)=n/2^n$: $\f(1)=\frac12$, $\f(2)=\frac12$, $\f(3)=\frac38$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $\f(n+1)/\f(n)=\frac{n+1}{2n}<1$ for $n\ge2$, so the maximum is at $n=1$ and $n=2$: two MLEs.
+& \mk{E}{1}\mk{A}{1} & AG. E1 for showing no later $n$ is as large. \\
+\mpart{$k$ heads}
+$\dfrac{\f(n+1)}{\f(n)}=\dfrac{n+1}{2(n+1-k)}$.
+& \mk{M}{1}\mk{A}{1} & \\
+This is $>1$ if $n<2k-1$, $=1$ if $n=2k-1$, and $<1$ if $n>2k-1$.
+& \mk{M}{1}\mk{A}{1} & \\
+So the MLEs are $n=2k-1$ and $n=2k$.
+& \mk{A}{1} & \\
+\mpart{Biased coin, $0<p<1$}
+$\f(n)=\dbinom nkp^k(1-p)^{n-k}$,
+& \mk{B}{1} & \\
+$\dfrac{\f(n+1)}{\f(n)}=\dfrac{(n+1)(1-p)}{n+1-k}$,
+& \mk{M}{1}\mk{A}{1} & \\
+which is $>1$ iff $(n+1)(1-p)>n+1-k$, i.e.\ iff $n+1<k/p$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $\f$ increases while $n+1<k/p$ and decreases once $n+1>k/p$.
+& \mk{E}{1} & \\
+If $k/p$ is not an integer, the single MLE is $n=\lfloor k/p\rfloor$.
+& \mk{A}{1}\mk{A}{1} & \\
+If $k/p$ is an integer, there are two: $n=\dfrac kp-1$ and $n=\dfrac kp$.
+& \mk{A}{1} & \\
+The MLE is unique if and only if $k/p$ is not an integer.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Here $k\ge1$. If $k=0$ the MLE is $n=0$ alone; if $p=1$ it is $n=k$ alone (although $k/p$ is an integer), since $k-1$
+tosses cannot give $k$ heads. Neither case is needed for full marks.
+\item Differentiating $\f$ with respect to $n$ is not valid for an integer variable and earns no M marks.
+\end{examnotes}
+\verified{the maximisers by direct search for many $k$ and rational $p$ in exact arithmetic (\texttt{verify\_1998\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Estimating the number of submarines}
+\provenance{adapted}{1998 \emph{Hints and Answers} (S.~Siklos), Q14: same distribution of the maximum and moments. \textbf{Its values of $\Var(X_i)$ and $\Var(Z_2)$, $2N^2/(3n)$, are wrong}: the correct ones are $N^2/12$ and $N^2/(3n)$.}
+\qsummary{For $X_1,\dots,X_n$ independent uniform on $[0,N]$ show $Z_1=\frac{n+1}{n}\max X_i$ and $Z_2=\frac2n\sum X_i$ both have
+mean $N$; find their variances and say which estimator is better.}
+
+\begin{marktable}
+\mpart{The maximum}
+Let $M=\max X_i$. $\Prob(M\le x)=\Prob(\text{all }X_i\le x)=(x/N)^n$ for $0\le x\le N$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $M$ has density $nx^{n-1}/N^n$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Means}
+$\E(M)=\displaystyle\int_0^Nx\cdot\frac{nx^{n-1}}{N^n}\dd x=\frac{nN}{n+1}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\E(Z_1)=N$.
+& \mk{A}{1} & AG. \\
+$\E(X_i)=N/2$, so $\E(Z_2)=\frac2n\cdot n\cdot\frac N2=N$.
+& \mk{B}{1}\mk{B}{1} & AG. \\
+\mpart{Variances}
+$\E(M^2)=\displaystyle\int_0^Nx^2\cdot\frac{nx^{n-1}}{N^n}\dd x=\frac{nN^2}{n+2}$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\Var(Z_1)=\dfrac{(n+1)^2}{n^2}\cdot\dfrac{nN^2}{n+2}-N^2$
+& \mk{M}{1} & \\
+$=\dfrac{N^2}{n(n+2)}$.
+& \mk{A}{1} & \\
+$\Var(X_i)=\displaystyle\int_0^N\frac{x^2}{N}\dd x-\frac{N^2}4=\frac{N^2}{12}$,
+& \mk{M}{1}\mk{A}{1} & \\
+and by independence $\Var(Z_2)=\dfrac4{n^2}\cdot n\cdot\dfrac{N^2}{12}=\dfrac{N^2}{3n}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Which estimator}
+Both are unbiased, so prefer the one with the smaller variance.
+& \mk{E}{1} & \\
+$\dfrac{N^2}{n(n+2)}\le\dfrac{N^2}{3n}$ because $n+2\ge3$: prefer $Z_1$ (they coincide when $n=1$).
+& \mk{M}{1}\mk{E}{1} & Comparison for the relevant $n$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item For large $n$, $\Var Z_1$ falls like $1/n^2$ and $\Var Z_2$ only like $1/n$.
+\item A further, acceptable reason: $Z_2$ can be smaller than the largest number actually observed, which is impossible for $N$.
+It supplements, but does not replace, the variance comparison.
+\end{examnotes}
+\verified{the four moments symbolically for several $n$, and by simulation (\texttt{verify\_1998\_S3.py}, Q14).}
+
+\end{document}
