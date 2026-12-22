@@ -1,0 +1,864 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\emergencystretch=3em
+\geometry{top=1.7cm,bottom=1.7cm}
+\setpaper{1997}{III}{https://step.maths.org/sites/default/files/stepdbquestions/97/97-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/97/97-S3.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1997}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the paper from the STEP Support Programme question
+database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }p{0.73\linewidth}@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Scan of the printed paper: & \url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/1997%20STEP%203.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the database PDF into \texttt{papers/}.)
+\textbf{Read the errata below first: the database misprints Question~4.}
+
+\textbf{Provenance.} No official mark scheme, hints or examiners' report for 1997 was found, and no Freedom of
+Information release of one. Two questions have published worked solutions in S.~Siklos, \emph{Advanced Problems in
+Mathematics}, 2nd edition (Open Book Publishers, 2019, doi:10.11647/obp.0181, CC~BY~4.0): Question~4 (Problem~27) and
+Question~7 (Problem~37). Our schemes for those two follow the book's method and are labelled \textbf{adapted}. The
+other twelve are \textbf{self-generated}: worked from first principles. The answers were checked by computer algebra,
+simulation or numerical integration (\texttt{1997/verify/verify\_1997\_S3.py}, 88 checks, all pass).
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\gradeboundaries{120}{81}{59}{38}{22}{}{\textbf{Low-authority figures.} Their only source found is a single forum post
+(Michael Dore, 27 June 2001, nrich discussion board ``STEP borderlines'',
+\url{https://nrich.maths.org/content/id/4284deleted/index__ttm.html}). No official 1997 document was found; treat them
+with caution.}
+
+\subsection*{How the paper was read, and errata}
+The questions were read from the database's \LaTeX{} source (\texttt{97-S3.tex}) and compared page by page with a scan of
+the printed 1997 paper. This comparison matters: two differences change the mathematics.
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item \textbf{Q4.} The database prints $\mathrm f(x)=x^3-4ax^2+6b^2x^2-4c^3x+d^4$. The printed paper has the quartic
+$\mathrm f(x)=x^4-4ax^3+6b^2x^2-4c^3x+d^4$. The database version is a cubic and cannot have four roots; a candidate
+working from it could not answer the question.
+\item \textbf{Q2.} The database asks ``How many positive values of $t$ correspond to a given value of $\mathrm f(t)$?''.
+The printed paper asks how many values of $t$ correspond to a given \emph{positive} value of $\mathrm f(t)$. The scheme
+answers the printed version and says what to accept from the other.
+\item Minor: Q1(i) omits ``or otherwise''; Q11 has ``can both swung'' for ``can both swing''.
+\item In Q8(ii) the scan shows a handwritten amendment (``the matrix'' struck out, ``for this'' written above), which
+does not change the mathematics.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Series for multiples of $\ee$ & (iii) $15\ee$.\\
+2 & $\ln t/t$ and $x^y=y^x$ & maximum $1/\ee$; two values of $t$ if $0<k<1/\ee$, one if $k=1/\ee$; one $y$ if $0<x\le1$ or $x=\ee$, otherwise two.\\
+3 & Roots of unity and a regular polygon & $\sum|A_1A_k|^2=2r^2n$.\\
+4 & Inequalities between the coefficients of a quartic & $a>b>c>d$.\\
+5 & Rolling wheel & distance rolled : path of rim point $=2\pi a:8a=\pi:4$.\\
+6 & Chebyshev polynomials & $y_n=\cos n\theta$.\\
+7 & Irrationality of $\ee$ & $b_n=1/n$.\\
+8 & Rotating a symmetric matrix; an ellipse & $\tan2\alpha=\dfrac{2b}{a-c}$; $D=\mathrm{diag}(\cot^2\theta,\tan^2\theta)$.\\
+9 & A rod hung by two springs & $l_1:l_2=n_1:n_2$.\\
+10 & A marble with backspin & (i) $\frac25$; (ii) $\frac13$.\\
+11 & A bell and its clapper & $\cot\alpha=\cot\beta-\dfrac{k^2}{hl}\cosec\beta$.\\
+12 & Geometric distribution; collecting all 52 cards & $\E K=1/p$, $\Var K=q/p^2$; $\E N=52\sum_1^{52}\frac1j\approx234$.\\
+13 & Moment generating functions; lognormal & $\ee^{\theta^2/2}$; $a^2+b^2=1$; $\E Z=\ee^{\mu+\sigma^2/2}$, $\Var Z=\ee^{2\mu+\sigma^2}(\ee^{\sigma^2}-1)$.\\
+14 & Rectangular plates & perimeter $2(\mu_1+\mu_2)$, $2\sqrt{\sigma_1^2+\sigma_2^2}$; area $\mu_1\mu_2$, $\sqrt{\mu_1^2\sigma_2^2+\mu_2^2\sigma_1^2+\sigma_1^2\sigma_2^2}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Series for multiples of e}
+\provenance{self}{Written for this project.}
+\qsummary{Use the series of $(x^2+5x+4)\ee^x$ to express $10\ee$ as a series of squares over factorials; prove a similar
+series for $5\ee$; evaluate the corresponding series of cubes.}
+
+\begin{marktable}
+\mpart{(i)}
+$\ee^x=\displaystyle\sum_{n=0}^\infty\frac{x^n}{n!}$, convergent for all $x$.
+& \mk{B}{1} & \\
+The coefficient of $x^n$ in $(x^2+5x+4)\ee^x$ is $\dfrac1{(n-2)!}+\dfrac5{(n-1)!}+\dfrac4{n!}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{n(n-1)+5n+4}{n!}$
+& \mk{M}{1} & \\
+$=\dfrac{(n+2)^2}{n!}$, which also holds for $n=0,1$.
+& \mk{A}{1}\mk{E}{1} & E1 for the first two terms. \\
+Put $x=1$: $10\ee=4+\dfrac{3^2}{1!}+\dfrac{4^2}{2!}+\dfrac{5^2}{3!}+\cdots$
+& \mk{A}{1} & AG \\
+\mpart{(ii)}
+Required: $\displaystyle\sum_{n\ge0}\frac{(n+1)^2}{n!}$, and $(n+1)^2=n(n-1)+3n+1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\sum_{n\ge0}\frac{n(n-1)}{n!}=\sum_{n\ge2}\frac1{(n-2)!}=\ee$ and $\displaystyle\sum_{n\ge0}\frac n{n!}=\ee$.
+& \mk{M}{1}\mk{A}{1} & \\
+Total $\ee+3\ee+\ee=5\ee$.
+& \mk{A}{1} & AG \\
+\mpart{(iii)}
+The series is $\displaystyle\sum_{n\ge0}\frac{(n+1)^3}{n!}$.
+& \mk{B}{1} & \\
+Write $(n+1)^3=n^3+3n^2+3n+1$ in terms of $n(n-1)(n-2)$, $n(n-1)$, $n$, $1$.
+& \mk{M}{1} & \\
+$n^3=n(n-1)(n-2)+3n(n-1)+n$ and $n^2=n(n-1)+n$,
+& \mk{A}{1} & \\
+so $(n+1)^3=n(n-1)(n-2)+6n(n-1)+7n+1$.
+& \mk{A}{1}\mk{A}{1} & \\
+Each falling product over $n!$ sums to $\ee$ (shift the index),
+& \mk{M}{1}\mk{E}{1} & \\
+so the sum is $(1+6+7+1)\ee=\boxed{15\ee}$.
+& \mk{A}{1} & cao \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (ii) can be done as in (i) with $(x^2+3x+1)\ee^x$, or by applying $x\,\dfrac{\dd}{\dd x}$ to series.
+\item (iii) may also be read off from $(x^3+6x^2+7x+1)\ee^x$ at $x=1$. Full marks for any correct route to $15\ee$.
+\item Using $\sum n^k/n!=B_k\ee$ (Bell numbers $1,1,2,5$) with $(n+1)^3$ gives $(5+6+3+1)\ee$; the Bell values must be
+justified for the M and E marks.
+\end{examnotes}
+\verified{the three sums to 35 decimal places; the Taylor coefficients; the falling-factorial identity
+(\texttt{verify\_1997\_S3.py}, Q1).}
+
+%% =====================================================================
+\question{2}{The function $\ln t/t$ and the equation $x^y=y^x$}
+\provenance{self}{Written for this project.}
+\qsummary{Sketch $\mathrm f(t)=\ln t/t$, find its maximum, and say how many $t$ give a given positive value. Count the
+positive $y$ with $x^y=y^x$ for given $x>0$, and sketch the set of such points $(x,y)$.}
+
+\begin{marktable}
+\mpart{The graph of f}
+$\mathrm f'(t)=\dfrac{1-\ln t}{t^2}$,
+& \mk{M}{1}\mk{A}{1} & \\
+zero only at $t=\ee$, changing from positive to negative: maximum value $\mathrm f(\ee)=1/\ee$.
+& \mk{A}{1}\mk{A}{1} & \\
+$\mathrm f(t)\to-\infty$ as $t\to0^+$, $\mathrm f(1)=0$, $\mathrm f(t)\to0^+$ as $t\to\infty$.
+& \mk{B}{1}\mk{B}{1} & \\
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm,height=3.8cm,axis lines=middle,xlabel={$t$},ylabel={$\mathrm f(t)$},xmin=0,xmax=11,
+  ymin=-0.85,ymax=0.85,xtick={1,2.718,10},xticklabels={$1$,$\ee$,$10$},ytick={0.368},yticklabels={$1/\ee$},
+  tick label style={font=\scriptsize}]
+\addplot[thick,domain=0.55:11,samples=300] {ln(x)/x};
+\draw[dotted] (axis cs:0,0.368)--(axis cs:2.718,0.368)--(axis cs:2.718,0);
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1} & Correct shape with asymptote $t=0$ and the positive tail. \\
+For $0<k<1/\ee$ there are two values of $t$ (one in $(1,\ee)$, one in $(\ee,\infty)$); for $k=1/\ee$ one; values above
+$1/\ee$ are not taken.
+& \mk{B}{1}\mk{E}{1} & \\
+\mpart{Counting solutions of $x^y=y^x$}
+Taking logs, $y\ln x=x\ln y$, i.e.\ $\mathrm f(x)=\mathrm f(y)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$0<x\le1$: $\mathrm f(x)\le0$ is taken only once, so only $y=x$: \textbf{one}.
+& \mk{A}{1} & \\
+$1<x<\ee$ or $x>\ee$: $\mathrm f(x)\in(0,1/\ee)$ is taken twice: \textbf{two} ($y=x$ and one other on the other side of $\ee$).
+& \mk{A}{1}\mk{A}{1}\mk{E}{1} & A1 each range, E1 reason. \\
+$x=\ee$: \textbf{one} ($y=\ee$).
+& \mk{A}{1} & \\
+\mpart{The set of points}
+\begin{tikzpicture}
+\begin{axis}[width=5.4cm,height=5.4cm,axis lines=middle,xlabel={$x$},ylabel={$y$},xmin=0,xmax=7.6,ymin=0,ymax=7.6,
+  xtick={1,2.718,4},xticklabels={$1$,$\ee$,$4$},ytick={1,2.718,4},yticklabels={$1$,$\ee$,$4$},
+  tick label style={font=\scriptsize}]
+\addplot[thick,domain=0:7.3,samples=2] {x};
+\addplot[thick,domain=0.16:8,samples=300,variable=\s,smooth] ({(1+1/s)^s},{(1+1/s)^(s+1)});
+\addplot[thick,domain=0.16:8,samples=300,variable=\s,smooth] ({(1+1/s)^(s+1)},{(1+1/s)^s});
+\draw[dashed] (axis cs:1,0)--(axis cs:1,7.6);
+\draw[dashed] (axis cs:0,1)--(axis cs:7.6,1);
+\fill (axis cs:2,4) circle (1.3pt) node[right,font=\scriptsize] {$(2,4)$};
+\fill (axis cs:4,2) circle (1.3pt) node[above,font=\scriptsize] {$(4,2)$};
+\fill (axis cs:2.718,2.718) circle (1.3pt);
+\end{axis}
+\end{tikzpicture}
+& \mk{B}{1}\newline\mk{B}{1}\newline\mk{B}{1} & B1 the line $y=x$; B1 a second curve, symmetric in $y=x$; B1
+asymptotes $x=1$, $y=1$. \\
+The second curve crosses $y=x$ at $(\ee,\ee)$.
+& \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Candidates working from the database wording (``how many positive $t$ correspond to a given value'') should add that
+every $k\le0$ is taken exactly once; do not penalise its presence or absence when the positive case is right.
+\item The second branch is $x=(1+1/s)^s$, $y=(1+1/s)^{s+1}$ $(s>0)$ and its reflection; not required. It crosses $y=x$
+with gradient $-1$ and passes through $(2,4)$ and $(4,2)$.
+\item The values of $x^y=y^x$ with $x\le0$ are excluded by the question.
+\end{examnotes}
+\verified{stationary point and inflection; numbers of roots for sample values of $k$ and $x$; the parametrisation
+(\texttt{verify\_1997\_S3.py}, Q2).}
+
+%% =====================================================================
+\question{3}{Roots of unity and a regular polygon}
+\provenance{self}{Written for this project.}
+\qsummary{Show that the product of $(z-\omega^k)$ for $k=1,\dots,n-1$ equals $1+z+\dots+z^{n-1}$, where
+$\omega=\ee^{2\pi\ii/n}$. For a regular $n$-gon show that the position vectors of its vertices from the centre sum to
+zero, and that the squared distances from one vertex sum to $2r^2n$.}
+
+\begin{marktable}
+\mpart{The product}
+The roots of $z^n-1=0$ are $\omega^k$, $k=0,1,\dots,n-1$,
+& \mk{B}{1} & \\
+and these $n$ numbers are distinct,
+& \mk{E}{1}\mk{B}{1} & B1 leading coefficient 1. \\
+so $z^n-1=(z-1)(z-\omega)\cdots(z-\omega^{n-1})$.
+& \mk{M}{1}\mk{A}{1} & \\
+Also $z^n-1=(z-1)(1+z+\dots+z^{n-1})$.
+& \mk{B}{1} & \\
+Cancel $z-1$ for $z\ne1$; two polynomials agreeing at infinitely many points are identical, so the result holds for all
+$z$.
+& \mk{E}{1}\mk{A}{1} & AG: $z=1$ must be covered. \\
+\mpart{The vector sum}
+Use the Argand plane with $O$ at the origin: $A_k$ is $a\,\omega^{k-1}$, where $|a|=r$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\sum_{k=1}^na\omega^{k-1}=a\,\frac{\omega^n-1}{\omega-1}=0$ since $\omega^n=1$, $\omega\ne1$.
+& \mk{M}{1}\mk{A}{1} & Or coefficient of $z^{n-1}$. \\
+Hence $\overrightarrow{OA_1}+\dots+\overrightarrow{OA_n}=\vect0$.
+& \mk{A}{1} & AG \\
+\mpart{The distances}
+$|A_1A_k|^2=|\overrightarrow{OA_k}-\overrightarrow{OA_1}|^2$
+& \mk{M}{1}\mk{M}{1} & \\
+$=|\overrightarrow{OA_k}|^2+|\overrightarrow{OA_1}|^2-2\,\overrightarrow{OA_1}\cdot\overrightarrow{OA_k}$
+& \mk{A}{1} & \\
+$=2r^2-2\,\overrightarrow{OA_1}\cdot\overrightarrow{OA_k}$.
+& \mk{A}{1} & \\
+Summing over $k$ (the term $k=1$ is zero and may be included):
+& \mk{M}{1} & \\
+$\displaystyle\sum_{k=1}^n|A_1A_k|^2=2nr^2-2\,\overrightarrow{OA_1}\cdot\sum_{k=1}^n\overrightarrow{OA_k}$
+& \mk{A}{1} & \\
+$=2r^2n$.
+& \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for the distances: $|A_1A_k|=2r\sin\dfrac{(k-1)\pi}n$, so the sum is
+$2r^2\sum_{j=0}^{n-1}\bigl(1-\cos\frac{2\pi j}n\bigr)=2r^2n$. Marks: M1 M1 A1 for the chord, A1 double angle, M1 sum,
+A1 cosine sum zero, A1.
+\item Vector sum by symmetry (rotating by $2\pi/n$ leaves the sum unchanged, so it is zero) is a complete proof: award
+all 5 marks for that part.
+\item $n\ge3$ for a polygon; $\omega\ne1$ needs only $n\ge2$.
+\end{examnotes}
+\verified{the product expanded for $n=3,\dots,8$; vector and distance sums for random polygons
+(\texttt{verify\_1997\_S3.py}, Q3).}
+
+%% =====================================================================
+\question{4}{Inequalities between the coefficients of a quartic}
+\provenance{adapted}{Follows the method of Siklos, \emph{Advanced Problems in Mathematics}, 2nd ed., Problem~27
+(1997 Paper~III), CC~BY~4.0, which treats three of the five parts. Parts (i) and (iii), the mark allocation and the
+notes are ours.}
+\qsummary{A quartic $x^4-4ax^3+6b^2x^2-4c^3x+d^4$ with positive constants has four distinct positive roots. Using the
+strict AM--GM inequality, show the four triple products of roots are distinct, that $c>d$, that the derivative has three
+distinct roots, that $b>c$, and that $a>b$.}
+
+\begin{marktable}
+\mpart{(i)}
+If, say, $pqr=qrs$ then $qr(p-s)=0$,
+& \mk{M}{1}\mk{A}{1} & \\
+impossible as $q,r>0$ and $p\ne s$. Any two of the four products share two roots, so the same argument applies to each
+pair.
+& \mk{E}{1} & \\
+\mpart{(ii)}
+Writing $\mathrm f(x)=(x-p)(x-q)(x-r)(x-s)$:
+& \mk{M}{1} & \\
+$pqrs=d^4$ and $pqr+qrs+rsp+spq=4c^3$.
+& \mk{A}{1}\mk{A}{1} & \\
+AM--GM on the four distinct positive triple products:
+$c^3>\bigl[(pqr)(qrs)(rsp)(spq)\bigr]^{1/4}$
+& \mk{M}{1} & \\
+$=\bigl[(pqrs)^3\bigr]^{1/4}=d^3$, so $c>d$.
+& \mk{A}{1} & AG \\
+\mpart{(iii)}
+$\mathrm f$ has four distinct real zeros, so by Rolle's theorem $\mathrm f'$ vanishes at least once between each
+consecutive pair:
+& \mk{M}{1}\mk{E}{1} & \\
+three distinct roots, and as $\mathrm f'$ is a cubic these are all of them; they are positive.
+& \mk{E}{1} & \\
+\mpart{(iv)}
+$\mathrm f'(x)=4(x^3-3ax^2+3b^2x-c^3)$.
+& \mk{B}{1} & \\
+If its roots are $u,v,w$ then $uv+vw+wu=3b^2$ and $uvw=c^3$.
+& \mk{M}{1}\mk{A}{1} & \\
+$uv,vw,wu$ are distinct and positive, so AM--GM gives $b^2>(u^2v^2w^2)^{1/3}=c^2$, hence $b>c$.
+& \mk{M}{1}\mk{A}{1} & AG \\
+\mpart{(v)}
+$\mathrm f''(x)=12(x^2-2ax+b^2)$,
+& \mk{B}{1} & \\
+and by Rolle again it has two distinct positive roots $y,z$,
+& \mk{E}{1} & \\
+with $y+z=2a$, $yz=b^2$.
+& \mk{B}{1} & \\
+So $a=\frac12(y+z)>\sqrt{yz}=b$. (Altogether $a>b>c>d$.)
+& \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Strictness matters: AM--GM is only quoted for \emph{distinct} numbers, so each application needs that
+distinctness. Penalise its omission once.
+\item (v) may also be done from the discriminant: two distinct roots of $x^2-2ax+b^2$ need $a^2>b^2$.
+\item From the database's misprinted cubic nothing after (i) can be done; credit any sensible attempt by a candidate who
+evidently used it, and mark the correct quartic as intended.
+\end{examnotes}
+\verified{$a>b>c>d$, distinct triple products and three positive roots of $\mathrm f'$ for random root sets; the
+derivatives (\texttt{verify\_1997\_S3.py}, Q4).}
+
+%% =====================================================================
+\question{5}{A rolling wheel}
+\provenance{self}{Written for this project.}
+\qsummary{Find the ratio, over one revolution, of the distance travelled by a wheel rolling on flat ground to the
+length of the path traced by a point on its rim.}
+
+\begin{marktable}
+\mpart{Set-up}
+Let the radius be $a$ and the wheel roll without slipping.
+& \mk{B}{1}\mk{E}{1} & E1 the no-slip assumption. \\
+After turning through $\theta$ the point of contact has moved $a\theta$, equal to the arc rolled,
+& \mk{M}{1} & \\
+so the centre is at $(a\theta,\,a)$.
+& \mk{A}{1} & \\
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+  \draw[thick] (-0.6,0)--(8.2,0);
+  \draw[thick] (2.0944,1) circle (1);
+  \coordinate (C) at (2.0944,1); \coordinate (P) at (1.2284,1.5);
+  \draw (C)--(P); \draw[dashed] (C)--(2.0944,0);
+  \draw (C)+(150:0.35) arc (150:270:0.35); \node at ($(C)+(212:0.55)$) {\scriptsize$\theta$};
+  \fill (P) circle (1.5pt) node[above left]{\scriptsize$P$}; \fill (C) circle (1pt) node[right]{\scriptsize$(a\theta,a)$};
+  \draw[thick,domain=0:360,samples=200] plot ({3.14159*\x/180-sin(\x)},{1-cos(\x)});
+  \draw[<->] (0,-0.35)--(6.283,-0.35) node[midway,below]{\scriptsize$2\pi a$};
+\end{tikzpicture}
+& \mk{B}{1} & Diagram or clear description. \\
+\mpart{The path of a rim point}
+Taking the point at the ground when $\theta=0$, its position relative to the centre is $(-a\sin\theta,\,-a\cos\theta)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $x=a(\theta-\sin\theta)$, $y=a(1-\cos\theta)$ (a cycloid).
+& \mk{A}{1} & \\
+$\dfrac{\dd x}{\dd\theta}=a(1-\cos\theta)$, $\dfrac{\dd y}{\dd\theta}=a\sin\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Bigl(\dfrac{\dd s}{\dd\theta}\Bigr)^2=a^2\bigl[(1-\cos\theta)^2+\sin^2\theta\bigr]=2a^2(1-\cos\theta)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=4a^2\sin^2\frac\theta2$,
+& \mk{M}{1} & Half-angle formula. \\
+so $\dfrac{\dd s}{\dd\theta}=2a\sin\frac\theta2$, non-negative for $0\le\theta\le2\pi$.
+& \mk{A}{1}\mk{E}{1} & E1 the sign of the root. \\
+$\displaystyle s=\int_0^{2\pi}2a\sin\tfrac\theta2\,\dd\theta$
+& \mk{M}{1} & \\
+$=\Bigl[-4a\cos\tfrac\theta2\Bigr]_0^{2\pi}=8a$.
+& \mk{A}{1} & \\
+\mpart{The ratio}
+In one revolution the wheel advances $2\pi a$,
+& \mk{B}{1} & \\
+so the ratio is $2\pi a:8a$,
+& \mk{M}{1} & \\
+that is, $\boxed{\pi:4}$.
+& \mk{A}{1} & cao; $\pi/4\approx0.785$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Any starting position of the rim point gives the same length $8a$, since the integrand $2a|\sin\frac{\theta+\theta_0}2|$
+is integrated over a full period.
+\item Writing $\sqrt{\sin^2(\theta/2)}=\sin(\theta/2)$ over a range where it is negative (other parametrisations) and
+getting zero length loses the E1 and accuracy marks.
+\item ``Ratio'' in the opposite order, $4:\pi$, loses the final A1 only if the order is not stated.
+\end{examnotes}
+\verified{arc length by quadrature from three starting positions (\texttt{verify\_1997\_S3.py}, Q5).}
+
+%% =====================================================================
+\question{6}{Chebyshev's equation}
+\provenance{self}{Written for this project.}
+\qsummary{$y_n$ satisfies $(1-x^2)y''-xy'+n^2y=0$ with $y_n(1)=1$ and a parity condition. Transform with
+$x=\cos\theta$, find $y_n$ in terms of $\theta$, and deduce $y_0$, $y_1$ and a three-term recurrence.}
+
+\begin{marktable}
+\mpart{The substitution}
+$\dfrac{\dd y_n}{\dd\theta}=\dfrac{\dd y_n}{\dd x}\dfrac{\dd x}{\dd\theta}=-\sin\theta\,\dfrac{\dd y_n}{\dd x}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd^2y_n}{\dd\theta^2}=\sin^2\theta\,\dfrac{\dd^2y_n}{\dd x^2}-\cos\theta\,\dfrac{\dd y_n}{\dd x}$
+& \mk{M}{1}\mk{A}{1} & Product and chain rules. \\
+$=(1-x^2)y_n''-xy_n'$,
+& \mk{A}{1} & \\
+so the equation reads $\dfrac{\dd^2y_n}{\dd\theta^2}+n^2y_n=0$.
+& \mk{A}{1} & AG \\
+\mpart{Solving, $n\ge1$}
+$y_n=A\cos n\theta+B\sin n\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x=1$ is $\theta=0$: $y_n(1)=1$ gives $A=1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$-x=\cos(\pi-\theta)$, so the parity condition is $y_n(\theta)=(-1)^ny_n(\pi-\theta)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$(-1)^ny_n(\pi-\theta)=\cos n\theta-B\sin n\theta$,
+& \mk{A}{1} & \\
+so $2B\sin n\theta=0$ for all $\theta$, $B=0$ and $\boxed{y_n=\cos n\theta}$.
+& \mk{A}{1} & \\
+\mpart{$n=0$}
+Then $y_0''=0$, so $y_0=A+B\theta$; $y_0(1)=1$ and parity give $A=1$, $B=0$: $y_0=1$ (consistent with $\cos0$).
+& \mk{B}{1}\mk{E}{1} & E1 treating $n=0$ properly. \\
+\mpart{Deductions}
+$y_0=1$ and $y_1=\cos\theta=x$.
+& \mk{B}{1} & \\
+$\cos(n+1)\theta+\cos(n-1)\theta=2\cos n\theta\cos\theta$,
+& \mk{M}{1}\mk{A}{1} & \\
+that is $y_{n+1}-2xy_n+y_{n-1}=0$ $(n\ge1)$, for all $|x|\le1$.
+& \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The $y_n$ are the Chebyshev polynomials $T_n$, polynomials of degree $n$ by the recurrence.
+\item Most candidates will write $\cos n\theta+B\sin n\theta$ for $n=0$ and obtain $y_0=1$ without noticing that the
+general solution is then linear in $\theta$: lose the E1 only.
+\item Taking $B=0$ ``because $y_n$ is a polynomial'' is not justified by the question: lose the marks for using the
+parity condition.
+\end{examnotes}
+\verified{for $n=0,\dots,8$, $\cos(n\cos^{-1}x)$ satisfies the equation and both conditions; the recurrence
+(\texttt{verify\_1997\_S3.py}, Q6).}
+
+%% =====================================================================
+\question{7}{A proof that e is irrational}
+\provenance{adapted}{Follows the method of Siklos, \emph{Advanced Problems in Mathematics}, 2nd ed., Problem~37
+(``Irrationality of e'', 1997 Paper~III), CC~BY~4.0. The mark allocation and notes are ours.}
+\qsummary{Two series: $a_n$ with denominators $(n+1)(n+2)\cdots$ and $b_n$ with powers of $n+1$. Evaluate $b_n$; show
+$0<a_n<1/n$; show $a_n$ is the fractional part of $n!\,\ee$; deduce that $\ee$ is irrational.}
+
+\begin{marktable}
+\mpart{(i)}
+$b_n$ is a geometric series with first term and ratio $\dfrac1{n+1}<1$,
+& \mk{M}{1} & \\
+$b_n=\dfrac{1/(n+1)}{1-1/(n+1)}=\dfrac1n$.
+& \mk{A}{1}\mk{A}{1} & \\
+\mpart{(ii)}
+Every term of $a_n$ is positive, so $a_n>0$.
+& \mk{B}{1} & \\
+The first terms of $a_n$ and $b_n$ are equal, and for $k\ge2$
+$\dfrac1{(n+1)\cdots(n+k)}<\dfrac1{(n+1)^k}$,
+& \mk{M}{1}\mk{A}{1} & \\
+since $n+j>n+1$ for $j\ge2$.
+& \mk{E}{1} & \\
+Hence $0<a_n<b_n=1/n$ (the series for $a_n$ converges by comparison).
+& \mk{A}{1} & AG \\
+\mpart{(iii)}
+$n!\,\ee=\displaystyle\sum_{k=0}^\infty\frac{n!}{k!}$
+& \mk{M}{1} & \\
+$=\displaystyle\sum_{k=0}^n\frac{n!}{k!}+\sum_{k=n+1}^\infty\frac{n!}{k!}$.
+& \mk{M}{1} & Split at $k=n$. \\
+The second sum is exactly $a_n$,
+& \mk{A}{1} & \\
+and the first is an integer, since $n!/k!$ is an integer for $k\le n$.
+& \mk{E}{1} & \\
+As $0<a_n<1/n\le1$, the first sum is $[n!\,\ee]$,
+& \mk{E}{1} & \\
+so $a_n=n!\,\ee-[n!\,\ee]$.
+& \mk{A}{1} & AG \\
+\mpart{(iv)}
+Suppose $\ee=p/q$ with $p,q$ positive integers.
+& \mk{M}{1} & Contradiction set up. \\
+Take $n=q$: then $q!\,\ee=p\,(q-1)!$
+& \mk{M}{1}\mk{A}{1} & \\
+is an integer, so $a_q=q!\,\ee-[q!\,\ee]=0$,
+& \mk{A}{1} & \\
+contradicting $a_q>0$.
+& \mk{E}{1} & \\
+Hence $\ee$ is irrational.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Any $n\ge q$ works in (iv).
+\item In (ii), ``each term of $a_n$ is at most the corresponding term of $b_n$'' gives only $a_n\le b_n$; strictness needs
+one strictly smaller term. Lose the final A1 if missing.
+\item (iii) must justify both that the finite sum is an integer and that the tail is less than 1.
+\end{examnotes}
+\verified{$b_n$, the bounds and $a_n=n!\,\ee-[n!\,\ee]$ at 40 digits for six values of $n$
+(\texttt{verify\_1997\_S3.py}, Q7).}
+
+%% =====================================================================
+\question{8}{Rotating a symmetric matrix; axes of an ellipse}
+\provenance{self}{Written for this project.}
+\qsummary{(i)~Find a rotation angle $\alpha$ making $R_{-\alpha}AR_\alpha$ diagonal for symmetric $A$. (ii)~Write a given
+ellipse as $\vect x^{\mathsf T}A\vect x=1$, show $\alpha=\theta$ diagonalises it and find the diagonal entries.
+(iii)~Deduce the least and greatest distances from the centre.}
+
+\begin{marktable}
+\mpart{(i)}
+$R_\alpha=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}$, $R_{-\alpha}=R_\alpha^{\mathsf T}$.
+& \mk{B}{1} & \\
+Top-right entry of $R_{-\alpha}AR_\alpha$:
+$(\cos\alpha\ \ \sin\alpha)A\begin{pmatrix}-\sin\alpha\\\cos\alpha\end{pmatrix}$
+& \mk{M}{1} & \\
+$=b(\cos^2\alpha-\sin^2\alpha)+(c-a)\sin\alpha\cos\alpha$
+& \mk{A}{1} & \\
+$=b\cos2\alpha-\tfrac12(a-c)\sin2\alpha$; the bottom-left entry is the same by symmetry.
+& \mk{A}{1} & \\
+So take $\alpha=\tfrac12\tan^{-1}\dfrac{2b}{a-c}$ if $a\ne c$,
+& \mk{A}{1} & \\
+and $\alpha=\dfrac\pi4$ if $a=c$.
+& \mk{B}{1} & Special case. \\
+\mpart{(ii)}
+$x^2+(y+2x\cot2\theta)^2=(1+4\cot^22\theta)x^2+4\cot2\theta\,xy+y^2$,
+& \mk{M}{1} & \\
+so $a=1+4\cot^22\theta$, $b=2\cot2\theta$, $c=1$ (note $b$ is half the $xy$ coefficient).
+& \mk{A}{1}\mk{A}{1} & \\
+$\dfrac{2b}{a-c}=\dfrac{4\cot2\theta}{4\cot^22\theta}=\tan2\theta$, so $\alpha=\theta$ diagonalises.
+& \mk{M}{1}\mk{E}{1} & AG \\
+The diagonal entries have sum $a+c=2+4\cot^22\theta$ and product $ac-b^2=1$.
+& \mk{M}{1}\mk{A}{1} & Or direct substitution. \\
+Since $2\cot2\theta=\cot\theta-\tan\theta$, the sum is $\cot^2\theta+\tan^2\theta$, so they are $\cot^2\theta$ and
+$\tan^2\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+The top-left entry is the larger (as $\theta\to0$, $a\to\infty$):
+$D=\begin{pmatrix}\cot^2\theta&0\\0&\tan^2\theta\end{pmatrix}$.
+& \mk{A}{1} & Order must be right. \\
+\mpart{(iii)}
+Put $\vect x=R_\theta\vect X$: the equation becomes $\vect X^{\mathsf T}D\vect X=1$, and distances from $O$ are unchanged.
+& \mk{M}{1} & \\
+$X^2\cot^2\theta+Y^2\tan^2\theta=1$: semi-axes $\tan\theta$ and $\cot\theta$.
+& \mk{A}{1} & \\
+As $0<\theta<\frac\pi4$, $\tan\theta<\cot\theta$: least distance $\tan\theta$, greatest $\cot\theta$.
+& \mk{E}{1}\mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Any angle differing by a multiple of $\frac\pi2$ also diagonalises (it swaps the two entries).
+\item Direct alternative for (ii): compute $a\cos^2\theta+2b\sin\theta\cos\theta+c\sin^2\theta$ and simplify to
+$\cot^2\theta$.
+\item ``Otherwise'' for (iii): extremise $1/r^2=\vect u^{\mathsf T}A\vect u$ over unit vectors $\vect u$.
+\end{examnotes}
+\verified{entries and extreme distances (\texttt{verify\_1997\_S3.py}, Q8).}
+
+%% =====================================================================
+\question{9}{A rod hung from a point by two springs}
+\provenance{self}{Written for this project.}
+\qsummary{A uniform rod hangs from a fixed point by two springs of different natural lengths but the same ratio of
+tension to extension. It is not vertical. Show that the stretched lengths are in the ratio of the natural lengths.}
+
+\begin{marktable}
+\mpart{Set-up}
+\begin{tikzpicture}[scale=1,>=Stealth]
+  \coordinate (A) at (0,0); \coordinate (G) at (0,-2.4);
+  \coordinate (B) at (-1.5,-2.0); \coordinate (C) at (1.5,-2.8);
+  \draw[very thick] (B)--(C);
+  \draw[decorate,decoration={zigzag,segment length=4pt,amplitude=2pt}] (A)--(B);
+  \draw[decorate,decoration={zigzag,segment length=4pt,amplitude=2pt}] (A)--(C);
+  \draw[dashed] (A)--(G);
+  \fill (A) circle (1.5pt) node[above]{\scriptsize$A$}; \fill (G) circle (1.3pt) node[above right]{\scriptsize$G$};
+  \node[left] at (B) {\scriptsize$B$}; \node[right] at (C) {\scriptsize$C$};
+  \draw[->,thick] (B)--($(B)!0.35!(A)$) node[left]{\scriptsize$T_1$};
+  \draw[->,thick] (C)--($(C)!0.35!(A)$) node[right]{\scriptsize$T_2$};
+  \draw[->,thick] (G)--+(0,-0.8) node[below]{\scriptsize$W$};
+\end{tikzpicture}
+& \mk{B}{1} & Forces and midpoint $G$. \\
+Stretched lengths $l_1,l_2$, natural lengths $n_1,n_2$; Hooke: $T_i=\kappa(l_i-n_i)$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{$G$ is below $A$}
+Take moments about $A$: both tensions act through $A$,
+& \mk{M}{1} & \\
+so the weight has no moment about $A$: $G$, the midpoint of $BC$, is vertically below $A$.
+& \mk{A}{1}\mk{E}{1} & \\
+\mpart{Equilibrium}
+Let $\mu_i=T_i/l_i$, so the tensions are $\mu_1\overrightarrow{BA}$ and $\mu_2\overrightarrow{CA}$.
+& \mk{M}{1}\mk{A}{1} & Tension along the spring. \\
+Resolving: $\mu_1\overrightarrow{BA}+\mu_2\overrightarrow{CA}+\vect W=\vect0$.
+& \mk{M}{1}\mk{A}{1} & \\
+With $\vect d=\overrightarrow{GC}=-\overrightarrow{GB}$ and $\vect g=\overrightarrow{AG}$:
+$\overrightarrow{BA}=\vect d-\vect g$, $\overrightarrow{CA}=-\vect d-\vect g$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $(\mu_1-\mu_2)\vect d-(\mu_1+\mu_2)\vect g+\vect W=\vect0$.
+& \mk{A}{1} & \\
+$\vect g$ and $\vect W$ are vertical; $\vect d$ is not, since the rod is not vertical.
+& \mk{E}{1}\mk{E}{1} & \\
+Hence $\mu_1=\mu_2$,
+& \mk{A}{1}\mk{A}{1} & A1 coefficient of $\vect d$ zero, A1 conclusion. \\
+that is $\dfrac{\kappa(l_1-n_1)}{l_1}=\dfrac{\kappa(l_2-n_2)}{l_2}$,
+& \mk{M}{1} & \\
+so $\dfrac{n_1}{l_1}=\dfrac{n_2}{l_2}$ $(\kappa\ne0)$,
+& \mk{A}{1} & \\
+and therefore $\dfrac{l_1}{l_2}=\dfrac{n_1}{n_2}$.
+& \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Sine-rule route: resolving horizontally (or moments about $G$) with $BG=GC$ shows $T_1/T_2=l_1/l_2$, using
+$\sin\angle BAG/\sin\angle CAG=l_2/l_1$ (equal areas of triangles $ABG$, $ACG$). Award the same stages.
+\item The non-vertical condition is essential: with the rod vertical the two springs are parallel and no relation
+follows. It must be used explicitly.
+\item Assuming the tensions are equal, or that the springs make equal angles, earns only the Hooke's law marks.
+\end{examnotes}
+\verified{equilibria solved numerically from scratch for five random sets of data: $G$ below $A$ and
+$l_1/l_2=n_1/n_2$ (\texttt{verify\_1997\_S3.py}, Q9).}
+
+%% =====================================================================
+\question{10}{A marble with backspin}
+\provenance{self}{Written for this project.}
+\qsummary{A marble is sent sliding with speed $v_0$ and backward spin $\omega_0$, with a constant friction force. Find
+$v_0/(a\omega_0)$ such that (i)~it slides to a complete stop, (ii)~it stops and then rolls back with speed $v_0/7$.}
+
+\begin{marktable}
+\mpart{Equations of motion}
+While the contact point slides forward, friction $F$ acts backwards at it.
+& \mk{B}{1}\mk{B}{1} & B1 contact velocity $v+a\omega>0$, B1 direction. \\
+Linear: $m\dot v=-F$, so $v=v_0-ft$ with $f=F/m$.
+& \mk{M}{1}\mk{A}{1} & \\
+$I=\frac25ma^2$.
+& \mk{B}{1} & \\
+The friction torque reduces the backspin: $I\dot\omega=-Fa$,
+& \mk{M}{1}\mk{E}{1} & E1 correct sense. \\
+so $\omega=\omega_0-\dfrac{5f}{2a}t$ ($\omega$ measured backwards).
+& \mk{A}{1} & \\
+\mpart{(i)}
+Complete stop: $v=0$ and $\omega=0$ at the same instant,
+& \mk{M}{1} & \\
+$\dfrac{v_0}{f}=\dfrac{2a\omega_0}{5f}$,
+& \mk{A}{1} & \\
+so $\boxed{v_0/(a\omega_0)=\tfrac25}$.
+& \mk{A}{1} & cao \\
+\mpart{(ii)}
+At $v=0$ there is still backspin, so the contact still slides forwards: friction is unchanged and $v$ becomes negative.
+& \mk{E}{1} & \\
+Rolling starts when the contact velocity vanishes: $v+a\omega=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+$v_0+a\omega_0=\tfrac72ft$.
+& \mk{A}{1} & \\
+The speed then is $v_0/7$ backwards: $v_0-ft=-\dfrac{v_0}{7}$,
+& \mk{M}{1}\mk{A}{1} & Sign essential. \\
+so $ft=\tfrac87v_0$,
+& \mk{A}{1} & \\
+and $v_0+a\omega_0=4v_0$: $\boxed{v_0/(a\omega_0)=\tfrac13}$.
+& \mk{A}{1} & cao \\
+Once rolling there is no friction (and $\frac13<\frac25$, so it does reverse), and it returns at constant speed $v_0/7$.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Elegant method: about a fixed point of the table friction has no moment, and the weight and normal reaction
+cancel, so $mav-I\omega$ is constant. (i): $mav_0-I\omega_0=0$. (ii): finally
+$mav_0-\frac25ma^2\omega_0=-\frac75ma\dfrac{v_0}7$. Full marks.
+\item Taking the final velocity as $+v_0/7$ gives $v_0/(a\omega_0)=\frac12$, which means the marble never comes to rest
+going forwards first: lose the sign and accuracy marks in (ii).
+\item The finger only launches the marble; during the motion the normal reaction equals the weight.
+\end{examnotes}
+\verified{time-stepping the slipping equations: for $\frac25$ both velocities vanish together; for $\frac13$ rolling
+begins with velocity $-v_0/7$ (\texttt{verify\_1997\_S3.py}, Q10).}
+
+%% =====================================================================
+\question{11}{A bell and its clapper}
+\provenance{self}{Written for this project.}
+\qsummary{A bell (mass $M$, moment of inertia $Mk^2$, centre of mass distance $h$ from its pivot $O$) is held mouth
+upwards with a clapper (small ball on a light rod of length $l$ pivoted at $O$) resting against its side at angle
+$\beta$. It is released. Show the angle of the clapper to the upward vertical when they separate satisfies a given
+formula.}
+
+\begin{marktable}
+\mpart{Set-up}
+\begin{tikzpicture}[scale=1,>=Stealth]
+  \coordinate (O) at (0,0);
+  \draw[thick] (-1.6,2.7)--(-0.8,0)--(0.8,0)--(1.6,2.7);
+  \draw[dashed] (O)--(0,2.9);
+  \coordinate (P) at (58:2.45);
+  \draw[thick] (O)--(P); \fill (P) circle (3pt);
+  \fill (0,1.8) circle (1.2pt) node[left]{\scriptsize$G$};
+  \draw (0,0.75) arc (90:58:0.75); \node at (0.28,0.92) {\scriptsize$\beta$};
+  \draw[->] (P)--+(0,-0.75) node[right]{\scriptsize$mg$};
+  \draw[->] (P)--+(163:0.7) node[above]{\scriptsize$R$};
+  \node[below] at (O) {\scriptsize$O$};
+\end{tikzpicture}
+& \mk{B}{1} & Bell and clapper with forces. \\
+While in contact the two turn together. Let the bell axis be at $\phi$ to the upward vertical; the rod is at
+$\psi=\phi+\beta$.
+& \mk{M}{1}\mk{A}{1} & \\
+They share the same angular velocity and acceleration: $\ddot\psi=\ddot\phi$.
+& \mk{E}{1}\mk{B}{1} & \\
+\mpart{At separation}
+The contact force $R$ between ball and bell is then zero,
+& \mk{M}{1}\mk{E}{1} & \\
+and accelerations are still equal at that instant (continuity).
+& \mk{E}{1} & \\
+Clapper, transverse to the light rod: $ml\ddot\psi=mg\sin\psi$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\ddot\psi=\dfrac{g\sin\psi}{l}$.
+& \mk{A}{1} & \\
+Bell, about $O$: $Mk^2\ddot\phi=Mgh\sin\phi$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\ddot\phi=\dfrac{gh\sin\phi}{k^2}$.
+& \mk{A}{1} & \\
+\mpart{Eliminate}
+With $\psi=\alpha$, $\phi=\alpha-\beta$:
+$\dfrac{\sin\alpha}{l}=\dfrac{h\sin(\alpha-\beta)}{k^2}$,
+& \mk{M}{1}\mk{A}{1} & \\
+$k^2\sin\alpha=hl(\sin\alpha\cos\beta-\cos\alpha\sin\beta)$.
+& \mk{M}{1}\mk{A}{1} & \\
+Divide by $hl\sin\alpha\sin\beta$: $\dfrac{k^2}{hl}\cosec\beta=\cot\beta-\cot\alpha$,
+& \mk{M}{1} & \\
+i.e.\ $\cot\alpha=\cot\beta-\dfrac{k^2}{hl}\cosec\beta$.
+& \mk{A}{1} & AG \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The result is independent of the clapper's mass and of the shape of the side of the bell: only $R=0$ at separation is
+used, so the direction of $R$ does not matter.
+\item Alternative: from the common angular acceleration
+$\ddot\psi=g(Mh\sin\phi+ml\sin\psi)/(Mk^2+ml^2)$, the sign of $R$ is that of $k^2\sin\psi-hl\sin\phi$. Energy is not needed.
+\item A candidate who treats the bell as swinging the other way (clapper angle $\beta-\phi$) obtains a sign error: award M
+marks only.
+\end{examnotes}
+\verified{motion integrated until $R=0$ (\texttt{verify\_1997\_S3.py}, Q11).}
+
+%% =====================================================================
+\question{12}{First heads and collecting cards}
+\provenance{self}{Written for this project.}
+\qsummary{(i)~Find the probability generating function, mean and variance of the number of tosses to the first head.
+(ii)~Cards are drawn with replacement until all 52 have been seen: find and estimate the expected number of draws.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(K=k)=q^{k-1}p$,
+& \mk{B}{1} & \\
+so $\mathrm G(s)=\displaystyle\sum_{k=1}^\infty pq^{k-1}s^k=ps\sum_{j\ge0}(qs)^j=\dfrac{ps}{1-qs}$, $|qs|<1$.
+& \mk{M}{1}\mk{A}{1} & AG \\
+$\mathrm G'(s)=\dfrac{p}{(1-qs)^2}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\E(K)=\mathrm G'(1)=1/p$.
+& \mk{A}{1} & \\
+$\mathrm G''(s)=\dfrac{2pq}{(1-qs)^3}$, $\mathrm G''(1)=\dfrac{2q}{p^2}=\E\bigl(K(K-1)\bigr)$,
+& \mk{M}{1}\mk{A}{1} & \\
+$\Var(K)=\mathrm G''(1)+\mathrm G'(1)-\mathrm G'(1)^2$
+& \mk{M}{1} & \\
+$=q/p^2$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+Let $N_i$ be the number of draws needed to get the $i$th new card after $i-1$ different cards have appeared.
+& \mk{M}{1} & \\
+$N_i$ is geometric with success probability $p_i=\dfrac{52-(i-1)}{52}$,
+& \mk{A}{1}\mk{E}{1} & \\
+so $\E(N_i)=\dfrac{52}{53-i}$.
+& \mk{A}{1} & \\
+By linearity of expectation, $\E(N)=\displaystyle\sum_{i=1}^{52}\frac{52}{53-i}=52\sum_{j=1}^{52}\frac1j$.
+& \mk{M}{1}\mk{A}{1} & \\
+Sum $\approx0.5+\ln52$.
+& \mk{M}{1} & \\
+With $\ee\approx2.7$: $\ee^4\approx2.7^4\approx53$, so $\ln52\approx4$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $\E(N)\approx52\times4.5=\boxed{234}$.
+& \mk{A}{1} & Accept 230 to 236. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The exact value is $52H_{52}=235.98\ldots$; no calculator was allowed, so the intended estimate is about $234$.
+\item Independence of the $N_i$ is true but not needed for the expectation.
+\item Indexing instead by the number $i$ of cards still unseen ($p_i=i/52$) gives the same sum.
+\end{examnotes}
+\verified{mean and variance by direct summation; $52H_{52}$; a simulation of $20\,000$ collections
+(\texttt{verify\_1997\_S3.py}, Q12).}
+
+%% =====================================================================
+\question{13}{Moment generating functions}
+\provenance{self}{Written for this project.}
+\qsummary{For independent standard normal $X$, $Y$: find the moment generating function of $X$ and of $aX+bY$, and when
+$aX+bY$ is standard normal. For $Z=\ee^{\mu+\sigma X}$ find $\E(Z^\theta)$, $\E Z$ and $\Var Z$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\E(\ee^{\theta X})=\displaystyle\int_{-\infty}^\infty\frac1{\sqrt{2\pi}}\ee^{\theta x-\frac12x^2}\,\dd x$.
+& \mk{M}{1} & \\
+$\theta x-\tfrac12x^2=-\tfrac12(x-\theta)^2+\tfrac12\theta^2$,
+& \mk{M}{1}\mk{A}{1} & Completing the square. \\
+and the remaining integral is that of an $\mathrm N(\theta,1)$ density, equal to 1,
+& \mk{E}{1} & \\
+so $\E(\ee^{\theta X})=\ee^{\frac12\theta^2}$.
+& \mk{A}{1} & \\
+\mpart{(ii)}
+$\E\bigl(\ee^{\theta(aX+bY)}\bigr)=\E(\ee^{a\theta X})\,\E(\ee^{b\theta Y})$ by independence
+& \mk{M}{1}\mk{E}{1} & \\
+$=\ee^{\frac12(a^2+b^2)\theta^2}$.
+& \mk{A}{1} & \\
+A distribution is determined by its moment generating function,
+& \mk{E}{1} & \\
+so $aX+bY$ has the standard normal distribution iff
+& \mk{M}{1} & \\
+$\boxed{a^2+b^2=1}$.
+& \mk{A}{1} & \\
+\mpart{(iii)}
+$Z^\theta=\ee^{\mu\theta+\sigma\theta X}$,
+& \mk{M}{1} & \\
+so $\E(Z^\theta)=\ee^{\mu\theta}\,\E(\ee^{\sigma\theta X})$
+& \mk{A}{1} & \\
+$=\ee^{\mu\theta+\frac12\sigma^2\theta^2}$.
+& \mk{A}{1} & AG \\
+$\theta=1$: $\E(Z)=\ee^{\mu+\frac12\sigma^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\theta=2$: $\E(Z^2)=\ee^{2\mu+2\sigma^2}$,
+& \mk{A}{1} & \\
+$\Var(Z)=\E(Z^2)-[\E(Z)]^2$
+& \mk{M}{1} & \\
+$=\ee^{2\mu+2\sigma^2}-\ee^{2\mu+\sigma^2}$
+& \mk{A}{1} & \\
+$=\ee^{2\mu+\sigma^2}\bigl(\ee^{\sigma^2}-1\bigr)$.
+& \mk{A}{1} & oe \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Quoting the normal m.g.f.\ in (i) without derivation earns M1 A1 at most.
+\item In (ii), matching only mean and variance does not prove that the distribution is normal; the m.g.f.\ (or the
+result that a linear combination of independent normals is normal) is needed for the E1.
+\end{examnotes}
+\verified{the m.g.f.\ and the lognormal mean and variance by quadrature (\texttt{verify\_1997\_S3.py}, Q13).}
+
+%% =====================================================================
+\question{14}{Rectangular plates}
+\provenance{self}{Written for this project.}
+\qsummary{Length and breadth are independent, with means $\mu_1,\mu_2$ and non-zero standard deviations
+$\sigma_1,\sigma_2$. Find the mean and standard deviation of the perimeter and of the area, and show that perimeter and
+area are not independent.}
+
+\begin{marktable}
+\mpart{Perimeter $P=2(L+B)$}
+$\E(P)=2(\mu_1+\mu_2)$.
+& \mk{M}{1}\mk{A}{1} & \\
+By independence $\Var(P)=4(\sigma_1^2+\sigma_2^2)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so the standard deviation is $2\sqrt{\sigma_1^2+\sigma_2^2}$.
+& \mk{A}{1} & \\
+\mpart{Area $A=LB$}
+$\E(A)=\E(L)\,\E(B)=\mu_1\mu_2$, by independence.
+& \mk{M}{1}\mk{A}{1} & \\
+$\E(A^2)=\E(L^2)\,\E(B^2)=(\mu_1^2+\sigma_1^2)(\mu_2^2+\sigma_2^2)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so the standard deviation is $\sqrt{\mu_1^2\sigma_2^2+\mu_2^2\sigma_1^2+\sigma_1^2\sigma_2^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Dependence}
+If $P$ and $A$ were independent we would have $\E(PA)=\E(P)\,\E(A)$.
+& \mk{M}{1}\mk{E}{1}\mk{B}{1} & B1: so it suffices that the covariance is non-zero. \\
+$\E(PA)=2\,\E(L^2B+LB^2)$
+& \mk{M}{1} & \\
+$=2\bigl[(\mu_1^2+\sigma_1^2)\mu_2+\mu_1(\mu_2^2+\sigma_2^2)\bigr]$,
+& \mk{A}{1} & \\
+and $\E(P)\E(A)=2(\mu_1^2\mu_2+\mu_1\mu_2^2)$.
+& \mk{A}{1} & \\
+So $\mathrm{Cov}(P,A)=2(\mu_2\sigma_1^2+\mu_1\sigma_2^2)$.
+& \mk{A}{1} & \\
+Lengths are positive, so $\mu_1,\mu_2>0$, and $\sigma_1,\sigma_2\ne0$:
+& \mk{B}{1} & \\
+the covariance is positive, so $P$ and $A$ are not independent.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative: $A\le P^2/16$ always, so knowing that $P$ is small limits $A$. This is a valid idea but needs care to
+show that both events have positive probability; award the 9 dependence marks only for a complete argument.
+\item Showing that $\Var$ or a conditional distribution of $A$ changes with $P$ for a particular distribution does not
+prove the general statement.
+\item No distribution is specified: assuming normality is not needed, and loses marks only if it is used.
+\end{examnotes}
+\verified{all moments and the covariance exactly on a general two-point model
+(\texttt{verify\_1997\_S3.py}, Q14).}
+
+\end{document}
