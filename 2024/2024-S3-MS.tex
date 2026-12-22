@@ -1,0 +1,623 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.0}}
+\raggedbottom
+\addtolength{\textheight}{14mm}
+\setlist[itemize]{itemsep=0pt,topsep=2pt}
+\linespread{0.94}
+\AtBeginDocument{\setlength{\parskip}{3pt}}
+\setpaper{2024}{3}{https://www.ocr.org.uk/Images/725753-2024-past-papers.zip}{}
+\newcommand{\MS}{Cambridge, \emph{Sixth Term Examination Paper Mathematics 3 [9475] 2024: Examiners' Report and Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 3, 2024}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Paper 9475 is in OCR's official archive of the 2024
+STEP papers (file \emph{STEP 3 2024 Question Paper.pdf} inside the zip):\\
+{\footnotesize\url{https://www.ocr.org.uk/Images/725753-2024-past-papers.zip}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, in \MS{} (48 pages), read from
+the same official OCR zip.\\
+The mark scheme pages and the report on every question were read. The marks are the official ones (the official G
+marks, for graphs and diagrams, are shown here as B; a starred mark, for a printed answer, is marked AG). The working
+has been written out in full for this project. The official scheme prints no marker guidance, so the guidance column is
+this project's. Where the official scheme has a slip or a gap, the correct working is given and the difference is
+stated. Notes marked ``project note'' are this project's additions, not Cambridge's. Final answers and key
+intermediate results were checked by computer algebra, numerical computation or simulation
+(\texttt{2024/verify/verify\_2024\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{93}{70}{57}{34}{11.35&35.12&51.56&83.47}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2024} (\url{https://www.ocr.org.uk/Images/716229-explanation-of-results-for-step-2024.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata in the official scheme}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count. No misprint was found in the question paper. The official scheme has these slips and gaps:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q3(ii)(b), wrong value.} It gives the maximum as $\bigl(\frac12,\ln3-1\bigr)=\bigl(\frac12,\ln\frac32\bigr)$.
+$\ln3-1=\ln(3/\ee)\approx0.099$, not $\ln\frac32\approx0.405$. The first form is correct.
+\item \textbf{Q5(iv), misprint:} the product printed as ``$N=\dots$'' is $\vect M\vect N$.
+\item \textbf{Q8(iv), gap.} It does not say why the points where the two lines meet $C_2$ also lie on $C_1$. The step is
+given below.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\newpage
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.25\linewidth} p{0.60\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Partial fractions and series & $\frac{\pi^2}{6}-1$; $\frac{\pi^2}{12}-\frac58$.\\
+2 & Modulus inequalities & $[0,8]$; $x\le0$ or $x\ge8$; $(m,c)=(2,-1)$ or $(-2,1)$; $p=-4$, $q=-15$, $m=-2$, $c=20$.\\
+3 & $(1+1/x)^{x+c}$ & negative gradient of $g$ for $x>\frac{c}{1-2c}$; maximum $\ln3-1$ at $x=\frac12$ when $c=\frac14$.\\
+4 & Tangents to a parabola & meet at $\bigl(\frac{p+q}{2},\frac{pq}{4a}\bigr)$; angle $30^\circ$.\\
+5 & Trace and determinant & $\vect M=\begin{pmatrix}A-\frac12Ct^2 & B+\frac12(A-D)t^2-\frac14Ct^4\\ C & D+\frac12Ct^2\end{pmatrix}$; no.\\
+6 & Controlled linear systems & $u=\dfrac{2x_0\ee^{2T}}{1-\ee^{2T}}$; $u=\dfrac{z_0}{1-\ee^{T}}$.\\
+7 & $\ee^2$ is irrational & proofs.\\
+8 & Line pairs through $C_1\cap C_2$ & four distinct points if and only if $s<-\frac34$.\\
+9 & Three smooth spheres & no strike of $C$ for any $\alpha$ if $h>8r/\sqrt3$.\\
+10 & Two stacked cubes & $x=\dfrac{Ph}{\rho a^3g}$; e.g. $h=\frac38$, $\mu=\frac34$.\\
+11 & Larger of heads and tails & $\E(X)=n\bigl(1+2^{-2n}\binom{2n}{n}\bigr)$; choose $n=1$.\\
+12 & Distance of a random point & $\E(R)=\frac13\bigl(\sqrt2+\ln(\sqrt2+1)\bigr)$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Partial fractions and telescoping series}
+\provenance{official}{\MS, Q1. Working written out here.}
+\qsummary{Using $\sum 1/r^2=\pi^2/6$, sum $1/(r^2(r+1))$ and $1/(r^2(r+1)(r+2))$, and relate the sum of
+$1/(r^2(r+1)^2)$ to the first of these.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac1{r+1}-\dfrac1r+\dfrac1{r^2}=\dfrac{r^2-r(r+1)+(r+1)}{r^2(r+1)}=\dfrac1{r^2(r+1)}$ & \mk{B}{1} & AG.\\
+$\displaystyle\sum_{r=1}^N\frac1{r^2(r+1)}=\sum_{r=2}^{N+1}\frac1r-\sum_{r=1}^N\frac1r+\sum_{r=1}^N\frac1{r^2}$ & \mk{M}{1} & Telescoping shown.\\
+$=S_N-1+\dfrac1{N+1}$ & \mk{A}{1} & AG.\\
+As $N\to\infty$, $\frac1{N+1}\to0$ and $S_N\to\frac{\pi^2}6$, so the sum is $\frac{\pi^2}{6}-1$. & \mk{B}{1} & AG.\\
+\mpart{(ii)}
+$\dfrac{1}{r^2(r+1)(r+2)}=\dfrac Ar+\dfrac B{r^2}+\dfrac C{r+1}+\dfrac D{r+2}$ & \mk{M}{1} & Correct form.\\
+$r=0,-1,-2$ and the $r^3$ terms & \mk{M}{1} & \\
+$A=-\frac34$, $B=\frac12$, $C=1$, $D=-\frac14$ & \mk{A}{1} & \\
+$\displaystyle\sum_{r=1}^N=-\frac34\sum_{r=1}^N\frac1r+\frac12S_N+\sum_{r=2}^{N+1}\frac1r-\frac14\sum_{r=3}^{N+2}\frac1r$ & \mk{M}{1} & Re-indexes.\\
+$=-\frac34-\frac38+\frac12S_N+\frac12+\dfrac1{N+1}-\dfrac{1}{4(N+1)}-\dfrac1{4(N+2)}$ & \mk{dM}{1}\mk{A}{1} & A1 ft on $A$--$D$.\\
+$=\dfrac12S_N+\dfrac{3}{4(N+1)}-\dfrac{1}{4(N+2)}-\dfrac58$; let $N\to\infty$ & \mk{M}{1} & \\
+Sum $=\dfrac{\pi^2}{12}-\dfrac58$ & \mk{A}{1} & \\
+\mpart{(iii)}
+$\dfrac1{r^2(r+1)^2}=\dfrac Ar+\dfrac B{r^2}+\dfrac C{r+1}+\dfrac D{(r+1)^2}$ & \mk{M}{1} & \\
+$r=0,-1$ and two coefficients & \mk{M}{1} & \\
+$=-\dfrac2r+\dfrac1{r^2}+\dfrac2{r+1}+\dfrac1{(r+1)^2}$ & \mk{A}{1} & \\
+$\displaystyle\sum_{r=1}^N=\sum_{r=1}^N\Bigl(-\frac2r+\frac1{r^2}\Bigr)+\sum_{r=2}^{N+1}\Bigl(\frac2r+\frac1{r^2}\Bigr)$ & \mk{M}{1} & \\
+$=2S_N-3+\dfrac2{N+1}+\dfrac1{(N+1)^2}$ & \mk{A}{1} & \\
+By (i), $S_N=\displaystyle\sum_{r=1}^N\frac1{r^2(r+1)}+1-\frac1{N+1}$, so & \mk{M}{1} & \\
+$\displaystyle\sum_{r=1}^N\frac1{r^2(r+1)^2}=2\sum_{r=1}^N\frac1{r^2(r+1)}-1+\frac1{(N+1)^2}$ & \mk{A}{1} & \\
+Letting $N\to\infty$ gives the result. & \mk{B}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: limits and cancellation were often explained poorly; treating the harmonic series as
+convergent, or ``substituting $\infty$'', lost marks. A neat route for (iii): the difference of the two sides of
+$\sum\frac1{r^2(r+1)^2}-\sum\frac2{r^2(r+1)}=-1$ is $\sum\bigl(\frac1{(r+1)^2}-\frac1{r^2}\bigr)$.
+\end{examnotes}
+\verified{both decompositions symbolically; the partial-sum formulae exactly for $N\le40$; the three limits numerically.}
+
+%% =====================================================================
+\question{2}{Inequalities with square roots and moduli}
+\provenance{official}{\MS, Q2. Working written out here; sketches redrawn.}
+\qsummary{Solve two inequalities between $\sqrt{4x^2-8x+64}$ and a modulus, find and sketch the asymptotic behaviour of
+the root, then choose constants so that two further inequalities have prescribed solution sets.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+Both sides are non-negative, so square: $4x^2-8x+64\le(x+8)^2$, i.e. $3x(x-8)\le0$ & \mk{M}{1} & $4(x-1)^2+60>0$.\\
+Sketch of the quadratic, or consideration of intervals (or: critical values and a sketch of both graphs) & \mk{M}{1} & Official: G1 or M1.\\
+$0\le x\le8$ & \mk{A}{1} & \\
+\mpart{(i)(b)}
+$4x^2-8x+64\le(3x-8)^2$, i.e. $5x(x-8)\ge0$ & \mk{M}{1} & \\
+Sketch or intervals & \mk{M}{1} & \\
+$x\le0$ or $x\ge8$ & \mk{A}{1} & \\
+\mpart{(ii)(a)}
+$\bigl(\sqrt{\cdot}+2(x-1)\bigr)f(x)=4x^2-8x+64-4(x-1)^2=60$, so
+$f(x)=\dfrac{60}{\sqrt{4x^2-8x+64}+2(x-1)}\to0$ as $x\to\infty$. & \mk{E}{1} & AG. Cancelling leading terms alone does not score.\\
+\mpart{(ii)(b)}
+Curve: minimum $(1,\sqrt{60})$, symmetric about $x=1$, lying above $y=2(x-1)$ & \mk{B}{1} & \\
+and approaching it as $x\to\infty$. & \mk{B}{1} & \\
+\mpart{(iii)}
+A critical value at $3$: $\sqrt{36-15+4}=5=|3m+c|$, so $3m+c=\pm5$ & \mk{M}{1} & \\
+Only one critical value, so the $x^2$ terms cancel: & \mk{dM}{1} & $m=\pm2$.\\
+$m=2,\ c=-1$ (or $m=-2,\ c=1$) & \mk{A}{1} & One pair is enough.\\
+Check: $4x^2-5x+4\le(2x-1)^2\iff x\ge3$ & \mk{M}{1} & \\
+Sketch showing a single crossing at $x=3$. & \mk{B}{1} & \\
+\mpart{(iv)}
+Four critical values need $x^2+px+q$ to cross the $x$-axis. & \mk{E}{1} & \\
+$x^2+px+q=mx+c$ has roots $-5,7$: $p-m=-2$, $q-c=-35$ & \mk{M}{1}\mk{A}{1} & Outer roots.\\
+$-(x^2+px+q)=mx+c$ has roots $1,5$: $p+m=-6$, $q+c=5$ & \mk{B}{1} & Inner roots.\\
+$p=-4$, $q=-15$, $m=-2$, $c=20$ & \mk{A}{1} & \\
+Sketch of $y=|x^2-4x-15|$ and $y=20-2x$ with four crossings. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.47\linewidth,height=2.8cm,axis lines=middle,xmin=-9,xmax=11,ymin=-6,ymax=24,
+  title={\footnotesize (ii)(b)},xtick={1},ytick={7.746},yticklabels={$\sqrt{60}$},ticklabel style={font=\scriptsize}]
+\addplot[thick,domain=-9:11,samples=121] {sqrt(4*x^2-8*x+64)};
+\addplot[dashed,domain=-2:11] {2*x-2};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.47\linewidth,height=2.8cm,axis lines=middle,xmin=-7.5,xmax=9.5,ymin=-4,ymax=34,
+  title={\footnotesize (iv)},xtick={-5,1,5,7},ytick={20},ticklabel style={font=\scriptsize}]
+\addplot[thick,domain=-7.5:9.5,samples=341] {abs(x^2-4*x-15)};
+\addplot[domain=-7:9.5] {20-2*x};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: (i) often lacked the remark that both sides are non-negative before squaring; sketches in
+(ii)(b) needed the asymptote and the symmetry about $x=1$; in (iv) the four roots were often attached to the wrong sign
+of the quadratic.
+\end{examnotes}
+\verified{every solution set by sampling; the limit; the stated constants give exactly the required sets.}
+
+%% =====================================================================
+\question{3}{Monotonicity of $(1+1/x)^{x+c}$}
+\provenance{official}{\MS, Q3. Working written out here; sketches redrawn and one wrong value corrected.}
+\qsummary{For $x>0$ study the sign of the gradient of $g(x)=\ln(1+\frac1x)-\frac{x+c}{x(x+1)}$, sketch $g$ for two
+values of $c$, and use it to decide the monotonicity of $(1+1/x)^{x+c}$.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+$g'(x)=\dfrac1{x+1}-\dfrac1x-\dfrac{x(x+1)-(x+c)(2x+1)}{x^2(x+1)^2}$ & \mk{M}{1} & \\
+$=\dfrac{(2c-1)x+c}{x^2(x+1)^2}$ & \mk{A}{1} & \\
+$c\ge\frac12$: $(2c-1)x\ge0$ and $c>0$, the denominator is positive, so $g'>0$. & \mk{E}{1} & AG.\\
+\mpart{(i)(b)}
+$0\le c<\frac12$: $g'<0$ when $x>\dfrac{c}{1-2c}$ & \mk{B}{1} & Inequality reverses.\\
+\mpart{(ii)(a) $c=\frac34$}
+$g$ is increasing by (i)(a), and $g\to-\infty$ as $x\to0$ & \mk{E}{1} & \\
+gradient $\to\infty$ as $x\to0$ and $\to0$ as $x\to\infty$ & \mk{E}{1} & \\
+$g\to0$ as $x\to\infty$ & \mk{E}{1} & \\
+Sketch: rises from $-\infty$ towards the asymptote $y=0$, always below it. & \mk{B}{1} & \\
+\mpart{(ii)(b) $c=\frac14$}
+Gradient negative for $x>\frac12$ (by (i)(b)) & \mk{B}{1} & \\
+zero at $x=\frac12$, positive for $x<\frac12$; $\to0$ as $x\to\infty$, $\to\infty$ as $x\to0$ & \mk{B}{1} & \\
+Maximum at $x=\frac12$: $g=\ln3-\dfrac{3/4}{3/4}$ & \mk{M}{1} & \\
+$=\ln3-1>0$, above the axis & \mk{A}{1} & Official adds ``$=\ln\frac32$'': wrong.\\
+Sketch: from $-\infty$, one crossing, maximum $(\frac12,\ln3-1)$, then down to $0^+$. & \mk{B}{1} & \\
+\mpart{(iii)}
+$\ln f=(x+c)\ln\bigl(1+\frac1x\bigr)$, so $\dfrac{f'}{f}=\ln\Bigl(1+\dfrac1x\Bigr)-\dfrac{x+c}{x(x+1)}=g(x)$ & \mk{M}{1}\mk{A}{1} & $f'=fg$.\\
+(a) $f>0$; for $c\ge\frac12$, $g$ increases to $0$, so $g<0$, $f'<0$: decreasing. & \mk{E}{1} & Must state $f>0$.\\
+(b) $0<c<\frac12$: $g\to-\infty$ at $0$ and its maximum is positive, so $g=0$ for some $x>0$, changing sign: a turning point. & \mk{E}{1} & \\
+(c) $c=0$: $g'(x)=\dfrac{-1}{x(x+1)^2}<0$, & \mk{E}{1} & \\
+$g\to\infty$ as $x\to0$ and $g\to0$ as $x\to\infty$, so $g>0$ & \mk{E}{1} & \\
+hence $f'>0$: $f$ is increasing. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.47\linewidth,height=2.65cm,axis lines=middle,xmin=0,xmax=4,ymin=-0.62,ymax=0.14,
+  title={\footnotesize $c=\frac34$},xtick={1,2,3},ytick={-0.4,-0.2},ticklabel style={font=\scriptsize},xlabel={$x$}]
+\addplot[thick,domain=0.12:4,samples=200] {ln(1+1/x)-(x+0.75)/(x*(x+1))};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.47\linewidth,height=2.65cm,axis lines=middle,xmin=0,xmax=4,ymin=-0.2,ymax=0.14,
+  title={\footnotesize $c=\frac14$},xtick={0.5,2},ytick={0.0986},yticklabels={$\ln3-1$},ticklabel style={font=\scriptsize},xlabel={$x$}]
+\addplot[thick,domain=0.13:4,samples=300] {ln(1+1/x)-(x+0.25)/(x*(x+1))};
+\addplot[dotted] coordinates {(0.5,0) (0.5,0.0986) (0,0.0986)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: justification of the positive gradient in (i) and of the asymptotes in (ii) was often missing;
+forgetting to say $f>0$ was the common loss in (iii).
+\end{examnotes}
+\verified{$g'$ symbolically; signs and the maximum numerically; monotonicity of $f$ on a grid for several $c$.}
+
+%% =====================================================================
+\question{4}{Tangents to a parabola meeting at a fixed angle}
+\provenance{official}{\MS, Q4. Working written out here.}
+\qsummary{Derive the gradient condition for two lines at $45^\circ$. For the parabola $4ay=x^2$, find where two
+tangents meet, show that tangents at $45^\circ$ meet on a given hyperbola, and find the angle for a second hyperbola.}
+
+\begin{marktable}
+\mpart{(i)}
+$m_i=\tan\theta_i$, $-\frac\pi2<\theta_i\le\frac\pi2$; an acute angle of $45^\circ$ means
+$\theta_1-\theta_2=\pm\frac\pi4$ or $\pm\frac{3\pi}4$ & \mk{M}{1} & Cases must be covered.\\
+so $\tan(\theta_1-\theta_2)=\pm1$, and $\tan(\theta_1-\theta_2)=\dfrac{\tan\theta_1-\tan\theta_2}{1+\tan\theta_1\tan\theta_2}$ & \mk{M}{1} & \\
+$\dfrac{m_1-m_2}{1+m_1m_2}=\pm1$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$y'=\frac{x}{2a}$; tangent at $x=p$: $4ay+p^2=2px$ & \mk{M}{1} & \\
+Tangents at $p,q$ meet where $2(p-q)x=p^2-q^2$ & \mk{M}{1} & \\
+$p\ne q$, so $x=\frac12(p+q)$ & \mk{A}{1} & AG.\\
+$y=\dfrac{pq}{4a}$ & \mk{A}{1} & \\
+At $45^\circ$: $\dfrac{\frac p{2a}-\frac q{2a}}{1+\frac{pq}{4a^2}}=\pm1$ & \mk{M}{1}\mk{M}{1} & Gradients, then (i).\\
+$2a(p-q)=\pm(4a^2+pq)$, so $(4a^2+pq)^2=4a^2\bigl((p+q)^2-4pq\bigr)$ & \mk{M}{1} & \\
+Put $p+q=2x$, $pq=4ay$: $(4a^2+4ay)^2=4a^2(4x^2-16ay)$ & \mk{M}{1} & \\
+$(a+y)^2=x^2-4ay$ & \mk{M}{1} & \\
+$(y+3a)^2=8a^2+x^2$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+On $(y+7a)^2=48a^2+3x^2$: $\bigl(\frac{pq}{4a}+7a\bigr)^2=48a^2+\frac34(p+q)^2$ & \mk{M}{1} & \\
+$p^2q^2+56a^2pq+784a^4=768a^4+12a^2(p-q)^2+48a^2pq$ & \mk{M}{1} & In terms of $p-q$.\\
+$p^2q^2+8a^2pq+16a^4=12a^2(p-q)^2$ & \mk{M}{1}\mk{A}{1} & \\
+$(pq+4a^2)^2=3\bigl(2a(p-q)\bigr)^2$, so $\dfrac{\frac p{2a}-\frac q{2a}}{1+\frac{pq}{4a^2}}=\pm\dfrac1{\sqrt3}$ & \mk{M}{1}\mk{A}{1} & \\
+The acute angle is constant: $30^\circ$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: in (i) the angles were often undefined and the cases missed; $p\ne q$ was often not used; (iii)
+was frequently guessed.
+\end{examnotes}
+\verified{the intersection and both loci symbolically; the angle for random tangent pairs on each curve.}
+
+%% =====================================================================
+\question{5}{Trace, determinant and matrix differential equations}
+\provenance{official}{\MS, Q5. Working written out here; final matrix stated in the question's notation.}
+\qsummary{For $2\times2$ matrices prove trace identities and a formula for the derivative of a determinant; apply them
+to $\vect M'=\vect{MN}-\vect{NM}$, solving one case, and decide whether constant trace under $\vect M'=\vect{MN}$ forces
+$\operatorname{tr}\vect N=0$.}
+
+\begin{marktable}
+\mpart{(i)}
+With $\vect M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$, $\vect N=\begin{pmatrix}e&f\\g&h\end{pmatrix}$:
+$\operatorname{tr}(\vect{MN})=ae+bg+cf+dh$ & \mk{M}{1} & Diagonal entries suffice.\\
+$=ea+fc+gb+hd=\operatorname{tr}(\vect{NM})$ & \mk{A}{1} & \\
+$\operatorname{tr}(\vect M+\vect N)=\operatorname{tr}\vect M+\operatorname{tr}\vect N$ & \mk{B}{1} & Often omitted.\\
+\mpart{(ii)}
+$\dfrac{(\det\vect M)'}{\det\vect M}=\dfrac{a\dot d+\dot ad-b\dot c-\dot bc}{ad-bc}$ & \mk{M}{1} & \\
+$\vect M^{-1}\dot{\vect M}=\dfrac1{ad-bc}\begin{pmatrix}d\dot a-b\dot c & d\dot b-b\dot d\\ a\dot c-c\dot a & a\dot d-c\dot b\end{pmatrix}$ & \mk{M}{1} & \\
+whose trace is the expression above. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\operatorname{tr}(\vect M^{-1}\dot{\vect M})=\operatorname{tr}\vect N-\operatorname{tr}(\vect M^{-1}\vect{NM})=0$ by (i), so $\det\vect M$ is constant. & \mk{E}{1} & \\
+$(\operatorname{tr}\vect M)'=\operatorname{tr}\dot{\vect M}=\operatorname{tr}(\vect{MN})-\operatorname{tr}(\vect{NM})=0$ & \mk{E}{1} & \\
+$\operatorname{tr}(\vect M^2)=a^2+2bc+d^2$ & \mk{M}{1} & \\
+$=(\operatorname{tr}\vect M)^2-2\det\vect M$ & \mk{A}{1} & \\
+so it too is constant. & \mk{E}{1} & \\
+Write $\vect M=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}$: then
+$\dot{\vect M}=\vect{MN}-\vect{NM}=\begin{pmatrix}-\gamma t&(\alpha-\delta)t\\0&\gamma t\end{pmatrix}$ & \mk{M}{1}\mk{A}{1} & $A,\dots,D$ are initial values.\\
+$\gamma=C$ & \mk{A}{1} & \\
+$\alpha=A-\frac12Ct^2$, $\delta=D+\frac12Ct^2$ & \mk{A}{1} & \\
+$\dot\beta=(\alpha-\delta)t=(A-D)t-Ct^3$ & \mk{M}{1} & \\
+$\beta=B+\frac12(A-D)t^2-\frac14Ct^4$ & \mk{A}{1} & \\
+\mpart{(iv)}
+\textbf{No.} E.g. $\vect M=\begin{pmatrix}\ee^t&1+\ee^t\\\ee^t&1-\ee^t\end{pmatrix}$, $\vect N=\begin{pmatrix}1&-\ee^{-t}\\0&1\end{pmatrix}$ & \mk{M}{1} & An explicit example.\\
+$\vect{MN}=\begin{pmatrix}\ee^t&\ee^t\\\ee^t&-\ee^t\end{pmatrix}=\dot{\vect M}$ & \mk{A}{1} & \\
+$\operatorname{tr}\vect M=1$, constant and non-zero, but $\operatorname{tr}\vect N=2$. & \mk{A}{1} & Also $\det\vect M=-2\ee^{2t}\ne0$.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: common errors were treating matrix products as commutative, treating the initial values as
+constants of the solution, and differentiating $\vect M^2$ like a scalar square. In (iv) a counterexample must satisfy
+all the conditions; very few gave one.
+\end{examnotes}
+\verified{(i), (ii) and $\operatorname{tr}(\vect M^2)$ symbolically; the solution of (iii) satisfies the equation and
+initial condition; every property of the counterexample.}
+
+%% =====================================================================
+\question{6}{Steering linear systems to the origin}
+\provenance{official}{\MS, Q6. Working written out here.}
+\qsummary{Two- and three-dimensional linear systems driven by a common control $u(t)$: show which initial positions can
+reach the origin, and find a constant $u$ that brings the particle there at a given time.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+$\dfrac{\dd}{\dd t}(x-y)=-2(x-y)$ & \mk{M}{1} & $u$ cancels.\\
+$x-y=A\ee^{-2t}$ & \mk{A}{1} & \\
+If $x=y=0$ at some $t>0$ then $A=0$ & \mk{A}{1} & \\
+so at $t=0$, $x_0=y_0$. & \mk{E}{1} & AG.\\
+\mpart{(i)(b)}
+$x_0=y_0$ gives $A=0$, so $x=y$ for all $t$ & \mk{E}{1} & \\
+and $\dot x=2x+u$: $x=-\frac u2+k\ee^{2t}$ & \mk{M}{1}\mk{A}{1} & \\
+$x(0)=x_0$, $x(T)=0$ & \mk{dM}{1} & \\
+$u=\dfrac{2x_0\ee^{2T}}{1-\ee^{2T}}$ & \mk{A}{1} & \\
+\mpart{(ii)(a)}
+$\dfrac{\dd}{\dd t}(x-2y+z)=-(x-2y+z)$ & \mk{M}{1} & \\
+$x-2y+z=A\ee^{-t}$ & \mk{A}{1} & \\
+At the origin at some $t>0$, so $A=0$ and $x_0-2y_0+z_0=0$. & \mk{E}{1} & AG.\\
+\mpart{(ii)(b)}
+By (a), $2y=x+z$ for all $t$, & \mk{E}{1} & \\
+so $\dot x=2x-3z+u$, $\dot z=-z+u$, and $\dfrac{\dd}{\dd t}(x-z)=2(x-z)$ & \mk{M}{1} & \\
+$x-z=B\ee^{2t}$ & \mk{A}{1} & \\
+$B=0$, so $x=y=z$ for all $t$ and $x_0=y_0=z_0$. & \mk{E}{1} & AG.\\
+\mpart{(ii)(c)}
+With $x_0=y_0=z_0$, $x=y=z$ and $\dot z=-z+u$ & \mk{M}{1} & \\
+$z=u+k\ee^{-t}$ & \mk{A}{1} & \\
+$z(0)=z_0$, $z(T)=0$: $z_0=u+k$, $0=u+k\ee^{-T}$ & \mk{dM}{1} & \\
+$u=\dfrac{z_0}{1-\ee^{T}}$ & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: substituting $x=y=0$ into the differential equations and then integrating scored nothing; many
+did not go on from $x=y$ to $x_0=y_0$.
+\end{examnotes}
+\verified{the combinations symbolically; both controls by numerical integration of the full systems.}
+
+%% =====================================================================
+\question{7}{Irrationality of $\ee^2$}
+\provenance{official}{\MS, Q7. Working written out here.}
+\qsummary{Bound two series $f(n)$ and $g(n)$ of reciprocals of rising products, relate them to $(2n)!\,\ee$ and
+$(2n)!/\ee$, and deduce that $\ee^2$ is irrational.}
+
+\begin{marktable}
+\mpart{(i)}
+Every term is positive, so $f(n)>0$. & \mk{E}{1} & \\
+$\dfrac1{(n+1)\cdots(n+r)}\le\dfrac1{(n+1)^r}$, with $<$ for $r\ge2$ & \mk{M}{1} & Term-by-term comparison.\\
+$f(n)<\displaystyle\sum_{r=1}^\infty\frac1{(n+1)^r}=\frac{1/(n+1)}{1-1/(n+1)}=\frac1n$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Pair the terms: $(t_1-t_2)+(t_3-t_4)+\dots$, where $t_r=\frac{1}{(n+1)\cdots(n+r)}$ decreases & \mk{M}{1} & \\
+every bracket is positive, so $g(n)>0$. & \mk{A}{1} & AG.\\
+Also $g(n)=t_1-(t_2-t_3)-(t_4-t_5)-\dots$ & \mk{M}{1} & \\
+so $g(n)<t_1=\dfrac1{n+1}$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$(2n)!\,\ee-f(2n)=(2n)!\displaystyle\sum_{k=0}^\infty\frac1{k!}-f(2n)$ & \mk{M}{1}\mk{A}{1} & \\
+The terms with $k>2n$ are exactly the terms of $f(2n)$, leaving $\displaystyle\sum_{k=0}^{2n}\frac{(2n)!}{k!}$, an integer. & \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{(2n)!}{\ee}+g(2n)=(2n)!\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{k!}+g(2n)$ & \mk{M}{1}\mk{A}{1} & Use $\ee^{-1}$.\\
+The terms with $k>2n$ are exactly $-g(2n)$, leaving $\displaystyle\sum_{k=0}^{2n}(-1)^k\frac{(2n)!}{k!}$, an integer. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{(iv)}
+$q\bigl((2n)!\,\ee-f(2n)\bigr)$ and $p\Bigl(\dfrac{(2n)!}\ee+g(2n)\Bigr)$ are integers; their difference is
+$(2n)!\Bigl(\dfrac p\ee-q\ee\Bigr)+p\,g(2n)+q\,f(2n)$ & \mk{M}{1} & \\
+and $q\ee=p/\ee$, so $q f(2n)+p g(2n)$ is an integer. & \mk{A}{1} & AG.\\
+\mpart{(v)}
+Take $n=\max(p,q)$: $p\,g(2n)<\dfrac{p}{2n+1}<\dfrac12$ and $q\,f(2n)<\dfrac{q}{2n}\le\dfrac12$ & \mk{M}{1} & A suitable $n$ is essential.\\
+so $0<q f(2n)+p g(2n)<1$, & \mk{A}{1} & \\
+which is not an integer. So no positive integers have $q\ee=p/\ee$, i.e. $\ee^2\ne p/q$: $\ee^2$ is irrational. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: in (i), (ii) the geometric series and the pairing were often asserted without justification;
+in (iii) $\ee^{-1}$ was sometimes expanded as the reciprocal of the series for $\ee$; in (v) choosing $n$ was the
+difficulty.
+\end{examnotes}
+\verified{the bounds and both integer identities to high precision for $n\le12$.}
+
+%% =====================================================================
+\question{8}{Line pairs through the intersections of two parabolas}
+\provenance{official}{\MS, Q8. Working written out here; one missing step in (iv) supplied.}
+\qsummary{Characterise equations $y^2-x^2+py+qx+r=0$ representing two lines of gradients $\pm1$; use one such
+combination of $x=y^2+2sy+s(s+1)$ and $y=x^2$ to show they meet in four distinct points exactly when $s<-\frac34$.}
+
+\begin{marktable}
+\mpart{(i)}
+The product is $0$ if and only if $y=x-3$ or $y=-x+5$: two lines of gradients $1$, $-1$. & \mk{E}{1} & \\
+Such a pair is $(y-x+a)(y+x+b)=0$, and $y^2-x^2+py+qx+r=0$ is one if and only if & \mk{M}{1} & \\
+$a+b=p$, $a-b=q$, $ab=r$ & \mk{A}{1} & \\
+$a=\frac12(p+q)$, $b=\frac12(p-q)$, so $\frac14(p+q)(p-q)=r$ & \mk{M}{1} & Both directions.\\
+$p^2-q^2=4r$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+On $C_1$: $y^2+2sy+s(s+1)-x=0$ & \mk{E}{1} & \\
+On $C_2$: $k(y-x^2)=0$; so a common point satisfies the sum for every $k$. & \mk{E}{1} & \\
+$k=1$: $y^2-x^2+(2s+1)y-x+s(s+1)=0$ & \mk{M}{1} & \\
+$(2s+1)^2-(-1)^2=4s(s+1)$, the condition in (i): a pair of lines containing all four points. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Four distinct common points lie on this line pair and on $C_2$ & \mk{E}{1} & \\
+$(y+x+s+1)(y-x+s)=0$ & \mk{B}{1} & \\
+Each line meets $C_2$ at most twice, so each must meet it in two distinct points. & \mk{E}{1} & \\
+$x^2+x+s+1=0$ has two roots: $1-4(s+1)>0$, so $s<-\frac34$ & \mk{M}{1}\mk{A}{1} & \\
+$x^2-x+s=0$: $1-4s>0$, $s<\frac14$. Both are needed, so $s<-\frac34$. & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+If $s<-\frac34$ both quadratics have two distinct roots, & \mk{E}{1} & \\
+giving two points of $C_2$ on each line. At such a point $y=x^2$ and the $k=1$ equation holds, so the $C_1$ equation
+holds too: the points are common to $C_1$ and $C_2$. They are four distinct points unless one is where the lines cross.
+& \mk{E}{1} & Project note: state the $C_1$ step.\\
+The lines cross at $\bigl(-\frac12,-\frac{2s+1}2\bigr)$ & \mk{M}{1} & \\
+which is on $C_2$ only if $-\frac{2s+1}{2}=\frac14$, i.e. $s=-\frac34$ & \mk{A}{1} & \\
+excluded. So there are four distinct points. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the direction of implication caused trouble in (iii) and (iv); sign errors in the
+factorisation were common.
+\end{examnotes}
+\verified{the factorisation; the number of real intersection points of $C_1$ and $C_2$ for a range of $s$ on both sides of
+$-\frac34$.}
+
+%% =====================================================================
+\question{9}{An oblique collision and a third sphere}
+\provenance{official}{\MS, Q9. Working written out here; diagrams redrawn.}
+\qsummary{Sphere $B$, moving parallel to the $x$-axis at speed $u$, strikes an equal sphere $A$ at rest obliquely
+($e=\frac13$). Find $B$'s velocity and where it crosses the $y$-axis, and conditions for it to miss a third sphere
+there.}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.68]
+\draw[->] (-1.6,0) -- (5.6,0) node[right]{$x$}; \draw[->] (0,-1.2) -- (0,2.4) node[above]{$y$};
+\draw (0,0) circle (1); \draw (30:2) circle (1); \draw (4.6,1) circle (1);
+\draw[dashed] (0,1) -- (5.4,1); \draw[dashed] (0,0) -- (30:2);
+\draw (0.6,0) arc (0:30:0.6); \node at (0.8,0.2) {\footnotesize$\alpha$};
+\draw[->,thick] (4.6,1) -- node[above]{$u$} (3.7,1);
+\node at (-0.4,-0.4) {$A$}; \node at (5.0,1.45) {$B$};
+\end{tikzpicture}
+\end{center}
+
+\begingroup\small
+\begin{marktable}
+\mpart{Diagram}
+Spheres at impact with the line of centres at angle $\alpha$ to the $x$-axis. & \mk{B}{1} & \\
+\mpart{(i)}
+Let $B$'s velocity along the line of centres (towards $A$) be $X$ and $A$'s be $w$: $u\cos\alpha=X+w$ & \mk{M}{1} & Momentum.\\
+$w-X=\frac13u\cos\alpha$, so $X=\frac13u\cos\alpha$ & \mk{M}{1} & Restitution.\\
+Perpendicular to the line of centres $B$'s component is unchanged: $u\sin\alpha$ & \mk{M}{1} & Smooth spheres.\\
+Resolve: velocity $=X\begin{pmatrix}-\cos\alpha\\-\sin\alpha\end{pmatrix}+u\sin\alpha\begin{pmatrix}-\sin\alpha\\\cos\alpha\end{pmatrix}$ & \mk{M}{1} & \\
+$=\begin{pmatrix}-\frac13u(1+2\sin^2\alpha)\\\frac23u\sin\alpha\cos\alpha\end{pmatrix}$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$B$'s centre starts at $x=2r\cos\alpha$, so it reaches $x=0$ after
+$\dfrac{2r\cos\alpha}{\frac13u(1+2\sin^2\alpha)}$ & \mk{B}{1} & \\
+$Y=2r\sin\alpha+\frac23u\sin\alpha\cos\alpha\times$ this time & \mk{M}{1} & \\
+$=2r(\sin\alpha+\cos\alpha\tan\beta)$, $\tan\beta=\dfrac{2\sin\alpha\cos\alpha}{1+2\sin^2\alpha}$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Diagram: $B$ moves along a line at $\beta$ to the negative $x$-axis; $C$ is on the $y$-axis above $(0,Y)$. & \mk{B}{1} & \\
+Distance from $C$'s centre to that line is $(h-Y)\cos\beta$; no contact if it exceeds $2r$, i.e. $h>Y+2r\sec\beta$. & \mk{E}{1} & AG.\\
+\mpart{(iv)}
+$Y=2r\sec\beta\,(\sin\alpha\cos\beta+\cos\alpha\sin\beta)=2r\sec\beta\sin(\alpha+\beta)$ & \mk{M}{1} & \\
+$\le2r\sec\beta$ & \mk{A}{1} & \\
+Equality needs $\alpha+\beta=\frac\pi2$, i.e. $\tan\beta=\cot\alpha$, giving $2\sin^2\alpha=1+2\sin^2\alpha$:
+impossible. So $Y<2r\sec\beta$. & \mk{E}{1} & AG; strictness.\\
+So by (iii) there is no strike if $h>4r\sec\beta$. & \mk{B}{1} & \\
+The worst case is the greatest $\tan\beta$. & \mk{E}{1} & \\
+$\dfrac{\dd}{\dd\alpha}\tan\beta=\dfrac{2-8\sin^2\alpha}{(1+2\sin^2\alpha)^2}$ & \mk{M}{1}\mk{A}{1} & \\
+Zero at $\sin\alpha=\frac12$: $\tan\beta=\frac1{\sqrt3}$, $\sec\beta=\frac2{\sqrt3}$ (a maximum) & \mk{M}{1} & \\*
+so no strike for any $\alpha$ if $h>\frac{8r}{\sqrt3}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\endgroup
+\qtotal
+\begin{examnotes}
+\item Examiner's report: restitution was often applied to total or horizontal speeds instead of components along the
+line of centres; a diagram with clear sign conventions decided most attempts.
+\end{examnotes}
+\verified{(i)--(ii) by solving the impact in Cartesian components; the clearance of $C$ and the largest $\tan\beta$
+numerically.}
+
+%% =====================================================================
+\question{10}{Two stacked cubes pushed sideways}
+\provenance{official}{\MS, Q10. Working written out here; diagram redrawn.}
+\qsummary{A cube of side $a\le1$ rests centrally on a cube of side $1$; a horizontal force $P$ acts on the upper cube at
+height $h$ above its base. Locate the normal reactions, and decide whether equilibrium breaks by slipping or toppling.}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.82]
+\draw (-1.6,0) -- (5.0,0); \draw[thick] (0,0) rectangle (3.4,2.4); \draw[thick] (0.6,2.4) rectangle (2.8,4.4);
+\draw[->] (-0.6,3.5) -- node[above]{\footnotesize$P$} (0.6,3.5);
+%% contact between the cubes: R and F on the upper cube, equal and opposite on the lower
+\draw[->] (2.35,2.4) -- ++(0,0.8) node[left=-1pt]{\footnotesize$R$}; \draw[->] (2.35,2.4) -- ++(0,-0.8) node[left=-1pt]{\footnotesize$R$};
+\draw[->] (1.15,2.52) -- ++(-1.0,0) node[left=-1pt]{\footnotesize$F$}; \draw[->] (2.7,2.28) -- ++(1.2,0) node[right=-1pt]{\footnotesize$F$};
+\draw[->] (1.7,3.8) -- ++(0,-0.75) node[left=-1pt]{\footnotesize$\rho a^3g$};
+\draw[->] (1.7,1.45) -- ++(0,-0.8) node[left=-1pt]{\footnotesize$\rho g$};
+\draw[->] (2.6,0) -- ++(0,0.95) node[right=-1pt]{\footnotesize$R'$}; \draw[->] (1.0,0.09) -- ++(-1.5,0) node[above]{\footnotesize$F'$};
+\fill (1.7,2.4) circle (1.4pt) node[below=1pt]{\scriptsize$X$}; \fill (1.7,0) circle (1.4pt) node[below]{\scriptsize$Y$};
+\end{tikzpicture}
+\end{center}
+
+\begingroup\small
+\begin{marktable}
+\mpart{(i)}
+Diagram with all forces on both cubes. & \mk{B}{1} & \\
+Upper cube: $R=\rho a^3g$, $F=P$, moments about $X$: $Ph=Rx$ & \mk{M}{1}\mk{A}{1} & $x$: distance of $R$ from $X$.\\
+Lower cube: $R'=R+\rho g$, $F'=F$, moments about $Y$: $R'y=F\cdot1+Rx$ & \mk{M}{1}\mk{A}{1} & \\
+$x=\dfrac{Ph}{\rho a^3g}$ & \mk{B}{1} & \\
+$R'=\rho g(1+a^3)$, so $\rho g(1+a^3)\,y=P+Ph$ & \mk{M}{1} & \\
+$y=\dfrac{P(1+h)}{(1+a^3)\rho g}$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Limiting friction is $\mu R$ above and $\mu R'=\mu(R+\rho g)>\mu R$ below, while both frictions equal $P$: the upper
+contact reaches its limit first. & \mk{E}{1} & AG.\\
+\mpart{(iii)}
+$a=1$: the upper cube slips at $P=\mu\rho g$ & \mk{B}{1} & \\
+Lower edge ($y=\frac12$): $P=\dfrac{\rho g}{1+h}$; upper alone ($x=\frac12$): $P=\dfrac{\rho g}{2h}$, and $2h<1+h$, so
+$\dfrac{\rho g}{2h}>\dfrac{\rho g}{1+h}$ & \mk{M}{1} & Upper topples alone: never first.\\
+Compare $\mu\rho g$ with $\dfrac{\rho g}{1+h}$ & \mk{M}{1} & \\
+slip of upper if $\mu(1+h)<1$; both topple together if $\mu(1+h)>1$. & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+$y=\frac12$ when $P=\dfrac{\rho g(1+a^3)}{2(1+h)}$ & \mk{B}{1} & \\
+$x=\frac a2$ when $P=\dfrac{\rho ga^4}{2h}$ & \mk{B}{1} & \\
+Upper topples first if $\dfrac{a^4}{h}<\dfrac{1+a^3}{1+h}$, i.e. $h\bigl(1+a^3(1-a)\bigr)>a^4$. & \mk{E}{1} & AG.\\
+\mpart{(v)}
+$a=\frac12$: (iv) needs $h>\frac1{17}$ & \mk{B}{1} & \\
+Also need $h<a$ and no slipping first: $\dfrac{\rho ga^4}{2h}<\mu\rho ga^3$ & \mk{M}{1} & \\
+i.e. $h\mu>\frac14$ (with $\mu<1$, so $h>\frac14$) & \mk{A}{1} & \\
+e.g. $h=\frac38$, $\mu=\frac34$. & \mk{B}{1} & Any valid pair.\\
+\end{marktable}
+\endgroup
+\qtotal
+\begin{examnotes}
+\item Examiner's report: in (iii) most did not check that the upper cube cannot topple on its own first.
+\end{examnotes}
+\verified{the moment equations symbolically; the thresholds and the example $h=\frac38$, $\mu=\frac34$.}
+
+%% =====================================================================
+\question{11}{The larger of the numbers of heads and tails}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{Prove a binomial identity, find the expectation of the larger of the numbers of heads and tails in $2n$
+tosses, show $2^{-2n}\binom{2n}n$ decreases, and choose $n$ to maximise expected winnings per pound in a game.}
+
+\begin{marktable}
+\mpart{(i)}
+$r\dbinom{2n}{r}=\dfrac{(2n)!}{(2n-r)!\,(r-1)!}$ & \mk{M}{1} & \\
+$=(2n-r+1)\dfrac{(2n)!}{(2n-r+1)!\,(r-1)!}$ & \mk{M}{1} & \\
+$=(2n+1-r)\dbinom{2n}{2n+1-r}$ & \mk{A}{1} & AG.\\
+$\displaystyle\sum_{r=0}^{2n}r\binom{2n}r=\sum_{r=1}^{n}r\binom{2n}r+\sum_{r=n+1}^{2n}r\binom{2n}r$ & \mk{M}{1} & Starts at $r=1$: the identity needs $r\ge1$.\\
+$=\displaystyle\sum_{r=1}^{n}(2n+1-r)\binom{2n}{2n+1-r}+\sum_{r=n+1}^{2n}r\binom{2n}r$ & \mk{M}{1} & \\
+$t=2n+1-r$: first sum $=\displaystyle\sum_{t=n+1}^{2n}t\binom{2n}{t}$ & \mk{M}{1}\mk{A}{1} & \\
+so the total is $2\displaystyle\sum_{r=n+1}^{2n}r\binom{2n}r$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\E(X)=2\displaystyle\sum_{r=n+1}^{2n}r\binom{2n}r\frac1{2^{2n}}+n\binom{2n}{n}\frac1{2^{2n}}$ & \mk{M}{1}\mk{A}{1} & $X$ is not binomial.\\
+$=\displaystyle\sum_{r=0}^{2n}r\binom{2n}r\frac1{2^{2n}}+n\binom{2n}n\frac1{2^{2n}}$ by (i) & \mk{M}{1}\mk{A}{1} & \\
+The sum is the mean of $\mathrm B(2n,\frac12)$, namely $n$ & \mk{M}{1}\mk{A}{1} & \\
+$\E(X)=n\Bigl(1+\dfrac1{2^{2n}}\dbinom{2n}n\Bigr)$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+With $u_n=2^{-2n}\binom{2n}n$: $\dfrac{u_{n+1}}{u_n}=\dfrac14\cdot\dfrac{(2n+2)!\,n!\,n!}{(n+1)!\,(n+1)!\,(2n)!}$ & \mk{M}{1} & \\
+$=\dfrac{2n+1}{2n+2}<1$ & \mk{A}{1} & \\
+so $u_n$ decreases. & \mk{E}{1} & AG.\\
+\mpart{(iv)}
+Expected winnings per pound $=\E(X)/n=1+u_n$ (profit per pound: $u_n$) & \mk{M}{1} & Per pound, not total.\\
+greatest for $n=1$. & \mk{A}{1} & Choose $n=1$.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: using the identity at $r=0$ and treating $X$ as binomial were the common errors; in (iv) total
+winnings were often maximised.
+\end{examnotes}
+\verified{the identity and sum for $n\le30$; $\E(X)$ by exact enumeration; monotonicity and the choice $n=1$.}
+
+%% =====================================================================
+\question{12}{Distance of a random point in a square from a corner}
+\provenance{official}{\MS, Q12. Working written out here; diagram redrawn.}
+\qsummary{A point is uniform in the unit square and $R$ is its distance from the origin. Find the distribution function
+of $R$, express $\E(R)$ as a single integral over $[1,\sqrt2]$, and evaluate it.}
+
+\begin{center}
+\begin{tikzpicture}[scale=2.6]
+\fill[black!10] (0,0) -- (1,0) -- (1,{sqrt(1.25*1.25-1)}) arc (36.87:53.13:1.25) -- (0,1) -- cycle;
+\draw (0,0) rectangle (1,1); \draw[thick] (1.25,0) arc (0:90:1.25);
+\draw (0,0) -- (36.87:1.25); \draw (0,0) -- (53.13:1.25);
+\node[below left] at (0,0) {$O$}; \node[below] at (1,0) {$A$}; \node[right] at (1,0.75) {$C$};
+\node[above] at (0.75,1) {$D$}; \node[left] at (0,1) {$F$}; \node[below right] at (0.55,0.4) {\footnotesize$r$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+For $1\le r\le\sqrt2$ the region is two triangles of base $1$, height $\sqrt{r^2-1}$, total $\sqrt{r^2-1}$, & \mk{M}{1} & \\
+and a sector of angle $\frac\pi2-2\cos^{-1}\frac1r$: area $\frac14\pi r^2-r^2\cos^{-1}\frac1r$ & \mk{M}{1} & \\
+$\Prob(R\le r)=\sqrt{r^2-1}+\frac14\pi r^2-r^2\cos^{-1}(r^{-1})$ & \mk{A}{1} & AG.\\
+For $0\le r\le1$: $\Prob(R\le r)=\frac14\pi r^2$ & \mk{B}{1} & \\
+\mpart{(ii)}
+$\dfrac{\dd}{\dd r}\cos^{-1}(r^{-1})=\dfrac{1}{r\sqrt{r^2-1}}$ & \mk{B}{1} & \\
+Density on $[1,\sqrt2]$: $\dfrac{r}{\sqrt{r^2-1}}+\dfrac{\pi r}2-2r\cos^{-1}(r^{-1})-\dfrac{r}{\sqrt{r^2-1}}$ & \mk{M}{1} & On $[0,1]$: $\frac{\pi r}2$.\\
+$=\frac12\pi r-2r\cos^{-1}(r^{-1})$ & \mk{A}{1} & \\
+$\E(R)=\displaystyle\int_0^1\frac\pi2r^2\,\dd r+\int_1^{\sqrt2}\Bigl(\frac\pi2r^2-2r^2\cos^{-1}(r^{-1})\Bigr)\dd r$ & \mk{M}{1}\mk{A}{1} & A1 ft.\\
+$=\Bigl[\dfrac{\pi r^3}6\Bigr]_0^{\sqrt2}-\Bigl[\dfrac23r^3\cos^{-1}(r^{-1})\Bigr]_1^{\sqrt2}+\displaystyle\int_1^{\sqrt2}\frac{2r^3}{3r\sqrt{r^2-1}}\,\dd r$ & \mk{M}{1}\mk{A}{1} & By parts.\\
+The first two terms are $\frac{\pi\sqrt2}3-\frac{\pi\sqrt2}{3}=0$, so
+$\E(R)=\dfrac23\displaystyle\int_1^{\sqrt2}\frac{r^2}{\sqrt{r^2-1}}\,\dd r$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$I=\displaystyle\int r\cdot\frac{r}{\sqrt{r^2-1}}\,\dd r=r\sqrt{r^2-1}-\int\sqrt{r^2-1}\,\dd r$ & \mk{M}{1} & \\
+$=r\sqrt{r^2-1}-\displaystyle\int\frac{r^2-1}{\sqrt{r^2-1}}\,\dd r$ & \mk{M}{1} & \\
+$=r\sqrt{r^2-1}-I+\displaystyle\int\frac{\dd r}{\sqrt{r^2-1}}$ & \mk{M}{1} & \\
+$=r\sqrt{r^2-1}-I+\cosh^{-1}r$ & \mk{M}{1} & \\
+$I=\frac12\Bigl(r\sqrt{r^2-1}+\ln\bigl(r+\sqrt{r^2-1}\bigr)\Bigr)+\text{const}$ & \mk{A}{1} & \\
+$\E(R)=\frac13\Bigl[r\sqrt{r^2-1}+\ln\bigl(r+\sqrt{r^2-1}\bigr)\Bigr]_1^{\sqrt2}$ & \mk{M}{1}\mk{A}{1} & A1 ft.\\
+$=\frac13\bigl(\sqrt2+\ln(\sqrt2+1)\bigr)$ & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: errors came from differentiating the distribution function and from substituting instead of
+integrating by parts. In (iii) $r=\cosh u$ (or $\sec u$) is an equally good route.
+\end{examnotes}
+\verified{the distribution function against numerically computed areas; both integrals and the closed form by quadrature.}
+
+\end{document}

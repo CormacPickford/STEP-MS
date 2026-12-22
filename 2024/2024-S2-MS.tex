@@ -1,0 +1,640 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.0}}
+\raggedbottom
+\addtolength{\textheight}{14mm}
+\setlist[itemize]{itemsep=0pt,topsep=2pt}
+\linespread{0.94}
+\AtBeginDocument{\setlength{\parskip}{3pt}}
+\setpaper{2024}{2}{https://www.ocr.org.uk/Images/725753-2024-past-papers.zip}{}
+\newcommand{\MS}{Cambridge, \emph{Sixth Term Examination Paper Mathematics 2 [9470] 2024: Examiners' Report and Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 2, 2024}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Paper 9470 is in OCR's official archive of the 2024
+STEP papers (file \emph{STEP 2 2024 Question Paper.pdf} inside the zip):\\
+{\footnotesize\url{https://www.ocr.org.uk/Images/725753-2024-past-papers.zip}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, in \MS{} (34 pages), read from
+the same official OCR zip.\\
+The mark scheme pages and the report on every question were read. The marks are the official ones (the official G
+marks, for graphs, are shown here as B). The working has been written out in full for this project. The official scheme
+prints no marker guidance, so the guidance column is this project's. Where the official scheme has a slip, the correct
+working is given and the difference is stated. Notes marked ``project note'' are this project's additions, not
+Cambridge's. Final answers and key intermediate results were checked by computer algebra, numerical computation or
+exhaustive search (\texttt{2024/verify/verify\_2024\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{93}{69}{51}{26}{6.12&19.85&37.56&74.95}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2024} (\url{https://www.ocr.org.uk/Images/716229-explanation-of-results-for-step-2024.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata in the official scheme}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count. No misprint was found in the question paper. The official scheme has two slips, neither of which changes a mark:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q1(ii)(b):} it says $n$ ``can be any odd value''. $n=1$ gives $c=0$, but $c$ must be a positive integer, so
+$n$ is any odd integer $\ge3$.
+\item \textbf{Q6(i), misprint:} the last line of the induction step is labelled $T_k$ where $T_{k+1}$ is meant.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\newpage
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.26\linewidth} p{0.59\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Sums of consecutive integers & $k=1$: any $n$, $c=n^2$; $k=2$: odd $n\ge3$, $c=\frac{n^2-1}{2}$; $(k,n)=(1,1),(8,6),(49,35),(288,204)$.\\
+2 & Series for $(8+x^3)^{-1}$ & $\ln\frac32$; $\pi\sqrt3-\ln3$, so $a=b=3$.\\
+3 & Points on the unit circle & rotation by $\frac\pi2$; $f_2=\frac{1+\sqrt3q}{\sqrt3-q}$; reflection in $y=x$; reflection in $y=-x\tan\frac\pi{12}$.\\
+4 & Bisecting vectors & $\lambda=\frac{1}{|\vect x|+|\vect y|}$; $XB:BY=|\vect x|:|\vect y|$.\\
+5 & Ranges of functions on $\mathbb Z$ & $\{2\}$; $\{-11,10\}$.\\
+6 & Central binomial coefficients & $b_r=\frac{2r+1}{2^{2r}}\binom{2r}{r}$.\\
+7 & Two circles and a quartic curve & $0,2,3,4$ intersections with $y=k$; max $y$ at $x^2=\frac{63}{64}$.\\
+8 & Arithmetic--geometric mean & $I(x_0,y_0)=\frac{\pi}{2M}$.\\
+9 & Projectile into a trench & $\lambda>1$, $\alpha>45^\circ$, and such an $\alpha$ always exists.\\
+10 & Particle on a movable prism & $N=\frac{m}{M+m}\bigl((M+m)g\cos\alpha+P\sin\alpha\bigr)$.\\
+11 & Pooled blood testing & $3^{1/3}$; $N\bigl(1+\frac1k-(1-p)^k\bigr)$; $p_{\max}=1-3^{-1/3}$.\\
+12 & Games with random numbers & $\frac{(n-1)^2}{n^2}$; $\frac{(n-2)(n-1)^2}{n^3}$; $n=7$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Sums of consecutive integers}
+\provenance{official}{\MS, Q1. Working written out here.}
+\qsummary{A run of $n+k$ consecutive integers starting at $c$ is followed by a run of $n$ more. Find the condition for
+equal sums, solve it for $k=1,2$, show there is nothing for $k=4$, and for $c=1$ generate further solutions from
+known ones.}
+
+\begin{marktable}
+\mpart{(i)}
+The sums are $\frac12(n+k)(2c+n+k-1)$ and $\frac12 n\bigl(2(c+n+k)+n-1\bigr)$. & \mk{B}{1} & Both, correct first terms and lengths.\\
+Their difference simplifies to $\frac12\bigl(2ck+k^2-2n^2-k\bigr)$. & \mk{M}{1} & \\
+The sums are equal if and only if this is $0$, i.e. $2n^2+k=2ck+k^2$. & \mk{A}{1} & AG. Both directions.\\
+\mpart{(ii)(a)}
+$k=1$: $n^2=c$. Every positive integer $n$ is possible, with $c=n^2$. & \mk{B}{1} & \\
+\mpart{(ii)(b)}
+$k=2$: $n^2=2c+1$ & \mk{M}{1} & \\
+$n$ is odd, and $n\ge3$ since $c\ge1$ & \mk{A}{1} & Official: ``any odd value'' (see errata). Do not penalise.\\
+$c=\dfrac{n^2-1}{2}$ & \mk{A}{1} & \\
+\mpart{(iii)}
+$k=4$: $2n^2+4=8c+16$, so $n^2=4c+6$. & \mk{B}{1} & \\
+The right side is divisible by $2$ but not by $4$, & \mk{E}{1} & \\
+so it is not a square: no solutions. & \mk{E}{1} & A square divisible by 2 is divisible by 4.\\
+\mpart{(iv)(a)}
+$c=1$: $2n^2=k(k+1)$. $\;k=1,\ n=1$; & \mk{B}{1} & \\
+$k=8,\ n=6$. & \mk{B}{1} & Any two correct pairs.\\
+\mpart{(iv)(b)}
+$(N,K)$ is a solution: $2N^2=K^2+K$. & \mk{B}{1} & \\
+$2N'^2=18N^2+8K^2+2+24NK+12N+8K$ & \mk{M}{1} & \\
+$K'(K'+1)=16N^2+9K^2+2+24NK+12N+9K$ & \mk{M}{1} & \\
+$2N'^2-K'(K'+1)=2N^2-K^2-K$ & \mk{M}{1} & Uses the given relation.\\
+$=0$, so $N'=3N+2K+1$ is possible with $K'=4N+3K+1$. & \mk{A}{1} & AG.\\
+\mpart{(iv)(c)}
+Apply the recurrence to a pair from (a): & \mk{M}{1} & \\
+$(n,k)=(1,1)\to(6,8)\to(35,49)$, so $k=49$, $n=35$; & \mk{A}{1} & \\
+and $(35,49)\to(204,288)$, so $k=288$, $n=204$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: many did not argue (i) in both directions, or chose wrong limits for the sums. In (ii) the
+general solution was often not stated, only some cases. In (iii) the reason for no solutions was often unclear.
+\end{examnotes}
+\verified{the condition against direct summation for all $n,k,c$ in a search range; (ii), (iii) by search; the
+recurrence identity symbolically; the pairs in (iv).}
+
+%% =====================================================================
+\question{2}{Series expansion of $(8+x^3)^{-1}$ and integrals}
+\provenance{official}{\MS, Q2. Working written out here.}
+\qsummary{Expand $(8+x^3)^{-1}$, deduce a series for $\int_0^1 x^m/(8+x^3)\,\dd x$, and use it to sum two series in
+closed form. Convergence need not be considered.}
+
+\begin{marktable}
+\mpart{(i)}
+$(8+x^3)^{-1}=\dfrac18\Bigl(1+\dfrac{x^3}{8}\Bigr)^{-1}=\dfrac18\Bigl(1-\dfrac{x^3}{8}+\dfrac{x^6}{64}-\dots\Bigr)$ & \mk{M}{1} & \\
+$=\displaystyle\frac18\sum_{k=0}^\infty(-1)^k\Bigl(\frac x2\Bigr)^{3k}$ & \mk{A}{1} & General term needed.\\
+$\displaystyle\int_0^1\frac{x^m}{8+x^3}\,\dd x=\int_0^1\sum_{k=0}^\infty\frac{(-1)^k}{2^{3k+3}}x^{m+3k}\,\dd x$ & \mk{M}{1} & \\
+$=\displaystyle\sum_{k=0}^\infty\Bigl[\frac{(-1)^k}{2^{3k+3}}\,\frac{x^{m+3k+1}}{m+3k+1}\Bigr]_0^1$ & \mk{A}{1} & \\
+$=\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{2^{3(k+1)}}\cdot\frac{1}{3k+m+1}$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Take $m=2,1,0$ with weights $1,-2,4$. & \mk{M}{1} & \\
+The sum is $\displaystyle\int_0^1\frac{x^2-2x+4}{8+x^3}\,\dd x$ & \mk{A}{1} & \\
+$=\displaystyle\int_0^1\frac{x^2-2x+4}{(x+2)(x^2-2x+4)}\,\dd x$ & \mk{M}{1} & Factorises.\\
+$=\displaystyle\int_0^1\frac{\dd x}{x+2}$ & \mk{A}{1} & AG.\\
+$=\ln\frac32$. & \mk{B}{1} & The integral must be evaluated.\\
+\mpart{(iii)}
+$\dfrac{72(2k+1)}{(3k+1)(3k+2)}=\dfrac{24}{3k+1}+\dfrac{24}{3k+2}$ & \mk{M}{1}\mk{A}{1} & \\
+So the series is $\displaystyle\int_0^1\frac{24x+24}{8+x^3}\,\dd x$ & \mk{A}{1} & $m=0$ and $m=1$.\\
+$=\displaystyle\int_0^1\Bigl(\frac{2(x+8)}{x^2-2x+4}-\frac{2}{x+2}\Bigr)\dd x$ & \mk{M}{1}\mk{A}{1} & Second partial fractions.\\
+$=\displaystyle\int_0^1\Bigl(\frac{2(x-1)}{x^2-2x+4}+\frac{18}{(x-1)^2+3}-\frac2{x+2}\Bigr)\dd x$ & \mk{M}{1} & \\
+$=\bigl[\ln(x^2-2x+4)\bigr]_0^1\dots$ & \mk{M}{1} & \\
+$\dots+\Bigl[6\sqrt3\arctan\dfrac{x-1}{\sqrt3}\Bigr]_0^1\dots$ & \mk{M}{1} & \\
+$\dots-\bigl[2\ln(x+2)\bigr]_0^1$ & \mk{A}{1} & All terms correct.\\
+$=\ln3-\ln4-2\ln3+2\ln2+6\sqrt3\cdot\dfrac\pi6=\pi\sqrt3-\ln3$, so $a=3$, $b=3$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: (i) was sometimes attempted by parts or induction, not by using the series; in (ii) the
+integral was often left unevaluated; in (iii) the second use of partial fractions was often missed.
+\end{examnotes}
+\verified{the series against quadrature for $m=0,\dots,5$; both sums numerically and the closed forms.}
+
+%% =====================================================================
+\question{3}{A rational parametrisation of the unit circle}
+\provenance{official}{\MS, Q3. Working written out here; diagram added.}
+\qsummary{$NP$, from $N(-1,0)$ to $P(\cos\theta,\sin\theta)$, cuts the $y$-axis at $(0,q)$. Show $q=\tan\frac\theta2$ and
+describe how $P$ moves when $q$ is transformed.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\draw[->] (-1.4,0) -- (1.5,0) node[right]{$x$}; \draw[->] (0,-1.25) -- (0,1.35) node[above]{$y$};
+\draw (0,0) circle (1);
+\coordinate (N) at (-1,0); \coordinate (P) at (55:1);
+\draw (N) -- (P);
+\draw (0,0) -- (P);
+\fill (N) circle (0.8pt) node[below left]{$N$};
+\fill (P) circle (0.8pt) node[above right]{$P$};
+\fill (0,{tan(27.5)}) circle (0.8pt) node[above left]{$Q(0,q)$};
+\draw (0.25,0) arc (0:55:0.25); \node at (0.35,0.17) {\footnotesize$\theta$};
+\draw (-0.65,0) arc (0:27.5:0.35); \node at (-0.52,0.09) {\footnotesize$\frac\theta2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+Gradient of $NP$ is $\dfrac{\sin\theta}{1+\cos\theta}$, which equals $q$ since $NO=1$. & \mk{M}{1} & \\
+$q=\dfrac{2\sin\frac\theta2\cos\frac\theta2}{1+2\cos^2\frac\theta2-1}$ & \mk{M}{1} & Half-angles.\\
+$=\tan\frac\theta2$. & \mk{A}{1} & AG. Valid for negative $\theta$ too.\\
+\mpart{(ii)(a)}
+$f_1(q)=\dfrac{1+q}{1-q}=\dfrac{\tan\frac\pi4+\tan\frac\theta2}{1-\tan\frac\pi4\tan\frac\theta2}$ & \mk{B}{1}\mk{M}{1} & \\
+$=\tan\frac12\bigl(\theta+\frac\pi2\bigr)$. & \mk{A}{1} & AG.\\
+\mpart{(ii)(b)}
+If $P_1=(\cos\psi,\sin\psi)$ then $\tan\frac\psi2=\tan\frac12(\theta+\frac\pi2)$, so $\psi=\theta+\frac\pi2$ (mod $2\pi$). & \mk{M}{1} & \\
+$P_1$ is the image of $P$ under a rotation about $O$\dots & \mk{B}{1} & \\
+\dots\ through a right angle, anticlockwise. & \mk{B}{1} & \\
+\mpart{(iii)(a)}
+$f_2(q)=\tan\frac12\bigl(\theta+\frac\pi3\bigr)$ & \mk{M}{1} & \\
+$=\dfrac{\tan\frac\pi6+q}{1-q\tan\frac\pi6}$ & \mk{A}{1} & \\
+$=\dfrac{1+\sqrt3\,q}{\sqrt3-q}$. & \mk{A}{1} & \\
+\mpart{(iii)(b)}
+$f_3(q)=f_1(-q)$, so & \mk{M}{1} & \\
+$f_3(q)=\tan\frac12\bigl(\frac\pi2-\theta\bigr)$ & \mk{A}{1} & \\
+and $P_3$ has coordinates $(\sin\theta,\cos\theta)$: & \mk{M}{1} & \\
+$P_3$ is the reflection of $P$ in the line $y=x$. & \mk{A}{1} & \\
+\mpart{(iii)(c)}
+$P_4$ comes from $P$ by: rotation anticlockwise through $\frac\pi3$; reflection in $y=x$; rotation clockwise through
+$\frac\pi3$. & \mk{M}{1}\mk{A}{1} & Order matters.\\
+A point is fixed by the whole map when its image under the first rotation lies on $y=x$, & \mk{M}{1} & \\
+i.e. it lies on the line at angle $-\frac\pi{12}$ to the positive $x$-axis. So $P_4$ is the reflection of $P$ in
+$y=-x\tan\frac{\pi}{12}$. & \mk{A}{1} & A single reflection is required. Check: $\theta\mapsto-\frac\pi6-\theta$.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: (i) often missed $\theta<0$; few reduced (iii)(c) to a single transformation.
+\end{examnotes}
+\verified{$q=\tan\frac\theta2$ and the images $P_1,\dots,P_4$ numerically over ranges of $\theta$; the form of $f_2$.}
+
+%% =====================================================================
+\question{4}{Bisecting vectors}
+\provenance{official}{\MS, Q4. Working written out here; diagram added.}
+\qsummary{A bisecting vector of angle $COD$ lies in the plane $COD$ and makes equal acute angles with $OC$ and $OD$.
+Show $|\vect x|\vect y+|\vect y|\vect x$ is one for angle $XOY$, find where it meets $XY$, treat the perpendicular case,
+and compare the angles between bisectors of three angles at $O$.}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.1]
+\coordinate (O) at (0,0); \coordinate (X) at (10:4); \coordinate (Y) at (70:2.6);
+\draw[->] (O) -- (X) node[right]{$X$}; \draw[->] (O) -- (Y) node[above]{$Y$};
+\draw (X) -- (Y);
+\draw[->,thick] (O) -- (40:4.0) node[right]{$\vect b$};
+\draw (10:0.8) arc (10:40:0.8); \draw (40:0.9) arc (40:70:0.9);
+\node at (25:1.05) {\footnotesize$\theta$}; \node at (55:1.15) {\footnotesize$\theta$};
+\node[below left] at (O) {$O$};
+\coordinate (B) at (intersection of O--{$(40:4)$} and X--Y);
+\fill (B) circle (1.5pt) node[above right]{$B$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)(a)}
+$\vect b$ is a linear combination of $\vect x$ and $\vect y$, so it lies in the plane $OXY$. & \mk{B}{1} & \\
+$\vect b\cdot\vect x=|\vect x|\,\vect y\cdot\vect x+|\vect y|\,|\vect x|^2$ & \mk{M}{1} & \\
+$\cos\theta=\dfrac{\vect b\cdot\vect x}{|\vect b||\vect x|}=\dfrac{\vect x\cdot\vect y+|\vect x||\vect y|}{|\vect b|}$ & \mk{M}{1} & \\
+Similarly $\dfrac{\vect b\cdot\vect y}{|\vect b||\vect y|}$ is the same, so the two angles are equal. & \mk{A}{1} & \\
+$\vect x\cdot\vect y+|\vect x||\vect y|>0$ ($\vect x,\vect y$ not parallel), so $\theta<90^\circ$. & \mk{E}{1} & \\
+In the plane $OXY$, a vector making equal acute angles with $OX$ and $OY$ lies along the single ray midway between them
+(diagram), so it is a positive multiple of $\vect b$. & \mk{E}{1} & Diagram required.\\
+\mpart{(i)(b)}
+$\overrightarrow{XB}=\lambda\vect b-\vect x$ must be parallel to $\overrightarrow{XY}=\vect y-\vect x$: & \mk{M}{1} & \\
+$\lambda(|\vect x|\vect y+|\vect y|\vect x)-\vect x=\mu(\vect y-\vect x)$, so
+$(\lambda|\vect y|+\mu-1)\vect x=(\mu-\lambda|\vect x|)\vect y$ & \mk{A}{1} & \\
+$\vect x,\vect y$ are not parallel, so $\lambda|\vect y|+\mu-1=0$ and $\mu=\lambda|\vect x|$. & \mk{E}{1} & \\
+$\lambda=\dfrac{1}{|\vect x|+|\vect y|}$ & \mk{M}{1} & \\
+$\mu=\dfrac{|\vect x|}{|\vect x|+|\vect y|}$ & \mk{M}{1} & \\
+$B$ divides $XY$ in the ratio $XB:BY=|\vect x|:|\vect y|$. & \mk{A}{1} & \\
+\mpart{(i)(c)}
+$\vect b\cdot(\vect y-\vect x)=0$: $\;|\vect x||\vect y|^2+|\vect y|\,\vect x\cdot\vect y-|\vect x|\,\vect y\cdot\vect x-|\vect y||\vect x|^2=0$ & \mk{M}{1} & \\
+$(|\vect y|-|\vect x|)\,(|\vect x||\vect y|+\vect x\cdot\vect y)=0$ & \mk{A}{1} & \\
+The second factor is positive, so $|\vect x|=|\vect y|$: isosceles. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+With position vectors $\vect p,\vect q,\vect r$, the bisectors of $POQ$, $QOR$ may be taken as
+$|\vect p|\vect q+|\vect q|\vect p$ and $|\vect q|\vect r+|\vect r|\vect q$ (positive multiples do not change angles). & & \\
+$\cos\theta=\dfrac{(|\vect p|\vect q+|\vect q|\vect p)\cdot(|\vect q|\vect r+|\vect r|\vect q)}{\bigl||\vect p|\vect q+|\vect q|\vect p\bigr|\,\bigl||\vect q|\vect r+|\vect r|\vect q\bigr|}$ & \mk{M}{1} & \\
+Numerator: $|\vect p||\vect q|\,\vect q\cdot\vect r+|\vect p||\vect r||\vect q|^2+|\vect q|^2\,\vect p\cdot\vect r+|\vect q||\vect r|\,\vect p\cdot\vect q$ & \mk{M}{1} & \\
+$=|\vect q|\,\bigl(|\vect p||\vect q||\vect r|+|\vect p|\,\vect q\cdot\vect r+|\vect q|\,\vect p\cdot\vect r+|\vect r|\,\vect p\cdot\vect q\bigr)$ & \mk{A}{1} & \\
+The bracket is symmetric in $\vect p,\vect q,\vect r$. & \mk{E}{1} & \\
+All other factors are positive, so all three cosines have the sign of the bracket: the three angles are all acute, all
+right or all obtuse. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: planarity was often not checked; (i)(b) was the hardest part, and purely geometric arguments
+were rarely convincing; in (ii) most missed the symmetry.
+\end{examnotes}
+\verified{(i)(a)--(c) on random vectors; that the three angles in (ii) are of the same type on 2000 random triples.}
+
+%% =====================================================================
+\question{5}{Ranges of polynomial functions on the integers}
+\provenance{official}{\MS, Q5. Working written out here.}
+\qsummary{For polynomials defined on $\mathbb Z$, show that two have the same range and two have disjoint ranges, and
+find the common values of two further pairs (quadratics, then cubics, the latter after proving $p^2+pq+q^2\ge0$).}
+
+\begin{marktable}
+\mpart{(i)}
+$f_1(t)=(t+3)^2+2=F_1(t+3)$ & \mk{M}{1} & \\
+$t\mapsto t+3$ is a one-to-one correspondence of $\mathbb Z$ with $\mathbb Z$, so the ranges are equal. & \mk{A}{1} & \\
+\mpart{(ii)}
+A common value needs integers $s,t$ with $f_1(s)=(s+3)^2+2=g_1(t)=(t-1)^2+4$, & \mk{M}{1} & Two independent variables.\\
+so $(s+3)^2-(t-1)^2=2$. & \mk{A}{1} & \\
+No two integer squares differ by $2$, so the ranges do not intersect. & \mk{E}{1} & \\
+\mpart{(iii)}
+$f_2(s)=(s-1)^2-7=g_2(t)=(t-2)^2-2$ & \mk{M}{1} & \\
+$(s-1)^2-(t-2)^2=5$, so $(s+t-3)(s-t+1)=5$ & \mk{A}{1} & \\
+Factor pairs $(1,5)$, $(-1,-5)$, & \mk{M}{1} & $(s,t)=(4,0),(-2,4)$.\\
+$(5,1)$, $(-5,-1)$ give $(s,t)=(4,4),(-2,0)$. & \mk{A}{1} & All four cases.\\
+Each gives the value $2$: only $2$ lies in both ranges. & \mk{A}{1} & \\
+\mpart{(iv)}
+$p^2+pq+q^2=\bigl(p+\frac q2\bigr)^2+\frac34q^2$ & \mk{M}{1} & Or $4(\cdot)=(p-q)^2+3(p+q)^2$.\\
+$\ge0$ for all real $p,q$. & \mk{A}{1} & AG.\\
+$f_3(s)=(s-1)^3+4(s-1)+5$, $\;g_3(t)=t^3+4t-6$, so $(s-1)^3-t^3+4(s-1-t)=-11$ & \mk{M}{1} & \\
+Factorise the difference of cubes & \mk{M}{1} & \\
+$(s-1-t)\bigl((s-1)^2+(s-1)t+t^2+4\bigr)=-11$ & \mk{A}{1} & \\
+By the result above the second factor is at least $4$, & \mk{M}{1} & \\
+so it is $11$ and $s-1-t=-1$. & \mk{A}{1} & \\
+Then $s=t$ and $s^2-2s+1+s^2-s+s^2+4=11$ & \mk{M}{1} & \\
+$3(s-2)(s+1)=0$, so $s=t=2$ or $s=t=-1$. & \mk{A}{1} & \\
+The common values are $g_3(2)=10$ and $g_3(-1)=-11$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: many ignored that the domain is $\mathbb Z$ and used real-function techniques. Completing the
+square followed by the difference of two squares was the successful route.
+\end{examnotes}
+\verified{the ranges by exhaustive search over $|n|\le 2000$.}
+
+%% =====================================================================
+\question{6}{Central binomial coefficients from binomial series}
+\provenance{official}{\MS, Q6. Working written out here; misprint in (i) corrected.}
+\qsummary{Prove by induction a closed form for a recursively defined sequence, identify it with the coefficients of
+$(1-x)^{-1/2}$, find the coefficients of $(1-x)^{-3/2}$, and deduce a finite sum identity from a product of series.}
+
+\begin{marktable}
+\mpart{(i)}
+$n=0$: $\frac1{2^0}\binom00=1=T_0$. & \mk{B}{1} & Base case is $n=0$.\\
+Assume $T_k=\dfrac{1}{2^{2k}}\dbinom{2k}{k}$. Then $T_{k+1}=\dfrac{2(k+1)-1}{2(k+1)}\cdot\dfrac1{2^{2k}}\dbinom{2k}{k}$ & \mk{M}{1} & \\
+$=\dfrac1{2^{2k}}\cdot\dfrac{2k+1}{2(k+1)}\cdot\dfrac{(2k)!}{(k!)^2}\cdot\dfrac{2k+2}{2(k+1)}$ & \mk{M}{1} & \\
+$=\dfrac{1}{2^{2(k+1)}}\dbinom{2(k+1)}{k+1}$ & \mk{A}{1} & \\
+True for $n=0$, and true for $k$ implies true for $k+1$, so true for all $n\ge0$ by induction. & \mk{A}{1} & \\
+\mpart{(ii)}
+$a_r=\Bigl(-\dfrac12\Bigr)\Bigl(-\dfrac32\Bigr)\cdots\Bigl(-\dfrac{2r-1}{2}\Bigr)\dfrac{(-1)^r}{r!}$ & \mk{M}{1}\mk{A}{1} & General term required.\\
+$a_{r-1}=\Bigl(-\dfrac12\Bigr)\cdots\Bigl(-\dfrac{2r-3}{2}\Bigr)\dfrac{(-1)^{r-1}}{(r-1)!}$ & \mk{M}{1} & \\
+so $a_r=a_{r-1}\cdot\Bigl(-\dfrac{2r-1}{2}\Bigr)\cdot\dfrac{-1}{r}=\dfrac{2r-1}{2r}a_{r-1}$ & \mk{E}{1} & AG.\\
+$a_0=1=T_0$ & \mk{B}{1} & \\
+and both satisfy the same recurrence, so $a_r=T_r$ for all $r\ge0$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$b_r=\dfrac{\frac32\cdot\frac52\cdots\frac{2r+1}{2}}{r!}$ & \mk{M}{1} & \\
+$\dfrac{b_r}{a_r}=2r+1$ & \mk{A}{1} & \\
+argued for general $r$ (all factors cancel except $\frac{2r+1}{2}\big/\frac12$) & \mk{E}{1} & Not from pattern spotting.\\
+$b_r=\dfrac{2r+1}{2^{2r}}\dbinom{2r}{r}$ & \mk{A}{1} & \\
+\mpart{(iv)}
+$(1-x)^{-1}=\displaystyle\sum_{r=0}^\infty x^r$ & \mk{B}{1} & \\
+$(1+x+x^2+\dots)(a_0+a_1x+a_2x^2+\dots)=b_0+b_1x+b_2x^2+\dots$ & \mk{B}{1} & Since $(1-x)^{-1}(1-x)^{-1/2}=(1-x)^{-3/2}$.\\
+The term in $x^n$ on the left is & \mk{M}{1} & \\
+$1\cdot a_nx^n+x\cdot a_{n-1}x^{n-1}+\dots+x^n\cdot a_0$ & \mk{A}{1} & \\
+so $b_n=\displaystyle\sum_{r=0}^n a_r$, that is
+$\dfrac{(2n+1)}{2^{2n}}\dbinom{2n}{n}=\displaystyle\sum_{r=0}^n\dfrac{1}{2^{2r}}\dbinom{2r}{r}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: some chose the wrong base case in (i) or skipped steps; in (ii) and (iii) listing terms and
+spotting a pattern did not earn full credit; (iv) often lacked detail.
+\end{examnotes}
+\verified{the closed form, $a_r$, $b_r$ and the sum identity exactly for $r,n\le 40$.}
+
+%% =====================================================================
+\question{7}{Two circles and a nearby quartic curve}
+\provenance{official}{\MS, Q7. Working written out here; sketches redrawn.}
+\qsummary{$C_1$ is the product of two unit circles centred at $(\pm1,0)$ set to zero; $C_2$ sets the same product to
+$\frac1{16}$. Sketch $C_1$, count intersections of $C_2$ with horizontal lines, locate its highest points, show it lies
+outside $C_1$, and sketch both.}
+
+\begin{marktable}
+\mpart{(i)}
+Two circles with centres $(1,0)$ and $(-1,0)$, & \mk{B}{1} & Sketch; they touch at $O$.\\
+each of radius $1$. & \mk{B}{1} & \\
+\mpart{(ii)(a)}
+$y=k$ gives $(x^2+k^2-2x)(x^2+k^2+2x)=\frac1{16}$, i.e. $(x^2+k^2)^2-4x^2=\frac1{16}$ & \mk{M}{1} & \\
+$x^4+2(k^2-2)x^2+k^4-\frac1{16}=0$ & \mk{A}{1} & AG.\\
+$(x^2+k^2-2)^2+4k^2-\frac{65}{16}=0$ & \mk{M}{1} & \\
+$x^2=2-k^2\pm\sqrt{\frac{65}{16}-4k^2}$ & \mk{A}{1} & \\
+$k^2>\frac{65}{64}$: no points; $k^2=\frac{65}{64}$: two points ($x=\pm\sqrt{63}/8$). & \mk{B}{1} & \\
+For $k^2<\frac{65}{64}$ examine the sign of the smaller value $2-k^2-\sqrt{\frac{65}{16}-4k^2}$. & \mk{M}{1} & \\
+It is zero when $(2-k^2)^2=\frac{65}{16}-4k^2$, i.e. $k^4=\frac1{16}$: three points when $k=\frac12$. & \mk{A}{1} & \\
+So for $k>0$: $\;0<k<\frac12$: \textbf{2}; $\;k=\frac12$: \textbf{3}; $\;\frac12<k<\frac{\sqrt{65}}8$: \textbf{4};
+$\;k=\frac{\sqrt{65}}8$: \textbf{2}; $\;k>\frac{\sqrt{65}}8$: \textbf{0}. & \mk{A}{1} & \\
+\mpart{(ii)(b)}
+The greatest $y$ is at $k^2=\frac{65}{64}$ & \mk{M}{1} & \\
+where $x^2=2-k^2=\frac{63}{64}<1$: these points are \textbf{closer} to the $y$-axis than those on $C_1$ (where
+$x=\pm1$). & \mk{A}{1} & \\
+\mpart{(ii)(c)}
+If both brackets were negative, $(x,y)$ would be within distance $1$ of both $(1,0)$ and $(-1,0)$, & \mk{E}{1} & \\
+but these points are $2$ apart: impossible. & \mk{E}{1} & \\
+The product is positive and the brackets are not both negative, so both are positive: $(x,y)$ is outside both circles.
+& \mk{E}{1} & \\
+\mpart{(ii)(d)}
+One closed curve lying outside both circles of $C_1$ & \mk{B}{1} & \\
+symmetric in both axes & \mk{B}{1} & \\
+meeting the $x$-axis at $x=\pm\frac12\sqrt{8+\sqrt{65}}$ & \mk{B}{1} & $\approx\pm2.008$.\\
+meeting the $y$-axis at $y=\pm\frac12$ & \mk{B}{1} & \\
+with maxima and minima at $\bigl(\pm\frac18\sqrt{63},\pm\frac18\sqrt{65}\bigr)$. & \mk{B}{1} & $\approx(\pm0.992,\pm1.008)$.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[axis equal image,width=0.92\linewidth,axis lines=middle,xmin=-2.6,xmax=2.6,ymin=-1.45,ymax=1.45,
+  xtick={-2,-1,1,2},ytick={-1,-0.5,0.5,1},xlabel={$x$},ylabel={$y$},ticklabel style={font=\scriptsize}]
+\addplot[black,domain=0:360,samples=181] ({1+cos(x)},{sin(x)});
+\addplot[black,domain=0:360,samples=181] ({-1+cos(x)},{sin(x)});
+%% C2: polar form r^4 - 4 r^2 cos^2 t = 1/16
+\addplot[blue,thick,domain=0:360,samples=361] ({sqrt(2*cos(x)^2+sqrt(4*cos(x)^4+1/16))*cos(x)},{sqrt(2*cos(x)^2+sqrt(4*cos(x)^4+1/16))*sin(x)});
+\node[font=\scriptsize] at (axis cs:1,0.55) {$C_1$};
+\node[font=\scriptsize,blue] at (axis cs:1.95,0.85) {$C_2$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: the discriminant alone does not settle the number of roots; some measured distance from the
+wrong axis in (b); (c) was often proved algebraically but not explained geometrically; sketches often lacked
+intercepts and turning points.
+\end{examnotes}
+\verified{the quartic identity; root counts on either side of each critical $k$; intercepts and turning points.}
+
+%% =====================================================================
+\question{8}{Arithmetic--geometric mean and an integral}
+\provenance{official}{\MS, Q8. Working written out here.}
+\qsummary{Show the arithmetic--geometric mean iteration makes two sequences converge to a common limit $M$, then use a
+substitution to show an elliptic-type integral is unchanged by one step, and evaluate it in terms of $M$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\bigl(\sqrt{x_n}-\sqrt{y_n}\bigr)^2=x_n+y_n-2\sqrt{x_ny_n}=2(x_{n+1}-y_{n+1})$ & \mk{M}{1} & \\
+so $x_{n+1}-y_{n+1}\ge0$. & \mk{A}{1} & \\
+$y_0<x_0$; if $y_k<x_k$ the square is positive, so $y_{k+1}<x_{k+1}$. By induction $y_n<x_n$ for all $n$. & \mk{A}{1} & Strictness must be justified.\\
+$y_{n+1}=\sqrt{x_n}\sqrt{y_n}>\sqrt{y_n}\sqrt{y_n}=y_n$ & \mk{B}{1} & \\
+$x_{n+1}=\frac12(x_n+y_n)<\frac12(x_n+x_n)=x_n$ & \mk{B}{1} & \\
+$y_n<x_n\le x_0$, so $(y_n)$ is bounded above & \mk{B}{1} & The bound must be fixed: $x_0$, not $x_n$.\\
+and increasing, so by the theorem $y_n\to M$. & \mk{B}{1} & \\
+$x_{n+1}-y_{n+1}=\frac12\bigl(\sqrt{x_n}-\sqrt{y_n}\bigr)^2<\frac12\bigl(\sqrt{x_n}-\sqrt{y_n}\bigr)\bigl(\sqrt{x_n}+\sqrt{y_n}\bigr)=\frac12(x_n-y_n)$ & \mk{M}{1} & \\
+and it is positive since $x_n\ne y_n$. & \mk{A}{1} & AG.\\
+So $0<x_n-y_n<2^{-n}(x_0-y_0)\to0$. & \mk{E}{1} & Being bounded below by $0$ is not enough.\\
+Hence $x_n=y_n+(x_n-y_n)\to M$. & \mk{E}{1} & \\
+\mpart{(ii)}
+$t=\frac12\bigl(x-\frac{pq}{x}\bigr)$, $\dfrac{\dd t}{\dd x}=\dfrac12\Bigl(1+\dfrac{pq}{x^2}\Bigr)$ & \mk{M}{1} & \\
+As $x\to0^+$, $t\to-\infty$; as $x\to\infty$, $t\to\infty$. & \mk{E}{1} & \\
+$\frac14(p+q)^2+t^2=\dfrac{x^4+(p^2+q^2)x^2+p^2q^2}{4x^2}=\dfrac{(x^2+p^2)(x^2+q^2)}{4x^2}$ & \mk{M}{1} & \\
+$pq+t^2=\dfrac{x^4+2pqx^2+p^2q^2}{4x^2}=\dfrac{(x^2+pq)^2}{4x^2}$ & \mk{A}{1} & \\
+The integral becomes $\displaystyle\int_0^\infty\frac{2\,\dd x}{\sqrt{(x^2+p^2)(x^2+q^2)}}=2\,I(p,q)$ & \mk{A}{1} & \\
+The $t$-integrand is even, so it also equals $2\,I\bigl(a(p,q),g(p,q)\bigr)$. Hence $I(p,q)=I(a,g)$. & \mk{E}{1} & AG.\\
+So $I(x_0,y_0)=I(x_1,y_1)=\dots=\displaystyle\int_0^\infty\frac{\dd x}{x^2+M^2}$ & \mk{M}{1} & Passes to the limit.\\
+$=\Bigl[\dfrac1M\arctan\dfrac xM\Bigr]_0^\infty$ & \mk{A}{1} & \\
+$=\dfrac{\pi}{2M}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: strict inequalities and induction were often incomplete; about half used the variable $x_n$ as
+the bound; in (ii) the new limits and the evenness of the integrand were often not mentioned.
+\item Project note: passing to the limit inside the integral is justified by dominated convergence; candidates are not
+expected to say this.
+\end{examnotes}
+\verified{the iteration numerically; $I(p,q)=I(a,g)$ and $I=\pi/2M$ by quadrature for several $(p,q)$.}
+
+%% =====================================================================
+\question{9}{A projectile into a trench}
+\provenance{official}{\MS, Q9. Working written out here; diagram added.}
+\qsummary{A particle is launched at speed $v$, $v^2=\lambda dg$, from distance $d$ short of a trench of width $d$ and
+depth $2d$, and is to hit the base without touching the sides. Derive inequalities for $\tan\alpha$ and show a suitable
+$\alpha$ exists exactly when $\lambda>1$.}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.8]
+\draw[thick] (-0.3,0) -- (1,0) -- (1,-2) -- (2,-2) -- (2,0) -- (3,0);
+\draw[dashed,domain=0:1.632,samples=60] plot (\x,{2.2*\x-2.1*\x*\x});
+\draw[->] (0,0) -- (65.6:0.9) node[left]{$v$};
+\draw (0.3,0) arc (0:65.6:0.3); \node at (0.45,0.2) {\footnotesize$\alpha$};
+\draw[<->] (0,-0.2) -- node[below]{\footnotesize$d$} (1,-0.2);
+\draw[<->] (1,-2.2) -- node[below]{\footnotesize$d$} (2,-2.2);
+\draw[<->] (2.2,0) -- node[right]{\footnotesize$2d$} (2.2,-2);
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)(a)}
+Horizontal displacement $d$ at $t=\dfrac{d}{v\cos\alpha}$ & \mk{B}{1} & \\
+Height then: $v\sin\alpha\cdot\dfrac{d}{v\cos\alpha}-\dfrac g2\Bigl(\dfrac{d}{v\cos\alpha}\Bigr)^2$ & \mk{B}{1} & \\
+It must clear the near edge: $d\tan\alpha-\dfrac{gd^2}{2v^2}\sec^2\alpha>0$ & \mk{M}{1} & \\
+$\tan\alpha-\dfrac{1}{2\lambda}(1+\tan^2\alpha)>0$, so $\tan^2\alpha-2\lambda\tan\alpha+1<0$ & \mk{M}{1} & \\
+$(\tan\alpha-\lambda)^2<\lambda^2-1$ & \mk{A}{1} & AG.\\
+$\lambda^2-1>(\tan\alpha-\lambda)^2\ge0$ and $\lambda>0$, so $\lambda>1$. & \mk{E}{1} & AG.\\
+\mpart{(i)(b)}
+Horizontal displacement $2d$ at $t=\dfrac{2d}{v\cos\alpha}$ & \mk{M}{1} & The far wall.\\
+By then it is below the base level: $2d\tan\alpha-\dfrac{2d}{\lambda}(1+\tan^2\alpha)<-2d$ & \mk{A}{1} & \\
+$\tan^2\alpha-\lambda\tan\alpha-\lambda+1>0$, so $\bigl(\tan\alpha-\frac\lambda2\bigr)^2-\frac{\lambda^2}{4}-\lambda+1>0$ & \mk{M}{1} & \\
+$(2\tan\alpha-\lambda)^2>\lambda^2+4(\lambda-1)$ & \mk{A}{1} & AG.\\
+Since $\lambda>1$, $(2\tan\alpha-\lambda)^2>\lambda^2$ & \mk{M}{1} & \\
+$\tan\alpha\,(\tan\alpha-\lambda)>0$ & \mk{M}{1} & \\
+$\tan\alpha>0$, so $\tan\alpha>\lambda>1$ and $\alpha>45^\circ$. & \mk{A}{1} & AG. The other case must be excluded.\\
+\mpart{(ii)}
+Need $\lambda-\sqrt{\lambda^2-1}<\tan\alpha<\lambda+\sqrt{\lambda^2-1}$ and
+$\tan\alpha>\frac12\bigl(\lambda+\sqrt{\lambda^2+4(\lambda-1)}\bigr)$. & \mk{B}{1} & (Other root of (b) is negative.)\\
+Possible provided $\lambda+\sqrt{\lambda^2-1}>\frac12\bigl(\lambda+\sqrt{\lambda^2+4(\lambda-1)}\bigr)$ & \mk{M}{1} & \\
+i.e. $\lambda+2\sqrt{\lambda^2-1}>\sqrt{\lambda^2+4\lambda-4}$ & \mk{A}{1} & \\
+Both sides are positive, so this is equivalent to the squared form & \mk{E}{1} & \\
+$\lambda^2+4\lambda-4<\lambda^2+4(\lambda^2-1)+4\lambda\sqrt{\lambda^2-1}$ & \mk{M}{1} & \\
+i.e. $1<\lambda+\sqrt{\lambda^2-1}$, & \mk{A}{1} & \\
+true because $\lambda>1$. So a suitable $\alpha$ always exists. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: some missed $\sec^2\alpha=1+\tan^2\alpha$; the last deduction of (i)(b) often left a case
+that was not ruled out; few did (ii) well.
+\end{examnotes}
+\verified{the equivalence of the clearance conditions with the inequalities, and existence of $\alpha$ for a range of
+$\lambda>1$, by simulating trajectories.}
+
+%% =====================================================================
+\question{10}{A particle on a movable prism}
+\provenance{official}{\MS, Q10. Working written out here; diagram redrawn.}
+\qsummary{A particle rests on the rough sloping face (angle $\alpha$) of a prism that slides freely on a horizontal
+plane. Show there is no equilibrium if $\mu<\tan\alpha$; then with a force $P$ pushing the prism so that the particle
+stays at rest relative to it, find friction and normal reaction and the range of $P$.}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.2]
+\draw (-1.2,0) -- (5.2,0);
+\draw[thick] (0,0) -- (0,2.3) -- (4,0) -- cycle;
+\fill (1.8,1.265) circle (2.5pt);
+\draw (3.4,0) arc (180:150:0.6); \node at (3.15,0.17) {\footnotesize$\alpha$};
+\draw[->] (1.8,1.265) -- ++(60.1:1.2) node[right]{$N$};
+\draw[->] (1.8,1.265) -- ++(150.1:0.9) node[above]{$F$};
+\draw[->] (1.8,1.265) -- ++(0,-1.0) node[right]{$mg$};
+\draw[->] (-1.0,0.9) -- node[above]{$P$} (0,0.9);
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Diagram}
+Weight, normal reaction and friction on the particle & \mk{B}{1} & \\
+and the horizontal force $P$ on the vertical face of the prism. & \mk{B}{1} & \\
+\mpart{(i)}
+In equilibrium: $N=mg\cos\alpha$, $F=mg\sin\alpha$ & \mk{M}{1}\mk{A}{1} & \\
+$F\le\mu N$ needs $\tan\alpha\le\mu$. So if $\mu<\tan\alpha$ there is no equilibrium. & \mk{E}{1} & AG. Inequality, not limiting case only.\\
+\mpart{(ii)}
+Whole system, horizontally: $P=(M+m)a$ & \mk{B}{1} & \\
+Particle horizontally: $N\sin\alpha-F\cos\alpha=ma$ & \mk{B}{1} & \\
+vertically: $N\cos\alpha+F\sin\alpha=mg$ & \mk{B}{1} & $F$ taken up the slope.\\
+Eliminating $N$: $F=mg\sin\alpha-ma\cos\alpha$ & \mk{M}{1} & \\
+$=\dfrac{m}{M+m}\bigl((M+m)g\sin\alpha-P\cos\alpha\bigr)$; the magnitude is its modulus. & \mk{A}{1} & AG.\\
+Eliminating $F$: $N=mg\cos\alpha+ma\sin\alpha$ & \mk{M}{1} & \\
+$N=\dfrac{m}{M+m}\bigl((M+m)g\cos\alpha+P\sin\alpha\bigr)$ & \mk{A}{1} & \\
+\mpart{(iii)}
+Relative rest needs $-\mu N\le F\le\mu N$ & \mk{M}{1} & Both directions of friction.\\
+$-\tan\lambda\,\bigl((M+m)g+P\tan\alpha\bigr)\le (M+m)g\tan\alpha-P$ & \mk{M}{1} & Divides by $\cos\alpha>0$.\\
+and $(M+m)g\tan\alpha-P\le\tan\lambda\,\bigl((M+m)g+P\tan\alpha\bigr)$ & \mk{M}{1} & \\
+$P(1-\tan\alpha\tan\lambda)\le(M+m)g(\tan\alpha+\tan\lambda)$ and
+$(M+m)g(\tan\alpha-\tan\lambda)\le P(1+\tan\alpha\tan\lambda)$ & \mk{A}{1} & \\
+Since $\lambda<\frac\pi4$ and $\alpha<\frac\pi4$, $\tan\alpha\tan\lambda<1$, so $1-\tan\alpha\tan\lambda>0$. & \mk{E}{1} & \\
+Divide: $\dfrac{(M+m)g(\tan\alpha-\tan\lambda)}{1+\tan\alpha\tan\lambda}\le P\le\dfrac{(M+m)g(\tan\alpha+\tan\lambda)}{1-\tan\alpha\tan\lambda}$ & \mk{M}{1}\mk{A}{1} & \\
+so $(M+m)g\tan(\alpha-\lambda)\le P\le(M+m)g\tan(\alpha+\lambda)$. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the force $P$ was often put on the particle; in (i) many treated only limiting equilibrium.
+\end{examnotes}
+\verified{$F$ and $N$ by solving the equations of motion symbolically; the bounds on $P$ for random parameters.}
+
+%% =====================================================================
+\question{11}{Pooled blood testing}
+\provenance{official}{\MS, Q11. Working written out here; graph redrawn.}
+\qsummary{Sketch $y=x^{1/x}$ and maximise $n^{1/n}$ over integers. $N$ people are tested in pooled groups of $k$,
+retesting individually if a pool is positive. Find the expected number of tests, the largest $p$ for which pooling need
+not cost more than $N$ tests, and an approximation for small $pk$.}
+
+\begin{marktable}
+\mpart{(i)}
+$x^{1/x}=\ee^{\frac1x\ln x}$ & \mk{M}{1} & \\
+$\dfrac{\dd}{\dd x}x^{1/x}=\dfrac{1-\ln x}{x^2}\,x^{1/x}$ & \mk{A}{1} & \\
+which is $0$ only at $x=\ee$ & \mk{A}{1} & \\
+$\frac1x\ln x\to0$ as $x\to\infty$, so $y\to1$. & \mk{B}{1} & \\
+With $x=1/X$, $y=X^{-X}\to0$ as $X\to\infty$, so $y\to0$ as $x\to0^+$. & \mk{B}{1} & \\
+Sketch with these limits, one maximum at $(\ee,\ee^{1/\ee})$, no other turning point. & \mk{B}{1} & Both coordinates.\\
+The curve decreases for $x>\ee$, so $3^{1/3}>n^{1/n}$ for $n>3$. & \mk{E}{1} & \\
+$2^{1/2}<3^{1/3}$ (as $8<9$) and $1<3^{1/3}$, so the maximum is $3^{1/3}$. & \mk{E}{1} & \\
+\mpart{(ii)}
+A group needs only one test with probability $(1-p)^k$. & \mk{M}{1} & \\
+Expected tests per group: $(1-p)^k+(k+1)\bigl(1-(1-p)^k\bigr)$ & \mk{M}{1} & \\
+Total: $r\bigl(k+1-k(1-p)^k\bigr)=N\Bigl(1+\dfrac1k-(1-p)^k\Bigr)$ & \mk{A}{1} & \\
+\mpart{(iii)}
+$N\bigl(1+\frac1k-(1-p)^k\bigr)\le N$ means $\dfrac1k\le(1-p)^k$ & \mk{M}{1} & \\
+$\dfrac{1}{1-p}\le k^{1/k}$ & \mk{A}{1} & \\
+By (i) the right side is largest at $k=3$ (allowed, as $3\mid N$), & \mk{M}{1} & \\
+so the largest $p$ has $\dfrac1{1-p}=3^{1/3}$: $\;p=1-3^{-1/3}$ & \mk{A}{1} & $\approx0.307$.\\
+$p>\frac14\iff3^{-1/3}<\frac34\iff\bigl(\frac43\bigr)^3<3$; and $\frac{64}{27}<3$. & \mk{M}{1} & No calculator.\\
+So $p>\frac14$. & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+The term in $p^j$ of $(1-p)^k$ has size $\binom kj p^j\le\dfrac{(kp)^j}{j!}$, so terms with $j\ge2$ are negligible. & \mk{M}{1} & \\
+$N\bigl(1+\frac1k-(1-p)^k\bigr)\approx N\bigl(1+\frac1k-1+kp\bigr)=N\bigl(\frac1k+pk\bigr)$ & \mk{A}{1} & AG.\\
+$p=0.01$, $k=10$: $\frac1{10}+0.1=\frac15$, about $20\%$ of $N$. & \mk{E}{1} & Exact: $19.6\%$.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.7\linewidth,height=3.3cm,axis lines=left,xmin=0,xmax=14.5,ymin=0,ymax=1.75,
+  xtick={2.718},xticklabels={$\ee$},ytick={1,1.445},yticklabels={$1$,$\ee^{1/\ee}$},xlabel={$x$},ylabel={$y$}]
+\addplot[thick,domain=0.12:14,samples=300] {exp(ln(x)/x)};
+\addplot[dashed] coordinates {(0,1) (14,1)};
+\addplot[dotted] coordinates {(2.718,0) (2.718,1.445) (0,1.445)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: several thought $y\to0$ as $x\to\infty$; in (ii) the first pooled test was often left out of
+the count for a positive group; in (iv) the neglect of higher-order terms was often not justified.
+\end{examnotes}
+\verified{the maximum; the expectation by exact enumeration for small $N$; $p_{\max}$; the $19.6\%$ figure.}
+
+%% =====================================================================
+\question{12}{Lowest and highest number games}
+\provenance{official}{\MS, Q12. Working written out here.}
+\qsummary{$k$ players get random integers from $1$ to $n$; a unique lowest (in a second game, also a unique highest)
+wins. For four players find the chances of a winner and of two winners, and when two beat one.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(\text{a given other number exceeds }a)=\frac{n-a}{n}$ & \mk{M}{1} & \\
+$\Prob(\text{Ada gets }a\text{, all others larger})=\dfrac1n\Bigl(\dfrac{n-a}{n}\Bigr)^{k-1}$ & \mk{A}{1} & \\
+$k=4$: $\Prob(\text{Ada wins})=\displaystyle\sum_{a=1}^{n-1}\frac1n\Bigl(\frac{n-a}{n}\Bigr)^3=\frac1{n^4}\sum_{a=1}^{n-1}(n-a)^3$ & \mk{M}{1} & \\
+$=\dfrac1{n^4}\displaystyle\sum_{a=1}^{n-1}a^3$ & \mk{M}{1} & \\
+$=\dfrac{(n-1)^2}{4n^2}$; each of the four players is equally likely to win, and they cannot both win, & \mk{E}{1} & \\
+so $\Prob(\text{a winner})=\dfrac{(n-1)^2}{n^2}$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\Prob(\text{Ada }a,\ \text{Bob }a+d+1,\ \text{others between})=\dfrac1{n^2}\Bigl(\dfrac dn\Bigr)^{k-2}$ & \mk{B}{1} & \\
+$\Prob(\text{Ada lowest and Bob highest})=\displaystyle\sum_{d=1}^{n-2}\sum_{a=1}^{n-d-1}\frac1{n^2}\Bigl(\frac dn\Bigr)^2$ & \mk{M}{1}\mk{A}{1} & $k=4$.\\
+$=\dfrac1{n^4}\displaystyle\sum_{d=1}^{n-2}d^2\sum_{a=1}^{n-d-1}1$ & \mk{M}{1} & \\
+$=\dfrac1{n^4}\displaystyle\sum_{d=1}^{n-2}\bigl((n-1)d^2-d^3\bigr)$ & \mk{M}{1} & \\
+$=\dfrac1{n^4}\Bigl[\dfrac{(n-1)(n-2)(n-1)(2n-3)}{6}-\dfrac{(n-2)^2(n-1)^2}{4}\Bigr]$ & \mk{M}{1} & \\
+$=\dfrac{(n-1)^2(n-2)}{12n^3}$ & \mk{A}{1} & \\
+There are $2\binom42=12$ ordered (lowest, highest) pairs, equally likely and mutually exclusive, & \mk{E}{1} & \\
+so $\Prob(\text{two winners})=\dfrac{(n-2)(n-1)^2}{n^3}$. & \mk{A}{1} & AG.\\
+\mpart{(ii), last part}
+$\Prob(\text{a unique lowest})=\Prob(\text{a unique highest})=$ the answer to (i). & \mk{E}{1} & Symmetry.\\
+$\Prob(\text{exactly one winner})=2\cdot\dfrac{(n-1)^2}{n^2}-2\cdot\dfrac{(n-2)(n-1)^2}{n^3}$ & \mk{M}{1} & \\
+$=\dfrac{4(n-1)^2}{n^3}$ & \mk{A}{1} & \\
+Two more likely than one: $\dfrac{(n-2)(n-1)^2}{n^3}>\dfrac{4(n-1)^2}{n^3}$ & \mk{M}{1} & \\
+$n-2>4$, so the minimum is $n=7$. & \mk{A}{1} & At $n=6$ they are equal.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: starting probabilities were often wrong; the last comparison was rarely completed.
+\end{examnotes}
+\verified{all three probabilities by exhaustive enumeration for $k=4$, $n\le 12$, and the threshold $n=7$.}
+
+\end{document}
