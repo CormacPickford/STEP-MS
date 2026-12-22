@@ -1,0 +1,584 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.0}}
+\raggedbottom
+\setlist[itemize]{itemsep=0pt,topsep=2pt}
+\setpaper{2022}{3}{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2022\%20STEP\%203.pdf}{}
+\newcommand{\MS}{Cambridge Assessment Admissions Testing, \emph{STEP Mathematics 3 2022: Examiners' Report and Mark Scheme}}
+\newcommand{\vn}{\mathbf n}
+\newcommand{\vr}{\mathbf r}
+\newcommand{\vs}{\mathbf s}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 3, 2022}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. The STEP Support Programme's question database stops
+at 2018, so use a copy of the 2022 paper (9475), for example:\\
+{\footnotesize\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2022\%20STEP\%203.pdf}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, in \MS{} (49 pages, Cambridge
+branding). The copy read is on Physics \& Maths Tutor, not a Cambridge site (no Cambridge-hosted copy was found):\\
+{\footnotesize\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2022\%20STEP\%203\%20Examiners'\%20Report\%20and\%20Mark\%20Scheme.pdf}}\\
+Every page of the mark scheme and the report on every question were read. Every mark is the official one; its graph
+marks (G) are shown here as B marks and its E marks are kept. The working has been written out in full for this project.
+The official scheme prints no marker guidance, so the guidance column is this project's. Where the official scheme has a
+slip or a gap, the correct working is given and the difference is stated. Notes marked ``project note'' are this
+project's additions, not Cambridge's. Final answers and key intermediate results were checked by computer algebra,
+numerical computation or exhaustive enumeration (\texttt{2022/verify/verify\_2022\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{82}{63}{51}{29}{11.2&34.0&51.1&83.9}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2022} (\url{https://www.ocr.org.uk/Images/696513-explanation-of-results-for-step-2022.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata in the official scheme}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count. No misprint was found in the question paper, but Q6(ii)(c) has a degenerate case at $n=3$. No final answer in the
+official scheme was found to be wrong apart from that case. It has these slips and gaps:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q2(iii):} prints $c^2=3(3p^2+3q^2)$; it should be $c^2=3(p^2+q^2)$.
+\item \textbf{Q4(i), gap:} the induction step divides by $\sinh(x/2^k)$, which excludes $x=0$; no division is needed.
+\item \textbf{Q5(i), alternative 1:} prints $\ln(1+)$ for $\ln(1+\ee^x)$.
+\item \textbf{Q6(ii)(c), case $n=3$.} Then $\theta_0=\frac\pi2$, the limit of the quotient is infinite (not
+$\tan\theta_0$, which is undefined) and the tangent and $OP$ are both vertical.
+\item \textbf{Q6(ii)(a):} the labels $C_1$ and $C_2$ are swapped in the arc-length argument.
+\item \textbf{Q7(iii):} a line prints $-\vs-2f(\vs)$ for $-\vs-2f(f(\vs))$.
+\item \textbf{Q10(ii), alternative method:} prints $\tan\theta=0$ (it is $1$) and calls the stationary value a minimum
+(it is the maximum).
+\item \textbf{Q11(i)(c):} one line carries an extra factor $1/2^{2n-1}$ inside the bracket.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.24\linewidth} p{0.61\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Hyperbola meets circle & $\sum t_i^{-2}=\dfrac{2}{c^2}(b^2-a^2+r^2)$; centre on $y=\pm x$.\\
+2 & Infinite descent & proofs.\\
+3 & Stationary points of implicit curves & proofs.\\
+4 & Infinite products & $\cosh\frac{x}{2}=\dfrac{3}{2\sqrt2}$ at $x=\ln2$; products for $1/\ln2$ and $2/\pi$.\\
+5 & A symmetric integral & (iv) $2$.\\
+6 & Limits and a rolling circle & $-\cot\theta$; $y=a(n\sin\theta+\sin n\theta)$; $\theta=\dfrac{(2r+1)\pi}{n-1}$; limit $\tan\theta_0$.\\
+7 & Cross products & rotation through $\theta$ about $\vn$; reflection in the plane through $O$ normal to $\vn$.\\
+8 & Irrational angles & proofs.\\
+9 & Collisions and a wall & proofs; $e=\frac12$.\\
+10 & Particle on two springs & $s_2=\dfrac{\cos\theta}{2\sin\theta-1}$; $p=\frac12(\sin\theta+\cos\theta)$.\\
+11 & Mean deviation of a binomial & $N=2n+1$: $\delta=\dfrac{2n+1}{2^{2n+1}}\dbinom{2n}{n}$.\\
+12 & Random chords & $\dfrac{4a}{\pi}$; density $\dfrac{2r}{a^2}$; $\dfrac{16a}{3\pi}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{A hyperbola meeting a circle}
+\provenance{official}{\MS, Q1. Working written out here.}
+\qsummary{A circle meets the curve $x=ct$, $y=c/t$ in four points. Derive the quartic for their parameters, find the sums
+of $t_i^2$ and $1/t_i^2$, show that the squared distances from the origin add to $4r^2$, and locate the centre when the
+curves touch twice.}
+
+\begin{marktable}
+\mpart{(i)}
+$(ct-a)^2+\Bigl(\dfrac ct-b\Bigr)^2=r^2$ & \mk{M}{1} & Substitutes.\\
+Expanding and multiplying by $t^2$ ($t\ne0$): $c^2t^4-2act^3+(a^2+b^2-r^2)t^2-2bct+c^2=0$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\displaystyle\sum t_i^2=\Bigl(\sum t_i\Bigr)^2-2\sum_{i<j}t_it_j$ & \mk{M}{1}\mk{A}{1} & \\
+$=\Bigl(\dfrac{2a}{c}\Bigr)^2-2\dfrac{a^2+b^2-r^2}{c^2}$ & \mk{dM}{1}\mk{A}{1} & Uses the coefficients.\\
+$=\dfrac{2}{c^2}(a^2-b^2+r^2)$ & \mk{A}{1} & AG.\\
+Divide $(*)$ by $t^4$: in $u=1/t$, & \mk{M}{1} & \\
+$c^2u^4-2bcu^3+(a^2+b^2-r^2)u^2-2acu+c^2=0$ & \mk{M}{1}\mk{A}{1} & Roots $1/t_i$.\\
+This is $(*)$ with $a$ and $b$ interchanged & \mk{E}{1} & Must be justified.\\
+so $\displaystyle\sum\frac1{t_i^2}=\frac{2}{c^2}(b^2-a^2+r^2)$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$\displaystyle\sum OP_i^2=\sum\Bigl(c^2t_i^2+\frac{c^2}{t_i^2}\Bigr)$ & \mk{M}{1} & \\
+$=2(a^2-b^2+r^2)+2(b^2-a^2+r^2)=4r^2$ & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+Touching at two distinct points: the roots are two distinct double roots, say $t_1=t_3$, $t_2=t_4$ & \mk{E}{1} & \\
+Product of the roots is $1$, so $t_1^2t_2^2=1$ and $t_1t_2=\pm1$ & \mk{B}{1} & \\
+Then $P_2=(ct_2,c/t_2)=\pm(c/t_1,\,ct_1)$, the reflection of $P_1$ & \mk{B}{1} & \\
+in the line $y=x$ or $y=-x$ respectively, & \mk{E}{1} & \\
+so that line is the perpendicular bisector of $P_1P_2$. & \mk{E}{1} & \\
+The centre of $C_2$ is equidistant from $P_1$ and $P_2$, so it lies on $y=x$ or $y=-x$. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Official alternatives for $\sum t_i^{-2}$: put the four reciprocals over a common denominator and use the symmetric
+functions (M1, M1 A1 A1, A1). For (iv), after the first E1 B1: either $t_1+t_2=a/c$ and $(t_1+t_2)t_1t_2=b/c$, so
+$t_1t_2=b/a=\pm1$ and $a=\pm b$ (M1 A1 M1 A1); or $\sum t_i^2=\sum t_i^{-2}$, so $a^2=b^2$ (M1 A1 M1 A1).
+\item Project note: the route $t_1t_2=b/a$ needs $a\ne0$; if $a=0$ then $b=0$ and the centre is on both lines.
+\item Examiner's report: some were penalised for working backwards from (iii) without justification; in (iv) many reached
+the product of the roots but not the conclusion.
+\end{examnotes}
+\verified{the quartic and both symmetric sums symbolically and on random intersections; $\sum OP_i^2=4r^2$; tangent
+circles constructed with centres on $y=\pm x$.}
+
+%% =====================================================================
+\question{2}{Proofs by infinite descent}
+\provenance{official}{\MS, Q2. Working written out here.}
+\qsummary{Use divisibility and descent to show that four equations in three integers have no solutions with all three
+non-zero.}
+
+\begin{marktable}
+\mpart{(i)}
+$a^3=2(-b^3-2c^3)$ is even, so $a$ is even: $a=2p$ with $|p|<|a|$ & \mk{E}{1} & Parity of $a$ must be justified.\\
+Then $4p^3+b^3+2c^3=0$. The same argument gives $b=2q$, then $c=2r$, with $p^3+2q^3+4r^3=0$, $|q|<|b|$, $|r|<|c|$ & \mk{E}{1} & \\
+So from any solution in non-zero integers we get one with smaller moduli. Moduli are positive integers, so they cannot
+decrease for ever (or: take a solution with $|a|$ least) & \mk{E}{1} & ``Goes on for ever'' alone is not enough.\\
+Hence no such integers exist. & \mk{B}{1} & AG.\\
+\mpart{(ii)}
+$10b^3=-3(3a^3+2c^3)$, so $3\mid b$: $b=3q$ with $|q|<|b|$ & \mk{M}{1}\mk{A}{1} & \\
+Then $3a^3+90q^3+2c^3=0$, so $c=3r$; then $a^3+30q^3+18r^3=0$, so $a=3p$, and $9p^3+10q^3+6r^3=0$ & \mk{A}{1} & The original equation.\\
+By descent there are no non-zero solutions. & \mk{E}{1} & \\
+\mpart{(iii)}
+$(3n\pm1)^2=3(3n^2\pm2n)+1$ & \mk{B}{1} & \\
+A square is therefore $\equiv0$ (if $3\mid$ the integer) or $1\pmod 3$, so a sum of two squares is $\equiv0,1,2$
+according as both, one or neither integer is a multiple of $3$; it is $\equiv0$ only if both are & \mk{E}{1} & \\
+$a^2+b^2=3c^2$ gives $a=3p$, $b=3q$ with $|p|<|a|$, $|q|<|b|$ & \mk{M}{1} & \\
+Then $c^2=3(p^2+q^2)$, so $c=3r$ and $p^2+q^2=3r^2$: by descent, no solutions. & \mk{E}{1} & \\
+\mpart{(iv)}
+$(4n\pm1)^2\equiv1\pmod4$: an odd square is one more than a multiple of $4$ & \mk{M}{1} & \\
+$(2n)^2=4n^2$: an even square is a multiple of $4$ & \mk{M}{1} & \\
+So $a^2+b^2+c^2\equiv0,1,2,3\pmod4$ according as none, one, two or three of $a,b,c$ are odd & \mk{A}{1} & \\
+Since $4abc\equiv0$, all of $a,b,c$ are even & \mk{B}{1} & \\
+$a=2p$, $b=2q$, $c=2r$ with $|p|<|a|$, $|q|<|b|$, $|r|<|c|$ & \mk{M}{1} & \\
+$4(p^2+q^2+r^2)=32pqr$, so $p^2+q^2+r^2=8pqr$ & \mk{M}{1} & Note the new right side.\\
+In general $a^2+b^2+c^2=2^kabc$ with $k\ge2$ has right side $\equiv0\pmod4$, so $a,b,c$ are even and halving gives the
+same form with $k+1$ & \mk{E}{1} & The argument must cover every stage.\\
+So the descent never ends, which is impossible: no non-zero solutions. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the logic and communication were harder than the algebra. In (iv) many expected the original
+equation to reappear; a slightly more general statement is needed.
+\end{examnotes}
+\verified{the substitutions and the residues mod 3 and mod 4; no solutions with all of $|a|,|b|,|c|\le60$ non-zero for any
+of the four equations.}
+
+%% =====================================================================
+\question{3}{Stationary points of implicit curves}
+\provenance{official}{\MS, Q3. Working written out here.}
+\qsummary{For a conic-type curve and a cubic curve given implicitly, find the conditions on the coefficients implied by
+the existence of two stationary points; then find the condition for three related simultaneous equations to have a
+solution.}
+
+\begin{marktable}
+\mpart{(i)}
+$2ax+by+bxy'+2cyy'=0$, so stationary points have $2ax+by=0$ & \mk{M}{1} & \\
+Multiply the curve by $b^2$ and put $by=-2ax$: $ab^2x^2-2ab^2x^2+4a^2cx^2=b^2$ & \mk{M}{1} & \\
+$a(4ac-b^2)x^2=b^2$ & \mk{A}{1} & \\
+Two stationary points and $b\ne0$, $a>0$ require $4ac-b^2>0$, i.e.\ $b^2<4ac$. & \mk{E}{1} & AG; the sign argument.\\
+\mpart{(ii)}
+$3ay^2y'+2bxy+bx^2y'+c=0$ & \mk{M}{1} & \\
+$y'=0$ gives $2bxy+c=0$; multiply the curve by $8b^3x^3$ and substitute $2bxy=-c$: $-ac^3-4b^3cx^4+8b^3cx^4=8b^3x^3$ & \mk{M}{1} & \\
+$4b^3cx^4-8b^3x^3-ac^3=0$ & \mk{A}{1} & AG.\\
+For $q(x)=4b^3cx^4-8b^3x^3-ac^3$: $q'(x)=8b^3x^2(2cx-3)=0$ & \mk{M}{1} & \\
+Stationary at $(0,-ac^3)$ & \mk{A}{1} & \\
+which is a point of inflection & \mk{E}{1} & So only one turning point.\\
+and at $\Bigl(\dfrac{3}{2c},\,\dfrac{81b^3}{4c^3}-\dfrac{27b^3}{c^3}-ac^3\Bigr)$, the turning point & \mk{A}{1} & \\
+Two roots need, if $c>0$, a minimum below the axis: $q\bigl(\frac3{2c}\bigr)<0$ & \mk{E}{1} & \\
+and if $c<0$, a maximum above the axis: $q\bigl(\frac3{2c}\bigr)>0$ & \mk{E}{1} & Both signs of $c$.\\
+In both cases, multiplying by $4c^3$ gives $81b^3-108b^3-4ac^6<0$, so $4ac^6+27b^3>0$. & \mk{E}{1} & AG.\\
+\mpart{(iii)}
+$x\ne0$ (else $c=0$), and $3ay^2+bx^2=0$ with $b>0$ forces $a<0$ (and $y\ne0$) & \mk{E}{1} & \\
+$x=-\dfrac{c}{2by}$, so $3ay^2+\dfrac{c^2}{4by^2}=0$, i.e.\ $12aby^4+c^2=0$ & \mk{M}{1} & \\
+$y^4=-\dfrac{c^2}{12ab}$ & \mk{A}{1} & \\
+$x^4=\dfrac{c^4}{16b^4y^4}=-\dfrac{3ac^2}{4b^3}$ & \mk{A}{1} & \\
+Multiply the first equation by $y$: $ay^4+bx^2y^2+cxy=y$, i.e.\
+$-\dfrac{c^2}{12b}+\dfrac{c^2}{4b}-\dfrac{c^2}{2b}=y$, so $y=-\dfrac{c^2}{3b}$ & \mk{M}{1} & Uses the first equation.\\
+Then $\dfrac{c^8}{81b^4}=-\dfrac{c^2}{12ab}$, so $4ac^6+27b^3=0$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Official alternative for (iii): combine the first two equations as in (ii), and the last two to give
+$4b^3x^4+3ac^2=0$ (M1, M1); then $x=-\frac cb\sqrt[3]{a/2}$ (A1), $y=1/\sqrt[3]{4a}$ (A1); substitute in
+$3ay^2+bx^2=0$ (M1) to obtain the result (A1). Official alternative for (i): eliminate $x$ instead.
+\item Examiner's report: common faults were failing to justify the inequality in (i), unsupported claims about repeated
+roots or signs in (ii), ignoring $c<0$, and arguing in (iii) that the equations just describe a curve with one stationary
+point.
+\end{examnotes}
+\verified{the elimination in each part symbolically; $b^2<4ac$ and $4ac^6+27b^3>0$ on random coefficients by counting
+stationary points; a solution of the three equations exists on the stated locus.}
+
+%% =====================================================================
+\question{4}{Infinite products from hyperbolic functions}
+\provenance{official}{\MS, Q4. Working written out here.}
+\qsummary{Prove a product formula for $\sinh x$ by induction, pass to the infinite product for $\sinh x/x$, and use it to
+derive infinite products for $1/\ln2$ and for $2/\pi$.}
+
+\begin{marktable}
+\mpart{(i)}
+Assume $\sinh x=2^k\cosh\frac x2\cosh\frac x4\cdots\cosh\frac{x}{2^k}\sinh\frac x{2^k}$ for some $k$ & \mk{E}{1} & Hypothesis.\\
+$\sinh\frac x{2^k}=2\sinh\frac x{2^{k+1}}\cosh\frac x{2^{k+1}}$, which gives the result for $k+1$ & \mk{M}{1} & No division needed.\\
+$n=1$: $\sinh x=2\cosh\frac x2\sinh\frac x2$ & \mk{B}{1} & Base case.\\
+So the result holds for all $n$ by induction; for $x\ne0$, dividing by $x$ and by $\sinh\frac x{2^n}\ne0$ and
+multiplying by $\frac x{2^n}$ gives the deduced form. & \mk{E}{1} & AG; conclusion and deduction.\\
+\mpart{(ii)}
+$\dfrac{y}{\sinh y}=\dfrac{1}{1+\frac{y^2}{3!}+\frac{y^4}{5!}+\cdots}\to1$ as $y\to0$ & \mk{E}{1} & The series must be used.\\
+With $y=x/2^n\to0$ as $n\to\infty$, (i) gives $\dfrac{\sinh x}{x}=\cosh\dfrac x2\cosh\dfrac x4\cdots$ & \mk{E}{1} & AG.\\
+\mpart{(iii)}
+$x=\ln2$: $\sinh x=\frac34$, $\cosh\frac x2=\dfrac{3}{2\sqrt2}$, $\cosh\frac x4=\dfrac{2^{1/4}+2^{-1/4}}2=\dfrac{1+2^{1/2}}{2\times2^{1/4}}$ & \mk{M}{1} & AG for $\cosh\frac x4$.\\
+$\dfrac{3/4}{\ln2}=\dfrac{3}{2\sqrt2}\times\dfrac{1+2^{1/2}}{2\times2^{1/4}}\times\dfrac{1+2^{1/4}}{2\times2^{1/8}}\times\cdots$ & \mk{M}{1}\mk{A}{1} & \\
+$\dfrac1{\ln2}=\dfrac{4}{2\sqrt2\,\bigl(2^{1/4}2^{1/8}\cdots\bigr)}\times\dfrac{1+2^{1/2}}2\times\dfrac{1+2^{1/4}}2\times\cdots$ & \mk{A}{1} & Separates the powers.\\
+$2^{1/4}\,2^{1/8}\cdots=2^{1/2}$, so the first factor is $1$, giving the result. & \mk{E}{1} & Geometric series shown.\\
+\mpart{(iv)}
+Put $x=\ii\pi/2$ in the product of (ii) & \mk{M}{1} & \\
+using $\sinh\ii u=\ii\sin u$, $\cosh\ii u=\cos u$ & \mk{M}{1} & Must be stated.\\
+$\dfrac{\sinh(\ii\pi/2)}{\ii\pi/2}=\dfrac2\pi$ & \mk{M}{1} & \\
+$=\cosh\dfrac{\ii\pi}{4}\cosh\dfrac{\ii\pi}8\cdots$ & \mk{A}{1} & \\
+$=\cos\dfrac\pi4\cos\dfrac\pi8\cos\dfrac\pi{16}\cdots$ & \mk{A}{1} & \\
+$\cos\dfrac\pi4=\dfrac{\sqrt2}2$; uses $\cos\theta=2\cos^2\frac\theta2-1$ & \mk{M}{1} & \\
+$\cos\dfrac\pi8=\dfrac{\sqrt{2+\sqrt2}}2$ & \mk{A}{1} & Positive root.\\
+$\cos\dfrac\pi{16}=\dfrac{\sqrt{2+\sqrt{2+\sqrt2}}}2$, and so on & \mk{M}{1} & The pattern.\\
+So $\dfrac2\pi=\dfrac{\sqrt2}2\times\dfrac{\sqrt{2+\sqrt2}}2\times\dfrac{\sqrt{2+\sqrt{2+\sqrt2}}}2\times\cdots$ & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Official alternative for (iv): prove $\sin x=2^n\cos\frac x2\cdots\cos\frac x{2^n}\sin\frac x{2^n}$ by induction
+(M1 A1 E1), use $y/\sin y\to1$ (M1 A1), put $x=\frac\pi2$ (M1) and finish as above (A1 M1 A1). Osborn's rule needs
+justification.
+\item Examiner's report: l'H\^opital's rule was used in (ii) despite the instruction; higher-order terms were ignored;
+the geometric series in (iii) was often not shown.
+\end{examnotes}
+\verified{the finite product for several $n$ and $x$; both infinite products numerically to high precision.}
+
+%% =====================================================================
+\question{5}{Integrals that collapse by symmetry}
+\provenance{official}{\MS, Q5. Working written out here.}
+\qsummary{Show that $\int_{-a}^a(1+\ee^x)^{-1}\dd x=a$, characterise the non-negative continuous functions f with the
+same property, extend it to integrals with an even factor, and evaluate a particular integral.}
+
+\begin{marktable}
+\mpart{(i)}
+$\displaystyle\int_{-a}^a\frac{\dd x}{1+\ee^x}=\int_{-a}^a\frac{\ee^{-x}}{\ee^{-x}+1}\dd x$ & \mk{M}{1} & Or $u=\ee^x$.\\
+$=\Bigl[-\ln(\ee^{-x}+1)\Bigr]_{-a}^a$ & \mk{A}{1} & \\
+$=\ln\dfrac{\ee^a+1}{\ee^{-a}+1}=\ln\ee^a=a$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+By the fundamental theorem of calculus, differentiating $\int_0^ag=0$ gives $g(a)=0$ for all $a\ge0$ & \mk{E}{1} & \\
+$\displaystyle\int_{-a}^a\frac{\dd x}{1+f(x)}=\int_{-a}^0\frac{\dd x}{1+f(x)}+\int_0^a\frac{\dd x}{1+f(x)}$ & \mk{M}{1} & \\
+$x\to-x$ in the first: $\displaystyle\int_0^a\frac{\dd x}{1+f(-x)}$ & \mk{M}{1}\mk{A}{1} & \\
+So the integral is $a$ for all $a\ge0$ iff
+$\displaystyle\int_0^a\Bigl(\frac1{1+f(-x)}+\frac1{1+f(x)}-1\Bigr)\dd x=0$ for all $a\ge0$ & \mk{M}{1}\mk{A}{1} & \\
+iff (first result, as the integrand is continuous since $1+f>0$) the integrand is zero for $x\ge0$ & \mk{E}{1} & ``Only if''.\\
+and, conversely, a zero integrand gives a zero integral & \mk{E}{1} & ``If''.\\
+Multiplying up, $2+f(x)+f(-x)=(1+f(x))(1+f(-x))$, i.e.\ $f(x)f(-x)=1$; by symmetry this holds for all $x$. & \mk{B}{1} & AG.\\
+\mpart{(iii)}
+$\displaystyle\int_{-a}^a\frac{h(x)}{1+f(x)}\dd x=\int_0^a\frac{h(-x)}{1+f(-x)}\dd x+\int_0^a\frac{h(x)}{1+f(x)}\dd x$ & \mk{M}{1} & \\
+$=\displaystyle\int_0^ah(x)\Bigl(\frac1{1+f(-x)}+\frac1{1+f(x)}\Bigr)\dd x$ & \mk{M}{1} & Uses $h$ even.\\
+$=\displaystyle\int_0^ah(x)\dd x$ & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+$\dfrac{\ee^{-x}\cos x}{\cosh x}=\dfrac{2\ee^{-x}\cos x}{\ee^x+\ee^{-x}}$ & \mk{M}{1} & \\
+$=\dfrac{2\cos x}{1+\ee^{2x}}$ & \mk{A}{1} & \\
+$h(x)=\cos x$ is even, and $f(x)=\ee^{2x}$ is non-negative with $f(x)f(-x)=1$ & \mk{E}{1} & Conditions checked.\\
+So the integral is $2\displaystyle\int_0^{\pi/2}\cos x\dd x$ & \mk{M}{1} & ``Hence'' required.\\
+$=2$ & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Official alternatives for (i): write the integrand as $1-\frac{\ee^x}{1+\ee^x}$; substitute $u=\ee^x$ or
+$u=1+\ee^x$; or fold the integral onto $[0,a]$. Each scores M1 A1 A1.
+\item Examiner's report: $\int_{-a}^ag=0\Rightarrow g=0$ is false ($g=\sin x$); the reverse direction was often missing; in
+(iv) the conditions of (iii) were often not checked, or the factor $2$ lost.
+\end{examnotes}
+\verified{(i) by quadrature; (ii) and (iii) for a test function with $f(x)f(-x)=1$; the value $2$ in (iv).}
+
+%% =====================================================================
+\question{6}{Small-angle limits and a rolling circle}
+\provenance{official}{\MS, Q6. Working written out here.}
+\qsummary{Small-angle approximations and the limit of a ratio of differences; then a circle rolling outside a fixed
+circle: the coordinates of a point on it, when that point is a given distance from the centre, and the direction of the
+tangent at a particular instant.}
+
+\begin{marktable}
+\mpart{(i)}
+$\cos(\theta+\alpha)-\cos\theta=\cos\theta\cos\alpha-\sin\theta\sin\alpha-\cos\theta$ & \mk{M}{1} & \\
+$\approx-\alpha\sin\theta-\tfrac12\alpha^2\cos\theta$ & \mk{A}{1} & AG.\\
+$\sin\theta\ne0$: $\dfrac{\sin(\theta+\alpha)-\sin\theta}{\cos(\theta+\alpha)-\cos\theta}\approx
+\dfrac{\alpha\cos\theta-\frac12\alpha^2\sin\theta}{-\alpha\sin\theta-\frac12\alpha^2\cos\theta}$ & \mk{M}{1}\mk{A}{1} & \\
+The limit is $-\cot\theta$. & \mk{A}{1} & l'H\^opital also scores.\\
+$\sin\theta=0$: the ratio behaves like $\dfrac{\alpha\cos\theta}{-\frac12\alpha^2\cos\theta}=-\dfrac2\alpha$ & \mk{M}{1} & \\
+so it $\to-\infty$ as $\alpha\to0^+$ and $\to+\infty$ as $\alpha\to0^-$: no finite limit. & \mk{A}{1} & \\
+\mpart{(ii)(a)}
+When the contact point $Q$ has turned through $\theta$, the arc of $C_2$ covered is $(n-1)a\theta$ & \mk{E}{1} & \\
+This equals the arc of $C_1$ covered, so $C_1$ has turned through $(n-1)\theta$ relative to $OQ$, and $P$ (from its
+centre) is at angle $\theta+(n-1)\theta=n\theta$ to the $x$-axis & \mk{E}{1} & The angle must be explained.\\
+The centre of $C_1$ is $(na\cos\theta,na\sin\theta)$, so $x=na\cos\theta+a\cos n\theta$ & \mk{M}{1} & AG.\\
+$y(\theta)=a(n\sin\theta+\sin n\theta)$ & \mk{A}{1} & \\
+\mpart{(b)}
+$OP^2=a^2\bigl(n^2+1+2n\cos(n-1)\theta\bigr)=(n-1)^2a^2$, so $\cos(n-1)\theta=-1$ & \mk{M}{1} & \\
+$(n-1)\theta$ is an odd multiple of $\pi$ & \mk{M}{1} & Periodicity.\\
+$\theta=\dfrac{(2r+1)\pi}{n-1}$, $r$ an integer & \mk{A}{1} & \\
+\mpart{(c)}
+$\dfrac{y(\theta_0+\alpha)-y(\theta_0)}{x(\theta_0+\alpha)-x(\theta_0)}$ written with $\sin(\theta_0+\alpha)$,
+$\sin n(\theta_0+\alpha)$, etc. & \mk{M}{1} & \\
+Expanding to second order, the terms in $\alpha$ are $n\alpha(\cos\theta_0+\cos n\theta_0)$ and
+$-n\alpha(\sin\theta_0+\sin n\theta_0)$ & \mk{M}{1} & \\
+Both vanish, since $n\theta_0=\theta_0+\pi$; the $\alpha^2$ terms give the limit
+$\dfrac{\sin\theta_0+n\sin n\theta_0}{\cos\theta_0+n\cos n\theta_0}$ & \mk{A}{1} & Not a $0/0$ guess.\\
+$\sin n\theta_0=-\sin\theta_0$, $\cos n\theta_0=-\cos\theta_0$ & \mk{M}{1} & \\
+Limit $=\dfrac{(1-n)\sin\theta_0}{(1-n)\cos\theta_0}=\tan\theta_0$ & \mk{A}{1} & $n\ne3$; see notes.\\
+This is the gradient of the tangent, and $OP$ has gradient $\dfrac{y}{x}=\tan\theta_0$: they are parallel. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Official alternative for (b): equate $P$ with $\pm(n-1)a(\cos\theta,\sin\theta)$, giving $\cos n\theta=-\cos\theta$
+and $\sin n\theta=-\sin\theta$ (M1), so $\cos(n-1)\theta=-1$ (M1, A1).
+\item Project note: the point at $\theta_0$ is a cusp. For $n=3$, $\theta_0=\frac\pi2$, the quotient is unbounded and the
+tangent is vertical, as is $OP$; accept this argument for the last two marks.
+\item Examiner's report: diagrams were often missing or too small; many evaluated a $0/0$ limit wrongly.
+\end{examnotes}
+\verified{the limits in (i) numerically; the parametrisation against the rolling constraint; $OP=(n-1)a$ at the stated
+angles; the limit in (c) for $n=4,\dots,9$ and the vertical tangent for $n=3$.}
+
+%% =====================================================================
+\question{7}{Rotations and reflections from cross products}
+\provenance{official}{\MS, Q7. Working written out here; diagram redrawn for this project.}
+\qsummary{For a unit vector $\vn$ and $f(\vr)=\vn\times\vr$: express $f(f(\vr))$ and illustrate it, then identify the
+transformations given by two combinations of $\vr$, $f(\vr)$ and $f(f(\vr))$.}
+
+\begin{marktable}
+\mpart{(i)}
+$f(\vr)=(bz-cy,\;cx-az,\;ay-bx)^{\mathsf T}$; the $x$-component of $\vn\times f(\vr)$ is $b(ay-bx)-c(cx-az)$ & \mk{M}{1} & \\
+$=-x(b^2+c^2)+aby+acz$ & \mk{A}{1} & AG.\\
+$=-x(a^2+b^2+c^2)+a^2x+aby+acz=-x+a(ax+by+cz)$, as $|\vn|=1$ & \mk{E}{1} & Unit length used.\\
+Similarly the other components are $-y+b(\vn\cdot\vr)$ and $-z+c(\vn\cdot\vr)$ & \mk{M}{1} & \\
+So $f(f(\vr))=(\vn\cdot\vr)\vn-\vr$. & \mk{A}{1} & AG.\\
+Diagram: $\vr$ and its projection $(\vn\cdot\vr)\vn$ along $\vn$ & \mk{B}{1} & Official G1.\\
+$f(f(\vr))$ joining the tip of $\vr$ to the tip of the projection & \mk{B}{1} & Official G1.\\
+with the right angle: $f(f(\vr))$ is perpendicular to $\vn$, of length the distance of $R$ from the line along $\vn$ & \mk{B}{1} & Official G1.\\
+\mpart{(ii)}
+$g(\vn)=\vn+\sin\theta\,\vn\times\vn+(1-\cos\theta)\bigl((\vn\cdot\vn)\vn-\vn\bigr)=\vn$ & \mk{M}{1}\mk{A}{1} & \\
+For $\vr\perp\vn$, $g(\vr)=\vr\cos\theta+\sin\theta\,\vn\times\vr$ & \mk{A}{1} & \\
+$g$ is rotation through $\theta$ (anticlockwise seen looking down $\vn$) about the axis through $O$ along $\vn$ & \mk{B}{1} & Full description.\\
+since $\vr$ and $\vn\times\vr$ have equal length & \mk{E}{1} & \\
+$g(\vr)$ is at angle $\theta$ to $\vr$ (towards $\vn\times\vr$) & \mk{E}{1} & \\
+and both are perpendicular to $\vn$ (with $g$ linear and fixing $\vn$) & \mk{E}{1} & \\
+\mpart{(iii)}
+$h(\vs)=-\vs-2\bigl((\vn\cdot\vs)\vn-\vs\bigr)=\vs-2(\vn\cdot\vs)\vn$, a reflection & \mk{M}{1} & \\
+in the plane through $O$ perpendicular to $\vn$ & \mk{A}{1} & \\
+$h(\vn)=-\vn$, and for $\vr\perp\vn$: $h(\vr)=\vr$, $h(\vn\times\vr)=\vn\times\vr$ & \mk{B}{1} & \\
+So every vector in that plane is unchanged & \mk{E}{1} & \\
+and every vector along $\vn$ is reversed. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\coordinate (O) at (0,0); \coordinate (F) at (0,2.6); \coordinate (R) at (1.9,2.6);
+\draw[->,thick] (O) -- (R) node[midway,right]{$\vr$};
+\draw[->,thick] (O) -- (F) node[midway,left]{$(\vn\cdot\vr)\vn$};
+\draw[->,thick] (R) -- (F) node[midway,above]{$f(f(\vr))$};
+\draw (0,2.38) -- (0.22,2.38) -- (0.22,2.6);
+\draw[->,very thick] (O) -- (0,0.7) node[left]{$\vn$};
+\node[below] at (O) {$O$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: some overlooked that $\vn$ is a unit vector; diagrams often ignored the relative sizes and the
+right angle; the transformations were often named but not defined precisely or justified.
+\end{examnotes}
+\verified{the identity for $f(f(\vr))$ symbolically with $a^2+b^2+c^2=1$; $g$ and $h$ against rotation and reflection
+matrices for random axes and angles.}
+
+%% =====================================================================
+\question{8}{Irrationality of some angles in degrees}
+\provenance{official}{\MS, Q8. Working written out here.}
+\qsummary{Use de Moivre to write $\sin k\theta$ and $\cos k\theta$ in powers of $\sec^2\theta-1$; hence show that
+$\cos^{-1}(1/a)$ for odd $a>1$, and $\cot^{-1}(1/b)$ for even $b>1$, are irrational numbers of degrees.}
+
+\begin{marktable}
+\mpart{(i)}
+$\cos k\theta+\ii\sin k\theta=(\cos\theta+\ii\sin\theta)^k$, expanded binomially & \mk{M}{1} & \\
+Real part $\cos^k\theta-\binom k2\cos^{k-2}\theta\sin^2\theta+\binom k4\cos^{k-4}\theta\sin^4\theta-\cdots$ & \mk{A}{1} & \\
+Imaginary part $\binom k1\cos^{k-1}\theta\sin\theta-\binom k3\cos^{k-3}\theta\sin^3\theta+\cdots$ & \mk{A}{1} & \\
+$\sin k\theta=\sin\theta\cos^{k-1}\theta\Bigl(k-\binom k3\tan^2\theta+\binom k5\tan^4\theta-\cdots\Bigr)$ & \mk{M}{1} & \\
+and $\tan^2\theta=\sec^2\theta-1$ gives the printed form. & \mk{A}{1} & AG.\\
+$\cos k\theta=\cos^k\theta\Bigl(1-\binom k2(\sec^2\theta-1)+\binom k4(\sec^2\theta-1)^2-\cdots\Bigr)$ & \mk{B}{1} & \\
+\mpart{(ii)}
+If $k$ is odd, $0=\dfrac{\sin\theta}{a^{k-1}}\Bigl(k-\binom k3(a^2-1)+\cdots\Bigr)$ & \mk{M}{1} & \\
+$a$ odd makes $a^2-1$ even, so the bracket is (odd) $+$ (even) $=$ odd & \mk{A}{1} & \\
+$\sin\theta\ne0$, so the right side is not zero: contradiction. So $k$ is even. & \mk{E}{1} & \\
+$\sin k\theta=2\sin\frac{k\theta}2\cos\frac{k\theta}2$ and $\sin\frac{k\theta}2\ne0$ by minimality, so
+$\cos\frac{k\theta}2=0$. & \mk{B}{1} & AG.\\
+With $n=k/2$: $\cos n\theta=a^{-n}\Bigl(1-\binom n2(a^2-1)+\cdots\Bigr)$ & \mk{M}{1} & \\
+The bracket is $1+$ even, so $\cos n\theta\ne0$: contradiction & \mk{A}{1} & \\
+So there is no such $k$, hence no positive integer $k$ with $\sin k\theta=0$ & \mk{dM}{1} & A least one would exist.\\
+If $\theta=180p/q$ then $\sin q\theta=\sin180p^\circ=0$; so $\theta$ is irrational. & \mk{E}{1} & In degrees: not ``by irrationality of $\pi$''.\\
+\mpart{(iii)}
+$\tan\phi=b$. For odd least $k$: $\sin k\phi=\sin\phi\cos^{k-1}\phi\Bigl(k-\binom k3b^2+\binom k5b^4-\cdots\Bigr)$ & \mk{M}{1} & \\
+The bracket is odd ($b$ even), and $\sin\phi\ne0$, $\cos\phi\ne0$: contradiction & \mk{E}{1} & \\
+So $k$ is even and, as before, $\cos\frac{k\phi}2=0$ & \mk{E}{1} & \\
+With $n=k/2$: $\cos n\phi=\cos^n\phi\Bigl(1-\binom n2b^2+\cdots\Bigr)$, the bracket being odd and
+$\cos\phi\ne0$: contradiction & \mk{E}{1} & \\
+So $\sin k\phi\ne0$ for every positive integer $k$ & \mk{M}{1} & \\
+whence $\phi\ne180p/k$: $\phi$ is irrational. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: many could not explain why $k$ must be even; some quoted the irrationality of $\pi$ although the
+angle is in degrees.
+\item Project note: (i) is stated for $k>1$; $k=1$ cannot occur in (ii) or (iii) since $\sin\theta$, $\sin\phi\ne0$.
+\end{examnotes}
+\verified{both expansions for $k\le12$; the parity of both brackets for many $a$, $b$, $k$; $\sin k\theta\ne0$ exactly (by
+integer recurrence) for $k\le200$.}
+
+%% =====================================================================
+\question{9}{Collisions of particles with a wall}
+\provenance{official}{\MS, Q9. Working written out here.}
+\qsummary{Two particles collide, one rebounds from a wall and they collide again halfway back: find the mass ratio. Then
+a three-particle version with a simultaneous collision, showing that $e=\frac12$.}
+
+\begin{marktable}
+\mpart{(i)}
+Momentum: $mv_1+kmv_2=mu$ & \mk{M}{1} & \\
+Restitution: $v_2-v_1=eu$ & \mk{M}{1} & \\
+$v_1=\dfrac{(1-ke)u}{k+1}=\alpha u$ & \mk{A}{1} & AG.\\
+$v_2=\dfrac{(1+e)u}{k+1}=\beta u$ & \mk{A}{1} & AG.\\
+$B$ takes $\dfrac D{\beta u}$ to the wall and $\dfrac{D/2}{e\beta u}$ back; $A$ takes $\dfrac{D/2}{\alpha u}$, so
+$\dfrac{D}{2\alpha u}=\dfrac{D}{\beta u}+\dfrac{D}{2e\beta u}$ & \mk{M}{1}\mk{A}{1} & \\
+$\alpha=\dfrac{\beta e}{1+2e}$ & \mk{A}{1} & \\
+$ke=1-\dfrac{(1+e)e}{1+2e}=\dfrac{1+e-e^2}{1+2e}$ & \mk{M}{1} & \\
+$k=\dfrac{1+e-e^2}{e(1+2e)}$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+The $B$--$C$ collision has the same mass ratio with $u$ replaced by $\beta u$ & \mk{M}{1} & \\
+so afterwards $A$, $B$, $C$ have speeds $\alpha u$, $\alpha\beta u$, $\beta^2u$ & \mk{A}{1} & \\
+$B$ and $C$ meet halfway back from the wall, as in (i) with $D=3d$, so $k=\dfrac{1+e-e^2}{e(1+2e)}$ & \mk{E}{1} & \\
+$A$ and $B$ reach the point $\frac32d$ from the wall together:
+$\dfrac{5d/2}{\alpha u}=\dfrac{d}{\beta u}+\dfrac{3d/2}{\alpha\beta u}$ & \mk{M}{1}\mk{A}{1} & $A$--$B$ collide $4d$ from the wall.\\
+$5\beta=2\alpha+3$ & \mk{A}{1} & \\
+$5(1+e)=2(1-ke)+3(1+k)$, so $k=\dfrac{5e}{3-2e}$ & \mk{A}{1} & \\
+$\dfrac{1+e-e^2}{e(1+2e)}=\dfrac{5e}{3-2e}$ & \mk{M}{1} & Equates.\\
+$8e^3+10e^2-e-3=0$ & \mk{A}{1} & \\
+$(2e-1)(e+1)(4e+3)=0$ & \mk{M}{1} & \\
+$e>0$, so $e=\frac12$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: few saw that (ii) reuses (i); long, inefficient algebra was common. A good diagram helps.
+\end{examnotes}
+\verified{the collision formulae; the meeting condition in (i); a full event simulation of (ii) with $e=\frac12$,
+$k=\frac54$.}
+
+%% =====================================================================
+\question{10}{Particle hanging on two elastic springs}
+\provenance{official}{\MS, Q10. Working written out here.}
+\qsummary{A particle hangs from the ends of a horizontal bar by two springs that meet at right angles. Find the two
+moduli, then express the total potential energy and show the resulting constant lies in a narrow range.}
+
+\begin{marktable}
+\mpart{(i)}
+$BP=2a\cos\theta$, so $BP$ is extended by $a(2\cos\theta-1)$ & \mk{M}{1} & \\
+Tension $s_1W(2\cos\theta-1)$; resolving along $BP$: $s_1W(2\cos\theta-1)=W\sin\theta$ & \mk{M}{1}\mk{A}{1} & Or resolve both ways.\\
+$s_1=\dfrac{\sin\theta}{2\cos\theta-1}$ & \mk{A}{1} & AG.\\
+$s_2=\dfrac{\cos\theta}{2\sin\theta-1}$ & \mk{B}{1} & By symmetry.\\
+\mpart{(ii)}
+Gravitational energy $=-W\cdot BP\sin\theta=-2Wa\sin\theta\cos\theta$ & \mk{M}{1}\mk{A}{1} & Sign.\\
+Elastic energies $\dfrac{s_1W\bigl(a(2\cos\theta-1)\bigr)^2}{2a}$ and $\dfrac{s_2W\bigl(a(2\sin\theta-1)\bigr)^2}{2a}$ & \mk{M}{1} & \\
+Total $=-\dfrac{Wa}2\bigl(4\sin\theta\cos\theta-s_1(2\cos\theta-1)^2-s_2(2\sin\theta-1)^2\bigr)$ & \mk{A}{1} & \\
+$=-\dfrac{Wa}{2}(\sin\theta+\cos\theta)$, so $p=\tfrac12(\sin\theta+\cos\theta)$ & \mk{A}{1} & \\
+$\sin\theta+\cos\theta=\sqrt2\cos(\theta-45^\circ)$ & \mk{M}{1}\mk{A}{1} & Or differentiate.\\
+The maximum $p=\frac{\sqrt2}2$ occurs at $\theta=45^\circ$, which is possible & \mk{B}{1} & AG (upper bound).\\
+Both springs are stretched ($s_1,s_2>0$), so $\cos\theta,\sin\theta>\frac12$ & \mk{M}{1} & \\
+and $30^\circ<\theta<60^\circ$ & \mk{E}{1} & The domain must be explained.\\
+At $\theta=30^\circ$ or $60^\circ$, $p=\tfrac14(1+\sqrt3)$ & \mk{M}{1} & \\
+which is not attained: $\frac12\sqrt2\ge p>\frac14(1+\sqrt3)$. & \mk{A}{1} & AG.\\
+$(\sqrt3)^2=3>1.6^2$, so $\tfrac14(1+\sqrt3)>\tfrac14(2.6)=0.65$ & \mk{M}{1} & Surd bounds proved.\\
+$\bigl(\tfrac34\bigr)^2=\tfrac9{16}>\tfrac12$, so $\tfrac12\sqrt2<0.75$ & \mk{M}{1} & \\
+Hence $0.65<p<0.75$ and $p=0.7$ to one significant figure. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: signs of the energies were often wrong; few explained the restricted domain; decimal
+approximations to surds were used without justifying their accuracy.
+\end{examnotes}
+\verified{the equilibrium equations; the energy expression symbolically; the range of $p$ on $(30^\circ,60^\circ)$.}
+
+%% =====================================================================
+\question{11}{Mean deviation of a fair binomial}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{For the number of heads in $N$ tosses of a fair coin, find a closed form for the mean absolute deviation, first
+for even $N$ and then for odd $N$.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+By symmetry $\Pr(X=r)=\Pr(X=2n-r)$, so $\Pr(X\le n-1)=\Pr(X\ge n+1)$ & \mk{E}{1} & \\
+$1=2\Pr(X\le n-1)+\Pr(X=n)$, giving the result. & \mk{E}{1} & AG.\\
+\mpart{(b)}
+$\mu=n$ & \mk{B}{1} & \\
+$\delta=\displaystyle\sum_{r=0}^{n-1}(n-r)\binom{2n}r\frac1{2^{2n}}+\sum_{r=n+1}^{2n}(r-n)\binom{2n}r\frac1{2^{2n}}$ & \mk{M}{1} & \\
+In the second sum put $s=2n-r$ and use $\binom{2n}{2n-s}=\binom{2n}s$ & \mk{M}{1} & Symmetry shown.\\
+$\delta=\displaystyle\sum_{r=0}^{n-1}(n-r)\binom{2n}r\frac{1}{2^{2n-1}}$ & \mk{A}{1} & AG.\\
+\mpart{(c)}
+$r\dbinom{2n}r=\dfrac{(2n)!}{(r-1)!\,(2n-r)!}$ & \mk{M}{1} & \\
+$=2n\dbinom{2n-1}{r-1}$ & \mk{A}{1} & AG.\\
+$\delta=\dfrac1{2^{2n-1}}\Bigl(n\displaystyle\sum_{r=0}^{n-1}\binom{2n}r-\sum_{r=1}^{n-1}r\binom{2n}r\Bigr)$ & \mk{M}{1} & Splits.\\
+$\displaystyle\sum_{r=0}^{n-1}\binom{2n}r=\tfrac12\Bigl(2^{2n}-\binom{2n}n\Bigr)$ & \mk{M}{1} & From (a).\\
+$\displaystyle\sum_{r=1}^{n-1}r\binom{2n}r=2n\sum_{r=0}^{n-2}\binom{2n-1}r$ & \mk{M}{1} & $r=0$ term dealt with.\\
+$\displaystyle\sum_{r=0}^{n-2}\binom{2n-1}r=2^{2n-2}-\binom{2n-1}{n-1}$ & \mk{M}{1} & Half of $2^{2n-1}$.\\
+$\delta=\dfrac{n}{2^{2n-1}}\Bigl(2\dbinom{2n-1}{n-1}-\tfrac12\dbinom{2n}n\Bigr)$ & \mk{M}{1} & \\
+$\dbinom{2n-1}{n-1}=\tfrac12\dbinom{2n}n$ & \mk{M}{1} & \\
+$\delta=\dfrac{n}{2^{2n}}\dbinom{2n}n$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\mu=n+\tfrac12$, and by symmetry $\delta=\dfrac1{2^{2n}}\displaystyle\sum_{r=0}^n\Bigl(\frac{2n+1}2-r\Bigr)\binom{2n+1}r$ & \mk{M}{1}\mk{A}{1} & \\
+$r\dbinom{2n+1}r=(2n+1)\dbinom{2n}{r-1}$, and $\sum_{r=0}^n\binom{2n+1}r=2^{2n}$ & \mk{M}{1} & \\
+$\delta=\dfrac{2n+1}{2^{2n}}\Bigl(2^{2n-1}-\displaystyle\sum_{r=0}^{n-1}\binom{2n}r\Bigr)$ & \mk{M}{1} & \\
+$\delta=\dfrac{2n+1}{2^{2n+1}}\dbinom{2n}n$ & \mk{A}{1} & Or $\frac{n+1}{2^{2n+1}}\binom{2n+1}n$.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Official alternative for (i)(c): write $\delta$ as $2n\Pr(X\le n)-2n\Pr(Y\le n-1)$ with
+$Y\sim\mathrm B(2n-1,\tfrac12)$ (M1 A1 M1 M1), then $n\bigl(1+\Pr(X=n)\bigr)-n$ (M1 M1 A1).
+\item Examiner's report: the modulus sum was often asserted rather than shown; the $r=0$ term was often mishandled.
+\end{examnotes}
+\verified{every identity and both closed forms against the definition, exactly, for $n\le40$.}
+
+%% =====================================================================
+\question{12}{Lengths of random chords}
+\provenance{official}{\MS, Q12. Working written out here.}
+\qsummary{Find the expected length of a chord from a fixed point to a random point of a circle; then, for a random
+interior point, its distance distribution and the expected length of a chord through it at a fixed angle, and average
+that over a random angle.}
+
+\begin{marktable}
+\mpart{(i)}
+With $\theta$ the angle $AOB$, $AB=2a\sin\dfrac\theta2$ & \mk{M}{1}\mk{A}{1} & \\
+$E(AB)=\displaystyle\int_0^{2\pi}2a\sin\frac\theta2\cdot\frac1{2\pi}\dd\theta$ & \mk{M}{1}\mk{A}{1} & Density included.\\
+$=\dfrac{4a}{\pi}$ & \mk{A}{1} & \\
+\mpart{(ii)}
+$\Pr(R\le r)=\dfrac{\pi r^2}{\pi a^2}$ & \mk{M}{1} & \\
+$f_R(r)=\dfrac{2r}{a^2}$ for $0\le r\le a$ & \mk{A}{1} & \\
+The chord is at distance $R\sin t$ from $O$, so its length is & \mk{M}{1} & \\
+$2\sqrt{a^2-R^2\sin^2t}$ & \mk{A}{1} & \\
+$L(t)=\displaystyle\int_0^a2\sqrt{a^2-r^2\sin^2t}\;\frac{2r}{a^2}\dd r$ & \mk{M}{1}\mk{A}{1} & \\
+$=\Bigl[-\dfrac{4}{3a^2\sin^2t}(a^2-r^2\sin^2t)^{3/2}\Bigr]_0^a$ & \mk{dM}{1} & $t\ne0$; $\cos t\ge0$.\\
+$=\dfrac{4a(1-\cos^3t)}{3\sin^2t}$ & \mk{A}{1} & AG.\\
+$\dfrac{1-\cos^3t}{\sin^2t}=\dfrac{1+\cos t+\cos^2t}{1+\cos t}=\dfrac1{1+\cos t}+\cos t$ & \mk{M}{1} & \\
+$1+\cos t=2\cos^2\frac t2$ & \mk{M}{1} & \\
+$L(t)=\dfrac{4a}3\Bigl(\cos t+\tfrac12\sec^2\tfrac t2\Bigr)$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$E\bigl(L(T)\bigr)=\displaystyle\int_0^{\pi/2}\frac{4a}3\Bigl(\cos t+\tfrac12\sec^2\tfrac t2\Bigr)\frac2\pi\dd t$ & \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{8a}{3\pi}\Bigl[\sin t+\tan\tfrac t2\Bigr]_0^{\pi/2}$ & \mk{M}{1} & \\
+$=\dfrac{16a}{3\pi}$ & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the density was often left out of the integral, or an extra factor $t$ inserted in (iii). Finding
+the density of the chord length works but is much harder.
+\end{examnotes}
+\verified{all three expectations by quadrature (and (i) and (ii) by simulation); the two forms of $L(t)$.}
+
+\end{document}
