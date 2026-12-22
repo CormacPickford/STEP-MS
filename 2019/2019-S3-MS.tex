@@ -1,0 +1,627 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}}
+\setpaper{2019}{3}{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2019\%20STEP\%203.pdf}{}
+\newcommand{\h}{\mathrm{h}}
+\newcommand{\MS}{Cambridge Assessment, \emph{STEP Mathematics 3 2019: Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 3, 2019}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. The STEP Support Programme's question database stops
+at 2018, so use a copy of the June 2019 paper (9475), for example:\\
+{\footnotesize\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2019\%20STEP\%203.pdf}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (30 pages). The copy read is
+on Physics \& Maths Tutor:\\
+{\footnotesize\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2019\%20STEP\%203\%20Mark\%20Scheme.pdf}}\\
+Every page of it was read, as were the matching Examiner's Report and Hints and Solutions. Every mark comes from the
+official scheme; its graph marks (G) are shown here as B marks. The working has been written out for this project. The
+official scheme prints little marker guidance, so most of the guidance column is this project's. Where the official
+scheme has a slip or a gap, the correct working is given and the difference is stated. Notes marked ``project note'' are
+this project's additions, not Cambridge's. Final answers and key intermediate results were checked by computer algebra
+or numerical computation (\texttt{2019/verify/verify\_2019\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{77}{57}{48}{27}{11.4&36.3&50.8&83.4}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2019} (\url{https://www.ocr.org.uk/Images/696510-explanation-of-results-for-step-2019.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q5(ii), misprint in the question paper.} The paper suggests the substitution $y=bx/\sqrt{x^2+p}$. It should
+be $y=cx/\sqrt{x^2+p}$; with $b$ the stated result cannot be obtained. The official scheme gives a separate mark route for
+candidates who followed the printed substitution, and both are shown below.
+\item \textbf{Q8(ii), weak conclusion in the official scheme.} It ends with $\phi\le\theta$; the question asks for the
+strict inequality $\phi<\theta$, which its own chain of inequalities gives. It also prints $MW^2+BW^2=BW^2$ for
+$MW^2+BM^2=BW^2$.
+\item \textbf{Q11(iii), misprint in the official scheme.} The assistant takes $kS(1-k)^r$, not $S(1-k)^r$. The next line
+is correct.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Coupled differential equations & $k=1$: $x=\ee^{-t}\cos t$, $y=\ee^{-t}\sin t$; $k=0$: $x=\ee^{-t}$, $y=t\ee^{-t}$.\\
+2 & Functional equations & $\f(x)=\ee^{kx}$; $\g'=k(1-\g^2)$, $\g(x)=\tanh kx$.\\
+3 & Invariant points and lines & $(a-1)(d-1)=bc$; $\vect A=\vect I$ if $L_1$ misses $O$.\\
+4 & Reflexive polynomials & $x^r(x-a)$ and $x^r(x+1)^2(x-1)$, $a\in\mathbb Z$, $r\ge0$ (integer case).\\
+5 & Integration by substitution & $\dfrac{\pi}{3\sqrt3}$, $\dfrac{\pi}{3\sqrt3}$, $\dfrac\pi4$.\\
+6 & Inversion of circles & centre $\dfrac{a^*}{|a|^2-r^2}$, radius $\dfrac{r}{\bigl||a|^2-r^2\bigr|}$; (ii) no.\\
+7 & The Devil's Curve & $a=b$: $y=\pm x$ and a circle; else loop through $O$ and two outer branches.\\
+8 & A rectangular pyramid & $\cos\theta=\cos\alpha\cos\beta$; $\phi<\theta$.\\
+9 & Particle on a movable hemisphere & $(k-1)\cos^3\alpha+3\cos\alpha-2=0$, $\cos\alpha>\frac23$.\\
+10 & Oblique impact & $\tan\theta=\dfrac{(1+e)\tan\alpha}{1-e+2\tan^2\alpha}$, max $\dfrac{1+e}{2\sqrt{2(1-e)}}$.\\
+11 & Free sand and a golden grain & $\mathrm{Po}(p\lambda)$; $(1-\ee^{-kp\lambda})S$; $k\ee^{-kp\lambda}$, greatest at $k=\frac1{p\lambda}$.\\
+12 & Random subsets & $\bigl(1-2^{-m}\bigr)^n$; $\bigl(\frac{m+1}{2^m}\bigr)^n$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Coupled differential equations}
+\provenance{official}{\MS, Q1. Working written out here; sketches redrawn.}
+\qsummary{Solve $\dot x=-x-ky$, $\dot y=x-y$ with $x(0)=1$, $y(0)=0$. For $k=1$ sketch $y$ against $t$ and the path,
+marking where $y$ is greatest and $x$ is least. For $k=0$ solve and sketch the path.}
+
+\begin{marktable}
+\mpart{(i) Solution}
+$y=-\dot x-x$, so $\dot y=x-y$ gives $\ddot x+2\dot x+2x=0$ & \mk{M}{1} & Or the same equation in $y$.\\
+$\lambda^2+2\lambda+2=0$, $\lambda=-1\pm\ii$ & \mk{M}{1} & \\
+$x=\ee^{-t}(A\cos t+B\sin t)$, $y=\ee^{-t}(A\sin t-B\cos t)$ & \mk{A}{1} & cao.\\
+Initial conditions give $A=1$, $B=0$: & \mk{M}{1} & \\
+$x=\ee^{-t}\cos t$, $y=\ee^{-t}\sin t$. & \mk{A}{1} & cao.\\
+Sketch of $y$ against $t$: starts at $0$, oscillates with zeros at $n\pi$, & \mk{B}{1} & See figure.\\
+amplitude decaying to zero inside the envelope $\pm\ee^{-t}$. & \mk{B}{1} & \\
+\mpart{(i) The path}
+$y$ greatest: $\dot y=0\Rightarrow x=y$, $t=\frac\pi4$: point $\Bigl(\dfrac{\ee^{-\pi/4}}{\sqrt2},\dfrac{\ee^{-\pi/4}}{\sqrt2}\Bigr)$ & \mk{M}{1} & \\
+$x$ least: $\dot x=0\Rightarrow x=-y$, $t=\frac{3\pi}4$: point $\Bigl(-\dfrac{\ee^{-3\pi/4}}{\sqrt2},\dfrac{\ee^{-3\pi/4}}{\sqrt2}\Bigr)$ & \mk{M}{1} & \\
+Sketch: starts at $(1,0)$ moving up and left, & \mk{B}{1} & \\
+spirals anticlockwise into the origin, & \mk{B}{1} & \\
+with the two points shown in the right places (not on the axes). & \mk{B}{1} & \\
+\mpart{(ii)}
+$\dot x=-x$, so $x=\ee^{-t}$ & \mk{M}{1} & \\
+$\dot y+y=\ee^{-t}$, integrating factor $\ee^t$: $y=(t+c)\ee^{-t}$ & \mk{M}{1} & \\
+$y=t\ee^{-t}$ & \mk{A}{1} & cao.\\
+$\dfrac{\dd y}{\dd x}=\dfrac{\dot y}{\dot x}=t-1$, so the path has a maximum at $(\ee^{-1},\ee^{-1})$ & \mk{M}{1} & \\
+and $\dfrac{\dd y}{\dd x}\to\infty$ as $t\to\infty$. & \mk{M}{1} & Behaviour near $O$.\\
+Sketch: starts at $(1,0)$ & \mk{B}{1} & \\
+rises to the maximum $(\ee^{-1},\ee^{-1})$, & \mk{B}{1} & \\
+and runs into $O$ tangent to the $y$-axis, staying in the first quadrant. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=5.9cm,height=5cm,axis lines=middle,xlabel={$t$},ylabel={$y$},xmin=0,xmax=7.5,ymin=-0.2,ymax=0.6,
+xtick={3.1416,6.2832},xticklabels={$\pi$,$2\pi$},ytick=\empty]
+\addplot[thick,provofficial,domain=0:7.3,samples=150] {exp(-x)*sin(deg(x))};
+\addplot[dashed,black!50,domain=0.5:7.3,samples=80] {exp(-x)};
+\addplot[dashed,black!50,domain=1.6:7.3,samples=80] {-exp(-x)};
+\end{axis}
+\end{tikzpicture}\
+\begin{tikzpicture}
+\begin{axis}[width=5.9cm,height=5cm,axis lines=middle,xlabel={$x$},ylabel={$y$},xmin=-0.25,xmax=1.1,ymin=-0.1,ymax=0.45,
+xtick={1},ytick=\empty,title={\footnotesize $k=1$}]
+\addplot[thick,provofficial,domain=0:7,samples=250] ({exp(-x)*cos(deg(x))},{exp(-x)*sin(deg(x))});
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(0.3224,0.3224) (-0.0670,0.0670)};
+\node[above right] at (axis cs:0.32,0.32) {\tiny greatest $y$};
+\node[above] at (axis cs:-0.07,0.09) {\tiny least $x$};
+\end{axis}
+\end{tikzpicture}\
+\begin{tikzpicture}
+\begin{axis}[width=5.2cm,height=5cm,axis lines=middle,xlabel={$x$},ylabel={$y$},xmin=0,xmax=1.15,ymin=0,ymax=0.45,
+xtick={0.3679,1},xticklabels={$\ee^{-1}$,$1$},ytick={0.3679},yticklabels={$\ee^{-1}$},title={\footnotesize $k=0$}]
+\addplot[thick,provofficial,domain=0:12,samples=300] ({exp(-x)},{x*exp(-x)});
+\addplot[only marks,mark=*,mark size=1.2pt] coordinates {(0.3679,0.3679)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: the sketches carried much of the credit; many assumed the extreme points of the spiral lie on the
+axes, left salient points unmarked, or ignored the behaviour for large $t$ in (ii).
+\end{examnotes}
+\verified{both solutions against the differential equations and initial values; the two marked points and the maximum in (ii).}
+
+%% =====================================================================
+\question{2}{Functional equations from first principles}
+\provenance{official}{\MS, Q2. Working written out here.}
+\qsummary{$\f(x+y)=\f(x)\f(y)$ with $\f'(0)=k\ne0$: show $\f(0)=1$, derive $\f'=k\f$ from the limit definition and solve.
+Then do the same for $\g(x+y)=(\g(x)+\g(y))/(1+\g(x)\g(y))$ with $|\g|<1$.}
+
+\begin{marktable}
+\mpart{(i)}
+$y=0$: $\f(x)=\f(x)\f(0)$ for all $x$ & \mk{M}{1} & \\
+so $\f(x)\bigl(1-\f(0)\bigr)=0$: either $\f\equiv0$ or $\f(0)=1$. & \mk{M}{1} & \\
+$\f\equiv0$ gives $\f'(0)=0\ne k$, so $\f(0)=1$. & \mk{A}{1} & AG, cso.\\
+$\f'(x)=\displaystyle\lim_{h\to0}\frac{\f(x)\f(h)-\f(x)}h=\f(x)\lim_{h\to0}\frac{\f(h)-1}h$ & \mk{M}{1} & \\
+$\displaystyle\lim_{h\to0}\frac{\f(0+h)-\f(0)}h=\f'(0)=k$ & \mk{M}{1} & \\
+so $\f'(x)=k\f(x)$. & \mk{A}{1} & AG, cso.\\
+$\displaystyle\int\frac{\f'}{\f}\,\dd x=\int k\,\dd x$: $\ln\f(x)=kx+c$ & \mk{M}{1} & \\
+$\f(x)=A\ee^{kx}$ & \mk{M}{1} & \\
+$\f(0)=1$ gives $\f(x)=\ee^{kx}$. & \mk{A}{1} & cao.\\
+\mpart{(ii)}
+$y=0$: $\g(x)=\dfrac{\g(x)+\g(0)}{1+\g(x)\g(0)}$ & \mk{M}{1} & \\
+so $\bigl(\g(x)^2-1\bigr)\g(0)=0$ & \mk{M}{1} & \\
+and $|\g(x)|<1$, so $\g(0)=0$. & \mk{A}{1} & \\
+$\g'(x)=\displaystyle\lim_{h\to0}\frac1h\Bigl(\frac{\g(x)+\g(h)}{1+\g(x)\g(h)}-\g(x)\Bigr)$ & \mk{M}{1} & \\
+$=\bigl(1-\g(x)^2\bigr)\displaystyle\lim_{h\to0}\frac{\g(h)}{h\bigl(1+\g(x)\g(h)\bigr)}$ & \mk{M}{1} & \\
+$\g(h)\to\g(0)=0$ and $\g(h)/h\to\g'(0)=k$ & \mk{M}{1}\mk{A}{1} & \\
+so $\g'(x)=k\bigl(1-\g(x)^2\bigr)$. & \mk{A}{1} & \\
+$\displaystyle\int\frac{\dd\g}{1-\g^2}=\int k\,\dd x$: $\operatorname{artanh}\g(x)=kx+c$ & \mk{M}{1} & Or partial fractions: $\tfrac12\ln\frac{1+\g}{1-\g}=kx+c$.\\
+$\g(0)=0$ gives $c=0$, & \mk{M}{1} & \\
+$\g(x)=\tanh kx$. & \mk{A}{1} & Or $\dfrac{\ee^{2kx}-1}{\ee^{2kx}+1}$.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: dividing by $\f$ in (i) is safe because $\f(x)\f(-x)=\f(0)=1$, so $\f$ is never zero, and
+$\f(x)=\f(x/2)^2>0$. The official scheme does not comment.
+\item Examiner's report: the most popular and best answered question. Some did not consider $\f\equiv0$; some solved (ii)
+as a $\tan$ rather than a $\tanh$.
+\end{examnotes}
+\verified{both functional equations and both differential equations symbolically.}
+
+%% =====================================================================
+\question{3}{Invariant points and invariant lines}
+\provenance{official}{\MS, Q3. Working written out here.}
+\qsummary{For a $2\times2$ matrix $\vect A$: given a line of invariant points, show $(a-1)(d-1)=bc$ and describe $\vect A$
+if the line misses the origin; prove the converse by cases; show the same condition follows from an invariant line not
+through the origin.}
+
+\begin{marktable}
+\mpart{(i)}
+On $L_1$: $ax+by=x$ and $cx+dy=y$ & \mk{M}{1} & \\
+so $(a-1)x=-by$ and $(d-1)y=-cx$; multiplying, $\bigl((a-1)(d-1)-bc\bigr)xy=0$. & \mk{M}{1} & AG.\\
+So $(a-1)(d-1)=bc$, or $L_1$ is $x=0$ or $y=0$. & \mk{M}{1} & A line not an axis has points with $xy\ne0$.\\
+If $L_1$ is $x=0$: $by=0$ and $dy=y$ for all $y$, so $b=0$, $d=1$, and the condition holds. & \mk{E}{1} & \\
+If $L_1$ is $y=0$: similarly $c=0$, $a=1$, and it holds. & & No extra mark.\\
+In all cases $(a-1)(d-1)=bc$. & \mk{E}{1} & AG. Alternative: $\det(\vect A-\vect I)=0$ with full justification.\\
+If $L_1$ misses $O$ it is $y=mx+k$ or $x=k$ with $k\ne0$. & \mk{E}{1} & Both forms.\\
+$y=mx+k$: $ax+b(mx+k)=x$ and $cx+d(mx+k)=mx+k$ for all $x$ give $b=0$, $a=1$, $d=1$, $c=0$. & \mk{M}{1} & \\
+$x=k$: $ak+by=k$ and $ck+dy=y$ for all $y$ give $b=0$, $a=1$, $c=0$, $d=1$. & \mk{M}{1} & \\
+So $\vect A=\vect I$ (every point is invariant). & \mk{A}{1} & \\
+\mpart{(ii)}
+$b\ne0$: a point is invariant iff $(a-1)x+by=0$ and $cx+(d-1)y=0$. & \mk{M}{1} & \\
+If $(a-1)x+by=0$, multiply by $(d-1)$ and use $(a-1)(d-1)=bc$: $b\bigl(cx+(d-1)y\bigr)=0$, so the second holds. & \mk{E}{1} & \\
+Line of invariant points: $(a-1)x+by=0$. & \mk{A}{1} & Equivalently $cx+(d-1)y=0$ when that is not $0=0$.\\
+$b=0$: then $a=1$ or $d=1$. If $a=1$, points on $cx+(d-1)y=0$ are invariant. & \mk{B}{1} & If $c=0$, $d=1$ then $\vect A=\vect I$.\\
+If $a\ne1$, then $d=1$ and points on $x=0$ are invariant. & \mk{B}{1} & \\
+\mpart{(iii)}
+$\vect A\begin{pmatrix}x\\mx+k\end{pmatrix}=\begin{pmatrix}x'\\mx'+k\end{pmatrix}$ for all $x$, with $k\ne0$ & \mk{M}{1} & \\
+$x=0$: $x'=bk$ and $dk=mbk+k$, so $d=mb+1$. & \mk{E}{1} & \\
+$x=1$ (or comparing coefficients of $x$): $c+dm=m(a+bm)$, so with $d=mb+1$, $c=ma-m$. & \mk{E}{1} & \\
+$c=m(a-1)$ and $d-1=mb$, so $m(a-1)(d-1)=mbc$. & \mk{E}{1} & \\
+If $m\ne0$ this gives $(a-1)(d-1)=bc$. If $m=0$: $cx+dk=k$ for all $x$ & \mk{E}{1} & The case $m=0$ is needed.\\
+so $d=1$ and $c=0$; both sides are $0$. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: one of the weakest questions. Common faults were dividing by quantities that might be zero,
+missing cases, stating $\vect A=\vect I$ without proof and quoting $\det(\vect A-\vect I)=0$ with no justification.
+\end{examnotes}
+\verified{the identity in (i); both cases of (ii) symbolically; (iii) on randomly generated matrices with an invariant line
+not through $O$.}
+
+%% =====================================================================
+\question{4}{Reflexive polynomials}
+\provenance{official}{\MS, Q4. Working written out here.}
+\qsummary{$x^n-a_1x^{n-1}+\dots+(-1)^na_n$ is reflexive if its roots are $a_1,\dots,a_n$ (all real). Find all of degree
+at most $3$; derive an identity for $n>3$ and deduce that integer examples with $a_n\ne0$ have $n\le3$; find all with
+integer coefficients.}
+
+\begin{marktable}
+\mpart{(i)}
+Degree $1$: $x-a_1$ is always reflexive. & \mk{B}{1} & \\
+Degree $2$: $a_1=a_1+a_2$ and $a_2=a_1a_2$ & \mk{M}{1} & Vieta, or substitute the roots.\\
+so $a_2=0$: $x^2-a_1x$, any $a_1$. & \mk{B}{1} & \\
+Degree $3$: $a_1=a_1+a_2+a_3$, $a_2=a_1a_2+a_2a_3+a_3a_1$, $a_3=a_1a_2a_3$ & \mk{M}{1} & All three relations.\\
+First: $a_3=-a_2$. & \mk{M}{1} & \\
+Second: $a_2=a_1a_2-a_2^2-a_1a_2$ & \mk{M}{1} & Substitute.\\
+so $a_2(a_2+1)=0$. & \mk{M}{1} & \\
+$a_2=0$: $a_3=0$ and all equations hold for any $a_1$. & \mk{M}{1} & No division by a possible zero.\\
+$a_2=-1$: $a_3=1$ and the third gives $a_1=-1$. & \mk{M}{1} & \\
+$x^3-a_1x^2$ & \mk{A}{1} & \\
+and $x^3+x^2-x-1=(x+1)^2(x-1)$. & \mk{A}{1} & Roots $-1,-1,1$. Extra solutions from other methods must be rejected.\\
+\mpart{(ii)}
+Sum of roots $=a_1$, so $\displaystyle\sum_{r=2}^na_r=0$. & \mk{B}{1} & \\
+$\displaystyle\Bigl(\sum_{r=2}^na_r\Bigr)^2=\sum_{r=2}^na_r^2+2\sum_{2\le i<j}a_ia_j$ and $\displaystyle\sum_{2\le i<j}a_ia_j=a_2-a_1\sum_{r=2}^na_r=a_2$ & \mk{M}{1} & \\
+so $2a_2=-a_2^2-a_3^2-\dots-a_n^2$. & \mk{A}{1} & AG.\\
+Then $(a_2+1)^2=1-a_3^2-\dots-a_n^2$, so $a_3^2+\dots+a_n^2\le1$. & \mk{M}{1} & \\
+With integers, $a_n\ne0$ and $n>3$: $a_n^2=1$ and $a_3=0$; but $a_n$ is the product of all the roots, including $a_3$, so
+$a_n=0$, a contradiction. Hence $n\le3$. & \mk{E}{1} & \\
+\mpart{(iii)}
+Apart from those of degree at most $3$ with $a_n\ne0$, an integer reflexive polynomial of degree $n\ge2$ has $a_n=0$. & \mk{E}{1} & \\
+Then $\mathrm P(x)=x\,\mathrm Q(x)$, & \mk{M}{1} & \\
+and the roots of $\mathrm Q$ are $a_1,\dots,a_{n-1}$, so $\mathrm Q$ is itself reflexive; repeat until the constant term
+is non-zero (or the degree is $1$). & \mk{E}{1} & Must justify that $\mathrm Q$ is reflexive.\\
+All such: $x^r(x-a_1)$ with $a_1\in\mathbb Z$, and $x^r(x+1)^2(x-1)$, $r=0,1,2,\dots$ & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: substituting the three roots into the cubic gave harder equations and spurious solutions. In (ii)
+many assumed the $a_r$ were non-zero without reason; in (iii) few showed the factor left after removing $x$ is reflexive.
+\end{examnotes}
+\verified{an exhaustive search over small integers for degrees $1$--$3$; the identity in (ii) symbolically; an exhaustive
+search for degrees $4$ and $5$; the reflexive property of both families.}
+
+%% =====================================================================
+\question{5}{Integration by substitution}
+\provenance{official}{\MS, Q5. Working written out here; the question paper's misprint is flagged.}
+\qsummary{Sketch $y=x/\sqrt{x^2+p}$. Transform $\int\dd y/\bigl((b^2-y^2)\sqrt{c^2-y^2}\bigr)$ by a substitution,
+evaluate two definite integrals, then a third by a related substitution.}
+
+\textbf{Misprint on the paper.} The suggested substitution $y=bx/\sqrt{x^2+p}$ should read
+$\boldsymbol{y=cx/\sqrt{x^2+p}}$.
+
+\begin{marktable}
+\mpart{(i)}
+$\f'(x)=\dfrac{p}{(x^2+p)^{3/2}}$ & \mk{M}{1} & \\
+Sketch: from $O$, increasing and concave, & \mk{B}{1} & See figure.\\
+approaching the asymptote $y=1$. & \mk{B}{1} & Gradient at $O$ is $1/\sqrt p$.\\
+\mpart{(ii) Transformation (corrected substitution)}
+$y=\dfrac{cx}{\sqrt{x^2+p}}$: $\dfrac{\dd y}{\dd x}=\dfrac{cp}{(x^2+p)^{3/2}}$, $b^2-y^2=\dfrac{(b^2-c^2)x^2+b^2p}{x^2+p}$, $c^2-y^2=\dfrac{c^2p}{x^2+p}$ & \mk{M}{1} & \\
+Choose $p=1$. & \mk{B}{1} & \\
+$I=\displaystyle\int\frac{x^2+1}{b^2+(b^2-c^2)x^2}\cdot\frac{\sqrt{x^2+1}}{c}\cdot\frac{c}{(x^2+1)^{3/2}}\,\dd x$ & \mk{M}{1} & \\
+$=\displaystyle\int\frac{\dd x}{b^2+(b^2-c^2)x^2}$. & \mk{A}{1} & AG.\\
+\mpart{(ii) First integral}
+$c^2=2$: $y=1\Rightarrow x=1$, and $y\to\sqrt2\Rightarrow x\to\infty$ & \mk{B}{1} & Limits.\\
+$b^2=3$ & \mk{M}{1} & \\
+so the integral is $\displaystyle\int_1^\infty\frac{\dd x}{3+x^2}$ & \mk{A}{1} & \\
+$=\Bigl[\dfrac1{\sqrt3}\tan^{-1}\dfrac x{\sqrt3}\Bigr]_1^\infty$ & \mk{M}{1} & \\
+$=\dfrac1{\sqrt3}\Bigl(\dfrac\pi2-\dfrac\pi6\Bigr)=\dfrac{\pi}{3\sqrt3}$. & \mk{A}{1} & cao.\\
+\mpart{(ii) Second integral}
+$y=1/x$, $\dd y=-\dd x/x^2$ & \mk{M}{1} & \\
+The integral becomes $\displaystyle\int_1^{\sqrt2}\frac{\dd x}{(3-x^2)\sqrt{2-x^2}}$ & \mk{M}{1} & \\
+$=\dfrac{\pi}{3\sqrt3}$. & \mk{A}{1} & ft the first integral.\\
+\mpart{(iii)}
+$y=\dfrac{bx}{\sqrt{x^2+p}}$, so $x^2=\dfrac{py^2}{b^2-y^2}$ & \mk{M}{1} & Any suitable substitution.\\
+$\displaystyle\int\frac{\dd y}{(3y^2-1)\sqrt{2y^2-1}}=\int\frac{bp\,\dd x}{\bigl((3b^2-1)x^2-p\bigr)\sqrt{(2b^2-1)x^2-p}}$ & \mk{M}{1} & \\
+$2b^2=1$, $p=-1$, i.e.\ $y=x/\sqrt{2(x^2-1)}$ & \mk{B}{1} & \\
+$\displaystyle\int_{1/\sqrt2}^1\frac{\dd y}{(3y^2-1)\sqrt{2y^2-1}}=\sqrt2\int_{\sqrt2}^\infty\frac{\dd x}{x^2+2}$ & \mk{M}{1} & Limits $y=1/\sqrt2\leftrightarrow x\to\infty$, $y=1\leftrightarrow x=\sqrt2$.\\
+$=\Bigl[\tan^{-1}\dfrac x{\sqrt2}\Bigr]_{\sqrt2}^{\infty}=\dfrac\pi4$. & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\textbf{Official route for candidates who used the printed substitution $y=bx/\sqrt{x^2+p}$.} Part (ii) is then marked as
+follows, in place of the first two (ii) blocks above (9 marks): M1 for $b^2-y^2$ in terms of $x$; M1 for $c^2-y^2$; M1 for
+substituting; M1 for simplifying (this substitution gives $\displaystyle\int\frac{\dd x}{b\sqrt{(c^2-b^2)x^2+c^2p}}$, not
+the stated result); then, using the stated result, M1 for $c^2=2$, M1 for $b^2=3$, and M1, M1, M1 for substituting, integrating
+with the quoted $\tan^{-1}$ result and applying limits.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=4.2cm,axis lines=middle,xlabel={$x$},ylabel={$y$},xmin=0,xmax=6,ymin=0,ymax=1.25,
+xtick=\empty,ytick={1}]
+\addplot[thick,provofficial,domain=0:5.8,samples=120] {x/sqrt(x^2+1)};
+\addplot[dashed,black!50,domain=0:5.8] {1};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: most used the misprinted substitution and got part way; a few spotted the error. Cambridge
+published a separate note on how affected candidates were treated (cited in the report).
+\item The second integral of (ii) need not be re-evaluated: showing it equals the first is enough.
+\end{examnotes}
+\verified{the corrected substitution gives the stated integrand and the printed one does not; all three definite integrals
+by numerical quadrature.}
+
+%% =====================================================================
+\question{6}{Inverting circles}
+\provenance{official}{\MS, Q6. Working written out here; sketches redrawn.}
+\qsummary{Show $|z-a|^2=r^2$ with $r^2\ne|a|^2$ is a circle. Find its image under $\omega=1/z$; if the image is the same
+circle, show $(|a|^2-r^2)^2=1$ and $a$ is real or imaginary. Decide whether the same holds for $\omega=1/z^*$.}
+
+\begin{marktable}
+\mpart{Stem}
+$|z-a|^2=(z-a)(z^*-a^*)=zz^*-az^*-a^*z+aa^*$, so the equation is $|z-a|^2=r^2$ & \mk{M}{1} & \\
+a circle, centre $a$, radius $r$ (not through $O$ since $r^2\ne aa^*$). & \mk{A}{1} & \\
+\mpart{(i) The image}
+$z=1/\omega$: $\dfrac1{\omega\omega^*}-\dfrac a{\omega^*}-\dfrac{a^*}{\omega}+aa^*-r^2=0$ & \mk{M}{1} & \\
+With $D=|a|^2-r^2\ne0$: $\Bigl|\omega-\dfrac{a^*}D\Bigr|^2=\dfrac{|a|^2}{D^2}-\dfrac1D=\dfrac{r^2}{D^2}$ & \mk{M}{1} & Complete the square.\\
+$C'$ is a circle, centre $\dfrac{a^*}{D}$, radius $\dfrac{r}{|D|}$. & \mk{A}{1} & Modulus needed.\\
+\mpart{(i) The same circle}
+Centres: $a=\dfrac{a^*}D$ & \mk{M}{1} & \\
+Radii: $r=\dfrac r{|D|}$ & \mk{M}{1} & \\
+so $r^2D^2=r^2$ and, as $r>0$, $(|a|^2-r^2)^2=1$. & \mk{A}{1} & AG.\\
+$D=\pm1$, so $a=\pm a^*$. & \mk{M}{1} & \\
+$D=1$: $a=a^*$, so writing $a=u+\ii v$ gives $v=0$: & \mk{M}{1} & \\
+$a$ is real. & \mk{A}{1} & \\
+Sketch: centre on the real axis, $r^2=a^2-1$, so the circle does not enclose $O$. & \mk{B}{1} & \\
+$D=-1$: $a=-a^*$, so $u=0$: & \mk{M}{1} & \\
+$a$ is imaginary. & \mk{A}{1} & \\
+Sketch: centre on the imaginary axis, $r^2=|a|^2+1$, so the circle encloses $O$. & \mk{B}{1} & \\
+\mpart{(ii)}
+$\omega=1/z^*$, i.e.\ $\omega^*=1/z$, so $\Bigl|\omega^*-\dfrac{a^*}D\Bigr|=\dfrac r{|D|}$ & \mk{M}{1} & \\
+$\Rightarrow\Bigl|\omega-\dfrac aD\Bigr|=\dfrac r{|D|}$ & \mk{M}{1} & \\
+Same circle: $D=\pm1$ as before, and now $a=a/D$. & \mk{A}{1} & \\
+If $D=1$, \emph{any} $a$ with $|a|^2=r^2+1$ works; if $D=-1$, $a=0$ and $r=1$. & \mk{A}{1} & \\
+So no: $a$ need not be real or imaginary (e.g.\ $a=1+\ii$, $r=1$). & \mk{A}{1} & A counterexample is enough for this mark.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[->] (-0.6,0)--(3.4,0) node[right]{Re}; \draw[->] (0,-1.3)--(0,1.3) node[above]{Im};
+\draw[thick,provofficial] (1.6,0) circle (1.249); \fill (1.6,0) circle (0.05) node[below]{$a$};
+\node at (1.4,-1.8) {\footnotesize $a$ real};
+\begin{scope}[xshift=7cm]
+\draw[->] (-1.8,0)--(1.8,0) node[right]{Re}; \draw[->] (0,-0.9)--(0,2.6) node[above]{Im};
+\draw[thick,provofficial] (0,0.8) circle (1.3); \fill (0,0.8) circle (0.05) node[right]{$a$};
+\node at (0,-1.4) {\footnotesize $a$ imaginary};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: most found the circle, but many could not rearrange the image equation into circle form; the last
+part needed careful justification.
+\end{examnotes}
+\verified{the image centre and radius on random circles; both same-circle cases; the counterexample in (ii).}
+
+%% =====================================================================
+\question{7}{The Devil's Curve}
+\provenance{official}{\MS, Q7. Working written out here; sketches redrawn.}
+\qsummary{For $y^2(y^2-b^2)=x^2(x^2-a^2)$: sketch when $a=b$; for $a=2$, $b=\sqrt5$ find the allowed $y$, the behaviour
+near and far from $O$ and the horizontal and vertical tangents, and sketch in the first quadrant and then everywhere.}
+
+\begin{marktable}
+\mpart{(i)}
+$y^4-x^4-a^2(y^2-x^2)=0$, so $(y^2-x^2)(y^2+x^2-a^2)=0$ & \mk{M}{1} & Or complete the square.\\
+$y=\pm x$ or $x^2+y^2=a^2$. & \mk{A}{1} & \\
+Sketch: both lines and the circle radius $a$. & \mk{B}{1} & \\
+\mpart{(ii)(a)}
+$(x^2)^2-4x^2-y^2(y^2-5)=0$ has real roots only if $16+4y^2(y^2-5)\ge0$ & \mk{M}{1} & \\
+$(y^2-1)(y^2-4)\ge0$ & \mk{M}{1} & \\
+and $y\ge0$, so $0\le y\le1$ or $y\ge2$. & \mk{A}{1} & AG.\\
+\mpart{(ii)(b)}
+Near $O$: $5y^2\approx4x^2$, so the curve is close to $y=\dfrac{2x}{\sqrt5}$. & \mk{B}{1} & \\
+Far from $O$: $y^4\approx x^4$, so it approaches $y=x$. & \mk{B}{1} & \\
+\mpart{(ii)(c)}
+$(4y^3-10y)\dfrac{\dd y}{\dd x}=4x^3-8x$ & \mk{M}{1} & \\
+Tangent parallel to the $x$-axis: $4x(x^2-2)=0$ & \mk{M}{1} & \\
+$x=0\Rightarrow y=0,\sqrt5$; $x=\sqrt2\Rightarrow y=1,2$. & \mk{A}{1} & \\
+Points $(0,\sqrt5)$, $(\sqrt2,1)$, $(\sqrt2,2)$, but not $(0,0)$ (gradient $2/\sqrt5$ there). & \mk{B}{1} & Exclude the origin.\\
+Parallel to the $y$-axis: $2y(2y^2-5)=0$ & \mk{M}{1} & \\
+$y=\sqrt{5/2}$ gives $x$ complex; & \mk{E}{1} & \\
+$y=0$ gives $x=0,2$: only $(2,0)$. & \mk{A}{1} & \\
+\mpart{Sketch, first quadrant}
+Lower arc from $O$ (gradient $2/\sqrt5$) to a maximum at $(\sqrt2,1)$, & \mk{B}{1} & See figure.\\
+then down to $(2,0)$, meeting the axis vertically. & \mk{B}{1} & \\
+Upper branch from $(0,\sqrt5)$, flat there, down to a minimum at $(\sqrt2,2)$, & \mk{B}{1} & \\
+then rising towards $y=x$. & \mk{B}{1} & \\
+\mpart{(iii)}
+Reflect in both axes: a figure-of-eight through $O$ and two outer branches. & \mk{B}{1} & ft their first-quadrant sketch.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=5.6cm,height=5.6cm,axis equal image,axis lines=middle,xmin=-1.6,xmax=1.6,ymin=-1.6,ymax=1.6,
+xtick={1},xticklabels={$a$},ytick={1},yticklabels={$a$},title={\footnotesize (i) $a=b$}]
+\addplot[thick,provofficial,domain=-1.5:1.5] {x};
+\addplot[thick,provofficial,domain=-1.5:1.5] {-x};
+\addplot[thick,provofficial,domain=0:360,samples=120] ({cos(x)},{sin(x)});
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=8.6cm,height=8.6cm,axis lines=middle,xlabel={$x$},ylabel={$y$},xmin=-4,xmax=4,ymin=-4,ymax=4,
+xtick={-2,2},ytick={-2.236,-1,1,2.236},yticklabels={$-\sqrt5$,$-1$,$1$,$\sqrt5$},tick label style={font=\tiny},
+title={\footnotesize (ii), (iii) $a=2$, $b=\sqrt5$}]
+\addplot[dashed,black!40,domain=-4:4] {x}; \addplot[dashed,black!40,domain=-4:4] {-x};
+\addplot[thick,provofficial,domain=-4:4,samples=201] {sqrt(2.5+sqrt((x^2-2)^2+2.25))};
+\addplot[thick,provofficial,domain=-4:4,samples=201] {-sqrt(2.5+sqrt((x^2-2)^2+2.25))};
+\addplot[thick,provofficial,domain=0:180,samples=200] ({2*cos(x)},{sqrt(max(0,2.5-sqrt((4*cos(x)^2-2)^2+2.25)))});
+\addplot[thick,provofficial,domain=0:180,samples=200] ({2*cos(x)},{-sqrt(max(0,2.5-sqrt((4*cos(x)^2-2)^2+2.25)))});
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item The first-quadrant sketch for (ii) is the upper right quarter of the large figure.
+\item Examiner's report: (i) was often guessed; in (b) many gave intercepts or limits instead of the approximating lines;
+in (c) the origin was often not eliminated.
+\end{examnotes}
+\verified{the factorisation in (i); the discriminant; every listed tangent point; the branch formulae used in the figure.}
+
+%% =====================================================================
+\question{8}{Angles in a rectangular pyramid}
+\provenance{official}{\MS, Q8. Working written out here; the strict inequality is completed.}
+\qsummary{A right pyramid on a rectangle has faces at angles $\alpha$, $\beta$ to the base, meeting at dihedral angle
+$\pi-\theta$. Show $\cos\theta=\cos\alpha\cos\beta$; for the slant edge angle $\phi$ prove
+$\cot^2\phi=\cot^2\alpha+\cot^2\beta$, a formula for $\cos^2\phi$, and $\phi<\theta$.}
+
+\begin{marktable}
+\mpart{(i)}
+With $W$ the centre of the base and $M$ the midpoint of $AB$, $\overrightarrow{MV}$ is parallel to
+$(0,\cos\alpha,\sin\alpha)$ & \mk{M}{1} & Right pyramid: $MW\perp AB$.\\
+Unit normal to $AVB$: $(0,-\sin\alpha,\cos\alpha)$ & \mk{A}{1} & Or B2 if written down.\\
+Similarly the unit normal to $BVC$ is $(\sin\beta,0,\cos\beta)$. & \mk{B}{1} & Both outward.\\
+The angle between outward normals is $\theta$: $\cos\theta=(0,-\sin\alpha,\cos\alpha)\cdot(\sin\beta,0,\cos\beta)$ & \mk{M}{1} & \\
+$=\cos\alpha\cos\beta$. & \mk{A}{1} & AG.\\
+\mpart{(ii) $\cot^2\phi$ and $\cos^2\phi$}
+$MW=VW\cot\alpha$, $BM=NW=VW\cot\beta$ ($N$ the midpoint of $BC$), $BW=VW\cot\phi$ & \mk{M}{1} & \\
+Pythagoras in $BMW$: $\cot^2\alpha+\cot^2\beta=\cot^2\phi$. & \mk{M}{1} & AG.\\
+$\sec^2\phi=1+\dfrac1{\cot^2\alpha+\cot^2\beta}$ & \mk{M}{1} & \\
+$\cos^2\phi=\dfrac{\tan^2\alpha+\tan^2\beta}{\tan^2\alpha+\tan^2\beta+\tan^2\alpha\tan^2\beta}$ & \mk{M}{1} & \\
+Write $\tan^2=\sec^2-1$ & \mk{M}{1} & \\
+and multiply through by $\cos^2\alpha\cos^2\beta$: & \mk{M}{1} & \\
+$\cos^2\phi=\dfrac{\cos^2\alpha+\cos^2\beta-2\cos^2\alpha\cos^2\beta}{1-\cos^2\alpha\cos^2\beta}$ & \mk{M}{1} & \\
+$=\dfrac{\cos^2\alpha+\cos^2\beta-2\cos^2\theta}{1-\cos^2\theta}$. & \mk{A}{1} & AG.\\
+\mpart{(ii) The inequality}
+$(\cos\alpha-\cos\beta)^2\ge0$, so $\cos^2\alpha+\cos^2\beta\ge2\cos\theta$ & \mk{M}{1} & \\
+hence $\cos^2\phi\ge\dfrac{2\cos\theta-2\cos^2\theta}{1-\cos^2\theta}$. & \mk{A}{1} & AG.\\
+\mpart{(ii) Deduction}
+$1-\cos\theta\ne0$ as $\theta$ is acute, so it may be cancelled: & \mk{E}{1} & \\
+$\cos^2\phi\ge\dfrac{2\cos\theta}{1+\cos\theta}$ & & \\
+and $1+\cos\theta<2$, so $\dfrac{2\cos\theta}{1+\cos\theta}>\cos\theta$, & \mk{E}{1} & \\
+and $\cos\theta>\cos^2\theta$; so $\cos^2\phi>\cos^2\theta$. & \mk{E}{1} & Strict.\\
+$\cos\phi$ and $\cos\theta$ are positive, so $\cos\phi>\cos\theta$, & \mk{E}{1} & \\
+and both angles are acute, so $\phi<\theta$. & \mk{E}{1} & AG. (The official scheme writes $\le$.)\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the least popular pure question. Sign errors in the normals and confusing $\theta$ with
+$\pi-\theta$ were common; many did not justify the elementary steps at the end.
+\end{examnotes}
+\verified{the normals, both angle formulae and $\phi<\theta$ on random pyramids built from coordinates.}
+
+%% =====================================================================
+\question{9}{A particle sliding on a movable hemisphere}
+\provenance{official}{\MS, Q9. Working written out here.}
+\qsummary{A particle slides off the top of a smooth hemisphere (mass $M$) free to move on a smooth table. Find the
+particle's position and velocity, use momentum and energy, and show that it leaves the surface when
+$a\dot\theta^2=g\cos\alpha$, deducing $\cos\alpha>\frac23$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\vect r=(a\sin\theta-s)\vect i+a\cos\theta\,\vect j$ & \mk{B}{1} & \\
+$\dot{\vect r}=(a\dot\theta\cos\theta-\dot s)\vect i-a\dot\theta\sin\theta\,\vect j$ & \mk{M}{1} & AG.\\
+Horizontal momentum is conserved (and zero) & \mk{M}{1} & \\
+$m(a\dot\theta\cos\theta-\dot s)-M\dot s=0$ & \mk{A}{1} & \\
+$\dot s=\dfrac m{m+M}a\dot\theta\cos\theta=(1-k)a\dot\theta\cos\theta$ & \mk{M}{1} & AG.\\
+Substituting, $\dot{\vect r}=a\dot\theta(k\cos\theta\,\vect i-\sin\theta\,\vect j)$. & \mk{M}{1} & AG.\\
+\mpart{(ii)}
+Conservation of energy, including the hemisphere: & \mk{M}{1} & \\
+$mga=mga\cos\theta+\tfrac12M\dot s^2+\tfrac12ma^2\dot\theta^2(k^2\cos^2\theta+\sin^2\theta)$ & \mk{A}{1} & \\
+$\dfrac Mm=\dfrac k{1-k}$ & \mk{M}{1} & \\
+$2g(1-\cos\theta)=a\dot\theta^2\bigl(k(1-k)\cos^2\theta+k^2\cos^2\theta+\sin^2\theta\bigr)$ & \mk{M}{1} & \\
+$=a\dot\theta^2(k\cos^2\theta+\sin^2\theta)$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\ddot{\vect r}=a\ddot\theta(k\cos\theta\,\vect i-\sin\theta\,\vect j)+a\dot\theta(-k\dot\theta\sin\theta\,\vect i-\dot\theta\cos\theta\,\vect j)$ & \mk{M}{1} & \\
+$=a\bigl[k(\ddot\theta\cos\theta-\dot\theta^2\sin\theta)\vect i-(\ddot\theta\sin\theta+\dot\theta^2\cos\theta)\vect j\bigr]$ & \mk{A}{1} & \\
+On leaving, the reaction is zero, so $\ddot{\vect r}=-g\vect j$. & \mk{E}{1} & \\
+Take the scalar product with $\sin\theta\,\vect i+k\cos\theta\,\vect j$ at $\theta=\alpha$: & \mk{M}{1} & \\
+$-ak\dot\theta^2(\sin^2\alpha+\cos^2\alpha)=-kg\cos\alpha$ & \mk{M}{1} & $\ddot\theta$ cancels.\\
+$a\dot\theta^2=g\cos\alpha$. & \mk{A}{1} & AG.\\
+\mpart{(iii) The cubic}
+Substitute in (ii): $\cos\alpha\,(k\cos^2\alpha+\sin^2\alpha)=2(1-\cos\alpha)$ & \mk{M}{1} & \\
+$(k-1)\cos^3\alpha+3\cos\alpha-2=0$ & \mk{A}{1} & \\
+$3\cos\alpha-2=(1-k)\cos^3\alpha>0$ since $k<1$ and $\cos\alpha>0$, so $\cos\alpha>\frac23$. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the least attempted question. In (ii) the hemisphere's kinetic energy was often forgotten; few
+used the suggested component in (iii) or could justify the final inequality.
+\end{examnotes}
+\verified{the energy identity symbolically; the cubic and the leaving condition by integrating the motion numerically for
+several mass ratios and checking where the reaction vanishes.}
+
+%% =====================================================================
+\question{10}{Oblique impact of two equal spheres}
+\provenance{official}{\MS, Q10. Working written out here.}
+\qsummary{A sphere moving at $u$ strikes an identical stationary sphere, at angle $\alpha$ to the line of centres, and is
+deflected by $\theta$. Show $u\sin\alpha=v\sin(\alpha+\theta)$, find $w$, derive an equation for $\theta$, and find the
+greatest $\tan\theta$.}
+
+\begin{marktable}
+\mpart{(i)}
+Perpendicular to the line of centres, $P$'s momentum is unchanged: $mu\sin\alpha=mv\sin(\alpha+\theta)$ & \mk{M}{1} & \\
+$u\sin\alpha=v\sin(\alpha+\theta)$. & \mk{A}{1} & AG.\\
+Along the line of centres: $mu\cos\alpha=mv\cos(\alpha+\theta)+mw$ & \mk{M}{1}\mk{A}{1} & \\
+Eliminate $u$: $v\sin(\alpha+\theta)\cos\alpha=v\cos(\alpha+\theta)\sin\alpha+w\sin\alpha$ & \mk{M}{1} & \\
+$v\sin\theta=w\sin\alpha$, so $w=\dfrac{v\sin\theta}{\sin\alpha}$ & \mk{M}{1}\mk{A}{1} & Or directly from momentum perpendicular to the original motion (M2 A1).\\
+\mpart{(ii)}
+Restitution: $w-v\cos(\alpha+\theta)=eu\cos\alpha$ & \mk{M}{1}\mk{A}{1} & \\
+$v\dfrac{\sin\theta}{\sin\alpha}-v\cos(\alpha+\theta)=ev\dfrac{\sin(\alpha+\theta)\cos\alpha}{\sin\alpha}$ & \mk{M}{1} & \\
+$\sin\theta=\cos(\alpha+\theta)\sin\alpha+e\sin(\alpha+\theta)\cos\alpha$. & \mk{A}{1} & AG.\\
+Expand and divide by $\cos\theta$: $\tan\theta=\cos\alpha\sin\alpha-\sin^2\alpha\tan\theta+e\sin\alpha\cos\alpha+e\cos^2\alpha\tan\theta$ & \mk{M}{1} & \\
+$\tan\theta\,(1+\sin^2\alpha-e\cos^2\alpha)=(1+e)\sin\alpha\cos\alpha$; divide by $\cos^2\alpha$ & \mk{M}{1} & \\
+$\tan\theta=\dfrac{(1+e)\tan\alpha}{1-e+2\tan^2\alpha}$. & \mk{A}{1} & \\
+\mpart{(ii) Maximum, $t=\tan\alpha>0$}
+$\dfrac{\dd}{\dd t}\tan\theta=\dfrac{(1+e)(1-e+2t^2-4t^2)}{(1-e+2t^2)^2}$ & \mk{M}{1}\mk{A}{1} & \\
+Zero when $1-e-2t^2=0$ & \mk{M}{1} & \\
+$t=\sqrt{\dfrac{1-e}2}$ & \mk{A}{1} & \\
+Maximum $\tan\theta=\dfrac{1+e}{2\sqrt{2(1-e)}}=\dfrac{\sqrt2(1+e)}{4\sqrt{1-e}}$ & \mk{A}{1} & ft their expression.\\
+It is the only stationary value for $t>0$, $\tan\theta>0$, and $\tan\theta\to0$ as $t\to0$ and as $t\to\infty$, so it is the greatest. & \mk{E}{1} & Global maximum justified.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item AM--GM alternative: $\tan\theta=\dfrac{1+e}{(1-e)/t+2t}\le\dfrac{1+e}{2\sqrt{2(1-e)}}$.
+\item Examiner's report: the best answered applied question; few justified that the stationary value is the global maximum.
+\end{examnotes}
+\verified{the collision solved from momentum and restitution for random $e$, $\alpha$; the formula for $\tan\theta$ and its
+maximum.}
+
+%% =====================================================================
+\question{11}{Free sand and a golden grain}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{Arrivals are Poisson($\lambda$); each takes sand with probability $p$, and each taker gets a proportion $k$ of
+what remains. Show takers are Poisson($p\lambda$), find the expected mass taken, then the chance an assistant taking a
+proportion $k$ at the end gets the one gold grain, and maximise it.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(X=r)=\displaystyle\sum_{i=r}^\infty\frac{\ee^{-\lambda}\lambda^i}{i!}\binom irp^r(1-p)^{i-r}$ & \mk{M}{1}\mk{A}{1}\mk{A}{1} & Sum; Poisson factor; binomial factor.\\
+$=\dfrac{\ee^{-\lambda}(\lambda p)^r}{r!}\displaystyle\sum_{l=0}^\infty\frac{(\lambda(1-p))^l}{l!}$ & \mk{M}{1} & \\
+$=\dfrac{\ee^{-\lambda p}(\lambda p)^r}{r!}$, so $X\sim\mathrm{Po}(p\lambda)$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+With $r$ takers the mass taken is $kS+k(1-k)S+\dots+k(1-k)^{r-1}S$, so $\E=\displaystyle\sum_{r=1}^\infty\bigl[\dots\bigr]\Prob(X=r)$ & \mk{M}{1}\mk{A}{1} & \\
+For $k\ne0$ each bracket is $S\bigl(1-(1-k)^r\bigr)$. & \mk{E}{1} & \\
+$\E=S\ee^{-\lambda p}\bigl((\ee^{\lambda p}-1)-(\ee^{(1-k)\lambda p}-1)\bigr)$ & \mk{M}{1} & \\
+$=S\bigl(1-\ee^{-kp\lambda}\bigr)$. & \mk{A}{1} & AG.\\
+For $k=0$ nothing is taken, which agrees with the formula. & \mk{E}{1} & \\
+\mpart{(iii)}
+With $r$ takers, $S(1-k)^r$ remains, so the assistant takes $kS(1-k)^r$ and gets the grain with probability $k(1-k)^r$ & \mk{M}{1}\mk{A}{1} & \\
+$\Prob=\displaystyle\sum_{r=0}^\infty k(1-k)^r\frac{\ee^{-\lambda p}(\lambda p)^r}{r!}=k\ee^{-kp\lambda}$ & \mk{M}{1}\mk{A}{1} & \\
+$k=0$: probability $0$, as nobody gets any sand from the assistant's share. & \mk{E}{1} & \\
+$k\to1$: probability $\to\ee^{-p\lambda}$, the chance of no takers; only then can the grain still be there. & \mk{E}{1} & \\
+$\dfrac{\dd}{\dd k}\bigl(k\ee^{-kp\lambda}\bigr)=(1-kp\lambda)\ee^{-kp\lambda}$ & \mk{M}{1} & \\
+$=0$ when $k=\dfrac1{p\lambda}$, which is less than $1$ since $p\lambda>1$. & \mk{A}{1} & \\
+Positive before and negative after (or second derivative $-p\lambda\,\ee^{-1}<0$), so a maximum. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the least well answered question. Many asserted the Poisson result in (i), or replaced the random
+number of takers by its mean in (ii) and (iii), which is wrong since $\E(\f(X))\ne\f(\E(X))$ in general.
+\end{examnotes}
+\verified{the thinned distribution, the expected mass and the grain probability by truncated summation; the maximiser.}
+
+%% =====================================================================
+\question{12}{Random subsets}
+\provenance{official}{\MS, Q12. Working written out here.}
+\qsummary{Count the subsets of $\{1,\dots,n\}$; choose $m$ of them independently and uniformly. Find the probability the
+intersection is empty, and the probability that $A_1\subseteq A_2\subseteq\dots\subseteq A_m$.}
+
+\begin{marktable}
+\mpart{Stem}
+Each integer is either in a subset or not, giving $2\times2\times\dots\times2=2^n$ subsets. & \mk{E}{1} & \\
+\mpart{(i)}
+$\Prob(1\in A_1)=\tfrac12$ & \mk{B}{1} & \\
+\mpart{(ii)}
+For a given $t$: $\Prob(t\in A_1\cap A_2)=\tfrac14$ & \mk{B}{1} & \\
+so $\Prob(t\notin A_1\cap A_2)=\tfrac34$ & \mk{M}{1} & \\
+and the integers are independent, so $\Prob(A_1\cap A_2=\emptyset)=\bigl(\tfrac34\bigr)^n$. & \mk{M}{1} & AG.\\
+$\Prob(A_1\cap A_2\cap A_3=\emptyset)=\bigl(\tfrac78\bigr)^n$ & \mk{M}{1}\mk{A}{1} & Or B2.\\
+$\Prob(A_1\cap\dots\cap A_m=\emptyset)=\bigl(1-2^{-m}\bigr)^n$ & \mk{M}{1}\mk{A}{1} & Or B2.\\
+\mpart{(iii)}
+$A_1\subseteq A_2$: each $t$ is in both, neither, or $A_2$ only & \mk{M}{1} & 3 of the 4 cases.\\
+$\Prob(A_1\subseteq A_2)=\bigl(\tfrac34\bigr)^n$ & \mk{M}{1}\mk{A}{1} & \\
+$A_1\subseteq A_2\subseteq A_3$: for each $t$ the allowed patterns (in $A_1,A_2,A_3$) are $111$, $011$, $001$, $000$ & \mk{M}{1}\mk{A}{1} & \\
+$\Prob=\bigl(\tfrac48\bigr)^n=\bigl(\tfrac12\bigr)^n$ & \mk{M}{1}\mk{A}{1} & \\
+For $m$ sets the pattern must be some $0$s followed by $1$s: $m+1$ of the $2^m$ patterns & \mk{M}{1}\mk{A}{1} & \\
+$\Prob(A_1\subseteq\dots\subseteq A_m)=\Bigl(\dfrac{m+1}{2^m}\Bigr)^n$ & \mk{M}{1}\mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: a common wrong step was
+$\Prob(A_1\subseteq A_2\subseteq A_3)=\Prob(A_1\subseteq A_2)\,\Prob(A_2\subseteq A_3)$ ``by independence''; the two events
+are not independent.
+\end{examnotes}
+\verified{all probabilities by exhaustive enumeration for small $n$ and $m$.}
+
+\end{document}
