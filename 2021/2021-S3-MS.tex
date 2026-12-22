@@ -1,0 +1,602 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}}
+\setpaper{2021}{3}{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2021\%20STEP\%203.pdf}{}
+\newcommand{\MS}{Cambridge Assessment Admissions Testing, \emph{STEP Mathematics 3 2021: Examiner's Report and Mark Scheme}}
+\DeclareMathOperator{\artanh}{artanh}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 3, 2021}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. The STEP Support Programme's question database stops
+at 2018, so use a copy of the 2021 paper (9475), for example:\\
+{\footnotesize\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2021\%20STEP\%203.pdf}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, in \MS{} (43 pages, Cambridge
+branding). The copy read is not on a Cambridge site:\\
+{\footnotesize\url{https://mathsaurus.com/wp-content/uploads/2024/05/STEP-3-2021-Examiners-Report-and-Mark-Scheme.pdf}}\\
+Physics \& Maths Tutor hosts the mark scheme pages on their own under the file name ``2021 STEP 3 Solutions''; the pages
+match. Every page of the mark scheme and the report on every question were read. Every mark comes from the official
+scheme; its graph marks (G) are shown here as B marks. The working has been written out in full for this project. The
+official scheme prints little marker guidance, so most of the guidance column is this project's. Where the official
+scheme has a slip or a gap, the correct working is given and the difference is stated. Notes marked ``project note'' are
+this project's additions, not Cambridge's. Final answers and key intermediate results were checked by computer algebra,
+numerical computation, simulation or exhaustive enumeration (\texttt{2021/verify/verify\_2021\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{89}{67}{54}{29}{9.2&33.1&50.4&83.5}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2021} (\url{https://www.ocr.org.uk/Images/696512-explanation-of-results-for-step-2021.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata in the official scheme}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count. No misprint was found in the question paper. The official scheme has these errors:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q8(ii), wrong conclusion.} It ends ``$x_n\to\infty$ if and only if $|a|\ge2$''. The correct condition, and
+the one the question asks to be shown, is $|a|>2$: if $|a|=2$ then $x_n=2$ for all $n\ge2$.
+\item \textbf{Q2(ii):} the expansion of $(x+1)(y+1)(z+1)$ omits $yz$, and both final inequalities print the third factor
+as $(a+b+c)$ instead of $(a+b+2c)$.
+\item \textbf{Q3(ii):} $-\sec^2x\sin^2\beta$ should be $-\tfrac12\sec^2x\sin^2\beta$ (the inequality is unaffected).
+\item \textbf{Q3(i), first alternative:} the reason given is $\sec x>0$; what is needed is $\sec x>1$.
+\item Smaller misprints: Q4(i) says $\alpha$ for the angle $\beta$; Q11(ii) has $r+x$ for $r+z$; Q12(ii) has $Y_n$
+for $Y_m$.
+\end{itemize}
+Gaps (details under each question): Q4(iii) has a degenerate case in which the stated equivalence fails; Q7(i) the
+argument is undefined when $z=0$; Q12(iii) the zero contribution of disjoint pairs is not mentioned.
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.25\linewidth} p{0.60\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Normals and envelopes & $x\sin\varphi+y\cos\varphi=8\sin\varphi\cos\varphi$; $x\cos\varphi+y\sin\varphi=1$; circle $x^2+y^2=1$.\\
+2 & Determinants and inequalities & proofs.\\
+3 & Integrals of $(\sec x+\tan x)^n$ & proofs.\\
+4 & Projections onto a plane & proofs.\\
+5 & Touching polar curves & $a=\frac12,1,5$; touch at $(\frac32,\pm\frac\pi3)$, $(3,0)$, $(3,\pi)$.\\
+6 & Inverse tangent and hyperbolic graphs & $f_\alpha=\arctan x\pm\frac\pi2-\alpha$; $g=0$ or $2\ln|\sec x+\tan x|$.\\
+7 & Orthocentres on the unit circle & $z=\ii\cot\frac{\phi-\theta}2$; half-turn about $\frac12(a+b+c+d)$.\\
+8 & The sequence $x_{n+1}=x_n^2-2$ & $a=\sqrt{A^2+4}$; $y_n\to1$.\\
+9 & A ball in a triangular frame & proofs.\\
+10 & String wrapping round a cylinder & $(a\cos\theta-(b-a\theta)\sin\theta,\;a\sin\theta+(b-a\theta)\cos\theta)$; speed $(b-a\theta)\dot\theta$.\\
+11 & Integer and fractional parts of an exponential variable & $\E(Z)=\dfrac1\lambda-\dfrac{\ee^{-\lambda}}{1-\ee^{-\lambda}}$; $Y,Z$ independent.\\
+12 & Pairs of equal dice scores & mean $\frac{n(n-1)}{12}$, variance $\frac{5n(n-1)}{72}$; then mean 0.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Normals and envelopes}
+\provenance{official}{\MS, Q1. Working written out here.}
+\qsummary{Find the normal at a general point of a parametric curve and verify it touches the astroid
+$x^{2/3}+y^{2/3}=4$; for a second curve, find the normal, its distance from $O$, and a fixed curve it touches.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{\dd x}{\dd t}=12\cos^2t\sin t$ & \mk{M}{1} & \\
+$\dfrac{\dd y}{\dd t}=12\cos t-12\sin^2t\cos t=12\cos^3t$ & \mk{M}{1} & \\
+$\dfrac{\dd y}{\dd x}=\cot t$ & \mk{A}{1} & \\
+Normal: $y-(12\sin\varphi-4\sin^3\varphi)=-\tan\varphi\,(x+4\cos^3\varphi)$ & \mk{M}{1}\mk{A}{1} & Negative reciprocal; A ft.\\
+$x\sin\varphi+y\cos\varphi=8\sin\varphi\cos\varphi$ & \mk{A}{1} & Or $x\tan\varphi+y=8\sin\varphi$.\\
+On the astroid, $x=8\cos^3t$, $y=8\sin^3t$ give $\dfrac{\dd y}{\dd x}=-\tan t$ & \mk{M}{1}\mk{A}{1} & Or implicit differentiation. A ft.\\
+Tangent at $t=\varphi$: $y-8\sin^3\varphi=-\tan\varphi\,(x-8\cos^3\varphi)$ & \mk{M}{1} & Or: the point lies on the normal and the gradients agree.\\
+$x\sin\varphi+y\cos\varphi=8\sin\varphi\cos\varphi(\sin^2\varphi+\cos^2\varphi)=8\sin\varphi\cos\varphi$, the normal. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\dfrac{\dd x}{\dd t}=t\cos t$, $\dfrac{\dd y}{\dd t}=t\sin t$ & \mk{M}{1} & \\
+$\dfrac{\dd y}{\dd x}=\tan t$ & \mk{A}{1} & \\
+Normal: $y-(\sin\varphi-\varphi\cos\varphi)=-\cot\varphi\,(x-\cos\varphi-\varphi\sin\varphi)$ & \mk{M}{1}\mk{A}{1} & A ft.\\
+$x\cos\varphi+y\sin\varphi=1$ & \mk{A}{1} & \\
+Distance from $O$: $\dfrac{|-1|}{\sqrt{\cos^2\varphi+\sin^2\varphi}}$ & \mk{M}{1}\mk{A}{1} & Or the foot $(\cos\varphi,\sin\varphi)$ of the perpendicular. A ft.\\
+$=1$ & \mk{A}{1} & \\
+So the normal is always a tangent to the circle centre $O$, radius 1: & \mk{M}{1} & Uses the constant distance.\\
+$x^2+y^2=1$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the most popular and best-done question (mean just over 15). Common slips: using the reciprocal
+without the minus sign; dropping the modulus in the distance formula; forgetting to give the curve at the end.
+\end{examnotes}
+\verified{the three gradients; both normal equations at four values of $\varphi$; that the given point lies on the astroid
+and the normal; the distance.}
+
+%% =====================================================================
+\question{2}{Determinants and inequalities}
+\provenance{official}{\MS, Q2. Working written out here.}
+\qsummary{Write the definitions of three ratios $x,y,z$ as a homogeneous linear system in $a,b,c$, use it to obtain a
+symmetric relation between $x,y,z$, and deduce inequalities; twice.}
+
+\begin{marktable}
+\mpart{(i)}
+$\mathbf M=\begin{pmatrix}1&-x&x\\ y&1&-y\\ -z&z&1\end{pmatrix}$: the rows of $\mathbf M(a,b,c)^{\rm T}$ are
+$a-x(b-c)$, $b-y(c-a)$, $c-z(a-b)$ & \mk{M}{1} & \\
+each of which is 0. & \mk{A}{1} & AG.\\
+$a,b,c$ are distinct, so not all zero; if $\mathbf M^{-1}$ existed then $(a,b,c)^{\rm T}=\mathbf M^{-1}\mathbf 0=\mathbf 0$.
+So $\det\mathbf M=0$ & \mk{M}{1} & The reason must be given.\\
+$1\cdot(1+yz)+x(y-yz)+x(yz+z)=0$ & \mk{M}{1} & Expansion (cofactors or Sarrus).\\
+$yz+zx+xy=-1$ & \mk{A}{1} & AG.\\
+$(x+y+z)^2\ge0$, so $x^2+y^2+z^2+2(yz+zx+xy)\ge0$ & \mk{M}{1} & ``Hence'': must use the relation.\\
+$x^2+y^2+z^2\ge2$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\mathbf N=\begin{pmatrix}2&-x&-x\\ -y&2&-y\\ -z&-z&2\end{pmatrix}$ & \mk{B}{1} & \\
+$\mathbf N(a,b,c)^{\rm T}$ has rows $2a-(b+c)x$, etc., & \mk{M}{1} & \\
+all equal to 0 & \mk{A}{1} & \\
+$a,b,c>0$, so as before $\det\mathbf N=0$ & \mk{M}{1} & \\
+$8-2xyz-2yz-2zx-2xy=0$ & \mk{A}{1} & \\
+$xyz+yz+zx+xy=4$ & \mk{A}{1} & AG.\\
+$(x+1)(y+1)(z+1)=xyz+yz+zx+xy+x+y+z+1$ & \mk{M}{1} & The official line omits $yz$.\\
+$=5+x+y+z>5$ & \mk{A}{1} & \\
+since $x,y,z>0$ & \mk{E}{1} & Positivity must be stated.\\
+$x+1=\dfrac{2a+b+c}{b+c}$ etc.; multiply by $(b+c)(c+a)(a+b)>0$:
+$(2a+b+c)(a+2b+c)(a+b+2c)>5(b+c)(c+a)(a+b)$ & \mk{A}{1} & AG.\\
+$x=\dfrac{2a}{b+c}>\dfrac{2a}{a+b+c}$, and similarly for $y,z$ & \mk{M}{1} & \\
+$x+y+z+5>\dfrac{2(a+b+c)}{a+b+c}+5=7$ & \mk{M}{1} & Official dM1.\\
+so $(2a+b+c)(a+2b+c)(a+b+2c)>7(b+c)(c+a)(a+b)$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: few justified the use of $\det=0$ convincingly, and positivity was often not considered when
+multiplying inequalities. Proving the first inequality directly in $a,b,c$ ignores ``hence''. AM--GM also proves
+$x+y+z>2$.
+\end{examnotes}
+\verified{both systems and both determinants symbolically; the three inequalities on 20\,000 random triples.}
+
+%% =====================================================================
+\question{3}{Integrals of $(\sec x+\tan x)^n$}
+\provenance{official}{\MS, Q3. Working written out here.}
+\qsummary{For $I_n=\int_0^\beta(\sec x+\tan x)^n\,\dd x$, evaluate the average of $I_{n+1}$ and $I_{n-1}$ and deduce an
+upper bound for $I_n$; obtain the analogous bound when $\sec x$ carries a factor $\cos\beta$.}
+
+\begin{marktable}
+\mpart{(i)} \textit{Let $u=\sec x+\tan x$.}
+$\tfrac12(I_{n+1}+I_{n-1})=\tfrac12\displaystyle\int_0^\beta u^{n-1}(u^2+1)\,\dd x$ & \mk{M}{1} & \\
+$u^2+1=2\sec x\,u$, so this is $\displaystyle\int_0^\beta u^{n-1}(\sec^2x+\sec x\tan x)\,\dd x$ & \mk{M}{1} & \\
+$=\Bigl[\tfrac1nu^n\Bigr]_0^\beta$ since $\dfrac{\dd u}{\dd x}=\sec x\tan x+\sec^2x$ & \mk{M}{1}\mk{A}{1} & \\
+$=\tfrac1n\bigl((\sec\beta+\tan\beta)^n-1\bigr)$ & \mk{A}{1} & AG.\\
+$\tfrac12(I_{n+1}+I_{n-1})-I_n=\tfrac12\displaystyle\int_0^\beta(u^{n+1}-2u^n+u^{n-1})\,\dd x$ & \mk{M}{1} & Considers the difference.\\
+$=\tfrac12\displaystyle\int_0^\beta u^{n-1}(u-1)^2\,\dd x$ & \mk{M}{1}\mk{A}{1} & \\
+For $0<x<\beta$, $\sec x>1$ and $\tan x>0$, so $u>1$ and the integrand is positive & \mk{E}{1} & \\
+so the difference is positive, & \mk{A}{1} & \\
+and $I_n<\tfrac12(I_{n+1}+I_{n-1})$ & \mk{M}{1} & \\
+$=\tfrac1n\bigl((\sec\beta+\tan\beta)^n-1\bigr)$. & \mk{A}{1} & AG.\\
+\mpart{(ii)} \textit{Let $v=\sec x\cos\beta+\tan x$.}
+$\tfrac12(J_{n+1}+J_{n-1})=\tfrac12\displaystyle\int_0^\beta v^{n-1}(v^2+1)\,\dd x$ & \mk{M}{1} & \\
+$v^2+1=2\sec^2x+2\sec x\cos\beta\tan x-\sec^2x\sin^2\beta$ & \mk{M}{1} & Writes $\cos^2\beta=1-\sin^2\beta$.\\
+$\displaystyle\int_0^\beta v^{n-1}(\sec^2x+\sec x\tan x\cos\beta)\,\dd x=\Bigl[\tfrac1nv^n\Bigr]_0^\beta$ & \mk{M}{1} & \\
+$=\tfrac1n\bigl((1+\tan\beta)^n-\cos^n\beta\bigr)$ & \mk{A}{1} & \\
+The remaining term is $-\tfrac12\displaystyle\int_0^\beta v^{n-1}\sec^2x\sin^2\beta\,\dd x<0$, as $v>0$ & \mk{E}{1} & Official omits the $\frac12$.\\
+so $\tfrac12(J_{n+1}+J_{n-1})<\tfrac1n\bigl((1+\tan\beta)^n-\cos^n\beta\bigr)$ & \mk{A}{1} & \\
+$\tfrac12(J_{n+1}+J_{n-1})-J_n=\tfrac12\displaystyle\int_0^\beta v^{n-1}(v-1)^2\,\dd x>0$ & \mk{M}{1} & $v=1$ at one point only.\\
+so $J_n<\tfrac1n\bigl((1+\tan\beta)^n-\cos^n\beta\bigr)$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternatives for the bound in (i): $\tfrac12(I_{n+1}+I_{n-1})=\int u^n\sec x>I_n$ since $\sec x>1$; or show
+$I_{n+1}-I_n>I_n-I_{n-1}$. In (ii) a direct method using $\sec x\cos\beta\le1$ for $0\le x\le\beta$ also works.
+\item Examiner's report: strict inequalities and the positivity of integrands must be justified; in (ii) some expected
+an equation as in (i) and missed the extra term.
+\end{examnotes}
+\verified{the identity, both bounds for $n=1,\dots,6$ at three values of $\beta$, and the coefficient $\tfrac12$ of the
+extra term, by numerical quadrature.}
+
+%% =====================================================================
+\question{4}{Projections onto a plane}
+\provenance{official}{\MS, Q4. Working written out here.}
+\qsummary{With unit vectors, show that $\frac12(\mathbf a+\mathbf b)$ bisects the angle between them; project onto the
+plane perpendicular to a third unit vector $\mathbf c$, find lengths and the angle between projections, and determine when
+the projection of the bisector still bisects.}
+
+\begin{marktable}
+\mpart{(i)}
+$\mathbf m\cdot\mathbf a=\tfrac12(1+\cos\theta)$ & \mk{M}{1} & \\
+$=\mathbf m\cdot\mathbf b$, and $|\mathbf a|=|\mathbf b|=1$, & \mk{A}{1} & \\
+so $\mathbf m$ (non-zero, and in the plane of $\mathbf a,\mathbf b$) makes equal angles in $[0,\pi]$ with both. &
+\mk{E}{1} & Equal cosines give equal angles.\\
+\mpart{(ii)}
+$\mathbf a_1\cdot\mathbf c=(\mathbf a-(\mathbf a\cdot\mathbf c)\mathbf c)\cdot\mathbf c=\mathbf a\cdot\mathbf c-\mathbf a\cdot\mathbf c=0$ & \mk{B}{1} & AG.\\
+$|\mathbf a_1|^2=1-2\cos^2\alpha+\cos^2\alpha=\sin^2\alpha$ & \mk{M}{1} & From $\mathbf a_1\cdot\mathbf a_1$.\\
+$\alpha$ is acute, so $|\mathbf a_1|=\sin\alpha$ & \mk{A}{1} & AG.\\
+$\mathbf a_1\cdot\mathbf b_1=\mathbf a\cdot\mathbf b-2\cos\alpha\cos\beta+\cos\alpha\cos\beta$ & \mk{M}{1} & \\
+$=\cos\theta-\cos\alpha\cos\beta$ & \mk{A}{1} & \\
+Also $|\mathbf b_1|=\sin\beta$ & \mk{B}{1} & \\
+and $\mathbf a_1\cdot\mathbf b_1=\sin\alpha\sin\beta\cos\phi$ & \mk{M}{1} & \\
+so $\cos\phi=\dfrac{\cos\theta-\cos\alpha\cos\beta}{\sin\alpha\sin\beta}$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\mathbf m_1=\tfrac12(\mathbf a_1+\mathbf b_1)$ & \mk{B}{1} & Projection is linear.\\
+$\mathbf m_1$ bisects iff $\dfrac{\mathbf m_1\cdot\mathbf a_1}{\sin\alpha}=\dfrac{\mathbf m_1\cdot\mathbf b_1}{\sin\beta}$
+& \mk{M}{1} & Equal cosines.\\
+i.e.\ $(\mathbf a_1+\mathbf b_1)\cdot\mathbf a_1\sin\beta=(\mathbf a_1+\mathbf b_1)\cdot\mathbf b_1\sin\alpha$ & \mk{A}{1} & \\
+$(\sin^2\alpha+\mathbf a_1\cdot\mathbf b_1)\sin\beta=(\sin^2\beta+\mathbf a_1\cdot\mathbf b_1)\sin\alpha$ & \mk{M}{1}\mk{A}{1} & \\
+$(\mathbf a_1\cdot\mathbf b_1-\sin\alpha\sin\beta)(\sin\alpha-\sin\beta)=0$ & \mk{A}{1} & Factorises.\\
+$\sin\alpha=\sin\beta$, i.e.\ $\alpha=\beta$ (both acute), & \mk{A}{1} & \\
+or $\cos\theta-\cos\alpha\cos\beta=\sin\alpha\sin\beta$ & \mk{M}{1} & \\
+i.e.\ $\cos\theta=\cos(\alpha-\beta)$. Each step reverses, giving ``if and only if''. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the equivalence in (iii) fails in one degenerate case. If $\mathbf c=\mathbf m/|\mathbf m|$ then
+$\alpha=\beta=\theta/2$, acute and non-zero as required, but $\mathbf m_1=\mathbf 0$ has no direction and cannot bisect
+anything. Neither the question nor the official scheme excludes it. Do not penalise; credit a candidate who notices.
+\item Examiner's report: properties of projections may not be assumed; only the given definition is to be used.
+\end{examnotes}
+\verified{(i), (ii) and the factorised condition on 400 random triples of unit vectors with $\alpha,\beta$ acute; the
+degenerate case explicitly.}
+
+%% =====================================================================
+\question{5}{Touching polar curves}
+\provenance{official}{\MS, Q5. Working written out here; sketches drawn for this project.}
+\qsummary{For $r=a+2\cos\theta$ and $r=2+\cos2\theta$ ($r\ge0$), find the three values of $a$ for which the curves
+touch, and sketch both curves in each case.}
+
+\begin{marktable}
+\mpart{(i)}
+$a+2\cos\theta=1+2\cos^2\theta$, so $2\cos^2\theta-2\cos\theta+1-a=0$ & \mk{B}{1} & AG.\\
+They touch if this has a repeated root: & \mk{M}{1} & Or equate $\dd r/\dd\theta$.\\
+$4-8(1-a)=0$, $a=\frac12$ & \mk{A}{1} & AG.\\
+or if the root is $\cos\theta=\pm1$ (then both $\dd r/\dd\theta=0$) & \mk{M}{1} & \\
+$a=1$ & \mk{A}{1} & \\
+$a=5$ & \mk{A}{1} & \\
+\mpart{(ii)} \textit{$a=\frac12$.}
+Touching: $\cos\theta=\frac12$, $\theta=\pm\frac\pi3$ & \mk{M}{1} & \\
+$r=\frac32$: points $(\frac32,\pm\frac\pi3)$ & \mk{A}{1} & \\
+$r=2+\cos2\theta$: symmetrical in the initial line and the line perpendicular to it, & \mk{B}{1} & Official G6; split is this project's.\\
+with smooth dents at $\theta=\pm\frac\pi2$ (not cusps, not an ellipse), & \mk{B}{1} & \\
+through $(3,0),(3,\pi),(1,\pm\frac\pi2)$. & \mk{B}{1} & \\
+$r=\frac12+2\cos\theta$: symmetrical in the initial line, through $(\frac52,0)$ and $(\frac12,\pm\frac\pi2)$, & \mk{B}{1} & \\
+exists for $|\theta|\le\arccos(-\frac14)$, leaving and returning to the pole in those directions, & \mk{B}{1} & \\
+lies inside the other curve, touching it at the two points. & \mk{B}{1} & \\
+\mpart{(iii)} \textit{$a=1$.}
+$r=1+2\cos\theta$ for $|\theta|\le\frac{2\pi}3$, reaching the pole in those directions & \mk{B}{1} & Official G3.\\
+touches at $(3,0)$, & \mk{B}{1} & \\
+crosses at $(1,\pm\frac\pi2)$ (outside for $|\theta|<\frac\pi2$, inside beyond). & \mk{B}{1} & \\
+\textit{$a=5$.} $r=5+2\cos\theta$: a closed curve not through the pole, & \mk{B}{1} & Official G3.\\
+through $(7,0)$, $(3,\pi)$ and $(5,\pm\frac\pi2)$, & \mk{B}{1} & \\
+outside the other curve, touching it only at $(3,\pi)$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\foreach \aval/\lim/\xl/\xr/\yl in {0.5/104.4775/-3.4/3.4/3, 1/120/-3.4/3.4/3, 5/180/-4/7.6/5.8}{%
+\begin{tikzpicture}
+\begin{axis}[width=0.37\linewidth,axis equal image,hide axis,xmin=\xl,xmax=\xr,ymin=-\yl,ymax=\yl,title={\footnotesize $a=\aval$}]
+\draw[black!35] (axis cs:\xl,0) -- (axis cs:\xr,0);
+\addplot[thick,domain=0:360,samples=200] ({(2+cos(2*x))*cos(x)},{(2+cos(2*x))*sin(x)});
+\addplot[thick,dashed,domain=-\lim:\lim,samples=200] ({(\aval+2*cos(x))*cos(x)},{(\aval+2*cos(x))*sin(x)});
+\addplot[only marks,mark=*,mark size=0.8pt] coordinates {(0,0)};
+\end{axis}
+\end{tikzpicture}\hfill}
+\par{\footnotesize Solid: $r=2+\cos2\theta$. Dashed: $r=a+2\cos\theta$.}
+\end{center}
+\begin{examnotes}
+\item Project note: the official text calls the pole of the two smaller curves a ``cusp''. Strictly it is a corner, since
+the two directions $\theta=\pm\arccos(-a/2)$ differ. Accept either word if the sketch is right.
+\item Examiner's report: the second curve was often drawn as an ellipse or with cusps; symmetry and key values of $r$
+were seldom stated as justification.
+\end{examnotes}
+\verified{the three values of $a$; position and common gradient at each touching point; which curve is inside; the pole
+directions.}
+
+%% =====================================================================
+\question{6}{Inverse tangent and hyperbolic graphs}
+\provenance{official}{\MS, Q6. Working written out here; sketches drawn for this project.}
+\qsummary{Differentiate $f_\alpha(x)=\arctan\dfrac{x\tan\alpha+1}{\tan\alpha-x}$, sketch it and the difference of two such
+functions; differentiate $g(x)=\artanh(\sin x)-\operatorname{arsinh}(\tan x)$ on an interval and sketch it on $[0,2\pi]$.}
+
+\begin{marktable}
+\mpart{(i)} \textit{Let $k=\tan\alpha$.}
+$f_\alpha'(x)=\dfrac1{1+\bigl(\frac{xk+1}{k-x}\bigr)^2}\cdot\dfrac{k(k-x)+(xk+1)}{(k-x)^2}$ & \mk{M}{1}\mk{A}{1} & Chain and quotient rules.\\
+$=\dfrac{k^2+1}{(k-x)^2+(xk+1)^2}$ & \mk{M}{1} & \\
+$=\dfrac{k^2+1}{(k^2+1)(1+x^2)}$ & \mk{M}{1} & \\
+$=\dfrac1{1+x^2}$ & \mk{A}{1} & AG.\\
+Hence $f_\alpha=\arctan x+\frac\pi2-\alpha$ for $x<k$ and $\arctan x-\frac\pi2-\alpha$ for $x>k$. Sketch: two
+increasing branches, jumping from $\frac\pi2$ to $-\frac\pi2$ at $x=\tan\alpha$; & \mk{B}{1} & Official G1.\\
+crossing $(0,\frac\pi2-\alpha)$ and $(-\cot\alpha,0)$; & \mk{B}{1} & Official G1.\\
+horizontal asymptote $y=-\alpha$ at both ends. & \mk{B}{1} & Official G1.\\
+Sketch of $f_\alpha-f_\beta$: the value $\beta-\alpha$ for $x<\tan\alpha$, & \mk{B}{1} & Official G1.\\
+$\beta-\alpha-\pi$ for $\tan\alpha<x<\tan\beta$, & \mk{B}{1} & Official G1.\\
+$\beta-\alpha$ again for $x>\tan\beta$ (open ends at the jumps). & \mk{B}{1} & Official G1.\\
+\mpart{(ii)}
+$g'(x)=\dfrac{\cos x}{1-\sin^2x}-\dfrac{\sec^2x}{\sqrt{1+\tan^2x}}$ & \mk{M}{1}\mk{A}{1}\mk{A}{1} & One A for each term.\\
+$=\sec x-\dfrac{\sec^2x}{|\sec x|}$; here $\sec x<0$, so $|\sec x|=-\sec x$ & \mk{M}{1} & The modulus is the point.\\
+$g'(x)=2\sec x$. & \mk{A}{1} & AG.\\
+Where $\cos x>0$, $g'=0$, so $g=g(0)=g(2\pi)=0$: zero on $[0,\frac\pi2)$ & \mk{B}{1} & Official G1.\\
+and on $(\frac32\pi,2\pi]$. & \mk{B}{1} & Official G1.\\
+On $(\frac\pi2,\frac32\pi)$, $g$ decreases through $(\pi,0)$, & \mk{B}{1} & Official G1.\\
+from $+\infty$ to $-\infty$ (in fact $g=2\ln|\sec x+\tan x|$). & \mk{B}{1} & Official G1.\\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.34\linewidth,axis lines=middle,xmin=-6,xmax=6,ymin=-1.9,ymax=1.9,xtick={1},xticklabels={$\tan\alpha$},
+  ytick={-0.785,0.785},yticklabels={$-\alpha$,$\frac\pi2-\alpha$},title={\footnotesize $f_\alpha$},tick label style={font=\scriptsize}]
+\addplot[thick,domain=-6:0.999,samples=200] {rad(atan(x))+0.785398};
+\addplot[thick,domain=1.001:6,samples=100] {rad(atan(x))-2.356194};
+\addplot[dashed,black!50] coordinates {(-6,-0.785) (6,-0.785)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.32\linewidth,axis lines=middle,xmin=-2,xmax=5,ymin=-3.2,ymax=1.4,xtick={0.577,2.747},
+  xticklabels={$\tan\alpha$,$\tan\beta$},ytick={-2.444,0.698},yticklabels={$\beta-\alpha-\pi$,$\beta-\alpha$},
+  title={\footnotesize $f_\alpha-f_\beta$},tick label style={font=\scriptsize}]
+\addplot[thick] coordinates {(-2,0.698) (0.577,0.698)};
+\addplot[thick] coordinates {(0.577,-2.444) (2.747,-2.444)};
+\addplot[thick] coordinates {(2.747,0.698) (5,0.698)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.33\linewidth,axis lines=middle,xmin=0,xmax=6.6,ymin=-6,ymax=6,xtick={1.5708,3.1416,4.7124,6.2832},
+  xticklabels={$\frac\pi2$,$\pi$,$\frac{3\pi}2$,$2\pi$},ytick=\empty,title={\footnotesize $g$},tick label style={font=\scriptsize}]
+\addplot[very thick] coordinates {(0,0) (1.5708,0)};
+\addplot[very thick] coordinates {(4.7124,0) (6.2832,0)};
+\addplot[thick,domain=1.62:4.66,samples=200] {2*ln(abs((1+sin(deg(x)))/cos(deg(x))))};
+\addplot[dashed,black!50] coordinates {(1.5708,-6) (1.5708,6)};
+\addplot[dashed,black!50] coordinates {(4.7124,-6) (4.7124,6)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Examiner's report: the discontinuity at $\tan\alpha$ and the range $(-\frac\pi2,\frac\pi2)$ were often missed, and
+intercepts and asymptotes left unlabelled. In (ii) many lost the modulus and so missed the two constant pieces.
+\end{examnotes}
+\verified{the two-branch formula and derivative for $f_\alpha$; the values of the difference; $g=0$ and
+$g=2\ln|\sec x+\tan x|$ on the respective intervals, and the signs at the asymptotes.}
+
+%% =====================================================================
+\question{7}{Orthocentres on the unit circle}
+\provenance{official}{\MS, Q7. Working written out here.}
+\qsummary{Simplify a quotient of sums and differences of unit complex numbers; use it for perpendicularity facts about
+chords and orthocentres of points on the unit circle, and describe the map taking a cyclic quadrilateral to the
+quadrilateral of orthocentres.}
+
+\begin{marktable}
+\mpart{(i)}
+$z=\dfrac{\ee^{\ii(\theta-\phi)/2}+\ee^{-\ii(\theta-\phi)/2}}{\ee^{\ii(\theta-\phi)/2}-\ee^{-\ii(\theta-\phi)/2}}$ & \mk{M}{1} & Factor $\ee^{\ii(\theta+\phi)/2}$; or sum formulae.\\
+numerator $2\cos\frac{\theta-\phi}2$ & \mk{M}{1}\mk{A}{1} & \\
+denominator $2\ii\sin\frac{\theta-\phi}2$ (non-zero) & \mk{A}{1} & \\
+$z=-\ii\cot\frac{\theta-\phi}2=\ii\cot\frac{\phi-\theta}2$ & \mk{A}{1} & AG.\\
+$|z|=\bigl|\cot\frac{\theta-\phi}2\bigr|$ & \mk{M}{1}\mk{A}{1} & Modulus signs required.\\
+$\arg z=\pm\frac\pi2$ (for $z\ne0$): $\frac\pi2$ if $\cot\frac{\phi-\theta}2>0$, $-\frac\pi2$ if negative & \mk{M}{1}\mk{A}{1} & Both possibilities.\\
+\mpart{(ii)}
+$a=\ee^{\ii\alpha}$, $b=\ee^{\ii\beta}$ & \mk{M}{1} & \\
+$\dfrac{a+b}{b-a}=\ii\cot\tfrac{\alpha-\beta}2$ by (i), non-zero as $a+b\ne0$, so its argument is $\pm\frac\pi2$ & \mk{A}{1} & \\
+and $a\ne b$, so $OX$ is perpendicular to $AB$. & \mk{E}{1} & Non-zero divisors stated.\\
+\mpart{(iii)}
+$h-a=b+c$, so $\dfrac{AH}{BC}$ is $\dfrac{b+c}{c-b}$ (as complex numbers) & \mk{B}{1} & \\
+If $b+c\ne0$, by (ii) its argument is $\pm\frac\pi2$, & \mk{E}{1} & \\
+so $AH\perp BC$. & \mk{E}{1} & \\
+If $b+c=0$ then $h=a$. & \mk{E}{1} & The case must be stated.\\
+\mpart{(iv)}
+$p=a+b+c$, $q=b+c+d$, $r=c+d+a$, $s=d+a+b$, so $AQ$ has midpoint $\tfrac12(a+b+c+d)$ & \mk{B}{1} & \\
+which by symmetry is also the midpoint of $BR$, $CS$ and $DP$. & \mk{E}{1} & \\
+So $A,B,C,D$ map to $Q,R,S,P$ under a rotation through $\pi$ & \mk{E}{1} & Or enlargement, scale factor $-1$.\\
+about the point $\tfrac12(a+b+c+d)$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: if $\phi-\theta$ is an odd multiple of $\pi$ then $z=0$, which has modulus 0 and no argument. The
+official scheme does not mention this. Credit it, but do not demand it.
+\item (ii) alternative: $O,A,X,B$ form a rhombus, whose diagonals are perpendicular.
+\item Examiner's report: ``reflection in a point'' was not accepted as a single transformation; say rotation by $\pi$ or
+enlargement with factor $-1$. Gradient methods miss vertical and horizontal cases.
+\end{examnotes}
+\verified{the identity in (i), the perpendicularity statements and the half-turn on random points of the unit circle.}
+
+%% =====================================================================
+\question{8}{The sequence $x_{n+1}=x_n^2-2$}
+\provenance{official}{\MS, Q8. Working written out here.}
+\qsummary{Bound the terms from below when $x_1=a>2$, show the sequence diverges exactly when $|a|>2$, and find the value
+of $a$ for which a related sequence of products has a closed form; decide whether it converges.}
+
+\begin{marktable}
+\mpart{(i)}
+Suppose $x_k\ge2+4^{k-1}(a-2)$; the right side is positive, so it may be squared & \mk{E}{1} & \\
+$x_{k+1}=x_k^2-2\ge\bigl(2+4^{k-1}(a-2)\bigr)^2-2$ & \mk{M}{1} & \\
+$=2+4^k(a-2)+4^{2k-2}(a-2)^2\ge2+4^k(a-2)$ & \mk{A}{1} & \\
+$n=1$: $2+4^0(a-2)=a=x_1$ & \mk{B}{1} & Base case.\\
+so by induction $x_n\ge2+4^{n-1}(a-2)$ for all $n\ge1$. & \mk{E}{1} & \\
+\mpart{(ii)}
+If $|x_k|\le2$ then $0\le x_k^2\le4$, so & \mk{M}{1} & \\
+$-2\le x_{k+1}\le2$ & \mk{A}{1} & \\
+Hence if $|a|\le2$ all terms satisfy $|x_n|\le2$ and $x_n\not\to\infty$. & \mk{E}{1} & \\
+$x_2=a^2-2$ depends only on $|a|$, so for $|a|>2$ the terms after the first are those from $|a|$ & \mk{E}{1} & \\
+and by (i) $x_n\ge2+4^{n-1}(|a|-2)\to\infty$. So $x_n\to\infty$ iff $|a|>2$. & \mk{B}{1} & AG. Official prints $\ge2$ here.\\
+\mpart{(iii)}
+$y_{k+1}=\dfrac{Ax_1\cdots x_{k+1}}{x_{k+2}}=\dfrac{x_{k+1}^2}{x_{k+2}}\,y_k$ & \mk{M}{1} & \\
+Suppose $y_k=\sqrt{x_{k+1}^2-4}/x_{k+1}$ & \mk{E}{1} & Hypothesis.\\
+then $y_{k+1}=x_{k+1}\sqrt{x_{k+1}^2-4}/x_{k+2}$, with $x_{k+1}=\sqrt{x_{k+2}+2}$ and
+$\sqrt{x_{k+1}^2-4}=\sqrt{x_{k+2}-2}$ & \mk{M}{1} & All terms exceed 2.\\
+$y_{k+1}=\sqrt{x_{k+2}^2-4}/x_{k+2}$ & \mk{A}{1} & \\
+Base: $\dfrac{Aa}{a^2-2}=\dfrac{\sqrt{(a^2-2)^2-4}}{a^2-2}$ & \mk{M}{1} & Forces the value of $a$.\\
+$A^2a^2=a^4-4a^2$, so $a=\sqrt{A^2+4}$ & \mk{A}{1} & \\
+which exceeds 2 (and $-\sqrt{A^2+4}$ is rejected); with $A>0$ the squaring is reversible, so $y_1$ is correct & \mk{E}{1} & \\
+and by induction the formula holds for all $n\ge1$. & \mk{E}{1} & \\
+$a>2$, so $x_n\to\infty$ & \mk{M}{1} & \\
+and $y_n=\sqrt{1-4/x_{n+1}^2}\to1$: the sequence converges. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: almost nobody noted that squaring in (i) needs a non-negative lower bound; for $|a|\le2$ one
+must rule out terms falling below $-2$; in (iii) the value of $a$ must be checked, not just derived.
+\end{examnotes}
+\verified{the bound for several $a$; boundedness for $|a|\le2$ including $|a|=2$, divergence for $|a|>2$; the formula
+for $y_n$ and its limit for three values of $A$.}
+
+%% =====================================================================
+\question{9}{A ball in a triangular frame}
+\provenance{official}{\MS, Q9. Working written out here; diagram drawn for this project.}
+\qsummary{A triangle $PQR$ is inscribed in an equilateral triangle with $QR\parallel CB$: relate $BP=x$ to two of its
+angles. A ball goes round this triangle by bouncing off a smooth frame with restitution $e$: find $x$, and show the motion
+can only repeat if $e=1$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=4.6]
+\coordinate (B) at (0,0); \coordinate (C) at (1,0); \coordinate (A) at (0.5,0.866);
+\coordinate (P) at (0.4,0); \coordinate (Q) at (0.750,0.433); \coordinate (R) at (0.250,0.433);
+\draw[thick] (A)--(B)--(C)--cycle; \draw (P)--(Q)--(R)--cycle;
+\node[below left] at (B) {$B$}; \node[below right] at (C) {$C$}; \node[above] at (A) {$A$};
+\node[below] at (P) {$P$}; \node[right] at (Q) {$Q$}; \node[left] at (R) {$R$};
+\node[font=\footnotesize] at (0.475,0.038) {$\theta$}; \node[font=\footnotesize] at (0.243,0.355) {$\phi$};
+\node[font=\footnotesize] at (0.2,-0.05) {$x$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+Sine rule in $PQR$ (as $QR\parallel CB$, $\angle RQP=\theta$ and $\angle QRP=\frac{2\pi}3-\phi$): & \mk{M}{1} & \\
+$\dfrac{PR}{\sin\theta}=\dfrac{PQ}{\sin(\frac{2\pi}3-\phi)}$ & \mk{A}{1} & \\
+In $PQC$: $\dfrac{PQ}{\sin\frac\pi3}=\dfrac{a-x}{\sin(\frac{2\pi}3-\theta)}$ & \mk{A}{1} & \\
+In $PBR$: $\dfrac{PR}{\sin\frac\pi3}=\dfrac x{\sin\phi}$ & \mk{A}{1} & \\
+Eliminating $PQ,PR$: & \mk{M}{1} & \\
+$x\sin(\frac{2\pi}3-\phi)\sin(\frac{2\pi}3-\theta)=(a-x)\sin\phi\sin\theta$ & \mk{A}{1} & \\
+Expand $\sin(\frac{2\pi}3-\cdot)$ and divide by $\sin\theta\sin\phi$: & \mk{M}{1} & \\
+$(\sqrt3\cot\phi+1)(\sqrt3\cot\theta+1)\,x=4(a-x)$ & \mk{A}{1} & AG.\\
+At $Q$ (parallel component kept, perpendicular multiplied by $e$): $e\tan(\frac{2\pi}3-\theta)=\tan\frac\pi3$ & \mk{M}{1}\mk{A}{1} & Both equations, or the tangent form.\\
+At $R$: $e\tan\frac\pi3=\tan\phi$ & \mk{A}{1} & \\
+$e(\sqrt3+\tan\theta)=\sqrt3(\sqrt3\tan\theta-1)$ & \mk{M}{1} & Expands $\tan(\frac{2\pi}3-\theta)$.\\
+$\cot\theta=\dfrac{3-e}{\sqrt3(1+e)}$ & \mk{A}{1} & \\
+$\cot\phi=\dfrac1{e\sqrt3}$ & \mk{A}{1} & \\
+Substitute: $\Bigl(\dfrac1e+1\Bigr)\Bigl(\dfrac{3-e}{1+e}+1\Bigr)x=4(a-x)$ & \mk{M}{1} & \\
+$\dfrac xe=a-x$, so $x=\dfrac{ae}{1+e}$. & \mk{A}{1} & AG.\\
+To continue round, the bounce at $P$ must satisfy $e\tan(\frac{2\pi}3-\phi)=\tan\theta$ & \mk{M}{1} & A third restitution equation.\\
+$\tan\theta=\dfrac{\sqrt3\,e(1+e)}{3e-1}$ & \mk{M}{1} & Uses $\tan\phi=e\sqrt3$.\\
+$\dfrac{3e-1}{\sqrt3e(1+e)}=\dfrac{3-e}{\sqrt3(1+e)}$ & \mk{A}{1} & \\
+$3e-1=3e-e^2$, so $e^2=1$ and, as $e\ge0$, $e=1$. & \mk{B}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the least successful question (mean just over 4). Writing down sine rules with no indication of
+how to combine them earned little; a verbal argument for $e=1$ without the third equation earned nothing.
+\end{examnotes}
+\verified{the ball's path traced with coordinates for four values of $e$: with $x=ae/(1+e)$ it returns to $P$,
+$QR\parallel CB$, the first relation holds, and the direction repeats only when $e=1$.}
+
+%% =====================================================================
+\question{10}{String wrapping round a cylinder}
+\provenance{official}{\MS, Q10. Working written out here.}
+\qsummary{A particle on a smooth table, tied to a string fixed to a cylinder, is projected so that the string wraps round.
+Find its position and speed in terms of the angle turned, show $\dot\theta(b-a\theta)$ is constant, and find the tension
+as a function of time.}
+
+\begin{marktable}
+\mpart{(i)}
+The string leaves the cylinder tangentially at $T$ & \mk{M}{1} & \\
+$T=(a\cos\theta,a\sin\theta)$ & \mk{A}{1} & \\
+Straight length $b-a\theta$ & \mk{M}{1} & \\
+$\overrightarrow{TQ}=(b-a\theta)(-\sin\theta,\cos\theta)$ & \mk{M}{1}\mk{A}{1} & Official dM1 A1.\\
+$Q=\overrightarrow{OT}+\overrightarrow{TQ}$: & \mk{M}{1} & \\
+$x=a\cos\theta-(b-a\theta)\sin\theta$, $y=a\sin\theta+(b-a\theta)\cos\theta$ & \mk{A}{1} & \\
+$\dot x=-(b-a\theta)\dot\theta\cos\theta$ & \mk{M}{1} & \\
+$\dot y=-(b-a\theta)\dot\theta\sin\theta$ & \mk{A}{1} & \\
+Speed $=\sqrt{\dot x^2+\dot y^2}$ & \mk{M}{1} & \\
+$=(b-a\theta)\dot\theta$ & \mk{A}{1} & $b>a\theta$ and $\dot\theta>0$.\\
+\mpart{(ii)}
+The only horizontal force is the tension, which is perpendicular to the velocity, so kinetic energy is conserved & \mk{E}{1} & Must be justified.\\
+$\tfrac12m(b-a\theta)^2\dot\theta^2=\tfrac12mu^2$ & \mk{M}{1} & \\
+Both factors positive: $(b-a\theta)\dot\theta=u$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Momentarily circular motion about $T$: tension $=\dfrac{mu^2}{b-a\theta}$ & \mk{M}{1}\mk{A}{1} & Or differentiate $\dot x,\dot y$.\\
+Integrate $(b-a\theta)\dot\theta=u$: $b\theta-\tfrac12a\theta^2=ut+c$ & \mk{M}{1} & \\
+$t=0$, $\theta=0$ give $c=0$ & \mk{M}{1} & Constant evaluated.\\
+$(b-a\theta)^2=b^2-2aut$ & \mk{A}{1} & \\
+Positive root since $b>a\theta$: tension $=\dfrac{mu^2}{\sqrt{b^2-2aut}}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: energy conservation was often used without justification, and the constant of integration or the
+choice of root left unexplained.
+\end{examnotes}
+\verified{speed and acceleration of the stated position by finite differences: speed $u$, acceleration
+$u^2/\sqrt{b^2-2aut}$ directed along the string.}
+
+%% =====================================================================
+\question{11}{Integer and fractional parts of an exponential variable}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{$X$ is exponential with parameter $\lambda$, $Y$ is its integer part and $Z=X-Y$: find the distributions of $Y$
+and $Z$, the mean of $Z$, a joint probability, and whether $Y$ and $Z$ are independent.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(Y=n)=\Prob(n\le X<n+1)$ & \mk{M}{1} & \\
+$=\displaystyle\int_n^{n+1}\lambda\ee^{-\lambda x}\,\dd x=\ee^{-\lambda n}-\ee^{-\lambda(n+1)}$ & \mk{M}{1} & \\
+$=(1-\ee^{-\lambda})\ee^{-n\lambda}$ & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\Prob(Z<z)=\displaystyle\sum_{r=0}^\infty\Prob(r\le X<r+z)$ & \mk{M}{1} & All integer parts, not one.\\
+$=\displaystyle\sum_{r=0}^\infty\int_r^{r+z}\lambda\ee^{-\lambda x}\,\dd x$ & \mk{M}{1} & \\
+$=\displaystyle\sum_{r=0}^\infty\bigl(\ee^{-\lambda r}-\ee^{-\lambda(r+z)}\bigr)$ & \mk{M}{1} & \\
+$=(1-\ee^{-\lambda z})\displaystyle\sum_{r=0}^\infty\ee^{-\lambda r}$ & \mk{A}{1} & \\
+Geometric series with ratio $\ee^{-\lambda}$, $0<\ee^{-\lambda}<1$ & \mk{M}{1} & \\
+$=\dfrac{1-\ee^{-\lambda z}}{1-\ee^{-\lambda}}$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Density of $Z$: $\dfrac{\lambda\ee^{-\lambda z}}{1-\ee^{-\lambda}}$ on $[0,1]$ & \mk{M}{1} & \\
+$\E(Z)=\displaystyle\int_0^1\frac{\lambda z\ee^{-\lambda z}}{1-\ee^{-\lambda}}\,\dd z$ & \mk{M}{1} & \\
+$=\dfrac1{1-\ee^{-\lambda}}\Bigl\{\bigl[-z\ee^{-\lambda z}\bigr]_0^1+\displaystyle\int_0^1\ee^{-\lambda z}\,\dd z\Bigr\}$ & \mk{M}{1} & By parts.\\
+$=\dfrac1{1-\ee^{-\lambda}}\Bigl(-\ee^{-\lambda}-\dfrac{\ee^{-\lambda}}\lambda+\dfrac1\lambda\Bigr)$ & \mk{A}{1} & \\
+$=\dfrac1\lambda-\dfrac{\ee^{-\lambda}}{1-\ee^{-\lambda}}$ & \mk{A}{1} & oe.\\
+\mpart{(iv)}
+$\Prob(Y=n,\;z_1<Z<z_2)=\displaystyle\int_{n+z_1}^{n+z_2}\lambda\ee^{-\lambda x}\,\dd x$ & \mk{M}{1} & \\
+$=\ee^{-\lambda n}(\ee^{-\lambda z_1}-\ee^{-\lambda z_2})$ & \mk{A}{1} & \\
+$=(1-\ee^{-\lambda})\ee^{-\lambda n}\Bigl(\dfrac{1-\ee^{-\lambda z_2}}{1-\ee^{-\lambda}}-\dfrac{1-\ee^{-\lambda z_1}}{1-\ee^{-\lambda}}\Bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+$=\Prob(Y=n)\times\Prob(z_1<Z<z_2)$ & \mk{M}{1} & \\
+so $Y$ and $Z$ are independent. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the common errors in (ii) were computing $\Prob(Z<z\mid Y=n)$, or confusing it with the joint
+probability.
+\end{examnotes}
+\verified{$\Prob(Z<z)$ by summing the series, $\E(Z)$ by quadrature and the factorisation in (iv), for three values of
+$\lambda$.}
+
+%% =====================================================================
+\question{12}{Pairs of equal dice scores}
+\provenance{official}{\MS, Q12. Working written out here.}
+\qsummary{$n$ players each roll a die and the team scores the number of pairs with equal numbers: independence of two pair
+indicators, mean and variance; a variance formula for zero-mean variables; then a signed version of the score.}
+
+\begin{marktable}
+\mpart{(i)}
+Check all four cases: $\Prob(X_{12}=i,X_{23}=j)$ is $\frac1{36},\frac5{36},\frac5{36},\frac{25}{36}$ & \mk{M}{1} & One case is not enough.\\
+equal to $\Prob(X_{12}=i)\Prob(X_{23}=j)$ each time, so they are independent. & \mk{A}{1} & \\
+Total $T=\displaystyle\sum_{i<j}X_{ij}$ & \mk{M}{1} & \\
+$\E(T)=\dbinom n2\E(X_{12})$ & \mk{M}{1} & \\
+$=\dfrac{n(n-1)}{12}$ & \mk{A}{1} & \\
+Pairwise independent, so $\Var(T)=\dbinom n2\Var(X_{12})=\dbinom n2\Bigl(\dfrac16-\dfrac1{36}\Bigr)$ & \mk{M}{1} & \\
+$=\dfrac{5n(n-1)}{72}$ & \mk{A}{1} & \\
+\mpart{(ii)}
+$\Var\bigl(\sum Y_i\bigr)=\E\bigl((\sum Y_i)^2\bigr)-\bigl(\sum\E(Y_i)\bigr)^2$, the last term being 0 & \mk{M}{1} & \\
+$=\displaystyle\sum_{i=1}^m\E(Y_i^2)+2\sum_{i=1}^{m-1}\sum_{j=i+1}^m\E(Y_iY_j)$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\Prob(Z_{12}=1)=\frac1{12}$ but $\Prob(Z_{12}=1\mid Z_{23}=1)=\frac16$ & \mk{M}{1} & Or $\frac1{72}\ne\frac1{144}$.\\
+so $Z_{12}$ and $Z_{23}$ are not independent. & \mk{A}{1} & \\
+$\E(Z_{12})=0$ & \mk{B}{1} & $\Prob(Z_{12}=\pm1)=\frac1{12}$.\\
+$\E(Z_{12}^2)=\frac16$ & \mk{B}{1} & \\
+$\E(U)=0$, where $U=\sum Z_{ij}$ & \mk{B}{1} & So (ii) applies.\\
+Pairs sharing one player: $\E(Z_{12}Z_{13})=\frac1{72}+\frac1{72}$ (all three equal) & \mk{M}{1} & \\
+$=\frac1{36}$ & \mk{A}{1} & \\
+$\Var(U)=\dbinom n2\cdot\dfrac16+\cdots$; disjoint pairs are independent and contribute 0 & \mk{M}{1} & \\
+$2\times n\dbinom{n-1}2\times\dfrac1{36}$ for the pairs that share a player & \mk{M}{1}\mk{A}{1} & Counts $n\binom{n-1}2$ such pairs of pairs.\\
+$\Var(U)=\dfrac{n(n-1)}{12}+\dfrac{n(n-1)(n-2)}{36}=\dfrac{n(n^2-1)}{36}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the official final step does not say why pairs with no player in common can be ignored.
+\item Examiner's report: in (i) many checked only $\Prob(X_{12}=1,X_{23}=1)$; all four cases are needed.
+\end{examnotes}
+\verified{both means and variances by exact enumeration of all $6^n$ rolls for $n=2,\dots,7$; the independence and
+dependence statements.}
+
+\end{document}
