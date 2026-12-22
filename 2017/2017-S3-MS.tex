@@ -1,0 +1,569 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}}
+\setpaper{2017}{III}{https://step.maths.org/sites/default/files/stepdbquestions/17/17-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/17/17-S3.tex}
+\newcommand{\MS}{Cambridge Assessment Admissions Testing, \emph{STEP Mark Schemes 2017}}
+\newcommand{\HS}{Cambridge Assessment, \emph{STEP Hints and Solutions 2017}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2017}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2017}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/17/17-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (80 pages; Paper III on PDF
+pp.~54--79). A copy is in the STEP Support Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file ``STEP mark schemes 2017.pdf'').
+Every Paper III page was read. Every mark and mark type comes from that scheme; the guidance column condenses its marker notes.
+The working has been written out in full for this project and checked against the scheme. Where the scheme's working has a
+slip or a gap, the correct working is given and the difference is stated. Notes marked ``project note'' are this project's
+additions, not Cambridge's. Marker comments also draw on the \ER{}. Final answers and key intermediate results were checked
+by computer algebra or numerical computation (\texttt{2017/verify/verify\_2017\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{95}{69}{57}{28}{}{Source: secondary table (\url{https://mathsaurus.com/step-grade-boundaries/});
+no official boundary table for 2017 was found, so these figures are not independently checked. Full reference:
+\texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and errata}
+The questions were read from the database's \LaTeX{} source (\texttt{17-S3.tex}). Paper III has \textbf{thirteen} questions
+(eight pure, three mechanics, two probability and statistics); the six best answers count. No wrong final answer was found in the
+official scheme. Its small slips and gaps are:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q4(iv):} it takes $\ln(\ln f)$, which assumes $\ln f>0$ (so $b>1$). The case $0<b\le1$ is not covered.
+\item \textbf{Q8(ii):} the line beginning ``Thus'' has $p$ and $q$ attached to the wrong sines; the stated values
+$p=-\frac n4$, $q=\frac{n+1}4$ are right for the question's form.
+\item \textbf{Q9:} its alternative last part solves the differential equation, although the question says to use energy
+``without solving any differential equations''.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where the question
+gives the answer (AG; ``A1*'' in the official scheme), the final mark needs a complete, honest derivation. Graph marks (``G1'' in
+the official scheme) are shown as B1.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Reciprocal binomials and $\sum n^{-3}$ & $\sum1/\binom{n+r}{r+1}=\frac{r+1}r$; $\frac{115}{96}<\sum n^{-3}<\frac{116}{96}$.\\
+2 & Composing rotations & translation by $(b-a)(1-\ee^{\ii\phi})$ if $\theta+\phi=2\pi$; $RS=SR$ iff $a=b$ or $\theta$ or $\phi\in2\pi\mathbb Z$.\\
+3 & Solving a quartic & $A=-q$; $7$, $-4$, $5$; $x=1\pm\ii,\,-1\pm2\ii$.\\
+4 & Geometric mean of a function & $\sqrt{b^y}$; only $f=b^x$ has mean $\sqrt{f(y)}$.\\
+5 & Orthogonal polar curves & $f(\theta)=2(1-\sin\theta)$.\\
+6 & $\arctan$ without trigonometry & $T(\sqrt3)=\frac23T_\infty$, $T(\sqrt2-1)=\frac14T_\infty$.\\
+7 & Tangents to an ellipse & $p+q=\frac{2aY}{b(a+X)}$; $\frac{X^2}{a^2}+\frac Yb=1$.\\
+8 & Summation by parts & $p=-\frac n4$, $q=\frac{n+1}4$.\\
+9 & Particles and a spring at a table edge & $y+2x=\frac12gt^2$; speed $\sqrt{2ag/3}$.\\
+10 & A particle on a falling rod & $\tan\theta=\frac{\mu a(2a-l)}{2(l^2+al+a^2)}$; loses contact if $l>2a$.\\
+11 & Guns on a truck & $u=\frac{nmv}M$; $u_n<u$; $K_n<K$.\\
+12 & A joint distribution & $k=\frac1{n^2(n+1)}$; not independent; $\mathrm{Cov}=-\frac{(n-1)^2}{144}$.\\
+13 & $V(x)=\E((X-x)^2)$ & $V(x)=\sigma^2+(x-\mu)^2$; $f_Y(y)=(y-\frac1{12})^{-1/2}$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Reciprocal binomial coefficients and $\sum n^{-3}$}
+\provenance{official}{\MS, Paper III Q1 (PDF pp.~54--55). Working written out here.}
+\qsummary{Prove a difference formula for $1/\binom{n+r}{r+1}$, sum it to infinity, and deduce
+$\sum_{n\ge2}1/\binom{n+2}3=\frac12$. Prove two inequalities involving $n^{-3}$ and deduce $\frac{115}{96}<\sum n^{-3}<\frac{116}{96}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac1{\binom{n+r-1}r}-\dfrac1{\binom{n+r}r}=\dfrac{(n-1)!\,r!}{(n+r-1)!}-\dfrac{n!\,r!}{(n+r)!}$ & \mk{M}{1} & \\
+$=\dfrac{(n-1)!\,r!\,[(n+r)-n]}{(n+r)!}=\dfrac{(n-1)!\,r!\,r}{(n+r)!}$, & \mk{M}{1} & \\
+so $\dfrac{r+1}r\Bigl(\ldots\Bigr)=\dfrac{(n-1)!\,(r+1)!}{(n+r)!}=\dfrac1{\binom{n+r}{r+1}}$. & \mk{A}{1} & AG. \\
+$\displaystyle\sum_{n=1}^\infty\frac1{\binom{n+r}{r+1}}=\sum_{n=1}^\infty\frac{r+1}r\left(\frac1{\binom{n+r-1}r}-\frac1{\binom{n+r}r}\right)$ & \mk{M}{1} & \\
+$=\dfrac{r+1}r\left(\dfrac1{\binom rr}-\dfrac1{\binom{r+1}r}+\dfrac1{\binom{r+1}r}-\cdots\right)$ & \mk{M}{1} & Telescoping. \\
+$=\dfrac{r+1}r\cdot\dfrac1{\binom rr}$ because $\binom{n+r}r\to\infty$ & \mk{E}{1} & \\
+$=\dfrac{r+1}r$. & \mk{A}{1} & \\
+$r=2$: $\displaystyle\sum_{n=2}^\infty\frac1{\binom{n+2}3}=\frac32-\frac1{\binom33}=\frac12$. & \mk{M}{1}\mk{M}{1} & Sum from $n=1$; first term removed. AG. \\
+\mpart{(ii)}
+$\dbinom{n+1}3=\dfrac{(n+1)n(n-1)}{3!}=\dfrac{n^3-n}{3!}<\dfrac{n^3}{3!}$, & \mk{M}{1} & \\
+so $\dfrac{3!}{n^3}<\dfrac1{\binom{n+1}3}$. & \mk{A}{1} & AG. \\
+$\dfrac{20}{\binom{n+1}3}-\dfrac1{\binom{n+2}5}=\dfrac{5!}{n(n^2-1)}-\dfrac{5!}{n(n^2-1)(n^2-4)}
+=\dfrac{5!}{n^3}\cdot\dfrac{n^4-5n^2}{n^4-5n^2+4}$ & \mk{M}{1} & \\
+$<\dfrac{5!}{n^3}$, as $n\ge3$ makes the denominator positive and $n^2>5$. & \mk{E}{1} & AG. \\
+\mpart{Upper bound}
+$\displaystyle\sum_{n=3}^\infty\frac{3!}{n^3}<\sum_{n=3}^\infty\frac1{\binom{n+1}3}=\sum_{n=2}^\infty\frac1{\binom{n+2}3}=\frac12$ & \mk{M}{1} & \\
+so $\displaystyle\sum_{n=1}^\infty\frac{3!}{n^3}<\frac{3!}1+\frac{3!}8+\frac12=\frac{29}4$, & \mk{M}{1} & First two terms restored. \\
+and $\displaystyle\sum_{n=1}^\infty\frac1{n^3}<\frac{29}{24}=\frac{116}{96}$. & \mk{A}{1} & AG. \\
+\mpart{Lower bound}
+$\displaystyle\sum_{n=3}^\infty\frac{5!}{n^3}>\sum_{n=3}^\infty\left(\frac{20}{\binom{n+1}3}-\frac1{\binom{n+2}5}\right)$ & \mk{M}{1} & \\
+$=20\cdot\dfrac12-\displaystyle\sum_{n=1}^\infty\frac1{\binom{n+4}5}=10-\frac54$ & \mk{M}{1} & Part (i) with $r=4$. \\
+so $\displaystyle\sum_{n=1}^\infty\frac1{n^3}>\frac{35}{4\cdot5!}+1+\frac18$ & \mk{M}{1} & \\
+$=\dfrac7{96}+\dfrac{96}{96}+\dfrac{12}{96}=\dfrac{115}{96}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The \ER: the most popular question (about 84\%, mean about 12). Explanations of the sums, and of positivity in the inequalities,
+were often missing.
+\end{examnotes}
+\verified{the identity for many $n$, $r$; the infinite sums; both inequalities; the final bounds against $\zeta(3)$.}
+
+%% =====================================================================
+\question{2}{Composing two rotations}
+\provenance{official}{\MS, Paper III Q2 (PDF p.~56). Working written out here.}
+\qsummary{$R$ is rotation by $\theta$ about $a$, $S$ by $\phi$ about $b$. Show $R$ maps $z$ to $\ee^{\ii\theta}z+a(1-\ee^{\ii\theta})$; show
+$SR$ is a rotation about a given point $c$; identify it when $\theta+\phi=2\pi$; say when $RS=SR$.}
+
+\begin{marktable}
+\mpart{(i)}
+$z'-a=\ee^{\ii\theta}(z-a)$, & \mk{M}{1} & \\
+so $z'=\ee^{\ii\theta}z+a(1-\ee^{\ii\theta})$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$z''=\ee^{\ii\phi}\bigl(\ee^{\ii\theta}z+a(1-\ee^{\ii\theta})\bigr)+b(1-\ee^{\ii\phi})$ & \mk{M}{1}\mk{A}{1} & \\
+This is a rotation by $\theta+\phi$ about $c$ if $c(1-\ee^{\ii(\theta+\phi)})=a\ee^{\ii\phi}-a\ee^{\ii(\theta+\phi)}+b-b\ee^{\ii\phi}$. & \mk{M}{1} & \\
+If $\theta+\phi=2n\pi$, then $1-\ee^{\ii(\theta+\phi)}=0$ and no such $c$ exists. & \mk{E}{1} & \\
+Otherwise multiply by $-\ee^{-\ii(\theta+\phi)/2}$:
+$2\ii c\sin\tfrac12(\theta+\phi)=2\ii a\ee^{\ii\phi/2}\sin\tfrac12\theta+2\ii b\ee^{-\ii\theta/2}\sin\tfrac12\phi$, & \mk{M}{1} & \\
+i.e. $c\sin\tfrac12(\theta+\phi)=a\ee^{\ii\phi/2}\sin\tfrac12\theta+b\ee^{-\ii\theta/2}\sin\tfrac12\phi$. & \mk{A}{1} & AG. \\
+If $\theta+\phi=2\pi$: $z''=z+a\ee^{\ii\phi}-a+b-b\ee^{\ii\phi}$ & \mk{M}{1} & \\
+$=z+(b-a)(1-\ee^{\ii\phi})$, & \mk{A}{1} & \\
+a translation by $(b-a)(1-\ee^{\ii\phi})$. & \mk{A}{1} & \\
+\mpart{(iii) Case $\theta+\phi=2n\pi$}
+$RS$ translates by $(a-b)(1-\ee^{\ii\theta})$, so $RS=SR$ needs $(b-a)(1-\ee^{\ii\phi})=(a-b)(1-\ee^{\ii\theta})$, & \mk{M}{1} & \\
+i.e. $(a-b)(\ee^{\ii\theta}+\ee^{\ii\phi}-2)=0$: \ $a=b$, or $\ee^{\ii\theta}+\ee^{-\ii\theta}-2=0$, & \mk{A}{1} & \\
+$2\cos\theta-2=0$, & \mk{M}{1} & \\
+$\theta=2n\pi$. & \mk{A}{1} & \\
+\mpart{(iii) Case $\theta+\phi\ne2n\pi$}
+Equal angles, so need equal centres: $a\ee^{\ii\phi/2}\sin\tfrac12\theta+b\ee^{-\ii\theta/2}\sin\tfrac12\phi
+=b\ee^{\ii\theta/2}\sin\tfrac12\phi+a\ee^{-\ii\phi/2}\sin\tfrac12\theta$ & \mk{M}{1} & \\
+$\Rightarrow2\ii(a-b)\sin\tfrac12\phi\sin\tfrac12\theta=0$, & \mk{A}{1} & \\
+so $a=b$, & \mk{A}{1} & \\
+or $\theta=2n\pi$, & \mk{A}{1} & \\
+or $\phi=2n\pi$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Overall: $RS=SR$ iff $a=b$, or $\theta$ is a multiple of $2\pi$, or $\phi$ is a multiple of $2\pi$.
+\item The \ER: the least popular pure question and the lowest scoring (mean 5).
+\end{examnotes}
+\verified{the composition, the centre formula, the translation and the commuting conditions numerically for random data.}
+
+%% =====================================================================
+\question{3}{A quartic through its resolvent cubic}
+\provenance{official}{\MS, Paper III Q3 (PDF p.~57). Working written out here.}
+\qsummary{$\alpha\beta+\gamma\delta$ etc.\ are roots of $y^3+Ay^2+(pr-4s)y+(4qs-p^2s-r^2)=0$. Find $A$; then for $p=0$, $q=3$,
+$r=-6$, $s=10$ find $\alpha\beta+\gamma\delta$, $(\alpha+\beta)(\gamma+\delta)$, $\alpha\beta$, and solve the quartic.}
+
+\begin{marktable}
+Sum of roots of the cubic: $(\alpha\beta+\gamma\delta)+(\alpha\gamma+\beta\delta)+(\alpha\delta+\beta\gamma)=-A$, & \mk{M}{1} & \\
+and this sum is $q$, so $A=-q$. & \mk{A}{1} & \\
+\mpart{(i)}
+$y^3-3y^2-40y+84=0$ & \mk{M}{1}\mk{A}{1} & \\
+$(y-2)(y^2-y-42)=0$ & \mk{M}{1} & A factor found. \\
+$(y-2)(y-7)(y+6)=0$ & \mk{M}{1}\mk{A}{1} & \\
+so the largest root is $\alpha\beta+\gamma\delta=7$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$(\alpha+\beta)(\gamma+\delta)=\alpha\gamma+\alpha\delta+\beta\gamma+\beta\delta$ & \mk{M}{1} & \\
+$=q-(\alpha\beta+\gamma\delta)$ & \mk{M}{1} & \\
+$=3-7=-4$. & \mk{A}{1} & \\
+$(\alpha+\beta)+(\gamma+\delta)=-p=0$, & \mk{M}{1} & \\
+so $\alpha+\beta$ is a root of $t^2-4=0$: & \mk{M}{1} & \\
+$\alpha+\beta=\pm2$. & \mk{A}{1} & \\
+$\alpha\beta(\gamma+\delta)+\gamma\delta(\alpha+\beta)=-r=6\Rightarrow2(\alpha\beta-\gamma\delta)=\pm6$; & \mk{M}{1} & \\
+as $\alpha\beta>\gamma\delta$, $\alpha\beta-\gamma\delta=3$ (and $\alpha+\beta=-2$), so $\alpha\beta=5$. & \mk{A}{1} & Or: $\alpha\beta\gamma\delta=10$ (M1 A1), $t^2-7t+10=0$ (M1 A1), $\alpha\beta=5$ (A1). \\
+\mpart{(iii)}
+$\alpha,\beta$ are the roots of $t^2+2t+5=0$, and $\gamma,\delta$ of $t^2-2t+2=0$. & \mk{M}{1}\mk{A}{1} & \\
+$x=-1\pm2\ii$, & \mk{A}{1} & \\
+$x=1\pm\ii$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The \ER: a missed minus sign at the first step ($A=q$) was the common error; the roots are complex, despite what a few claimed.
+\end{examnotes}
+\verified{$A=-q$ and the whole cubic symbolically from the roots; the factorisation; the four roots substituted into the quartic.}
+
+%% =====================================================================
+\question{4}{The geometric mean of a function}
+\provenance{official}{\MS, Paper III Q4 (PDF p.~58). Working written out here; a gap in (iv) noted.}
+\qsummary{$F(y)=\exp\bigl(\frac1y\int_0^y\ln f\bigr)$. Show any base may be used; show the mean of a product is the product of
+means; find the mean of $b^x$; show that a mean of $\sqrt{f(y)}$ forces $f(x)=b^x$.}
+
+\begin{marktable}
+\mpart{(i)}
+If $z=\log_af(x)$ then $f(x)=a^z=\ee^{z\ln a}$, & \mk{E}{1} & \\
+so $\ln f(x)=\ln a\,\log_af(x)$. & \mk{B}{1} & \\
+$F(y)=\ee^{\frac1y\int_0^y\ln a\,\log_af\,\dd x}$ & \mk{M}{1} & \\
+$=\ee^{\ln a\cdot\frac1y\int_0^y\log_af\,\dd x}$ & \mk{M}{1} & \\
+$=a^{\frac1y\int_0^y\log_af(x)\,\dd x}$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$H(y)=\ee^{\frac1y\int_0^y\ln(fg)\,\dd x}$ & \mk{M}{1} & \\
+$=\ee^{\frac1y\left(\int_0^y\ln f+\int_0^y\ln g\right)}$ & \mk{M}{1} & \\
+$=\ee^{\frac1y\int_0^y\ln f}\,\ee^{\frac1y\int_0^y\ln g}$ & \mk{M}{1} & \\
+$=F(y)\,G(y)$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$F(y)=\ee^{\frac1y\int_0^yx\ln b\,\dd x}$ & \mk{M}{1} & \\
+$=\ee^{\frac{\ln b}y\int_0^yx\,\dd x}$ & \mk{M}{1} & \\
+$=\ee^{\frac{\ln b}y\cdot\frac{y^2}2}$ & \mk{A}{1} & \\
+$=\ee^{\frac12y\ln b}$ & \mk{M}{1} & \\
+$=b^{y/2}=\sqrt{b^y}$. & \mk{A}{1} & AG. \\
+\mpart{(iv)}
+$\dfrac1y\displaystyle\int_0^y\ln f=\tfrac12\ln f(y)\Rightarrow\int_0^y\ln f\,\dd x=\tfrac y2\ln f(y)$ & \mk{M}{1} & \\
+Differentiate: $\ln f(y)=\tfrac12\ln f(y)+\dfrac{yf'(y)}{2f(y)}$, & \mk{M}{1} & \\
+so $\dfrac{f'(y)}{f(y)\ln f(y)}=\dfrac1y$. & \mk{M}{1} & Separated. \\
+Integrate: $\ln(\ln f(y))=\ln y+c=\ln(ky)$, & \mk{M}{1}\mk{A}{1} & \\
+so $\ln f(y)=ky$ and, with $b=\ee^k$, $f(x)=b^x$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: a complete argument for (iv) puts $h(y)=\ln f(y)$, so $yh'=h$, i.e. $(h/y)'=0$. Then $h=ky$ for any real $k$,
+with no division by $h$ and no assumption that $h>0$. Accept either. (Differentiability of $f$ is assumed.)
+\item The \ER: in (iii), users of (i) often forgot to check $b\ne1$; (iv) was rarely completed.
+\end{examnotes}
+\verified{(i) and (ii) numerically for sample functions; (iii) for several $b$, including $b<1$; that $\ln f=ky$ satisfies (iv) for $k$ of either sign.}
+
+%% =====================================================================
+\question{5}{Polar curves meeting at right angles}
+\provenance{official}{\MS, Paper III Q5 (PDF pp.~59--60). Working written out here; sketch redrawn.}
+\qsummary{For $r=f(\theta)$ find $\dd y/\dd x$; show curves $r=f$, $r=g$ meet at right angles where $f'g'+fg=0$; find the curve
+through $(4,-\frac\pi2)$ orthogonal to every $r=a(1+\sin\theta)$; sketch three curves.}
+
+\begin{marktable}
+$y=f\sin\theta$, so $\dfrac{\dd y}{\dd\theta}=f\cos\theta+f'\sin\theta$. & \mk{M}{1} & \\
+$x=f\cos\theta$, so $\dfrac{\dd x}{\dd\theta}=-f\sin\theta+f'\cos\theta$. & \mk{M}{1} & \\
+$\dfrac{\dd y}{\dd x}=\dfrac{f+f'\tan\theta}{-f\tan\theta+f'}$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{Right angles}
+$\dfrac{f+f'\tan\theta}{f'-f\tan\theta}\cdot\dfrac{g+g'\tan\theta}{g'-g\tan\theta}=-1$ & \mk{M}{1} & \\
+Multiply out: $(fg+f'g')\sec^2\theta=0$, & \mk{M}{1} & \\
+so $f'g'+fg=0$. & \mk{A}{1} & AG. \\
+\mpart{Finding $f$}
+$g=a(1+\sin\theta)$: $f'\,a\cos\theta+f\,a(1+\sin\theta)=0$, & \mk{M}{1} & \\
+$\dfrac{f'}f=-\dfrac{1+\sin\theta}{\cos\theta}=-\sec\theta-\tan\theta$. & \mk{A}{1} & \\
+$\ln f=-\ln(\sec\theta+\tan\theta)+\ln\cos\theta+c$ & \mk{M}{1}\mk{A}{1} & Or $f'/f=-\dfrac{\cos\theta}{1-\sin\theta}$. \\
+$f=\dfrac{k\cos^2\theta}{1+\sin\theta}=k(1-\sin\theta)$. & \mk{M}{1}\mk{A}{1} & \\
+$r=4$ at $\theta=-\frac\pi2$: $4=2k$, & \mk{M}{1} & \\
+so $f(\theta)=2(1-\sin\theta)$. & \mk{A}{1} & \\
+\mpart{Sketch}
+$r=1+\sin\theta$: cardioid with cusp at $O$, reaching $(0,2)$. & \mk{B}{1} & G1. \\
+$r=4(1+\sin\theta)$: similar, four times as large, reaching $(0,8)$. & \mk{B}{1} & G1. \\
+Scales correct: $x$-intercepts $\pm1$, $\pm4$. & \mk{B}{1} & dG1 (depends on the shapes). \\
+$r=2(1-\sin\theta)$: inverted cardioid reaching $(0,-4)$, & \mk{B}{1} & G1. \\
+with $x$-intercepts $\pm2$, crossing the others at right angles. & \mk{B}{1} & G1. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\draw[->] (-6,0)--(6,0) node[right]{\footnotesize$x$}; \draw[->] (0,-4.8)--(0,9) node[above]{\footnotesize$y$};
+\draw[thick,provself,domain=0:360,samples=181,variable=\t] plot ({(1+sin(\t))*cos(\t)},{(1+sin(\t))*sin(\t)});
+\draw[thick,provofficial,domain=0:360,samples=181,variable=\t] plot ({4*(1+sin(\t))*cos(\t)},{4*(1+sin(\t))*sin(\t)});
+\draw[thick,provadapted,domain=0:360,samples=181,variable=\t] plot ({2*(1-sin(\t))*cos(\t)},{2*(1-sin(\t))*sin(\t)});
+\node[right] at (0,2.3){\footnotesize$2$}; \node[above right] at (0,8){\footnotesize$8$}; \node[below right] at (0,-4){\footnotesize$-4$};
+\node[below] at (4,0){\footnotesize$4$}; \node[below] at (-4,0){\footnotesize$-4$};
+\node[provofficial] at (5.2,6.3){\footnotesize$4(1+\sin\theta)$};
+\node[provadapted] at (4,-2.8){\footnotesize$2(1-\sin\theta)$};
+\node[provself] at (-2.6,1.6){\footnotesize$1+\sin\theta$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item The \ER: some swapped $f$ and $g$ or made sign errors; many stalled at $f'/f$.
+\end{examnotes}
+\verified{$\dd y/\dd x$ numerically; the orthogonality condition; $f'g'+fg=0$ and perpendicular tangents at the intersections; $f(-\frac\pi2)=4$.}
+
+%% =====================================================================
+\question{6}{The inverse tangent without trigonometry}
+\provenance{official}{\MS, Paper III Q6 (PDF pp.~61--62). Working written out here.}
+\qsummary{$T(x)=\int_0^x\frac{\dd u}{1+u^2}$ and $T_\infty$ its limit; no trigonometry allowed. Show $T(x)=T_\infty-T(1/x)$, two
+addition-type formulae, and find $T(\sqrt3)$ and $T(\sqrt2-1)$ in terms of $T_\infty$.}
+
+\begin{marktable}
+\mpart{(i)}
+$u=v^{-1}$, $\dfrac{\dd u}{\dd v}=-v^{-2}$. & \mk{B}{1} & \\
+$T(x)=\displaystyle\int_\infty^{x^{-1}}\frac{-v^{-2}}{1+v^{-2}}\dd v=\int_{x^{-1}}^\infty\frac{\dd v}{v^2+1}$ & \mk{M}{1} & \\
+$=\displaystyle\int_0^\infty-\int_0^{x^{-1}}$ & \mk{M}{1} & \\
+so $T(x)=T_\infty-T(x^{-1})$. & \mk{A}{1} & AG. \\
+\mpart{(ii) The derivative}
+$\dfrac{\dd v}{\dd u}=\dfrac{(1-au)+a(u+a)}{(1-au)^2}=\dfrac{1+a^2}{(1-au)^2}$ & \mk{M}{1} & Or differentiate $a=\frac{v-u}{1+uv}$. \\
+$=\dfrac{(1-au)^2+(u+a)^2}{(1-au)^2(1+u^2)}$ & \mk{M}{1} & \\
+$=\dfrac{1+v^2}{1+u^2}$. & \mk{A}{1} & AG. \\
+\mpart{First formula}
+$T(x)=\displaystyle\int_a^{\frac{x+a}{1-ax}}\frac1{1+u^2}\cdot\frac{1+u^2}{1+v^2}\,\dd v$ & \mk{M}{1} & Valid as $x<1/a$: no singularity. \\
+$=\displaystyle\int_0^{\frac{x+a}{1-ax}}\frac{\dd v}{1+v^2}-\int_0^a\frac{\dd v}{1+v^2}$ & \mk{M}{1} & \\
+$=T\Bigl(\dfrac{x+a}{1-ax}\Bigr)-T(a)$. & \mk{A}{1} & AG. \\
+\mpart{Deductions}
+$T(x^{-1})=T_\infty-T(x)=T_\infty-T\Bigl(\dfrac{x+a}{1-ax}\Bigr)+T(a)$ & \mk{M}{1} & \\
+with $T(a)=T_\infty-T(a^{-1})$: & \mk{M}{1} & \\
+$T(x^{-1})=2T_\infty-T\Bigl(\dfrac{x+a}{1-ax}\Bigr)-T(a^{-1})$. & \mk{A}{1} & AG. \\
+Put $y=x^{-1}$, $b=a^{-1}$; $x<\frac1a$ becomes $y>\frac1b$, & \mk{M}{1} & \\
+$T(y)=2T_\infty-T\Bigl(\dfrac{y+b}{by-1}\Bigr)-T(b)$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$y=b=\sqrt3$ (note $\sqrt3>1/\sqrt3$): $\dfrac{y+b}{by-1}=\sqrt3$, & \mk{M}{1} & \\
+so $3T(\sqrt3)=2T_\infty$, $T(\sqrt3)=\tfrac23T_\infty$. & \mk{A}{1} & AG. \\
+(i) with $x=1$: $T(1)=\tfrac12T_\infty$. & \mk{B}{1} & \\
+$x=a=\sqrt2-1$ in the first formula: $\dfrac{2a}{1-a^2}=1$, so $T(a)=T(1)-T(a)$, & \mk{M}{1} & Or $x=\sqrt2-1$, $a=1$, then (i). \\
+$T(\sqrt2-1)=\tfrac12T(1)=\tfrac14T_\infty$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item No credit for arguments using $\arctan$ or the tangent function: the question forbids them.
+\item The \ER: every answer is given, so marking is strict on presentation; the conditions $x<1/a$, $y>1/b$ were often ignored.
+\end{examnotes}
+\verified{every identity numerically by quadrature, including admissible random $a$, $x$, $b$, $y$; the two special values.}
+
+%% =====================================================================
+\question{7}{Tangents to an ellipse}
+\provenance{official}{\MS, Paper III Q7 (PDF pp.~63--65). Working written out here; sketch redrawn.}
+\qsummary{$T=\bigl(\frac{a(1-t^2)}{1+t^2},\frac{2bt}{1+t^2}\bigr)$ lies on $x^2/a^2+y^2/b^2=1$. Derive the condition on $t$ for the
+tangent at $T$ to pass through $(X,Y)$; interpret $a^2Y^2>(a^2-X^2)b^2$; for tangents at parameters $p$, $q$ meeting at $(X,Y)$
+with $y$-intercepts summing to $2b$, show $X^2/a^2+Y/b=1$.}
+
+\begin{marktable}
+$\dfrac{(1-t^2)^2+4t^2}{(1+t^2)^2}=1$, so $T$ is on the ellipse. & \mk{B}{1} & \\
+\mpart{(i)}
+$\dfrac{2x}{a^2}+\dfrac{2y}{b^2}\dfrac{\dd y}{\dd x}=0$ & \mk{M}{1} & \\
+$\dfrac{\dd y}{\dd x}=-\dfrac{b^2x}{a^2y}=-\dfrac{b(1-t^2)}{2at}$ & \mk{M}{1}\mk{A}{1} & \\
+$L$: $y-\dfrac{2bt}{1+t^2}=-\dfrac{b(1-t^2)}{2at}\Bigl(x-\dfrac{a(1-t^2)}{1+t^2}\Bigr)$ & \mk{M}{1} & \\
+which simplifies to $2aty+bx(1-t^2)=ab(1+t^2)$. & \mk{M}{1} & \\
+$(X,Y)$ on $L$: $(a+X)bt^2-2aYt+b(a-X)=0$. & \mk{A}{1} & AG. \\
+Two tangents need two values of $t$: discriminant $4a^2Y^2-4b^2(a+X)(a-X)>0$, & \mk{M}{1} & \\
+i.e. $a^2Y^2>(a^2-X^2)b^2$. & \mk{A}{1} & AG. \\
+This says $\dfrac{X^2}{a^2}+\dfrac{Y^2}{b^2}>1$: $(X,Y)$ is outside the ellipse. & \mk{B}{1} & Geometric interpretation. \\
+If $X^2=a^2$: one tangent is the vertical line $x=\pm a$ ($t=0$, or ``$t=\infty$''), & \mk{E}{1} & \\
+and $Y\ne0$, so there is a second, non-vertical, tangent. & \mk{E}{1} & \\
+Sketch: the ellipse, a point on $x=a$ off the axis, the vertical tangent and one other tangent through it. & \mk{B}{1} & G1. \\
+\mpart{(ii)}
+$p$, $q$ are the roots: $pq=\dfrac{a-X}{a+X}$, $p+q=\dfrac{2aY}{(a+X)b}$. & \mk{M}{1} & \\
+So $(a+X)pq=a-X$ & \mk{A}{1} & AG. \\
+and $p+q=\dfrac{2aY}{b(a+X)}$. & \mk{A}{1} & \\
+At $x=0$: $bp^2-2py_1+b=0$ and $bq^2-2qy_2+b=0$. & \mk{M}{1} & \\
+$y_1+y_2=2b$: $\dfrac{b(p^2+1)}{2p}+\dfrac{b(q^2+1)}{2q}=2b\Rightarrow(p+q)+\dfrac{p+q}{pq}=4$ & \mk{M}{1} & \\
+$\Rightarrow\dfrac{2aY}{b(a+X)}+\dfrac{2aY}{b(a-X)}=4$ & \mk{M}{1} & \\
+$\Rightarrow4a^2Y=4b(a^2-X^2)$, i.e. $\dfrac{X^2}{a^2}+\dfrac Yb=1$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\draw[->] (-3.8,0)--(4,0) node[right]{\footnotesize$x$}; \draw[->] (0,-2.4)--(0,4.3) node[above]{\footnotesize$y$};
+\draw[thick,provself] (0,0) ellipse (3 and 2);
+\draw[thick] (3,-1.5)--(3,4.3);
+\draw[thick] (-3.6,0.7)--(3.6,4.3);
+\fill (3,4) circle(0.06) node[left,yshift=2pt]{\footnotesize$(a,Y)$};
+\node[below right] at (3,0){\footnotesize$a$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item The \ER: common errors were losing the $1+t^2$ in the constant term of the line, and omitting the geometric interpretation.
+\end{examnotes}
+\verified{the tangent equation symbolically; the discriminant condition; $pq$, $p+q$ and the final locus for random $p$; the tangent drawn in the sketch.}
+
+%% =====================================================================
+\question{8}{Summation by parts}
+\provenance{official}{\MS, Paper III Q8 (PDF pp.~66--68). Working written out here.}
+\qsummary{Prove the summation-by-parts identity. With $b_m=\sin mx$ sum $\cos(m+\frac12)x$; then express $\sum m\sin mx$ as
+$(p\sin(n+1)x+q\sin nx)\operatorname{cosec}^2\frac12x$.}
+
+\begin{marktable}
+$\displaystyle\sum_1^na_m(b_{m+1}-b_m)+\sum_1^nb_{m+1}(a_{m+1}-a_m)=\sum_1^n\bigl(a_mb_{m+1}-a_mb_m+a_{m+1}b_{m+1}-a_mb_{m+1}\bigr)$ & \mk{M}{1} & \\
+$=\displaystyle\sum_1^n(a_{m+1}b_{m+1}-a_mb_m)=a_{n+1}b_{n+1}-a_1b_1$, & \mk{M}{1} & Telescoping. \\
+which rearranges to the identity. & \mk{A}{1} & AG. \\
+\mpart{(i)}
+$a_m=1$ (any constant), $b_m=\sin mx$: & \mk{M}{1} & \\
+$\displaystyle\sum_1^n\bigl(\sin(m+1)x-\sin mx\bigr)=\sin(n+1)x-\sin x$ & \mk{M}{1}\mk{A}{1} & The last sum vanishes. \\
+$\sin(m+1)x-\sin mx=2\cos(m+\tfrac12)x\,\sin\tfrac12x$, & \mk{M}{1}\mk{A}{1} & \\
+so $\displaystyle\sum_1^n\cos(m+\tfrac12)x=\tfrac12\bigl(\sin(n+1)x-\sin x\bigr)\operatorname{cosec}\tfrac12x$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Take $a_m=m$, $b_m=\sin(m-1)x-\sin mx$. & \mk{M}{1} & \\
+$b_{m+1}-b_m=-2\cos(m+\tfrac12)x\sin\tfrac12x+2\cos(m-\tfrac12)x\sin\tfrac12x$ & \mk{M}{1}\mk{A}{1} & \\
+$=4\sin mx\,\sin^2\tfrac12x$. & \mk{M}{1}\mk{A}{1} & \\
+Stem: $4\sin^2\tfrac12x\displaystyle\sum_1^nm\sin mx$\newline
+$=(n+1)\bigl(\sin nx-\sin(n+1)x\bigr)+\sin x-\displaystyle\sum_1^n\bigl(\sin mx-\sin(m+1)x\bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+$=(n+1)\sin nx-(n+1)\sin(n+1)x+\sin x-\sin x+\sin(n+1)x$
+$=(n+1)\sin nx-n\sin(n+1)x$. & \mk{M}{1}\mk{A}{1} & \\
+So $p=-\dfrac n4$ & \mk{A}{1} & Coefficient of $\sin(n+1)x$. \\
+and $q=\dfrac{n+1}4$. & \mk{A}{1} & Coefficient of $\sin nx$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (ii): $a_m=m$, $b_m=\cos(m-\frac12)x$, so that $b_{m+1}-b_m=-2\sin mx\sin\frac12x$; then use (i).
+\item The \ER: induction was often tried and wasted time.
+\end{examnotes}
+\verified{the identity for random sequences; both sums numerically for many $n$ and $x$.}
+
+%% =====================================================================
+\question{9}{Two masses, a spring and a table edge}
+\provenance{official}{\MS, Paper III Q9 (PDF pp.~68--70). Working written out here.}
+\qsummary{$A$ (mass $m$, at the table edge) and $B$ (mass $2m$, distance $a$ back) are joined by a spring of natural length $a$.
+$A$ is released. Show $y+2x=\frac12gt^2$; given $B$ reaches the edge at $T=\sqrt{6a/g}$, use energy to find its speed then.}
+
+\begin{marktable}
+For $A$: $mg-Z=m\ddot y$; for $B$: $Z=2m\ddot x$ ($Z$ the tension). & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+Adding: $\ddot y+2\ddot x=g$. & \mk{M}{1} & \\
+Integrate with $\dot x=\dot y=0$ at $t=0$: $\dot y+2\dot x=gt$, & \mk{M}{1} & Constant shown to vanish. \\
+and again with $x=y=0$: & \mk{M}{1} & \\
+$y+2x=\tfrac12gt^2$. & \mk{A}{1} & AG. \\
+At $t=T$, $x=a$, so & \mk{M}{1} & \\
+$y=\tfrac12g\cdot\dfrac{6a}g-2a=a$: the spring has its natural length, so there is no elastic energy. & \mk{A}{1} & Must be shown, not assumed. \\
+Energy: $0=\tfrac12\cdot2m\dot x^2+\tfrac12m\dot y^2-mga$, & \mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{A}{1} & \\
+i.e. $2\dot x^2+\dot y^2=2ga$. & \mk{B}{1} & \\
+Also $\dot y+2\dot x=gT=\sqrt{6ga}$. & \mk{M}{1}\mk{A}{1} & \\
+So $2\dot x^2+\bigl(\sqrt{6ga}-2\dot x\bigr)^2=2ga$, & \mk{M}{1}\mk{A}{1} & \\
+$\Bigl(\dot x-\sqrt{2ga/3}\Bigr)^2=0$, & \mk{M}{1} & \\
+and the speed is $\sqrt{2ga/3}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The official scheme also gives an alternative for the last 7 marks: solve $y-x=\frac{2mga}{3\lambda}(1-\cos\omega t)$ with
+$\omega^2=\frac{3\lambda}{2ma}$, find $\omega T=2n\pi$ from $x(T)=a$, and differentiate $3x=\frac12gt^2-(y-x)$. Project note: the
+question asks for energy without solving differential equations, so check how a script reached the result before using this route.
+\item The first admissible value is $\omega T=2\pi$, $\lambda=\frac{4\pi^2mg}9$.
+\item The \ER: common errors were assuming constant acceleration, assuming equal speeds, or assuming zero elastic energy.
+\end{examnotes}
+\verified{the motion integrated numerically with $\lambda=4\pi^2mg/9$: $B$ is at the edge at $T$ with the stated speed and $y=a$.}
+
+%% =====================================================================
+\question{10}{A particle on a falling rod}
+\provenance{official}{\MS, Paper III Q10 (PDF pp.~71--72). Working written out here.}
+\qsummary{A rod (mass $m$, length $3a$) hinged at $P$ is released from horizontal with a particle of mass $m$ on it at $l<2a$.
+Show $(3a^2+l^2)\dot\theta^2=g(3a+2l)\sin\theta$, show the reaction is non-zero, find $\tan\theta$ at slipping, and say what happens
+if $l>2a$.}
+
+\begin{marktable}
+Moment of inertia of the rod about $P$: $\tfrac13m(3a)^2=3ma^2$. & \mk{B}{1} & \\
+Energy: $0=\tfrac12\cdot3ma^2\dot\theta^2+\tfrac12ml^2\dot\theta^2-mg\cdot\tfrac32a\sin\theta-mgl\sin\theta$ &
+\mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{A}{1} & \\
+$\Rightarrow(3a^2+l^2)\dot\theta^2=g(3a+2l)\sin\theta$. & \mk{A}{1} & AG. \\
+Differentiate (or take moments about $P$): & \mk{M}{1} & \\
+$2(3a^2+l^2)\ddot\theta=g(3a+2l)\cos\theta$. & \mk{A}{1} & \\
+Particle, perpendicular to the rod: $mg\cos\theta-R=ml\ddot\theta$, & \mk{M}{1}\mk{A}{1} & \\
+$R=mg\cos\theta\Bigl(1-\dfrac{l(3a+2l)}{2(3a^2+l^2)}\Bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+$=mg\cos\theta\,\dfrac{3a(2a-l)}{2(3a^2+l^2)}>0$, as $l<2a$ and $\theta$ is acute. & \mk{A}{1} & \\
+Along the rod, towards $P$: $F-mg\sin\theta=ml\dot\theta^2$, & \mk{M}{1}\mk{A}{1} & \\
+$F=mg\sin\theta\,\dfrac{3(a^2+al+l^2)}{3a^2+l^2}$. & \mk{M}{1} & \\
+On the point of slipping $F=\mu R$: & \mk{B}{1} & \\
+$\tan\theta=\dfrac{\mu a(2a-l)}{2(l^2+al+a^2)}$. & \mk{A}{1} & AG. \\
+If $l>2a$: the rod alone starts with $mg\cdot\frac{3a}2=3ma^2\ddot\theta$, $\ddot\theta=\dfrac g{2a}$. & \mk{M}{1} & Or: the formula gives $R<0$. \\
+The point of the rod under the particle has acceleration $\frac{lg}{2a}>g$, so the rod drops away and the particle loses contact at once. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The \ER: about half of those reaching the end read the case $l>2a$ correctly; the common wrong answer was that the particle slips.
+\end{examnotes}
+\verified{$\ddot\theta$ against the energy equation; $R$, $F$ and the slipping condition symbolically; the sign of $R$ for $l<2a$ and $l>2a$.}
+
+%% =====================================================================
+\question{11}{Guns on a railway truck}
+\provenance{official}{\MS, Paper III Q11 (PDF pp.~72--74). Working written out here.}
+\qsummary{A truck with $n$ guns (total $M$, projectiles $m$) fires backwards with muzzle speed $v-V$ relative to the ground.
+Compare firing together (speed $u$, energy $K$) with firing one at a time ($u_r$, $K_r$): show $u_n<u$ and $K_n<K$.}
+
+\begin{marktable}
+\mpart{(i)}
+Momentum: $Mu-nmv=0$, & \mk{M}{1} & \\
+$u=\dfrac{nmv}M$. & \mk{A}{1} & \\
+$K=\tfrac12Mu^2+n\cdot\tfrac12mv^2$ & \mk{M}{1} & \\
+$=\tfrac12M\Bigl(\dfrac{nmv}M\Bigr)^2+\tfrac12nmv^2$ & \mk{M}{1} & \\
+$=\tfrac12nmv^2\Bigl(1+\dfrac{nm}M\Bigr)$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$r$th shot: $\bigl(M+(n-r+1)m\bigr)u_{r-1}=\bigl(M+(n-r)m\bigr)u_r-m(v-u_{r-1})$ & \mk{M}{1}\mk{A}{1} & \\
+$\bigl(M+(n-r)m\bigr)(u_r-u_{r-1})=mv$, & \mk{M}{1} & \\
+$u_r-u_{r-1}=\dfrac{mv}{M+(n-r)m}$. & \mk{A}{1} & AG. \\
+Sum from $r=1$ to $n$: $u_n=\displaystyle\sum_{r=1}^n\frac{mv}{M+(n-r)m}$. & \mk{M}{1} & \\
+Each term is at most $\dfrac{mv}M$, with equality only for $r=n$; as $n>1$ the sum is $<\dfrac{nmv}M$, & \mk{E}{1} & Strict inequality justified. \\
+so $u_n<u$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$K_r-K_{r-1}=\tfrac12(M+(n-r)m)u_r^2+\tfrac12m(v-u_{r-1})^2-\tfrac12(M+(n-r+1)m)u_{r-1}^2$ & \mk{M}{1}\mk{A}{1} & \\
+$=\tfrac12(M+(n-r)m)(u_r-u_{r-1})(u_r+u_{r-1})+\tfrac12mv^2-mvu_{r-1}=\tfrac12mv^2+\tfrac12mv(u_r-u_{r-1})$. & \mk{M}{1} & AG. \\
+Sum: $K_n-K_0=\tfrac12nmv^2+\tfrac12mv(u_n-u_0)$, & \mk{M}{1} & \\
+$K_n=\tfrac12nmv^2+\tfrac12mvu_n$. & \mk{A}{1} & AG. \\
+$u_n<\dfrac{nmv}M$, so $\tfrac12mvu_n<\tfrac12\dfrac{nm^2v^2}M$, & \mk{M}{1} & \\
+$K_n<\tfrac12nmv^2\Bigl(1+\dfrac mM\Bigr)<\tfrac12nmv^2\Bigl(1+\dfrac{nm}M\Bigr)=K$ & \mk{M}{1} & \\
+as $n>1$. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The \ER: some ignored ``initially at rest'' or took the projectile's speed as $v$ in every frame; strictness was handled poorly.
+\end{examnotes}
+\verified{the recursion and energies by direct simulation of momentum for random $M$, $m$, $v$, $n$.}
+
+%% =====================================================================
+\question{12}{A joint distribution proportional to $x+y$}
+\provenance{official}{\MS, Paper III Q12 (PDF pp.~75--76). Working written out here.}
+\qsummary{$\Prob(X=x,Y=y)=k(x+y)$ for $x,y\in\{1,\ldots,n\}$. Find the marginal of $X$, decide independence, and show the
+covariance is negative.}
+
+\begin{marktable}
+\mpart{(i)}
+$\displaystyle\sum_{y=1}^n\sum_{x=1}^nk(x+y)=1$ & \mk{M}{1} & \\
+$k\displaystyle\sum_{y=1}^n\bigl(\tfrac12n(n+1)+ny\bigr)=1$ & \mk{M}{1}\mk{A}{1} & \\
+$kn^2(n+1)=1$ & \mk{M}{1} & \\
+$k=\dfrac1{n^2(n+1)}$. & \mk{A}{1} & \\
+$\Prob(X=x)=k\bigl(nx+\tfrac12n(n+1)\bigr)$ & \mk{M}{1} & \\
+$=\dfrac{n+1+2x}{2n(n+1)}$. & \mk{A}{1} & AG. \\
+By symmetry $\Prob(Y=y)=\dfrac{n+1+2y}{2n(n+1)}$. & \mk{B}{1} & \\
+Independence would need $\Prob(X=x,Y=y)=\Prob(X=x)\Prob(Y=y)$, & \mk{M}{1} & \\
+i.e. $(n+1+2x)(n+1+2y)=4(n+1)(x+y)$, & \mk{M}{1} & \\
+i.e. $\bigl((n+1)-(x+y)\bigr)^2-(x-y)^2=0$, & \mk{M}{1} & \\
+which fails for, e.g., $x=n$, $y=1$. So $X$, $Y$ are not independent. & \mk{E}{1} & One valid counterexample. \\
+\mpart{(ii)}
+$\E(XY)=k\displaystyle\sum_{y=1}^n\Bigl(y\,\frac{n(n+1)(2n+1)}6+y^2\frac{n(n+1)}2\Bigr)$ & \mk{M}{1} & \\
+$=k\,\dfrac{n^2(n+1)^2(2n+1)}6$ & \mk{M}{1} & \\
+$=\dfrac{(n+1)(2n+1)}6$. & \mk{A}{1} & \\
+$\E(X)=\E(Y)=\displaystyle\sum x\,\Prob(X=x)$ & \mk{M}{1} & \\
+$=\dfrac{\frac12n(n+1)^2+\frac13n(n+1)(2n+1)}{2n(n+1)}$ & \mk{A}{1} & \\
+$=\dfrac{7n+5}{12}$. & \mk{A}{1} & \\
+$\mathrm{Cov}=\dfrac{(n+1)(2n+1)}6-\Bigl(\dfrac{7n+5}{12}\Bigr)^2$ & \mk{M}{1} & \\
+$=-\dfrac{(n-1)^2}{144}<0$ (as $n\ge2$). & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The \ER: least popular question; scripts tended to be very good or very poor.
+\end{examnotes}
+\verified{$k$, both marginals, $\E(XY)$, $\E(X)$ and the covariance by exact enumeration for $n\le12$.}
+
+%% =====================================================================
+\question{13}{$V(x)=\E((X-x)^2)$ and the variable $V(X)$}
+\provenance{official}{\MS, Paper III Q13 (PDF pp.~77--79). Working written out here.}
+\qsummary{Express $V(x)=\E((X-x)^2)$ in terms of $x,\mu,\sigma$; with $Y=V(X)$ show $\E(Y)=2\sigma^2$. For $X$ uniform on $[0,1]$
+find $V$, the density of $Y$, and verify the result.}
+
+\begin{marktable}
+$V(x)=\E(X^2)-2x\E(X)+x^2$ & \mk{M}{1} & \\
+$=\sigma^2+\mu^2-2x\mu+x^2$ & \mk{M}{1}\mk{M}{1} & \\
+$=\sigma^2+(x-\mu)^2$. & \mk{A}{1} & \\
+$\E(Y)=\E\bigl(\sigma^2+(X-\mu)^2\bigr)$ & \mk{M}{1} & \\
+$=2\sigma^2$. & \mk{A}{1} & AG. \\
+\mpart{Uniform case}
+$\mu=\tfrac12$, & \mk{B}{1} & \\
+$\sigma^2=\tfrac1{12}$, & \mk{B}{1} & \\
+$V(x)=\tfrac1{12}+(x-\tfrac12)^2=x^2-x+\tfrac13$. & \mk{M}{1}\mk{A}{1} & \\
+$Y\in[\frac1{12},\frac13]$ and $\Prob(Y<y)=\Prob\Bigl(\tfrac12-\sqrt{y-\frac1{12}}<X<\tfrac12+\sqrt{y-\frac1{12}}\Bigr)$ &
+\mk{M}{1}\mk{M}{1} & \\
+$=2\sqrt{y-\frac1{12}}$. & \mk{A}{1} & \\
+$f(y)=\dfrac{\dd}{\dd y}F(y)$ & \mk{M}{1} & \\
+$=\bigl(y-\tfrac1{12}\bigr)^{-1/2}$ & \mk{A}{1} & \\
+for $\frac1{12}<y\le\frac13$, and $0$ otherwise. & \mk{A}{1} & Range stated. \\
+$\E(Y)=\displaystyle\int_{1/12}^{1/3}y\bigl(y-\tfrac1{12}\bigr)^{-1/2}\dd y$ & \mk{M}{1} & \\
+$=\displaystyle\int_{1/12}^{1/3}\Bigl[\bigl(y-\tfrac1{12}\bigr)^{1/2}+\tfrac1{12}\bigl(y-\tfrac1{12}\bigr)^{-1/2}\Bigr]\dd y$ & \mk{M}{1} & Or $u^2=y-\frac1{12}$, or $u=y-\frac1{12}$. \\
+$=\Bigl[\tfrac23\bigl(y-\tfrac1{12}\bigr)^{3/2}+\tfrac16\bigl(y-\tfrac1{12}\bigr)^{1/2}\Bigr]_{1/12}^{1/3}$ & \mk{M}{1} & \\
+$=\tfrac1{12}+\tfrac1{12}=2\times\tfrac1{12}$, as $(*)$ says. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The \ER: many did not attempt the density; those who went through the distribution function usually succeeded.
+\end{examnotes}
+\verified{$V(x)$ and $\E(Y)=2\sigma^2$ symbolically for the uniform case and by simulation for other distributions; the density and its mean.}
+
+\end{document}
