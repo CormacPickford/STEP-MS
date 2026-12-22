@@ -1,0 +1,608 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.0}}
+\raggedbottom
+\addtolength{\textheight}{9mm}
+\setlist[itemize]{itemsep=0pt,topsep=2pt}
+\setpaper{2023}{2}{https://www.ocr.org.uk/Images/707102-2023-past-papers.zip}{}
+\newcommand{\MS}{Cambridge, \emph{Sixth Term Examination Paper Mathematics 2 [9470] 2023: Examiners' Report and Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 2, 2023}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Paper 9470 is in OCR's official archive of the 2023
+STEP papers (file \texttt{0623\_STEP\_2\_QP.pdf} inside the zip):\\
+{\footnotesize\url{https://www.ocr.org.uk/Images/707102-2023-past-papers.zip}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, in \MS{} (32 pages), read from
+the same official OCR zip (file \emph{STEP 2 2023 Examiners' Report and Mark Scheme.pdf}).\\
+The mark scheme pages and the report on every question were read. The marks (M, A, B, E) are the official ones. The
+working has been written out in full for this project. The official scheme prints no marker guidance, so the guidance
+column is this project's. Where the official scheme has a slip or a gap, the correct working is given and the difference
+is stated. Notes marked ``project note'' are this project's additions, not Cambridge's. Final answers and key
+intermediate results were checked by computer algebra, numerical computation or exhaustive search
+(\texttt{2023/verify/verify\_2023\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{90}{65}{50}{28}{5.6&21.0&37.7&75.3}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2023} (\url{https://www.ocr.org.uk/Images/696514-explanation-of-results-for-step-2023.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata in the official scheme}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count. No misprint was found in the question paper. The official scheme has these errors and gaps:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q2(i), misprint.} The solutions are printed as $\tan\bigl(\frac17\alpha\bigr)$ and so on; they should be
+$\tan\bigl(\frac17\pi\bigr)$ and so on.
+\item \textbf{Q7(vi), wrong extra answer.} It says ``also $38^2+211^2$''. That sum is $45965=5\times9193$. The second
+representation of $9193$ is $48^2+83^2$.
+\item \textbf{Q10(ii), gap.} It shows that nothing outside the surface can be reached, but not that everything inside
+it can. The missing half is given below.
+\item \textbf{Q11(iii):} two lines say ``heads'' where ``sixes'' is meant.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.24\linewidth} p{0.61\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & The substitution $x=1/t$ & $\frac1{\sqrt5}$; $\frac4{\sqrt5}$; $\frac12\arctan\frac34$; $0$.\\
+2 & Cyclic simultaneous equations & $7$ solutions; $25$ solutions; $8$ solutions, all in $[-1,1]$.\\
+3 & $q=\sum p^{(k)}$ is positive & three proofs.\\
+4 & Polynomials with given surd roots & $x^8-40x^6+352x^4-960x^2+576$; $x^6-12x^4+2x^3+21x^2+6x-1$; $x^9-15x^6-87x^3-125$.\\
+5 & Two iterations for $\sqrt2$ & $2-10^{-6}\le x_{10}^2\le2$; $\sqrt2\le y_{10}\le\sqrt2+10^{-600}$.\\
+6 & Fibonacci numbers and matrices & identities.\\
+7 & Sums of two squares & $(9,32)$; $(77,46)$; $(612,1206)$; $(45,5005)$, $(2967,4031)$, $(3039,3977)$; $(92,27)$.\\
+8 & Isosceles tetrahedra & proofs; no angle is obtuse or right.\\
+9 & Truck and trailer & $T_1=T_3$; $a_1<a_2<\frac12(a_1+a_3)<a_3$.\\
+10 & Explosion and safety paraboloid & $A=\dfrac{u^2}{2g}$, $B=\dfrac{g}{2u^2}$; sphere centre $(0,0,-\frac12gt^2)$, radius $ut$.\\
+11 & A mixture of two distributions & $p\mu_1+q\mu_2$; $\frac n2$ and $\frac{5n}{36}+\frac{n^2}{9}$; limits $1$ and $0$.\\
+12 & Maximum of $n$ variables & $m(n)=\arccos\bigl(1-2^{1-1/n}\bigr)$; $\mu(2)=\frac58\pi<m(2)$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Integrals by the substitution $x=1/t$}
+\provenance{official}{\MS, Q1. Working written out here.}
+\qsummary{Show what $x=1/t$ does to the integral of $(1+x^2)^{-3/2}$. Use it to evaluate that integral over
+$[\frac12,2]$ and $[-2,2]$, then to evaluate integrals of $(1+x^2)^{-2}$ and of $(1-x)/\bigl(x\sqrt{1+x^2}\bigr)$ over
+$[\frac12,2]$.}
+
+\begin{marktable}
+\mpart{(i)}
+$x=\frac1t$, $\dd x=-\dfrac{\dd t}{t^2}$: $\displaystyle\int_{1/a}^{1/b}\frac{1}{(1+t^{-2})^{3/2}}\Bigl(-\frac1{t^2}\Bigr)\dd t$ & \mk{M}{1} & Integrand, $\dd x$ and limits.\\
+$=\displaystyle\int_{a^{-1}}^{b^{-1}}\frac{-t}{(1+t^2)^{3/2}}\dd t$ (using $t>0$) & \mk{A}{1} & AG.\\
+\mpart{(ii)(a)}
+$\displaystyle\int_{1/2}^{2}\frac{\dd x}{(1+x^2)^{3/2}}=\int_2^{1/2}\frac{-t}{(1+t^2)^{3/2}}\dd t$ & \mk{M}{1} & Applies (i).\\
+$=\Bigl[(1+t^2)^{-1/2}\Bigr]_2^{1/2}$ & \mk{M}{1} & Integrates.\\
+$=\dfrac2{\sqrt5}-\dfrac1{\sqrt5}=\dfrac1{\sqrt5}$ & \mk{A}{1} & \\
+\mpart{(ii)(b)}
+The integrand is even, so the integral is $2\displaystyle\int_0^2\frac{\dd x}{(1+x^2)^{3/2}}$. & \mk{M}{1} & (i) needs $a>0$, so it cannot be used directly on $[-2,2]$.\\
+$=\displaystyle\lim_{\varepsilon\to0}2\int_\varepsilon^2\frac{\dd x}{(1+x^2)^{3/2}}$ & \mk{M}{1} & Now of the form in (i).\\
+$=\displaystyle\lim_{\varepsilon\to0}\Bigl[2(1+t^2)^{-1/2}\Bigr]_{1/\varepsilon}^{1/2}$ & \mk{M}{1} & \\
+The lower limit is handled as a limit $\varepsilon\to0$. & \mk{E}{1} & \\
+$=\dfrac4{\sqrt5}-\displaystyle\lim_{\varepsilon\to0}\frac{2\varepsilon}{\sqrt{1+\varepsilon^2}}$ & \mk{A}{1}\mk{A}{1} & One for each term.\\
+The limit is $0$, so the integral is $\dfrac4{\sqrt5}$. & \mk{E}{1} & \\
+\mpart{(iii)(a)}
+$\displaystyle\int_{1/2}^2\frac{\dd x}{(1+x^2)^2}=\int_2^{1/2}\frac{-t^2}{(1+t^2)^2}\dd t$ & \mk{M}{1} & \\
+$=\displaystyle\int_{1/2}^2\frac{x^2}{(1+x^2)^2}\dd x$ & \mk{A}{1} & First equality, AG.\\
+So each equals half their sum: $\frac12\displaystyle\int\frac{1}{(1+x^2)^2}+\frac12\int\frac{x^2}{(1+x^2)^2}$ & \mk{M}{1} & \\
+$=\dfrac12\displaystyle\int_{1/2}^2\frac{\dd x}{1+x^2}$ & \mk{A}{1} & Second equality, AG.\\
+$=\frac12\bigl(\arctan2-\arctan\frac12\bigr)$ & \mk{B}{1} & $=\frac12\arctan\frac34=0.32175\ldots$\\
+\mpart{(iii)(b)}
+$I=\displaystyle\int_{1/2}^2\frac{1-x}{x\sqrt{1+x^2}}\dd x=\int_2^{1/2}\frac{t-1}{\sqrt{1+t^{-2}}}\Bigl(-\frac1{t^2}\Bigr)\dd t$ & \mk{M}{1} & Same substitution.\\
+$=\displaystyle\int_2^{1/2}\frac{1-t}{t\sqrt{1+t^2}}\dd t$ & \mk{A}{1} & \\
+This is $-I$, so $I=-I$ and $I=0$. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: (ii)(b) was where most marks were lost, by applying (i) across $x=0$ and getting $0$, which
+cannot be right for a positive integrand. A $\tan$ substitution also works.
+\item Project note: with $x=\tan u$, the integral in (ii)(b) is $[\sin u]_{-\arctan2}^{\arctan2}=\frac4{\sqrt5}$
+directly, with no limiting process. A complete solution this way should receive all 7 marks.
+\end{examnotes}
+\verified{all four integrals by numerical quadrature against the closed forms; the middle equalities of (iii)(a).}
+
+%% =====================================================================
+\question{2}{Cyclic simultaneous equations}
+\provenance{official}{\MS, Q2. Working written out here; $\alpha$ for $\pi$ misprint corrected.}
+\qsummary{Three cyclic systems $y=f(x)$, $z=f(y)$, $x=f(z)$, with $f$ the double-angle formula for tangent, the
+triple-angle formula for tangent, and $2x^2-1$. Find all solutions of the first, count the solutions of the second and
+third, and show the third has no solutions outside $[-1,1]$.}
+
+\begin{marktable}
+\mpart{(i)}
+$x=\tan\alpha$ gives $y=\tan2\alpha$, then $z=\tan4\alpha$ and $x=\tan8\alpha$, so $\tan\alpha=\tan8\alpha$. & \mk{E}{1} & AG.\\
+$8\alpha=\alpha+n\pi$, so $\alpha=\frac{n\pi}{7}$ with $n=-3,\dots,3$. & \mk{M}{1} & \\
+$(0,0,0)$ and $\bigl(\tan\frac{\pi}{7},\,\tan\frac{2\pi}{7},\,\tan\bigl(-\frac{3\pi}{7}\bigr)\bigr)$ & \mk{B}{1} & Every angle in $(-\frac\pi2,\frac\pi2)$.\\
+and its two cyclic permutations; & \mk{A}{1} & \\
+and $\bigl(\tan\bigl(-\frac{\pi}{7}\bigr),\tan\bigl(-\frac{2\pi}{7}\bigr),\tan\frac{3\pi}{7}\bigr)$ and its two cyclic permutations. & \mk{A}{1} & Seven solutions in all.\\
+\mpart{(ii)}
+$\tan3\alpha=\dfrac{\tan2\alpha+\tan\alpha}{1-\tan2\alpha\tan\alpha}$, with $\tan2\alpha=\dfrac{2\tan\alpha}{1-\tan^2\alpha}$ & \mk{M}{1} & \\
+$=\dfrac{3\tan\alpha-\tan^3\alpha}{1-3\tan^2\alpha}$ & \mk{A}{1} & \\
+$x=\tan\alpha$: $y=\tan3\alpha$, $z=\tan9\alpha$, so $\tan27\alpha=\tan\alpha$ & \mk{M}{1} & \\
+$26\alpha=n\pi$ & \mk{A}{1} & \\
+$\alpha=\frac{n\pi}{26}$, $n=-12,\dots,12$ (at $n=\pm13$, $\tan\alpha$ is undefined): $\mathbf{25}$ solutions & \mk{A}{1} & $27$ is the common wrong answer.\\
+Each of these $x$ gives a genuine solution: $1-3x^2$ and $1-3y^2$ and $1-3z^2$ are never $0$, since that would need $\tan3\alpha$, $\tan9\alpha$ or $\tan27\alpha$ to be undefined, and $3^kn\frac\pi{26}$ is never an odd multiple of $\frac\pi2$ for $|n|\le12$. & \mk{E}{1} & \\
+\mpart{(iii)(a)}
+Put $x=\cos\alpha$ with $0\le\alpha\le\pi$. & \mk{M}{1} & \\
+Since $|x|\le1$, every solution is obtained this way. & \mk{E}{1} & \\
+$y=\cos2\alpha$, $z=\cos4\alpha$, $x=\cos8\alpha$, so $\cos8\alpha=\cos\alpha$ & \mk{M}{1} & \\
+$8\alpha=\alpha+2m\pi$ or $8\alpha=-\alpha+2n\pi$ & \mk{M}{1} & Both families.\\
+$7\alpha=2m\pi$ or $9\alpha=2n\pi$ & \mk{A}{1} & \\
+In $[0,\pi]$: $m=0,\dots,3$ (four values) and $n=0,\dots,4$ (five values) & \mk{M}{1} & \\
+$\alpha=0$ is counted twice: $4+5-1=\mathbf8$ solutions. & \mk{A}{1} & \\
+\mpart{(b)}
+$y$ is quadratic in $x$, $z$ is quartic, so $x=2z^2-1$ is a polynomial equation of degree $8$. & \mk{B}{1} & \\
+It has at most $8$ roots; (a) found $8$ in $[-1,1]$, so there are no others, and then $y,z\in[-1,1]$ too. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: using the half-angle formula in (i) runs the logic the wrong way. Many threw away solutions by
+insisting that $\alpha,2\alpha,4\alpha$ all lie in $(-\frac\pi2,\frac\pi2)$; add multiples of $\pi$ instead. In (iii)(a)
+many used only periodicity and not the evenness of cosine.
+\end{examnotes}
+\verified{all seven triples of (i); 25 distinct solutions in (ii), each substituted back; the 8 solutions of (iii) and
+that the degree-8 polynomial has exactly those real roots.}
+
+%% =====================================================================
+\question{3}{The sum of a polynomial and its derivatives}
+\provenance{official}{\MS, Q3. Working written out here.}
+\qsummary{For a positive polynomial $p$ of degree $n$, let $q$ be the sum of $p$ and all its derivatives. Show $n$ is
+even, that $q$ is somewhere positive and that $q'=q-p$. Then prove $q>0$ everywhere in three ways: at stationary points,
+using $\ee^{-x}q$, and using $\int_0^\infty p(x+t)\ee^{-t}\dd t$.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+A polynomial of odd degree takes both signs for large $|x|$, but $p>0$; so $n$ is even. & \mk{B}{1} & \\
+Each derivative has lower degree, so $q$ has the same leading term as $p$, with positive coefficient. & \mk{M}{1} & Needs the sign of the leading coefficient.\\
+Hence $q(x)>0$ for large enough $|x|$. & \mk{A}{1} & \\
+\mpart{(b)}
+$q'(x)=\displaystyle\sum_{k=0}^{n}p^{(k+1)}(x)=\sum_{k=0}^{n-1}p^{(k+1)}(x)$, since $p^{(n+1)}\equiv0$ & \mk{M}{1} & The vanishing term must be mentioned.\\
+$=\displaystyle\sum_{k=1}^{n}p^{(k)}(x)=q(x)-p(x)$ & \mk{A}{1} & AG.\\
+\mpart{(ii)(a)}
+If $q'(x)=0$ then $q(x)=p(x)$, so the curves meet at every stationary point of $q$. & \mk{B}{1} & \\
+$q>0$ for large $|x|$ (from (i)(a)), \dots & \mk{M}{1} & \\
+\dots so $q$ has a global minimum, at a stationary point, \dots & \mk{M}{1} & \\
+\dots where its value is $p(x)>0$. Hence $q(x)>0$ for all $x$. & \mk{A}{1} & AG.\\
+\mpart{(b)}
+$\dfrac{\dd}{\dd x}\bigl(\ee^{-x}q(x)\bigr)=\ee^{-x}\bigl(q'(x)-q(x)\bigr)$ & \mk{M}{1} & \\
+$=-\ee^{-x}p(x)<0$, so $\ee^{-x}q(x)$ is decreasing. & \mk{A}{1} & \\
+For large enough $x$, $q(x)>0$, so $\ee^{-x}q(x)>0$ there. & \mk{M}{1} & \\
+A decreasing function that is positive for large $x$ is positive for all $x$, & \mk{A}{1} & \\
+so $q(x)>0$ for all $x$. & \mk{A}{1} & AG.\\
+\mpart{(c)}
+$\displaystyle\int_0^\infty p(x+t)\ee^{-t}\dd t=\Bigl[-p(x+t)\ee^{-t}\Bigr]_0^\infty+\int_0^\infty p^{(1)}(x+t)\ee^{-t}\dd t$ & \mk{M}{1} & By parts.\\
+$=p(x)+\displaystyle\int_0^\infty p^{(1)}(x+t)\ee^{-t}\dd t$ (as $p(x+t)\ee^{-t}\to0$) & \mk{A}{1} & AG.\\
+Apply the same result to $p^{(1)}$: $=p(x)+p^{(1)}(x)+\displaystyle\int_0^\infty p^{(2)}(x+t)\ee^{-t}\dd t$ & \mk{M}{1} & \\
+$=p(x)+\dots+p^{(n)}(x)+\displaystyle\int_0^\infty p^{(n+1)}(x+t)\ee^{-t}\dd t$ & \mk{M}{1} & Repeats $n$ times.\\
+$p^{(n+1)}\equiv0$, so the integral equals $q(x)$. & \mk{A}{1} & AG.\\
+$p(x+t)\ee^{-t}>0$ for all $t\ge0$, so the integral, and hence $q(x)$, is positive. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: in (i)(a) many assumed a positive leading coefficient without saying why. In (ii)(a) many argued
+the implication backwards, or showed stationary values are positive without using the behaviour for large $|x|$.
+\end{examnotes}
+\verified{$q'=q-p$ symbolically, the integral formula, and $q>0$ on random positive polynomials of degrees 2 to 8.}
+
+%% =====================================================================
+\question{4}{Integer polynomials with surd roots}
+\provenance{official}{\MS, Q4. Working written out here.}
+\qsummary{Show that $\sqrt2+\sqrt3$ is a root of $x^4-10x^2+1$. Find integer polynomials vanishing at
+$\sqrt2+\sqrt3+\sqrt5$ (degree 8), at $r+\sqrt2$ for each root $r$ of $t^3-3t+1$ (degree 6), and at
+$\sqrt[3]2+\sqrt[3]3$.}
+
+\begin{marktable}
+\mpart{(i)}
+$(x-\sqrt2)^2=3\Rightarrow x^2-2\sqrt2x-1=0$ & \mk{M}{1} & \\
+$\Rightarrow(x^2-2\sqrt2x-1)(x^2+2\sqrt2x-1)=0$ & \mk{M}{1} & Or $(x^2-1)^2=8x^2$.\\
+$\Rightarrow x^4-10x^2+1=0$ & \mk{A}{1} & AG.\\
+$x=\sqrt2+\sqrt3$ satisfies $(x-\sqrt2)^2=3$, so $\f(\sqrt2+\sqrt3)=0$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$(\sqrt3+\sqrt5)^2=8+2\sqrt{15}$ & \mk{B}{1} & \\
+$x=\sqrt2+\sqrt3+\sqrt5$ satisfies $(x-\sqrt2)^2-(8+2\sqrt{15})=0$ & \mk{M}{1} & \\
+i.e. $x^2-2\sqrt2x-6-2\sqrt{15}=0$ & \mk{A}{1} & \\
+Multiply by $x^2+2\sqrt2x-6+2\sqrt{15}$ & \mk{M}{1} & Changes both surd signs.\\
+$x^4-20x^2-8\sqrt{30}x-24=0$ & \mk{A}{1} & \\
+Multiply by $x^4-20x^2+8\sqrt{30}x-24$ & \mk{M}{1} & \\
+$\g(x)=x^8-40x^6+352x^4-960x^2+576$ & \mk{A}{1} & \\
+\mpart{(iii)}
+$a+\sqrt2$, $b+\sqrt2$, $c+\sqrt2$ are the roots of $(x-\sqrt2)^3-3(x-\sqrt2)+1=0$ & \mk{M}{1} & Translation.\\
+i.e. $x^3-3\sqrt2x^2+3x+\sqrt2+1=0$ & \mk{A}{1} & \\
+Multiply by $x^3+3\sqrt2x^2+3x-\sqrt2+1$ & \mk{M}{1} & \\
+$\mathrm h(x)=x^6-12x^4+2x^3+21x^2+6x-1$ & \mk{A}{1} & \\
+\mpart{(iv)}
+With $x=\sqrt[3]2+\sqrt[3]3$: $x^3=5+3\sqrt[3]{12}+3\sqrt[3]{18}$ & \mk{M}{1} & Cubes.\\
+$=5+3\sqrt[3]6\,x$ & \mk{A}{1} & \\
+$x^3-5=3\sqrt[3]6\,x$ & \mk{M}{1} & Isolates the surd.\\
+$(x^3-5)^3=162x^3$ & \mk{M}{1} & Cubes again.\\
+$\mathrm k(x)=x^9-15x^6-87x^3-125$ & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (ii) in the official scheme: the roots are $\pm\sqrt2\pm\sqrt3\pm\sqrt5$, so $\g$ is a quartic in
+$x^2$ whose coefficients are the symmetric functions of the four values of $x^2$: sum $40$, sum of products in pairs
+$352$, in threes $960$, product $576$. Marked B1 M1 A1 M1 A1 M1 A1.
+\item Any non-zero integer multiple of each polynomial is acceptable; the answers must be expanded.
+\end{examnotes}
+\verified{each polynomial vanishes at its root to 40 digits; $\g$, $\mathrm h$, $\mathrm k$ agree with the minimal polynomials.}
+
+%% =====================================================================
+\question{5}{Two iterations that approach $\sqrt2$}
+\provenance{official}{\MS, Q5. Working written out here.}
+\qsummary{For $x_{n+1}=(x_n+2)/(x_n+1)$ and $y_{n+1}=(y_n^2+2)/(2y_n)$, both starting at $1$, prove error bounds, and
+deduce how close $x_{10}^2$ is to $2$ and how close $y_{10}$ is to $\sqrt2$.}
+
+\begin{marktable}
+\mpart{(i)(a)}
+$x_{n+1}-1=\dfrac1{x_n+1}$, and $x_0\ge1$ & \mk{M}{1} & \\
+If $x_n\ge1$ then $x_{n+1}\ge1$, so $x_n\ge1$ for all $n$. & \mk{A}{1} & \\
+\mpart{(b)}
+$x_{n+1}^2-2=\dfrac{(x_n+2)^2-2(x_n+1)^2}{(x_n+1)^2}=-\dfrac{x_n^2-2}{(x_n+1)^2}$ & \mk{M}{1} & \\
+Since $(x_n+1)^2\ge4>0$, the two have opposite signs. & \mk{A}{1} & AG.\\
+Also $|x_{n+1}^2-2|\le\frac14|x_n^2-2|$. & \mk{A}{1} & AG; moduli needed.\\
+\mpart{(c)}
+$10$ is even, so $x_{10}^2-2$ has the sign of $x_0^2-2=-1$: $x_{10}^2\le2$. & \mk{B}{1} & \\
+$|x_{10}^2-2|\le4^{-10}|x_0^2-2|=4^{-10}$ & \mk{M}{1} & \\
+$4^{-10}=2^{-20}<10^{-6}$, as $2^{10}>10^3$. & \mk{A}{1} & The comparison must be justified.\\
+So $2-10^{-6}\le x_{10}^2\le2$. & \mk{A}{1} & AG.\\
+\mpart{(ii)(a)}
+$y_{n+1}-\sqrt2=\dfrac{y_n^2+2-2\sqrt2y_n}{2y_n}=\dfrac{(y_n-\sqrt2)^2}{2y_n}$ & \mk{B}{1} & AG.\\
+$y_0=1$; if $y_n>0$ then $y_{n+1}\ge\sqrt2$; so $y_n\ge1$ for all $n\ge0$. & \mk{B}{1} & \\
+\mpart{(b)}
+Let $r=\dfrac{\sqrt2-1}{2}$. $n=1$: $y_1-\sqrt2=\dfrac{(1-\sqrt2)^2}{2}=2r^2$, so the result holds. & \mk{B}{1} & Base case is $n=1$, not $n=0$.\\
+If $y_n-\sqrt2\le2r^{2^n}$ then $y_{n+1}-\sqrt2=\dfrac{(y_n-\sqrt2)^2}{2y_n}\le\dfrac{2}{y_n}r^{2^{n+1}}$ & \mk{M}{1} & Squaring is valid as $y_n-\sqrt2\ge0$.\\
+$\le2r^{2^{n+1}}$, since $y_n\ge\sqrt2\ (\ge1)$ for $n\ge1$. & \mk{A}{1} & \\
+Induction completed. & \mk{A}{1} & \\
+\mpart{(c)}
+$y_{10}\ge\sqrt2$ & \mk{B}{1} & \\
+$y_{10}-\sqrt2\le2r^{2^{10}}$ & \mk{M}{1} & \\
+$r<\frac14$, so $r^5<\frac1{1024}<10^{-3}$ & \mk{M}{1} & Uses $\sqrt2-1<\frac12$.\\
+$y_{10}-\sqrt2\le2\bigl(r^5\bigr)^{204}r^4<2\times10^{-612}$ & \mk{A}{1} & $1024=5\times204+4$.\\
+$<10^{-600}$, so $\sqrt2\le y_{10}\le\sqrt2+10^{-600}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: common faults were omitting the modulus signs in (i)(b), giving no reason why
+$4^{10}>10^6$, starting the induction in (ii)(b) at $n=0$, and not saying why the denominator is positive.
+\end{examnotes}
+\verified{the iterates $x_{10}$ and $y_{10}$ computed exactly as fractions; both inequalities; the bound of (ii)(b) for
+$n=1,\dots,9$ at 1200-digit precision.}
+
+%% =====================================================================
+\question{6}{Fibonacci numbers and matrix powers}
+\provenance{official}{\MS, Q6. Working written out here.}
+\qsummary{Prove that powers of $\mathbf Q=\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}$ have Fibonacci entries. Use
+this for Cassini's identity, an addition formula, and, via the binomial theorem, sums for $F_{2n}$ and $F_{3n}$ and an
+alternating sum that vanishes.}
+
+\begin{marktable}
+\mpart{Induction}
+Sets up an induction on $n$. & \mk{M}{1} & \\
+$n=1$: $\begin{psmallmatrix}F_2&F_1\\F_1&F_0\end{psmallmatrix}=\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}=\mathbf Q$ & \mk{B}{1} & \\
+$\mathbf Q^{n+1}=\begin{psmallmatrix}1&1\\1&0\end{psmallmatrix}\begin{psmallmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{psmallmatrix}=\begin{psmallmatrix}F_{n+1}+F_n&F_n+F_{n-1}\\F_{n+1}&F_n\end{psmallmatrix}$ & \mk{A}{1} & Either order of product.\\
+$=\begin{psmallmatrix}F_{n+2}&F_{n+1}\\F_{n+1}&F_n\end{psmallmatrix}$ by the recurrence, completing the induction. & \mk{A}{1} & \\
+\mpart{(i)}
+$\det(\mathbf Q^n)=(\det\mathbf Q)^n=(-1)^n$ & \mk{M}{1} & \\
+and $\det(\mathbf Q^n)=F_{n+1}F_{n-1}-F_n^2$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+Take the top-right entry of $\mathbf Q^{m+n}=\mathbf Q^m\mathbf Q^n$. & \mk{M}{1} & \\
+$F_{m+n}=F_{m+1}F_n+F_mF_{n-1}$ & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\mathbf Q^2=\begin{psmallmatrix}2&1\\1&1\end{psmallmatrix}=\mathbf I+\mathbf Q$ & \mk{B}{1} & \\
+\mpart{(iii)(a)}
+$\mathbf Q^{2n}=(\mathbf I+\mathbf Q)^n$ & \mk{M}{1} & \\
+$=\sum_{k=0}^n\binom nk\mathbf Q^k$ & \mk{M}{1} & \\
+Top-right entries: $F_{2n}=\sum_{k=0}^n\binom nkF_k$. & \mk{A}{1} & AG; $k=0$ term is $\mathbf I$, entry $0=F_0$.\\
+\mpart{(b)}
+$\mathbf Q^3=\mathbf Q(\mathbf I+\mathbf Q)=2\mathbf Q+\mathbf I$ & \mk{B}{1} & For either decomposition.\\
+$\mathbf Q^{3n}=(\mathbf I+2\mathbf Q)^n=\sum\binom nk2^k\mathbf Q^k$ & \mk{M}{1} & \\
+so $F_{3n}=\sum_{k=0}^n\binom nk2^kF_k$. & \mk{A}{1} & AG.\\
+$\mathbf Q^{3n}=\mathbf Q^n(\mathbf Q^2)^n=\mathbf Q^n(\mathbf I+\mathbf Q)^n=\sum\binom nk\mathbf Q^{n+k}$ & \mk{M}{1} & \\
+so $F_{3n}=\sum_{k=0}^n\binom nkF_{n+k}$. & \mk{A}{1} & AG.\\
+\mpart{(c)}
+$\mathbf Q^2-\mathbf Q=\mathbf I$, so $\mathbf I=\mathbf I^n=\mathbf Q^n(\mathbf Q-\mathbf I)^n$ & \mk{M}{1} & \\
+$=\sum_{k=0}^n\binom nk(-1)^{n-k}\mathbf Q^{n+k}$ & \mk{M}{1} & The matrices commute.\\
+The top-right entry of $\mathbf I$ is $0$ and $(-1)^{n-k}=(-1)^{n+k}$, giving $\sum(-1)^{n+k}\binom nkF_{n+k}=0$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: most managed the induction; many stopped after showing $\mathbf Q^2=\mathbf I+\mathbf Q$.
+Watch for $\mathbf{AB}$ computed as $\mathbf{BA}$ and confused indices.
+\end{examnotes}
+\verified{every identity for $1\le m,n\le30$ in exact integer arithmetic.}
+
+%% =====================================================================
+\question{7}{Sums of two squares through complex numbers}
+\provenance{official}{\MS, Q7. Working written out here; wrong extra answer in (vi) corrected.}
+\qsummary{Prove $|zw|=|z||w|$ and use it to write products as sums of two squares: $5\times221$, $8045$,
+$36\times50805$, three ways for $25\times1002082$, and then recover a representation of $9193$ from
+$109\times9193$.}
+
+\begin{marktable}
+\mpart{(i)}
+$|zw|^2=(ac-bd)^2+(ad+bc)^2=a^2c^2+b^2d^2+a^2d^2+b^2c^2$ & \mk{M}{1} & \\
+$|z|^2|w|^2=(a^2+b^2)(c^2+d^2)=a^2c^2+a^2d^2+b^2c^2+b^2d^2$ & \mk{M}{1} & \\
+So $|zw|^2=|z|^2|w|^2$, and moduli are non-negative, so $|zw|=|z||w|$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$|2+\ii|=\sqrt5$, $|10+11\ii|=\sqrt{221}$ & \mk{B}{1} & \\
+$(2+\ii)(10+11\ii)=9+32\ii$, so $h=9$, $k=32$. & \mk{B}{1} & Also $12,31$.\\
+\mpart{(iii)}
+$8045=5\times1609$ & \mk{M}{1} & \\
+$=(2^2+1^2)(40^2+3^2)$ & \mk{M}{1} & \\
+$(2+\ii)(40+3\ii)=77+46\ii$, so $m=77$, $n=46$. & \mk{A}{1} & Also $34,83$.\\
+\mpart{(iv)}
+$36\times50805=6^2(102^2+201^2)$, so $p=612$, $q=1206$. & \mk{B}{1} & \\
+\mpart{(v)}
+$1002082=1001^2+9^2$ & \mk{B}{1} & \\
+$25\times$: $r=45$, $s=5005$ & \mk{A}{1} & \\
+$25=3^2+4^2$: $(3+4\ii)(1001+9\ii)$ & \mk{M}{1} & \\
+$=2967+4031\ii$: $r=2967$, $s=4031$ & \mk{A}{1} & \\
+$(4+3\ii)(1001+9\ii)$ & \mk{M}{1} & \\
+$=3977+3039\ii$: $r=3039$, $s=3977$ & \mk{A}{1} & Any three correct distinct pairs.\\
+\mpart{(vi)}
+$109=10^2+3^2$ and $109\times9193=1002037=1001^2+6^2$, so require $(10^2+3^2)(t^2+u^2)=1001^2+6^2$ & \mk{M}{1} & \\
+Match $(10+3\ii)(c+d\ii)$ with $1001+6\ii$ (or a variant), giving two linear equations & \mk{M}{1} & \\
+$10c-3d=1001$, $10d+3c=6$ & \mk{A}{1} & \\
+$c=92$, $d=-27$ & \mk{A}{1} & $10028$ and $2943$ divide by $109$.\\
+$t=92$, $u=27$: $92^2+27^2=9193$ & \mk{A}{1} & Also $48,83$.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The official scheme's ``also $38^2+211^2$'' is wrong: $38^2+211^2=45965$. Accept $(92,27)$ or $(83,48)$.
+\item Since $9193=29\times317$, there are exactly these two representations.
+\item Examiner's report: the usual loss was a missing square root in the modulus; in (v) and (vi) many did not spot
+$1001^2+9^2$ and $1001^2+6^2$.
+\end{examnotes}
+\verified{every pair; all representations of $25\times1002082$ and of $9193$ by exhaustive search.}
+
+%% =====================================================================
+\question{8}{Isosceles tetrahedra}
+\provenance{official}{\MS, Q8. Working written out here.}
+\qsummary{A tetrahedron is isosceles when opposite edges are equal. Show this is equivalent to all faces having equal
+perimeters. With vertices $O$, $\vect a$, $\vect b$, $\vect c$, prove two scalar-product identities, show the centroid
+is equidistant from the vertices, and show that no angle between edges at a vertex is obtuse, or can be right.}
+
+\begin{marktable}
+\mpart{(i)}
+Number the vertices $1$ to $4$, edge lengths $e_{ij}$. Equal perimeters: $e_{12}+e_{23}+e_{13}=e_{12}+e_{24}+e_{14}=e_{13}+e_{34}+e_{14}=e_{24}+e_{34}+e_{23}$ & \mk{M}{1} & \\
+Adding the first two and equating with the sum of the last two: $2e_{12}+S=2e_{34}+S$, where $S=e_{23}+e_{13}+e_{24}+e_{14}$; so $e_{12}=e_{34}$. & \mk{A}{1} & \\
+The same argument for the other pairs shows all opposite edges are equal. & \mk{E}{1} & ``Only if'' proved.\\
+Conversely, if $e_{12}=e_{34}$, $e_{13}=e_{24}$, $e_{14}=e_{23}$, every face has one edge from each pair, so the perimeters are equal. & \mk{B}{1} & The other direction.\\
+\mpart{(ii)}
+$OA=BC$: $|\vect a|^2=|\vect b-\vect c|^2$ & \mk{M}{1} & \\
+$=|\vect b|^2+|\vect c|^2-2\vect b\cdot\vect c$, so $2\vect b\cdot\vect c=|\vect b|^2+|\vect c|^2-|\vect a|^2$. & \mk{A}{1} & AG.\\
+Likewise $2\vect a\cdot\vect c=|\vect a|^2+|\vect c|^2-|\vect b|^2$ and $2\vect a\cdot\vect b=|\vect a|^2+|\vect b|^2-|\vect c|^2$ & \mk{M}{1} & \\
+Adding the last two and halving: $\vect a\cdot(\vect b+\vect c)=|\vect a|^2$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$16|\vect a-\vect g|^2=|3\vect a-\vect b-\vect c|^2$ & \mk{M}{1} & \\
+$=9|\vect a|^2+|\vect b|^2+|\vect c|^2-6\vect a\cdot(\vect b+\vect c)+2\vect b\cdot\vect c$, then use (ii) & \mk{M}{1} & \\
+$=2\bigl(|\vect a|^2+|\vect b|^2+|\vect c|^2\bigr)$ & \mk{A}{1} & \\
+This is symmetric in $\vect a,\vect b,\vect c$, so $GA=GB=GC$. & \mk{A}{1} & The symmetry must be of the final form.\\
+$16|\vect g|^2=|\vect a+\vect b+\vect c|^2=2\bigl(|\vect a|^2+|\vect b|^2+|\vect c|^2\bigr)$, so $GO$ is the same. & \mk{B}{1} & \\
+\mpart{(iv)}
+$|\vect a-\vect b-\vect c|^2=|\vect a|^2+|\vect b|^2+|\vect c|^2-2\vect a\cdot(\vect b+\vect c)+2\vect b\cdot\vect c$ & \mk{M}{1} & \\
+Substitutes both results of (ii) & \mk{M}{1} & \\
+$=2\bigl(|\vect b|^2+|\vect c|^2-|\vect a|^2\bigr)$ & \mk{A}{1} & \\
+This is $\ge0$, and $\cos\angle BOC=\dfrac{\vect b\cdot\vect c}{|\vect b||\vect c|}=\dfrac{|\vect b|^2+|\vect c|^2-|\vect a|^2}{2|\vect b||\vect c|}\ge0$ & \mk{M}{1} & \\
+The faces are congruent and the choice of labels is free, so no angle at any vertex is obtuse. & \mk{A}{1} & \\
+A right angle would give $|\vect a-\vect b-\vect c|=0$, i.e. $\vect a=\vect b+\vect c$ & \mk{M}{1} & \\
+so $O,A,B,C$ would be coplanar: not a tetrahedron. \textbf{No angle can be right.} & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: many omitted the ``if'' direction of (i). In (iii) finding $\vect a\cdot\vect g$ is not enough;
+the distance $|AG|$ is needed, and appeals to symmetry from an unsymmetrical expression were not accepted.
+\end{examnotes}
+\verified{the identities, the centroid distances and the angle condition on 500 random isosceles tetrahedra.}
+
+%% =====================================================================
+\question{9}{Truck and trailer on a slope}
+\provenance{official}{\MS, Q9. Working written out here; force diagram redrawn.}
+\qsummary{A truck with driving force $D$ pulls a trailer of $k$ times its mass, with friction on the trailer only, up a
+slope, on the flat and down the slope. Relate the three tow-bar tensions and accelerations, and for $\mu<1$ order the
+accelerations.}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=0.85]
+\draw (-1,-0.55) -- (7,2.36);
+\begin{scope}[rotate=20]
+\fill (1.0,0) circle (3pt); \fill (4.6,0) circle (3pt);
+\draw[->] (1.0,0) -- ++(0,1.3) node[left]{$N$};
+\draw[->] (1.0,0) -- ++(1.2,0) node[above]{$T_1$};
+\draw[->] (1.0,0) -- ++(-1.3,0) node[above]{$\mu N$};
+\draw[->] (1.0,0) -- ++(-110:1.4) node[right]{$kMg$};
+\draw[->] (4.6,0) -- ++(-1.2,0) node[above]{$T_1$};
+\draw[->] (4.6,0) -- ++(1.3,0) node[above]{$D$};
+\draw[->] (4.6,0) -- ++(-110:1.4) node[right]{$Mg$};
+\draw[->] (4.6,0) -- ++(0,1.3);
+\end{scope}
+\draw (-1,-0.55) -- (1,-0.55); \node at (0.2,-0.33) {\footnotesize$\alpha$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Equations}
+Force diagram for the slope & \mk{B}{1} & \\
+Up: $D-T_1-Mg\sin\alpha=Ma_1$ (1), $T_1-F-kMg\sin\alpha=kMa_1$ (2) & \mk{B}{1} & \\
+$N-kMg\cos\alpha=0$, so $F=\mu kMg\cos\alpha$ (3) & \mk{B}{1} & \\
+Down: $D-T_3+Mg\sin\alpha=Ma_3$ (4), $T_3-\mu kMg\cos\alpha+kMg\sin\alpha=kMa_3$ (5) & \mk{B}{1} & \\
+Flat: $D-T_2=Ma_2$ (6), $T_2-\mu kMg=kMa_2$ (7) & \mk{B}{1} & \\
+\mpart{(i)}
+(2) $-\,k\times$(1): $(1+k)T_1=\mu kMg\cos\alpha+kD$ & \mk{M}{1} & \\
+(5) $-\,k\times$(4) gives $(1+k)T_3=\mu kMg\cos\alpha+kD$, so $T_1=T_3$. & \mk{A}{1} & AG.\\
+(1) + (4) $-\,2\times$(6): $-T_1-T_3+2T_2=M(a_1+a_3-2a_2)$ & \mk{M}{1} & \\
+With $T_3=T_1$: $M(a_1+a_3-2a_2)=2(T_2-T_1)$. & \mk{A}{1} & AG.\\
+\mpart{(ii)(a)}
+(7) $-\,k\times$(6): $(1+k)T_2=\mu kMg+kD$ & \mk{M}{1} & \\
+$\cos\alpha<1$, so $T_2>T_1$ & \mk{A}{1} & \\
+so $a_1+a_3>2a_2$: $a_2<\frac12(a_1+a_3)$. & \mk{A}{1} & \\
+$kMa_1=T_1-\mu kMg\cos\alpha-kMg\sin\alpha$, $kMa_3=T_3-\mu kMg\cos\alpha+kMg\sin\alpha$ & \mk{M}{1} & \\
+so $a_3>a_1$, hence $\frac12(a_1+a_3)<a_3$. & \mk{A}{1} & AG.\\
+\mpart{(b)}
+$\bigl[$(6)+(7)$\bigr]-\bigl[$(1)+(2)$\bigr]$ & \mk{M}{1} & \\
+$(1+k)(a_2-a_1)=g\bigl((1+k)\sin\alpha-k\mu(1-\cos\alpha)\bigr)$ & \mk{A}{1} & \\
+$=2g\sin\frac\alpha2\Bigl((1+k)\cos\frac\alpha2-k\mu\sin\frac\alpha2\Bigr)$ & \mk{M}{1} & Half-angle formulae.\\
+$1+k>k\mu$, as $\mu<1$, \dots & \mk{M}{1} & \\
+\dots and $\cos\frac\alpha2>\sin\frac\alpha2$, as $\frac\alpha2<45^\circ$ & \mk{M}{1} & \\
+so $a_2>a_1$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: many omitted $g$ or forces, or could not organise six equations; few used the half-angle
+formulae in (ii)(b).
+\item Project note: the strict inequality in (a) uses $\mu>0$ and $0<\alpha<\frac\pi2$. In (b), $(1+k)\sin\alpha
+-k(1-\cos\alpha)\ge0$ can also be seen from $\sin\alpha+\cos\alpha>1$ for acute $\alpha$.
+\end{examnotes}
+\verified{the six equations solved symbolically; both results of (i) and the ordering on 2000 random parameter sets.}
+
+%% =====================================================================
+\question{10}{An explosion and the paraboloid of safety}
+\provenance{official}{\MS, Q10. Working written out here; converse added in (ii).}
+\qsummary{A projectile fired from the origin touches the parabola $z=A-Bx^2$ once. Derive the condition and find $A,B$
+if this holds for every angle. For particles thrown out in all directions, describe what can be hit, show they lie on a
+sphere at each time, show a second particle fired from $(0,0,A)$ stays on the parabola, and find when it must be fired
+to hit one of them.}
+
+\begin{marktable}
+\mpart{(i)}
+$x=ut\cos\alpha$, $z=ut\sin\alpha-\frac12gt^2$ & \mk{M}{1} & \\
+$ut\sin\alpha-\frac12gt^2=A-B(ut\cos\alpha)^2$ must have a double root & \mk{M}{1} & \\
+$\bigl(Bu^2\cos^2\alpha-\frac12g\bigr)t^2+(u\sin\alpha)t-A=0$ has zero discriminant & \mk{A}{1} & \\
+$u^2\sin^2\alpha+4A\bigl(Bu^2\cos^2\alpha-\frac12g\bigr)=0$ & \mk{A}{1} & \\
+$\sin^2\alpha=1-\cos^2\alpha$ gives $u^2-2gA=u^2(1-4AB)\cos^2\alpha$. & \mk{A}{1} & AG.\\
+This holds for all $\alpha$, so both sides' coefficients vanish & \mk{M}{1} & Not two chosen values such as $0,\frac\pi2$.\\
+$A=\dfrac{u^2}{2g}$, $B=\dfrac{g}{2u^2}$ & \mk{A}{1} & \\
+\mpart{(ii)}
+The points that can be hit are those on or inside the surface $S$ got by rotating $E$ about the $z$-axis: $z\le\dfrac{u^2}{2g}-\dfrac{g(x^2+y^2)}{2u^2}$. & \mk{M}{1} & \\
+No trajectory can get outside $S$, since every trajectory only touches $S$ and does not cross it. & \mk{A}{1} & See the note for the converse.\\
+\mpart{(iii)}
+In the $x$--$z$ plane, a particle projected at angle $\theta$ has $x=ut\cos\theta$, $z=ut\sin\theta-\frac12gt^2$ & \mk{M}{1} & All $\theta$, not only acute.\\
+so $x^2+\bigl(z+\frac12gt^2\bigr)^2=u^2t^2$ & \mk{A}{1} & \\
+Rotating about the $z$-axis, all particles lie on a sphere & \mk{M}{1} & \\
+with centre $\bigl(0,0,-\frac12gt^2\bigr)$ and radius $ut$. & \mk{A}{1} & \\
+\mpart{(iv)}
+For $Q$ (time $t$ after its launch): $x=ut$, $z=\dfrac{u^2}{2g}-\frac12gt^2$ & \mk{M}{1} & \\
+so $z=\dfrac{u^2}{2g}-\dfrac{gx^2}{2u^2}$, which is $E$. & \mk{A}{1} & AG.\\
+\mpart{(v)}
+$P_\alpha$ is on $E$ only when it touches it, so any collision is there & \mk{M}{1} & Uses (i).\\
+The double root satisfies $g^2\sin^2\alpha\,t^2-2gu\sin\alpha\,t+u^2=0$ & \mk{A}{1} & \\
+$t=\dfrac{u}{g\sin\alpha}$ & \mk{A}{1} & \\
+If $Q$ is projected at time $T$, the $x$-coordinates agree when $u(t-T)=ut\cos\alpha$ & \mk{M}{1} & \\
+$T=t(1-\cos\alpha)=\dfrac{u(1-\cos\alpha)}{g\sin\alpha}$ & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Project note (converse for (ii)).} Take a point at horizontal distance $r>0$ and height $z$. A particle
+with $\tan\theta=m$ passes through it if $z=rm-\dfrac{gr^2}{2u^2}(1+m^2)$. This quadratic in $m$ has a real root exactly
+when $z\le\dfrac{u^2}{2g}-\dfrac{gr^2}{2u^2}$. On the $z$-axis, vertical projection reaches every
+$z\le\frac{u^2}{2g}$. So the set is exactly the solid on and below $S$ (there is no ground in this question).
+\item Examiner's report: a circle on the ground $z=0$ scored nothing in (ii); in (iii) a description in words without
+the equation of the sphere was rarely enough.
+\end{examnotes}
+\verified{the discriminant identity; tangency for all $\alpha$ with $A,B$; reachability both ways on random points; the
+sphere; the collision time.}
+
+%% =====================================================================
+\question{11}{A mixture of two random variables}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{Find the mean and variance of a variable that equals $X_1$ with probability $p$ and $X_2$ otherwise. Compare
+two experiments with a coin and dice: one where a coin is tossed for every die, one where a single coin decides the
+rule for all $n$ dice, and find the limiting probability of being within 10\% of the mean in each.}
+
+\begin{marktable}
+\mpart{(i)}
+$\E(Y)=\sum x_r(pa_r+qb_r)=p\mu_1+q\mu_2$ & \mk{B}{1} & $Y$ is \emph{not} $pX_1+qX_2$.\\
+$\Var(Y)=\sum x_r^2(pa_r+qb_r)-\E(Y)^2=p(\sigma_1^2+\mu_1^2)+q(\sigma_2^2+\mu_2^2)-(p\mu_1+q\mu_2)^2$ & \mk{M}{1} & \\
+$=p\sigma_1^2+q\sigma_2^2+(p-p^2)\mu_1^2-2pq\mu_1\mu_2+(q-q^2)\mu_2^2$ & \mk{M}{1} & \\
+$=p\sigma_1^2+q\sigma_2^2+pq(\mu_1-\mu_2)^2$, as $p-p^2=q-q^2=pq$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\Prob(B=1)=\frac12\cdot\frac16+\frac12\cdot\frac56=\frac12$; $Z_1$ counts successes in $n$ independent trials, so $Z_1\sim\mathrm B(n,\frac12)$. & \mk{B}{1} & AG.\\
+$\E(Z_1)=\frac n2$, $\Var(Z_1)=\frac n4$ & \mk{B}{1} & \\
+Require $\Prob\bigl(\frac n2-\frac n{20}\le Z_1\le\frac n2+\frac n{20}\bigr)$ & \mk{M}{1} & \\
+$\approx\Prob\Bigl(-\dfrac{\sqrt n}{10}\le S\le\dfrac{\sqrt n}{10}\Bigr)$, $S\sim\mathrm N(0,1)$ & \mk{A}{1} & \\
+$\sqrt n\to\infty$ as $n\to\infty$ & \mk{M}{1} & \\
+so the probability tends to $\Prob(-\infty<S<\infty)=1$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\E(Z_2)=\frac12\cdot\frac n6+\frac12\cdot\frac{5n}6=\frac n2$ & \mk{B}{1} & \\
+$\Var(Z_2)=\frac{5n}{36}+\frac14\Bigl(\frac n6-\frac{5n}6\Bigr)^2=\frac{5n}{36}+\frac{n^2}{9}$ & \mk{B}{1} & \\
+$Z_2$ is bimodal: its values cluster near $\frac n6$ and $\frac{5n}6$, not near $\frac n2$, so a Normal model is poor. & \mk{B}{1} & \\
+$Z_2$ is within 10\% of $\frac n2$ only if (heads) surprisingly many sixes appear, or (tails) surprisingly few & \mk{M}{1} & \\
+Heads case: the probability of so many sixes is less than & \mk{M}{1} & \\
+$\Prob\bigl(B_1\ge\frac n2-\frac n{20}\bigr)$ with $B_1\sim\mathrm B(n,\frac16)$, mean $\frac n6$, variance $\frac{5n}{36}$ & \mk{A}{1} & \\
+$\approx\Prob\Biggl(S\ge\dfrac{\frac n2-\frac n{20}-\frac n6}{\frac16\sqrt{5n}}\Biggr)$ & \mk{M}{1} & \\
+$=\Prob\Bigl(S\ge\dfrac{17\sqrt n}{10\sqrt5}\Bigr)$ & \mk{A}{1} & \\
+The tails case is bounded in the same way (the number of non-sixes is $n$ minus the number of sixes) & \mk{M}{1} & \\
+so the probability tends to $0$ as $n\to\infty$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the tails case has exactly the same probability as the heads case, so
+$\Prob(|Z_2-\tfrac n2|\le\tfrac n{20})=\Prob\bigl(0.45n\le B_1\le0.55n\bigr)$. For a rigorous version of the limit,
+Chebyshev gives $\Prob(B_1\ge0.45n)\le\dfrac{5n/36}{(0.45-\frac16)^2n^2}\to0$; accept this.
+\item Examiner's report: few substantial attempts; many wrote $Y=pX_1+qX_2$, and many only computed $\Prob(B=1)$ when
+asked to justify that $Z_1$ is binomial.
+\end{examnotes}
+\verified{the variance formula symbolically; mean and variance of $Z_1,Z_2$ and both limits from exact binomial sums.}
+
+%% =====================================================================
+\question{12}{The largest of $n$ sine-distributed variables}
+\provenance{official}{\MS, Q12. Working written out here.}
+\qsummary{$Y$ is the largest of $n$ independent variables with density $\frac12\sin x$ on $[0,\pi]$. Find the density,
+median and mean of $Y$, show the mean increases with $n$, and show that for $n=2$ the mean is below the median.}
+
+\begin{marktable}
+\mpart{(i)}
+$Y\le t$ exactly when every $X_i\le t$; by independence $\Prob(Y\le t)=\prod\Prob(X_i\le t)=\bigl[\Prob(X_1\le t)\bigr]^n$. & \mk{E}{1} & Both reasons.\\
+$=\Bigl(\displaystyle\int_0^t\tfrac12\sin x\,\dd x\Bigr)^n=\dfrac{(1-\cos t)^n}{2^n}$ & \mk{M}{1} & \\
+$\f_Y(t)=\dfrac{n\sin t}{2^n}(1-\cos t)^{n-1}$ on $[0,\pi]$, $0$ elsewhere & \mk{A}{1} & \\
+\mpart{(ii)}
+$2^{-n}\bigl(1-\cos m\bigr)^n=\frac12$ & \mk{M}{1} & \\
+$m(n)=\arccos\Bigl(1-2^{\frac{n-1}{n}}\Bigr)$ & \mk{A}{1} & \\
+$m(n)$ increases with $n$, tending to $\pi$. & \mk{A}{1} & The limit is needed.\\
+\mpart{(iii)}
+$\mu(n)=\displaystyle\int_0^\pi x\,\frac{n\sin x}{2^n}(1-\cos x)^{n-1}\dd x=\Bigl[\frac{x(1-\cos x)^n}{2^n}\Bigr]_0^\pi-\int_0^\pi\frac{(1-\cos x)^n}{2^n}\dd x$ & \mk{M}{1} & By parts.\\
+$=\pi-\dfrac1{2^n}\displaystyle\int_0^\pi(1-\cos x)^n\dd x$ & \mk{A}{1} & AG.\\
+\mpart{(iii)(a)}
+$\mu(n)=\pi-\displaystyle\int_0^\pi\Bigl(\frac{1-\cos x}2\Bigr)^n\dd x$, and $0<\frac{1-\cos x}2<1$ on $(0,\pi)$, so the integrand decreases with $n$ & \mk{M}{1} & \\
+so $\mu(n)$ increases with $n$. & \mk{A}{1} & AG.\\
+\mpart{(b)}
+$\mu(2)=\pi-\frac14\displaystyle\int_0^\pi\Bigl(1-2\cos x+\tfrac12(1+\cos2x)\Bigr)\dd x$ & \mk{M}{1} & \\
+$=\pi-\Bigl[\frac38x-\frac12\sin x+\frac1{16}\sin2x\Bigr]_0^\pi$ & \mk{M}{1} & \\
+$=\frac58\pi$ & \mk{A}{1} & \\
+$\cos^2\mu(2)=\frac12\bigl(1+\cos\frac54\pi\bigr)=\frac14(2-\sqrt2)$ & \mk{M}{1} & \\
+$\cos m(2)=1-\sqrt2$, so $\cos^2m(2)=3-2\sqrt2$ & \mk{M}{1} & \\
+$\cos^2m(2)-\cos^2\mu(2)=\frac14(10-7\sqrt2)$ & \mk{M}{1} & \\
+$=\dfrac{1}{2(10+7\sqrt2)}>0$ & \mk{A}{1} & No calculator values.\\
+Both $\mu(2)$ and $m(2)$ lie between $\frac\pi2$ and $\pi$ & \mk{M}{1} & \\
+so both cosines are negative and $\cos m(2)<\cos\mu(2)<0$ & \mk{M}{1} & Sign handled when rooting.\\
+Cosine is decreasing there, so $\mu(2)<m(2)$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: differentiating $\mu(n)$ with respect to $n$ was tried often and never completed correctly. In
+(b) the common errors were choosing the wrong square root and not considering the effect of squaring on an inequality.
+\end{examnotes}
+\verified{density, median and the integral formula for $\mu(n)$ by quadrature for $n=1,\dots,12$; monotonicity;
+$\mu(2)=\frac58\pi<m(2)$.}
+
+\end{document}
