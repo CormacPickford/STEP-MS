@@ -1,0 +1,632 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}}
+\setpaper{2017}{II}{https://step.maths.org/sites/default/files/stepdbquestions/17/17-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/17/17-S2.tex}
+\newcommand{\MS}{Cambridge Assessment Admissions Testing, \emph{STEP Mark Schemes 2017}}
+\newcommand{\HS}{Cambridge Assessment, \emph{STEP Hints and Solutions 2017}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2017}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2017}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/17/17-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (80 pages; Paper II on PDF
+pp.~32--53). A copy is in the STEP Support Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file ``STEP mark schemes 2017.pdf'').
+Every Paper II page was read. Every mark and mark type comes from that scheme; the guidance column condenses its marker notes.
+The working has been written out in full for this project and checked against the scheme. Where the scheme's working has a
+slip or a gap, the correct working is given and the difference is stated. Notes marked ``project note'' are this project's
+additions, not Cambridge's. Marker comments also draw on the \ER{}. Final answers and key intermediate results were checked
+by computer algebra or numerical computation (\texttt{2017/verify/verify\_2017\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{101}{80}{69}{34}{}{Source: secondary table (\url{https://mathsaurus.com/step-grade-boundaries/});
+no official boundary table for 2017 was found. The grade 1 mark of 80 is confirmed by the official \ER. Full reference:
+\texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and errata}
+The questions were read from the database's \LaTeX{} source (\texttt{17-S2.tex}). Paper II has \textbf{thirteen} questions
+(eight pure, three mechanics, two probability and statistics); the six best answers count.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q12 is not quite the paper candidates sat.} The database says the question ``has been redrafted to make the meaning
+clearer'', and the \ER{} mentions ``a small wording ambiguity''. In the redrafted wording the counts in an interval of length $t$ are
+Poisson with parameters $\lambda t$, $\mu t$, so (i) gives $\mathrm{Po}\bigl((\lambda+\mu)T\bigr)$. The official scheme writes
+$\mathrm{Po}(\lambda+\mu)$, without the $T$. See Q12.
+\item \textbf{Q3(i), gap in the official scheme.} The two isolated points $(-\pi,\pi)$ and $(\pi,-\pi)$ also satisfy the equation
+(and that of (ii)), but the scheme does not show them.
+\item Slips in the official scheme's working, none changing a final answer: Q2 (a sign in $x_{n+3}$), Q5(i) ($x$ for $y$ in the
+normal), Q5(ii) ($p^3$ for $p^5$ in a derivative), Q8 (a sign in the last factorisation).
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where the question
+gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Integrals $\int_0^1x^n\arctan x\,\dd x$ & $I_0=\frac\pi4-\frac12\ln2$; $I_4=\frac{1+\pi-2\ln2}{20}$; $A=\frac\pi4-\frac12\ln2$.\\
+2 & A periodic M\"obius sequence & period 4 iff $a^2+b^2=2$, $a+b\ne0$, $x_0^2-(a-b)x_0+1\ne0$.\\
+3 & $\sin y=k\sin x$ & $y'=\frac{\cos x}{\sqrt{4-\sin^2x}}$; three sketches.\\
+4 & The Schwarz inequality & three inequalities proved.\\
+5 & Normals to a parabola & $n=-(p+\frac2p)$; $|PN|$ least at $p^2=2$, when $Q=O$.\\
+6 & Bounds for $\sum r^{-1/2}$ & smallest $C=\frac32$.\\
+7 & $x^x$ and $x^{x^x}$ & $\f'=0$ at $x=\ee^{-1}$; $\lim\f=1$, $\lim\g=0$.\\
+8 & Altitudes by vectors & $\vect p=\vect a+\frac{(\vect b-\vect a)\cdot(\vect a-\vect c)}{\vect u\cdot(\vect a-\vect c)}\vect u$.\\
+9 & Plank on two cylinders & $\sin\theta\le\frac45$, so $r\le5a$.\\
+10 & Work done with resistance & $2Aad^2+2Rd$; with braking, plus $\frac{(ma-R)^2}{4Aa}$.\\
+11 & Projectile over two walls & speed $\sqrt{ag}$; $45^\circ$; distance $a$.\\
+12 & Two Poisson processes & $\frac{\lambda}{\lambda+\mu}$; $\frac1\lambda+\frac1\mu-\frac1{\lambda+\mu}$.\\
+13 & Trying keys & $n$; $\frac{n+1}2$; infinite.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Integrals of $x^n\arctan x$}
+\provenance{official}{\MS, Paper II Q1 (PDF pp.~32--33). Working written out here.}
+\qsummary{$I_n=\int_0^1x^n\arctan x\,\dd x$. Show $(n+1)I_n=\frac\pi4-\int_0^1\frac{x^{n+1}}{1+x^2}\dd x$ and find $I_0$. Find
+$(n+3)I_{n+2}+(n+1)I_n$ and hence $I_4$. Prove by induction a formula for $(4n+1)I_{4n}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$I_n=\Bigl[\arctan x\,\dfrac{x^{n+1}}{n+1}\Bigr]_0^1-\displaystyle\int_0^1\frac1{1+x^2}\cdot\frac{x^{n+1}}{n+1}\,\dd x$ &
+\mk{M}{1}\mk{A}{1} & Integration by parts, the right way round. \\
+$\Rightarrow(n+1)I_n=\dfrac\pi4-\displaystyle\int_0^1\frac{x^{n+1}}{1+x^2}\dd x$. & \mk{A}{1} & AG. \\
+$I_0=\dfrac\pi4-\displaystyle\int_0^1\frac{x}{1+x^2}\dd x$ & \mk{M}{1} & Recognition or substitution. \\
+$=\dfrac\pi4-\Bigl[\tfrac12\ln(1+x^2)\Bigr]_0^1$ & \mk{M}{1} & Logarithm. \\
+$=\dfrac\pi4-\tfrac12\ln2$. & \mk{A}{1} & cao. \\
+\mpart{(ii)}
+$(n+3)I_{n+2}=\dfrac\pi4-\displaystyle\int_0^1\frac{x^{n+3}}{1+x^2}\dd x$ & \mk{B}{1} & Noted or used. \\
+$(n+3)I_{n+2}+(n+1)I_n=\dfrac\pi2-\displaystyle\int_0^1\frac{x^{n+1}(1+x^2)}{1+x^2}\dd x$ & \mk{M}{1} & Added and cancelled. \\
+$=\dfrac\pi2-\dfrac1{n+2}$. & \mk{A}{1} & cao. \\
+$n=0$ and $n=2$: $3I_2+I_0=\dfrac\pi2-\dfrac12$, \ $5I_4+3I_2=\dfrac\pi2-\dfrac14$. & \mk{M}{1} & \\
+Subtract, using $I_0$: & \mk{M}{1} & $I_2$ eliminated. \\
+$I_4=\tfrac1{20}(1+\pi-2\ln2)$. & \mk{A}{1} & ft their $I_0$. \\
+\mpart{(iii)}
+For $n=1$: $5I_4=A-\tfrac12\bigl(-1+\tfrac12\bigr)=A+\tfrac14$, and $5I_4=\tfrac14+\tfrac14\pi-\tfrac12\ln2$, & \mk{M}{1} & Formula compared with $I_4$. \\
+so the result holds for $n=1$ provided $A=\tfrac14\pi-\tfrac12\ln2$. & \mk{A}{1} & ft their $I_4$. \\
+Assume $(4k+1)I_{4k}=A-\tfrac12\displaystyle\sum_{r=1}^{2k}\frac{(-1)^r}r$. & \mk{M}{1} & Clear hypothesis (or a full ``if\ldots then'' at the end). \\
+From (ii): $(4k+5)I_{4k+4}+(4k+3)I_{4k+2}=\dfrac\pi2-\dfrac1{4k+4}$ & \mk{B}{1} & \\
+and $(4k+3)I_{4k+2}+(4k+1)I_{4k}=\dfrac\pi2-\dfrac1{4k+2}$. & \mk{B}{1} & \\
+Subtract: $(4k+5)I_{4k+4}=(4k+1)I_{4k}+\dfrac1{4k+2}-\dfrac1{4k+4}$ & \mk{M}{1} & \\
+$=A-\tfrac12\displaystyle\sum_{r=1}^{2k}\frac{(-1)^r}r+\frac1{4k+2}-\frac1{4k+4}$ & \mk{M}{1} & Hypothesis used. \\
+$=A-\tfrac12\displaystyle\sum_{r=1}^{2(k+1)}\frac{(-1)^r}r$, since the new terms are
+$-\tfrac12\cdot\dfrac{-1}{2k+1}$ and $-\tfrac12\cdot\dfrac{1}{2k+2}$. So true for all $n\ge1$. & \mk{A}{1} & Must show how the two extra terms fit. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The \ER: the most popular and highest-scoring question (mean 15); the induction in (iii) was the hard part.
+\end{examnotes}
+\verified{$I_0$, $I_4$ and $A$ numerically; the identity in (i) and (ii) for $n=0,\ldots,8$; the formula in (iii) for $n=1,\ldots,6$.}
+
+%% =====================================================================
+\question{2}{A periodic sequence $x_{n+1}=\frac{ax_n-1}{x_n+b}$}
+\provenance{official}{\MS, Paper II Q2 (PDF pp.~34--35). Working written out here; one slip in an alternative noted.}
+\qsummary{For $x_{n+1}=(ax_n-1)/(x_n+b)$, express $x_{n+2}$ in terms of $x_n$. Show $a+b=0$ is necessary for period 2. Find
+necessary and sufficient conditions for period 4.}
+
+\begin{marktable}
+Write $X=x_n$. Then $x_{n+2}=\dfrac{a\left(\frac{aX-1}{X+b}\right)-1}{\left(\frac{aX-1}{X+b}\right)+b}$ & \mk{M}{1}\mk{A}{1} & Correct, unsimplified. \\
+Multiply top and bottom by $X+b$: & \mk{M}{1} & Nested fractions removed. \\
+$x_{n+2}=\dfrac{(a^2-1)X-(a+b)}{(a+b)X+(b^2-1)}$. & \mk{A}{1} & \\
+\mpart{(i)}
+$x_{n+1}=x_n$ means $aX-1=X^2+bX$, & \mk{M}{1} & \\
+i.e. $X^2-(a-b)X+1=0$. & \mk{A}{1} & \\
+$x_{n+2}=x_n$ means $(a^2-1)X-(a+b)=(a+b)X^2+(b^2-1)X$ & \mk{M}{1} & \\
+$\Rightarrow(a+b)\{X^2-(a-b)X+1\}=0$. & \mk{M}{1}\mk{A}{1} & Factorisation. \\
+Period 2 needs $x_{n+2}=x_n$ but $x_{n+1}\ne x_n$, so $a+b=0$. & \mk{A}{1} & AG, fully justified. No marks for only putting $b=-a$ and showing sufficiency. Comparing coefficients (all three) max 3/4 of this part's last four marks. \\
+\mpart{(ii)}
+$x_{n+4}=\dfrac{(a^2-1)x_{n+2}-(a+b)}{(a+b)x_{n+2}+(b^2-1)}$ & \mk{M}{1} & Two-step result reused. \\
+$=\dfrac{(a^2-1)\bigl[(a^2-1)X-(a+b)\bigr]-(a+b)\bigl[(a+b)X+(b^2-1)\bigr]}
+{(a+b)\bigl[(a^2-1)X-(a+b)\bigr]+(b^2-1)\bigl[(a+b)X+(b^2-1)\bigr]}$ & \mk{A}{1} & Correct, in terms of $X$. \\
+$x_{n+4}=X$: & \mk{M}{1} & Equated. \\
+LHS: $(a^2-1)^2X-(a+b)(a^2-1)-(a+b)^2X-(a+b)(b^2-1)$ & \mk{A}{1} & \\
+RHS: $(a+b)(a^2-1)X^2-(a+b)^2X+(a+b)(b^2-1)X^2+(b^2-1)^2X$ & \mk{A}{1} & \\
+$0=(a+b)(a^2+b^2-2)X^2-\bigl[(a^2-1)^2-(b^2-1)^2\bigr]X+(a+b)(a^2+b^2-2)$ & \mk{M}{1} & Good simplification. \\
+$(a^2-1)^2-(b^2-1)^2=(a-b)(a+b)(a^2+b^2-2)$, so & \mk{M}{1} & Factorisation attempted. \\
+$0=(a+b)(a^2+b^2-2)\{X^2-(a-b)X+1\}$. & \mk{A}{1}\mk{A}{1} & Partial; complete. \\
+The sequence has period 4 iff $a^2+b^2=2$, $a+b\ne0$ and $x_0^2-(a-b)x_0+1\ne0$. & \mk{B}{1} & cao. Ignore muddle about necessity and sufficiency. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative: with $a+b\ne0$, the two-step map is $x\mapsto\dfrac{Ax-1}{x+B}$ with $A=\frac{a^2-1}{a+b}$, $B=\frac{b^2-1}{a+b}$, the same form
+as before. So it has period 2 iff $A+B=0$ (and not period 1), i.e. $a^2+b^2=2$.
+\item Candidates may go through $x_{n+3}=\dfrac{(a^3-2a-b)X-(a^2+ab+b^2-1)}{(a^2+ab+b^2-1)X-(a+2b-b^3)}$. Project note: the official scheme
+prints $+b^3$ in the last bracket (and a doubled plus sign); the sign shown here is correct.
+\item The \ER: mean under 10; calling the first term $X$ avoids a lot of subscript trouble.
+\end{examnotes}
+\verified{$x_{n+2}$; the factorisations for $x_{n+2}-x_n$ and $x_{n+4}-x_n$; the $x_{n+3}$ formula; period exactly 4 by iteration for random $(a,b)$ on $a^2+b^2=2$.}
+
+%% =====================================================================
+\question{3}{Graphs of $\sin y=k\sin x$}
+\provenance{official}{\MS, Paper II Q3 (PDF pp.~36--37). Working written out here; sketches redrawn.}
+\qsummary{On the square $-\pi\le x,y\le\pi$: sketch $\sin y=\sin x$ with line equations; for $\sin y=\frac12\sin x$ find $y'$ and
+$y''$ in the first quadrant and sketch the whole set; then sketch $\cos y=\frac12\sin x$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\sin y=\sin x$ gives $y=n\pi+(-1)^nx$: \ $y=-\pi-x$, & \mk{B}{1} & \\
+$y=x$, & \mk{B}{1} & \\
+$y=\pi-x$. & \mk{B}{1} & Withhold the last of these B marks for extra equations. \\
+Sketch: the line $y=x$; & \mk{B}{1} & $n=0$ drawn. \\
+the segment $y=\pi-x$ from $(0,\pi)$ to $(\pi,0)$; & \mk{B}{1} & $n=1$ drawn. \\
+the segment $y=-\pi-x$ from $(-\pi,0)$ to $(0,-\pi)$. & \mk{B}{1} & $n=-1$ drawn. Withhold the last for extra lines; ignore endpoint issues. \\
+\mpart{(ii)}
+$\cos y\,\dfrac{\dd y}{\dd x}=\tfrac12\cos x$ & \mk{M}{1} & Implicit differentiation oe. \\
+$\dfrac{\dd y}{\dd x}=\dfrac{\cos x}{2\cos y}$ & \mk{A}{1} & \\
+$=\dfrac{\cos x}{2\sqrt{1-\frac14\sin^2x}}=\dfrac{\cos x}{\sqrt{4-\sin^2x}}$. & \mk{A}{1} & In $x$ only. \\
+$\dfrac{\dd^2y}{\dd x^2}=\dfrac{-\sin x\,(4-\sin^2x)^{1/2}-\cos x\cdot\frac12(4-\sin^2x)^{-1/2}(-2\sin x\cos x)}{4-\sin^2x}$ &
+\mk{M}{1}\mk{M}{1}\mk{A}{1} & Quotient rule; chain rule on the denominator. \\
+$=\dfrac{-\sin x(4-\sin^2x)+\sin x\cos^2x}{(4-\sin^2x)^{3/2}}$ & \mk{M}{1} & Correct denominator. \\
+$=-\dfrac{3\sin x}{(4-\sin^2x)^{3/2}}$. & \mk{A}{1} & AG, using $\cos^2x+\sin^2x=1$. \\
+First quadrant: from $(0,0)$ with gradient $\frac12$, concave ($y''<0$), rising to a maximum at $(\frac\pi2,\frac\pi6)$. & \mk{B}{1} & Details unimportant unless the shape suffers. \\
+Whole set: reflection symmetry in $x=\pm\frac\pi2$; & \mk{B}{1} & \\
+rotational symmetry about $O$; & \mk{B}{1} & \\
+reflection symmetry in $y=\pm\frac\pi2$ (upper arc over $0\le x\le\pi$, lower over $-\pi\le x\le0$). & \mk{B}{1} & \\
+\mpart{(iii)}
+$\cos y=\frac12\sin x\iff y=\pm\arccos(\tfrac12\sin x)$: two waves in $\frac\pi3\le|y|\le\frac{2\pi}3$. Right half: upper curve dips to $\frac\pi3$, lower rises to $-\frac\pi3$ at $x=\frac\pi2$. & \mk{B}{1} & RHS correct. \\
+Left half: upper curve rises to $\frac{2\pi}3$, lower falls to $-\frac{2\pi}3$ at $x=-\frac\pi2$. & \mk{B}{1} & LHS correct. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+\def\P{3.14159}
+\begin{scope}
+\draw[->] (-3.5,0)--(3.6,0) node[right]{\scriptsize$x$}; \draw[->] (0,-3.5)--(0,3.6) node[above]{\scriptsize$y$};
+\draw[thick,provself] (-\P,-\P)--(\P,\P) (0,\P)--(\P,0) (-\P,0)--(0,-\P);
+\fill[provself] (-\P,\P) circle(0.09) (\P,-\P) circle(0.09);
+\node[below] at (\P,0){\scriptsize$\pi$}; \node[left] at (0,\P){\scriptsize$\pi$};
+\node[above] at (-\P,0){\scriptsize$-\pi$}; \node[right] at (0,-\P){\scriptsize$-\pi$};
+\node at (0,-4.3){\scriptsize (i)};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\draw[->] (-3.5,0)--(3.6,0) node[right]{\scriptsize$x$}; \draw[->] (0,-3.5)--(0,3.6) node[above]{\scriptsize$y$};
+\draw[thick,provself,domain=-180:180,samples=121,variable=\u] plot ({\u*\P/180},{rad(asin(0.5*sin(\u)))});
+\draw[thick,provself,domain=0:180,samples=61,variable=\u] plot ({\u*\P/180},{\P-rad(asin(0.5*sin(\u)))});
+\draw[thick,provself,domain=-180:0,samples=61,variable=\u] plot ({\u*\P/180},{-\P-rad(asin(0.5*sin(\u)))});
+\fill[provself] (-\P,\P) circle(0.09) (\P,-\P) circle(0.09);
+\node[left] at (0,\P){\scriptsize$\pi$}; \node[right] at (0,-\P){\scriptsize$-\pi$};
+\node at (0,-4.3){\scriptsize (ii)};
+\end{scope}
+\begin{scope}[xshift=18cm]
+\draw[->] (-3.5,0)--(3.6,0) node[right]{\scriptsize$x$}; \draw[->] (0,-3.5)--(0,3.6) node[above]{\scriptsize$y$};
+\draw[thick,provself,domain=-180:180,samples=121,variable=\u] plot ({\u*\P/180},{rad(acos(0.5*sin(\u)))});
+\draw[thick,provself,domain=-180:180,samples=121,variable=\u] plot ({\u*\P/180},{-rad(acos(0.5*sin(\u)))});
+\node[above left] at (0,1.571){\scriptsize$\frac\pi2$}; \node[below left] at (0,-1.571){\scriptsize$-\frac\pi2$};
+\node at (0,-4.3){\scriptsize (iii)};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Project note: $(-\pi,\pi)$ and $(\pi,-\pi)$ satisfy the equations in (i) and (ii) (both sines are $0$) and are dotted above. The
+official sketches omit them. Do not penalise a candidate for leaving them out, or for including them.
+\item The \ER: the straight lines in (i) depend on seeing that $\sin y=\sin x$ does not imply only $y=x$.
+\end{examnotes}
+\verified{the line equations on a grid; $y'$ and $y''$ symbolically; points on each curve of the three sketches; the two isolated points.}
+
+%% =====================================================================
+\question{4}{Using the Schwarz inequality}
+\provenance{official}{\MS, Paper II Q4 (PDF pp.~38--39). Working written out here.}
+\qsummary{Using $\left(\int fg\right)^2\le\int f^2\int g^2$: show $\frac{\ee^t-1}{\ee^t+1}\le\frac t2$; show
+$\int_0^1\ee^{-x^2/2}\dd x\ge12(1-\ee^{-1/4})^2$; show $\frac{64}{25\pi}\le\int_0^{\pi/2}\sqrt{\sin x}\,\dd x\le\sqrt{\pi/2}$.}
+
+\begin{marktable}
+\mpart{(i)}
+$f=1$: $\Bigl(\int_a^bg\,\dd x\Bigr)^2\le\int_a^b1\,\dd x\int_a^bg^2\,\dd x$ & \mk{B}{1} & Clearly stated. \\
+$g=\ee^x$: $\bigl(\ee^b-\ee^a\bigr)^2\le(b-a)\cdot\tfrac12(\ee^{2b}-\ee^{2a})$ & \mk{M}{1} & \\
+Divide by $\ee^b-\ee^a>0$: $\ee^b-\ee^a\le\tfrac12(b-a)(\ee^b+\ee^a)$. & \mk{A}{1} & \\
+$a=0$, $b=t$: & \mk{M}{1} & \\
+$\ee^t-1\le\tfrac12t(\ee^t+1)\Rightarrow\dfrac{\ee^t-1}{\ee^t+1}\le\dfrac t2$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$f=x$, $a=0$, $b=1$: $\Bigl(\int_0^1xg\Bigr)^2\le\int_0^1x^2\int_0^1g^2$ & \mk{B}{1} & Clearly stated. \\
+$g=\ee^{-x^2/4}$ & \mk{M}{1} & \\
+$\Bigl(\bigl[-2\ee^{-x^2/4}\bigr]_0^1\Bigr)^2\le\tfrac13\displaystyle\int_0^1\ee^{-x^2/2}\dd x$ & \mk{A}{1}\mk{A}{1} & LHS; RHS. \\
+$\Rightarrow\displaystyle\int_0^1\ee^{-x^2/2}\dd x\ge12\bigl(1-\ee^{-1/4}\bigr)^2$. & \mk{A}{1} & AG. \\
+\mpart{(iii) Right-hand inequality}
+$f=1$, $g=\sqrt{\sin x}$, $a=0$, $b=\frac\pi2$ (or swapped) & \mk{M}{1} & Correct choice. \\
+$(*)$ with these: & \mk{M}{1} & Any sensible $f,g$ used. \\
+$\Bigl(\int_0^{\pi/2}\sqrt{\sin x}\Bigr)^2\le\tfrac\pi2\int_0^{\pi/2}\sin x\,\dd x$ & \mk{A}{1} & \\
+$=\tfrac\pi2$, and the integral is positive, so $\int_0^{\pi/2}\sqrt{\sin x}\,\dd x\le\sqrt{\pi/2}$. & \mk{A}{1} & AG, from fully correct work. \\
+\mpart{(iii) Left-hand inequality}
+$f=\cos x$, $g=\sqrt[4]{\sin x}$ (or swapped) & \mk{M}{1} & Correct choice. \\
+$\Bigl(\int_0^{\pi/2}\cos x\,\sin^{1/4}x\Bigr)^2\le\int_0^{\pi/2}\cos^2x\int_0^{\pi/2}\sqrt{\sin x}$ & \mk{A}{1} & \\
+LHS $=\Bigl(\bigl[\tfrac45\sin^{5/4}x\bigr]_0^{\pi/2}\Bigr)^2=\tfrac{16}{25}$ & \mk{M}{1}\mk{A}{1} & By recognition or substitution. \\
+$\int_0^{\pi/2}\cos^2x\,\dd x=\int_0^{\pi/2}\bigl(\tfrac12+\tfrac12\cos2x\bigr)\dd x$ & \mk{M}{1} & \\
+$=\tfrac\pi4$, so $\int_0^{\pi/2}\sqrt{\sin x}\,\dd x\ge\dfrac{64}{25\pi}$. & \mk{A}{1} & Withhold if the final result is not reached. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The \ER: many stopped after (i) and (ii); few saw that the left-hand bound in (iii) needs $\sqrt{\sin x}=g^2$, with a cosine alongside.
+\end{examnotes}
+\verified{each inequality numerically (and (i) for many $t>0$); the integrals $\frac45$ and $\frac\pi4$.}
+
+%% =====================================================================
+\question{5}{Normals to a parabola}
+\provenance{official}{\MS, Paper II Q5 (PDF pp.~40--41). Working written out here; two slips corrected.}
+\qsummary{On $x=at^2$, $y=2at$, the normal at $P$ (parameter $p\ne0$) meets the curve again at $N$. Find $n$; find $|PN|^2$ and
+minimise it. The circle on diameter $PN$ cuts the curve again at $Q$; derive a relation between $p$, $q$ and deduce the position of
+$Q$ for the minimum.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{\dd y}{\dd x}=\dfrac{2a}{2at}=\dfrac1t$ & \mk{M}{1} & Tangent gradient (or implicit). \\
+so the normal at $P$ has gradient $-p$: & \mk{A}{1} & \\
+$y-2ap=-p(x-ap^2)$. & \mk{B}{1} & ft, any form. \\
+At $N$: $2an=-pan^2+ap(2+p^2)$, & \mk{M}{1} & Substituted into the normal. \\
+$pn^2+2n-p(2+p^2)=0\Rightarrow(n-p)(pn+2+p^2)=0$. & \mk{M}{1} & Solving. \\
+$n\ne p$, so $n=-\Bigl(p+\dfrac2p\Bigr)$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$PN^2=a^2(p^2-n^2)^2+4a^2(p-n)^2=a^2(p-n)^2\{(p+n)^2+4\}$ & \mk{M}{1} & \\
+$=a^2\Bigl(2p+\dfrac2p\Bigr)^2\Bigl\{\dfrac4{p^2}+4\Bigr\}$ & \mk{M}{1} & $n$ substituted. \\
+$=16a^2\dfrac{(p^2+1)^3}{p^4}$. & \mk{A}{1} & AG. \\
+$\dfrac{\dd(PN^2)}{\dd p}=16a^2\dfrac{\dd}{\dd p}\bigl(p^2+3+3p^{-2}+p^{-4}\bigr)$ & \mk{M}{1} & Or quotient rule. \\
+$=16a^2(2p-6p^{-3}-4p^{-5})=\dfrac{32a^2}{p^5}(p^2+1)^2(p^2-2)$, & \mk{A}{1} & \\
+which is zero only when $p^2=2$. & \mk{A}{1} & AG. \\
+It is a minimum: the derivative changes sign from $-$ to $+$ as $|p|$ passes $\sqrt2$ (for $p>0$; symmetrically for $p<0$). & \mk{E}{1} & Sign of derivative, or $PN^2$ has no maximum. \\
+\mpart{(iii)}
+Gradient $PQ=\dfrac{2}{p+q}$; & \mk{B}{1} & \\
+gradient $NQ=\dfrac{2}{n+q}=\dfrac{2}{q-p-\frac2p}$. & \mk{B}{1} & \\
+$\angle PQN=90^\circ$ (angle in a semicircle): $\dfrac{2}{p+q}\cdot\dfrac{2}{q-p-\frac2p}=-1$ & \mk{M}{1} & \\
+$4=(p+q)\Bigl(p-q+\dfrac2p\Bigr)\Rightarrow2=p^2-q^2+\dfrac{2q}p$. & \mk{A}{1} & AG. \\
+$|PN|$ is least when $p^2=2$; then $q^2=\dfrac{2q}p$, & \mk{M}{1} & Substituted. \\
+so $q=0$ or $q=\dfrac2p=\pm\sqrt2$. & \mk{A}{1} & \\
+$q=2/p$ with $p^2=2$ gives $q=p$, i.e. $Q=P$, which is not the case. So $q=0$: $Q$ is at $O$. & \mk{E}{1} & Other case ruled out. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Special case in the official scheme: 1/3 for the last three marks for putting $q=0$ and verifying $p^2=2$.
+\item Project note: the official scheme writes $x-2ap$ for $y-2ap$ in the normal, and $p^3$ for $p^5$ in the factorised derivative.
+\item The \ER: justifying the minimum and rejecting the other cases were the marks commonly lost.
+\end{examnotes}
+\verified{$n$; $PN^2$ and its derivative; the location of the minimum numerically; the relation in (iii) and $q=0$ when $p=\sqrt2$.}
+
+%% =====================================================================
+\question{6}{Bounds for $\sum_{r=1}^n r^{-1/2}$}
+\provenance{official}{\MS, Paper II Q6 (PDF p.~42). Working written out here ($C$ is written $c$ there).}
+\qsummary{With $S_n=\sum_{r=1}^nr^{-1/2}$: prove $S_n\le2\sqrt n-1$ by induction; prove $(4k+1)\sqrt{k+1}>(4k+3)\sqrt k$; find the
+least $C$ with $S_n\ge2\sqrt n+\frac1{2\sqrt n}-C$.}
+
+\begin{marktable}
+\mpart{(i)}
+$n=1$: $S_1=1\le2\sqrt1-1$. & \mk{B}{1} & Clear check. \\
+Assume $S_k\le2\sqrt k-1$. & \mk{B}{1} & Clearly an assumption. \\
+$S_{k+1}=S_k+\dfrac1{\sqrt{k+1}}$ & \mk{M}{1} & \\
+$\le2\sqrt k-1+\dfrac1{\sqrt{k+1}}$. & \mk{M}{1} & Hypothesis used. \\
+It suffices that $2\sqrt k-1+\dfrac1{\sqrt{k+1}}\le2\sqrt{k+1}-1$, & \mk{M}{1} & \\
+i.e. $2\sqrt{k(k+1)}+1\le2(k+1)$, & \mk{A}{1} & Multiply by $\sqrt{k+1}$. \\
+i.e. $2\sqrt{k(k+1)}\le2k+1$, i.e. $4k^2+4k\le4k^2+4k+1$, & \mk{A}{1} & \\
+which is true. So by induction $S_n\le2\sqrt n-1$ for all $n\ge1$. & \mk{B}{1} & Clear conclusion. \\
+\mpart{(ii) The inequality}
+Both sides are non-negative, so it suffices that $(4k+1)^2(k+1)>(4k+3)^2k$, & \mk{M}{2} & Squaring. \\
+i.e. $16k^3+24k^2+9k+1>16k^3+24k^2+9k$, which is true. & \mk{A}{1} & \\
+\mpart{(ii) The smallest $C$}
+$n=1$: $S_1=1\ge2+\tfrac12-C$, & \mk{M}{1} & \\
+so we need $C\ge\tfrac32$. & \mk{A}{1} & \\
+Now show $C=\tfrac32$ works, by induction. & \mk{M}{1} & \\
+Assume $S_k\ge2\sqrt k+\dfrac1{2\sqrt k}-\dfrac32$. & \mk{M}{1} & A general $C$ allowed. \\
+$S_{k+1}\ge2\sqrt k+\dfrac1{2\sqrt k}+\dfrac1{\sqrt{k+1}}-\dfrac32$, & \mk{M}{1} & \\
+so it suffices that $2\sqrt k+\dfrac1{2\sqrt k}+\dfrac1{\sqrt{k+1}}\ge2\sqrt{k+1}+\dfrac1{2\sqrt{k+1}}$. & \mk{A}{1} & \\
+Multiply by $2\sqrt k\sqrt{k+1}$: $4k\sqrt{k+1}+\sqrt{k+1}+2\sqrt k\ge4\sqrt k\,(k+1)+\sqrt k$, & \mk{A}{1}\mk{A}{1} & \\
+i.e. $(4k+1)\sqrt{k+1}\ge(4k+3)\sqrt k$, proved above. So the least value is $C=\tfrac32$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The \ER: finding the necessary value $C\ge\frac32$ is only half the work; many did not then show that it is sufficient.
+\end{examnotes}
+\verified{both bounds for $n\le10^5$, equality at $n=1$; that no smaller $C$ works; the squared inequality symbolically.}
+
+%% =====================================================================
+\question{7}{The functions $x^x$ and $x^{x^x}$}
+\provenance{official}{\MS, Paper II Q7 (PDF pp.~43--44). Working written out here; sketch redrawn.}
+\qsummary{$f(x)=x^x$, $g(x)=x^{f(x)}$ for $x>0$. Order $x$, $f$, $g$; find where $f'=0$; find the limits at $0$; show
+$x^{-1}+\ln x\ge1$ and $g'>0$; sketch $y=x$, $y=f$, $y=g$.}
+
+\begin{marktable}
+\mpart{(i)}
+$0<x<1$: $\ln x<0$, so $x\ln x>\ln x$, so $f(x)>x$ (and $f<1$). & \mk{B}{1} & $\ln$ increasing. \\
+Since $\ln x<0$ and $x<f(x)<1$: \ $\ln x<f(x)\ln x<x\ln x$, & \mk{M}{1} & Coherent justification. \\
+i.e. $\ln x<\ln g<\ln f$, so $x<g(x)<f(x)$. & \mk{A}{1} & AG. \\
+For $x>1$: $x<f(x)<g(x)$. & \mk{B}{1} & No justification needed. \\
+\mpart{(ii)}
+$\ln f=x\ln x$ & \mk{M}{1} & Logs and implicit differentiation, or $\ee^{x\ln x}$. \\
+$\dfrac{f'}{f}=1+\ln x$ & \mk{A}{1} & \\
+$f'=0$ when $\ln x=-1$, i.e. $x=\ee^{-1}$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$f=\ee^{x\ln x}\to\ee^0=1$. & \mk{B}{1} & Justified. \\
+$g=x^{f(x)}\to0$. & \mk{B}{1} & May be stated. \\
+\mpart{(iv)}
+$y=\dfrac1x+\ln x$: \ $\dfrac{\dd y}{\dd x}=-\dfrac1{x^2}+\dfrac1x=\dfrac{x-1}{x^2}=0$ & \mk{M}{1} & \\
+at $x=1$. & \mk{A}{1} & \\
+$y'<0$ just below $1$ and $y'>0$ just above, & \mk{M}{1} & \\
+so $(1,1)$ is a minimum; there are no other stationary points, so $y\ge1$ for $x>0$. & \mk{A}{1} & Conclusion needed for all 4. \\
+$\ln g=f(x)\ln x$ & \mk{M}{1} & \\
+$\dfrac{g'}{g}=\dfrac{f}x+f'\ln x=f\Bigl(\dfrac1x+\ln x+(\ln x)^2\Bigr)$ & \mk{A}{1} & Using $f'$ from (ii). \\
+$\ge f\bigl(1+(\ln x)^2\bigr)$ & \mk{M}{1} & Previous result used. \\
+$>0$ since $f,g>0$; so $g'(x)>0$. & \mk{A}{1} & AG. \\
+\mpart{Sketch}
+$f$ correct or $g$ correct relative to $y=x$: $f$ starts at height $1$ (as $x\to0$), has a minimum at $x=\ee^{-1}$; & \mk{B}{1} & One of $f$, $g$ correct. \\
+$g$ rises from $O$; $x<g<f$ for $x<1$ and $x<f<g$ for $x>1$; & \mk{B}{1} & Both correct. \\
+all three pass through $(1,1)$ (where each has gradient $1$). & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=2.5]
+\draw[->] (0,0)--(2,0) node[right]{$x$}; \draw[->] (0,0)--(0,2.3) node[above]{$y$};
+\draw[thick,black!60,domain=0:2,variable=\u] plot (\u,\u) node[right]{\footnotesize$y=x$};
+\draw[thick,provself,domain=0.001:1.65,samples=150,variable=\u] plot (\u,{exp(\u*ln(\u))}) node[right]{\footnotesize$f$};
+\draw[thick,provadapted,domain=0.001:1.48,samples=200,variable=\u] plot (\u,{exp(exp(\u*ln(\u))*ln(\u))}) node[above]{\footnotesize$g$};
+\fill (1,1) circle(0.02) node[below right]{\footnotesize$(1,1)$};
+\node[left]{\footnotesize$O$}; \node[left] at (0,1){\footnotesize$1$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item The \ER: statements in (i) were often correct but unsupported; sketches often lacked labels.
+\end{examnotes}
+\verified{the orderings on grids either side of $1$; $f'$ and $g'$ symbolically; $g'>0$ numerically; the limits; unit gradients at $x=1$.}
+
+%% =====================================================================
+\question{8}{Altitudes of a triangle}
+\provenance{official}{\MS, Paper II Q8 (PDF p.~45). Working written out here; a sign slip corrected.}
+\qsummary{$\vect u\perp BC$, $\vect v\perp CA$. Write the line through $A$ perpendicular to $BC$; it meets the corresponding line through
+$B$ at $P$. Find $\vect p$ in terms of $\vect a,\vect b,\vect c,\vect u$ and show $CP\perp AB$.}
+
+\begin{marktable}
+Line through $A$: $\vect r=\vect a+\lambda\vect u$. & \mk{B}{1} & \\
+Line through $B$: $\vect r=\vect b+\mu\vect v$. & \mk{B}{1} & \\
+At $P$: $\vect a+\lambda\vect u=\vect b+\mu\vect v$ & \mk{M}{1} & Equated. \\
+$\Rightarrow\vect v=\frac1\mu(\vect a-\vect b+\lambda\vect u)$ & \mk{A}{1} & $\mu\ne0$ as the triangle is not right-angled. \\
+$\vect v\perp CA$: $(\vect a-\vect b+\lambda\vect u)\cdot(\vect a-\vect c)=0$ \hfill$(\dagger)$ & \mk{M}{1} & \\
+$(\vect a-\vect b)\cdot(\vect a-\vect c)+\lambda\,\vect u\cdot(\vect a-\vect c)=0$ & \mk{A}{1} & \\
+$\lambda=$ & \mk{M}{1} & Rearranged for $\lambda$. \\
+$\dfrac{(\vect b-\vect a)\cdot(\vect a-\vect c)}{\vect u\cdot(\vect a-\vect c)}$ & \mk{A}{1} & Any sensible form. \\
+$\vect p=\vect a+\left(\dfrac{(\vect b-\vect a)\cdot(\vect a-\vect c)}{\vect u\cdot(\vect a-\vect c)}\right)\vect u$. & \mk{A}{1} & ft their $\lambda$, if only $\vect a,\vect b,\vect c,\vect u$ appear. \\
+$\overrightarrow{CP}=\vect a-\vect c+\lambda\vect u$ & \mk{B}{1} & ft their $\lambda$. \\
+Consider $\overrightarrow{CP}\cdot\overrightarrow{AB}$ & \mk{M}{1} & \\
+$=(\vect a-\vect c+\lambda\vect u)\cdot(\vect b-\vect a)$. & \mk{A}{1} & \\
+$\vect u\perp BC$: $\vect u\cdot(\vect b-\vect c)=0$, & \mk{M}{1} & \\
+so $\vect u\cdot\vect b=\vect u\cdot\vect c$. & \mk{A}{1} & \\
+$\overrightarrow{CP}\cdot\overrightarrow{AB}=(\vect a-\vect c)\cdot(\vect b-\vect a)+\lambda\vect u\cdot(\vect c-\vect a)$ & \mk{M}{1} & Substituted. \\
+$=-(\vect a-\vect c)\cdot(\vect a-\vect b+\lambda\vect u)$ & \mk{M}{1}\mk{A}{1} & Factorisation. \\
+$=0$ by $(\dagger)$, & \mk{A}{1}\mk{E}{1} & Statement, justified. \\
+so $CP$ is perpendicular to $AB$. & \mk{E}{1} & Final justified statement. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The value of $\lambda$ is never actually needed for the second part.
+\item A candidate who just says $P$ is the orthocentre may have B2, only on top of any of the first three marks of the second part: at most 5/11 for it.
+\item Project note: the official scheme's factorised line is missing the minus sign; harmless, as the expression is zero.
+\item The \ER: the least popular pure question although perhaps the easiest.
+\end{examnotes}
+\verified{$\vect p$ and $CP\perp AB$ for random triangles, with random nonzero choices of $\vect u$, $\vect v$; the factorised identity.}
+
+%% =====================================================================
+\question{9}{A plank resting on two cylinders}
+\provenance{official}{\MS, Paper II Q9 (PDF pp.~46--47). Working written out here.}
+\qsummary{A plank of width $2a$ and weight $kW$ rests on two rough cylinders (radius $r>a$, weight $W$) on a rough floor,
+$\mu=\frac12$ everywhere. Relate the floor friction $F$, the plank reaction $R$ and the angle $\theta$; find the floor reaction $N$;
+show $\sin\theta\le\frac45$ and $r\le5a$.}
+
+\begin{marktable}
+\mpart{(i)}
+Moments about a cylinder's axis: $Fr=F_1r$, so the friction $F_1$ from the plank equals $F$. & \mk{B}{1} & \\
+Horizontally, for one cylinder: $R\sin\theta=F+F_1\cos\theta=F(1+\cos\theta)$. & \mk{B}{1} & AG. \\
+Friction law at the plank: $F_1\le\tfrac12R$, & \mk{M}{1} & \\
+so $\dfrac{F}{R}=\dfrac{\sin\theta}{1+\cos\theta}\le\dfrac12$, i.e. $2\sin\theta\le1+\cos\theta$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Vertically, one cylinder: $W=N-R\cos\theta-F\sin\theta$. & \mk{B}{1} & \\
+Plank: $kW=2R\cos\theta+2F\sin\theta$. & \mk{B}{1} & \\
+Eliminate $W$: $k(N-R\cos\theta-F\sin\theta)=2R\cos\theta+2F\sin\theta$, & \mk{M}{1} & \\
+$N=\Bigl(1+\dfrac2k\Bigr)(R\cos\theta+F\sin\theta)$. & \mk{A}{1} & \\
+Use $R=\dfrac{1+\cos\theta}{\sin\theta}F$: & \mk{M}{1} & \\
+$N=\Bigl(1+\dfrac2k\Bigr)\dfrac{\cos\theta+\cos^2\theta+\sin^2\theta}{\sin\theta}F$ & \mk{B}{1} & $\cos^2+\sin^2$ obtained. \\
+$=\Bigl(1+\dfrac2k\Bigr)\Bigl(\dfrac{1+\cos\theta}{\sin\theta}\Bigr)F$. & & AG. \\
+No slipping on the floor: $F\le\tfrac12N$ & \mk{M}{1} & \\
+$\Rightarrow F\le\tfrac12\Bigl(1+\dfrac2k\Bigr)\Bigl(\dfrac{1+\cos\theta}{\sin\theta}\Bigr)F$, & \mk{A}{1} & \\
+i.e. $2k\sin\theta\le(k+2)(1+\cos\theta)$. & \mk{A}{1} & Useful form. \\
+From (i), $2k\sin\theta\le k(1+\cos\theta)\le(k+2)(1+\cos\theta)$, so no extra restriction. & \mk{E}{1} & Properly justified. \\
+\mpart{(iii)}
+Both sides of $2\sin\theta\le1+\cos\theta$ are positive: $4\sin^2\theta\le(1+\cos\theta)^2$ & \mk{M}{1} & Squaring. \\
+$\Rightarrow0\le5\cos^2\theta+2\cos\theta-3=(5\cos\theta-3)(\cos\theta+1)$, & \mk{M}{1} & Quadratic in one ratio. \\
+so $\cos\theta\ge\frac35$, & \mk{A}{1} & \\
+and for acute $\theta$ this means $\sin\theta\le\frac45$. & \mk{E}{1} & Graphical argument fine. Withhold if squared without noting both sides are positive. \\
+Geometry: the plank's edge is a horizontal distance $r-a$ from the axis, so $\sin\theta=\dfrac{r-a}r$. & \mk{B}{1} & \\
+$\dfrac{r-a}r\le\dfrac45\Rightarrow5r-5a\le4r\Rightarrow r\le5a$. & \mk{M}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+\draw[thick] (-2.4,0)--(2.4,0);
+\draw[thick] (-1,1) circle(1); \draw[thick] (1,1) circle(1);
+\draw[line width=2.5pt] (-0.4,1.8)--(0.4,1.8);
+\draw[dashed] (1,1)--(1,2.25); \draw[dashed] (1,1)--(0.4,1.8);
+\node at (0.84,1.48){\footnotesize$\theta$};
+\draw[->] (0.4,1.8)--(0.76,1.32) node[right]{\footnotesize$R$};
+\draw[->] (0.4,1.8)--(-0.02,1.485) node[left]{\footnotesize$F_1$};
+\draw[->] (1,0)--(1,0.5) node[left]{\footnotesize$N$};
+\draw[->] (1,0)--(0.45,0) node[above]{\footnotesize$F$};
+\draw[->] (1,1)--(1,0.65) node[right,yshift=3pt]{\footnotesize$W$};
+\node[above] at (0,1.82){\footnotesize$kW$};
+\end{tikzpicture}\\
+{\footnotesize Forces on the right-hand cylinder (the plank's weight acts on the plank).}
+\end{center}
+\begin{examnotes}
+\item $F_1$ may be written as $F$ from the start of (ii).
+\item The \ER: a clear labelled diagram usually decided whether a candidate made progress.
+\end{examnotes}
+\verified{the equilibrium equations solved symbolically for $N$; $2\sin\theta\le1+\cos\theta\iff\sin\theta\le\frac45$ on a grid; the limit $r=5a$.}
+
+%% =====================================================================
+\question{10}{Work done against resistance}
+\provenance{official}{\MS, Paper II Q10 (PDF pp.~48--49). Working written out here.}
+\qsummary{A car of mass $m$, resistance $Av^2+R$, accelerates at $a$ for distance $d$ then decelerates at $a$ for distance $d$.
+Express the work done in the first half as integrals in $x$ and $v$, then find the total work when $R>ma$ and when
+$ma-2Aad<R<ma$.}
+
+\begin{marktable}
+$F-(Av^2+R)=ma$ & \mk{B}{1} & Newton II used clearly. \\
+Work done $=\displaystyle\int_0^dF\,\dd x=\int_0^d(ma+R+Av^2)\,\dd x$. & \mk{M}{1} & AG. \\
+$a=v\dfrac{\dd v}{\dd x}$ & \mk{B}{1} & \\
+so work $=\displaystyle\int_{x=0}^{x=d}(ma+R+Av^2)\frac va\,\dd v$. & \mk{M}{1} & Change of variable. \\
+$v^2=2ax$ gives $v=w=\sqrt{2ad}$ at $x=d$, so work $=\displaystyle\int_0^w\frac{(ma+R+Av^2)v}a\,\dd v$. & \mk{B}{1} & Limits justified. AG. \\
+\mpart{(i)}
+$\left[\Bigl(m+\dfrac Ra\Bigr)\dfrac{v^2}2+\dfrac{Av^4}{4a}\right]_0^{\sqrt{2ad}}$ & \mk{M}{1} & \\
+$=mad+Rd+Aad^2$. & \mk{A}{1} & \\
+Second half: work $=\displaystyle\int_w^0\frac{(-ma+Av^2+R)v}{-a}\,\dd v$ & \mk{B}{1}\mk{B}{1} & Limits; integrand. \\
+$=-mad+Rd+Aad^2$. Total $2Aad^2+2Rd$. & \mk{A}{1} & AG. \\
+Valid because $R>ma$ means $F=Av^2+R-ma>0$ throughout. & \mk{E}{1} & \\
+\mpart{(ii)}
+$F=Av^2+R-ma$ is zero when $v=V=\sqrt{(ma-R)/A}$. & \mk{B}{1} & Critical speed. \\
+This speed is reached if $V<w$, & \mk{E}{1} & \\
+i.e. $\dfrac{ma-R}A<2ad$, i.e. $R>ma-2Aad$, which holds. & \mk{E}{1} & \\
+First half as before: $mad+Rd+Aad^2$. & \mk{B}{1} & \\
+Second half: work $=\displaystyle\int_w^V\frac{(-ma+Av^2+R)v}{-a}\,\dd v$ & \mk{M}{2} & Limits $w$ to $V$. \\
+$=\Bigl[(ma-R)\dfrac{v^2}{2a}-\dfrac{Av^4}{4a}\Bigr]_w^V$ & \mk{A}{1} & \\
+$=\dfrac{(ma-R)^2}{2Aa}-\dfrac{(ma-R)^2}{4Aa}-(ma-R)d+Aad^2$ & \mk{M}{1} & $V$, $w$ substituted. \\
+Total $=2Aad^2+2Rd+\dfrac{(ma-R)^2}{4Aa}$. & \mk{A}{1} & cao, without wrong working. AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The integrals for the two halves may be combined.
+\item The \ER: marks were lost by not communicating the details needed to ``show'' the given results.
+\end{examnotes}
+\verified{both totals by numerical integration of $\max(F,0)$ over distance for random parameters in each regime.}
+
+%% =====================================================================
+\question{11}{A projectile and two walls}
+\provenance{official}{\MS, Paper II Q11 (PDF pp.~50--51). Working written out here.}
+\qsummary{Walls of height $2a$ are $a$ apart. A particle launched at speed $\sqrt{5ag}$ just clears both: find its speed at the
+first wall, show it then travels at $45^\circ$, and find the launch distance. A second particle with the same speed passes $h>0$
+above the first wall: show it cannot clear the second.}
+
+\begin{marktable}
+\mpart{(i) Speed and angle}
+At launch: kinetic energy $\tfrac52mag$, potential $0$. & \mk{B}{1} & \\
+At the first wall: $\tfrac12mv^2$ and $2mag$. & \mk{B}{1} & \\
+$\tfrac52mag=\tfrac12mv^2+2mag$ & \mk{M}{1} & \\
+$v=\sqrt{ag}$. & \mk{A}{1} & \\
+Angle $\beta$ at the first wall; back at height $2a$: $0=v\sin\beta\,t-\tfrac12gt^2$, & \mk{M}{1} & \\
+$t=\dfrac{2v}g\sin\beta$. & \mk{A}{1} & \\
+Horizontally $a=v\cos\beta\,t=\dfrac{2v^2\sin\beta\cos\beta}g$ & \mk{M}{1} & The range formula may be quoted. \\
+$=2a\sin\beta\cos\beta$, & \mk{A}{1} & \\
+so $\sin2\beta=1$ and $\beta=45^\circ$. & \mk{A}{1} & AG. \\
+\mpart{(i) Distance}
+Horizontal speed constant: $\sqrt{5ag}\cos\alpha=\sqrt{ag}\cos45^\circ$ & \mk{M}{1} & \\
+$\cos\alpha=\dfrac1{\sqrt{10}}$, & \mk{A}{1} & \\
+$\sin\alpha=\dfrac3{\sqrt{10}}$, $\tan\alpha=3$. & \mk{A}{1} & \\
+Trajectory: $y=x\tan\alpha-\dfrac{gx^2\sec^2\alpha}{2u^2}$, & \mk{M}{1} & Or $s=ut+\frac12at^2$ in $t$. \\
+so $2a=3x-\dfrac{x^2}a$, $(x-a)(x-2a)=0$, & \mk{A}{1} & \\
+and the first wall is met first: $x=a$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\tfrac12\cdot5ag=\tfrac12v^2+(2a+h)g$ & \mk{M}{1} & \\
+$v^2=ag-2gh$. & \mk{B}{1} & \\
+Origin at the top of the first wall, angle $\beta$ there: at the second wall the height above the wall tops is
+$y=h+a\tan\beta-\dfrac{ga^2(1+\tan^2\beta)}{2v^2}$. & \mk{M}{1} & Trajectory equation or equivalent. \\
+$y=0$ is the quadratic $-ga^2\tan^2\beta+2av^2\tan\beta+2hv^2-ga^2=0$, with discriminant $4a^2v^4+4ga^2(2hv^2-ga^2)$ & \mk{M}{1} & Or maximise over $\tan\beta$. \\
+$=-8a^3g^2h<0$. So $y$ never vanishes (and is negative): the second wall is not cleared. & \mk{A}{1} & Clearly negative. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the particle passes over the first wall only if $v^2>0$, i.e. $h<a/2$. As the quadratic in $\tan\beta$ has a
+negative leading coefficient and no roots, $y<0$ for every $\beta$.
+\item The \ER: symmetry arguments for (ii) usually lacked rigour.
+\end{examnotes}
+\verified{speed, angle and distance by simulating the trajectory; the discriminant; no launch angle from any distance clears both walls after passing $h$ above the first.}
+
+%% =====================================================================
+\question{12}{Two anglers}
+\provenance{official}{\MS, Paper II Q12 (PDF p.~52). Working written out here, with the factor $T$ that the database wording needs.}
+\qsummary{Adam's and Eve's catches are independent Poisson variables with parameters $\lambda t$, $\mu t$ in time $t$. Show the total
+is Poisson; show Adam's share of a total of $k$ is binomial; find $\mathrm P$(Adam catches first) and the expected time until both
+have caught a fish.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(X+Y=n)=\displaystyle\sum_{r=0}^n\Prob(X=r)\Prob(Y=n-r)$ & \mk{B}{2} & \\
+$=\displaystyle\sum_{r=0}^n\frac{\ee^{-\lambda T}(\lambda T)^r}{r!}\cdot\frac{\ee^{-\mu T}(\mu T)^{n-r}}{(n-r)!}$ & \mk{B}{1} & \\
+$=\dfrac{\ee^{-\lambda T}\ee^{-\mu T}T^n}{n!}\displaystyle\sum_{r=0}^n\frac{n!}{r!(n-r)!}\lambda^r\mu^{n-r}$ & \mk{M}{1} & Towards a binomial coefficient. \\
+$=\dfrac{\ee^{-(\lambda+\mu)T}T^n}{n!}\displaystyle\sum_{r=0}^n\binom nr\lambda^r\mu^{n-r}$ & \mk{B}{1} & Coefficient identified. \\
+$=\dfrac{\ee^{-(\lambda+\mu)T}\bigl((\lambda+\mu)T\bigr)^n}{n!}$, & \mk{B}{1} & \\
+which is $\mathrm{Po}\bigl((\lambda+\mu)T\bigr)$. & \mk{E}{1} & Recognised, parameter stated. \\
+\mpart{(ii)}
+$\Prob(X=r\mid X+Y=k)=\dfrac{\Prob(X=r)\,\Prob(Y=k-r)}{\Prob(X+Y=k)}$ & \mk{M}{2} & May be implied. \\
+$=\dfrac{\frac{\ee^{-\lambda T}(\lambda T)^r}{r!}\cdot\frac{\ee^{-\mu T}(\mu T)^{k-r}}{(k-r)!}}{\frac{\ee^{-(\lambda+\mu)T}((\lambda+\mu)T)^k}{k!}}$ & \mk{A}{1} & \\
+$=\dbinom kr\Bigl(\dfrac\lambda{\lambda+\mu}\Bigr)^r\Bigl(\dfrac\mu{\lambda+\mu}\Bigr)^{k-r}$, & \mk{A}{1} & \\
+so it is $\mathrm B\Bigl(k,\dfrac\lambda{\lambda+\mu}\Bigr)$. & \mk{E}{1} & Parameters stated. \\
+\mpart{(iii)}
+This is the case $r=1$, $k=1$ of (ii): & \mk{M}{2} & May be implied by the answer. \\
+probability $\dfrac\lambda{\lambda+\mu}$. & \mk{A}{1} & \\
+\mpart{(iv)}
+If Adam is first, wait for the first fish, then for Eve: $\dfrac1{\lambda+\mu}+\dfrac1\mu$. & \mk{B}{2} & Or the Eve-first case, clearly identified. \\
+$\E(\text{time})=\E(\ldots\mid\text{Adam first})\Prob(\text{Adam first})+\E(\ldots\mid\text{Eve first})\Prob(\text{Eve first})$ & \mk{M}{2} & \\
+$=\Bigl(\dfrac1{\lambda+\mu}+\dfrac1\mu\Bigr)\dfrac\lambda{\lambda+\mu}+\Bigl(\dfrac1{\lambda+\mu}+\dfrac1\lambda\Bigr)\dfrac\mu{\lambda+\mu}
+=\dfrac1\lambda+\dfrac1\mu-\dfrac1{\lambda+\mu}$. & \mk{A}{1} & Simplification not required. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the official scheme writes $\ee^{-\lambda}\lambda^r/r!$ and $\mathrm{Po}(\lambda+\mu)$, with no $T$. That matches
+$\lambda$, $\mu$ being the parameters for the whole interval. With the database's redrafted wording, $\mathrm{Po}((\lambda+\mu)T)$ is
+the correct parameter; the $T$'s cancel in (ii). The sat paper's wording was not available to this project.
+\item Check for (iv): the answer is $\E(\max(T_A,T_E))=\frac1\lambda+\frac1\mu-\E(\min)$.
+\item The \ER: the least popular question on the paper.
+\end{examnotes}
+\verified{the convolution and the conditional distribution numerically; (iii) and (iv) by exact integration and simulation.}
+
+%% =====================================================================
+\question{13}{Trying keys}
+\provenance{official}{\MS, Paper II Q13 (PDF p.~53). Working written out here.}
+\qsummary{One of $n\ge2$ keys opens a door. Find the expected number of attempts when a failed key is (1) replaced, (2) set aside,
+(3) replaced together with an extra wrong key; for (3) show $\Prob(k)=\frac{n-1}{(n+k-1)(n+k-2)}$ and that the mean is infinite.}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(\text{success at attempt }k)=\dfrac1n\Bigl(1-\dfrac1n\Bigr)^{k-1}$ & \mk{M}{1}\mk{A}{1} & M1 for a geometric attempt. \\
+With $p=\frac1n$, $q=1-p$: $\E=p+2pq+3pq^2+\cdots$ & \mk{M}{1} & \\
+$=p(1+2q+3q^2+\cdots)=p(1-q)^{-2}$ & \mk{M}{1} & Binomial expansion. \\
+$=\dfrac1p=n$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\Prob(k)=\dfrac1n$ for $k=1,\ldots,n$. & \mk{B}{1} & \\
+$\E=\dfrac1n+\dfrac2n+\cdots+\dfrac nn$ & \mk{M}{1} & \\
+$=\dfrac{n+1}2$. & \mk{M}{1}\mk{A}{1} & Arithmetic series. \\
+\mpart{(iii)}
+$\Prob(k)=\dfrac{n-1}n\times\dfrac n{n+1}\times\dfrac{n+1}{n+2}\times\cdots\times\dfrac{n+k-3}{n+k-2}\times\dfrac1{n+k-1}$ &
+\mk{M}{1}\mk{A}{1} & Pattern from first cases is enough; condone $k=1$ unchecked. \\
+$=\dfrac{n-1}{(n+k-2)(n+k-1)}$. & \mk{M}{1} & Telescoping (or induction). AG. \\
+$=(n-1)\Bigl(\dfrac1{n+k-2}-\dfrac1{n+k-1}\Bigr)$. & \mk{M}{2}\mk{A}{1} & Partial fractions (may be seen later). \\
+$\E=(n-1)\displaystyle\sum_{k=1}^\infty\Bigl(\frac k{n+k-2}-\frac k{n+k-1}\Bigr)$ & \mk{M}{1} & \\
+$=(n-1)\Bigl[\dfrac1{n-1}+\dfrac1n+\dfrac1{n+1}+\cdots\Bigr]$ & \mk{M}{1}\mk{A}{1} & Telescoping. \\
+$=(n-1)\Bigl(\displaystyle\sum_{r=1}^\infty\frac1r-\sum_{r=1}^{n-2}\frac1r\Bigr)$, & \mk{B}{1} & \\
+an infinite sum minus a finite one, so the expected number is infinite. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: a rigorous version of the last step uses partial sums:
+$\sum_{k=1}^N k\,\Prob(k)=(n-1)\Bigl(\sum_{k=1}^N\frac1{n+k-2}-\frac N{n+N-1}\Bigr)\to\infty$.
+\item The \ER: telescoping fractions were a common weak point.
+\end{examnotes}
+\verified{the three probability distributions by exact rationals; the means in (i) and (ii); the partial-sum identity and growth for (iii).}
+
+\end{document}
