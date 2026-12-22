@@ -1,0 +1,633 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2006}{II}{https://step.maths.org/sites/default/files/stepdbquestions/06/06-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/06/06-S2.tex}
+\newcommand{\MS}{UCLES, \emph{STEP Mathematics Paper II (9470), June 2006: mark scheme} (three files, ``2006 SII MS1--MS3'')}
+\newcommand{\HA}{OCR, \emph{STEP Hints and Answers, June 2006} (9465, 9470, 9475)}
+
+%% WORK IN PROGRESS (2006 thread, paused 2026-12-21 14:00 Dublin): all 14 questions; front-matter text, summary table, contents still to add.
+%% Sources: MS1 = Q1, Q2, Q9-Q13; MS2 = Q14, Q6, Q8, Q7, Q5, Q4; MS3 = Q3. Text extraction drops
+%% relation symbols (neq, geq): read the page images (pdftoppm) for every inequality.
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 2006}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/06/06-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (three typed PDFs, 19 pages: MS1 has
+Q1, Q2, Q9--Q13; MS2 has Q14, Q6, Q8, Q7, Q5, Q4; MS3 has Q3). It is not on the Cambridge website; a copy is in the STEP Support
+Programme's public Google Drive folder of past mark schemes (\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt},
+files ``2006 SII MS1.pdf'', ``MS2'', ``MS3''). Every page was read. Every mark, its type and every marker note below come from that
+scheme. The scheme gives outline working, so the full working shown here was written for this project and checked against the scheme
+and against the official \HA{} (52 pages; Paper II hints on printed pp.~13--20), at
+\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2006\%20Hints\%20and\%20Answers.pdf}.
+Every final answer agrees with both, except that the booklet's Q5(i) answer reads ``$\frac32n(n-1)$'' where the area is $\frac32(n-1)$ (verified; see the notes). Notes marked ``project note'' are this project's additions, not Cambridge's. Every final answer
+and key intermediate result was also checked by computer algebra, exact arithmetic, exhaustive enumeration or numerical computation
+(\texttt{2006/verify/verify\_2006\_S2.py}, 79 checks, all pass).
+
+\textbf{Marking.} Each question is marked out of 20; the six best answers count. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{85}{60}{49}{31}{12.9&41.4&57.2&82.4}{Source: official \HA, Report on the Components, ``Unit Threshold Marks'' (report p.~15). Full reference and URL: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and notes on the questions}
+The questions were read from the database's \LaTeX{} source (\texttt{06-S2.tex}), downloaded directly. In 2006 Paper II has
+\textbf{fourteen} questions (eight pure, three mechanics, three probability and statistics). Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q6(i), text missing from the database.} The official scheme gives 3 marks in (i) for taking $y=z=14$, getting
+$(x+56)^2=9(x^2+392)$ and solving to $x=7$, and the official Hints and Answers give ``(i) $x=7$''. The database text (and the PMT copy) of
+(i) asks only for the inequality: a sentence of the original seems to be lost. See the note at Q6.
+\item \textbf{Q6(ii), slip in the official scheme.} It prints 10 as the part total but lists 9 marks; with 10 the question would total 21.
+The 9 listed marks are used.
+\item \textbf{Q4(i), Q13(i): small slips in the official scheme} (limits ``$(0,\pi/2)$'' for $(0,\pi)$; ``$\Prob_4(1)=\frac2{24}$'' for $\Prob_4(4)$). Corrected.
+\item \textbf{Q5(i), Hints and Answers slip.} The booklet's answer line reads ``$\frac32n(n-1)$'' (checked on the page image, printed p.~17). The scheme's $\frac32(n-1)$ is right: $3\int_1^n(x-\lfloor x\rfloor)\,\dd x=\frac32(n-1)$ (verified for $n\le12$).
+\item \textbf{Q12.} The ``approximately $\frac15$'' rests on the rounded mean 3 and $\ee^3\approx20$; the exact probability is $0.144$.
+A Normal approximation loses one mark.
+\item \textbf{Q11, last part.} The scheme says the resultant force is ``in the direction of the initial velocity''; it is along that line
+but backwards, so the particle returns to $O$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+\textbf{G}: graph mark (used by the official 2006 scheme): an independent mark for a feature of a sketch.
+
+\smallskip
+General principles (from the scheme): a correct method other than the one shown earns full credit, with marks for equivalent stages;
+the scheme lists alternative allocations for several questions, reproduced below. Where the question gives an answer (AG), the final
+A mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & A sequence $u_{n+1}=k-36/u_n$ & (a) $k=20$; (b) $k=0$; (c) $k=\pm6\sqrt2$; (ii) $\ell=36$.\\
+2 & Bounds for e and a turning point & $\frac83<\ee<\frac{67}{24}$; $y'$ changes sign $-\to+$ in $(\frac12,1)$ (minimum at $x\approx0.538$), then a maximum in $(1,\frac54)$.\\
+3 & Powers of $5+\sqrt{24}$ & $9602$; $(5+\sqrt{24})^4=9601.9999$ (4 d.p.); (ii) bound $(2N-\frac12)^{-k}$.\\
+4 & Integrals via $x\mapsto\pi-x$ & (i) $\frac14\pi\ln3$; (ii) $-\frac12\pi\ln3$; (iii) $\pi\ln\frac43$.\\
+5 & Areas with the floor function & (i) $\frac32(n-1)$; (ii) $\frac16(n-1)(3n+11)$.\\
+6 & Cauchy--Schwarz & equality iff $(x,y,z)=\lambda(a,b,c)$; (i) $x=7$; (ii) $p=24$, $q=6$, $r=1$.\\
+7 & Tangents to an ellipse & $Q=\bigl(\frac{(1-k)a}{1+k},b\bigr)$; $PQ$: $y=-\frac{(1-k^2)b}{2ka}x+\frac{b(1+k^2)}{2k}$; holds for $k=0$ and $k=1$.\\
+8 & Lines in a trapezium & $\vect d=\frac{\vect c}{1-\lambda}$, $\vect e=\frac13\vect a$, $\vect f=\vect c+\frac12\lambda\vect a$, $\vect g=\frac{2\lambda\vect a+2\vect c}{2+3\lambda}$, $\vect h=\frac25\vect a$; $OH:HA=2:3$.\\
+9 & Ladder on a table & (i) slipping needs $\lambda=6+\frac3k>6$; (ii) tilts about $H$ first, at $\frac{11}3a$ up the ladder (slip at $5a$).\\
+10 & Three particles & $0<k<\frac32$; time $\frac{60d}{13u}$.\\
+11 & Projectile against the wind & $OA=\frac{2u^2\sin\theta}{g^2}(g\cos\theta-f\sin\theta)$; $\alpha=\arctan\frac g{2f}$; $f=g$: straight up and back along the $45^\circ$ line.\\
+12 & Three bowlers & (i) $\frac3{10}$; (ii) mean $\approx3$; Poisson; $\Prob(W\ge5)\approx\frac15$.\\
+13 & Choosing an ice-cream & $\Prob_4=\frac{11}{24},\frac7{24},\frac16,\frac1{12}$; $\Prob_n(1)=\frac1n\sum_{r=1}^{n-1}\frac1r$.\\
+14 & Density $\lambda/(x\ln x)$ & (i) $\lambda=-\frac1{\ln2}$; (ii) $b=a^{\ee}$; (iii) $\ln\frac43\approx\frac{31}{108}$; (iv) 0.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{A sequence defined by a M\"obius map}
+\provenance{official}{\MS, MS1 Q1: mark allocation and marker notes. Working written out in full here.}
+\qsummary{$u_1=2$, $u_{n+1}=k-36/u_n$. (i) Find $k$ for which the sequence is constant, has period 2, has period 4.
+(ii) For $k=37$ show $u_n\ge2$ for all $n$ and, given that it converges, find the limit.}
+
+\begin{marktable}
+\mpart{(i)(a) Constant}
+$u_2=u_1$: $k-18=2$, so $k=20$. & \mk{B}{1} & \\
+\mpart{(i)(b) Period 2}
+$u_3=k-\dfrac{36}{k-18}=\dfrac{k^2-18k-36}{k-18}$. & \mk{M}{1}\mk{A}{1} & M1 for an attempt at $u_3$, at least as far as $k-\frac{36}{k-18}$; A1 simplified form at some stage. \\
+$u_3=2$: $k^2-18k-36=2k-36$, i.e.\ $k(k-20)=0$; $k\ne20$ (that sequence is constant), so $k=0$. & \mk{M}{1}\mk{A}{1} & Condone no reason for $k\ne20$; penalise if both offered. $k=0$ may be seen at once ($x\mapsto -36/x$ is self-inverse): all 4 marks. \\
+\mpart{(i)(c) Period 4}
+$u_4=\dfrac{k^3-18k^2-72k+648}{k^2-18k-36}$. & \mk{M}{1}\mk{A}{1} & M marks are for single-fraction attempts. \\
+$u_5=\dfrac{k^4-18k^3-108k^2+1296k+1296}{k^3-18k^2-72k+648}$. & \mk{M}{1}\mk{A}{1} & \\
+$u_5=2$ (with $u_2\ne2$, $u_3\ne2$): clearing denominators, & \mk{M}{1} & Equate their $u_5$ to 2 and attempt to solve the polynomial. \\
+$k^4-20k^3-72k^2+1440k=0$. & \mk{A}{1} & Must be simplified. \\
+$k(k-20)(k^2-72)=0$, so $k=\pm6\sqrt2$. & \mk{M}{1}\mk{A}{1} & M1 good factorisation attempt. \\
+$k=0$ and $k=20$ are rejected: they give a constant sequence or one of period 2, not 4. & \mk{B}{1} & Earned earlier if they noted $u_2\ne2$, $u_3\ne2$. \\
+\mpart{(ii) $k=37$}
+If $u_n\ge2$ then $\dfrac{36}{u_n}\le18$, so $u_{n+1}=37-\dfrac{36}{u_n}\ge19>2$. & \mk{M}{1} & Must be a general process. \\
+Since $u_1=2$, by induction $u_n\ge2$ for all $n$. & \mk{A}{1} & Convincing. \\
+At the limit $\ell=37-\dfrac{36}{\ell}$, so $\ell^2-37\ell+36=0$, & \mk{M}{1}\mk{A}{1} & A1 for the quadratic. \\
+$(\ell-1)(\ell-36)=0$; the terms are all $\ge2>1$, so $\ell=36$. & \mk{M}{1}\mk{A}{1} & M1 solving; A1 correct limit with reasonable justification. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Part totals in the official scheme: (a) 1, (b) 4, (c) 9, (ii) 6.
+\item Project note: $u_2=k-18$, so $k=\pm6\sqrt2$ gives $u_2\ne2$ and $u_3\ne2$; the period is exactly 4.
+\end{examnotes}
+\verified{$u_3,u_4,u_5$ as rational functions of $k$; the quartic and its roots; $k=\pm6\sqrt2$ gives exact period 4; $k=37$ iteration tends to 36.}
+
+%% =====================================================================
+\question{2}{Bounds for e and a turning point}
+\provenance{official}{\MS, MS1 Q2: mark allocation and marker notes. Working written out in full here.}
+\qsummary{Use the series for $\ee^x$ to show $\ee>\frac83$; show $n!>2^n$ for $n\ge4$ and deduce $\ee<\frac{67}{24}$. Show that
+$y=3\ee^{2x}+14\ln(\frac43-x)$ has a minimum between $x=\frac12$ and $x=1$, and sketch the curve.}
+
+\begin{marktable}
+\mpart{Bounds for e}
+$\ee=1+1+\frac1{2!}+\frac1{3!}+\cdots>1+1+\frac12+\frac16=\frac83$ (all later terms positive). & \mk{M}{1}\mk{A}{1} & \\
+$n=4$: $4!=24>16=2^4$. & \mk{B}{1} & \\
+For $n=4+j$: $n!=4!\times5\times6\times\cdots\times(4+j)>24\times2^j>2^{4+j}$, each extra factor exceeding 2. & \mk{B}{1} & Convincing explanation; or induction: $(k+1)!=(k+1)k!>(k+1)2^k>2\cdot2^k$ (M1 A1 for these 2 marks). \\
+$\ee=\frac83+\sum_{n\ge4}\frac1{n!}<\frac83+\sum_{n\ge4}\frac1{2^n}$, & \mk{M}{1}\mk{A}{1} & M1 use of the result in the series; A1 correct. Other starting points equally acceptable. \\
+$\sum_{n\ge4}2^{-n}$ is a GP, first term $\frac1{16}$, ratio $\frac12$; & \mk{B}{1} & \\
+sum $\frac18$, so $\ee<\frac83+\frac18=\frac{67}{24}$. & \mk{B}{1} & AG. \\
+\mpart{The turning point}
+$\dfrac{\dd y}{\dd x}=6\ee^{2x}-\dfrac{14}{\frac43-x}=6\ee^{2x}-\dfrac{42}{4-3x}$. & \mk{B}{1} & \\
+Test the sign of $y'$ at $x=\frac12$ and $x=1$. & \mk{M}{1} & \\
+$x=\frac12$: $y'=6\ee-\frac{84}5<6\cdot\frac{67}{24}-16.8=16.75-16.8<0$. & \mk{dM}{1}\mk{A}{1} & dM1 use of $\ee<\frac{67}{24}$; A1 correct conclusion with correct number work. \\
+$x=1$: $y'=6\ee^2-42>6\cdot\frac{64}9-42=42\tfrac23-42>0$. & \mk{dM}{1}\mk{A}{1} & dM1 use of $\ee>\frac83$. \\
+$y'$ is continuous on $x<\frac43$ and changes sign, so $y'=0$ somewhere in $(\frac12,1)$; & \mk{B}{1} & Explanation (change of sign and continuity). \\
+$y'$ goes from negative through 0 to positive: a minimum. & \mk{B}{1} & \\
+\mpart{The sketch}
+Test $y'$ beyond the minimum, e.g.\ at $x=\frac54$: $y'=6\ee^{2.5}-168$. & \mk{M}{1} & $y(1)>0$ may be taken as read. \\
+$\ee^{2.5}<3^2\sqrt3<9\times2=18$, so $y'<108-168=-60<0$. & \mk{dM}{1}\mk{A}{1} & dM1 use of e.g.\ $\ee<3$, $\sqrt3<2$; A1 correct conclusion. \\
+So $y'$ goes $+,0,-$ between $x=1$ and $x=\frac54$: a maximum turning point; then $y\to-\infty$ as $x\to\frac43^-$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Part totals in the official scheme: 2, 2, 4, 8, 4.
+\end{examnotes}
+\verified{$\ee$ bounds; $n!>2^n$ for $4\le n\le30$; numeric $y'$ at $\frac12,1,\frac54$; the two roots of $y'=0$ in $(\frac12,1)$ and $(1,\frac54)$.}
+
+%% =====================================================================
+\question{3}{Powers of $5+\sqrt{24}$ near integers}
+\provenance{official}{\MS, MS3 (Q3): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{(i) Show $(5+\sqrt{24})^4+(5+\sqrt{24})^{-4}$ is an integer, that $0.1<(5+\sqrt{24})^{-1}<\frac2{19}<0.11$, and hence
+find $(5+\sqrt{24})^4$ to 4 d.p. (ii) For integer $N>1$ show $(N+\sqrt{N^2-1})^k$ is within $(2N-\frac12)^{-k}$ of the nearest integer.}
+
+\begin{marktable}
+\mpart{(i) The integer}
+$\dfrac1{5+\sqrt{24}}=5-\sqrt{24}$ (difference of two squares: $25-24=1$), so the sum is $(5+\sqrt{24})^4+(5-\sqrt{24})^4$. & \mk{B}{1} & \\
+Binomial expansion of at least one: $(5+\sqrt{24})^4=5^4+4\cdot5^3\sqrt{24}+6\cdot5^2\cdot24+4\cdot5\cdot24\sqrt{24}+24^2$; & \mk{M}{1}\mk{A}{1} & \\
+$(5-\sqrt{24})^4$ is the same with the $\sqrt{24}$ terms negated. & \mk{B}{1} & ft. \\
+Adding: $2(5^4+6\cdot5^2\cdot24+24^2)=2(625+3600+576)=9602$, an integer. & \mk{A}{1} & A1 (or B1) for a convincing explanation that the result must be an integer. \\
+\mpart{(i) The bounds}
+$5+\sqrt{24}<5+5=10$ \ and \ $5+\sqrt{24}>5+\sqrt{20.25}=\frac{19}2$. & \mk{B}{1}\mk{B}{1} & \\
+So $\frac1{10}<\frac1{5+\sqrt{24}}<\frac2{19}$; and $\frac2{19}<\frac{11}{100}$ since $200<209$. & \mk{B}{1} & \\
+\mpart{(i) Four decimal places}
+$0.1^4<(5-\sqrt{24})^4<0.11^4$, i.e.\ $0.0001<(5-\sqrt{24})^4<0.00014641$, & \mk{M}{1} & Complete method, using both sides of the inequality. \\
+so $9601.9999>9602-(5-\sqrt{24})^4=(5+\sqrt{24})^4>9601.99985$. & \mk{A}{1} & Correct number work. \\
+Hence $(5+\sqrt{24})^4=9601.9999$ to 4 d.p. & \mk{A}{1} & Correct and completely convincing. \\
+\mpart{(ii)}
+$(N+\sqrt{N^2-1})^k+\dfrac1{(N+\sqrt{N^2-1})^k}=(N+\sqrt{N^2-1})^k+(N-\sqrt{N^2-1})^k=M$, an integer, & \mk{M}{1}\mk{A}{1}\mk{B}{1} & For the B1 they must explain why $M$ is an integer (e.g.\ binomial theorem: odd powers of $\sqrt{N^2-1}$ cancel). \\
+$N-\sqrt{N^2-1}$ is positive, and the reciprocal of a number $>1$, & \mk{B}{1} & \\
+so $(N-\sqrt{N^2-1})^k\to0^+$ as $k\to\infty$. & \mk{B}{1} & \\
+$2N-\frac12<N+\sqrt{N^2-1}<2N$, so $\dfrac1{2N-\frac12}>N-\sqrt{N^2-1}>\dfrac1{2N}$. & \mk{M}{1}\mk{A}{1} & Project note: $\sqrt{N^2-1}>N-\frac12$ because $N^2-1>N^2-N+\frac14$ for $N>\frac54$. \\
+So $(N+\sqrt{N^2-1})^k=M-(N-\sqrt{N^2-1})^k$ differs from the integer $M$ & \mk{M}{1} & \\
+by less than $\bigl(2N-\frac12\bigr)^{-k}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for the integer (official): $x^4+x^{-4}=\bigl[(x^2+x^{-2})\bigr]^2-2$ with $x^2+x^{-2}=(x+x^{-1})^2-2=10^2-2=98$, giving $98^2-2=9602$:
+M1 A1, M1 A1, then A1 (or B1) for the integer explanation.
+\item Part totals in the official scheme: (i) 5, 3, 3; (ii) 9.
+\item Project note: since $0<M-(N+\sqrt{N^2-1})^k<\frac12$, $M$ is indeed the \emph{nearest} integer.
+\end{examnotes}
+\verified{$(5+\sqrt{24})^4+(5-\sqrt{24})^4=9602$; the bounds; $(5+\sqrt{24})^4=9601.99989585\ldots$; the (ii) inequality for $2\le N\le20$, $1\le k\le10$.}
+
+%% =====================================================================
+\question{4}{Integrals using $x\mapsto\pi-x$}
+\provenance{official}{\MS, MS2 Q4 (pp.~8--9): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{Show by $x=\pi-t$ that $\int_0^\pi x\f(\sin x)\,\dd x=\frac12\pi\int_0^\pi\f(\sin x)\,\dd x$. Evaluate
+$\int\frac{x\sin x}{3+\sin^2x}\,\dd x$ over $[0,\pi]$ and $[0,2\pi]$, and $\int_0^\pi\frac{x|\sin2x|}{3+\sin^2x}\,\dd x$.}
+
+\begin{marktable}
+\mpart{The given result}
+$x=\pi-t$, $\dd x=-\dd t$, limits $0,\pi\to\pi,0$: $\displaystyle\int_0^\pi x\f(\sin x)\,\dd x=\int_\pi^0(\pi-t)\f(\sin t)(-\dd t)$ & \mk{M}{1} & Full substitution (note $\sin(\pi-t)=\sin t$). \\
+$\displaystyle=\pi\int_0^\pi\f(\sin t)\,\dd t-\int_0^\pi t\f(\sin t)\,\dd t$, & \mk{M}{1} & Splitting into two integrals. \\
+so $2\displaystyle\int_0^\pi x\f(\sin x)\,\dd x=\pi\int_0^\pi\f(\sin x)\,\dd x$. & \mk{A}{1} & AG. \\
+\mpart{(i)}
+$\displaystyle I_1=\tfrac12\pi\int_0^\pi\frac{\sin x}{3+\sin^2x}\,\dd x=\tfrac12\pi\int_0^\pi\frac{\sin x}{4-\cos^2x}\,\dd x$. & \mk{B}{1} & Use of the result above. \\
+$c=\cos x$, $\dd c=-\sin x\,\dd x$, $x:0\to\pi$ gives $c:1\to-1$: $\displaystyle I_1=\tfrac12\pi\int_{-1}^1\frac{\dd c}{4-c^2}$. & \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle=\tfrac12\pi\int_{-1}^1\frac{\dd c}{(2-c)(2+c)}=\tfrac18\pi\int_{-1}^1\Bigl(\frac1{2-c}+\frac1{2+c}\Bigr)\dd c$ & \mk{M}{1}\mk{A}{1} & M1 use of partial fractions (or the formula book); A1 correct. \\
+$\displaystyle=\tfrac18\pi\Bigl[\ln\frac{2+c}{2-c}\Bigr]_{-1}^1=\tfrac18\pi(\ln3-\ln\tfrac13)$ & \mk{A}{1} & \\
+$=\tfrac14\pi\ln3$ \ (or $\tfrac12\pi\tanh^{-1}\tfrac12$). & \mk{A}{1} & \\
+\mpart{(ii)}
+$\displaystyle\int_0^{2\pi}=\int_0^\pi+\int_\pi^{2\pi}=\tfrac14\pi\ln3+I$. & \mk{B}{1} & \\
+In $I$ put $x=\pi+y$: $\sin x=-\sin y$, $\displaystyle I=\int_0^\pi\frac{(\pi+y)(-\sin y)}{3+\sin^2y}\,\dd y$ & \mk{M}{1} & Substitution. \\
+$\displaystyle=-\pi\int_0^\pi\frac{\sin y}{3+\sin^2y}\,\dd y-\int_0^\pi\frac{y\sin y}{3+\sin^2y}\,\dd y$ & \mk{dM}{1} & Splitting. \\
+$=-\pi\cdot\tfrac12\ln3-\tfrac14\pi\ln3$, \ using $\int_0^\pi\frac{\sin y}{3+\sin^2y}\dd y=\frac12\ln3$ from (i). & \mk{A}{1} & Use of previous results. \\
+Answer: $\tfrac14\pi\ln3-\tfrac34\pi\ln3=-\tfrac12\pi\ln3$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$|\sin2(\pi-x)|=|\sin2x|=2\sin x|\cos x|$ on $[0,\pi]$, so the result applies: the integral is
+$\displaystyle\pi\int_0^\pi\frac{\sin x|\cos x|}{4-\cos^2x}\,\dd x$. & \mk{B}{1} & Use of the given result. \\
+$\displaystyle=\pi\int_0^{\pi/2}\frac{\sin x\cos x}{4-\cos^2x}\,\dd x+\pi\int_{\pi/2}^\pi\frac{-\sin x\cos x}{4-\cos^2x}\,\dd x$ & \mk{M}{1}\mk{B}{1} & M1 substitution or equivalent; B1 splitting into two ranges. \\
+$\displaystyle=\pi\int_0^1\frac{c}{4-c^2}\,\dd c+\pi\int_0^{-1}\frac{c}{4-c^2}\,\dd c$ & \mk{dM}{1} & Or equivalent. \\
+$=\tfrac12\pi\bigl[-\ln(4-c^2)\bigr]_0^1+\tfrac12\pi\bigl[\ln(4-c^2)\bigr]_{-1}^0=\tfrac12\pi\ln\tfrac43+\tfrac12\pi\ln\tfrac43=\pi\ln\tfrac43$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (ii) (official): put $x=2\pi-y$ in $I$, giving $I=-2\pi\cdot\frac12\ln3+\frac14\pi\ln3$; same marks.
+\item Official scheme slip: in (i) it writes the limits change as ``$(0,\pi/2)\to(1,-1)$''; it means $(0,\pi)\to(1,-1)$.
+\item Part totals in the official scheme: 3, 7, 5, 5.
+\end{examnotes}
+\verified{All three integrals by numerical quadrature against $\frac14\pi\ln3$, $-\frac12\pi\ln3$, $\pi\ln\frac43$; the given identity for several $\f$.}
+
+%% =====================================================================
+\question{5}{Areas with the floor function}
+\provenance{official}{\MS, MS2 Q5 (pp.~5--7): sketch marks, three methods and their marks. Working written out in full here.}
+\qsummary{(i) Sketch $y=x^2+3x-1$ and $y=x^2+3\lfloor x\rfloor-1$ for $1\le x\le3$ and find the area between them for $1\le x\le n$.
+(ii) The same for $y=x^2+3x-1$ and $y=\lfloor x\rfloor^2+3\lfloor x\rfloor-1$; show the area is $\frac16(n-1)(3n+11)$.}
+
+\begin{marktable}
+\mpart{(i) Sketch}
+The usual parabola $y=x^2+3x-1$. & \mk{G}{1} & \\
+Pieces of parabola for $y=x^2+3\lfloor x\rfloor-1$, each a translate of $y=x^2$ shifted down, meeting the first curve at the integers. & \mk{G}{1} & \\
+Obvious discontinuities (jumps of 3) at the integers. & \mk{G}{1} & Vertical broken lines are fine. \\
+\mpart{(i) Area (Method I)}
+Area under $y=x^2+3x-1$: $\bigl[\frac13x^3+\frac32x^2-x\bigr]_1^n$ & \mk{M}{1} & Decent integration attempt. \\
+$=\frac13(n^3-1)+\frac32(n^2-1)-(n-1)=\frac16(n-1)(2n^2+11n+5)$. & \mk{A}{1} & Any form. \\
+Area under $y=x^2+3\lfloor x\rfloor-1$: $\bigl[\frac13x^3\bigr]_1^n+[2x]_1^2+[5x]_2^3+\cdots+[(3n-4)x]_{n-1}^n$ & \mk{M}{1} & Must include an attempt to deal with the $\lfloor\ \rfloor$ parts. \\
+$=\frac13(n^3-1)+\{2+5+8+\cdots+(3n-4)\}$, an AP & \mk{dM}{1} & Identification of the AP sum. \\
+$=\frac13(n^3-1)+\frac12(n-1)(3n-2)=\frac16(n-1)(2n^2+11n-4)$. & \mk{A}{1} & \\
+Difference: $\frac16(n-1)\times9=\frac32(n-1)$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{(ii) Sketch}
+Horizontal line segments for $y=\lfloor x\rfloor^2+3\lfloor x\rfloor-1$, touching the parabola at their left ends. & \mk{G}{1} & Parabola as before. \\
+Obvious discontinuities at the integers. & \mk{G}{1} & \\
+\mpart{(ii) Area (Method I)}
+The step function is a sum of rectangles of unit width: & \mk{M}{1} & \\
+area $=\sum_{r=1}^{n-1}(r^2+3r-1)$ & \mk{A}{1} & Ignore limits here. \\
+$=\sum r^2+3\sum r-\sum1$ & \mk{M}{1} & Splitting into separate series. \\
+$=\frac16(n-1)n(2n-1)+\frac32n(n-1)-(n-1)$ & \mk{A}{1}\mk{A}{1} & A1 first series; A1 the other two. \\
+$=\frac16(n-1)(2n^2+8n-6)$. & \mk{A}{1} & \\
+Difference: $\frac16(n-1)\bigl[(2n^2+11n+5)-(2n^2+8n-6)\bigr]=\frac16(n-1)(3n+11)$. & \mk{M}{1}\mk{A}{1} & AG; must use their previous result. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{(i) Method II} (official): $\int_1^n(y_1-y_2)\,\dd x=3\int_1^n(x-\lfloor x\rfloor)\,\dd x$ (M2 A1); $x-\lfloor x\rfloor$ gives a unit
+triangle of area $\frac12$ between consecutive integers (M1 A1); answer $3(n-1)\cdot\frac12=\frac32(n-1)$ (M1 A1). Total 7.
+\item \textbf{(ii) Method II} (official): $\int_1^n(y_3-y_4)\,\dd x=\int x^2-\int\lfloor x\rfloor^2+3\int(x-\lfloor x\rfloor)$ (M2);
+$\frac13(n^3-1)$ (A1, possibly ft from (i)); $-\sum_1^{n-1}r^2$ (M1); $+\frac32(n-1)$ (A1 ft (i)); $\sum r^2$ formula used (dM1), correct (A1);
+$\frac16(n-1)(3n+11)$ legitimately (A1). Total 8.
+\item \textbf{(ii) Method III} (official): each strip $\int_k^{k+1}(x^2+3x-1)\,\dd x-(k^2+3k-1)$ (M1 M1) $=\frac16(6k+11)$ (A1 A1 A1);
+summing $k=1$ to $n-1$ (M1) $=\frac16\{6\cdot\frac{n(n-1)}2+11(n-1)\}$ (A1 A1) $=\frac16(n-1)(3n+11)$ (A1). Total 8.
+\item Part totals in the official scheme: 3, 7, 2, 8.
+\end{examnotes}
+\verified{Both areas by exact piecewise integration for $n=1,\dots,12$; the strip formula $\frac16(6k+11)$; the AP and $\sum r^2$ forms.}
+
+%% =====================================================================
+\question{6}{The Cauchy--Schwarz inequality in three dimensions}
+\provenance{official}{\MS, MS2 Q6 (p.~2): mark allocation and marker notes. Working written out in full here.}
+\qsummary{Prove $(ax+by+cz)^2\le(a^2+b^2+c^2)(x^2+y^2+z^2)$ by a scalar product and give the condition for equality. (i) Show
+$(x+2y+2z)^2\le9(x^2+y^2+z^2)$ [and find $x$ in an equality case: see the note]. (ii) Find $p,q,r$ with $p^2+4q^2+9r^2=729$ and
+$8p+8q+3r=243$.}
+
+\begin{marktable}
+\mpart{The inequality}
+$\begin{pmatrix}a\\b\\c\end{pmatrix}\cdot\begin{pmatrix}x\\y\\z\end{pmatrix}=\sqrt{a^2+b^2+c^2}\sqrt{x^2+y^2+z^2}\cos\theta$,
+so $\cos\theta=\dfrac{ax+by+cz}{\sqrt{a^2+b^2+c^2}\sqrt{x^2+y^2+z^2}}$. & \mk{M}{1}\mk{A}{1} & Scalar product of these two vectors. \\
+$|\cos\theta|\le1\Rightarrow|ax+by+cz|\le\sqrt{a^2+b^2+c^2}\sqrt{x^2+y^2+z^2}$; & \mk{M}{1} & \\
+squaring gives the result. & \mk{A}{1} & AG. \\
+\mpart{Equality}
+Equality iff $\theta=0^\circ$ or $180^\circ$, i.e.\ the vectors are parallel: & \mk{M}{1} & \\
+$x=\lambda a$, $y=\lambda b$, $z=\lambda c$ for some scalar $\lambda$ (or $bx=ay$, $cy=bz$, $az=cx$). & \mk{A}{1} & \\
+\mpart{(i)}
+$a=1$, $b=c=2$: $(x+2y+2z)^2\le(1^2+2^2+2^2)(x^2+y^2+z^2)$ & \mk{M}{1} & \\
+$=9(x^2+y^2+z^2)$. & \mk{A}{1} & AG. \\
+Choosing $y=z=14$: $(x+56)^2=9(x^2+392)$. & \mk{B}{1} & See note: this step is not in the database text. \\
+Equality case requires $x=\lambda$, $y=2\lambda$, $z=2\lambda$, & \mk{M}{1} & \\
+so $\lambda=7$ and $x=7$. & \mk{A}{1} & Or: M1 form and solve the quadratic, A1 $8(x^2-14x+49)=0$, A1 $x=7$. \\
+\mpart{(ii)}
+$p^2+4q^2+9r^2=|p\,\mathbf i+2q\,\mathbf j+3r\,\mathbf k|^2$ and $8p+8q+3r=\begin{pmatrix}8\\4\\1\end{pmatrix}\cdot\begin{pmatrix}p\\2q\\3r\end{pmatrix}$. & \mk{M}{1}\mk{A}{1} & \\
+Using the inequality: $(8p+8q+3r)^2\le(8^2+4^2+1^2)(p^2+4q^2+9r^2)$, & \mk{M}{1} & \\
+i.e.\ $(8p+8q+3r)^2\le81(p^2+4q^2+9r^2)$. & \mk{A}{1} & \\
+Here LHS $=243^2=3^{10}$ and RHS $=81\times729=3^4\times3^6=3^{10}$: equality. & \mk{B}{1} & \\
+So the vectors are parallel: $p=8\lambda$, $2q=4\lambda$, $3r=\lambda$. & \mk{M}{1} & \\
+Substituting in the linear equation: $64\lambda+16\lambda+\lambda=243$, & \mk{M}{1} & \\
+$81\lambda=243$, $\lambda=3$; & \mk{A}{1} & \\
+the unique solution is $p=24$, $q=6$, $r=1$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Missing sub-task.} The official scheme gives 3 marks in (i) for ``choosing $y=z=14\Rightarrow(x+56)^2=9(x^2+392)$'' and
+solving to get $x=7$, and the official Hints and Answers give ``(i) $x=7$''. The database text (and the PMT copy, which matches it) has
+no such request in (i): a sentence of the original paper seems to have been lost. Mark it as above if the candidate's paper has it;
+otherwise (i) is worth 2 and the question 17 on this text.
+\item \textbf{Official scheme slip.} The scheme prints 10 as the total for (ii), but lists 9 marks (M1 A1 M1 A1 B1 M1 M1 A1 A1); with
+the printed 10 the question would total 21. The 9 listed marks are used here.
+\item An algebraic proof via $(bx-ay)^2+(cy-bz)^2+(az-cx)^2\ge0$ scores 0 for the first 4 marks (the question asks for a scalar
+product); all remaining marks may be earned.
+\item Part totals: 4, 2, 2 + 3, 9.
+\end{examnotes}
+\verified{The Lagrange identity behind the inequality; $(x+56)^2=9(x^2+392)\iff x=7$; $243^2=81\times729$; $(24,6,1)$ satisfies both equations and is the only solution (the equality case).}
+
+%% =====================================================================
+\question{7}{Tangents to an ellipse and the half-angle substitution}
+\provenance{official}{\MS, MS2 Q7 (p.~4): mark allocation and marker notes. Working written out in full here.}
+\qsummary{Show the tangent to $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ at $(a\cos\alpha,b\sin\alpha)$ is $y=-\frac{b\cot\alpha}ax+b\cosec\alpha$.
+With $A(-a,-b)$, $E(-a,0)$, $P(a,kb)$, $0<k<1$, the line through $E$ parallel to $AP$ meets $y=b$ at $Q$: show $PQ$ is the tangent
+where $\tan\frac\alpha2=k$. Does this hold for $k=0$ and $k=1$?}
+
+\begin{marktable}
+\mpart{The tangent}
+$\dfrac{\d y}{\d x}=\dfrac{b\cos\alpha}{-a\sin\alpha}$ (parametric) or $\dfrac{2x}{a^2}+\dfrac{2y}{b^2}\dfrac{\d y}{\d x}=0$ (implicit), & \mk{M}{1} & Either. \\
+gradient $-\dfrac ba\cot\alpha$. & \mk{A}{1} & Legitimately (answer given). \\
+$y-b\sin\alpha=-\dfrac ba\cot\alpha\,(x-a\cos\alpha)$; & \mk{M}{1} & \\
+$b\sin\alpha+\dfrac{b\cos^2\alpha}{\sin\alpha}=\dfrac b{\sin\alpha}=b\cosec\alpha$, & \mk{B}{1} & \\
+so $y=-\dfrac ba\cot\alpha\,x+b\cosec\alpha$. & \mk{A}{1} & AG, legitimately. \\
+\mpart{The line $PQ$}
+Gradient of $AP$: $\dfrac{(k+1)b}{2a}$. & \mk{B}{1} & \\
+Line $l$ through $E$: $y=\dfrac{(k+1)b}{2a}(x+a)$. & \mk{B}{1} & \\
+$l$ meets $y=b$ where $x=\dfrac{2a}{k+1}-a=\dfrac{(1-k)a}{1+k}$: $Q=\Bigl(\dfrac{(1-k)a}{1+k},\,b\Bigr)$. & \mk{M}{1}\mk{A}{1} & \\
+Gradient of $PQ$: $\dfrac{b-kb}{\frac{(1-k)a}{1+k}-a}=-\dfrac{(1-k^2)b}{2ka}$. & \mk{B}{1} & ft. \\
+$PQ$: $y-kb=-\dfrac{(1-k^2)b}{2ka}(x-a)$, & \mk{M}{1} & \\
+i.e.\ $y=-\dfrac{(1-k^2)b}{2ka}\,x+\dfrac{b(1+k^2)}{2k}$. & \mk{A}{1} & \\
+With $k=\tan\frac\alpha2$: & \mk{M}{1} & Use of the half-angle identities. \\
+$\sin\alpha=\dfrac{2k}{1+k^2}$ and $\tan\alpha=\dfrac{2k}{1-k^2}$. & \mk{A}{1} & Both correct. \\
+So the gradient is $-\dfrac ba\cot\alpha$ and the intercept $b\cosec\alpha$: $PQ$ is the tangent at the point with $\tan\frac\alpha2=k$. & \mk{E}{1} & Watch for those who only show the gradients match (i.e.\ the lines are parallel). \\
+\mpart{$k=0$ and $k=1$}
+A decent sketch of the ellipse (somewhere). & \mk{B}{1} & \\
+$k=0$: $P=(a,0)$, $Q=(a,b)$; & \mk{M}{1} & \\
+$PQ$ is $x=a$, the vertical tangent at $\alpha=0$: the result holds. & \mk{A}{1} & Or sketched so. \\
+$k=1$: $P=(a,b)$, $Q=(0,b)$; & \mk{M}{1} & \\
+$PQ$ is $y=b$, the horizontal tangent at $\alpha=\frac\pi2$ ($\tan\frac\pi4=1$): the result holds. & \mk{A}{1} & Or sketched so. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Part totals in the official scheme: 5, 10, 5.
+\end{examnotes}
+\verified{Tangent formula; $Q$; the line $PQ$; equality of gradient and intercept with $k=\tan\frac\alpha2$ symbolically; the $k=0,1$ cases.}
+
+%% =====================================================================
+\question{8}{Intersecting lines in a trapezium}
+\provenance{official}{\MS, MS2 Q8 (p.~3): mark allocation and marker notes. Working written out in full here.}
+\qsummary{Show the line through $\vect x$, $\vect y$ is $\vect r=(1-\alpha)\vect x+\alpha\vect y$. In trapezium $OABC$ ($OA\parallel CB$, $OA>CB$),
+$OE:EA=1:2$, $F$ the midpoint of $CB$, $D=OC\cap AB$, $G=OB\cap EF$, $H=DG\cap OA$. (i) Show $\vect b=\lambda\vect a+\vect c$. (ii) Find
+$\vect d,\vect e,\vect f,\vect g,\vect h$ in terms of $\vect a,\vect c,\lambda$ and the ratio $OH:HA$.}
+
+\begin{marktable}
+\mpart{The line}
+Direction $\overrightarrow{XY}=\vect y-\vect x$, & \mk{M}{1} & \\
+so $\vect r=\vect x+\alpha(\vect y-\vect x)=(1-\alpha)\vect x+\alpha\vect y$. & \mk{A}{1} & \\
+\mpart{(i)}
+$CB\parallel OA$, so $\overrightarrow{CB}=\lambda\vect a$ and $\vect b=\vect c+\lambda\vect a$. & \mk{M}{1}\mk{A}{1} & ($0<\lambda<1$ since $OA>CB$.) \\
+\mpart{(ii) $E$, $F$}
+$\vect e=\frac13\vect a$; \ $\vect f=\frac12(\vect b+\vect c)=\vect c+\frac12\lambda\vect a$. & \mk{B}{1}\mk{B}{1} & \\
+\mpart{(ii) $D$}
+$OC$: $\vect r=\alpha_1\vect c$; & \mk{B}{1} & \\
+$AB$: $\vect r=(1-\alpha_2)\vect a+\alpha_2\vect b=(1-\alpha_2+\lambda\alpha_2)\vect a+\alpha_2\vect c$. & \mk{B}{1} & \\
+Equating: $\alpha_1=\alpha_2$ ($\vect c$) and $0=1-\alpha_2+\lambda\alpha_2$ ($\vect a$), & \mk{M}{1} & \\
+so $\alpha_1=\alpha_2=\dfrac1{1-\lambda}$ and $\vect d=\dfrac1{1-\lambda}\vect c$. & \mk{A}{1} & \\
+\mpart{(ii) $G$}
+$OB$: $\vect r=\alpha_3\vect b=\alpha_3\vect c+\lambda\alpha_3\vect a$; & \mk{B}{1} & \\
+$EF$: $\vect r=(1-\alpha_4)\vect e+\alpha_4\vect f=\alpha_4\vect c+\bigl[\frac13(1-\alpha_4)+\frac12\lambda\alpha_4\bigr]\vect a$. & \mk{B}{1} & \\
+Equating: $\alpha_3=\alpha_4$ and $\lambda\alpha_3=\frac13(1-\alpha_4)+\frac12\lambda\alpha_4$, & \mk{M}{1} & \\
+so $\alpha_3=\alpha_4=\dfrac2{2+3\lambda}$ and $\vect g=\dfrac{2\lambda}{2+3\lambda}\vect a+\dfrac2{2+3\lambda}\vect c$. & \mk{A}{1} & \\
+\mpart{(ii) $H$}
+$OA$: $\vect r=\alpha_5\vect a$; & \mk{B}{1} & \\
+$DG$: $\vect r=(1-\alpha_6)\vect d+\alpha_6\vect g=\Bigl(\dfrac{1-\alpha_6}{1-\lambda}+\dfrac{2\alpha_6}{2+3\lambda}\Bigr)\vect c+\dfrac{2\lambda\alpha_6}{2+3\lambda}\vect a$. & \mk{B}{1} & \\
+Equating: $\alpha_5=\dfrac{2\lambda\alpha_6}{2+3\lambda}$ and $(1-\alpha_6)(2+3\lambda)+2\alpha_6(1-\lambda)=0$, & \mk{M}{1}\mk{A}{1} & A1 for both equations correct. \\
+so $\alpha_6=\dfrac{2+3\lambda}{5\lambda}$, $\alpha_5=\frac25$ and $\vect h=\frac25\vect a$. & \mk{A}{1} & \\
+\mpart{The ratio}
+$OH:HA=2:3$. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: the ratio does not depend on $\lambda$ (or on $\vect a$, $\vect c$).
+\item Part totals in the official scheme: 2, 2, 2, 4, 4, 5, 1.
+\end{examnotes}
+\verified{$\vect d$, $\vect g$, $\vect h$ by solving the line intersections symbolically in $\lambda$ with $\vect a,\vect c$ independent; $OH:HA=2:3$; numeric check with random trapezia.}
+
+%% =====================================================================
+\question{9}{A ladder standing on a table}
+\provenance{official}{\MS, MS1 Q9 (pp.~3--4): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{A uniform ladder (weight $W$, length $6a$, at $\arctan2$ to the horizontal) stands at the centre of the top of a table (weight
+$2W$, top side $\frac12a$, legs of length $a$) against a smooth wall; friction coefficient $\frac12$ at the foot. A painter of weight $kW$
+climbs. (i) Table fixed: show the ladder never slips. (ii) $k=9$, friction $\frac13$ at the legs: does the table tilt or slip first?}
+
+\begin{marktable}
+\mpart{Notation}
+\multicolumn{3}{@{}p{0.97\linewidth}@{}}{\small Painter at distance $\lambda a$ up the ladder ($0\le\lambda\le6$); $\tan\theta=2$, so
+$\sin\theta=\frac2{\sqrt5}$, $\cos\theta=\frac1{\sqrt5}$. $R_A$, $F_A$: reaction and friction at the foot $A$; $R_B$: wall reaction;
+$G$, $H$: the table legs nearer to and further from the wall, each $\frac14a$ horizontally from $A$; table height $a$. Markers: ignore
+an extra $g$ in the weights; moment equations must actually be equations at some stage and contain the correct number of forces.}\\
+\mpart{(i)}
+Vertically (ladder): $R_A=(k+1)W$. & \mk{B}{1} & \\
+Horizontally (ladder): $R_B=F_A\le\frac12(k+1)W$. & \mk{B}{1}\mk{B}{1} & B1 $R_B=F_A$; B1 friction law (inequality form). \\
+Moments about $A$ (ladder): $W\cdot3a\cos\theta+kW\cdot\lambda a\cos\theta=R_B\cdot6a\sin\theta$, & \mk{M}{1}\mk{A}{1} & M1 must have 3 forces, each times a distance; $\sin\theta$, $\cos\theta$ need not be right yet. A1 correct, unsimplified. \\
+so $R_B=\frac1{12}(3+\lambda k)W$. & \mk{A}{1} & Correct, simplified. \\
+Equilibrium breaks when $\frac1{12}(3+\lambda k)W=\frac12(k+1)W$, & \mk{M}{1} & \\
+i.e.\ $\lambda=6+\dfrac3k$. & \mk{A}{1} & In a useful form. \\
+But $\lambda\le6<6+\frac3k$ for all $k>0$, so the ladder does not slip on the table. & \mk{B}{1} & A good explanation of the result. \\
+\mpart{(ii) $k=9$}
+Vertically (table): $R_G+R_H=R_A+2W=12W$. & \mk{B}{1} & \\
+Horizontally (table): $F_A=F_G+F_H\le\frac13(R_G+R_H)=4W$. & \mk{B}{1}\mk{B}{1} & B1 equation; B1 friction law. \\
+The table slips when $\frac1{12}(3+9\lambda)W=4W$, & \mk{M}{1} & \\
+i.e.\ $\lambda=5$. & \mk{A}{1} & \\
+Moments about $H$ (table): $12W\cdot\frac14a=F_A\cdot a+R_G\cdot\frac12a$. & \mk{M}{1}\mk{A}{1} & M1 correct 3 forces, each times a distance; A1 correct, simplified. \\
+The table turns about $H$ when $R_G=0$: & \mk{M}{1} & \\
+$3W=\frac14W(1+3\lambda)$, so $\lambda=\frac{11}3$. & \mk{A}{1} & \\
+$\frac{11}3<5$, so equilibrium is broken by the table turning about $H$ & \mk{B}{1} & Correct conclusion, with reasons. \\
+when the painter is $\frac{11}3a$ up the ladder. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Alternative for (i)} (official): take the painter at the top. $R_A=(k+1)W$ (B1); $R_B=F_A\le\frac12(k+1)W$ (B1 + B1 for
+the friction law, $\ne$ form); moments about $A$: $W\cdot3a\cos\theta+kW\cdot6a\cos\theta=R_B\cdot6a\sin\theta$ (M1 A1, correct unsimplified),
+$R_B=\frac14(1+2k)W$ (A1); $F_{\max}=\frac12(k+1)W$ (M1); a convincing explanation that $R_B$ is always less than this, so the ladder does not
+slip (B2). Total 9.
+\item Part totals in the official scheme: 9, 11.
+\end{examnotes}
+\verified{$R_B$ from the moment equation; $\lambda=6+\frac3k$; slipping at $\lambda=5$, tilting at $\lambda=\frac{11}3$ for $k=9$; a full force balance of ladder and table at both critical points.}
+
+%% =====================================================================
+\question{10}{Three particles in a line}
+\provenance{official}{\MS, MS1 Q10 (p.~5): mark allocation and marker notes. Working written out in full here.}
+\qsummary{$A$, $B$, $C$ (masses $m$, $km$, $3m$) at rest in a line; $A$ is projected at $u$ towards $B$, then $B$ hits $C$; restitution
+$\frac12$ ($A$,$B$) and $\frac14$ ($B$,$C$). (i) Find the $k$ for which $A$ and $B$ collide again. (ii) For $k=1$ and $BC=d$, show the time
+between the two $A$--$B$ collisions is $\frac{60d}{13u}$.}
+
+\begin{marktable}
+\mpart{(i) First collision ($A$ and $B$): velocities after $v$, $w$}
+CLM: $mu=mv+kmw$. & \mk{B}{1} & \\
+NEL: $\frac12u=w-v$. & \mk{B}{1} & \\
+Solving: $v=\dfrac{u(2-k)}{2(k+1)}$ and $w=\dfrac{3u}{2(k+1)}$. & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+\mpart{(i) Second collision ($B$ and $C$): velocities after $x$, $y$}
+CLM: $kmw=kmx+3my$. & \mk{B}{1} & \\
+NEL: $\frac14w=y-x$. & \mk{B}{1} & \\
+Solving: $x=\dfrac{w(4k-3)}{4(k+3)}=\dfrac{3(4k-3)u}{8(k+1)(k+3)}$. & \mk{M}{1}\mk{A}{1} & $y$ is not required. \\
+\mpart{(i) The condition}
+$A$ and $B$ collide again iff $v>x$: $\dfrac{u(2-k)\cdot4(k+3)}{8(k+1)(k+3)}>\dfrac{3(4k-3)u}{8(k+1)(k+3)}$. & \mk{M}{1} & \\
+Quadratic inequality: $4(6-k-k^2)>12k-9$, & \mk{M}{1} & \\
+i.e.\ $0>4k^2+16k-33=(2k+11)(2k-3)$. & \mk{A}{1} & Correct. \\
+Since $k>0$: $0<k<\frac32$. & \mk{A}{1} & Allow $k<\frac32$ but not $-\frac{11}2<k<\frac32$. \\
+\mpart{(ii) $k=1$}
+$v=\frac14u$, $w=\frac34u$, $x=\frac3{64}u$. & \mk{B}{1} & ft all three from earlier results. \\
+Time for $B$ to reach $C$: $\dfrac d{3u/4}=\dfrac{4d}{3u}$, & \mk{B}{1} & \\
+in which $A$ travels $\frac u4\cdot\frac{4d}{3u}=\frac d3$ (so the gap is then $\frac{2d}3$). & \mk{B}{1} & \\
+Relative speed of $A$ to $B$: $\frac u4-\frac{3u}{64}=\frac{13u}{64}$. & \mk{B}{1} & \\
+Time for $A$ to catch $B$: $\frac{2d}3\div\frac{13u}{64}=\frac{128d}{39u}$. & \mk{M}{1}\mk{A}{1} & \\
+Total time: $\dfrac{4d}{3u}+\dfrac{128d}{39u}=\dfrac{180d}{39u}=\dfrac{60d}{13u}$. & \mk{A}{1} & AG, gained legitimately. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Part totals in the official scheme: 5, 4, 4, 7.
+\end{examnotes}
+\verified{All velocities from CLM and NEL symbolically; the factorisation and $0<k<\frac32$ (with a sweep of $k$); the $k=1$ times by direct event simulation.}
+
+%% =====================================================================
+\question{11}{A projectile against the wind}
+\provenance{official}{\MS, MS1 Q11 (p.~6): mark allocation and marker notes. Working written out in full here.}
+\qsummary{A unit-mass projectile is fired north at speed $u$, angle $\theta$, against a constant horizontal wind force $f$ (from the north)
+and gravity $g$, landing at $A$. Find $OA$. (i) Find $\alpha$ such that for $\theta>\alpha$ the projectile starts moving back before
+landing. (ii) A second one fired at $45^\circ$ lands at $B$; with $\theta$ maximising $OA$, show $\frac{OB}{OA}=\frac{g-f}{\sqrt{g^2+f^2}-f}$, and
+describe the second projectile's motion when $f=g$.}
+
+\begin{marktable}
+\mpart{The range $OA$}
+$x=ut\cos\theta-\frac12ft^2$ \ and \ $y=ut\sin\theta-\frac12gt^2$. & \mk{B}{1}\mk{B}{1} & Seen anywhere. \\
+$y=0$, $t\ne0$ when $t=\dfrac{2u\sin\theta}g$. & \mk{M}{1}\mk{A}{1} & \\
+$OA=u\cdot\dfrac{2u\sin\theta}g\cos\theta-\dfrac12f\dfrac{4u^2\sin^2\theta}{g^2}$ & \mk{M}{1} & \\
+$=\dfrac{2u^2\sin\theta}{g^2}(g\cos\theta-f\sin\theta)$. & \mk{A}{1} & \\
+\mpart{(i)}
+$\dot x=u\cos\theta-ft=0$ when $t=\dfrac{u\cos\theta}f$. & \mk{M}{1}\mk{A}{1} & \\
+Blow-back before landing: $\dfrac{u\cos\theta}f<\dfrac{2u\sin\theta}g$, & \mk{M}{1} & Or an equivalent alternative. \\
+i.e.\ $\tan\theta>\dfrac g{2f}$: $\alpha=\arctan\dfrac g{2f}$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\theta=45^\circ$: $OB=\dfrac{u^2\sqrt2}{g^2}(g-f)\dfrac{\sqrt2}2=\dfrac{u^2(g-f)}{g^2}$. & \mk{B}{1} & ft. \\
+$OA$ is maximised when $g\,2\sin\theta\cos\theta-f\,2\sin^2\theta$ is, & & \\
+$\equiv g\sin2\theta-f(1-\cos2\theta)$ & \mk{M}{1} & Double-angle use (or equivalent calculus). \\
+$\equiv g\sin2\theta+f\cos2\theta-f$ & \mk{A}{1} & \\
+$\equiv\sqrt{f^2+g^2}\cos(2\theta-\phi)-f$ for some $\phi$ & \mk{M}{1}\mk{A}{1} & \\
+$\le\sqrt{f^2+g^2}-f$, with equality for a suitable $\theta$. & \mk{A}{1} & \\
+So $\dfrac{OB}{OA}=\dfrac{g-f}{\sqrt{f^2+g^2}-f}$ (cancelling $u^2/g^2$). & \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{$f=g$}
+The resultant force (magnitude $g\sqrt2$) is then directly opposite the initial velocity, & \mk{B}{1} & The scheme says ``in the direction of the initial velocity'': it acts along that line (backwards). \\
+so $B$ moves up and back down the straight line at $45^\circ$ to the horizontal, returning to $O$ ($OB=0$). & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note on the last part: the force $(-f,-g)=(-g,-g)$ is antiparallel to the initial velocity $(u,u)/\sqrt2$, so the particle
+decelerates along the line, stops, and returns along it to $O$ with speed $u$, consistent with $OB=0$ when $f=g$.
+\item Part totals in the official scheme: 6, 4, 8, 2.
+\end{examnotes}
+\verified{$OA$ formula; $\alpha$; the maximum $\frac{u^2}{g^2}(\sqrt{f^2+g^2}-f)$ by calculus and numerically; $OB$; the ratio; the $f=g$ trajectory is straight and returns to $O$.}
+
+%% =====================================================================
+\question{12}{Three bowlers}
+\provenance{official}{\MS, MS1 Q12 (p.~7): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{Bowlers $A$, $B$, $C$ each bowl 30 balls and take a wicket per 36, 25, 41 balls on average. (i) Given exactly one wicket, find
+(binomial model) the probability that $A$ took it. (ii) Show the mean number of wickets is about 3; give a model and show
+$\Prob(\text{at least 5 wickets})\approx\frac15$ (use $\ee^3\approx20$).}
+
+\begin{marktable}
+\mpart{(i)}
+$\Prob(1\text{ wicket})=\Prob(1,0,0)+\Prob(0,1,0)+\Prob(0,0,1)$, & \mk{B}{1} & \\
+$=30\bigl(\frac1{36}\bigr)\bigl(\frac{35}{36}\bigr)^{29}\bigl(\frac{24}{25}\bigr)^{30}\bigl(\frac{40}{41}\bigr)^{30}+\bigl(\frac{35}{36}\bigr)^{30}30\bigl(\frac1{25}\bigr)\bigl(\frac{24}{25}\bigr)^{29}\bigl(\frac{40}{41}\bigr)^{30}+\bigl(\frac{35}{36}\bigr)^{30}\bigl(\frac{24}{25}\bigr)^{30}30\bigl(\frac1{41}\bigr)\bigl(\frac{40}{41}\bigr)^{29}$ & \mk{M}{1}\mk{A}{1}\mk{A}{1}\mk{A}{1} & M1 binomial terms; A1 each term. \\
+$\Prob(A\mid1\text{ wicket})=N/D$, $N=\Prob(1,0,0)$, $D$ the sum above. & \mk{M}{1}\mk{A}{1} & M1 suitable attempt at conditional probability; A1 attempt to use these results. \\
+$N=\dfrac{30\cdot24\cdot40\,(35\cdot24\cdot40)^{29}}{(36\cdot25\cdot41)^{30}}$, \ $D=\dfrac{30(35\cdot24\cdot40)^{29}}{(36\cdot25\cdot41)^{30}}\bigl[24\cdot40+35\cdot40+35\cdot24\bigr]$; & \mk{M}{1}\mk{dM}{1} & M1 decent attempt to simplify; dM1 cancelling the multiple terms. \\
+$\Prob(A\mid1)=\dfrac{24\cdot40}{24\cdot40+35\cdot40+35\cdot24}=\dfrac{24}{24+35+21}=\dfrac{24}{80}=\dfrac3{10}$. & \mk{A}{1} & \\
+\mpart{(ii) The mean}
+$30\bigl(\frac1{36}+\frac1{25}+\frac1{41}\bigr)=\frac56+\frac65+\frac{30}{41}\approx2+\frac34\approx3$. & \mk{M}{1}\mk{A}{1} & Or more careful working, e.g.\ $\frac{61}{30}+\frac{30}{41}=\frac{3401}{1230}\approx3$. \\
+\mpart{(ii) The model}
+Binomial $\approx$ Poisson, & \mk{B}{1} & \\
+since $n$ is large and $p$ is small. & \mk{B}{1} & \\
+\mpart{(ii) At least five wickets}
+$W\approx\text{Po}(3)$; & \mk{M}{1} & For use of this. \\
+$\Prob(W\ge5)=1-\{p_0+p_1+p_2+p_3+p_4\}$ & \mk{M}{1} & \\
+$=1-\ee^{-3}\bigl(1+3+\frac{3^2}2+\frac{3^3}6+\frac{3^4}{24}\bigr)$ & \mk{A}{1} & \\
+$\approx1-\frac1{20}(1+3+4.5+4.5+3.375)$ & \mk{A}{1} & \\
+$=1-\frac1{20}(16.375)$ & \mk{A}{1} & Or by use of tables. \\
+$\approx1-\frac45=\frac15$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Normal approximation} (official): using it (noting that $np<5$) loses one mark. $W\approx N(3,2.9)$ (M1 A1);
+$\Prob(W\ge5)=\Prob(W_c>4.5)$ (M1, continuity correction); $=\Prob\bigl(z>\frac{1.5}{\sqrt{2.9}}\bigr)\approx\Prob(z>0.882)$ (A1, awrt 0.88);
+$=1-\Phi(0.882)\approx1-0.8=\frac15$ (A1).
+\item Project note: the exact probability (sum of the three binomials) is $0.144$, and Po$(2.765)$ gives $0.147$; Po$(3)$ itself gives $0.185$; ``approximately $\frac15$''
+comes from the rounded mean 3 and $\ee^3\approx20$. Accept the approximations the question invites.
+\item The scheme labels the model and probability as ``(iii)''; on the paper they are the second half of (ii).
+\item Part totals in the official scheme: 10, 2, 2, 6.
+\end{examnotes}
+\verified{$\Prob(A\mid1)=\frac3{10}$ exactly from the binomial terms; the mean $\frac{3401}{1230}$; the Poisson sum with $\ee^3=20$; the exact probabilities quoted in the note.}
+
+%% =====================================================================
+\question{13}{Choosing an ice-cream}
+\provenance{official}{\MS, MS1 Q13 (p.~8): mark allocation and marker notes. Working written out in full here.}
+\qsummary{$n$ ice-creams of different sizes are offered in random order. Reject the first, then take the first one bigger than it (or the
+last if the first was biggest). $\Prob_n(k)$ is the probability of getting the $k$th biggest. (i) Show $\Prob_4(1)=\frac{11}{24}$ and find
+$\Prob_4(2)$, $\Prob_4(3)$, $\Prob_4(4)$. (ii) Find $\Prob_n(1)$.}
+
+\begin{marktable}
+\mpart{(i) $n=4$ (sizes ranked 1 = biggest to 4)}
+\multicolumn{3}{@{}l@{}}{\small
+\begin{tabular}{@{}*{4}{cc@{\qquad}}@{}}
+Order & Choice & Order & Choice & Order & Choice & Order & Choice\\
+1234&4& 2134&1& 3124&1& 4123&1\\
+1243&3& 2143&1& 3142&1& 4132&1\\
+1324&4& 2314&1& 3214&2& 4213&2\\
+1342&2& 2341&1& 3241&2& 4231&2\\
+1423&3& 2413&1& 3412&1& 4312&3\\
+1432&2& 2431&1& 3421&2& 4321&3
+\end{tabular}}\\
+Breakdown into cases; & \mk{M}{1} & \\
+all $4!=24$ orders; & \mk{A}{1} & \\
+listed systematically; & \mk{A}{1} & \\
+most choices correct. & \mk{A}{1} & \\
+$\Prob_4(1)=\frac{11}{24}$, \ $\Prob_4(2)=\frac7{24}$, & \mk{A}{1}\mk{A}{1} & AG for $\Prob_4(1)$. \\
+$\Prob_4(3)=\frac4{24}=\frac16$, \ $\Prob_4(4)=\frac2{24}=\frac1{12}$. & \mk{A}{1}\mk{A}{1} & \\
+\mpart{(ii) $N(1)$: number of orders giving the biggest, by the rank $r$ of the first offered}
+$r=1$: nothing bigger is offered; I get the last one, never the biggest: $N(1)=0$. & \mk{B}{1} & \\
+$r=2$: I am certain to take the biggest when it comes: $N(1)=(n-1)!$. & \mk{B}{1}\mk{B}{1} & B1 answer; B1 explanation. \\
+$r=3$: I take whichever of ranks 1, 2 comes first, each equally likely: $N(1)=\frac12(n-1)!$. & \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 answer; M1 A1 explanation. \\
+General $r$: each of ranks $1,\dots,r-1$ is equally likely to be the one chosen: $N(1)=\dfrac{(n-1)!}{r-1}$. & \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 answer; M1 A1 explanation. \\
+$\Prob_n(1)=\dfrac1{n!}\Bigl\{0+(n-1)!+\frac12(n-1)!+\cdots+\frac1{n-1}(n-1)!\Bigr\}$ & \mk{M}{2} & \\
+$=\dfrac1n\Bigl\{1+\frac12+\frac13+\cdots+\frac1{n-1}\Bigr\}=\dfrac1n\sum_{r=1}^{n-1}\dfrac1r$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (ii): a correct answer with \textbf{no} explanation at all scores 7; a correct answer without a convincing general explanation scores 9.
+\item Official scheme slip: it writes the last answer as ``$\Prob_4(1)=\frac2{24}$''; it is $\Prob_4(4)$.
+\item Part totals in the official scheme: 8, 12.
+\end{examnotes}
+\verified{$\Prob_4(k)$ by enumerating all 24 orders; $\Prob_n(1)=\frac1n\sum_{r=1}^{n-1}\frac1r$ by exhaustive enumeration for $n=2,\dots,8$.}
+
+%% =====================================================================
+\question{14}{A density proportional to $1/(x\ln x)$}
+\provenance{official}{\MS, MS2 Q14 (p.~1): mark allocation, alternative and marker notes. Working written out in full here.}
+\qsummary{Sketch $y=\frac1{x\ln x}$ ($x>0$, $x\ne1$). $X$ has density $\frac\lambda{x\ln x}$ on $[a,b]$. (i) $a=\frac14$, $b=\frac12$: find $\lambda$.
+(ii) $\lambda=1$, $a>1$: show $b=a^{\ee}$. (iii) $\lambda=1$, $a=\ee$: show $\Prob(\ee^{3/2}\le X\le\ee^2)\approx\frac{31}{108}$. (iv) $\lambda=1$,
+$a=\ee^{1/2}$: find that probability.}
+
+\begin{marktable}
+\mpart{The sketch}
+For $0<x<1$: negative, $y\to-\infty$ as $x\to0^+$ and as $x\to1^-$, maximum $-\ee$ at $x=\ee^{-1}$. & \mk{G}{1} & Graph in $(0,1)$. \\
+Asymptote $x=1$ ($y\to+\infty$ as $x\to1^+$). & \mk{G}{1} & \\
+For $x>1$: positive, decreasing, $y\to0^+$ as $x\to\infty$. & \mk{G}{1} & \\
+All correct. & \mk{G}{1} & \\
+\mpart{The integral}
+$\displaystyle I=\int_a^b\frac{1/x}{\ln x}\,\dd x$ & \mk{M}{2} & At any stage. \\
+$=\bigl[\ln|\ln x|\bigr]_a^b$. & \mk{A}{2} & Or: $u=\ln x$ (M1), $\frac{\dd u}{\dd x}=\frac1x$ (B1), $I=\int\frac{\dd u}u$ (A1) $=[\ln|\ln x|]$ (A1). \\
+\mpart{(i)}
+$\lambda\bigl\{\ln|\ln\frac12|-\ln|\ln\frac14|\bigr\}=1$ & \mk{M}{1} & \\
+$\lambda\ln\Bigl|\dfrac{-\ln2}{-2\ln2}\Bigr|=\lambda\ln\frac12=1$ & \mk{dM}{1} & Log work. \\
+$\lambda=\dfrac1{\ln\frac12}=-\dfrac1{\ln2}$. & \mk{A}{1} & (Negative, as it must be: $x\ln x<0$ here.) \\
+\mpart{(ii)}
+$\ln(\ln b)-\ln(\ln a)=1$ & \mk{M}{1} & \\
+$\Rightarrow\ln b=\ee\ln a\Rightarrow b=a^{\ee}$. & \mk{A}{1} & AG. \\
+\mpart{(iii) $a=\ee$, $b=\ee^{\ee}>\ee^2$}
+$\Prob(\ee^{3/2}\le X\le\ee^2)=\bigl[\ln(\ln x)\bigr]_{\ee^{3/2}}^{\ee^2}=\ln2-\ln\frac32=\ln\frac43$. & \mk{M}{1}\mk{A}{1} & \\
+$=\ln(1+\frac13)=\frac13-\frac12(\frac13)^2+\frac13(\frac13)^3-\frac14(\frac13)^4+\cdots$ & \mk{M}{1}\mk{A}{1} & \\
+$\approx\frac13-\frac1{18}+\frac1{81}-\frac1{324}=\frac{31}{108}$. & \mk{A}{1} & AG. \\
+\mpart{(iv) $a=\ee^{1/2}$}
+$b=(\ee^{1/2})^{\ee}=\ee^{\ee/2}<\ee^{3/2}$ since $\ee<3$, & \mk{B}{1} & Explanation. \\
+so $\Prob(\ee^{3/2}\le X\le\ee^2)=0$. & \mk{B}{1} & Answer. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Part totals in the official scheme: 4, 4, 3, 2, 5, 2.
+\item Project note: $\ln\frac43=0.28768$ and $\frac{31}{108}=0.28704$.
+\end{examnotes}
+\verified{The antiderivative; $\lambda=-1/\ln2$ by quadrature; $b=a^{\ee}$; $\ln\frac43$ and the four-term series $=\frac{31}{108}$; $\ee^{\ee/2}<\ee^{3/2}$; the maximum of $y$ on $(0,1)$.}
+
+\end{document}

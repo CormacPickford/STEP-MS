@@ -1,0 +1,559 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{2006}{III}{https://step.maths.org/sites/default/files/stepdbquestions/06/06-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/06/06-S3.tex}
+\newcommand{\HA}{OCR, \emph{STEP Hints and Answers, June 2006} (9465, 9470, 9475)}
+\newcommand{\adapted}[1]{\provenance{adapted}{\HA, STEP III #1. Method and answers follow the booklet; working written out in full and mark allocation by this project.}}
+
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2006}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provadapted!4,colframe=provadapted!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/06/06-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} \textbf{Adapted.} No official mark scheme for Paper III 2006 was found: the STEP Support Programme's public
+Google Drive folder of past mark schemes (\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}) holds
+2006 mark schemes for Paper II only. This scheme is built on the official \HA{} (52 pages; Paper III solutions on printed
+pp.~22--29, examiners' report on pp.~13--14 of the report), file ``2006 Hints and Answers.pdf'' in that folder, also at
+\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2006\%20Hints\%20and\%20Answers.pdf}.
+\textbf{The booklet gives no marks: every mark allocation here is this project's}, in the style of the official 2006 Paper II scheme.
+Notes marked ``project note'' are this project's additions. Every final answer and key intermediate result was checked by computer
+algebra, exact arithmetic or numerical computation (\texttt{2006/verify/verify\_2006\_S3.py}); all checks pass.
+
+\textbf{Marking.} Each question is marked out of 20; the six best answers count. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{80}{60}{49}{31}{12.2&38.6&59.2&78.7}{Source: official \HA, Report on the Components, ``Unit Threshold Marks'' (report p.~15). Full reference and URL: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and notes on the questions}
+The questions were read from the database's \LaTeX{} source (\texttt{06-S3.tex}), downloaded directly, and spot-checked against a second
+copy on Physics \& Maths Tutor. In 2006 Paper III has \textbf{fourteen} questions (eight pure, three mechanics, three probability and
+statistics). Points a marker should know:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q4(iii), flaw in the question.} $t(x)=c\arctan x$ satisfies the identity only when $xy<1$. For $xy>1$ the two sides differ
+by $c\pi$, so the only continuous function satisfying it for \emph{all} $x,y$ with $xy\ne1$ is $t\equiv0$. Mark the intended answer
+$c\arctan x$; give full credit to a candidate who points this out.
+\item \textbf{Q4(i).} $g\equiv0$ also satisfies $g(x)g(y)=g(x+y)$; the question's ``$\ln g(x)=G(x)$'' assumes $g>0$.
+\item \textbf{Q5.} If $a^2=3b$ the three roots may all coincide (e.g.\ $z^3=0$), a degenerate ``triangle''.
+\item \textbf{Slips in the Hints and Answers} (none changes a final answer): Q2(ii) limits $\pm\frac\pi2$ on the $u$-integral should be
+$\pm\infty$; Q5 $\omega=\frac{-1+\sqrt3}2$ should be $\frac{-1+\sqrt3\,\ii}2$; Q6 ``$\frac2{c^2r}=1+r\cos\theta$'' should be
+$1+\cos\theta$; Q7(ii) ``only the first can satisfy'' should be ``only the second''; Q10 $\frac{k^2+a^2}{k^2}\Omega^2$ should be
+$\frac{(k^2+a^2)^2}{k^2}\Omega^2$; Q12 the exponent $\frac{(x-32)^2}{512}$ is missing its minus sign; Q13 omits the case of both points
+on the diameter (area 0); Q14 ``$\E(A^2)=\mu_1^2\mu_2^2$'' should be $(\mu_1^2+\sigma_1^2)(\mu_2^2+\sigma_2^2)$.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where the question
+gives an answer (AG), the final A mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & A rational curve and root counting & asymptotes $x=\pm2$, $y=2x$; tangent $y=\frac52x$; (i) 3, (ii) 1, (iii) 6 roots.\\
+2 & Two related integrals & $J=\pi\sec2\alpha$; $I=\frac12\pi\sec^2\alpha$; for $\frac\pi4<\alpha<\frac\pi2$, $I=\frac12\pi\cosec^2\alpha$.\\
+3 & Series for $\tan$, $\cot$, $\cosec$ & $a_n=(1-2^{n+1})b_n$, $c_n=(2^{-n}-1)b_n$; $a_1=1$, $a_3=\frac13$.\\
+4 & Functional equations & $f=cx$; $g=\ee^{cx}$; $h=c\ln x$; $t=c\arctan x$.\\
+5 & Equilateral triangles of roots & $a^2-3b=\sum\alpha^2-\sum\alpha\beta$; $A^2-3B=(a^2-3b)/p^2$.\\
+6 & A parabolic mirror & $\dfrac{\dd r}{\dd\theta}=r\tan\frac\theta2$, $r(1+\cos\theta)=2k$.\\
+7 & Hyperbolic differential equations & (i) $u=\ee^{-x}$ or $-\ee^x$; $y=1-\ee^{-x}$; (ii) $\cosh y=2\ee^{-x}-1$.\\
+8 & An axiomatic derivative & $\triangle x^2=2x$, $\triangle x^3=3x^2$, $\triangle h=h'$.\\
+9 & Bead and hanging particle & $y+r=2h$; speed of $P$ is $V\bigl(\frac{r-h}{2r-h}\bigr)^{1/2}$.\\
+10 & Particle in a rotating groove & $r\sinh(\theta+\alpha)=k$.\\
+11 & Falling tile in a lift & speed $\sqrt{(2M-m)gh/M}$; loss $mgh(1-e^2)$.\\
+12 & Licence fee for a bus & $1600\Phi(2)-\frac{800}{\sqrt{2\pi}}(1-\ee^{-2})\approx\pounds1288$.\\
+13 & Random triangle in a semicircle & $\E(A)=\frac1{\pi+2}$.\\
+14 & Perimeter and area of plates & $\E P=2(\mu_1+\mu_2)$, $\Var P=4(\sigma_1^2+\sigma_2^2)$, $\E A=\mu_1\mu_2$, $\Var A=\mu_1^2\sigma_2^2+\mu_2^2\sigma_1^2+\sigma_1^2\sigma_2^2$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{A rational curve and root counting}
+\adapted{Q1 (p.~22)}
+\qsummary{Sketch $y=\frac{2x(x^2-5)}{x^2-4}$, giving the asymptotes and the tangent at the origin. Hence count the real roots of
+(i) $3x(x^2-5)=(x^2-4)(x+3)$, (ii) $4x(x^2-5)=(x^2-4)(5x-2)$, (iii) $4x^2(x^2-5)^2=(x^2-4)^2(x^2+1)$.}
+
+\begin{marktable}
+\mpart{The sketch}
+$y=2x-\dfrac{2x}{x^2-4}$. & \mk{M}{1} & Division, or an equivalent limit argument. \\
+Asymptotes $x=2$, $x=-2$ and $y=2x$. & \mk{B}{1}\mk{B}{1} & B1 both vertical; B1 oblique. \\
+$\dfrac{\dd y}{\dd x}=2+\dfrac{2(x^2+4)}{(x^2-4)^2}$, so at $O$ the gradient is $\frac52$: tangent $y=\frac52x$. & \mk{M}{1}\mk{A}{1} & \\
+Three increasing branches ($y'>0$). & \mk{B}{1} & Shape of the outer branches. \\
+They cross the $x$-axis at $-\sqrt5$, $0$, $\sqrt5$. & \mk{B}{1} & \\
+Middle branch from $-\infty$ (at $x\to-2^+$) to $+\infty$ (at $x\to2^-$) through $O$, steeper than $y=2x$. & \mk{B}{1} & Outer branches approach $y=2x$ from above on the left of $-2$, from below on the right of $2$. \\
+\mpart{(i)}
+$x=\pm2$ are not roots, so the equation is $y=\frac23x+2$. & \mk{M}{1}\mk{A}{1} & \\
+The line has gradient $<2$ and meets each of the three branches once: \textbf{3 roots}. & \mk{A}{1} & With reference to the graph. \\
+\mpart{(ii)}
+The equation is $y=\frac52x-1$. & \mk{M}{1}\mk{A}{1} & \\
+This line is parallel to the tangent at $O$ and passes through $(2,4)$, where $y=2x$ meets $x=2$. & \mk{E}{1} & Or another sound argument for the branch count. \\
+\textbf{1 root}. & \mk{A}{1} & \\
+\mpart{(iii)}
+The equation is $y^2=x^2+1$, i.e.\ $y=\pm\sqrt{x^2+1}$. & \mk{M}{1}\mk{A}{1} & \\
+Both halves of this hyperbola are added to the sketch; asymptotes $y=\pm x$, vertices $(0,\pm1)$. & \mk{M}{1} & \\
+Each half meets each of the three branches once. & \mk{E}{1} & Degree 6, so no more than 6. \\
+\textbf{6 roots}. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: (ii) reduces to $x^3-2x^2+8=0$, whose only real root lies in $(-2,-1.5)$. (iii) is $3t^3-33t^2+92t-16=0$ with
+$t=x^2$, which has three positive roots, in $(0,1)$, $(4,5)$, $(6,7)$.
+\item Examiners' report: a very popular question; many attempted algebra in the later parts instead of relating them to the graph. Full
+credit for a complete and correct algebraic root count.
+\end{examnotes}
+\verified{Partial fractions; derivative and gradient $\frac52$; the three reduced polynomials and their real-root counts (Sturm, exact).}
+
+%% =====================================================================
+\question{2}{Two related integrals}
+\adapted{Q2 (pp.~22--23)}
+\qsummary{$I=\int_{-\pi/2}^{\pi/2}\frac{\cos^2\theta\,\dd\theta}{1-\sin\theta\sin2\alpha}$,
+$J=\int_{-\pi/2}^{\pi/2}\frac{\sec^2\theta\,\dd\theta}{1+\tan^2\theta\cos^22\alpha}$, $0<\alpha<\frac\pi4$. (i) Show a second form of $I$ and
+of $2I$. (ii) Find $J$. (iii) Show $I=\frac12\pi\sec^2\alpha$. (iv) Evaluate $I$ for $\frac\pi4<\alpha<\frac\pi2$.}
+
+\begin{marktable}
+\mpart{(i)}
+Put $\theta=-\phi$: the limits swap and reverse again, $\sin\theta\to-\sin\phi$, so
+$I=\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\cos^2\theta\,\dd\theta}{1+\sin\theta\sin2\alpha}$. & \mk{M}{1}\mk{A}{1} & AG. \\
+Add the two forms: $2I=\displaystyle\int_{-\pi/2}^{\pi/2}\frac{2\cos^2\theta\,\dd\theta}{1-\sin^2\theta\sin^22\alpha}$ & \mk{M}{1}\mk{A}{1} & \\
+$=\displaystyle\int\frac{2\,\dd\theta}{\sec^2\theta-\tan^2\theta\sin^22\alpha}=\int\frac{2\,\dd\theta}{1+\tan^2\theta\cos^22\alpha}$. & \mk{M}{1}\mk{A}{1} & AG. Division by $\cos^2\theta$ and $\sec^2=1+\tan^2$. \\
+\mpart{(ii)}
+$u=\tan\theta\cos2\alpha$, $\dd u=\cos2\alpha\sec^2\theta\,\dd\theta$, & \mk{M}{1} & \\
+$u$ runs from $-\infty$ to $\infty$ since $\cos2\alpha>0$, & \mk{A}{1} & Correct limits, with the sign of $\cos2\alpha$. \\
+$J=\sec2\alpha\displaystyle\int_{-\infty}^{\infty}\frac{\dd u}{1+u^2}$ & \mk{A}{1} & \\
+$=\pi\sec2\alpha$. & \mk{A}{1} & \\
+\mpart{(iii)}
+$I\sin^22\alpha+J\cos^22\alpha=\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\sin^22\alpha+\cos^22\alpha\,(1+\tan^2\theta)}{1+\tan^2\theta\cos^22\alpha}\,\dd\theta$ & \mk{M}{1}\mk{M}{1} & M1 use of $I$ from (i); M1 combine with $J$. \\
+$=\displaystyle\int_{-\pi/2}^{\pi/2}1\,\dd\theta=\pi$. & \mk{A}{1} & \\
+$I=\dfrac{\pi-J\cos^22\alpha}{\sin^22\alpha}=\dfrac{\pi(1-\cos2\alpha)}{1-\cos^22\alpha}$ & \mk{M}{1} & \\
+$=\dfrac\pi{1+\cos2\alpha}=\frac12\pi\sec^2\alpha$. & \mk{A}{1} & AG. \\
+\mpart{(iv)}
+Now $\cos2\alpha<0$, so the $u$-limits reverse: $J=\pi/|\cos2\alpha|=-\pi\sec2\alpha$. & \mk{M}{1}\mk{A}{1} & The key step. \\
+$I\sin^22\alpha=\pi+\pi\cos2\alpha$ (the identity in (iii) still holds), & \mk{M}{1}\mk{A}{1} & \\
+$I=\dfrac\pi{1-\cos2\alpha}=\frac12\pi\cosec^2\alpha$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: (iv) also follows from $I(\alpha)=I(\frac\pi2-\alpha)$, since $\sin2\alpha$ is unchanged; this gets full marks.
+\item Writing $J=\pi\sec2\alpha$ in (iv) gives $I=\frac12\pi\sec^2\alpha$ again: no marks for (iv).
+\item Examiners' report: the last part required a more subtle appreciation of substitution than usual.
+\end{examnotes}
+\verified{$I$ (both forms), $J$ and the two closed forms by numerical quadrature for several $\alpha$ on both sides of $\frac\pi4$.}
+
+%% =====================================================================
+\question{3}{Series for tan, cot and cosec}
+\adapted{Q3 (p.~23)}
+\qsummary{With $\tan x=\sum a_nx^n$, $\cot x=\frac1x+\sum b_nx^n$: (i) explain why $a_n=0$ for even $n$, prove $\cot x-\tan x=2\cot2x$ and
+$a_n=(1-2^{n+1})b_n$. (ii) With $\cosec x=\frac1x+\sum c_nx^n$ show $c_n=(2^{-n}-1)b_n$. (iii) Show
+$(1+x\sum b_nx^n)^2+x^2=(1+x\sum c_nx^n)^2$; deduce $a_1=1$ and find $a_3$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\tan x$ is an odd function, so only odd powers appear: $a_n=0$ for even $n$. & \mk{E}{1} & \\
+$\cot x-\tan x=\dfrac{\cos^2x-\sin^2x}{\sin x\cos x}=\dfrac{2\cos2x}{\sin2x}=2\cot2x$. & \mk{M}{1}\mk{A}{1} & \\
+Substitute: $\frac1x+\sum b_nx^n-\sum a_nx^n=2\bigl(\frac1{2x}+\sum b_n2^nx^n\bigr)$ (for $0<x<\frac\pi4$). & \mk{M}{1}\mk{A}{1} & \\
+Equate coefficients: $b_n-a_n=2^{n+1}b_n$, so $a_n=(1-2^{n+1})b_n$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$\cot x+\tan x=\dfrac1{\sin x\cos x}=2\cosec2x$. & \mk{M}{1}\mk{A}{1} & \\
+$b_n+a_n=2^{n+1}c_n$, & \mk{M}{1}\mk{A}{1} & \\
+so $(2-2^{n+1})b_n=2^{n+1}c_n$ and $c_n=(2^{-n}-1)b_n$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$\cot^2x+1=\cosec^2x$; multiply by $x^2$, using $x\cot x=1+x\sum b_nx^n$ and $x\cosec x=1+x\sum c_nx^n$. & \mk{M}{1}\mk{E}{1} & AG. \\
+$\cot x$ is odd, so $b_n=c_n=0$ for even $n$. & \mk{B}{1} & \\
+Coefficient of $x^2$: $2b_1+1=2c_1$. & \mk{M}{1} & \\
+$c_1=-\frac12b_1$, so $b_1=-\frac13$ and $a_1=(1-4)b_1=1$. & \mk{A}{1} & AG. \\
+Coefficient of $x^4$: $2b_3+b_1^2=2c_3+c_1^2$, & \mk{M}{1}\mk{A}{1} & \\
+with $c_3=-\frac78b_3$, $c_1=\frac16$: $\frac{15}4b_3=-\frac1{12}$, $b_3=-\frac1{45}$, & \mk{A}{1} & \\
+$a_3=(1-16)b_3=\frac13$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Quoting $a_1=1$, $a_3=\frac13$ from the Maclaurin series of $\tan x$ earns no marks in (iii): the question says ``deduce''.
+\end{examnotes}
+\verified{Both identities; $a_n=(1-2^{n+1})b_n$ and $c_n=(2^{-n}-1)b_n$ against the series expansions up to $x^9$; $a_1$, $a_3$.}
+
+%% =====================================================================
+\question{4}{Functional equations}
+\adapted{Q4 (p.~23)}
+\qsummary{$f(x)+f(y)\equiv f(x+y)$: show $2f(x)\equiv f(2x)$, $f''(0)=0$, and find $f$ from its Maclaurin series. Then solve
+(i) $g(x)g(y)\equiv g(x+y)$, (ii) $h(x)+h(y)\equiv h(xy)$ for $x,y>0$, (iii) $t(x)+t(y)\equiv t\bigl(\frac{x+y}{1-xy}\bigr)$.}
+
+\begin{marktable}
+\mpart{$f$}
+$y=x$: $2f(x)=f(2x)$. & \mk{B}{1} & AG. \\
+Differentiate twice: $2f'(x)=2f'(2x)$, $2f''(x)=4f''(2x)$; & \mk{M}{1}\mk{A}{1} & Chain rule. \\
+at $x=0$: $2f''(0)=4f''(0)$, so $f''(0)=0$. & \mk{A}{1} & AG. \\
+$f(0)=0$; and $2f^{(n)}(x)=2^nf^{(n)}(2x)$ gives $f^{(n)}(0)=0$ for all $n\ge2$. & \mk{B}{1}\mk{M}{1}\mk{A}{1} & B1 $f(0)=0$. \\
+So $f(x)=cx$ ($c$ any constant), and this satisfies the identity. & \mk{A}{1} & \\
+\mpart{(i)}
+$G=\ln g$ gives $G(x)+G(y)=G(x+y)$, & \mk{M}{1}\mk{A}{1} & \\
+so $g(x)=\ee^{cx}$. & \mk{A}{1} & $g\equiv0$ also works: not required. \\
+\mpart{(ii)}
+$H(u)=h(\ee^u)$: $H(u)+H(v)=h(\ee^u)+h(\ee^v)=h(\ee^{u+v})=H(u+v)$. & \mk{M}{1}\mk{A}{1} & \\
+So $H(u)=cu$, & \mk{A}{1} & \\
+$h(x)=c\ln x$. & \mk{A}{1} & \\
+\mpart{(iii)}
+Put $x=\tan u$, $y=\tan v$: $\dfrac{x+y}{1-xy}=\tan(u+v)$. & \mk{M}{1}\mk{A}{1} & \\
+With $T(u)=t(\tan u)$: $T(u)+T(v)=T(u+v)$, & \mk{M}{1}\mk{A}{1} & \\
+so $t(x)=c\arctan x$. & \mk{A}{1} & See note. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question says to ignore existence and convergence of Maclaurin series.
+\item \textbf{Project note on (iii).} $c\arctan x$ satisfies the identity only when $xy<1$; e.g.\ $x=y=\sqrt3$ gives
+$2c\pi/3$ on the left and $-c\pi/3$ on the right. Over all $xy\ne1$ the only continuous solution is $t\equiv0$. The paper and the
+booklet intend $c\arctan x$: mark that, and give full credit for a correct discussion of the restriction.
+\end{examnotes}
+\verified{Each family satisfies its identity on random inputs; the restriction $xy<1$ for $\arctan$, including the counterexample.}
+
+%% =====================================================================
+\question{5}{Roots forming an equilateral triangle}
+\adapted{Q5 (pp.~23--24)}
+\qsummary{Show distinct $\alpha,\beta,\gamma$ form an equilateral triangle iff $\alpha^2+\beta^2+\gamma^2-\beta\gamma-\gamma\alpha-\alpha\beta=0$;
+show the roots of $z^3+az^2+bz+c=0$ do so iff $a^2=3b$; and that $z=pw+q$ preserves the property.}
+
+\begin{marktable}
+\mpart{Criterion}
+With $\omega=\ee^{2\pi\ii/3}$: the triangle is equilateral iff $\beta-\gamma=\omega(\gamma-\alpha)$ or $\beta-\gamma=\omega^2(\gamma-\alpha)$. & \mk{M}{1}\mk{A}{1} & Any correct rotation condition, both orientations. \\
+This gives two adjacent sides equal with the included angle $60^\circ$; conversely every equilateral triangle satisfies one of them. & \mk{E}{1}\mk{E}{1} & One mark for each direction. \\
+So iff $[\beta-\gamma-\omega(\gamma-\alpha)][\beta-\gamma-\omega^2(\gamma-\alpha)]=0$. & \mk{M}{1} & \\
+Expand using $\omega+\omega^2=-1$, $\omega^3=1$: $(\beta-\gamma)^2+(\beta-\gamma)(\gamma-\alpha)+(\gamma-\alpha)^2$ & \mk{M}{1}\mk{A}{1} & \\
+$=\alpha^2+\beta^2+\gamma^2-\beta\gamma-\gamma\alpha-\alpha\beta$. & \mk{A}{1} & AG; argument must run both ways. \\
+\mpart{The cubic}
+$\alpha+\beta+\gamma=-a$, $\beta\gamma+\gamma\alpha+\alpha\beta=b$. & \mk{B}{1}\mk{B}{1} & \\
+$\alpha^2+\beta^2+\gamma^2=a^2-2b$, & \mk{M}{1}\mk{A}{1} & \\
+so the expression equals $a^2-3b$: equilateral iff $a^2=3b$. & \mk{A}{1}\mk{E}{1} & E1: ``if and only if''. \\
+\mpart{The transformation}
+The roots of $(**)$ are $w=(z-q)/p$. Substituting, $(pw+q)^3+a(pw+q)^2+b(pw+q)+c=0$, divided by $p^3$: & \mk{M}{1} & \\
+$A=\dfrac{3q+a}p$, & \mk{A}{1} & \\
+$B=\dfrac{3q^2+2aq+b}{p^2}$. & \mk{A}{1} & \\
+$A^2-3B=\dfrac{a^2-3b}{p^2}$, & \mk{M}{1}\mk{A}{1} & \\
+so $a^2=3b$ implies $A^2=3B$: the roots of $(**)$ also form an equilateral triangle. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Geometric alternative for the last part} (booklet): $w\to pw+q$ is a rotation and enlargement followed by a translation, so the
+two triangles are similar. Award all 6 marks for a clear argument (M1 map, A1 enlargement and rotation, A1 translation, M1 A1 similarity,
+A1 conclusion).
+\item Examiners' report: special cases alone are not acceptable; note the ``if and only if''.
+\item Project note: $a^2=3b$ also allows a triple root (degenerate). Two equal and one different root is impossible, since the expression
+is then a non-zero square.
+\end{examnotes}
+\verified{The factorisation; $a^2-3b$ by Vieta; $A^2-3B=(a^2-3b)/p^2$; random equilateral and non-equilateral triangles.}
+
+%% =====================================================================
+\question{6}{A parabolic mirror}
+\adapted{Q6 (pp.~24--25)}
+\qsummary{Show the gradient in polar coordinates is $\frac{r'\tan\theta+r}{r'-r\tan\theta}$. A mirror reflects rays parallel to a line $L$ through
+a point $O$ on $L$: show its section by any plane containing $L$ is a parabola.}
+
+\begin{marktable}
+\mpart{Gradient}
+$x=r\cos\theta$, $y=r\sin\theta$ with $r=r(\theta)$: & \mk{B}{1} & \\
+$\dfrac{\dd y}{\dd x}=\dfrac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta}$, & \mk{M}{1}\mk{A}{1} & \\
+and dividing by $\cos\theta$ gives the result. & \mk{A}{1} & AG. \\
+\mpart{The mirror}
+Take $O$ as origin and $L$ as initial line, pointing the way the incident rays travel; a diagram showing incident ray, reflected ray to $O$
+and the normal. & \mk{B}{1} & \\
+By equal angles, the normal at $P(r,\theta)$ makes angle $\frac12\theta$ with $L$ (isosceles triangle with exterior angle $\theta$ at $O$), & \mk{M}{1}\mk{A}{1}\mk{E}{1} & \\
+so the normal has gradient $t=\tan\frac\theta2$ and the tangent $-1/t$. & \mk{A}{1} & \\
+$\dfrac{r'\tan\theta+r}{r'-r\tan\theta}=-\dfrac1t\;\Rightarrow\;r'(1+t\tan\theta)=r(\tan\theta-t)$. & \mk{M}{1}\mk{A}{1} & \\
+With $\tan\theta=\dfrac{2t}{1-t^2}$: $1+t\tan\theta=\dfrac{1+t^2}{1-t^2}$, $\tan\theta-t=\dfrac{t(1+t^2)}{1-t^2}$, & \mk{M}{1}\mk{A}{1} & \\
+so $\dfrac{\dd r}{\dd\theta}=r\tan\frac\theta2$. & \mk{A}{1} & \\
+$\displaystyle\ln r=\int\tan\tfrac\theta2\,\dd\theta=-2\ln\bigl|\cos\tfrac\theta2\bigr|+\text{const}$, & \mk{M}{1}\mk{A}{1} & \\
+$r\cos^2\frac\theta2=k$, i.e.\ $r(1+\cos\theta)=2k$. & \mk{A}{1} & \\
+In Cartesians: $r=2k-x$, so $y^2=4k(k-x)$, & \mk{M}{1}\mk{A}{1} & Or cite the focus--directrix form with justification. \\
+a parabola with focus $O$ and axis $L$; the same in every plane through $L$. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item If the rays travel the other way, the normal has gradient $-\cot\frac\theta2$ and $r(1-\cos\theta)=2k$: equally correct.
+\item Examiners' report: the solution must start from the reflection property and finish with a parabola, not the other way round.
+Verifying that a parabola has the property earns at most the gradient marks and the diagram (5 marks).
+\end{examnotes}
+\verified{The polar gradient; the reduction to $r'=r\tan\frac\theta2$; the solution; reflection off $y^2=4k(k-x)$ passes through $O$.}
+
+%% =====================================================================
+\question{7}{Hyperbolic differential equations}
+\adapted{Q7 (p.~25)}
+\qsummary{(i) Solve $u^2+2u\sinh x-1=0$, then $y'^2+2y'\sinh x-1=0$ with $y(0)=0$, $y'(0)>0$. (ii) Solve
+$\sinh y\,y'^2+2y'-\sinh y=0$ with $y(0)=0$, $y\not\equiv0$, as $\cosh y=f(x)$; show the asymptotes are $y=\pm(-x+\ln4)$.}
+
+\begin{marktable}
+\mpart{(i)}
+$u=-\sinh x\pm\sqrt{\sinh^2x+1}=-\sinh x\pm\cosh x$, & \mk{M}{1}\mk{A}{1} & \\
+i.e.\ $u=\ee^{-x}$ or $u=-\ee^x$. & \mk{A}{1} & \\
+$y'>0$ at $x=0$ selects $y'=\ee^{-x}$, & \mk{M}{1} & \\
+$y=C-\ee^{-x}$, & \mk{A}{1} & \\
+and $y(0)=0$: $y=1-\ee^{-x}$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$y'=\dfrac{-1\pm\cosh y}{\sinh y}$, & \mk{M}{1}\mk{A}{1} & \\
+so $\dfrac{\dd x}{\dd y}=\dfrac{\sinh y}{-1\pm\cosh y}$, & \mk{M}{1} & \\
+giving $x=\ln(\cosh y-1)+C_1$ or $x=-\ln(\cosh y+1)+C_2$. & \mk{A}{1}\mk{A}{1} & \\
+Only the second can pass through $(0,0)$ ($\ln0$ is undefined in the first): $C_2=\ln2$, & \mk{E}{1}\mk{M}{1} & \\
+$x=\ln\dfrac2{1+\cosh y}$, i.e.\ $\cosh y=2\ee^{-x}-1$. & \mk{A}{1} & \\
+Since $\cosh y\ge1$ the curve exists for $x\le0$, with branches $y=\pm\cosh^{-1}(2\ee^{-x}-1)$. & \mk{B}{1} & \\
+As $x\to-\infty$, $|y|\to\infty$, & \mk{B}{1} & \\
+and $\cosh y\approx\frac12\ee^{|y|}$, & \mk{M}{1} & \\
+so $\frac12\ee^{|y|}\approx2\ee^{-x}$, & \mk{A}{1} & \\
+$|y|\to-x+\ln4$: & \mk{M}{1} & \\
+asymptotes $y=\pm(-x+\ln4)$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiners' report: very popular; the solution is ambiguous at every stage, with a premium on choosing the correct option each time.
+\item A stricter limit argument, $|y|=\ln\bigl(\cosh y+\sqrt{\cosh^2y-1}\bigr)=-x+\ln4+o(1)$, is equally acceptable.
+\end{examnotes}
+\verified{Roots of the quadratic; both solutions satisfy their equations and conditions; the asymptote limit numerically and symbolically.}
+
+%% =====================================================================
+\question{8}{An operation defined by rules}
+\adapted{Q8 (p.~26)}
+\qsummary{$\triangle$ acts on polynomials with: (i) $\triangle x=1$; (ii) additivity; (iii) constants factor out; (iv) the product rule. Show
+$\triangle$ of a constant is 0, find $\triangle x^2$, $\triangle x^3$, and prove $\triangle h=h'$, naming each rule used.}
+
+\begin{marktable}
+\mpart{Constants}
+By (iv) with $f=g=1$: $\triangle1=1\cdot\triangle1+1\cdot\triangle1$, & \mk{M}{1}\mk{A}{1} & \\
+so $\triangle1=0$. & \mk{A}{1} & \\
+By (iii), $\triangle k=\triangle(k\cdot1)=k\,\triangle1=0$. & \mk{M}{1}\mk{A}{1} & AG; rule named. \\
+\mpart{Powers}
+$\triangle x^2=x\,\triangle x+x\,\triangle x=2x$, by (iv) and (i). & \mk{M}{1}\mk{A}{1} & \\
+$\triangle x^3=x\,\triangle x^2+x^2\,\triangle x=3x^2$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{General polynomial}
+Claim $\triangle x^n=nx^{n-1}$ for $n\ge1$; true for $n=1$ by (i). & \mk{B}{1}\mk{B}{1} & Statement; base case. \\
+Assume for $n=N$. Then by (iv) $\triangle x^{N+1}=x\,\triangle x^N+x^N\triangle x$ & \mk{M}{1}\mk{M}{1} & M1 hypothesis; M1 rule (iv). \\
+$=(N+1)x^N$, completing the induction. & \mk{A}{1}\mk{E}{1} & \\
+Let $h(x)=\sum_{n=0}^da_nx^n$. By (ii), applied repeatedly, $\triangle h=\sum\triangle(a_nx^n)$, & \mk{M}{1}\mk{E}{1} & (ii) is stated for two terms: ``repeatedly'' or induction. \\
+by (iii) $=\sum a_n\triangle x^n$, & \mk{M}{1} & \\
+$=\sum_{n\ge1}na_nx^{n-1}$ (the constant term gives 0) & \mk{A}{1} & \\
+$=\dfrac{\dd h}{\dd x}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The question asks for each rule to be made clear: withhold the E marks if rules are not named.
+\item Examiners' report: needed justification from the rules at each stage and a careful inductive proof.
+\end{examnotes}
+\verified{An implementation of $\triangle$ using only rules (i)--(iv) agrees with differentiation on random polynomials.}
+
+%% =====================================================================
+\question{9}{A bead on a wire balancing a hanging particle}
+\adapted{Q9 (p.~26)}
+\qsummary{A string through a ring at $O$ joins a hanging particle $P$ to a bead $B$ (both mass $m$) on a smooth wire. Equilibrium holds
+everywhere: show the wire is $y+r=2h$. From $H$ (height $h$) the bead is projected at speed $V$: show
+$\dot\theta=-\frac{h\dot r}{r\sqrt{rh-h^2}}$ and that $P$ moves with speed $V\bigl(\frac{r-h}{2r-h}\bigr)^{1/2}$.}
+
+\begin{marktable}
+\mpart{The wire}
+String length $l$: $P$ is $l-r$ below $O$. PE $=mgy-mg(l-r)$. & \mk{M}{1}\mk{A}{1} & Zero level at $O$. \\
+Equilibrium in every position means the PE is constant, & \mk{E}{1} & \\
+so $y+r$ is constant; at $H$, $y=r=h$, giving $y+r=2h$. & \mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{$\dot\theta$}
+$y=r\sin\theta$, & \mk{B}{1} & \\
+so $r(1+\sin\theta)=2h$. & \mk{M}{1}\mk{A}{1} & \\
+Differentiate: $\dot r(1+\sin\theta)+r\cos\theta\,\dot\theta=0$, & \mk{M}{1}\mk{A}{1} & \\
+$\sin\theta=\dfrac{2h-r}r$, $\cos\theta=\dfrac{2\sqrt{rh-h^2}}r$, & \mk{M}{1}\mk{A}{1} & Taking $B$ on the side shown. \\
+so $\dot\theta=-\dfrac{\dot r\,(2h/r)}{r\cos\theta}=-\dfrac{h\dot r}{r\sqrt{rh-h^2}}$. & \mk{A}{1} & AG. \\
+\mpart{Speed of $P$}
+PE is constant, so total KE is constant. & \mk{E}{1} & \\
+At $H$ the wire is horizontal, so $\dot r=0$: only the bead moves, with speed $V$. & \mk{B}{1} & \\
+$\tfrac12m(\dot r^2+r^2\dot\theta^2)+\tfrac12m\dot r^2=\tfrac12mV^2$. & \mk{M}{1}\mk{A}{1} & Speed of $P$ is $|\dot r|$. \\
+$r^2\dot\theta^2=\dfrac{h\dot r^2}{r-h}$, & \mk{M}{1}\mk{A}{1} & \\
+so $\dot r^2\dfrac{2r-h}{r-h}=V^2$ and $|\dot r|=V\Bigl(\dfrac{r-h}{2r-h}\Bigr)^{1/2}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The last two parts can be done assuming $y+r=2h$ (examiners' report).
+\end{examnotes}
+\verified{$\dot\theta$ symbolically; the speed formula from energy; a numerical integration of the motion conserving energy.}
+
+%% =====================================================================
+\question{10}{A particle in a groove on a rotating disc}
+\adapted{Q10 (p.~26)}
+\qsummary{A disc (moment of inertia $mk^2$) spins at $\Omega$ with a particle of mass $m$ at distance $a$ moving inwards at speed $V$ in a
+diametral groove, $k^2V^2=\Omega^2a^2(k^2+a^2)$. Find $\omega$ and $\dot r^2$ in terms of $r$; show $k\,r'(\theta)=-r\sqrt{k^2+r^2}$,
+$r\sinh(\theta+\alpha)=k$ with $\sinh\alpha=k/a$, and that the particle never reaches the axis.}
+
+\begin{marktable}
+\mpart{$\omega$}
+Angular momentum about the axis is conserved: $m(k^2+r^2)\omega=m(k^2+a^2)\Omega$, & \mk{M}{1}\mk{A}{1} & \\
+so $\omega=\dfrac{\Omega(k^2+a^2)}{k^2+r^2}$. & \mk{A}{1} & AG. \\
+\mpart{$\dot r^2$}
+Energy: $\tfrac12mk^2\omega^2+\tfrac12m(\dot r^2+r^2\omega^2)=\tfrac12mk^2\Omega^2+\tfrac12m(V^2+a^2\Omega^2)$. & \mk{M}{1}\mk{A}{1}\mk{A}{1} & \\
+RHS: $k^2+a^2+a^2(k^2+a^2)/k^2$ times $\frac12m\Omega^2$, i.e.\ $\frac12m\Omega^2(k^2+a^2)^2/k^2$. & \mk{M}{1}\mk{A}{1} & \\
+$\dot r^2=\Omega^2(k^2+a^2)^2\Bigl(\dfrac1{k^2}-\dfrac1{k^2+r^2}\Bigr)=\dfrac{\Omega^2r^2(k^2+a^2)^2}{k^2(k^2+r^2)}$. & \mk{A}{1} & AG. \\
+\mpart{The path}
+$\omega=\dot\theta$, & \mk{B}{1} & \\
+so $\dfrac{\dd r}{\dd\theta}=\dfrac{\dot r}{\omega}$, with $\dot r<0$: & \mk{M}{1}\mk{A}{1} & A1 negative root, justified. \\
+$k\dfrac{\dd r}{\dd\theta}=-r\sqrt{k^2+r^2}$. & \mk{A}{1} & AG. \\
+$u=k/r$: $\dfrac{\dd u}{\dd\theta}=-\dfrac k{r^2}\dfrac{\dd r}{\dd\theta}=\sqrt{1+u^2}$. & \mk{M}{1}\mk{A}{1} & \\
+$\sinh^{-1}u=\theta+C$, & \mk{M}{1} & \\
+and $u=k/a$ at $\theta=0$, so $C=\alpha$: $r\sinh(\theta+\alpha)=k$. & \mk{A}{1} & AG. \\
+\mpart{Never reaches the axis}
+$\omega\le\Omega(k^2+a^2)/k^2$ is bounded, so $\theta$ is finite at every finite time, & \mk{M}{1}\mk{A}{1} & \\
+hence $r=k/\sinh(\theta+\alpha)>0$: the axis is never reached ($r\to0$ only as $\theta\to\infty$). & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The booklet accepts: ``as $\theta\to\infty$, $r\to0+$, but $r=0$ is impossible''. Give the 3 marks for that argument, clearly stated.
+\item The sign of $\dot r$ stays negative: $\dot r^2>0$ while $r>0$.
+\end{examnotes}
+\verified{$\dot r^2$ from the two conservation laws; the substitution; the solution against a numerical integration in time.}
+
+%% =====================================================================
+\question{11}{A tile falling inside a moving lift}
+\adapted{Q11 (pp.~27--28)}
+\qsummary{Lift and counterweight, each of mass $M$, hang at rest over a pulley. A tile of mass $m$ drops from the lift ceiling, height $h$.
+Show its impact speed is $\sqrt{(2M-m)gh/M}$; with restitution $e$ and equal impulsive tensions, show the energy loss is $mgh(1-e^2)$;
+comment.}
+
+\begin{marktable}
+\mpart{Speed before impact}
+Lift (mass $M-m$): $T-(M-m)g=(M-m)f$; counterweight: $Mg-T=Mf$. & \mk{M}{1}\mk{A}{1} & \\
+$f=\dfrac{mg}{2M-m}$. & \mk{A}{1} & \\
+Relative acceleration of tile and floor $g+f=\dfrac{2Mg}{2M-m}$, & \mk{M}{1}\mk{A}{1} & \\
+so $h=\frac12(g+f)\tau^2$ gives $\tau=\sqrt{\dfrac{(2M-m)h}{Mg}}$, & \mk{M}{1} & \\
+and the tile's speed is $v_1=g\tau=\sqrt{\dfrac{(2M-m)gh}M}$. & \mk{A}{1} & AG. \\
+\mpart{The impact}
+Lift speed (upwards) before impact $v_2=f\tau=\alpha v_1$, $\alpha=\dfrac m{2M-m}$. & \mk{B}{1} & \\
+After: tile up $w_1$, lift down $w_2$. Impulse on tile $J=m(v_1+w_1)$. & \mk{M}{1} & \\
+Counterweight: $I=M(v_2+w_2)$; lift: $J-I=(M-m)(v_2+w_2)$. & \mk{M}{1}\mk{A}{1} & Same impulsive tension $I$. \\
+So $v_2+w_2=\alpha(v_1+w_1)$, and hence $w_2=\alpha w_1$. & \mk{A}{1} & \\
+Restitution: $w_1+w_2=e(v_1+v_2)$, & \mk{M}{1} & Relative speeds. \\
+so $w_1=ev_1$, $w_2=ev_2$. & \mk{A}{1} & \\
+\mpart{Energy}
+Loss $=\tfrac12m(v_1^2-w_1^2)+\tfrac12(2M-m)(v_2^2-w_2^2)$ & \mk{M}{1}\mk{A}{1} & \\
+$=\tfrac12mv_1^2(1-e^2)(1+\alpha)=mv_1^2(1-e^2)\dfrac M{2M-m}$ & \mk{M}{1} & \\
+$=mgh(1-e^2)$. & \mk{A}{1} & AG. \\
+\mpart{Comment}
+Independent of $M$: the same as for a tile dropped $h$ onto the floor of a lift at rest. & \mk{B}{1}\mk{E}{1} & B1 observation; E1 comparison or reason. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Project note: $M$ is the mass of the lift including the tile (the system starts balanced), so the lift alone has mass $M-m$.
+\item Working in the frame of relative motion, or with momentum of the two sides, is equally valid.
+\end{examnotes}
+\verified{Accelerations, impact speed, the post-impact velocities from the impulse equations, and the energy loss, symbolically.}
+
+%% =====================================================================
+\question{12}{The value of an extra bus}
+\adapted{Q12 (p.~28)}
+\qsummary{Fifty times a year 1024 tourists each choose bus or taxi with probability $\frac12$. The company runs 15 buses of 32 seats at
+\pounds1 profit per passenger. Show the largest annual licence fee worth paying for one more bus is about
+$1600\Phi(2)-\frac{800}{\sqrt{2\pi}}(1-\ee^{-2})$, without continuity corrections.}
+
+\begin{marktable}
+\mpart{Model}
+$X\sim\mathrm B(1024,\frac12)$ tourists want the bus. & \mk{B}{1} & \\
+$X\approx N(512,16^2)$. & \mk{M}{1}\mk{A}{1} & \\
+Capacity is $15\times32=480$. & \mk{B}{1} & \\
+\mpart{Extra profit per trip}
+It carries nothing extra unless $X>480$. & \mk{B}{1} & \\
+In general it carries $\min\{\max(X-480,0),32\}$ passengers. & \mk{M}{1}\mk{A}{1} & \\
+Expected value $=\displaystyle\int_{480}^{512}(x-480)f(x)\,\dd x+32\,\Prob(X>512)$. & \mk{M}{1}\mk{A}{1} & Split at 512. \\
+$32\,\Prob(X>512)=16$. & \mk{B}{1} & \\
+With $z=(x-512)/16$: the integral is $\displaystyle\int_{-2}^0(16z+32)\,\phi(z)\,\dd z$, & \mk{M}{1}\mk{A}{1} & \\
+$\displaystyle\int_{-2}^0z\phi(z)\,\dd z=\bigl[-\phi(z)\bigr]_{-2}^0$, & \mk{M}{1}\mk{A}{1} & \\
+$=\phi(-2)-\phi(0)=-\dfrac{1-\ee^{-2}}{\sqrt{2\pi}}$, & \mk{A}{1} & \\
+$\displaystyle32\int_{-2}^0\phi=32\bigl(\Phi(2)-\tfrac12\bigr)$. & \mk{M}{1}\mk{A}{1} & \\
+Total $=32\Phi(2)-\dfrac{16}{\sqrt{2\pi}}(1-\ee^{-2})$. & \mk{A}{1} & \\
+\mpart{Licence fee}
+Multiply by 50 trips: & \mk{M}{1} & \\
+$1600\Phi(2)-\dfrac{800}{\sqrt{2\pi}}(1-\ee^{-2})$ pounds. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The booklet starts from the sum $\sum_{k=1}^{32}k\,\Prob(X=480+k)+32\,\Prob(X>512)$ and replaces it by an integral.
+\item Project note: the value is about \pounds1288, and the exact binomial expectation agrees (\pounds1288).
+\end{examnotes}
+\verified{The integral numerically; the closed form; the exact binomial expectation for comparison.}
+
+%% =====================================================================
+\question{13}{A random triangle in a semicircle}
+\adapted{Q13 (pp.~28--29)}
+\qsummary{Two points are chosen independently at random on the perimeter (diameter included) of a unit semicircle. $A$ is the area of the
+triangle they form with the centre $O$. Show $\E(A)=(2+\pi)^{-1}$.}
+
+\begin{marktable}
+\mpart{Set-up}
+The perimeter has length $\pi+2$, and each point is uniform by length. & \mk{B}{1}\mk{B}{1} & \\
+The points are independent, so probabilities multiply. & \mk{B}{1} & \\
+$\Prob(\text{on arc})=\dfrac\pi{\pi+2}$, $\Prob(\text{on diameter})=\dfrac2{\pi+2}$; consider the cases. & \mk{M}{1} & \\
+\mpart{Both on the arc, at angles $\alpha$, $\theta$}
+$A=\frac12\sin|\theta-\alpha|$. & \mk{B}{1} & \\
+Contribution $\displaystyle\frac1{(\pi+2)^2}\int_0^\pi\!\!\int_0^\pi\tfrac12\sin|\theta-\alpha|\,\dd\theta\,\dd\alpha$, & \mk{M}{1}\mk{A}{1} & \\
+inner integral $=\frac12\bigl[(1-\cos\alpha)+(1+\cos\alpha)\bigr]=1$, & \mk{M}{1}\mk{A}{1} & Split at $\theta=\alpha$. \\
+contribution $\dfrac\pi{(\pi+2)^2}$. & \mk{A}{1} & \\
+\mpart{One on the diameter (signed distance $r$), one on the arc}
+$A=\frac12|r|\sin\theta$. & \mk{B}{1}\mk{B}{1} & \\
+Contribution $\displaystyle\frac1{(\pi+2)^2}\int_{-1}^1\!\int_0^\pi\tfrac12|r|\sin\theta\,\dd\theta\,\dd r$ & \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac1{(\pi+2)^2}\displaystyle\int_{-1}^1|r|\,\dd r=\dfrac1{(\pi+2)^2}$, & \mk{A}{1} & \\
+and there are two such cases (either point may be the one on the diameter): $\dfrac2{(\pi+2)^2}$. & \mk{M}{1}\mk{A}{1} & \\
+\mpart{Both on the diameter}
+The triangle is degenerate: $A=0$. & \mk{B}{1} & \\
+\mpart{Total}
+$\E(A)=\dfrac{\pi+2}{(\pi+2)^2}=\dfrac1{\pi+2}$. & \mk{M}{1}\mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who omits the zero-area case but otherwise argues correctly loses only that B1, provided the probabilities are right.
+\item Examiners' report: an unstructured question; the cases must be analysed separately and recombined.
+\end{examnotes}
+\verified{Each case by numerical integration; a Monte Carlo simulation of the whole experiment.}
+
+%% =====================================================================
+\question{14}{Perimeter and area of random plates}
+\adapted{Q14 (p.~29)}
+\qsummary{State $\E(aX_1+bX_2)$, and $\E(X_1X_2)$ for independent variables. Plate sides $X_1$, $X_2$ are independent with means $\mu_i\ne0$,
+standard deviations $\sigma_i$. Find the means and standard deviations of $P$ and $A$; show they are dependent; show $Z=P-\alpha A$ and $A$
+are dependent unless $\alpha=\alpha_0$; for $X_i\in\{1,3\}$ equally likely show they are dependent for every $\alpha$.}
+
+\begin{marktable}
+\mpart{Statements}
+$\E(aX_1+bX_2)=a\E X_1+b\E X_2$; if independent, $\E(X_1X_2)=\E X_1\,\E X_2$. & \mk{B}{1} & Both. \\
+\mpart{$P=2X_1+2X_2$}
+$\E P=2(\mu_1+\mu_2)$. & \mk{B}{1} & \\
+$\E P^2=4\E X_1^2+8\mu_1\mu_2+4\E X_2^2$ with $\E X_i^2=\mu_i^2+\sigma_i^2$, & \mk{M}{1} & No quoting of $\Var(aX_1+bX_2)$. \\
+so the standard deviation is $2\sqrt{\sigma_1^2+\sigma_2^2}$. & \mk{A}{1} & \\
+\mpart{$A=X_1X_2$}
+$\E A=\mu_1\mu_2$. & \mk{B}{1} & \\
+$\E A^2=(\mu_1^2+\sigma_1^2)(\mu_2^2+\sigma_2^2)$, & \mk{M}{1} & \\
+standard deviation $\sqrt{\mu_1^2\sigma_2^2+\mu_2^2\sigma_1^2+\sigma_1^2\sigma_2^2}$. & \mk{A}{1} & \\
+\mpart{Dependence}
+$\E(PA)=2\E(X_1^2)\mu_2+2\mu_1\E(X_2^2)$, & \mk{M}{1}\mk{A}{1} & \\
+$\E(PA)-\E P\,\E A=2(\mu_2\sigma_1^2+\mu_1\sigma_2^2)$, & \mk{M}{1}\mk{A}{1} & \\
+non-zero (lengths, so $\mu_i>0$), whereas independence would make it 0. & \mk{E}{1} & See note. \\
+\mpart{$Z$ and $A$}
+$\E(ZA)-\E Z\,\E A=[\E(PA)-\E P\,\E A]-\alpha\Var A$ & \mk{M}{1} & \\
+$=2(\mu_2\sigma_1^2+\mu_1\sigma_2^2)-\alpha(\mu_1^2\sigma_2^2+\mu_2^2\sigma_1^2+\sigma_1^2\sigma_2^2)$, & \mk{A}{1} & \\
+non-zero unless $\alpha=\alpha_0$, so then $Z$ and $A$ are not independent. & \mk{E}{1} & AG. \\
+\mpart{The two-point case}
+$\mu_i=2$, $\sigma_i^2=1$, so $\alpha_0=\frac89$: only this $\alpha$ remains. & \mk{B}{1} & \\
+$(X_1,X_2)=(1,1),(1,3)/(3,1),(3,3)$ give $A=1,3,9$ and $Z=\frac{28}9,\frac{16}3,4$. & \mk{M}{1}\mk{A}{1} & \\
+$\Prob\bigl(Z=\frac{28}9\bigr)=\frac14$ but $\Prob\bigl(Z=\frac{28}9\mid A=3\bigr)=0$, & \mk{M}{1} & Any valid pair. \\
+so $Z$ and $A$ are not independent even then, hence for no $\alpha$. & \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Zero covariance does not give independence: a candidate who concludes independence at $\alpha=\frac89$ loses the last two marks.
+\item Project note: ``non-zero means'' alone does not force $\mu_2\sigma_1^2+\mu_1\sigma_2^2\ne0$; positivity of lengths does.
+\end{examnotes}
+\verified{All moments and both covariances by enumeration on random two-point distributions; the $\frac89$ case exactly.}
+
+\end{document}
