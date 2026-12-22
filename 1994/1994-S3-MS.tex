@@ -1,0 +1,721 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1994}{III}{https://step.maths.org/sites/default/files/stepdbquestions/94/94-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/94/94-S3.tex}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\artanh}{artanh}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 1994}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provself!4,colframe=provself!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }p{0.8\linewidth}@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Original scan: & \url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/1994\%20STEP\%203.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1994 has been published, and none was found. Every scheme in this
+document is \textbf{self-generated}: the solutions were worked from first principles for this project. Every final
+answer and key intermediate result was checked by computer algebra, exact enumeration, simulation or numerical
+integration (\texttt{1994/verify/verify\_1994\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. Mark allocations follow the style of recent official STEP
+mark schemes; they are the author's judgement, not Cambridge Assessment's.
+\end{tcolorbox}
+
+\gradeboundaries{}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}); none are invented here.}
+
+\subsection*{Transcription notes}
+The questions were read from the database's \LaTeX{} source (\texttt{94-S3.tex}) and compared, page by page, with a
+scan of the original printed paper. The database's one slip of substance is in \textbf{Q10}, where it names the starting
+city ``Alphabet''; the original has ``Alphaport''. (Both the database and the original once call Betaville
+``Betaport''.) No error was found in the mathematics.
+
+Readings a marker should know about, none a misprint: in \textbf{Q4} the ``two solutions'' are the two complete
+parabolas; in \textbf{Q6} ``$\theta\ne0$'' is read as ``$\theta$ is not a multiple of $2\pi$''; in \textbf{Q13} ``both
+ropes fail during the $n$th performance'' means that each of them fails during that performance (only this reading is
+consistent with the $\tanh$ result that follows).
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Integrals of powers of sech & $\arctan(\sinh x)$; $(n-1)I_n=(n-2)I_{n-2}+\sech^{n-2}x\tanh x$; $I_5$, $I_6$.\\
+2 & Two quartics & (i) $-2\pm\sqrt3$, $-3\pm2\sqrt2$; (ii) $\frac12(1\pm\sqrt{17})$, $-1\pm\sqrt5$.\\
+3 & Linked circles & $L$ meets $S_1$ at $(1,2,\pm\sqrt2)$, $S_2$ at $(1,2,1)$, $(1,2,3)$; the circles are linked.\\
+4 & $(y')^2=4y$ & $y=(x-a\pm b)^2$; $a_1=1$, $a_2=-1$, common graph $y=x^2$; $y=0$ is the envelope.\\
+5 & Series for $\arcsin x$ & $\displaystyle\sum_{n\ge0}\binom{2n}{n}\frac{x^{2n+1}}{4^n(2n+1)}$; each coefficient below $\frac1{2n+1}$.\\
+6 & Composing rotations & $z_5=z_1+(1+\ii)(c-a)+(1-\ii)(d-b)$; equilateral $ABC$, $\theta=\pm2\pi/3$ by orientation.\\
+7 & $S_3$, $Z_6$ and $C_6$ & $S_3\not\cong Z_6$; $k\mapsto\alpha^k$; no subgroup of $\mathbb C$ is $\cong S_3$.\\
+8 & The four-square identity & $L_1=ap-bq-cr-ds$, $L_2=aq+bp+cs-dr$, $L_3=ar-bs+cp+dq$, $L_4=as+br-cq+dp$.\\
+9 & A tautochrone bowl & Time $\pi\sqrt{k/2g}$; repeated collisions at $V$ every $2\pi\sqrt{k/2g}$, amplitudes decaying geometrically.\\
+10 & A pilot in a wind & Return $\dfrac{v+w}{v-w}t$; correct return $t+\dfrac{\sqrt2wd}{v^2-w^2}$.\\
+11 & A step-ladder with an elastic tie & $\beta_{\max}=\frac12(3\sqrt3-1)$ at $30^\circ$ to the vertical; height $\frac14(9-\sqrt3)a$.\\
+12 & Two kinds of tennis & $P_{\text{short}}=\dfrac{p_Ap_B}{p_Ap_B+q_Aq_B}$; $P_{\text{stan}}=p^4+4p^3q+\dfrac{6p^4q^2}{p^2+q^2}$.\\
+13 & Trapeze ropes & Memoryless; $\ee^{-2\lambda(n-1)h}(1-\ee^{-\lambda h})^2$; total $\tanh(\lambda h/2)$.\\
+14 & Angles of a random triangle & $3(1-k)^2$; for $\frac13\le k\le\frac12$, $3k(2-3k)$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Integrals of powers of sech}
+\provenance{self}{Written for this project.}
+\qsummary{Evaluate $\int_0^x\sech t\,\dd t$; find a reduction formula linking $I_n=\int_0^x\sech^nt\,\dd t$ and
+$I_{n-2}$; hence find $I_5$ and $I_6$.}
+
+\begin{marktable}
+\mpart{$I_1$}
+$\displaystyle I_1=\int_0^x\frac{\cosh t}{1+\sinh^2t}\,\dd t$
+& \mk{M}{1}\mk{A}{1} & Or $u=\ee^t$. \\
+$\phantom{I_1}=\arctan(\sinh x)$.
+& \mk{A}{2} & Equivalent: $2\arctan(\ee^x)-\frac\pi2$, $2\arctan(\tanh\frac x2)$. Constant must be correct. \\
+\mpart{Reduction formula}
+$I_n=\displaystyle\int_0^x\sech^{n-2}t\,\sech^2t\,\dd t$
+& \mk{M}{1} & \\
+$\phantom{I_n}=\bigl[\sech^{n-2}t\tanh t\bigr]_0^x+(n-2)\displaystyle\int_0^x\sech^{n-2}t\tanh^2t\,\dd t$.
+& \mk{M}{2}\mk{A}{1} & \\
+Using $\tanh^2t=1-\sech^2t$:
+$I_n=\sech^{n-2}x\tanh x+(n-2)(I_{n-2}-I_n)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $(n-1)I_n=(n-2)I_{n-2}+\sech^{n-2}x\tanh x\quad(n\ge2)$.
+& \mk{A}{1} & \\
+\mpart{$I_5$}
+$I_3=\frac12\arctan(\sinh x)+\frac12\sech x\tanh x$,
+& \mk{M}{1}\mk{A}{2} & \\
+$I_5=\frac38\arctan(\sinh x)+\frac38\sech x\tanh x+\frac14\sech^3x\tanh x$.
+& \mk{A}{2} & ft their $I_1$. \\
+\mpart{$I_6$}
+$I_2=\tanh x$,
+& \mk{B}{1} & \\
+$I_4=\frac23\tanh x+\frac13\sech^2x\tanh x$,
+& \mk{A}{1} & \\
+$I_6=\frac8{15}\tanh x+\frac4{15}\sech^2x\tanh x+\frac15\sech^4x\tanh x$.
+& \mk{A}{2} & oe, e.g.\ $\tanh x-\frac23\tanh^3x+\frac15\tanh^5x$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $I_6$ may be found directly from $\sech^6t=(1-\tanh^2t)^2\sech^2t$: full credit.
+\end{examnotes}
+\verified{$I_1$, the reduction formula for $n=2,\ldots,9$, and $I_5$, $I_6$, by differentiation and quadrature.}
+
+%% =====================================================================
+\question{2}{Two quartic equations}
+\provenance{self}{Written for this project.}
+\qsummary{(i) Using $y=x+x^{-1}$, solve $x^4+10x^3+26x^2+10x+1=0$. (ii) Solve $x^4+x^3-10x^2-4x+16=0$.}
+
+\begin{marktable}
+\mpart{(i)}
+$x\ne0$; dividing by $x^2$: $\Bigl(x^2+\dfrac1{x^2}\Bigr)+10\Bigl(x+\dfrac1x\Bigr)+26=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+Since $x^2+x^{-2}=y^2-2$: $y^2+10y+24=0$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $y=-4$ or $y=-6$.
+& \mk{A}{1} & \\
+$x^2+4x+1=0$ gives $x=-2\pm\sqrt3$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x^2+6x+1=0$ gives $x=-3\pm2\sqrt2$.
+& \mk{A}{2} & \\
+\mpart{(ii)}
+Divide by $x^2$: $\Bigl(x^2+\dfrac{16}{x^2}\Bigr)+\Bigl(x-\dfrac4x\Bigr)-10=0$.
+& \mk{M}{2} & The idea of a modified substitution. \\
+Put $y=x-\dfrac4x$, so $x^2+\dfrac{16}{x^2}=y^2+8$:
+& \mk{M}{1}\mk{A}{2} & \\
+$y^2+y-2=0$, so $y=1$ or $y=-2$.
+& \mk{A}{2} & \\
+$x^2-x-4=0$ gives $x=\dfrac{1\pm\sqrt{17}}2$.
+& \mk{M}{1}\mk{A}{1} & \\
+$x^2+2x-4=0$ gives $x=-1\pm\sqrt5$.
+& \mk{A}{2} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (ii): factorising directly as $(x^2-x-4)(x^2+2x-4)$ earns M2 M1 A1 A2 for the factorisation and the remaining
+marks for the roots. Decimal roots only: lose the final A marks.
+\end{examnotes}
+\verified{all eight roots substituted back; both factorisations.}
+
+%% =====================================================================
+\question{3}{Are the two circles linked?}
+\provenance{self}{Written for this project.}
+\qsummary{Describe how a plane can meet a sphere. For two given planes and spheres, giving circles $C_1$ (on
+$3x-y-1=0$, $x^2+y^2+z^2=7$) and $C_2$ (on $x-y+1=0$, $x^2+y^2+z^2-6y-4z+10=0$), find where the common line $L$ of the
+planes meets each sphere and decide whether the circles are linked.}
+
+\begin{marktable}
+\mpart{Plane and sphere}
+If the distance from the centre to the plane exceeds the radius, they do not meet; if it equals the radius they touch at
+one point; if it is less, they meet in a circle (a great circle if the plane passes through the centre).
+& \mk{B}{1}\mk{B}{1}\mk{B}{1} & \\
+\mpart{The line $L$}
+$y=3x-1$ and $y=x+1$ give $x=1$, $y=2$: $L$ is $\{(1,2,z)\}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Intersections}
+$S_1$: $1+4+z^2=7$, so $(1,2,\pm\sqrt2)$.
+& \mk{M}{1}\mk{A}{2} & \\
+$S_2$: $1+4+z^2-12-4z+10=0$, i.e.\ $z^2-4z+3=0$, so $(1,2,1)$ and $(1,2,3)$.
+& \mk{M}{1}\mk{A}{2} & \\
+\mpart{Linking}
+$C_1$ and $C_2$ are genuine circles: each sphere meets $L$ in two points, so each plane cuts its sphere.
+& \mk{B}{1} & \\
+$C_2$ lies in $P_2$, which is not parallel to $P_1$; $C_2$ can cross $P_1$ only on $L=P_1\cap P_2$, and it does so at
+exactly the two points $z=1$ and $z=3$.
+& \mk{M}{2}\mk{E}{1} & \\
+$(1,2,1)$ is inside $S_1$ $(1+4+1=6<7)$, so inside the disc bounded by $C_1$; $(1,2,3)$ is outside $(14>7)$.
+& \mk{M}{2}\mk{A}{1} & Equivalently: the chords $[-\sqrt2,\sqrt2]$ and $[1,3]$ on $L$ overlap but neither contains the other. \\
+So $C_2$ passes through the disc spanned by $C_1$ exactly once (and the circles do not meet, as $1,3\ne\pm\sqrt2$):
+the circles \textbf{are linked}.
+& \mk{E}{1}\mk{A}{1} & A bare ``linked'' with no reason scores nothing here. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[x=1.7cm,y=1cm]
+  \draw[->] (-2,0)--(3.8,0) node[right]{$z$ along $L$};
+  \draw[line width=3pt,blue!60] (-1.414,0.15)--(1.414,0.15);
+  \draw[line width=3pt,red!60] (1,-0.15)--(3,-0.15);
+  \foreach \p/\lab in {-1.414/{$-\sqrt2$},1.414/{$\sqrt2$}} \node[above] at (\p,0.25) {\lab};
+  \foreach \p in {1,3} \node[below] at (\p,-0.25) {$\p$};
+  \node[above,blue!70!black] at (-0.4,0.25) {disc of $C_1$};
+  \node[below,red!70!black] at (2.1,-0.25) {disc of $C_2$};
+\end{tikzpicture}
+\end{center}
+\verified{the line, the four points, the inside/outside tests; the linking number of the two circles computed from
+the Gauss integral ($=\pm1$).}
+
+%% =====================================================================
+\question{4}{The differential equation $(y')^2=4y$}
+\provenance{self}{Written for this project.}
+\qsummary{Find the two solutions through $(a,b^2)$, $b\ne0$. Find points $(a_1,1)$, $(a_2,1)$ with a solution through
+each that also passes through $O$, show these two graphs coincide, sketch this and the other solutions through them;
+sketch the family, identify a common tangent and comment.}
+
+\begin{marktable}
+\mpart{The two solutions}
+$y'=\pm2\sqrt y$; separating, $\sqrt y=\pm(x-c)$, so $y=(x-c)^2$.
+& \mk{M}{2}\mk{A}{1} & \\
+Through $(a,b^2)$: $(a-c)^2=b^2$, so $y=(x-a+b)^2$ and $y=(x-a-b)^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{The points $(a_1,1)$, $(a_2,1)$}
+Here $b=\pm1$, and the solutions are $y=(x-a_i\pm1)^2$. One passes through $O$ only if $c=0$,
+& \mk{M}{2} & \\
+so $a_1=1$, $a_2=-1$ (either order).
+& \mk{A}{1}\mk{A}{1} & \\
+Both of these solutions are $y=x^2$, so their graphs coincide.
+& \mk{E}{1} & \\
+\mpart{Sketch}
+$y=x^2$ through $(\pm1,1)$ and $O$; the other solution through $(1,1)$ is $y=(x-2)^2$, and through $(-1,1)$ is
+$y=(x+2)^2$.
+& \mk{B}{1}\mk{B}{1}\mk{B}{2} & B1 common parabola; B1 each other curve's equation; B2 sketch with vertices and crossing points. \\
+\mpart{The family}
+Sketch of several translates $y=(x-c)^2$: identical upward parabolas with vertices on the $x$-axis.
+& \mk{B}{2} & \\
+Every one touches the line $y=0$: the common tangent is the $x$-axis.
+& \mk{B}{2} & \\
+$y\equiv0$ also satisfies the differential equation, although it is not $(x-c)^2$ for any $c$: it is a \emph{singular
+solution}, the envelope of the family.
+& \mk{E}{1}\mk{E}{1} & E1 for ``it is itself a solution''; E1 for envelope, or for loss of uniqueness on $y=0$. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=5cm,axis lines=middle,xmin=-4.2,xmax=4.2,ymin=-0.5,ymax=5,
+  xtick={-2,-1,1,2},ytick={1},xlabel={$x$},ylabel={$y$},samples=80,clip=true,title={Through $(\pm1,1)$}]
+  \addplot[very thick,blue!70!black,domain=-2.3:2.3]{x^2};
+  \addplot[red!70!black,domain=-0.3:4.2]{(x-2)^2};
+  \addplot[green!50!black,domain=-4.2:0.3]{(x+2)^2};
+  \addplot[only marks,mark=*,mark size=1.6pt] coordinates {(1,1) (-1,1) (0,0)};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=5cm,axis lines=middle,xmin=-4.2,xmax=4.2,ymin=-0.5,ymax=5,
+  xtick=\empty,ytick=\empty,xlabel={$x$},ylabel={$y$},samples=80,clip=true,title={The family}]
+  \pgfplotsinvokeforeach{-3,-2,-1,0,1,2,3}{\addplot[blue!70!black,domain=#1-2.3:#1+2.3]{(x-#1)^2};}
+  \addplot[very thick,red!70!black,domain=-4.2:4.2]{0};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Strictly there are further solutions that run along $y=0$ and then leave it along a half-parabola. A candidate who
+points this out should be credited under the final E marks, not penalised for giving more than two solutions.
+\end{examnotes}
+\verified{both solutions satisfy the equation and pass through $(a,b^2)$; the values $a_{1,2}=\pm1$; $y=0$ satisfies
+the equation.}
+
+%% =====================================================================
+\question{5}{The Maclaurin series of $\arcsin x$}
+\provenance{self}{Written for this project.}
+\qsummary{For $\f(x)=\arcsin x$ prove $(1-x^2)\f''-x\f'=0$ and the recurrence for higher derivatives; hence find its
+Maclaurin series. Write down the series of $\g(x)=\ln\sqrt{(1+x)/(1-x)}$ and show that its coefficient of $x^{2n+1}$
+$(n>0)$ is larger.}
+
+\begin{marktable}
+\mpart{The differential equation}
+$\f'=(1-x^2)^{-1/2}$, $\f''=x(1-x^2)^{-3/2}$,
+& \mk{B}{1}\mk{B}{1} & \\
+so $(1-x^2)\f''=x(1-x^2)^{-1/2}=x\f'$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{The recurrence}
+Differentiate $n$ times by Leibniz:
+& \mk{M}{1} & Or induction. \\
+$(1-x^2)\f^{(n+2)}-2nx\f^{(n+1)}-n(n-1)\f^{(n)}$
+& \mk{M}{1}\mk{A}{1} & \\
+$\quad{}-\bigl[x\f^{(n+1)}+n\f^{(n)}\bigr]=0$,
+& \mk{A}{1} & \\
+which is $(1-x^2)\f^{(n+2)}-(2n+1)x\f^{(n+1)}-n^2\f^{(n)}=0$.
+& \mk{E}{1} & AG. \\
+\mpart{The series}
+At $x=0$: $\f^{(n+2)}(0)=n^2\f^{(n)}(0)$, with $\f(0)=0$, $\f'(0)=1$, $\f''(0)=0$.
+& \mk{M}{1}\mk{A}{1} & \\
+So all even derivatives vanish and $\f^{(2n+1)}(0)=1^2\cdot3^2\cdots(2n-1)^2=\Bigl(\dfrac{(2n)!}{2^nn!}\Bigr)^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\[\arcsin x=\sum_{n=0}^\infty\frac{(2n)!}{4^n(n!)^2}\,\frac{x^{2n+1}}{2n+1}
+=x+\frac{x^3}6+\frac{3x^5}{40}+\cdots\]
+& \mk{A}{2} & A1 for three correct terms only. \\
+\mpart{Comparison}
+$\g=\frac12[\ln(1+x)-\ln(1-x)]=\displaystyle\sum_{n=0}^\infty\frac{x^{2n+1}}{2n+1}$.
+& \mk{B}{2} & \\
+The ratio of the $\arcsin$ coefficient to the $\g$ coefficient is
+$\dfrac{(2n)!}{4^n(n!)^2}=\dfrac12\cdot\dfrac34\cdots\dfrac{2n-1}{2n}$,
+& \mk{M}{1}\mk{A}{1} & \\
+a product of factors each less than 1, so it is less than 1 for every $n>0$: the coefficient in $\g$ is the greater.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\verified{both derivative identities (symbolically to $n=8$); series coefficients against computer algebra to $x^{21}$;
+the inequality for $n\le500$.}
+
+%% =====================================================================
+\question{6}{Composing rotations in the Argand diagram}
+\provenance{self}{Written for this project.}
+\qsummary{$P_1$ is rotated through $\pi/2$ about $A,B,C,D$ in turn to give $P_5$. Find $z_5$; show $P_5=P_1$ for all
+$P_1$ iff $a-c=\ii(b-d)$, and interpret. With three rotations through $\theta\ne0$ about distinct points $A,B,C$ of the
+unit circle, find when $P_4$ always equals $P_1$.}
+
+\begin{marktable}
+\mpart{Finding $z_5$}
+Rotation about $a$ through $\phi$: $z'=a+\ee^{\ii\phi}(z-a)$.
+& \mk{M}{1}\mk{A}{1} & \\
+$z_2=\ii z_1+(1-\ii)a$, \quad $z_3=-z_1+(1+\ii)a+(1-\ii)b$.
+& \mk{M}{1}\mk{A}{1} & \\
+$z_4=-\ii z_1+(\ii-1)a+(1+\ii)b+(1-\ii)c$,
+& & \\
+$z_5=z_1+(1+\ii)(c-a)+(1-\ii)(d-b)$.
+& \mk{A}{1} & \\
+\mpart{The condition}
+$P_5=P_1$ for all $z_1$ iff $(1+\ii)(a-c)=(1-\ii)(d-b)$.
+& \mk{M}{1}\mk{E}{1} & Both directions (``iff'') clear. \\
+Since $\dfrac{1-\ii}{1+\ii}=-\ii$, this is $a-c=\ii(b-d)$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+Geometrically: the diagonals $AC$ and $BD$ of $ABCD$ are equal in length and perpendicular, with $\overrightarrow{CA}$
+obtained from $\overrightarrow{DB}$ by a positive quarter turn (or $A=C$ and $B=D$). For a square $ABCD$, the vertices
+go clockwise.
+& \mk{B}{1}\mk{B}{1} & B1 equal, B1 perpendicular. ``$ABCD$ is a square'' alone is wrong: B1 at most. \\
+\mpart{Three rotations}
+Let $\omega=\ee^{\ii\theta}$. Then $z_4=\omega^3z_1+(1-\omega)(\omega^2a+\omega b+c)$.
+& \mk{M}{1}\mk{A}{1} & \\
+This equals $z_1$ for all $z_1$ iff $\omega^3=1$ and (as $\omega\ne1$) $\omega^2a+\omega b+c=0$.
+& \mk{M}{1}\mk{E}{1} & \\
+So $\theta=\pm\dfrac{2\pi}3$ (mod $2\pi$).
+& \mk{A}{1} & \\
+The three numbers $\omega^2a,\ \omega b,\ c$ have modulus 1 and sum 0, so they are $c,\ c\omega,\ c\omega^2$ in some
+order.
+& \mk{M}{1}\mk{E}{1} & \\
+Distinctness of $a,b,c$ forces $b=c\omega$, $a=c\omega^2$, i.e.\ $b=a\,\omega^{-1}$, $c=b\,\omega^{-1}$: $ABC$ is
+equilateral, with $\theta=\dfrac{2\pi}3$ if $A,B,C$ are in clockwise order and $\theta=-\dfrac{2\pi}3$
+(i.e.\ $\dfrac{4\pi}3$) if anticlockwise.
+& \mk{A}{1}\mk{A}{1} & A1 equilateral, A1 correct match of orientation and angle. \\
+\end{marktable}
+\qtotal
+\verified{$z_5$ and $z_4$ by composing the maps symbolically; the square example and its mirror image; all four
+combinations of orientation and angle for equilateral triangles.}
+
+%% =====================================================================
+\question{7}{$S_3$, $Z_6$ and the sixth roots of unity}
+\provenance{self}{Written for this project.}
+\qsummary{List the elements of $S_3$ and $Z_6$ with their orders and decide whether they are isomorphic; prove the group
+of sixth roots of unity is isomorphic to $Z_6$; is any additive or multiplicative subgroup of $\mathbb C$ isomorphic to
+$S_3$?}
+
+\begin{marktable}
+\mpart{$S_3$}
+$e$ (order 1); $(12),(13),(23)$ (order 2); $(123),(132)$ (order 3).
+& \mk{B}{2}\mk{B}{2} & B2 elements, B2 orders; lose one per error. \\
+\mpart{$Z_6$}
+\begin{tabular}[t]{@{}l|cccccc@{}}element&0&1&2&3&4&5\\ order&1&6&3&2&3&6\end{tabular}
+& \mk{B}{2}\mk{B}{2} & \\
+\mpart{Isomorphism}
+Not isomorphic: an isomorphism preserves orders, and $Z_6$ has elements of order 6 but $S_3$ has none. (Or: $Z_6$ is
+abelian, $S_3$ is not.)
+& \mk{B}{1}\mk{E}{2} & B1 conclusion, E2 valid reason. \\
+\mpart{$C_6\cong Z_6$}
+Define $\phi:Z_6\to C_6$ by $\phi(k)=\alpha^k$.
+& \mk{M}{1}\mk{A}{1} & \\
+It is well defined because $\alpha^6=1$,
+& \mk{E}{1} & \\
+and a bijection since $1,\alpha,\ldots,\alpha^5$ are the six distinct elements.
+& \mk{E}{1} & \\
+$\phi(j+_6k)=\alpha^{j+k}=\alpha^j\alpha^k=\phi(j)\,\phi(k)$, so $\phi$ is an isomorphism.
+& \mk{M}{1}\mk{E}{1} & \\
+\mpart{A copy of $S_3$ in $\mathbb C$?}
+No. Both addition and multiplication of complex numbers are commutative, so every such subgroup is abelian,
+& \mk{B}{1}\mk{E}{1} & \\
+whereas $S_3$ is not: $(12)(13)\ne(13)(12)$.
+& \mk{B}{1} & A concrete non-commuting pair. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Cayley tables are an acceptable proof of $C_6\cong Z_6$ if the correspondence is stated.
+\end{examnotes}
+\verified{orders in both groups by enumeration; the homomorphism property for all 36 pairs; non-commutativity of $S_3$.}
+
+%% =====================================================================
+\question{8}{The four-square identity}
+\provenance{self}{Written for this project.}
+\qsummary{By taking the determinant of a product of two matrices of the form
+$\bigl(\begin{smallmatrix}z&w\\-w^*&z^*\end{smallmatrix}\bigr)$, write
+$(a^2+b^2+c^2+d^2)(p^2+q^2+r^2+s^2)$ as a sum of four squares of bilinear expressions.}
+
+\begin{marktable}
+\mpart{Choosing the entries}
+Take $z_1=a+\ii b$, $z_2=c+\ii d$, $z_3=p+\ii q$, $z_4=r+\ii s$.
+& \mk{M}{2}\mk{A}{1} & \\
+$\det\begin{pmatrix}z_1&z_2\\-z_2^*&z_1^*\end{pmatrix}=|z_1|^2+|z_2|^2=a^2+b^2+c^2+d^2$,
+& \mk{M}{1}\mk{A}{2} & \\
+and the second determinant is $p^2+q^2+r^2+s^2$.
+& \mk{A}{1} & \\
+\mpart{The product}
+The product is $\begin{pmatrix}w_1&w_2\\-w_2^*&w_1^*\end{pmatrix}$ with
+\[w_1=z_1z_3-z_2z_4^*,\qquad w_2=z_1z_4+z_2z_3^*.\]
+& \mk{M}{2}\mk{A}{2} & \\
+The bottom row has this form, so the determinant of the product is $|w_1|^2+|w_2|^2$.
+& \mk{E}{2} & \\
+\mpart{Expanding}
+$w_1=(ap-bq-cr-ds)+\ii\,(aq+bp+cs-dr)$,
+& \mk{M}{1}\mk{A}{2} & \\
+$w_2=(ar-bs+cp+dq)+\ii\,(as+br-cq+dp)$.
+& \mk{A}{2} & \\
+Since $\det(MN)=\det M\det N$,
+& \mk{E}{1} & \\
+the identity holds with $L_1=ap-bq-cr-ds$, $L_2=aq+bp+cs-dr$, $L_3=ar-bs+cp+dq$, $L_4=as+br-cq+dp$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Other assignments of $a,\ldots,s$ to real and imaginary parts give the same identity with permuted terms or signs:
+full credit if each $L_i$ is correct for the stated choice. The identity guessed with no determinant argument earns at
+most the last A2.
+\end{examnotes}
+\verified{the matrix product, both real and imaginary parts and the final identity, symbolically.}
+
+%% =====================================================================
+\question{9}{Oscillations and collisions in a bowl}
+\provenance{self}{Written for this project.}
+\qsummary{A smooth bowl has cross-sections $s=2\sqrt{ky}$. Explain why $\dot s^2+2gy$ is constant, show the time to
+reach the bottom $V$ is $\pi\sqrt{k/2g}$, and describe the motion after particles of masses $m$ and $\alpha m$, released
+from opposite sides at heights $\alpha^2h$ and $h$, collide with restitution $\alpha<1$.}
+
+\begin{marktable}
+\mpart{Energy}
+The surface is smooth, so the reaction is normal and does no work; the speed is $|\dot s|$.
+& \mk{E}{1}\mk{E}{1} & \\
+Hence $\frac12m\dot s^2+mgy$ is constant, i.e.\ $\dot s^2+2gy$ is constant.
+& \mk{B}{1} & \\
+\mpart{Time to $V$}
+$y=s^2/4k$, so $\dot s^2+\dfrac g{2k}s^2=\text{constant}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Differentiating, $\ddot s=-\omega^2s$ with $\omega^2=\dfrac g{2k}$: simple harmonic motion.
+& \mk{M}{1}\mk{A}{1} & Or integrate $\dd s/\sqrt{s_0^2-s^2}$. \\
+Starting from rest, $s=0$ is reached after a quarter period,
+$\dfrac\pi{2\omega}=\pi\sqrt{\dfrac k{2g}}$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{First collision}
+The time is independent of the height, so the particles meet at $V$ at time $T=\pi\sqrt{k/2g}$.
+& \mk{E}{1} & \\
+With $u=\sqrt{2gh}$, their speeds there are $\alpha u$ (mass $m$) and $u$ (mass $\alpha m$), in opposite directions.
+& \mk{B}{1}\mk{B}{1} & \\
+Total momentum is $m\alpha u-\alpha mu=0$, and restitution gives separation speed $\alpha(\alpha u+u)$.
+& \mk{M}{1}\mk{M}{1} & \\
+So each reverses with its speed multiplied by $\alpha$: $\alpha^2u$ and $\alpha u$.
+& \mk{A}{1} & \\
+\mpart{Subsequent motion}
+Mass $m$ rises to height $\alpha^4h$ and mass $\alpha m$ to $\alpha^2h$; both come to rest at time $2T$
+& \mk{A}{1} & \\
+and return to $V$ together at time $3T$, again with zero total momentum, so the pattern repeats.
+& \mk{E}{1} & \\
+Collisions occur at $V$ at times $(2n-1)T$; after the $n$th, the speeds are $\alpha^{n+1}u$ and $\alpha^nu$ and the
+heights reached are $\alpha^{2n+2}h$ and $\alpha^{2n}h$.
+& \mk{M}{1}\mk{A}{1} & \\
+There are infinitely many collisions, a time $2T$ apart; the amplitudes tend to zero geometrically, so the particles
+approach rest at $V$ but never reach it in finite time.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Such a bowl (a cycloidal section) exists only for $y\le k$, so $h\le k$ is tacitly assumed.
+\item ``Both come to rest after a finite time'' is wrong: the collision times do not accumulate.
+\end{examnotes}
+\verified{the SHM solution and quarter period (also by numerical integration for several heights); the collision
+equations over ten collisions.}
+
+%% =====================================================================
+\question{10}{A pilot flying in a wind}
+\provenance{self}{Written for this project.}
+\qsummary{Wind $w$ from the west. A pilot flies from Alphaport to Betaville, north-east, on the correct heading at
+airspeed $v>w$, taking $t$ hours, then returns on the exactly opposite heading, reaches the east--west coast, and flies
+west along it. Find the total return time, and the time a correctly steered return would have taken.}
+
+\begin{marktable}
+\mpart{Outward flight}
+Take axes east and north. Ground velocity $=$ air velocity $+(w,0)$. It points north-east: write it $(U,U)$,
+& \mk{M}{1}\mk{A}{1} & \\
+so the air velocity is $(U-w,\,U)$, with $(U-w)^2+U^2=v^2$.
+& \mk{A}{1} & \\
+\mpart{The mistaken return}
+Air velocity $(w-U,\,-U)$, so ground velocity $(2w-U,\,-U)$.
+& \mk{M}{2}\mk{A}{1} & \\
+The northward speed is reversed exactly, so she reaches the coast after time $t$,
+& \mk{E}{1} & \\
+at distance $Ut+(2w-U)t=2wt$ east of Alphaport.
+& \mk{M}{1}\mk{A}{1} & \\
+Flying west along the coast her ground speed is $v-w$, taking $\dfrac{2wt}{v-w}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Total $t+\dfrac{2wt}{v-w}=\Bigl(\dfrac{v+w}{v-w}\Bigr)t$.
+& \mk{A}{1} & AG. \\
+\mpart{The correct return}
+Ground velocity $(-V,-V)$, so $(V+w)^2+V^2=v^2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Solving, $U=\dfrac{w+\sqrt{2v^2-w^2}}2$ and $V=\dfrac{-w+\sqrt{2v^2-w^2}}2$ (positive roots),
+& \mk{A}{1} & \\
+so $U-V=w$ and $UV=\dfrac{v^2-w^2}2$.
+& \mk{M}{1}\mk{A}{1} & \\
+Each flight covers $d/\sqrt2$ north, so the extra time is
+$\dfrac d{\sqrt2}\Bigl(\dfrac1V-\dfrac1U\Bigr)=\dfrac d{\sqrt2}\cdot\dfrac{U-V}{UV}$,
+& \mk{M}{1}\mk{A}{1} & \\
+and the return takes $t+\dfrac{\sqrt2\,wd}{v^2-w^2}$ hours.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\verified{both ground velocities and both times for several $(v,w,d)$, by vector construction from the headings.}
+
+%% =====================================================================
+\question{11}{A step-ladder held by an elastic rope}
+\provenance{self}{Written for this project.}
+\qsummary{Legs $AB$, $AC$ of length $4a$, hinged at $A$, tied by an elastic rope $DE$ (natural length $a/4$, modulus
+$W$) with $AD=AE=a$. $AB$ weighs $W$, $AC$ is light, the floor is smooth, and a man of weight $4W$ stands $\beta a$ up
+$AB$ from the floor. Find his height when $\beta$ is as large as equilibrium allows.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+  \coordinate (A) at (0,3.464);
+  \coordinate (B) at (-2,0);
+  \coordinate (C) at (2,0);
+  \draw[very thick] (B)--(A)--(C);
+  \draw (-2.8,0)--(2.8,0);
+  \draw[thick,dashed] ($(A)!0.25!(B)$)--($(A)!0.25!(C)$);
+  \node[left] at ($(A)!0.25!(B)$) {$D$}; \node[right] at ($(A)!0.25!(C)$) {$E$};
+  \node[above] at (A) {$A$}; \node[above left] at (B) {$B$}; \node[above right] at (C) {$C$};
+  \fill ($(B)!0.524!(A)$) circle (3pt) node[left]{man $4W$};
+  \draw[->,thick] ($(B)!0.5!(A)$)++(0.15,0)--++(0,-0.8) node[right]{$W$};
+  \draw[->,thick] (B)++(0,-0.9)--(B) node[midway,left]{$R_B$};
+  \draw[->,thick] (C)++(0,-0.9)--(C) node[midway,right]{$R_C$};
+  \draw (0,2.0) arc (-90:-60:1.46) node[midway,below]{$\theta$};
+  \draw[dotted] (A)--(0,0);
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Tension}
+Let each leg make angle $\theta$ with the vertical. Then $DE=2a\sin\theta$ and, when stretched,
+$T=\dfrac{W(2a\sin\theta-a/4)}{a/4}=W(8\sin\theta-1)$.
+& \mk{B}{1}\mk{M}{1}\mk{A}{1} & \\
+\mpart{Whole ladder}
+The floor reactions are vertical. Moments about $B$ $(BC=8a\sin\theta)$:
+\[R_C\cdot8a\sin\theta=W\cdot2a\sin\theta+4W\cdot\beta a\sin\theta,\]
+& \mk{M}{2}\mk{A}{2} & \\
+so $R_C=\dfrac{W(1+2\beta)}4$.
+& \mk{A}{1} & \\
+\mpart{Leg $AC$ alone}
+Moments about $A$: $R_C\cdot4a\sin\theta=T\cdot a\cos\theta$,
+& \mk{M}{2}\mk{A}{1} & The hinge force has no moment about $A$. \\
+so $T=W(1+2\beta)\tan\theta$.
+& \mk{A}{1} & \\
+\mpart{Maximum $\beta$}
+Equating: $1+2\beta=(8\sin\theta-1)\cot\theta=8\cos\theta-\cot\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd}{\dd\theta}(8\cos\theta-\cot\theta)=-8\sin\theta+\cosec^2\theta=0$ gives $\sin^3\theta=\frac18$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\theta=30^\circ$; it is a maximum (the derivative changes from $+$ to $-$).
+& \mk{E}{1} & \\
+Then $1+2\beta=4\sqrt3-\sqrt3$, so $\beta=\dfrac{3\sqrt3-1}2$ $({\approx}\,2.10<4$, rope stretched$)$.
+& \mk{A}{1} & \\
+Height of the rung $=\beta a\cos30^\circ=\dfrac{(9-\sqrt3)a}4\approx1.82a$.
+& \mk{M}{1}\mk{A}{1} & cao. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Treating the man as on $AC$, or giving $AC$ a weight, is a misread. Taking the extension as $2a\sin\theta$
+(forgetting the natural length) loses the A marks from there.
+\item $R_B=5W-R_C>0$ at the maximum, so both feet remain on the floor.
+\end{examnotes}
+\verified{force and moment balance of each leg, including the hinge force, solved numerically; the maximisation.}
+
+%% =====================================================================
+\question{12}{Shortened and Standard Tennis}
+\provenance{self}{Written for this project.}
+\qsummary{Players serve alternate games; $A$ wins a game with probability $p_A$ (own serve) or $p_B$ ($B$'s serve).
+Shortened: first to lead by 2 wins. Find $P_{\text{short}}$ and show the first server does not matter. Standard: lead of
+2 or more after at least 4 games. Show a formula for ending in 4 games; with $p_A=p_B=p$ find $P_{\text{stan}}$ and show
+a formula for $P_{\text{stan}}-P_{\text{short}}$.}
+
+\begin{marktable}
+\mpart{Shortened Tennis}
+Group the games in pairs. In a pair $A$ gains $+2$ with probability $p_Ap_B$, $-2$ with probability $q_Aq_B$, and the
+score is unchanged with probability $r=p_Aq_B+q_Ap_B$. The match can end only after a complete pair.
+& \mk{M}{2}\mk{A}{1} & \\
+$P_{\text{short}}=\displaystyle\sum_{k\ge0}r^kp_Ap_B=\frac{p_Ap_B}{1-r}$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $1-r=p_Ap_B+q_Aq_B$, so $P_{\text{short}}=\dfrac{p_Ap_B}{p_Ap_B+q_Aq_B}$.
+& \mk{A}{1} & Assumes the denominator is not 0. \\
+If $B$ serves first the two games of each pair are swapped, which leaves all three probabilities unchanged.
+& \mk{E}{1} & \\
+\mpart{Decided in four games}
+Two pairs; the match ends at 4 games unless the two pairs' net changes cancel or are both zero.
+& \mk{M}{2} & \\
+Score $\pm4$: $p_A^2p_B^2+q_A^2q_B^2$. \quad Score $\pm2$: $2(p_Ap_B+q_Aq_B)\,r$.
+& \mk{A}{1}\mk{A}{1} & \\
+The sum is the stated expression.
+& \mk{E}{1} & AG. \\
+\mpart{Standard Tennis, $p_A=p_B=p$}
+$A$ wins in 4 games with probability $p^4+2p^2\cdot2pq=p^4+4p^3q$.
+& \mk{M}{1}\mk{A}{1} & \\
+Level after 4 games: $6p^2q^2$, after which it is Shortened Tennis.
+& \mk{M}{1}\mk{A}{1} & \\
+$P_{\text{stan}}=p^4+4p^3q+6p^2q^2\cdot\dfrac{p^2}{p^2+q^2}$.
+& \mk{A}{1} & \\
+\mpart{The difference}
+$P_{\text{stan}}-P_{\text{short}}=\dfrac{(p^4+4p^3q)(p^2+q^2)+6p^4q^2-p^2(p+q)^4}{p^2+q^2}$
+& \mk{M}{1}\mk{A}{1} & Using $p+q=1$ to make the terms homogeneous. \\
+The numerator is $p^4q^2-p^2q^4=p^2q^2(p-q)(p+q)$, giving $\dfrac{p^2q^2(p-q)}{p^2+q^2}$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\verified{both formulae symbolically; match probabilities by summing the game-by-game Markov chain for several
+$(p_A,p_B)$, with either player serving first.}
+
+%% =====================================================================
+\question{13}{The trapeze artist's ropes}
+\provenance{self}{Written for this project.}
+\qsummary{Rope lifetimes are independent exponentials of rate $\lambda$. For a rope already used for $t_0$ hours, find
+the distribution of its remaining life and comment. For two new ropes, show the density of the time until both fail; with
+performances of $h$ hours find the chance both fail in the $n$th, and show the chance both fail in the same one is
+$\tanh(\lambda h/2)$.}
+
+\begin{marktable}
+\mpart{A used rope}
+$\Prob(T>t_0+s\mid T>t_0)=\dfrac{\ee^{-\lambda(t_0+s)}}{\ee^{-\lambda t_0}}=\ee^{-\lambda s}$,
+& \mk{M}{2}\mk{A}{1} & \\
+so the remaining life has density $\lambda\ee^{-\lambda s}$ $(s\ge0)$.
+& \mk{A}{1} & \\
+This is the distribution of a new rope: a used rope is as good as new (no memory). That is implausible for real ropes,
+which wear, so the model is doubtful.
+& \mk{B}{1}\mk{B}{1} & Interpretation; comment. \\
+\mpart{Both of two new ropes}
+$\Prob(\text{both failed by }t)=(1-\ee^{-\lambda t})^2$ for $t\ge0$,
+& \mk{M}{2}\mk{A}{1} & \\
+and differentiating gives $\f(t)=2\lambda\ee^{-\lambda t}(1-\ee^{-\lambda t})$, with $\f=0$ for $t<0$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+\mpart{Both in the $n$th performance}
+One rope fails during it with probability
+$\ee^{-\lambda(n-1)h}-\ee^{-\lambda nh}=\ee^{-\lambda(n-1)h}(1-\ee^{-\lambda h})$,
+& \mk{M}{2}\mk{A}{1} & \\
+so both do with probability $\ee^{-2\lambda(n-1)h}(1-\ee^{-\lambda h})^2$.
+& \mk{M}{1}\mk{A}{1} & Independence. \\
+\mpart{The same performance}
+Sum over $n\ge1$: a geometric series with ratio $\ee^{-2\lambda h}$,
+$\dfrac{(1-\ee^{-\lambda h})^2}{1-\ee^{-2\lambda h}}$
+& \mk{M}{2}\mk{A}{1} & \\
+$=\dfrac{1-\ee^{-\lambda h}}{1+\ee^{-\lambda h}}=\tanh\dfrac{\lambda h}2$.
+& \mk{E}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who reads ``both fail during the $n$th'' as ``the second failure occurs during the $n$th'' obtains
+$(1-\ee^{-\lambda nh})^2-(1-\ee^{-\lambda(n-1)h})^2$. These add to 1, not $\tanh(\lambda h/2)$: award at most M2 for that
+part and nothing for the last.
+\end{examnotes}
+\verified{the conditional survival; the density; the series; a simulation of pairs of ropes.}
+
+%% =====================================================================
+\question{14}{The angles of a random triangle}
+\provenance{self}{Written for this project.}
+\qsummary{$P,Q,R$ are independent uniform points on a circle. Show the chance that some angle of triangle $PQR$ exceeds
+$k\pi$ is $3(1-k)^2$ for $\frac12\le k\le1$, and find it for $\frac13\le k\le\frac12$.}
+
+\begin{marktable}
+\mpart{Angles and arcs}
+Let the three arcs cut off by the points be fractions $X,Y,Z$ of the circle $(X+Y+Z=1)$. The angle at a vertex is half
+the angle at the centre on the opposite arc, so the angles are $\pi X,\pi Y,\pi Z$.
+& \mk{M}{2}\mk{A}{1} & Angle-at-centre theorem. \\
+Measure positions from $P$ as fractions $U,V$ of the circumference, independent uniform on $(0,1)$. For $U<V$ the arcs are
+$U,\ V-U,\ 1-V$.
+& \mk{M}{2} & \\
+So $(X,Y)$ is uniform on the triangle $x,y>0$, $x+y<1$ (the case $U>V$ is the same by symmetry).
+& \mk{A}{1}\mk{E}{1} & \\
+\mpart{$\frac12\le k\le1$}
+$\Prob(X>k)$ is the area ratio of the sub-triangle $x>k$: $(1-k)^2$.
+& \mk{M}{2}\mk{A}{1} & \\
+By symmetry the same holds for $Y$ and $Z$. For $k\ge\frac12$ no two of $X,Y,Z$ can both exceed $k$, so the
+probabilities add: $3(1-k)^2$.
+& \mk{E}{2}\mk{A}{1} & Exclusivity must be stated. AG. \\
+\mpart{$\frac13\le k\le\frac12$}
+Now two arcs can exceed $k$, but not all three.
+& \mk{E}{1} & \\
+$\Prob(X>k,\,Y>k)$: the triangle $x>k$, $y>k$, $x+y<1$ has legs $1-2k$, giving $(1-2k)^2$.
+& \mk{M}{2}\mk{A}{1} & \\
+By inclusion--exclusion the probability is $3(1-k)^2-3(1-2k)^2$
+& \mk{M}{1}\mk{A}{1} & \\
+$=3k(2-3k)$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=3.4]
+  \draw[->] (0,0)--(1.15,0) node[right]{$x$};
+  \draw[->] (0,0)--(0,1.15) node[above]{$y$};
+  \draw[thick] (1,0)--(0,1);
+  \fill[blue!20] (0.4,0)--(0.4,0.6)--(1,0)--cycle;
+  \fill[blue!20] (0,0.4)--(0.6,0.4)--(0,1)--cycle;
+  \fill[blue!20] (0,0)--(0.6,0)--(0,0.6)--cycle;
+  \fill[blue!50] (0.4,0.4)--(0.4,0.6)--(0.6,0.4)--cycle;
+  \fill[blue!50] (0.4,0)--(0.6,0)--(0.4,0.2)--cycle;
+  \fill[blue!50] (0,0.4)--(0.2,0.4)--(0,0.6)--cycle;
+  \draw[dashed] (0.4,0)--(0.4,0.6) (0,0.4)--(0.6,0.4) (0.6,0)--(0,0.6);
+  \node[below] at (0.4,0) {$k$}; \node[left] at (0,0.4) {$k$};
+  \node[below] at (1,0) {$1$}; \node[left] at (0,1) {$1$};
+  \node[right,align=left] at (0.75,0.7) {light: one arc $>k$\\ dark: two arcs $>k$\\ (drawn for $k=0.4$)};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Checks: $k=\frac13$ gives 1; $k=\frac12$ gives $\frac34$ from both formulae.
+\end{examnotes}
+\verified{both formulae against the exact area computation and a Monte Carlo simulation of the three points.}
+
+\end{document}
