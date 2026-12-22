@@ -1,0 +1,802 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\setpaper{1999}{II}{https://step.maths.org/sites/default/files/stepdbquestions/99/99-S2.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/99/99-S2.tex}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper II, 1999}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provadapted!4,colframe=provadapted!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/99/99-S2.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} No official mark scheme for 1999 has been found. There is an official set of \emph{Hints and Answers}
+for this paper by S.~Siklos, dated 20~December 1999: outline solutions and final answers, \textbf{with no mark allocations}. A
+scanned copy is file \texttt{1999.docx} in the STEP Support Programme's public folder
+(\url{https://drive.google.com/file/d/1bvpwioTQuHugypH5790nltCq7YsEz0Va/view}). All fourteen schemes here are
+\textbf{adapted} from it: each follows its route and fills in the steps it leaves out. Six questions (Q6, Q7, Q8, Q10, Q11,
+Q13) are also solved in S.~Siklos, \emph{Advanced Problems in Mathematics} (CC BY 4.0), which was used as a second check.
+\textbf{The mark allocations are this project's judgement, not Cambridge Assessment's.} Final answers and key steps are
+checked in \texttt{1999/verify/verify\_1999\_S2.py}.
+\end{tcolorbox}
+
+\gradeboundaries{120}{}{}{}{}{}{No grade boundaries for this paper were found in any official or secondary source searched (see \texttt{GRADE-BOUNDARIES.md}).}
+
+\subsection*{Notes on the paper and on the \emph{Hints and Answers}}
+The paper has fourteen questions (eight pure, three mechanics, three probability and statistics). It was read from the
+database's \LaTeX{} source and compared with a second typeset copy (Physics \& Maths Tutor, typeset 2006). No difference
+affecting the mathematics was found.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q2(ii), unstated assumption.} The hypotheses force $q<0$, so $\sqrt{pn^2+q}$ is not real for small $n$. The result
+needs $pn^2+q\ge0$ (real coefficients). With $p=1$, $q=-2$, $r=2$, $s=-2$, $n=1$ the equation reads $x^2+2\ii x=0$, which has the
+real root $0$. Candidates are expected to work with the discriminant and are not penalised for this.
+\item \textbf{Q11, missing modulus signs.} The distance is $2R\left|\sin\bigl(\tfrac\omega g\sqrt{V^2-Rg}\bigr)\right|$; the printed
+expression is negative for some values (also noted by Siklos).
+\item Slips in the \emph{Hints and Answers}, none affecting a final answer: in Q9(ii) ``$4v^2<k_1(R^4-x^4)$'' should read
+$2v^2<\ldots$; in Q9(iii) the outer equation of motion is printed with $k_1$ for $k_2$. Its Q8 remark that part (ii) follows by
+``differentiating (i) with respect to $\pi$'' is not a valid proof, and its Q14 assumes the form of the strategy rather than
+proving it.
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent
+stages. Where the question gives an answer (AG), the final A or E mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Ordering very large numbers & $a_6<a_1<a_3<a_2<a_4<a_7<a_5$.\\
+2 & Discriminants & (i) $n=6,7,8,9$.\\
+3 & Derivatives of $\ee^{-x^3}$ & $S_3=-27x^6+54x^3-6$; degree $2n$, leading coefficient $(-3)^n$.\\
+4 & Binomial identities & proofs.\\
+5 & $5\cos x+12\sin x=7$ & $\cos\alpha=\dfrac{35\mp12\sqrt{120}}{169}$.\\
+6 & M\"obius substitutions & $\frac{19}{12}\ln3-\frac{29}{12}\ln2-\frac16$;\quad $-\frac54\ln3+\frac{23}{12}\ln2$.\\
+7 & Curve sketching & one stationary point, at $x=a$.\\
+8 & A sum of sines & exact: $\cot\frac{\pi}{2n}$ and $\frac{(n+1)^2}4+\frac14\cot^2\frac{\pi}{2n}$.\\
+9 & Fragments of a star & $v^2=u^2-\frac12k_1x^4$; maximum distance $\sqrt[3]{2k_2/\bigl(3(b^2-u^2)\bigr)}$.\\
+10 & A chain of collisions & $N-1$ impacts; loss $\frac12me(1-e^{N-1})V^2$.\\
+11 & A rotating target & two values of $\beta$; separation $2R\bigl|\sin\frac{\omega\sqrt{V^2-Rg}}{g}\bigr|$.\\
+12 & Three manufacturers & estimates $p=\frac13$ and $p=0$.\\
+13 & Breaking a stick & $\f(r)=2/(1+r)^2$; mean $2\ln2-1$; variance $2-4(\ln2)^2$.\\
+14 & When to stop throwing & stop on $5$ or $6$ (or forced $1$); $4$ either way; expected score $4$.\\
+\bottomrule
+\end{longtable}}
+
+{\setlength{\parskip}{0pt}\small\tableofcontents}
+
+%% =====================================================================
+\question{1}{Ordering very large numbers}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q1: same route (compare $\log\log$). Added: a justification for the neglected terms and for each comparison.}
+\qsummary{Seven huge numbers are built from $x=10^{100}$, $y=10^x$, $z=10^y$. Show with Stirling's formula that
+$\log_{10}\log_{10}x!\approx102$, then put all seven in order with reasons.}
+
+Throughout, $\log$ means $\log_{10}$; note $\log x=100$, $\log y=x$, $\log z=y$.
+
+\begin{marktable}
+\mpart{(i)}
+$\log a_1\approx\frac12\log2\pi+(x+\frac12)\log x-x\log\ee$
+& \mk{M}{1}\mk{A}{1} & M1 logs of Stirling's formula. \\
+$=100x+50+\frac12\log 2\pi-x\log\ee$
+& \mk{B}{1} & Uses $\log x=100$. \\
+$=(100-0.4343\ldots)x+\text{(under 51)}$; the constant is negligible beside $x=10^{100}$.
+& \mk{E}{1} & Must say why terms are dropped. $x\log\ee$ is \emph{not} negligible unless absorbed into ``$\approx100x$''. \\
+$\log\log a_1\approx\log(99.57)+\log x$
+& \mk{M}{1}\mk{A}{1} & \\
+$\approx1.998+100\approx102$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Each $a_i>1$ and $\log$ is increasing, so the $a_i$ are in the same order as $\log\log a_i$.
+& \mk{E}{1} & \\
+$a_2$: $\log a_2=y\log x=100y$, so $\log\log a_2=x+2$.
+& \mk{B}{1} & \\
+$a_3$: $\log a_3=x\log y=x^2$, so $\log\log a_3=200$.
+& \mk{B}{1} & \\
+$a_4$: $\log a_4=x\log z=xy$, so $\log\log a_4=x+100$.
+& \mk{B}{1} & \\
+$a_5$: $\log a_5=xyz\log\ee$, so $\log\log a_5=100+x+y+\log\log\ee$.
+& \mk{B}{1} & $\log\log\ee\approx-0.36$. \\
+$a_6$: $z^{1/y}=10$, so $\log\log a_6=0$.
+& \mk{B}{1} & \\
+$a_7$: $\log a_7=\dfrac zx\log y=z$, so $\log\log a_7=y$.
+& \mk{B}{1} & \\
+$x+100<10^x=y$ since $x$ is huge,
+& \mk{E}{1} & \\
+and $\log\log a_5-\log\log a_7=x+100+\log\log\ee>0$.
+& \mk{E}{1} & \\
+So $0<102<200<x+2<x+100<y<\log\log a_5$:
+& \mk{M}{1} & \\
+$a_6<a_1<a_3$
+& \mk{A}{1} & \\
+$a_3<a_2<a_4$
+& \mk{A}{1} & \\
+$a_4<a_7<a_5$.
+& \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The order is $a_6<a_1<a_3<a_2<a_4<a_7<a_5$. A list with no reasons earns at most the three final A marks.
+\item Comparing $\log$s directly is acceptable where it is clear ($100y$ against $xy$, say).
+\end{examnotes}
+\verified{the value of $\log\log x!$ by log-gamma at high precision, and each comparison in the ordering (\texttt{verify\_1999\_S2.py}, Q1).}
+
+%% =====================================================================
+\question{2}{When a quadratic has no real roots}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q2: same discriminant and completed square. Added: the sign argument for each term and the ``if and only if''.}
+\qsummary{For $nx^2+2x\sqrt{pn^2+q}+rn+s=0$ with $n$ a positive integer: find the $n$ with no real roots for given
+$p,q,r,s$; prove a condition under which there are none for any $n$; and, in a special case, find exactly when there are real roots.}
+
+\begin{marktable}
+\mpart{(i)}
+Real roots $\iff 4(pn^2+q)-4n(rn+s)\ge0$, so there are none iff $(p-r)n^2-sn+q<0$.
+& \mk{M}{1}\mk{A}{1} & M1 discriminant. \\
+With $p=3$, $q=50$, $r=2$, $s=15$: $n^2-15n+50<0$,
+& \mk{M}{1}\mk{A}{1} & \\
+$(n-5)(n-10)<0$, so $5<n<10$.
+& \mk{M}{1} & \\
+$n\in\{6,7,8,9\}$.
+& \mk{A}{1}\mk{A}{1} & A1 strict at both ends; A1 integers listed. \\
+\mpart{(ii)}
+We need $(p-r)n^2-sn+q<0$ for every $n$.
+& \mk{B}{1} & \\
+The left side is $\displaystyle(p-r)\Bigl(n-\frac{s}{2(p-r)}\Bigr)^2+\frac{4q(p-r)-s^2}{4(p-r)}$.
+& \mk{M}{1}\mk{A}{1} & M1 completing the square (or discriminant of this quadratic in $n$). \\
+$p-r<0$, so the first term is $\le0$.
+& \mk{E}{1} & \\
+In the second the numerator is positive and the denominator negative, so it is $<0$.
+& \mk{E}{1} & \\
+Hence the expression is negative for all $n$: no real roots.
+& \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$n=1$: real roots $\iff (p-r)+q-s\ge0$
+& \mk{M}{1}\mk{A}{1} & \\
+$\iff 1+\dfrac{s^2}8-s\ge0$
+& \mk{M}{1}\mk{A}{1} & \\
+$\iff s^2-8s+8\ge0$.
+& \mk{A}{1} & \\
+The roots of $s^2-8s+8=0$ are $4\pm2\sqrt2$,
+& \mk{M}{1} & \\
+and the quadratic is positive outside them, so there are real roots iff $s\le4-2\sqrt2$ or $s\ge4+2\sqrt2$.
+& \mk{E}{1} & AG; both directions (a chain of $\iff$). \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (ii), $4q(p-r)>s^2$ with $p<r$ gives $q<0$. A candidate who points out that $pn^2+q$ may then be negative deserves
+credit for care, not a penalty; see the note on the first pages.
+\item In (ii), using only ``discriminant in $n$ is negative'' needs also ``leading coefficient negative'' for the E marks.
+\end{examnotes}
+\verified{brute force over $n$ in (i); random parameters satisfying (ii) with a real square root; the boundary and sample values of $s$ in (iii) (Q2).}
+
+%% =====================================================================
+\question{3}{Derivatives of $\ee^{-x^3}$}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q3: same recurrence. Added: the induction written out, including the degree and leading coefficient.}
+\qsummary{With $S_n(x)=\ee^{x^3}\frac{\dd^n}{\dd x^n}\ee^{-x^3}$, find $S_2$ and $S_3$, prove by induction that $S_n$ is a
+polynomial and find its degree and leading coefficient, and show $S_n(a)S_{n+1}(a)\le0$ at a stationary point $a$ of $S_n$.}
+
+\begin{marktable}
+$S_1=-3x^2$.
+& \mk{B}{1} & \\
+$S_2=\ee^{x^3}\dfrac{\dd}{\dd x}\bigl(-3x^2\ee^{-x^3}\bigr)=9x^4-6x$.
+& \mk{M}{1}\mk{A}{1} & AG. \\
+$S_3=36x^3-6-3x^2(9x^4-6x)=-27x^6+54x^3-6$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{Induction}
+Since $\dfrac{\dd^n}{\dd x^n}\ee^{-x^3}=S_n\ee^{-x^3}$, differentiating gives $S_{n+1}=S_n'-3x^2S_n$.
+& \mk{M}{1}\mk{A}{1} & \\
+Claim: $S_n$ is a polynomial of degree $2n$ with leading term $(-3)^nx^{2n}$. True for $n=1$.
+& \mk{B}{1} & $n=0$ is an equally good base. \\
+If true for $n$, then $S_n'$ and $3x^2S_n$ are polynomials, so $S_{n+1}$ is one.
+& \mk{E}{1} & \\
+$-3x^2S_n$ has leading term $(-3)^{n+1}x^{2n+2}$,
+& \mk{M}{1} & \\
+and $S_n'$ has degree $2n-1<2n+2$, so it cannot affect this term.
+& \mk{E}{1} & \\
+So the order (degree) is $2n$
+& \mk{A}{1} & \\
+and the leading coefficient is $(-3)^n$,
+& \mk{A}{1} & \\
+and by induction the claim holds for all $n\ge1$.
+& \mk{E}{1} & Needs the logical structure. \\
+\mpart{Last part}
+If $S_n'(a)=0$, the recurrence gives $S_{n+1}(a)=-3a^2S_n(a)$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $S_n(a)S_{n+1}(a)=-3a^2\,S_n(a)^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $a^2\ge0$, $S_n(a)^2\ge0$,
+& \mk{E}{1} & \\
+so $S_n(a)S_{n+1}(a)\le0$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The degree and leading coefficient must be carried through the induction (or proved by a second one); stating them from
+$S_1,S_2,S_3$ earns neither A mark.
+\item The hint ``by means of your induction argument'' asks for the recurrence $S_{n+1}=S_n'-3x^2S_n$; Leibniz's rule is an
+acceptable alternative.
+\end{examnotes}
+\verified{$S_1$ to $S_8$ by direct differentiation, against the recurrence, degree and leading coefficient; the sign of $S_nS_{n+1}$ at every real stationary point for $n\le7$ (Q3).}
+
+%% =====================================================================
+\question{4}{Sums of squares of binomial coefficients}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q4: same three identities.}
+\qsummary{By comparing coefficients in $(1+x)^n(1+x)^n=(1+x)^{2n}$ show $\sum\binom ns^2=\binom{2n}n$; with similar identities
+find the alternating sum for even $n$, and show $\sum_{t=1}^n2t\binom nt^2=n\binom{2n}n$.}
+
+\begin{marktable}
+$\displaystyle\Bigl(\sum_s\binom nsx^s\Bigr)\Bigl(\sum_t\binom ntx^t\Bigr)=\sum_r\binom{2n}rx^r$.
+& \mk{M}{1} & \\
+The coefficient of $x^n$ on the left comes from $t=n-s$:
+& \mk{M}{1} & \\
+$\displaystyle\sum_{s=0}^n\binom ns\binom n{n-s}$,
+& \mk{A}{1} & \\
+and on the right it is $\binom{2n}n$.
+& \mk{B}{1} & \\
+Since $\binom n{n-s}=\binom ns$, $\displaystyle\sum_{s=0}^n\binom ns^2=\binom{2n}n$.
+& \mk{E}{1} & AG. \\
+\mpart{(i)}
+$(1-x)^n(1+x)^n=(1-x^2)^n$.
+& \mk{M}{1}\mk{A}{1} & \\
+Coefficient of $x^n$ on the left: $\displaystyle\sum_{s=0}^n(-1)^s\binom ns\binom n{n-s}$.
+& \mk{M}{1}\mk{A}{1} & \\
+On the right, $x^n=(x^2)^{n/2}$ ($n$ even), with coefficient $(-1)^{n/2}\binom n{n/2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Hence $\displaystyle\sum_{s=0}^n(-1)^s\binom ns^2=(-1)^{n/2}\binom n{n/2}$.
+& \mk{E}{1} & AG. \\
+\mpart{(ii)}
+$(1+x)^n(1+x)^{n-1}=(1+x)^{2n-1}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Coefficient of $x^n$: $\displaystyle\sum_{s=1}^n\binom ns\binom{n-1}{n-s}=\binom{2n-1}n$.
+& \mk{M}{1}\mk{A}{1} & $s=0$ contributes nothing. \\
+$\binom{n-1}{n-s}=\binom{n-1}{s-1}=\frac sn\binom ns$
+& \mk{B}{1} & \\
+and $\binom{2n-1}n=\frac12\binom{2n}n$.
+& \mk{B}{1} & \\
+So $\displaystyle\frac1n\sum_{s=1}^ns\binom ns^2=\frac12\binom{2n}n$,
+& \mk{M}{1} & \\
+that is $\displaystyle\sum_{t=1}^n2t\binom nt^2=n\binom{2n}n$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Very short alternative for (ii), worth all 8 marks: replacing $t$ by $n-t$ gives $\sum t\binom nt^2=\sum(n-t)\binom nt^2$,
+so $2\sum t\binom nt^2=n\sum\binom nt^2=n\binom{2n}n$.
+\item Differentiating $(1+x)^n$ and multiplying by $(1+x)^n$ also works.
+\item Checking small $n$ earns nothing.
+\end{examnotes}
+\verified{all three identities exactly for $n\le60$ (Q4).}
+
+%% =====================================================================
+\question{5}{Solving $5\cos x+12\sin x=7$}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q5: same $R\cos(x-\beta)$ form. The bounds used to compare surds are spelled out.}
+\qsummary{Show that every solution has one of two exact values of $\cos\alpha$ (one is given), and prove that a solution between
+$\frac\pi2$ and $\pi$ is less than $\frac{3\pi}4$.}
+
+\begin{marktable}
+$13\cos(x-\beta)=7$, where $\cos\beta=\frac5{13}$, $\sin\beta=\frac{12}{13}$.
+& \mk{M}{1}\mk{A}{1}\mk{B}{1} & B1 both ratios. \\
+$x=\beta\pm\gamma+2k\pi$, where $\gamma=\arccos\frac7{13}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\cos x=\cos\beta\cos\gamma\mp\sin\beta\sin\gamma$
+& \mk{M}{1} & \\
+with $\sin\gamma=\frac{\sqrt{120}}{13}$,
+& \mk{B}{1} & \\
+so $\cos\alpha=\dfrac{35-12\sqrt{120}}{169}$
+& \mk{A}{1} & AG. \\
+or $\cos\alpha=\dfrac{35+12\sqrt{120}}{169}$.
+& \mk{A}{1} & \\
+\mpart{Second part}
+If $\frac\pi2<\alpha<\pi$ then $\cos\alpha<0$.
+& \mk{B}{1} & \\
+$\dfrac{35+12\sqrt{120}}{169}>0$, so $\cos\alpha$ must be the other value,
+& \mk{M}{1} & \\
+which is indeed negative since $12\sqrt{120}>12\times10>35$.
+& \mk{E}{1} & \\
+Cosine decreases on $[0,\pi]$,
+& \mk{E}{1} & \\
+so it is enough to show $\cos\alpha>\cos\frac{3\pi}4=-\frac1{\sqrt2}$,
+& \mk{M}{1} & \\
+that is, $12\sqrt{120}<35+\dfrac{169}{\sqrt2}$.
+& \mk{A}{1} & \\
+Left side: $\sqrt{120}<11$,
+& \mk{B}{1} & \\
+so $12\sqrt{120}<132$.
+& \mk{A}{1} & \\
+Right side: $\sqrt2<1.5$, so $\dfrac{169}{\sqrt2}>\dfrac{169}{1.5}>112$
+& \mk{M}{1}\mk{A}{1} & \\
+and the right side exceeds $147>132$. Hence $\alpha<\frac{3\pi}4$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Prove carefully'' rules out calculator decimals: $\alpha\approx124.8^\circ$ with no inequalities earns at most the first
+three marks of the second part.
+\item Alternative for the first part: $(12\sin x)^2=(7-5\cos x)^2$ gives $169c^2-70c-95=0$.
+\end{examnotes}
+\verified{both roots of $169c^2-70c-95=0$, the two solutions of the equation, the location $\alpha\approx124.8^\circ$ and each surd bound (Q5).}
+
+%% =====================================================================
+\question{6}{M\"obius substitutions}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q6: same substitutions and splitting of the logarithm; agrees with Siklos, \emph{Advanced Problems}, Problem 32.}
+\qsummary{Differentiate $y=\frac{ax+b}{cx+d}$; use such substitutions to evaluate $\int_0^1(x+3)^{-2}\ln\frac{x+1}{x+3}\,\dd x$
+(value given) and two related integrals.}
+
+\begin{marktable}
+$\dfrac{\dd y}{\dd x}=\dfrac{ad-bc}{(cx+d)^2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{First integral}
+$y=\dfrac{x+1}{x+3}$,
+& \mk{M}{1} & \\
+$\dd y=\dfrac{2\,\dd x}{(x+3)^2}$,
+& \mk{A}{1} & \\
+limits $\frac13$ to $\frac12$.
+& \mk{A}{1} & \\
+$I_1=\dfrac12\displaystyle\int_{1/3}^{1/2}\ln y\,\dd y=\frac12\bigl[y\ln y-y\bigr]_{1/3}^{1/2}$
+& \mk{M}{1}\mk{M}{1} & \\
+$=\frac16\ln3-\frac14\ln2-\frac1{12}$.
+& \mk{A}{1}\mk{A}{1} & AG: the substitution of limits must be seen. \\
+\mpart{Second integral}
+$\ln\dfrac{(x+1)(x+2)}{(x+3)^2}=\ln\dfrac{x+1}{x+3}+\ln\dfrac{x+2}{x+3}$.
+& \mk{M}{1}\mk{A}{1} & \\
+With $y=\dfrac{x+2}{x+3}$, $\dd y=\dfrac{\dd x}{(x+3)^2}$, limits $\frac23$ to $\frac34$:
+& \mk{M}{1}\mk{A}{1} & \\
+$J=\bigl[y\ln y-y\bigr]_{2/3}^{3/4}=\frac{17}{12}\ln3-\frac{13}6\ln2-\frac1{12}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So the integral is $I_1+J=\frac{19}{12}\ln3-\frac{29}{12}\ln2-\frac16$.
+& \mk{A}{1} & cao. \\
+\mpart{Third integral}
+$\ln\dfrac{x+1}{x+2}=\ln\dfrac{x+1}{x+3}-\ln\dfrac{x+2}{x+3}$, so the integral is $I_1-J$
+& \mk{M}{1}\mk{A}{1} & \\
+$=-\frac54\ln3+\frac{23}{12}\ln2$.
+& \mk{M}{1}\mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Integration by parts directly in $x$ is a full alternative.
+\item Numerical values: $I_1\approx-0.07352$, second $\approx-0.10230$, third $\approx-0.04473$.
+\end{examnotes}
+\verified{all three closed forms against numerical quadrature at 40 digits (Q6).}
+
+%% =====================================================================
+\question{7}{Sketching $y=x/\sqrt{x^2-2x+a}$}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q7: same derivative and sketches; agrees with Siklos, \emph{Advanced Problems}, Problem 33.}
+\qsummary{Show that the curve has exactly one stationary point when $a>1$, and sketch it for $a=2$ and for $a=1$.}
+
+\begin{marktable}
+$\dfrac{\dd y}{\dd x}=\dfrac{(x^2-2x+a)-x(x-1)}{(x^2-2x+a)^{3/2}}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{a-x}{(x^2-2x+a)^{3/2}}$.
+& \mk{A}{1} & \\
+If $a>1$ then $x^2-2x+a=(x-1)^2+a-1>0$, so the curve is defined for all $x$,
+& \mk{E}{1} & \\
+and $\dd y/\dd x=0$ only when $x=a$:
+& \mk{M}{1}\mk{A}{1} & \\
+exactly one stationary point, $\bigl(a,\sqrt{a/(a-1)}\bigr)$.
+& \mk{A}{1} & \\
+\mpart{(i) $a=2$}
+Maximum at $(2,\sqrt2)$.
+& \mk{B}{1} & \\
+Passes through $(0,0)$.
+& \mk{B}{1} & \\
+$y\to1$ as $x\to\infty$.
+& \mk{B}{1} & \\
+$y\to-1$ as $x\to-\infty$.
+& \mk{B}{1} & $-1$, not $1$: $\sqrt{x^2}=|x|$. \\
+Crosses $y=1$ at $(1,1)$.
+& \mk{B}{1} & \\
+Smooth curve, one turning point, approaching each asymptote from above.
+& \mk{B}{1} & \\
+\mpart{(ii) $a=1$}
+$y=\dfrac{x}{|x-1|}$.
+& \mk{M}{1}\mk{A}{1} & \\
+Vertical asymptote $x=1$,
+& \mk{A}{1} & \\
+with $y\to+\infty$ from both sides.
+& \mk{A}{1} & \\
+Horizontal asymptotes $y=-1$ (left) and $y=1$ (right).
+& \mk{B}{1} & \\
+Increasing for $x<1$, decreasing for $x>1$.
+& \mk{B}{1} & \\
+Through the origin.
+& \mk{B}{1} & \\
+\end{marktable}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=4.3cm,axis lines=middle,xmin=-7,xmax=10,ymin=-1.6,ymax=2,
+  xtick={2},ytick={-1,1},title={$a=2$},xlabel={$x$},ylabel={$y$},clip=true]
+\addplot[domain=-7:10,samples=200,thick] {x/sqrt(x^2-2*x+2)};
+\addplot[dashed,domain=-7:10] {1};
+\addplot[dashed,domain=-7:10] {-1};
+\addplot[only marks,mark=*,mark size=1.5pt] coordinates {(2,1.41421) (1,1)};
+\node[above] at (axis cs:2.6,1.41) {\small$(2,\sqrt2)$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.48\linewidth,height=4.3cm,axis lines=middle,xmin=-7,xmax=9,ymin=-2,ymax=7,
+  xtick={1},ytick={-1,1},title={$a=1$},xlabel={$x$},ylabel={$y$},clip=true,restrict y to domain=-3:10]
+\addplot[domain=-7:0.88,samples=150,thick] {x/(1-x)};
+\addplot[domain=1.15:9,samples=150,thick] {x/(x-1)};
+\addplot[dashed] coordinates {(1,-2) (1,7)};
+\addplot[dashed,domain=-7:1] {-1};
+\addplot[dashed,domain=1:9] {1};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\qtotal
+\begin{examnotes}
+\item The nature of the stationary point need not be proved. The common error in (ii) is $y=x/(x-1)$, which loses the A marks.
+\end{examnotes}
+\verified{the derivative, the stationary point, the four limits, the crossing of $y=1$ and the monotonicity for $a=1$ (Q7).}
+
+%% =====================================================================
+\question{8}{A sum of sines}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q8. The identity is proved here by telescoping (its route: induction or complex numbers), and (ii) is evaluated exactly before approximating; the exact forms agree with Siklos, \emph{Advanced Problems}, Problem 34.}
+\qsummary{Prove the closed form of $\sum_{k=0}^n\sin k\theta$; deduce the large-$n$ value of $\sum\sin\frac{k\pi}n$; and by
+differentiating show $\sum k\sin^2\frac{k\pi}{2n}\approx(\frac14+\frac1{\pi^2})n^2$.}
+
+\begin{marktable}
+$2\sin\frac\theta2\sin k\theta=\cos(k-\frac12)\theta-\cos(k+\frac12)\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Summing over $k=0,\dots,n$ the terms telescope to $\cos\frac\theta2-\cos(n+\frac12)\theta$,
+& \mk{M}{1}\mk{A}{1} & \\
+and dividing by $2\sin\frac\theta2$ (non-zero) gives $(*)$.
+& \mk{E}{1} & AG. \\
+\mpart{(i)}
+Put $\theta=\pi/n$.
+& \mk{M}{1} & \\
+$\cos(n+\frac12)\theta=\cos\bigl(\pi+\frac{\pi}{2n}\bigr)=-\cos\frac{\pi}{2n}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so the sum is exactly $\cot\dfrac{\pi}{2n}$,
+& \mk{A}{1} & \\
+and $\cot\dfrac\pi{2n}\approx\dfrac{2n}\pi$ for large $n$.
+& \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$\displaystyle\sum k\sin^2\frac{k\theta}2=\frac12\sum k-\frac12\sum k\cos k\theta$.
+& \mk{M}{1}\mk{A}{1} & \\
+Differentiating the left of $(*)$ gives $\sum k\cos k\theta$.
+& \mk{B}{1} & \\
+Differentiating the right:
+$\dfrac{-\frac12\sin\frac\theta2+(n+\frac12)\sin(n+\frac12)\theta}{2\sin\frac\theta2}
+-\dfrac{\bigl(\cos\frac\theta2-\cos(n+\frac12)\theta\bigr)\cos\frac\theta2}{4\sin^2\frac\theta2}$.
+& \mk{M}{1}\mk{A}{1} & \\
+At $\theta=\pi/n$, $\sin(n+\frac12)\theta=-\sin\frac{\pi}{2n}$ and $\cos(n+\frac12)\theta=-\cos\frac\pi{2n}$,
+& \mk{M}{1}\mk{A}{1} & \\
+so $\displaystyle\sum k\cos\frac{k\pi}n=-\frac{n+1}2-\frac12\cot^2\frac\pi{2n}$.
+& \mk{A}{1} & \\
+Hence $\displaystyle\sum k\sin^2\frac{k\pi}{2n}=\frac{(n+1)^2}4+\frac14\cot^2\frac\pi{2n}$.
+& \mk{M}{1} & \\
+For large $n$ this is $\approx\left(\dfrac14+\dfrac1{\pi^2}\right)n^2$.
+& \mk{A}{1} & AG; terms of order $n$ dropped. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Early approximation is fine if the neglected terms are shown to be of order $n$: the question only asks for the leading term.
+\item ``Differentiate (i) with respect to $\pi$'' gives the right leading term but differentiates an approximation at a fixed
+number: no marks without a justification that this is allowed.
+\end{examnotes}
+\verified{the identity at random $\theta$, and both exact sums for $n\le200$, with the large-$n$ ratios (Q8).}
+
+%% =====================================================================
+\question{9}{Fragments of an exploding star}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q9: same energy-type integrals. Its two misprints ($4v^2$ for $2v^2$, $k_1$ for $k_2$) are corrected.}
+\qsummary{Fragments are decelerated towards a fixed point by $k_1x^3$ inside radius $R$ and $k_2x^{-4}$ outside. Find $v$ inside;
+show which initial speeds $u$ never reach $R$, which escape, and find the greatest distance in between.}
+
+\begin{marktable}
+\mpart{(i)}
+$v\,\dfrac{\dd v}{\dd x}=-k_1x^3$,
+& \mk{M}{1}\mk{A}{1} & A1 sign. \\
+so with $v=u$ at $x=0$,
+& \mk{M}{1} & \\
+$v^2=u^2-\frac12k_1x^4$, $v=\sqrt{u^2-\frac12k_1x^4}$ (moving outwards).
+& \mk{A}{1} & \\
+\mpart{(ii)}
+$v=0$ where $x^4=2u^2/k_1$.
+& \mk{M}{1}\mk{A}{1} & \\
+$u<a$ gives $2u^2/k_1<2a^2/k_1=R^4$,
+& \mk{M}{1} & \\
+so the fragment comes to rest at $x<R$ and never reaches distance $R$.
+& \mk{E}{1} & AG. (It then falls back.) \\
+\mpart{(iii)}
+For $x\ge R$: $v\,\dfrac{\dd v}{\dd x}=-\dfrac{k_2}{x^4}$,
+& \mk{M}{1}\mk{A}{1} & \\
+with $v^2=u^2-\frac12k_1R^4$ at $x=R$.
+& \mk{B}{1} & Continuity of $v$. \\
+$v^2=u^2-\frac12k_1R^4+\dfrac{2k_2}3\left(\dfrac1{x^3}-\dfrac1{R^3}\right)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=u^2-b^2+\dfrac{2k_2}{3x^3}$.
+& \mk{A}{1} & \\
+If $u\ge b$ this is positive for every $x\ge R$,
+& \mk{E}{1} & \\
+and inside $R$, $v^2\ge u^2-\frac12k_1R^4>0$. So $v$ never vanishes: the fragment always moves away.
+& \mk{E}{1} & AG; both regions needed. \\
+\mpart{(iv)}
+$a<u<b$: the fragment passes $R$ and stops where $v=0$ in the outer formula,
+& \mk{M}{1} & \\
+$\dfrac{2k_2}{3x^3}=b^2-u^2$,
+& \mk{M}{1}\mk{A}{1} & \\
+$x_{\max}=\left(\dfrac{2k_2}{3(b^2-u^2)}\right)^{1/3}$.
+& \mk{A}{1} & In terms of $k_2,b,u$ only. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Potential-energy methods (work done per unit mass) are equivalent.
+\item $x_{\max}>R$ follows from $u>a$, since $b^2-a^2=2k_2/(3R^3)$; useful as a check.
+\end{examnotes}
+\verified{the two velocity formulae by numerical integration of the equation of motion, the continuity at $R$ and $x_{\max}$ for random constants (Q9).}
+
+%% =====================================================================
+\question{10}{A line of particles of geometric masses}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q10: same argument. Added: why no earlier pair can collide again. Agrees with Siklos, \emph{Advanced Problems}, Problem 60.}
+\qsummary{Particles of masses $m,qm,q^2m,\dots$ lie at rest in a line and the first is projected. Find the velocities after the
+first impact; show there are exactly $N-1$ impacts if $q\le e$; and find the energy lost if $q=e$.}
+
+\begin{marktable}
+Momentum: $mV=mv_1+mqv_2$.
+& \mk{M}{1} & \\
+Restitution: $v_2-v_1=eV$.
+& \mk{M}{1} & \\
+$v_1=\dfrac{1-eq}{1+q}V$, $v_2=\dfrac{1+e}{1+q}V$.
+& \mk{A}{1}\mk{A}{1} & AG. \\
+\mpart{Number of impacts}
+Every impact has mass ratio $q$, so if $P_k$ arrives with speed $u_k$ it leaves with $cu_k$ and $P_{k+1}$ with $\rho u_k$,
+where $c=\frac{1-eq}{1+q}$, $\rho=\frac{1+e}{1+q}$.
+& \mk{M}{1}\mk{A}{1} & \\
+So $u_k=\rho^{k-1}V$.
+& \mk{A}{1} & \\
+$q\le e$ gives $\rho\ge1$,
+& \mk{B}{1} & \\
+and $c>0$ since $eq\le e^2<1$: nothing moves backwards.
+& \mk{E}{1} & \\
+Just after impact $k$, $P_{k+1}$ (speed $\rho u_k$) is faster than $P_k$ ($cu_k$), so they do not meet again.
+& \mk{E}{1} & \\
+The final speeds $c\rho^{j-1}V$ ($j\le k$) do not decrease with $j$, so no earlier pair ever meets.
+& \mk{E}{1} & \\
+Each $P_{k+1}$ ($k\le N-2$) reaches $P_{k+2}$, which is at rest: exactly $N-1$ impacts.
+& \mk{E}{1} & AG. \\
+\mpart{Energy, $q=e$}
+Now $\rho=1$ and $c=1-e$: $P_1,\dots,P_{N-1}$ end with speed $(1-e)V$,
+& \mk{B}{1} & \\
+and $P_N$ with speed $V$.
+& \mk{B}{1} & \\
+Initial energy $\frac12mV^2$.
+& \mk{B}{1} & \\
+Final energy $\displaystyle\frac12\sum_{j=0}^{N-2}me^j(1-e)^2V^2+\frac12me^{N-1}V^2$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\frac12mV^2\bigl[(1-e)(1-e^{N-1})+e^{N-1}\bigr]=\frac12mV^2(1-e+e^N)$.
+& \mk{M}{1}\mk{A}{1} & M1 sums the geometric series. \\
+Loss $=\frac12mV^2(e-e^N)=\frac12me(1-e^{N-1})V^2$.
+& \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Showing only that each particle hits the next gives ``at least $N-1$''; the E marks for ``no other impacts'' are what make it
+``exactly''.
+\item An alternative for the energy: the $k$th impact loses $\frac12\,\dfrac{mq^k}{1+q}(1-e^2)u_k^2$; with $q=e$, $u_k=V$, summing
+over $k=1,\dots,N-1$ gives the result.
+\end{examnotes}
+\verified{an event-driven simulation of the collisions for random $N$, $e$ and $q\le e$, counting impacts and energy (Q10).}
+
+%% =====================================================================
+\question{11}{Shelling a rotating target}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q11: same equations; here $\alpha$ is eliminated with $\cos^2\alpha+\sin^2\alpha=1$. Agrees with Siklos, \emph{Advanced Problems}, Problem 61, which also notes the missing modulus signs.}
+\qsummary{A gun at the centre of a circle fires at a target moving round it with angular speed $\omega$. Show it cannot be hit if
+$V^2<gR$; otherwise find the equation for the angle $\beta$ turned during the flight, show there are two values, and find the
+distance between the two points of impact.}
+
+\begin{marktable}
+The shell lands when $t=2V\sin\alpha/g$, at distance $\dfrac{V^2\sin2\alpha}g$.
+& \mk{M}{1}\mk{A}{1} & \\
+This is at most $V^2/g$,
+& \mk{A}{1} & \\
+so if $V^2<gR$ it lands inside the circle for every $\alpha$ and every vertical plane: no hit.
+& \mk{E}{1} & AG. \\
+\mpart{Equation for $\beta$}
+The flight time is $t=\beta/\omega$.
+& \mk{B}{1} & \\
+Horizontally: $R=V\cos\alpha\,\beta/\omega$.
+& \mk{M}{1}\mk{A}{1} & \\
+Vertically: $0=V\sin\alpha-\frac12g\beta/\omega$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\left(\dfrac{R\omega}{V\beta}\right)^2+\left(\dfrac{g\beta}{2V\omega}\right)^2=1$
+& \mk{M}{1} & \\
+$\Rightarrow g^2\beta^4-4\omega^2V^2\beta^2+4R^2\omega^4=0$.
+& \mk{A}{1} & AG. \\
+\mpart{Two values}
+As a quadratic in $\beta^2$, the discriminant is $16\omega^4(V^4-g^2R^2)$,
+& \mk{M}{1} & \\
+positive since $V^2>gR$: two distinct real roots,
+& \mk{E}{1} & \\
+whose sum and product are positive, so both are positive.
+& \mk{A}{1} & \\
+$\beta>0$, so each gives one value: exactly two values of $\beta$.
+& \mk{E}{1} & \\
+\mpart{Distance}
+The points are on the circle with angular separation $\beta_2-\beta_1$, so
+$P_1P_2=2R\,\bigl|\sin\frac12(\beta_2-\beta_1)\bigr|$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\beta_1^2+\beta_2^2=\dfrac{4\omega^2V^2}{g^2}$, $\beta_1\beta_2=\dfrac{2R\omega^2}g$.
+& \mk{B}{1} & Positive root for $\beta_1\beta_2$. \\
+$(\beta_2-\beta_1)^2=\dfrac{4\omega^2(V^2-Rg)}{g^2}$,
+& \mk{M}{1} & \\
+so $P_1P_2=2R\,\Bigl|\sin\Bigl(\dfrac\omega g\sqrt{V^2-Rg}\Bigr)\Bigr|$.
+& \mk{A}{1} & AG; accept without modulus. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The route $Rg=2V^2\sin\alpha\cos\alpha$ with $\cos\alpha=R\omega/(\beta V)$, then squaring, is equally good.
+\item Each positive $\beta$ does give a real elevation: $\sin\alpha$ and $\cos\alpha$ above are positive and their squares add to $1$.
+\end{examnotes}
+\verified{the quartic, both roots as actual trajectories, and the chord length, for random $R,\omega,V,g$ with $V^2>gR$ (Q11).}
+
+%% =====================================================================
+\question{12}{Which factory made the chip?}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q12: same conditional probabilities and monotonicity. The comments are expanded.}
+\qsummary{Chips come from $A$, $B$, $C$ with probabilities $2p$, $p$, $1-3p$ and are sound with probability $0.7$, $0.8$, $0.9$.
+Find $\Prob(A\mid S)$ and $\Prob(C\mid S)$; two inspectors estimate $p$ by maximising these after seeing one chip. Find their
+estimates and comment.}
+
+\begin{marktable}
+$\Prob(S)=0.7(2p)+0.8p+0.9(1-3p)$
+& \mk{M}{1}\mk{A}{1} & \\
+$=0.9-0.5p$.
+& \mk{A}{1} & \\
+$\Prob(A\mid S)=\dfrac{1.4p}{0.9-0.5p}=\dfrac{14p}{9-5p}$.
+& \mk{M}{1}\mk{A}{1} & \\
+$\Prob(C\mid S)=\dfrac{0.9(1-3p)}{0.9-0.5p}=\dfrac{9-27p}{9-5p}$.
+& \mk{M}{1}\mk{A}{1} & \\
+\mpart{First inspector}
+$\dfrac{\dd}{\dd p}\,\dfrac{14p}{9-5p}=\dfrac{126}{(9-5p)^2}>0$,
+& \mk{M}{1}\mk{A}{1} & Or: numerator rises, denominator falls. \\
+so the maximum is at the largest $p$: the estimate is $p=\frac13$.
+& \mk{A}{1} & \\
+\mpart{Second inspector}
+$\dfrac{\dd}{\dd p}\,\dfrac{9-27p}{9-5p}=\dfrac{-198}{(9-5p)^2}<0$,
+& \mk{M}{1}\mk{A}{1} & \\
+so the estimate is $p=0$.
+& \mk{A}{1} & Setting a derivative to zero fails: no stationary point. \\
+\mpart{Comment}
+$p=\frac13$ means shares $\frac23,\frac13,0$: $C$ makes nothing.
+& \mk{B}{1} & \\
+$p=0$ means $C$ makes every chip.
+& \mk{B}{1} & \\
+The two conclusions contradict each other,
+& \mk{E}{1} & \\
+and each makes the other inspector's observation impossible.
+& \mk{E}{1} & \\
+Each rests on a single chip,
+& \mk{E}{1} & \\
+so the method just pushes $p$ to the end of its range that favours the factory seen;
+& \mk{E}{1} & \\
+the estimates are unreliable and a much larger sample is needed.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item ``Comment briefly'': award the E marks for distinct, relevant points in any wording, up to the total shown.
+\item The estimates must come from the whole interval $0\le p\le\frac13$; end points are the answer.
+\end{examnotes}
+\verified{the conditional probabilities exactly and by simulation; monotonicity on a fine grid (Q12).}
+
+%% =====================================================================
+\question{13}{Breaking a stick}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q13: same distribution function; agrees with Siklos, \emph{Advanced Problems}, Problem 74.}
+\qsummary{A stick is broken at a random point. Find the distribution of $R$, the ratio of the shorter piece to the longer, and its
+mean and variance.}
+
+\begin{marktable}
+Take length $1$ and let $X$ be the shorter piece: $X$ is uniform on $[0,\frac12]$.
+& \mk{B}{1} & Density $2$. \\
+$R=\dfrac X{1-X}$,
+& \mk{M}{1} & \\
+and $R<r\iff X<\dfrac r{1+r}$.
+& \mk{A}{1} & $R$ increases with $X$. \\
+$\Prob(R<r)=2\cdot\dfrac r{1+r}$
+& \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{2r}{1+r}$ for $0\le r\le1$;
+& \mk{A}{1} & \\
+it is $0$ for $r<0$ and $1$ for $r>1$.
+& \mk{B}{1} & \\
+Density: $\f(r)=\dfrac{\dd}{\dd r}\,\dfrac{2r}{1+r}=\dfrac{2}{(1+r)^2}$ on $[0,1]$,
+& \mk{M}{1}\mk{A}{1} & \\
+and $0$ elsewhere.
+& \mk{B}{1} & \\
+\mpart{Mean}
+$\displaystyle\E(R)=\int_0^1\frac{2r}{(1+r)^2}\,\dd r$
+& \mk{M}{1} & \\
+$\displaystyle=2\int_0^1\Bigl(\frac1{1+r}-\frac1{(1+r)^2}\Bigr)\dd r$
+& \mk{M}{1} & \\
+$=2\ln2-1$.
+& \mk{A}{1} & $\approx0.3863$. \\
+\mpart{Variance}
+$\displaystyle\E(R^2)=\int_0^1\frac{2r^2}{(1+r)^2}\,\dd r$
+& \mk{M}{1} & \\
+$\displaystyle=2\int_0^1\Bigl(1-\frac2{1+r}+\frac1{(1+r)^2}\Bigr)\dd r$
+& \mk{M}{1} & \\
+$=2\left(\frac32-2\ln2\right)$
+& \mk{A}{1} & \\
+$=3-4\ln2$.
+& \mk{A}{1} & \\
+$\Var(R)=3-4\ln2-(2\ln2-1)^2$
+& \mk{M}{1}\mk{A}{1} & \\
+$=2-4(\ln2)^2$.
+& \mk{A}{1} & $\approx0.0782$. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Taking the break point $Y$ uniform on $[0,1]$ and adding the two cases $Y<\frac12$, $Y>\frac12$ is equally good.
+\item Using $X/(1-X)$ with $X$ uniform on all of $[0,1]$ is a serious error: that is not the shorter-to-longer ratio.
+\end{examnotes}
+\verified{the distribution function by simulation; the density's integral, mean and variance symbolically (Q13).}
+
+%% =====================================================================
+\question{14}{When should you stop throwing?}
+\provenance{adapted}{1999 \emph{Hints and Answers} (S.~Siklos), Q14: same comparison of stopping sets. Added: a proof that no other strategy does better.}
+\qsummary{A die is thrown repeatedly; you may stop after any throw and must stop on a $1$; the score is the last throw. Find the
+strategy that maximises the expected score.}
+
+\begin{marktable}
+A $1$ forces a stop.
+& \mk{B}{1} & \\
+The future throws do not depend on the past, so whether to stop can depend just on the current score.
+& \mk{E}{1} & \\
+If it pays to stop on $k$, it pays to stop on any larger score, so try stopping sets $T=\{t,\dots,6\}$.
+& \mk{E}{1} & \\
+Each throw ends the game with probability $\frac{1+|T|}6$,
+& \mk{M}{1} & \\
+and then the score is equally likely to be any member of $\{1\}\cup T$, so
+& \mk{M}{1} & Or sum the geometric series. \\
+$\E=\dfrac{1+\sum_{k\in T}k}{1+|T|}$.
+& \mk{A}{1} & \\
+$T=\{2,\dots,6\}$: $\frac72$.
+& \mk{B}{1} & \\
+$T=\{3,\dots,6\}$: $\frac{19}5$.
+& \mk{B}{1} & \\
+$T=\{4,5,6\}$: $4$.
+& \mk{B}{1} & \\
+$T=\{5,6\}$: $4$.
+& \mk{B}{1} & \\
+$T=\{6\}$: $\frac72$.
+& \mk{B}{1} & \\
+$T=\varnothing$ (stop only on a forced $1$): $1$.
+& \mk{B}{1} & \\
+The greatest value is $4$,
+& \mk{M}{1}\mk{A}{1} & \\
+so: stop on a $5$ or $6$,
+& \mk{A}{1} & \\
+throw again on a $2$ or $3$,
+& \mk{A}{1} & \\
+and on a $4$ it makes no difference.
+& \mk{A}{1} & \\
+\mpart{No strategy does better}
+If $V$ is the best expected score from the start, then
+$V=\frac16\Bigl(1+\sum_{k=2}^6\max(k,V)\Bigr)$,
+& \mk{M}{1} & \\
+whose only solution is $V=4$ (the right side minus $V$ strictly decreases),
+& \mk{A}{1} & \\
+which the strategy above attains.
+& \mk{E}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item A candidate who goes straight to $V=\frac16(1+\sum\max(k,V))$, solves for $V=4$ and states the rule earns all $20$.
+\item Saying ``stop on $4,5,6$'' or ``stop on $5,6$'' both give a correct optimal strategy; full marks need no mention of the tie
+beyond one valid choice, apart from the final A mark, which is for noticing it.
+\end{examnotes}
+\verified{the expected score of all $32$ stopping sets exactly, and value iteration for $V$ (Q14).}
+
+\end{document}
