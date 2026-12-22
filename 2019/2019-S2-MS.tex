@@ -1,0 +1,645 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}}
+\setpaper{2019}{2}{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2019\%20STEP\%202.pdf}{}
+\newcommand{\h}{\mathrm{h}}
+\newcommand{\MS}{Cambridge Assessment, \emph{STEP Mathematics 2 2019: Mark Scheme}}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics 2, 2019}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. The STEP Support Programme's question database stops
+at 2018, so use a copy of the June 2019 paper (9470), for example:\\
+{\footnotesize\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Papers/2019\%20STEP\%202.pdf}}
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (16 pages). The copy read is
+on Physics \& Maths Tutor:\\
+{\footnotesize\url{https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2019\%20STEP\%202\%20Mark\%20Scheme.pdf}}\\
+Every page of it was read, as were the matching Examiner's Report and Hints and Solutions. Every mark comes from the
+official scheme; its graph marks (G) are shown here as B marks. The working has been written out in full for this
+project. The official scheme prints little marker guidance, so most of the guidance column is this project's. Where the
+official scheme has a slip or a gap, the correct working is given and the difference is stated. Notes marked ``project
+note'' are this project's additions, not Cambridge's. Final answers and key intermediate results were checked by computer
+algebra or numerical computation (\texttt{2019/verify/verify\_2019\_S2.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{90}{68}{55}{30}{7.5&24.8&38.8&76.1}{Source: official, Cambridge / OCR \emph{Explanation of
+Results STEP 2019} (\url{https://www.ocr.org.uk/Images/696510-explanation-of-results-for-step-2019.pdf}). Full
+reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{The paper, and errata in the official scheme}
+The paper has \textbf{twelve} questions (eight pure, two mechanics, two probability and statistics); the six best answers
+count.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item \textbf{Q3(ii), wrong final answer in the official scheme.} It gives $x=1$ as the only integer root. The integer
+root is $\boldsymbol{x=-1}$: the quintic equals $-182$ at $x=1$ and $0$ at $x=-1$.
+\item \textbf{Q10(iii), missing factor in the official scheme.} After clearing denominators it prints
+$3\mu\tan\theta-1<4\sin\theta-1$; the right-hand side should be $(4\sin\theta-1)(1-\mu\tan\theta)$. The final result is
+correct.
+\item \textbf{Q8(iv), conclusion not stated.} The official working stops at $\f(\vect P)\ne0$; the answer is
+$\f(\vect P)=1$.
+\item Smaller misprints, none changing an answer: Q3(i)(c) (the reciprocal polynomial is written with the wrong
+argument), Q5(i) ($2ap$ for $ap$ in a cubic), Q6(ii) ($2x$ for $2m$), Q7(ii)(b) ($\vect a_1^2$ for $\vect a_2^2$), Q9(ii)
+(one term of the derivative printed twice), Q11(i) ($n_1=0$ for $n_1=9$).
+\end{itemize}
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where
+the question gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & Tangents to a cubic & $2a=q+r$, gradient $-\frac A4(r-q)^2$; parallel iff $p+r=2q$.\\
+2 & Inverse functions and areas & $\int_0^2\g=\frac54$; $\int_0^8\h=\frac{51}4$.\\
+3 & Triangle inequality and roots & $\frac1{1+A}\le|\omega|\le1+A$; integer root $x=-1$.\\
+4 & Products of cosines & $\frac18$; $\dfrac{\sin2x}{2^{n+1}\sin(x/2^n)}$; $\dfrac{\sin x}{x}$; sum $=\dfrac4\pi$.\\
+5 & Sequences of period 2 & constant iff $a=1$ or $a=p$; period 2 iff $p>3$ or $p<-1$; converse false.\\
+6 & Qualitative differential equations & $y=-x-2+A\ee^x$; lines $y=x-2\pm\sqrt2$; stationary on $y=x-1$, $y=x-3$.\\
+7 & Unit vectors & equilateral triangle; rectangle; edge $2\sqrt{2/3}$.\\
+8 & Multiplicative functions of matrices & $\f(\vect I)=1$, $\f(\vect J)=-1$, $\f(\vect P)=1$.\\
+9 & Distance from the point of projection & $|OP|$ increasing if $\sin\alpha<\frac{2\sqrt2}3$.\\
+10 & Ring, rod and string & $T=\dfrac{(2k+1)W}{4\sin\theta}$; slips first if $\mu<\dfrac{2\cos\theta}{1+2\sin\theta}$.\\
+11 & Rods forming triangles & $n(n-1)$, $(n-1)^2$; probability $\dfrac{n-1}{2n-1}$ in both cases.\\
+12 & A power-law density & $\mu=\frac n{n+1}$; lower quartile $<\mu<$ median.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{Tangents to a cubic}
+\provenance{official}{\MS, Q1. Working written out here.}
+\qsummary{For $\f(x)=(x-p)\g(x)$ show that the tangent at $x=a\ne p$ passes through $(p,0)$ iff $\g'(a)=0$. Apply this to
+a cubic with roots $p<q<r$: find the gradient of such a tangent, and show that the tangents from $(p,0)$ and $(r,0)$ are
+parallel iff the tangent at $x=q$ does not meet the curve again.}
+
+\begin{marktable}
+\mpart{Opening}
+$\f'(x)=\g(x)+(x-p)\g'(x)$ & \mk{M}{1} & Product rule.\\
+Tangent at $x=a$: $y=\bigl(\g(a)+(a-p)\g'(a)\bigr)(x-a)+(a-p)\g(a)$ & \mk{M}{1}\mk{A}{1} & Any equivalent form.\\
+At $x=p$: & \mk{E}{1} & Substitution of $x=p$.\\
+$y=-(a-p)^2\g'(a)$. So if $\g'(a)=0$ then $y=0$: the tangent passes through $(p,0)$. & \mk{E}{1} & ``If''.\\
+If $y=0$ at $x=p$ then $\g'(a)=0$, because $a\ne p$. & \mk{E}{1} & ``Only if''. AG.\\
+\mpart{(i)}
+$\g(x)=A(x-q)(x-r)$ & \mk{M}{1} & Correct choice of $\g$.\\
+$\g'(a)=A(2a-q-r)=0\Rightarrow 2a=q+r$ & \mk{A}{1} & AG, legitimately obtained.\\
+Gradient $=\g(a)+(a-p)\g'(a)=A(a-q)(a-r)$ & \mk{M}{1} & \\
+$=-\tfrac14A(r-q)^2$. & \mk{A}{1} & In terms of $A,q,r$ only.\\
+\mpart{(ii)}
+Interchanging the roles of $p$ and $r$, the gradient of the second tangent is $-\tfrac14A(q-p)^2$. & \mk{B}{1} & May be implied.\\
+Parallel $\iff (q-p)^2=(r-q)^2$ & \mk{M}{1} & Equate gradients.\\
+$\iff q-p=r-q$, & \mk{A}{1} & \\
+since both $q-p$ and $r-q$ are positive ($p<q<r$). & \mk{E}{1} & Justify the choice of square root.\\
+Tangent at $x=q$: $y=A(q-p)(q-r)(x-q)$. & \mk{M}{1} & \\
+It meets $C$ where $A(x-p)(x-q)(x-r)=A(q-p)(q-r)(x-q)$; for $x\ne q$,
+$(x-p)(x-r)=(q-p)(q-r)$ & \mk{M}{1} & Dividing by $x-q$ must be justified (it may be earned later from a squared factor).\\
+$\iff(x-q)\bigl(x-(p+r-q)\bigr)=0$, & \mk{M}{1} & \\
+so $x=q$ or $x=p+r-q$. & \mk{A}{1} & \\
+So the tangent does not meet $C$ again iff $p+r-q=q$, which is exactly the condition $q-p=r-q$ for parallel tangents:
+parallel $\Rightarrow$ no further intersection, & \mk{E}{1} & One E mark for each direction.\\
+and no further intersection $\Rightarrow$ parallel. & \mk{E}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the commonest loss was proving only one direction of an ``if and only if''; some gave the
+gradient in variables other than $A$, $q$, $r$.
+\end{examnotes}
+\verified{the value of the tangent at $x=p$ for a general polynomial; the gradient in (i); the intersections of the tangent
+at $q$; the equivalence in (ii) on many random root triples.}
+
+%% =====================================================================
+\question{2}{Inverse functions and areas}
+\provenance{official}{\MS, Q2. Working written out here; sketch drawn for this project.}
+\qsummary{Show by a sketch that $\int_0^x\f+\int_0^{\f(x)}\f^{-1}=x\f(x)$ for increasing $\f$ with $\f(0)=0$. Use it to
+integrate functions $\g$ and $\h$ defined implicitly by $\g^3+\g=t$ and $\h^3+\h=t+2$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+\fill[provofficial!18] (0,0) -- plot[domain=0:3,samples=60] (\x,{0.35*\x+0.08*\x*\x*\x*0.6}) -- (3,0) -- cycle;
+\fill[provself!15] (0,0) -- plot[domain=0:3,samples=60] (\x,{0.35*\x+0.08*\x*\x*\x*0.6}) -- (0,2.346) -- cycle;
+\draw[->] (0,0)--(4,0) node[right]{$t$}; \draw[->] (0,0)--(0,3.1) node[above]{$y$};
+\draw[thick,domain=0:3.2,samples=60] plot (\x,{0.35*\x+0.08*\x*\x*\x*0.6}) node[right]{$y=\f(t)$};
+\draw (3,0)--(3,2.346)--(0,2.346);
+\node[below] at (3,0) {$x$}; \node[left] at (0,2.346) {$\f(x)$};
+\node at (2.35,0.45) {\footnotesize$\int_0^x\f$};
+\node at (0.95,1.55) {\footnotesize$\int_0^{\f(x)}\f^{-1}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{Stem}
+Sketch of increasing $y=\f(t)$ from the origin, with the area under the curve up to $t=x$ and the area between the curve
+and the $y$-axis up to $\f(x)$ identified, & \mk{B}{1} & One mark for any one of the three regions correctly identified.\\
+and the two together filling the rectangle of area $x\f(x)$. & \mk{B}{1} & Both integrals and the rectangle.\\
+\mpart{(i)}
+$\g(0)\bigl(\g(0)^2+1\bigr)=0$ & \mk{M}{1} & Factorised.\\
+$\g(0)$ is real, so $\g(0)^2+1>0$ and $\g(0)=0$. & \mk{A}{1} & AG, justified.\\
+Differentiating, $\bigl(3\g(t)^2+1\bigr)\g'(t)=1$ & \mk{M}{1} & \\
+and $3\g^2+1>0$, so $\g'(t)>0$. & \mk{A}{1} & AG.\\
+$\g(2)^3+\g(2)-2=(\g(2)-1)(\g(2)^2+\g(2)+2)=0$ & \mk{M}{1} & \\
+The quadratic has discriminant $-7<0$, so $\g(2)=1$. & \mk{A}{1} & Or any other justification of uniqueness.\\
+$\g^{-1}(s)=s^3+s$ & \mk{B}{1} & \\
+$\displaystyle\int_0^2\g=2\g(2)-\int_0^{\g(2)}\g^{-1}(s)\,\dd s$ & \mk{M}{1} & Use of the stem.\\
+$=2-\bigl(\tfrac14+\tfrac12\bigr)=\dfrac54$. & \mk{A}{1} & cao.\\
+\mpart{(ii)}
+$\h(t)=\g(t+2)$, & \mk{M}{1} & \\
+so $\h(0)=\g(2)=1$ and $\h'(t)>0$. & \mk{A}{1} & \\
+$\h(8)^3+\h(8)-10=(\h(8)-2)(\h(8)^2+2\h(8)+5)=0$ & \mk{M}{1} & \\
+and the quadratic has no real root, so $\h(8)=2$. & \mk{A}{1} & Correctly justified.\\
+$\h^{-1}(s)=s^3+s-2$ & \mk{B}{1} & \\
+Since $\h(0)=1\ne0$ the stem must be modified: $\displaystyle\int_0^8\h+\int_{\h(0)}^{\h(8)}\h^{-1}(s)\,\dd s
+=8\h(8)-0\times\h(0)=16$ & \mk{M}{1}\mk{A}{1} & Or any correct equivalent.\\
+$\displaystyle\int_0^8\h=16-\Bigl[\tfrac{s^4}4+\tfrac{s^2}2-2s\Bigr]_1^2$ & \mk{M}{1} & Integration.\\
+$=16-\dfrac{13}4=\dfrac{51}4$. & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: the commonest error was to spot $\g(2)=1$ without showing there is no other real value. In (ii)
+many applied the stem unchanged although $\h(0)\ne0$.
+\item Arguments by reflecting the graph in $y=x$ were less successful, and often assumed $x$ to be a fixed point of $\f$.
+\end{examnotes}
+\verified{both factorisations and discriminants; both integrals by numerical quadrature of the implicitly defined
+functions.}
+
+%% =====================================================================
+\question{3}{Triangle inequality and bounds on roots}
+\provenance{official}{\MS, Q3. Working written out here; the final answer in (ii) is corrected.}
+\qsummary{Prove the triangle inequality for two and then $n$ real numbers. For a monic polynomial with constant term $1$
+and other coefficients bounded by $A\ge1$, bound $|\f(x)-1|$ and show every real root has $1/(1+A)\le|\omega|\le1+A$.
+Find the integer roots of a given quintic.}
+
+\begin{marktable}
+\mpart{Stem}
+$(|x_1|+|x_2|)^2-|x_1+x_2|^2=2(|x_1x_2|-x_1x_2)\ge0$, so $|x_1+x_2|\le|x_1|+|x_2|$. & \mk{E}{1} & Or all sign cases.\\
+By induction: $|x_1+\dots+x_n|\le|x_1+\dots+x_{n-1}|+|x_n|\le\dots\le|x_1|+\dots+|x_n|$. & \mk{E}{1} & Induction or repeated application, clearly stated.\\
+\mpart{(i)(a)}
+$|\f(x)-1|=|a_1x+\dots+a_{n-1}x^{n-1}+x^n|$\newline $\le|a_1x|+\dots+|a_{n-1}x^{n-1}|+|x^n|$ & \mk{M}{1} & Triangle inequality.\\
+$=|a_1||x|+\dots+|a_{n-1}||x|^{n-1}+|x|^n$ & \mk{M}{1} & \\
+$\le A(|x|+\dots+|x|^{n-1})+|x|^n$ & \mk{M}{1} & Bound on the coefficients.\\
+$\le A(|x|+\dots+|x|^n)$, since $A\ge1$, & \mk{M}{1} & Last term justified.\\
+$=\dfrac{A|x|(1-|x|^n)}{1-|x|}$ & \mk{M}{1} & Geometric series.\\
+$\le\dfrac{A|x|}{1-|x|}$, since $0\le|x|<1$. & \mk{A}{1} & AG.\\
+\mpart{(i)(b)}
+$\f(\omega)=0$ gives $|\f(\omega)-1|=1$, so $1\le\dfrac{A|\omega|}{1-|\omega|}$ & \mk{M}{1} & \\
+$1-|\omega|>0$, so $1-|\omega|\le A|\omega|$ and $|\omega|\ge\dfrac1{1+A}$. & \mk{A}{1} & AG; sign justified.\\
+Also $|\omega|<1\le1+A$. & \mk{B}{1} & AG.\\
+\mpart{(i)(c)}
+If $|\omega|>1$, then $1/\omega$ is a root of $\g(y)=y^n\f(1/y)=1+a_{n-1}y+\dots+a_1y^{n-1}+y^n$, & \mk{M}{1} & (The official
+scheme writes $\omega^n\f(1/\omega)$ here.)\\
+which satisfies the same conditions, so (b) gives $\frac1{1+A}\le\frac1{|\omega|}\le1+A$, i.e.\ $(*)$ again. & \mk{E}{1} & \\
+If $|\omega|=1$, $(*)$ holds since $\frac1{1+A}<1<1+A$ ($A>0$). & \mk{E}{1} & \\
+\mpart{(ii)}
+Divide by $135$: $x^5-x^4-\tfrac{100}{135}x^3-\tfrac{91}{135}x^2-\tfrac{126}{135}x+1=0$ & \mk{B}{1} & \\
+All coefficients have $|a_i|\le1$, so take $A=1$. & \mk{M}{1} & \\
+Then $\frac12\le|\omega|\le2$, so an integer root is $\pm1$ or $\pm2$. & \mk{M}{1} & \\
+$x=\pm2$: every term of $135x^5-\dots-126x+135$ except $135$ is even, so the value is odd, not $0$. & \mk{E}{1} & Any valid justification.\\
+$x=1$: the value is $-182\ne0$. & \mk{A}{1} & \\
+$x=-1$: $-135-135+100-91+126+135=0$. So the only integer root is $x=-1$. & \mk{A}{1} & cao. (The official scheme states
+$x=1$, which is wrong.)\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Project note:} do not award the last A1 for $x=1$, despite the printed official scheme.
+\item Examiner's report: this had the lowest average mark on the paper. Results are given, so each step must be justified;
+many could not start (c), and many did not divide by $135$ to reach the form of part (i).
+\end{examnotes}
+\verified{the quintic's values at $\pm1,\pm2$ and its full list of rational roots; $A=1$; the bounds $(*)$ and the
+inequality in (a) on random polynomials.}
+
+%% =====================================================================
+\question{4}{Products of cosines}
+\provenance{official}{\MS, Q4. Working written out here.}
+\qsummary{Evaluate $\cos\frac\pi9\cos\frac{2\pi}9\cos\frac{4\pi}9$. Simplify $\prod_{k=0}^n\cos(x/2^k)$ and deduce a
+formula for $\sum_{k=0}^n2^{-k}\tan(x/2^k)$. Hence show $\prod_{k\ge1}\cos(x/2^k)=\sin x/x$ and sum a series of
+tangents.}
+
+\begin{marktable}
+\mpart{(i)}
+Consider $\sin\frac\pi9\cos\frac\pi9\cos\frac{2\pi}9\cos\frac{4\pi}9$ & \mk{B}{1} & Introduce the sine.\\
+$=\tfrac12\sin\frac{2\pi}9\cos\frac{2\pi}9\cos\frac{4\pi}9=\dots=\tfrac18\sin\frac{8\pi}9$ & \mk{M}{1} & Repeated use of the identity.\\
+$=\tfrac18\sin\frac\pi9$ & \mk{M}{1} & $\sin(\pi-\theta)=\sin\theta$.\\
+so the product is $\dfrac18$. & \mk{A}{1} & cao.\\
+\mpart{(ii)}
+Consider $\sin\dfrac x{2^n}\displaystyle\prod_{k=0}^n\cos\frac x{2^k}$ & \mk{B}{1} & \\
+$=\dfrac12\sin\dfrac x{2^{n-1}}\displaystyle\prod_{k=0}^{n-1}\cos\frac x{2^k}$ & \mk{M}{1} & \\
+$=\dots$, by induction or repeated application, & \mk{E}{1} & Convincing, with the right end point.\\
+$=\dfrac{\sin2x}{2^{n+1}}$, so $\displaystyle\prod_{k=0}^n\cos\frac x{2^k}=\frac{\sin2x}{2^{n+1}\sin(x/2^n)}$. & \mk{A}{1} & \\
+$\displaystyle\sum_{k=0}^n\ln\cos\frac x{2^k}=\ln\sin2x-\ln\sin\frac x{2^n}-(n+1)\ln2$; differentiate: & \mk{M}{1} & Logs and differentiation. All arguments are positive for $0<x<\frac\pi2$.\\
+$\displaystyle-\sum_{k=0}^n\frac1{2^k}\tan\frac x{2^k}=2\cot2x-\frac1{2^n}\cot\frac x{2^n}$ & \mk{M}{1} & Chain rule factors $2^{-k}$.\\
+which gives the stated result. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+$\displaystyle\prod_{k=1}^n\cos\frac x{2^k}=\frac1{\cos x}\cdot\frac{\sin2x}{2^{n+1}\sin(x/2^n)}$ & \mk{M}{1} & Adjust the starting index.\\
+$=\dfrac{\sin x}{2^n\sin(x/2^n)}$ & \mk{M}{1} & \\
+$=\dfrac{\sin x}x\cdot\dfrac{x/2^n}{\sin(x/2^n)}$ & \mk{M}{1} & Use of $\sin\theta/\theta\to1$.\\
+$\to\dfrac{\sin x}x$ as $n\to\infty$. & \mk{A}{1} & AG.\\
+$\displaystyle\sum_{j=2}^{\infty}\frac1{2^{j-2}}\tan\frac\pi{2^j}=\sum_{k=0}^\infty\frac1{2^k}\tan\frac{\pi/4}{2^k}$ & \mk{M}{1} & $k=j-2$, $x=\frac\pi4$.\\
+$=\displaystyle\lim_{n\to\infty}\Bigl(\frac1{2^n}\cot\frac{\pi/4}{2^n}-2\cot\frac\pi2\Bigr)$ & \mk{M}{1} & Use of (ii).\\
+$=\displaystyle\lim_{n\to\infty}\frac1{2^n\tan\bigl((\pi/4)/2^n\bigr)}$ & \mk{M}{1} & $\cot\frac\pi2=0$.\\
+$=\displaystyle\lim_{n\to\infty}\frac1{2^n\cdot(\pi/4)/2^n}\cdot\frac{(\pi/4)/2^n}{\tan\bigl((\pi/4)/2^n\bigr)}$ & \mk{M}{1} & Use of $\tan\theta/\theta\to1$.\\
+$=\dfrac4\pi$. & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: well answered by most, but some struggled with the notation when differentiating; (iii) needed care
+with the ranges of the product and the sum.
+\end{examnotes}
+\verified{the product in (i); the product and sum formulae numerically for several $n$ and $x$; both limits.}
+
+%% =====================================================================
+\question{5}{Constant and period-2 sequences}
+\provenance{official}{\MS, Q5. Working written out here; the root check in (i) is completed by this project.}
+\qsummary{For $u_{n+1}=p+(u_n-p)u_n$ find the starting values giving a constant sequence and show period 2 occurs iff
+$p>3$ or $p<-1$. For $u_{n+1}=q+(u_n-p)u_n$ link the absence of constant sequences to $\f(x)>x$, deduce there are then no
+period-2 sequences, and decide whether the converse holds.}
+
+\begin{marktable}
+\mpart{(i)}
+Constant iff $\f(a)=a$, i.e.\ $a=p+(a-p)a$ & \mk{M}{1} & \\
+$\iff(a-p)(a-1)=0$ & \mk{M}{1} & \\
+$\iff a=p$ or $a=1$. & \mk{A}{1} & \\
+Period 2 needs $\f(\f(a))=a$ with $\f(a)\ne a$. & \mk{M}{1} & \\
+$\f(\f(a))-a=(a-p)(a^3-pa^2+pa-1)$ & \mk{M}{1} & Factorisation. (Official prints $2ap$ for $ap$.)\\
+$=(a-p)(a-1)\bigl(a^2+(1-p)a+1\bigr)$ & \mk{A}{1} & \\
+$a=p$ and $a=1$ give constant sequences, so $a$ must be a root of $a^2+(1-p)a+1=0$. & \mk{B}{1} & \\
+Real roots need $(p-1)^2\ge4$. & \mk{M}{1} & Discriminant.\\
+If $(p-1)^2>4$ ($p>3$ or $p<-1$) there are two distinct roots. They are not $1$ and $p$: their sum is $p-1\ne p+1$. & \mk{E}{1} & Project
+note: indeed neither root is $1$ (needs $p=3$) or $p$ (needs $p=-1$).\\
+So some $a$ gives a sequence of period 2. & \mk{E}{1} & AG.\\
+If $p=3$ the only root is $a=1$: constant, not period 2. & \mk{B}{1} & Both boundary cases needed to complete ``only if''.\\
+If $p=-1$ the only root is $a=-1=p$: constant, not period 2. & \mk{B}{1} & \\
+\mpart{(ii)}
+No constant sequence $\Rightarrow$ $\f(a)=a$ has no solution $\Rightarrow$ ($\f$ continuous) $\f(x)>x$ for all $x$ or
+$\f(x)<x$ for all $x$. & \mk{E}{1} & Forward direction.\\
+Conversely $\f(x)>x$ for all $x$ $\Rightarrow$ $\f(a)\ne a$ for every $a$. & \mk{E}{1} & Backward direction.\\
+$\f(x)-x\to+\infty$ (positive quadratic), so $\f(x)<x$ for all $x$ is impossible. & \mk{E}{1} & \\
+So if there is no constant sequence, $\f(x)>x$ for all $x$; & \mk{E}{1} & \\
+hence $\f(\f(x))>\f(x)>x$ for all $x$, & \mk{E}{1} & \\
+so $\f(\f(a))=a$ has no solution: no sequence of period 2. & \mk{E}{1} & \\
+The converse is false: take $q=p$, which is the case of (i), & \mk{E}{1} & \\
+with $-1\le p\le3$: there is no period-2 sequence, but $a=1$ (and $a=p$) give constant sequences. & \mk{E}{1} & Any valid counterexample with justification.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: few checked that the roots of the quadratic do not coincide with the constant-sequence values;
+many could not justify the strict inequality, best done by treating $p=3$ and $p=-1$ separately. Many missed the link
+between the last part and (i).
+\end{examnotes}
+\verified{both factorisations symbolically; period-2 orbits and the boundary cases; a random search confirming that
+$\f(x)>x$ forces no 2-cycles; the counterexample.}
+
+%% =====================================================================
+\question{6}{Differential equations without solving them}
+\provenance{official}{\MS, Q6. Working written out here; sketches redrawn.}
+\qsummary{(i) For $y'=y+x+1$: find the linear solution, locate and classify stationary points of the solution with
+$y(0)=k$, solve via $Y=y+x$, sketch three solutions. (ii) For $y'=x^2+y^2-2xy-4x+4y+3$: find the two linear solutions,
+locate stationary points and sketch the solution with $y(0)=-2$ without solving. Solution curves may be assumed not to
+intersect.}
+
+\begin{marktable}
+\mpart{(i)}
+$y=mx+c$: $m=mx+c+x+1$ for all $x$ & \mk{M}{1} & \\
+$m=-1$, $c=-2$: $y=-x-2$. & \mk{A}{1} & \\
+$y'=0\Rightarrow y+x+1=0$: stationary points lie on $y=-x-1$. & \mk{E}{1} & AG.\\
+If $k<-2$ the curve starts below $y=-x-2$ and cannot cross it, so it stays below $y=-x-1$: no stationary points. & \mk{E}{1} & Uses non-intersection.\\
+$y''=y'+1=1>0$ at any stationary point, so it is a minimum. & \mk{E}{1} & \\
+$Y=y+x$: $Y'=y'+1=Y+2$ & \mk{M}{1} & \\
+$\ln|Y+2|=x+C$ & \mk{M}{1} & Separate and integrate.\\
+$y=-x-2+A\ee^x$. & \mk{A}{1} & \\
+$y(0)=0\Rightarrow A=2$; $y(0)=-3\Rightarrow A=-1$ ($k=-2$ gives $A=0$). & \mk{M}{1} & Attempt at both constants.\\
+Sketch: all three curves approach the line $y=-x-2$ as $x\to-\infty$ ($k=-2$ is the line); & \mk{B}{1} & See figure.\\
+$k=0$ is above the line, through $O$, with a minimum on $y=-x-1$, then $\to\infty$; & \mk{B}{1} & Minimum at $x=-\ln2$.\\
+$k=-3$ is below the line, decreasing, $\to-\infty$. & \mk{B}{1} & \\
+\mpart{(ii)}
+$y=mx+c$: comparing coefficients of $x^2$, $x$, $1$: $(m-1)^2=0$; $2(m-1)(c+2)=0$; $c^2+4c+3=m$. & \mk{M}{1} & Any of these equations.\\
+$m=1$, $c^2+4c+2=0$: $y=x-2\pm\sqrt2$. & \mk{A}{1} & \\
+$y'=(y-x)^2+4(y-x)+3$ & \mk{M}{1} & Written in terms of $y-x$.\\
+$=(y-x+1)(y-x+3)$: stationary points lie on $y=x-1$ or $y=x-3$. & \mk{A}{1} & \\
+Between these lines the gradient is negative (the two factors have opposite signs). & \mk{A}{1} & Justified.\\
+So stationary points on $y=x-1$ are maxima and those on $y=x-3$ are minima. & \mk{A}{1} & As in the official scheme.\\
+Sketch: $y_4$ lies between the two solution lines (it starts at $(0,-2)$), approaching $y=x-2+\sqrt2$ as
+$x\to-\infty$ and $y=x-2-\sqrt2$ as $x\to\infty$, without crossing them; & \mk{B}{1} & See figure.\\
+increasing, then a maximum on $y=x-1$, decreasing, a minimum on $y=x-3$, then increasing. It crosses these lines
+horizontally, not tangentially. & \mk{B}{1} & \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm,height=7cm,axis lines=middle,xlabel={$x$},ylabel={$y$},xmin=-4,xmax=2,ymin=-5,ymax=4,
+xtick={-2},ytick={-3},clip=false,title={\footnotesize Part (i)}]
+\addplot[thick,provofficial,domain=-4:1.25,samples=100] {-x-2+2*exp(x)};
+\addplot[thick,domain=-4:2] {-x-2};
+\addplot[thick,provself,domain=-4:0.75,samples=100] {-x-2-exp(x)};
+\addplot[dashed,black!50,domain=-4:2] {-x-1};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-0.6931,-0.3069)};
+\node at (axis cs:0.55,3.3) {\footnotesize$k=0$};
+\node at (axis cs:1.55,-2.9) {\footnotesize$k=-2$};
+\node at (axis cs:-0.3,-4.3) {\footnotesize$k=-3$};
+\end{axis}
+\end{tikzpicture}\quad
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm,height=7cm,axis lines=middle,xlabel={$x$},ylabel={$y$},xmin=-3.5,xmax=3.5,ymin=-6.5,ymax=2.5,
+xtick=\empty,ytick={-2},title={\footnotesize Part (ii)}]
+\addplot[black!60,domain=-3.5:3.5] {x-0.5858};
+\addplot[black!60,domain=-3.5:3.5] {x-3.4142};
+\addplot[dashed,black!50,domain=-3.5:3.5] {x-1};
+\addplot[dashed,black!50,domain=-3.5:3.5] {x-3};
+\addplot[very thick,provofficial,domain=-3.5:3.5,samples=160] {x-2-1.41421*tanh(1.41421*x)};
+\addplot[only marks,mark=*,mark size=1.3pt] coordinates {(-0.6232,-1.6232) (0.6232,-2.3768)};
+\end{axis}
+\end{tikzpicture}
+
+{\footnotesize Solid grey: the straight-line solutions. Dashed: the lines on which stationary points lie.}
+\end{center}
+\begin{examnotes}
+\item Project note: (ii) can in fact be solved ($y_4=x-2-\sqrt2\tanh(\sqrt2x)$, used to draw the figure), but the question
+asks candidates not to, and no marks are available for it.
+\item Examiner's report: many tried to solve everything and got lost; few set $y'=0$ directly in the equation. Sketches
+often contradicted the stated sign of the gradient, or touched the stationary lines tangentially.
+\end{examnotes}
+\verified{the linear solutions; the general solution of (i) and its minimum; the factorisation in (ii) and the closed form
+behind the figure, including its stationary points.}
+
+%% =====================================================================
+\question{7}{Unit vectors with zero sum}
+\provenance{official}{\MS, Q7. Working written out here; the rectangle argument is completed by this project.}
+\qsummary{Three unit position vectors sum to zero: find $\vect a\cdot\vect b$ and identify the triangle. Four distinct
+unit vectors sum to zero: show $\vect a_1\cdot\vect a_2=\vect a_3\cdot\vect a_4$; identify the quadrilateral if coplanar;
+find the edge length if the points form a regular tetrahedron.}
+
+\begin{marktable}
+\mpart{(i)}
+$\vect a\cdot(\vect a+\vect b+\vect c)=0$ & \mk{M}{1} & \\
+$\vect a\cdot\vect b+\vect a\cdot\vect c=-1$, and similarly for $\vect b$ and $\vect c$. & \mk{M}{1} & Cyclic equations.\\
+Solving, $\vect a\cdot\vect b=-\tfrac12$. & \mk{A}{1} & AG, legitimately.\\
+$\cos\theta=-\tfrac12$, where $\theta$ is the angle between $\vect a$ and $\vect b$, & \mk{M}{1} & \\
+so $\theta=120^\circ$. & \mk{A}{1} & \\
+Similarly the angle between each other pair is $120^\circ$, & \mk{M}{1} & \\
+so the three sides subtend equal angles at $O$ (each has length $\sqrt{2-2(-\frac12)}=\sqrt3$), & \mk{M}{1} & Justification, by sketch or otherwise.\\
+and triangle $ABC$ is equilateral. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\vect a_1\cdot\vect a_2+\vect a_1\cdot\vect a_3+\vect a_1\cdot\vect a_4=-1$, and similarly for $\vect a_2$, $\vect a_3$,
+$\vect a_4$ & \mk{M}{1} & Or $|\vect a_1+\vect a_2|^2=|\vect a_3+\vect a_4|^2$.\\
+(equation 1) $+$ (equation 2) $-$ (equation 3) $-$ (equation 4) & \mk{M}{1} & \\
+gives $\vect a_1\cdot\vect a_2=\vect a_3\cdot\vect a_4$. & \mk{A}{1} & AG.\\
+\mpart{(ii)(a)}
+Hence $\angle A_1OA_2=\angle A_3OA_4$, and similarly for the other two pairings, & \mk{M}{1} & Equivalently, opposite sides are equal.\\
+The points lie on a circle (the plane meets the unit sphere in a circle), whose centre is $O$ since the centroid $O$ lies
+in the plane. No two points coincide, so no angle is zero. & \mk{M}{1} & Justification; a sketch is accepted.\\
+So the four points form two pairs of opposite ends of diameters: the quadrilateral is a \textbf{rectangle}. & \mk{A}{1} & A
+square is a special case.\\
+\mpart{(ii)(b)}
+$|A_1A_2|^2=(\vect a_1-\vect a_2)\cdot(\vect a_1-\vect a_2)$ & \mk{M}{1} & (Official prints $\vect a_1^2$ twice.)\\
+$=2-2\,\vect a_1\cdot\vect a_2$ & \mk{M}{1} & \\
+By the symmetry of the tetrahedron, $\vect a_1\cdot\vect a_2=\vect a_1\cdot\vect a_3=\vect a_1\cdot\vect a_4$, & \mk{M}{1} & \\
+so each is $-\tfrac13$. & \mk{A}{1} & \\
+$|A_1A_2|^2=\dfrac83$ & \mk{M}{1} & \\
+edge $=\dfrac{2\sqrt2}{\sqrt3}$. & \mk{A}{1} & cao.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Project note} on (a): to see the last step, put $\vect s=\vect a_1+\vect a_2=-(\vect a_3+\vect a_4)$. If
+$\vect s=\vect0$ the pairs are already diametrically opposite. If not, $\vect a_1,\vect a_2$ are mirror images in the line of
+$\vect s$, and $-\vect a_3,-\vect a_4$ are the same two points, so again there are two diameters. The official scheme writes
+``$A_1A_2A_3A_4$ is a rectangle'', but the order of the labels round the rectangle is not determined.
+\item Examiner's report: this was the least popular pure question; equilateral was often asserted without justification,
+and identifying the quadrilateral was found hard.
+\end{examnotes}
+\verified{the dot-product equations; rectangles from random zero-sum quadruples on the circle; the tetrahedron edge length
+from explicit coordinates.}
+
+%% =====================================================================
+\question{8}{Multiplicative functions of matrices}
+\provenance{official}{\MS, Q8. Working written out here; the final conclusion in (iv) is added.}
+\qsummary{$\f$ maps $2\times2$ matrices to reals with $\f(\vect{MN})=\f(\vect M)\f(\vect N)$. Show $\f(\vect I)=1$; find
+$\f(\vect J)$ for the swap matrix and derive symmetry rules; show $\f$ vanishes when the rows are proportional; evaluate
+$\f$ of the shear $\vect P$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\f(\vect M)=\f(\vect{MI})=\f(\vect M)\f(\vect I)$ & \mk{M}{1} & \\
+and $\f(\vect M)\ne0$, so $\f(\vect I)=1$. & \mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\f(\vect J)^2=\f(\vect J^2)$ & \mk{M}{1} & \\
+$=\f(\vect I)=1$, & \mk{M}{1} & \\
+and $\f(\vect J)\ne1$, so $\f(\vect J)=-1$. & \mk{A}{1} & \\
+$\begin{pmatrix}c&d\\a&b\end{pmatrix}=\vect J\begin{pmatrix}a&b\\c&d\end{pmatrix}$ & \mk{M}{1} & Pre-multiplication swaps rows.\\
+so $\f\begin{pmatrix}c&d\\a&b\end{pmatrix}=-\f\begin{pmatrix}a&b\\c&d\end{pmatrix}$. & \mk{A}{1} & AG.\\
+$\begin{pmatrix}d&c\\b&a\end{pmatrix}=\begin{pmatrix}c&d\\a&b\end{pmatrix}\vect J$ & \mk{M}{1} & Post-multiplication swaps columns.\\
+so $\f\begin{pmatrix}d&c\\b&a\end{pmatrix}=-\f\begin{pmatrix}c&d\\a&b\end{pmatrix}$. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Equal rows: $\f\begin{pmatrix}a&b\\a&b\end{pmatrix}=-\f\begin{pmatrix}a&b\\a&b\end{pmatrix}$ by (ii) & \mk{M}{1} & Or any
+correct justification.\\
+so $\f\begin{pmatrix}a&b\\a&b\end{pmatrix}=0$. & \mk{M}{1} & \\
+$\f\begin{pmatrix}a&b\\ka&kb\end{pmatrix}=\f\Bigl(\vect K\begin{pmatrix}a&b\\a&b\end{pmatrix}\Bigr)$ & \mk{M}{1} & \\
+$=\f(\vect K)\times0=0$. & \mk{A}{1} & AG.\\
+\mpart{(iv)}
+For $k\ne0$, $\vect K^{-1}\vect{PK}=\begin{pmatrix}1&k\\0&1\end{pmatrix}$. & \mk{B}{1} & \\
+$\f(\vect K)\f(\vect K^{-1})=\f(\vect I)=1$, so $\f(\vect K^{-1})=\f(\vect K)^{-1}$. & \mk{M}{1} & \\
+$\f(\vect K^{-1}\vect{PK})=\f(\vect K^{-1})\f(\vect{PK})=\f(\vect K^{-1})\f(\vect P)\f(\vect K)$ & \mk{M}{1} & Two stages shown.\\
+$=\f(\vect P)$. & \mk{A}{1} & \\
+$\vect P^2=\begin{pmatrix}1&2\\0&1\end{pmatrix}$, which is $\vect K^{-1}\vect{PK}$ with $k=2$. & \mk{B}{1} & \\
+So $\f(\vect P)^2=\f(\vect P^2)=\f(\vect P)$, giving $\f(\vect P)=0$ or $1$. & \mk{M}{1} & \\
+$\vect P^{-1}$ exists and $\f(\vect P)\f(\vect P^{-1})=1$, so $\f(\vect P)\ne0$ and therefore $\f(\vect P)=1$. & \mk{A}{1} & The
+value $1$ should be stated.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: assuming $\f=\det$ scores very little, because the results must hold for every such $\f$. In
+(iii) some multiplied a general matrix by $\vect K$, which misses the case $k=0$. In (iv) many used $\f(\vect P)\ne0$
+without proving it.
+\end{examnotes}
+\verified{all the matrix identities symbolically; the results tested with $\f=\det$, $\det^2$ and $|\det|$ (examples
+satisfying the hypothesis where applicable).}
+
+%% =====================================================================
+\question{9}{Distance from the point of projection}
+\provenance{official}{\MS, Q9. Working written out here.}
+\qsummary{A projectile from $O$ at angle $\alpha$: show $OP$ increases throughout the flight if
+$\sin\alpha<\frac{2\sqrt2}3$, and decreases at some stage if $\sin\alpha>\frac{2\sqrt2}3$. A second particle $Q$ slides the
+other way at speed $v$: give the condition shown for $QP$ to increase throughout.}
+
+\begin{marktable}
+\mpart{(i)}
+$\vect r=\bigl(ut\cos\alpha,\;ut\sin\alpha-\tfrac12gt^2\bigr)$ & \mk{M}{1} & \\
+$|\vect r|^2=u^2t^2\cos^2\alpha+u^2t^2\sin^2\alpha-ugt^3\sin\alpha+\tfrac14g^2t^4$ & \mk{M}{1} & \\
+$=u^2t^2-ugt^3\sin\alpha+\tfrac14g^2t^4$ & \mk{A}{1} & \\
+$\dfrac{\dd}{\dd t}|\vect r|^2=2u^2t-3ugt^2\sin\alpha+g^2t^3$ & \mk{M}{1}\mk{A}{1} & \\
+$=t\bigl(2u^2-3ugt\sin\alpha+g^2t^2\bigr)$ & \mk{M}{1} & \\
+$=t\bigl(2u^2-\tfrac94u^2\sin^2\alpha+(gt-\tfrac32u\sin\alpha)^2\bigr)$ & \mk{M}{1} & Complete the square (or use the discriminant).\\
+If $\sin\alpha<\frac{2\sqrt2}3$ then $\sin^2\alpha<\frac89$, so $2u^2-\frac94u^2\sin^2\alpha>0$ & \mk{M}{1} & \\
+and the derivative is positive for all $t>0$: $OP$ increases throughout. & \mk{A}{1} & AG.\\
+If $\sin\alpha>\frac{2\sqrt2}3$, then at $t=\dfrac{3u\sin\alpha}{2g}$ the derivative is negative: $OP$ is decreasing. & \mk{M}{1} & \\
+The particle lands at $t=\dfrac{2u\sin\alpha}g$, which is later, so this happens during the flight. & \mk{E}{1} & Must be shown.\\
+\mpart{(ii)}
+Relative to $Q$: $\bigl(ut\cos\alpha+vt,\;ut\sin\alpha-\tfrac12gt^2\bigr)$ & \mk{B}{1} & \\
+$PQ^2=(u\cos\alpha+v)^2t^2+u^2t^2\sin^2\alpha-ugt^3\sin\alpha+\tfrac14g^2t^4$ & \mk{M}{1}\mk{A}{1} & \\
+$\dfrac{\dd}{\dd t}PQ^2=2t(u\cos\alpha+v)^2+2u^2t\sin^2\alpha-3ugt^2\sin\alpha+g^2t^3$ & \mk{M}{1} & (Official prints the
+second term twice.)\\
+$=t\Bigl(2(u\cos\alpha+v)^2+2u^2\sin^2\alpha-\tfrac94u^2\sin^2\alpha+(gt-\tfrac32u\sin\alpha)^2\Bigr)$ & \mk{M}{1} & \\
+$=t\Bigl(2(u\cos\alpha+v)^2-\tfrac14u^2\sin^2\alpha+(gt-\tfrac32u\sin\alpha)^2\Bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+$2\sqrt2v>(\sin\alpha-2\sqrt2\cos\alpha)u\iff2\sqrt2(u\cos\alpha+v)>u\sin\alpha$; both sides are positive, so
+$8(u\cos\alpha+v)^2>u^2\sin^2\alpha$ & \mk{M}{1} & Positivity justifies squaring.\\
+Hence the derivative is positive throughout and $PQ$ increases. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The argument must run from the given inequality to the conclusion, not the reverse.
+\item Alternative for the second half of (i): imagine the particle continuing below ground; the distance then only
+increases, so any decrease must occur during the flight.
+\item Examiner's report: the logic was poorly understood, and for the decreasing case the time must be shown to lie within
+the flight.
+\end{examnotes}
+\verified{both derivatives and completed squares symbolically; monotonicity of $OP$ and $PQ$ sampled over many $\alpha$,
+$u$, $v$.}
+
+%% =====================================================================
+\question{10}{A rod hung from a ring on a rough rail}
+\provenance{official}{\MS, Q10. Working written out here; diagram drawn for this project.}
+\qsummary{A uniform rod $AB$ (weight $W$, length $2a$) has a ring at $A$ on a rough rail and a string of length $2a$ from
+$B$ to $C$ on the rail; a load $kW$ acts at $B$. Show the conditions for the string to break ($T>W$) and the ring to slip,
+and that the ring slips first as $k$ increases if $\mu<2\cos\theta/(1+2\sin\theta)$.}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\coordinate (A) at (0,0); \coordinate (B) at (1.73,-1); \coordinate (C) at (3.46,0); \coordinate (G) at (0.865,-0.5);
+\draw[line width=1.4pt] (-0.7,0)--(4.2,0);
+\draw[very thick] (A)--(B); \draw (B)--(C);
+\draw (A) circle(0.09);
+\node[above left] at (A) {$A$}; \node[below] at (1.73,-1.75) {}; \node[left] at (B) {$B$}; \node[above] at (C) {$C$};
+\draw[->,thick] (A)--(0,0.95) node[right]{$R$};
+\draw[->,thick] (A)--(-0.95,0) node[above]{$F$};
+\draw[->,thick] (G)--(0.865,-1.35) node[left]{$W$};
+\draw[->,thick] (B)--(1.73,-1.95) node[right]{$kW$};
+\draw[->,thick] (B)--(2.51,-0.55) node[right]{$T$};
+\draw (0.5,0) arc(0:-30:0.5); \node at (0.75,-0.17) {\footnotesize$\theta$};
+\draw (2.96,0) arc(180:210:0.5); \node at (2.72,-0.17) {\footnotesize$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{marktable}
+\mpart{(i)}
+Diagram: ring reaction $R$ and friction $F$ at $A$, $W$ at the midpoint, $kW$ at $B$, tension $T$ along $BC$; triangle
+$ABC$ isosceles. & \mk{B}{2} & Correct diagram.\\
+Moments about $A$: $Wa\cos\theta+kW\cdot2a\cos\theta=T\cdot2a\sin2\theta$ & \mk{M}{1} & \\
+so $4T\sin\theta=(2k+1)W$. If $2k+1>4\sin\theta$, then $2T\sin2\theta>W\cos\theta\,(4\sin\theta)=2W\sin2\theta$. & \mk{M}{1} & \\
+$\sin2\theta>0$, & \mk{A}{1} & \\
+so $T>W$ and the string breaks. & \mk{A}{1} & AG. Argument must go from the inequality to the breaking.\\
+\mpart{(ii)}
+Vertically: $R=(k+1)W-T\sin\theta$ & \mk{M}{1} & \\
+Horizontally $F=T\cos\theta$, and the ring slips if $T\cos\theta>\mu R$ & \mk{M}{1} & Limiting friction.\\
+$W=\dfrac{4T\sin\theta}{2k+1}$, so $\mu R=\mu\Bigl(\dfrac{4(k+1)}{2k+1}-1\Bigr)T\sin\theta$ & \mk{M}{1} & Use of the moments equation.\\
+$=\mu\,\dfrac{2k+3}{2k+1}\,T\sin\theta$ & \mk{A}{1} & \\
+If $2k+1>(2k+3)\mu\tan\theta$, then $\mu\,\dfrac{2k+3}{2k+1}\sin\theta<\cos\theta$ & \mk{M}{1} & \\
+so $\mu R<T\cos\theta$: the ring slips. & \mk{A}{1} & AG.\\
+\mpart{(iii)}
+Solve the breaking condition for $k$ & \mk{M}{1} & \\
+the string breaks when $k$ passes $k_b=\dfrac{4\sin\theta-1}2$ & \mk{A}{1} & \\
+The ring slips when $k$ passes $k_s=\dfrac{3\mu\tan\theta-1}{2(1-\mu\tan\theta)}$ & \mk{B}{1} & Uses $\mu\tan\theta<1$.\\
+Slips first if $\dfrac{3\mu\tan\theta-1}{2(1-\mu\tan\theta)}<\dfrac{4\sin\theta-1}2$ & \mk{M}{1}\mk{A}{1} & A0 if the inequality is reversed.\\
+$1-\mu\tan\theta>0$, so multiplying keeps the direction & \mk{E}{1} & \\
+$3\mu\tan\theta-1<(4\sin\theta-1)(1-\mu\tan\theta)$\newline
+$\iff\mu\tan\theta\,(2+4\sin\theta)<4\sin\theta$ & \mk{M}{1} & The official scheme omits the factor $(1-\mu\tan\theta)$ here.\\
+$\iff\mu<\dfrac{2\cos\theta}{1+2\sin\theta}$, so under this condition the ring slips before the string breaks. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Project note:} the question implicitly assumes $4\sin\theta>1$; otherwise the string is already over its
+limit at $k=0$. Do not penalise candidates who do not mention this.
+\item Examiner's report: diagrams and unexplained equations cost marks (say what is being resolved or where moments are
+taken); most candidates proved the converse of what was asked, and handled inequalities carelessly.
+\end{examnotes}
+\verified{the moment and force equations from vector coordinates; $k_s$, $k_b$ and the equivalence of $k_s<k_b$ with the
+condition on $\mu$, tested on random $\mu$, $\theta$.}
+
+%% =====================================================================
+\question{11}{Rods forming triangles}
+\provenance{official}{\MS, Q11. Working written out here.}
+\qsummary{Count pairs $n_1<n_2<n_3$ with $n_1+n_2>n_3$ for $n_3=9,10,2n+1,2n$. Find the probability that the longest of
+$N$ rods and two others form a triangle, then the probability for three random rods out of $2M+1$.}
+
+\begin{marktable}
+\mpart{(i)}
+$n_3=9$: list, for each $n_1$, the possible $n_2$ (none, $\{8\}$, $\{7,8\}$, $\{6,7,8\}$, $\{6,7,8\}$, $\{7,8\}$, $\{8\}$
+for $n_1=1,\dots,7$) & \mk{M}{1} & All values of $n_2$ for at least three values of $n_1$.\\
+$n_3=10$: similarly (none, $\{9\}$, $\{8,9\}$, $\{7,8,9\}$, $\{6,7,8,9\}$, $\{7,8,9\}$, $\{8,9\}$, $\{9\}$) & \mk{M}{1} & \\
+Totals $12$ and $16$. & \mk{A}{1} & Both correct.\\
+$n_3=2n+1$: $2\bigl(1+2+\dots+(n-1)\bigr)$ & \mk{M}{1} & May be implicit.\\
+$=n(n-1)$ & \mk{A}{1} & \\
+$n_3=2n$: $2\bigl(1+2+\dots+(n-1)\bigr)-(n-1)$ & \mk{M}{1} & May be implicit.\\
+$=(n-1)^2$ & \mk{A}{1} & \\
+\mpart{(ii)}
+Number of equally likely pairs: $\binom{N-1}2$ & \mk{M}{1} & \\
+Three rods form a triangle iff the two shorter lengths add to more than the longest, so (i) counts the favourable pairs. & \mk{B}{1} & Justify using (i).\\
+$N=2n+1$: $\dfrac{n(n-1)}{\binom{2n}2}=\dfrac{n-1}{2n-1}$ & \mk{A}{1} & AG.\\
+$N=2n$: $\dfrac{(n-1)^2}{\binom{2n-1}2}=\dfrac{n-1}{2n-1}$ & \mk{A}{1} & \\
+\mpart{(iii)}
+Condition on the longest rod:
+$\displaystyle p=\sum_{n=1}^M\frac{n-1}{2n-1}\Prob(\text{longest}=2n+1)+\sum_{n=1}^M\frac{n-1}{2n-1}\Prob(\text{longest}=2n)$ & \mk{M}{1}\mk{A}{1} & ft their (ii).\\
+$\displaystyle=\sum_{n=1}^M\frac{n-1}{2n-1}\cdot\frac{\binom{2n}2+\binom{2n-1}2}{\binom{2M+1}3}$ & \mk{M}{1}\mk{A}{1} & \\
+$\binom{2n}2+\binom{2n-1}2=(2n-1)^2$, so $p=\dfrac{3}{M(2M+1)(2M-1)}\displaystyle\sum_{n=1}^M(n-1)(2n-1)$ & \mk{M}{1} & Simplify the binomial coefficients.\\
+$\sum(2n^2-3n+1)$, using the given formula for $\sum k^2$ & \mk{M}{1} & \\
+$=\tfrac13M(M+1)(2M+1)-\tfrac32M(M+1)+M=\tfrac16M(4M^2-3M-1)$ & \mk{M}{1} & \\
+$p=\dfrac{4M^2-3M-1}{2(2M+1)(2M-1)}$ & \mk{M}{1} & \\
+$=\dfrac{(4M+1)(M-1)}{2(2M+1)(2M-1)}$. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Alternative for (iii), recommended by the examiner: count all favourable triples,
+$\sum_{n=1}^M\bigl(n(n-1)+(n-1)^2\bigr)$, and divide by $\binom{2M+1}3$.
+\item Examiner's report: common errors were an index shift ($n\to n+1$) in (i), double counting in (ii), and assuming each
+rod is equally likely to be the longest in (iii).
+\end{examnotes}
+\verified{all the counts and probabilities by exhaustive enumeration for $N\le60$ and $M\le30$.}
+
+%% =====================================================================
+\question{12}{Mean, median and quartiles of a power law}
+\provenance{official}{\MS, Q12. Working written out here.}
+\qsummary{$X$ has density $nx^{n-1}$ on $[0,1]$. Find the mean and variance; for $n=2$ show without decimals that the
+interquartile range is less than $2\sigma$; using a binomial expansion at $x=1/n$, show lower quartile $<\mu<$ median.}
+
+\begin{marktable}
+\mpart{(i)}
+$\mu=\displaystyle\int_0^1nx^n\,\dd x=\frac n{n+1}$ & \mk{M}{1}\mk{A}{1} & \\
+$\E(X^2)=\displaystyle\int_0^1nx^{n+1}\,\dd x=\frac n{n+2}$ & \mk{M}{1} & \\
+$\sigma^2=\dfrac n{n+2}-\Bigl(\dfrac n{n+1}\Bigr)^2=\dfrac n{(n+1)^2(n+2)}$ & \mk{M}{1}\mk{A}{1} & AG.\\
+\mpart{(ii)}
+$\Prob(X\le x)=x^2$, so the quartiles are $\frac12$ and $\frac{\sqrt3}2$ & \mk{M}{1} & \\
+$\text{IQR}=\dfrac{\sqrt3-1}2$ & \mk{A}{1} & \\
+$2\sigma=\dfrac{\sqrt2}3$ & \mk{B}{1} & \\
+Compare squares (both positive): $\text{IQR}^2=\dfrac{2-\sqrt3}2$, $(2\sigma)^2=\dfrac29$ & \mk{M}{1} & \\
+$\dfrac{2-\sqrt3}2<\dfrac29\iff14<9\sqrt3$ & \mk{M}{1} & Isolate $\sqrt3$ against a rational.\\
+$\iff196<243$, & \mk{M}{1} & Square again.\\
+which is true, so $\text{IQR}<2\sigma$. & \mk{A}{1} & Logic in the right direction.\\
+\mpart{(iii)}
+$(1+x)^n=1+nx+\dfrac{n(n-1)}2x^2+\cdots$ & \mk{B}{1} & First three terms.\\
+$(k+1)$th term $\dfrac{n(n-1)\cdots(n-k+1)}{k!}x^k$ & \mk{B}{1} & The term in $x^k$.\\
+Lower quartile $=\bigl(\tfrac14\bigr)^{1/n}$, median $=\bigl(\tfrac12\bigr)^{1/n}$ & \mk{B}{1} & \\
+$\mu^{-n}=\Bigl(1+\dfrac1n\Bigr)^n>1+n\cdot\dfrac1n=2$ (since $n>1$) & \mk{M}{1} & \\
+so $\mu^n<\frac12$ and $\mu<$ median. & \mk{A}{1} & AG.\\
+$\dfrac{n(n-1)\cdots(n-k+1)}{k!}\cdot\dfrac1{n^k}\le\dfrac1{k!}$ & \mk{M}{1} & Term-by-term bound.\\
+so $\mu^{-n}\le1+\dfrac1{1!}+\dfrac1{2!}+\dots+\dfrac1{n!}<4$ & \mk{M}{1} & Use of the given note.\\
+hence $\mu^n>\frac14$ and $\mu>$ lower quartile. & \mk{A}{1} & AG.\\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Examiner's report: (i) was done well. In (ii) many did not see that squaring removes the surds; in (iii) some gave
+the term in $x^{k+1}$ as the $(k+1)$th term, and few used $\mu^{-n}=(1+1/n)^n$.
+\end{examnotes}
+\verified{the moments symbolically; the surd inequality; lower quartile $<\mu<$ median for all $2\le n\le2000$.}
+
+\end{document}
