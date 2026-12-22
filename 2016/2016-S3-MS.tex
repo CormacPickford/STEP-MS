@@ -1,0 +1,559 @@
+\documentclass[11pt]{article}
+\usepackage{../tex/stepms}
+\AtBeginEnvironment{longtable}{\renewcommand{\arraystretch}{1.08}} % keep each question's table on as few pages as possible
+\setpaper{2016}{III}{https://step.maths.org/sites/default/files/stepdbquestions/16/16-S3.pdf}{https://step.maths.org/sites/default/files/stepdbquestions/16/16-S3.tex}
+\newcommand{\MS}{Cambridge Assessment Admissions Testing Service, \emph{STEP Mark Schemes 2016: Mathematics, STEP 9465/9470/9475}}
+\newcommand{\HS}{Cambridge Assessment, \emph{STEP Solutions 2016}}
+\newcommand{\ER}{Cambridge Assessment, \emph{STEP Examiners' Report 2016}}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\cosech}{cosech}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\artanh}{artanh}
+
+\begin{document}
+%% =====================================================================
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries STEP Mathematics Paper III, 2016}\\[4pt]
+{\Large Mark scheme and worked solutions}\\[10pt]
+\end{center}
+
+\begin{tcolorbox}[colback=provofficial!4,colframe=provofficial!60,boxrule=0.5pt,arc=2pt]
+\textbf{Question paper.} The questions are not reproduced here. Use the official paper from the STEP
+Support Programme question database:\\
+{\footnotesize\begin{tabular}{@{\quad}l@{\ \ }l@{}}
+PDF: & \url{\steppaperurl}\\
+\LaTeX{} source: & \url{\steptexurl}\\
+Mirror (PDF): & \url{https://maths.org/step/sites/maths.org.step/files/stepdbquestions/16/16-S3.pdf}
+\end{tabular}}\\[2pt]
+(\texttt{scripts/fetch\_papers.py} in this repository downloads the first two into \texttt{papers/}.)
+
+\textbf{Provenance.} This scheme follows the \textbf{official} Cambridge mark scheme, \MS{} (72 pages; Paper III on PDF
+pp.~45--70). A copy is in the STEP Support Programme's public Google Drive folder of past mark schemes
+(\url{https://drive.google.com/drive/folders/1VSS27_SnSPK4-waM9CG3LGONno_hyZPt}, file ``MARK SCHEMES STEP 2016.pdf'').
+Every Paper III page was read. Every mark and mark type comes from that scheme (its dependent marks ``dB1'' and ``dE1'' are shown as
+B1 and E1 with ``dependent'' in the guidance). The working has been written out in full for this project and checked against the
+scheme and the official \HS{} (``SOLUTIONS STEP 2016.pdf'' in the same folder). Notes marked ``project note'' are this project's
+additions, not Cambridge's. Final answers and key intermediate results were also checked by computer algebra, enumeration or
+numerical computation (\texttt{2016/verify/verify\_2016\_S3.py}).
+
+\textbf{Marking.} Each question is marked out of 20. The grade boundaries are in the box below.
+\end{tcolorbox}
+
+\gradeboundaries{120}{88}{64}{55}{32}{11.0&36.6&50.1&85.1}{Source: official \ER, ``Explanation of Results'' (Cambridge Assessment),
+file ``EXAMINERS REPORT STEP 2016.pdf'' in the same folder. Full reference: \texttt{data/grade-boundaries.csv}.}
+
+\subsection*{How the paper was read, and errata}
+The questions were read from the database's \LaTeX{} source (\texttt{16-S3.tex}). Paper III has \textbf{thirteen} questions
+(eight pure, three mechanics, two probability and statistics); the six best answers count. The 2016 Examiners' Report contains
+only boundaries and score distributions, so it gives no question-by-question comments. No wrong final answer was found in the
+official Paper III scheme. Small points, corrected or filled below: Q5(iv) cites part (iii) for a step that uses the induction
+hypothesis; Q6(iii) does not say why there cannot be two intersections when $b\le a$; Q8(i) does not treat $x=0$ separately;
+Q12(ii) writes $2n!$ for $(2n)!$; Q10 gives a strict inequality at the top of the circle without saying why.
+
+\subsection*{Mark types}
+\marklegend
+
+\smallskip
+General principles: a correct method other than the one shown earns full credit, with marks for equivalent stages. Where the question
+gives the answer (AG), the final mark needs a complete, honest derivation.
+
+\subsection*{Summary of answers}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}c p{0.27\linewidth} p{0.58\linewidth}@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Key results}\\ \midrule
+1 & A reduction formula & $I_n=\dfrac{\pi}{2^{2n-2}(b-a^2)^{n-1/2}}\dbinom{2n-2}{n-1}$.\\
+2 & Normals to a parabola & $QR$ passes through $(-2a,0)$; $T=(-a,-2a/p)$ lies on $x=-a$.\\
+3 & Integrating $\frac{\mathrm P}{\mathrm Q}\ee^x$ & $\mathrm P(x)=x^2-2x$ when $\mathrm Q(x)=x+1$; $\int\frac{\ee^x}{x+1}$ has no such form.\\
+4 & Series by differences & $\dfrac x{1-x^2}$; $2\ee^{-y}\cosech2y$; the two-sided sum is $2\cosech y$.\\
+5 & A bound on products of primes & $\mathrm P_{1,n}<4^n$ for $n\ge2$.\\
+6 & $\sech x=a\tanh x+b$ & two points iff $a<b<\sqrt{a^2+1}$; touch iff $b=\sqrt{a^2+1}$, at $y=1/\sqrt{a^2+1}$.\\
+7 & Roots of unity and distances & $|OP|^n+1$, or $\bigl||OP|^n-1\bigr|$ for odd $n$; chord product $n$.\\
+8 & Functional equations & $\f(x)=x$; $\g(x)=\dfrac{2x}{x^2+1}$; $\mathrm h(x)=\frac12-x$.\\
+9 & Particle on three springs & period $2\pi\sqrt{\dfrac{4mla}{3(4a-\sqrt3\,l)\lambda}}$.\\
+10 & Circular motion on an inclined plane & $ag\cos(\alpha+\beta)>u^2\tan\beta$; $6\tan\alpha\tan\beta<1$.\\
+11 & A car at constant power & $\lambda X_1=2\ln\frac95-1>\lambda X_2=\frac43\ln\frac98$.\\
+12 & Chebyshev's inequality & $\alpha\ge1-\frac1n$; $\sum_{0}^{2n}\frac{n^k}{k!}\ge(1-\frac1n)\ee^n$.\\
+13 & Kurtosis & Normal: $0$; sum of $n$ i.i.d.\ variables: $\kappa/n$.\\
+\bottomrule
+\end{longtable}}
+
+\tableofcontents
+
+%% =====================================================================
+\question{1}{A reduction formula}
+\provenance{official}{\MS, Paper III Q1 (PDF pp.~45--46). Working written out here.}
+\qsummary{$I_n=\int_{-\infty}^\infty(x^2+2ax+b)^{-n}\,\dd x$ with $b>a^2$. (i) Evaluate $I_1$. (ii) Show $2n(b-a^2)I_{n+1}=(2n-1)I_n$.
+(iii) Prove the closed form of $I_n$ by induction.}
+
+Write $c=b-a^2>0$, so $x^2+2ax+b=(x+a)^2+c$.
+\begin{marktable}
+\mpart{(i)}
+$x+a=\sqrt c\,\tan u$, $\dfrac{\dd x}{\dd u}=\sqrt c\,\sec^2u$ & \mk{M}{1}\mk{A}{1} & \\
+$I_1=\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\sqrt c\,\sec^2u}{c\tan^2u+c}\,\dd u$ & \mk{M}{1}\mk{A}{1} & A1 includes the limits. \\
+$=\displaystyle\int_{-\pi/2}^{\pi/2}\frac{\sqrt c\,\sec^2u}{c\sec^2u}\,\dd u$ & \mk{M}{1} & \\
+$=\dfrac\pi{\sqrt{b-a^2}}$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+By parts, $I_n=\Bigl[\dfrac x{(x^2+2ax+b)^n}\Bigr]_{-\infty}^\infty+\displaystyle\int_{-\infty}^\infty\frac{2nx(x+a)}{(x^2+2ax+b)^{n+1}}\,\dd x$ & \mk{M}{1}\mk{A}{1} & The bracket is $0$. \\
+$x(x+a)=(x^2+2ax+b)-(ax+b)$, so $I_n=2nI_n-2n\displaystyle\int\frac{ax+b}{(\ldots)^{n+1}}\,\dd x$ & \mk{M}{1}\mk{A}{1} & \\
+$ax+b=\dfrac a2(2x+2a)+c$ & \mk{M}{1} & \\
+The first piece integrates to $\Bigl[\dfrac{-a}{2n(\ldots)^n}\Bigr]_{-\infty}^\infty=0$, leaving $I_n=2nI_n-2nc\,I_{n+1}$, & \mk{A}{1} & \\
+so $2n(b-a^2)I_{n+1}=(2n-1)I_n$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+Assume $I_k=\dfrac\pi{2^{2k-2}c^{k-1/2}}\dbinom{2k-2}{k-1}$ for some $k\ge1$. & \mk{B}{1} & Hypothesis stated. \\
+Then $I_{k+1}=\dfrac{2k-1}{2kc}I_k=\dfrac\pi{2^{2k}c^{k+1/2}}\cdot\dfrac{2(2k-1)}k\dbinom{2k-2}{k-1}$ & \mk{M}{1} & Part (ii) used. \\
+$\dfrac{2(2k-1)}k\dbinom{2k-2}{k-1}=\dfrac{2k(2k-1)}{k\cdot k}\cdot\dfrac{(2k-2)!}{(k-1)!\,(k-1)!}=\dbinom{2k}k$, & \mk{M}{1} & \\
+so the result holds for $k+1$. & \mk{A}{1} & \\
+For $n=1$ the formula gives $\dfrac\pi{\sqrt c}\dbinom00$ & \mk{M}{1} & Base case. \\
+$=\dfrac\pi{\sqrt c}$, which agrees with (i). & \mk{A}{1} & \\
+Hence the formula holds for all $n\ge1$ by induction. & \mk{B}{1} & Dependent: conclusion. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item (ii) may also be done with the substitution of (i): $I_{n+1}=c^{-n-1/2}\int_{-\pi/2}^{\pi/2}\cos^{2n}u\,\dd u$, then the usual
+reduction formula for $\cos^{2n}$ (official \HS). Give equivalent marks.
+\end{examnotes}
+\verified{$I_n$ by numerical quadrature against the closed form for $n\le6$ and several $(a,b)$; the recurrence.}
+
+%% =====================================================================
+\question{2}{Normals to a parabola}
+\provenance{official}{\MS, Paper III Q2 (PDF pp.~47--48). Working written out here.}
+\qsummary{$P,Q,R$ (parameters $p,q,r$) lie on $y^2=4ax$ and the normals at $Q$, $R$ pass through $P$. Show $q^2+qp+2=0$; that $QR$
+passes through a fixed point; that $T=OP\cap QR$ lies on a fixed line and is less than $a/\sqrt2$ from the $x$-axis.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac{\dd y}{\dd x}=\dfrac{2a}{2at}=\dfrac1t$, so the normal at $Q$ has gradient $-q$. & \mk{M}{1}\mk{A}{1} & \\
+This normal is the line $PQ$, of gradient $\dfrac{2ap-2aq}{ap^2-aq^2}=\dfrac2{p+q}$. & \mk{M}{1}\mk{A}{1} & \\
+So $-q=\dfrac2{p+q}$, i.e.\ $q^2+qp+2=0$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Similarly $r^2+rp+2=0$. & \mk{B}{1} & \\
+Hence $p=-\dfrac{2+q^2}q=-\dfrac{2+r^2}r$, giving $2(r-q)-qr(r-q)=0$; & \mk{M}{1} & Or product of roots. \\
+as $r\ne q$, $qr=2$. & \mk{A}{1} & \\
+Line $QR$: $2x-(q+r)y+2aqr=0$ & \mk{M}{1} & \\
+i.e.\ $2x-(q+r)y+4a=0$, & \mk{A}{1} & \\
+so $QR$ always passes through $(-2a,0)$. & \mk{B}{1} & \\
+\mpart{(iii)}
+Subtracting the two quadratics, $(q-r)(q+r+p)=0$, so $q+r=-p$. & \mk{M}{1}\mk{A}{1} & \\
+So $QR$ is $2x+py+4a=0$. & \mk{M}{1} & \\
+$OP$ is $y=\dfrac2px$ ($p\ne0$, since $q^2+2\ne0$). & \mk{B}{1} & \\
+Meeting: $4x+4a=0$, so $T=\Bigl(-a,-\dfrac{2a}p\Bigr)$, on the fixed line $x=-a$. & \mk{B}{1} & \\
+$q$ and $r$ are the roots of $t^2+pt+2=0$. With $k=-2/p$ this reads $kt^2-2t+2k=0$. & \mk{M}{1} & Equation for $k$ (or keep $p$). \\
+It has two distinct real roots, so its discriminant is positive: & \mk{M}{1} & \\
+$4-8k^2>0$ \quad(equivalently $p^2>8$), & \mk{A}{1} & \\
+so $|k|<\frac1{\sqrt2}$ and the distance of $T$ from the $x$-axis, $a|k|$, is less than $\dfrac a{\sqrt2}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Strictness needs $q\ne r$, which holds because $P,Q,R$ are distinct.
+\end{examnotes}
+\verified{the normals through $P$, the fixed point, $T=(-a,-2a/p)$ and the bound, symbolically and for many numerical values of $p$.}
+
+%% =====================================================================
+\question{3}{When is $\int\mathrm R(x)\,\ee^x\,\dd x$ a rational function times $\ee^x$?}
+\provenance{official}{\MS, Paper III Q3 (PDF pp.~49--50). Working written out here.}
+\qsummary{(i) If $\int\frac{x^3-2}{(x+1)^2}\ee^x\,\dd x=\frac{\mathrm P(x)}{\mathrm Q(x)}\ee^x+c$ with polynomials $\mathrm P,\mathrm Q$: show
+$\mathrm Q$ has factor $x+1$ and $\deg\mathrm P=\deg\mathrm Q+1$, and find $\mathrm P$ when $\mathrm Q=x+1$. (ii) Show
+$\int\frac{\ee^x}{x+1}\,\dd x$ has no such form.}
+
+\begin{marktable}
+\mpart{(i)}
+Differentiate: $\dfrac{[\mathrm Q(\mathrm P+\mathrm P')-\mathrm{PQ}']\ee^x}{\mathrm Q^2}=\dfrac{(x^3-2)\ee^x}{(x+1)^2}$ & \mk{M}{1}\mk{A}{1} & \\
+so $[\mathrm Q(\mathrm P+\mathrm P')-\mathrm{PQ}'](x+1)^2=(x^3-2)\mathrm Q^2$. Put $x=-1$: & \mk{M}{1} & \\
+$0=-3\,\mathrm Q(-1)^2$, so $\mathrm Q(-1)=0$ and $x+1$ is a factor of $\mathrm Q$. & \mk{A}{1} & AG. \\
+Let $\deg\mathrm P=p$, $\deg\mathrm Q=q$. & \mk{M}{1} & \\
+$\mathrm Q(\mathrm P+\mathrm P')$ has degree $p+q$ and $\mathrm{PQ}'$ degree at most $p+q-1$, so the left side has degree $p+q+2$. & \mk{A}{1} & \\
+The right side has degree $2q+3$, so $p=q+1$. & \mk{A}{1} & AG. \\
+$\mathrm Q=x+1$: the equation becomes $(x+1)(\mathrm P+\mathrm P')-\mathrm P=x^3-2$, & \mk{M}{1}\mk{A}{1} & \\
+and $\mathrm P=ax^2+bx+d$ (degree $2$). & \mk{B}{1} & \\
+$x(ax^2+bx+d)+(x+1)(2ax+b)=x^3-2$ & \mk{M}{1} & \\
+$a=1$, $b+2a=0$, $d+2a+b=0$, $b=-2$ & \mk{A}{1} & Four consistent equations. \\
+$\therefore\ \mathrm P(x)=x^2-2x$. & \mk{A}{1} & \\
+\mpart{(ii)}
+Now $[\mathrm Q(\mathrm P+\mathrm P')-\mathrm{PQ}']\ee^x(x+1)=\ee^x\mathrm Q^2$, & \mk{M}{1} & \\
+i.e.\ $[\mathrm Q(\mathrm P+\mathrm P')-\mathrm{PQ}'](x+1)=\mathrm Q^2$; so $\mathrm Q(-1)=0$. & \mk{A}{1} & \\
+Put $\mathrm Q=(x+1)\mathrm R$ and cancel a factor $x+1$: $(x+1)(\mathrm{RP}+\mathrm{RP}'-\mathrm{PR}')-\mathrm{PR}=(x+1)\mathrm R^2$. & \mk{M}{1} & \\
+At $x=-1$, $\mathrm P(-1)\mathrm R(-1)=0$; $\mathrm P(-1)\ne0$ (no common factor), so $\mathrm R(-1)=0$. & \mk{A}{1} & \\
+So write $\mathrm Q=(x+1)^n\mathrm S$ with $n\ge2$ the full multiplicity, $\mathrm S(-1)\ne0$. & \mk{M}{1} & \\
+Substituting and dividing by $(x+1)^n$: $(x+1)\mathrm S(\mathrm P+\mathrm P')-\mathrm P\bigl(n\mathrm S+(x+1)\mathrm S'\bigr)=(x+1)^n\mathrm S^2$. & \mk{A}{1} & \\
+At $x=-1$: $-n\,\mathrm P(-1)\mathrm S(-1)=0$, impossible. So no such $\mathrm P$, $\mathrm Q$ exist. & \mk{E}{1} & Contradiction explained. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item One may start directly from the full multiplicity $n\ge1$ of the root $-1$ in $\mathrm Q$; a complete argument of that form earns
+all seven marks of (ii).
+\item A degree argument alone does not work in (ii), since degrees $\deg\mathrm Q=\deg\mathrm P+1$ balance.
+\end{examnotes}
+\verified{$\frac{\dd}{\dd x}\bigl[\frac{x^2-2x}{x+1}\ee^x\bigr]$ equals the integrand; the polynomial system; (ii) has no solution for low degrees by linear algebra.}
+
+%% =====================================================================
+\question{4}{Summing series by differences}
+\provenance{official}{\MS, Paper III Q4 (PDF pp.~51--52). Working written out here.}
+\qsummary{(i) Use $\frac1{1+x^r}-\frac1{1+x^{r+1}}$ to sum $\sum_1^N\frac{x^r}{(1+x^r)(1+x^{r+1})}$ and show the infinite sum is
+$\frac x{1-x^2}$ for $|x|<1$. (ii) Deduce $\sum_1^\infty\sech ry\,\sech(r+1)y=2\ee^{-y}\cosech2y$, then simplify the sum over all integers $r$.}
+
+\begin{marktable}
+\mpart{(i)}
+$\dfrac1{1+x^r}-\dfrac1{1+x^{r+1}}=\dfrac{(x-1)x^r}{(1+x^r)(1+x^{r+1})}$ & \mk{B}{1} & \\
+So the sum is $\dfrac1{x-1}\displaystyle\sum_{r=1}^N\Bigl(\frac1{1+x^r}-\frac1{1+x^{r+1}}\Bigr)$ & \mk{M}{1} & \\
+$=\dfrac1{x-1}\Bigl[\dfrac1{1+x}-\dfrac1{1+x^{N+1}}\Bigr]$. & \mk{M}{1}\mk{A}{1} & Telescoped. \\
+For $|x|<1$, $x^{N+1}\to0$ as $N\to\infty$, & \mk{M}{1} & \\
+so the sum is $\dfrac1{x-1}\Bigl[\dfrac1{1+x}-1\Bigr]=\dfrac x{1-x^2}$. & \mk{A}{1} & AG. \\
+\mpart{(ii) first result}
+$\sech ry=\dfrac{2\ee^{-ry}}{1+\ee^{-2ry}}$ (and similarly with $r+1$) & \mk{M}{1} & \\
+so $\sech ry\,\sech(r+1)y=\dfrac{4\ee^{-y}\ee^{-2ry}}{(1+\ee^{-2ry})(1+\ee^{-2(r+1)y})}$. & \mk{A}{1} & \\
+Put $x=\ee^{-2y}$ (so $0<x<1$ for $y>0$): & \mk{M}{1} & \\
+the sum is $4\ee^{-y}\displaystyle\sum_{r=1}^\infty\frac{x^r}{(1+x^r)(1+x^{r+1})}$ & \mk{A}{1} & \\
+$=4\ee^{-y}\dfrac x{1-x^2}$ & \mk{A}{1} & \\
+$=\dfrac{4\ee^{-y}}{\ee^{2y}-\ee^{-2y}}$ & \mk{M}{1} & \\
+$=2\ee^{-y}\cosech2y$. & \mk{A}{1} & AG. \\
+\mpart{(ii) sum over all integers}
+With $T_r=\sech ry\,\sech(r+1)y$, $T_{-r-1}=T_r$, so $\displaystyle\sum_{-\infty}^\infty T_r=2\sum_{r=0}^\infty T_r=2\Bigl[\sum_{r=1}^\infty T_r+\sech y\Bigr]$ & \mk{M}{1}\mk{A}{1} & Symmetry. \\
+$=2\bigl[2\ee^{-y}\cosech2y+\sech y\bigr]$ & \mk{A}{1} & \\
+$=2\Bigl[\dfrac{\ee^{-y}}{\sinh y\cosh y}+\dfrac1{\cosh y}\Bigr]$ & \mk{M}{1}\mk{A}{1} & $\sinh2y=2\sinh y\cosh y$. \\
+$=\dfrac2{\cosh y}\cdot\dfrac{\ee^{-y}+\sinh y}{\sinh y}$ & \mk{M}{1} & \\
+$=2\cosech y$, since $\ee^{-y}+\sinh y=\cosh y$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The two-sided sum must count $r=0$ and $r=-1$ (each $\sech y$); counting only one of them is the usual slip (official \HS{} warns that care is needed here).
+\end{examnotes}
+\verified{the finite and infinite sums, both hyperbolic identities, by high-precision summation at several $x$ and $y$.}
+
+%% =====================================================================
+\question{5}{A bound on the product of primes}
+\provenance{official}{\MS, Paper III Q5 (PDF pp.~52--53). Working written out here; one mis-cited step corrected.}
+\qsummary{(i) Show $\binom{2m+1}m<2^{2m}$. (ii) With $\mathrm P_{r,s}$ the product of the primes in $(r,s]$, show $\mathrm P_{m+1,2m+1}$ divides
+$\binom{2m+1}m$ and so is less than $2^{2m}$. (iii) Show that if $\mathrm P_{1,k}<4^k$ for $2\le k\le2m$ then $\mathrm P_{1,2m+1}<4^{2m+1}$.
+(iv) Prove $\mathrm P_{1,n}<4^n$ for $n\ge2$.}
+
+\begin{marktable}
+\mpart{(i)}
+$(1+x)^{2m+1}=1+\dbinom{2m+1}1x+\dots+\dbinom{2m+1}mx^m+\dbinom{2m+1}{m+1}x^{m+1}+\dots+x^{2m+1}$ & \mk{B}{1} & \\
+and $\dbinom{2m+1}{m+1}=\dbinom{2m+1}m$: the coefficients are symmetric. & \mk{M}{1} & \\
+$x=1$: $2^{2m+1}=2\Bigl[1+\dots+\dbinom{2m+1}m\Bigr]>2\dbinom{2m+1}m$ (as $m\ge1$) & \mk{M}{1} & \\
+so $\dbinom{2m+1}m<2^{2m}$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$\dbinom{2m+1}m=\dfrac{(2m+1)!}{(m+1)!\,m!}$ is an integer. & \mk{E}{1} & \\
+A prime $p$ with $m+1<p\le2m+1$ divides $(2m+1)!$, & \mk{E}{1} & \\
+but does not divide $(m+1)!\,m!$, since all its factors are less than $p$; & \mk{E}{1} & \\
+so $p$ divides $\dbinom{2m+1}m$. & \mk{E}{1} & \\
+The primes are distinct, so their product $\mathrm P_{m+1,2m+1}$ divides $\dbinom{2m+1}m$ (true trivially if there are none). & \mk{E}{1} & \\
+So $\dbinom{2m+1}m=k\,\mathrm P_{m+1,2m+1}$ for an integer $k\ge1$, & \mk{M}{1} & \\
+and $\mathrm P_{m+1,2m+1}\le\dbinom{2m+1}m<2^{2m}$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$\mathrm P_{1,2m+1}=\mathrm P_{1,m+1}\,\mathrm P_{m+1,2m+1}$ & \mk{M}{1} & \\
+$2\le m+1\le2m$, so the hypothesis gives $\mathrm P_{1,m+1}<4^{m+1}$; & \mk{E}{1} & Range checked. \\
+by (ii) $\mathrm P_{m+1,2m+1}<4^m$; & \mk{M}{1} & \\
+so $\mathrm P_{1,2m+1}<4^{2m+1}$. & \mk{A}{1} & AG. \\
+\mpart{(iv)}
+Suppose $\mathrm P_{1,j}<4^j$ for all $2\le j\le k$, for some $k\ge2$. & \mk{E}{1} & Strong induction hypothesis. \\
+If $k=2m$: (iii) gives $\mathrm P_{1,k+1}<4^{k+1}$. & \mk{E}{1} & \\
+If $k=2m+1$: $2m+2$ is even and at least $4$, so not prime, and $\mathrm P_{1,2m+2}=\mathrm P_{1,2m+1}<4^{2m+1}<4^{2m+2}$ (by the hypothesis), & \mk{E}{1} & \\
+so again $\mathrm P_{1,k+1}<4^{k+1}$. & \mk{E}{1} & Both parities covered. \\
+$\mathrm P_{1,2}=2<4^2$, so by induction $\mathrm P_{1,n}<4^n$ for all $n\ge2$. & \mk{E}{1} & Dependent on the earlier E marks. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The paper's notation $\mathrm P_{r,s}$ excludes $r$ and includes $s$; $\mathrm P_{1,k}$ is therefore the product of all primes up to $k$.
+\end{examnotes}
+\verified{(i) and the divisibility in (ii) for $m\le2000$; $\mathrm P_{1,n}<4^n$ for $2\le n\le5000$.}
+
+%% =====================================================================
+\question{6}{Where $\sech x$ meets $a\tanh x+b$}
+\provenance{official}{\MS, Paper III Q6 (PDF pp.~54--55). Working written out here.}
+\qsummary{Write $A\sinh x+B\cosh x$ as $R\cosh(x+\gamma)$ when $B>A>0$, and give the forms for other $B$ (with $A>0$). For $y=\sech x$ and
+$y=a\tanh x+b$ ($a>0$): (i) intersections when $b>a$; (ii) when $a>b>0$; (iii) condition for two points; (iv) condition for touching and the $y$-coordinate.}
+
+\begin{marktable}
+\mpart{Forms of $A\sinh x+B\cosh x$, $A>0$}
+$B>A$: $R=\sqrt{B^2-A^2}$, $\gamma=\artanh\dfrac AB$, form $R\cosh(x+\gamma)$. & \mk{B}{1} & \\
+$B=A$: $A\ee^x$. & \mk{B}{1} & \\
+$-A<B<A$: $\sqrt{A^2-B^2}\,\sinh(x+\gamma)$, $\gamma=\artanh\dfrac BA$. & \mk{B}{1} & \\
+$B=-A$: $-A\ee^{-x}$. & \mk{B}{1} & \\
+$B<-A$: $-\sqrt{B^2-A^2}\,\cosh(x+\gamma)$, $\gamma=\artanh\dfrac AB$. & \mk{B}{1} & \\
+\mpart{(i)}
+Meeting: $a\tanh x+b=\sech x$, & \mk{M}{1} & \\
+i.e.\ $a\sinh x+b\cosh x=1$. & \mk{A}{1} & \\
+As $b>a$: $\sqrt{b^2-a^2}\cosh\bigl(x+\artanh\tfrac ab\bigr)=1$, & \mk{M}{1} & First result used. \\
+so $x+\artanh\dfrac ab=\pm\arcosh\dfrac1{\sqrt{b^2-a^2}}$, & \mk{M}{1} & \\
+$x=\pm\arcosh\dfrac1{\sqrt{b^2-a^2}}-\artanh\dfrac ab$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$\sqrt{a^2-b^2}\sinh\bigl(x+\artanh\tfrac ba\bigr)=1$, & \mk{M}{1} & \\
+so $x=\arsinh\dfrac1{\sqrt{a^2-b^2}}-\artanh\dfrac ba$ (one point only). & \mk{A}{1} & \\
+\mpart{(iii)}
+Two points need two roots: only possible with $b>a$, and then $\dfrac1{\sqrt{b^2-a^2}}>1$, & \mk{M}{1} & \\
+that is $a<b<\sqrt{a^2+1}$. & \mk{A}{1} & \\
+Sufficient: these give two distinct values in (i). (If $b\le a$ there is at most one root: see note.) & \mk{E}{1} & Both directions. \\
+\mpart{(iv)}
+Touching needs the two roots of (i) to coincide: $\dfrac1{\sqrt{b^2-a^2}}=1$, i.e.\ $b=\sqrt{a^2+1}$, and conversely this gives touching. & \mk{E}{1} & \\
+Then $x=-\artanh\dfrac a{\sqrt{a^2+1}}$ & \mk{M}{1} & \\
+and $y=a\tanh x+b=-\dfrac{a^2}{\sqrt{a^2+1}}+\sqrt{a^2+1}$ & \mk{A}{1} & \\
+simplifying over a common denominator & \mk{M}{1} & \\
+$y=\dfrac1{\sqrt{a^2+1}}$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\newpage
+\begin{examnotes}
+\item \textbf{Project note.} For $b\le a$: if $|b|<a$, $\sinh$ is increasing, so one root; if $b=a$, $a\ee^x=1$ has one root; if
+$b=-a$, $-a\ee^{-x}=1$ has none; if $b<-a$ the left side is negative, so none. For $|b|<a$ the root is transverse, so no tangency
+there either.
+\end{examnotes}
+\verified{each rewritten form at sample points; the intersection formulae; root counts across a grid of $(a,b)$; tangency and the value of $y$.}
+
+%% =====================================================================
+\question{7}{Roots of unity and products of distances}
+\provenance{official}{\MS, Paper III Q7 (PDF pp.~56--57). Working written out here.}
+\qsummary{$\omega=\ee^{2\pi\ii/n}$. Prove $\prod_{r=0}^{n-1}(z-\omega^r)=z^n-1$. $X_0,\dots,X_{n-1}$ are vertices of a regular $n$-gon on the
+unit circle. (i) $P$ equidistant from $X_0,X_1$: show $\prod|PX_k|=|OP|^n+1$ for even $n$, and treat odd $n$. (ii) Show $\prod_{k\ge1}|X_0X_k|=n$.}
+
+\begin{marktable}
+For $0\le r\le n-1$, $(\omega^r)^n=\ee^{2\pi\ii r}=1$, & \mk{M}{1} & \\
+so $1,\omega,\dots,\omega^{n-1}$ are $n$ distinct roots of $z^n-1=0$, & \mk{A}{1} & \\
+and each $(z-\omega^r)$ is a factor of $z^n-1$. & \mk{B}{1} & \\
+So $z^n-1=k(z-1)(z-\omega)\cdots(z-\omega^{n-1})$; comparing $z^n$ terms, $k=1$. & \mk{M}{1} & \\
+Hence $\displaystyle\prod_{r=0}^{n-1}(z-\omega^r)=z^n-1$. & \mk{A}{1} & AG. \\
+\mpart{(i)}
+Without loss of generality $X_r$ represents $\omega^r$. & \mk{M}{1} & \\
+$P$ is on the perpendicular bisector of $X_0X_1$: $z=r\ee^{\pi\ii/n}$ or $r\ee^{\pi\ii/n+\pi\ii}$, with $r=|OP|\ge0$. & \mk{M}{1} & \\
+$\prod|PX_k|=\prod|\omega^k-z|$ & \mk{M}{1} & \\
+$=\bigl|(z-1)(z-\omega)\cdots(z-\omega^{n-1})\bigr|$ & \mk{A}{1} & \\
+$=|z^n-1|$. & \mk{A}{1} & \\
+If $z=r\ee^{\pi\ii/n}$, $z^n=-r^n$, so the product is $r^n+1=|OP|^n+1$. & \mk{A}{1} & AG. \\
+For the other position $z^n=r^n\ee^{\pi\ii(n+1)}=-r^n$ when $n$ is even, giving $|OP|^n+1$ again. & \mk{E}{1} & Both positions. \\
+\mpart{$n$ odd}
+On the same side as the midpoint of arc $X_0X_1$ ($z=r\ee^{\pi\ii/n}$): $z^n=-r^n$, product $|OP|^n+1$. & \mk{M}{1}\mk{A}{1} & \\
+On the other side: $z^n=r^n$, product $|r^n-1|$, i.e.\ $|OP|^n-1$ if $|OP|\ge1$ & \mk{B}{1} & \\
+and $1-|OP|^n$ if $|OP|<1$. & \mk{A}{1} & \\
+\mpart{(ii)}
+$\displaystyle\prod_{k=1}^{n-1}|X_0X_k|=\bigl|(1-\omega)(1-\omega^2)\cdots(1-\omega^{n-1})\bigr|$ & \mk{M}{1} & \\
+For $z\ne1$, $(z-\omega)\cdots(z-\omega^{n-1})=\dfrac{z^n-1}{z-1}$ & \mk{M}{1} & \\
+$=z^{n-1}+z^{n-2}+\dots+1$, & \mk{A}{1} & \\
+a polynomial identity, so valid at $z=1$: the product is $n$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item Dividing by $z-1$ and then substituting $z=1$ needs the polynomial form (or a limit).
+\item For odd $n$ the ``two cases'' are the two sides of $O$ along the bisector. The modulus $\bigl||OP|^n-1\bigr|$ covers the second side.
+\end{examnotes}
+\verified{the factorisation; the distance products computed directly for $n\le12$ and several positions of $P$ on both sides.}
+
+%% =====================================================================
+\question{8}{Functional equations}
+\provenance{official}{\MS, Paper III Q8 (PDF pp.~58--60). Working written out here.}
+\qsummary{(i) Solve $\f(x)+(1-x)\f(-x)=x^2$ and verify. (ii) With $\mathrm K(x)=\frac{x+1}{x-1}$ show $\mathrm K(\mathrm K(x))=x$, and solve
+$\g(x)+x\,\g(\mathrm K(x))=x$. (iii) Solve $\mathrm h(x)+\mathrm h\bigl(\frac1{1-x}\bigr)=1-x-\frac1{1-x}$.}
+
+\begin{marktable}
+\mpart{(i)}
+Replace $x$ by $-x$: $\f(-x)+(1+x)\f(x)=x^2$. & \mk{E}{1} & AG. \\
+Substitute $\f(-x)=x^2-(1+x)\f(x)$ into the original: & \mk{M}{1} & \\
+$\f(x)+(1-x)\bigl(x^2-(1+x)\f(x)\bigr)=x^2$, so $x^2\f(x)=x^3$ & \mk{M}{1} & \\
+and $\f(x)=x$. & \mk{A}{1} & For $x=0$ see note. \\
+Check: $x+(1-x)(-x)=x^2$. & \mk{B}{1} & Verification required. \\
+\mpart{(ii)}
+$\mathrm K(\mathrm K(x))=\dfrac{\frac{x+1}{x-1}+1}{\frac{x+1}{x-1}-1}$ & \mk{M}{1} & \\
+$=\dfrac{(x+1)+(x-1)}{(x+1)-(x-1)}$ & \mk{M}{1} & \\
+$=x$. & \mk{A}{1} & AG. \\
+Replace $x$ by $\mathrm K(x)$ (never equal to $1$): & \mk{M}{1} & \\
+$\g(\mathrm K(x))+\mathrm K(x)\,\g(x)=\mathrm K(x)$. & \mk{A}{1} & \\
+Substitute $\g(\mathrm K(x))=\mathrm K(x)\bigl(1-\g(x)\bigr)$ into the original: $\g(x)+x\mathrm K(x)\bigl(1-\g(x)\bigr)=x$ & \mk{M}{1} & \\
+so $\bigl[(x-1)-x(x+1)\bigr]\g(x)=x(x-1)-x(x+1)$ & \mk{M}{1} & \\
+and $\g(x)=\dfrac{2x}{x^2+1}$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+Let $\tau(x)=\dfrac1{1-x}$, so $\tau(\tau(x))=\dfrac{x-1}x$ and $\tau^3(x)=x$. Equation A is the given one. Replace $x$ by $\tau(x)$: & \mk{M}{1} & \\
+B: $\;\mathrm h(\tau x)+\mathrm h(\tau^2x)=1-\dfrac1{1-x}+\dfrac{1-x}x$. & \mk{A}{1} & \\
+Replace $x$ by $\tau(x)$ again: & \mk{M}{1} & \\
+C: $\;\mathrm h(\tau^2x)+\mathrm h(x)=1-\dfrac{x-1}x-x$. & \mk{A}{1} & \\
+Form A $+$ C $-$ B: & \mk{M}{1} & \\
+$2\mathrm h(x)=1-2x$ & \mk{A}{1} & \\
+$\mathrm h(x)=\tfrac12-x$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item \textbf{Project note.} At $x=0$ the two equations in (i) both read $2\f(0)=0$, so $\f(0)=0$ and $\f(x)=x$ holds for all $x$. The official
+scheme divides by $x^2$ without comment; no mark depends on it.
+\item Not required, but quick checks: $\g$ and $\mathrm h$ satisfy their equations.
+\end{examnotes}
+\verified{all three solutions satisfy their equations symbolically; $\mathrm K\circ\mathrm K$ and $\tau^3$ are the identity.}
+
+%% =====================================================================
+\question{9}{A particle held by three springs}
+\provenance{official}{\MS, Paper III Q9 (PDF pp.~61--62). Working written out here.}
+\qsummary{Pegs at the vertices of an equilateral triangle of side $2a$ on a smooth table; a particle (mass $m$) is joined to each by a spring
+(modulus $\lambda$, natural length $l<\frac2{\sqrt3}a$). Find the equilibrium extension; after a small displacement towards $P$ find the
+tension in $RX$ and show the motion is approximately SHM with the stated period.}
+
+\begin{marktable}
+In equilibrium $X$ is at the centroid: $PX=\tfrac23\cdot\sqrt3a$ (or $a\sec\frac\pi6$) & \mk{M}{1} & \\
+$=\dfrac2{\sqrt3}a$, & \mk{A}{1} & \\
+so each extension is $\dfrac2{\sqrt3}a-l$. & \mk{A}{1} & AG. \\
+After moving $x$ towards $P$: $RX^2=a^2+\Bigl(\dfrac a{\sqrt3}+x\Bigr)^2$ & \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{4a^2}3+\dfrac{2ax}{\sqrt3}+x^2$, & \mk{M}{1} & \\
+so $T=\dfrac\lambda l\bigl(RX-l\bigr)$, the stated result. & \mk{A}{1} & AG. \\
+The cosine of the angle between $RX$ (and $QX$) and $PX$ produced is $\dfrac{x+a/\sqrt3}{RX}$. & \mk{B}{1} & \\
+Towards $P$: $m\ddot x=\dfrac\lambda l\Bigl(\dfrac{2a}{\sqrt3}-l-x\Bigr)-\dfrac{2\lambda}l\bigl(RX-l\bigr)\dfrac{x+a/\sqrt3}{RX}$ & \mk{M}{1}\mk{A}{1}\mk{A}{1} & A1 each side of the force. \\
+With $y=x+a/\sqrt3$: $(RX-l)\,y/RX=y-l\,y/RX$, & \mk{M}{1} & \\
+so $m\ddot x=-\lambda-\dfrac{3\lambda}lx+\dfrac{2\lambda\,y}{RX}$. & \mk{A}{1} & \\
+$\dfrac1{RX}=\dfrac{\sqrt3}{2a}\Bigl(1+\dfrac{\sqrt3}2\dfrac xa+\dfrac{3x^2}{4a^2}\Bigr)^{-1/2}$ & \mk{A}{1} & Ready for expansion. \\
+$\approx\dfrac{\sqrt3}{2a}\Bigl(1-\dfrac{\sqrt3}4\dfrac xa\Bigr)$ & \mk{M}{1}\mk{A}{1} & Binomial, first order. \\
+so $\dfrac{2\lambda y}{RX}\approx\lambda\Bigl(1+\dfrac{\sqrt3x}a\Bigr)\Bigl(1-\dfrac{\sqrt3x}{4a}\Bigr)$ & \mk{M}{1} & Product, dropping $x^2$. \\
+$\therefore\ m\ddot x\approx-\dfrac{3\lambda}{4la}\bigl(4a-\sqrt3\,l\bigr)x$. & \mk{A}{1} & \\
+This is SHM with period $2\pi\Big/\sqrt{\dfrac{3\lambda(4a-\sqrt3l)}{4mla}}$ & \mk{M}{1} & \\
+$=2\pi\sqrt{\dfrac{4mla}{3(4a-\sqrt3\,l)\lambda}}$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\coordinate (P) at (0,1.155); \coordinate (Q) at (-1,-0.577); \coordinate (R) at (1,-0.577);
+\coordinate (O) at (0,0); \coordinate (X) at (0,0.28);
+\draw[dashed,black!50] (P)--(Q)--(R)--cycle;
+\foreach \p in {P,Q,R} {\draw[thick] (X)--(\p); \fill (\p) circle(0.04);}
+\fill[provself] (X) circle(0.06); \fill[black!50] (O) circle(0.03);
+\node[above] at (P) {$P$}; \node[below left] at (Q) {$Q$}; \node[below right] at (R) {$R$};
+\node[right,font=\footnotesize] at (X) {$X$}; \node[left,font=\footnotesize] at (0,0.12) {$x$}; \node[below,font=\footnotesize] at (O) {$O$};
+\end{tikzpicture}
+\end{center}
+\begin{examnotes}
+\item Energy method: differentiate the total energy after expanding the spring lengths to \emph{second} order in $x$. A first-order
+expansion of the lengths loses the restoring force; give credit only for a correct second-order treatment.
+\end{examnotes}
+\verified{spring lengths from coordinates; the exact restoring force, whose derivative at $x=0$ equals $-\frac{3\lambda(4a-\sqrt3l)}{4la}$.}
+
+%% =====================================================================
+\question{10}{Circular motion on a smooth inclined plane}
+\provenance{official}{\MS, Paper III Q10 (PDF pp.~63--64). Working written out here.}
+\qsummary{A particle on a smooth plane (inclination $\alpha$) is tied by a string (length $a$) to a point above the plane; the string makes angle
+$\beta$ with the plane. It is given horizontal speed $u$ along the plane. Show it stays on the plane at first if $ag\cos(\alpha+\beta)>u^2\tan\beta$,
+and that a full circle in contact with the plane needs $6\tan\alpha\tan\beta<1$.}
+
+The particle moves on a circle of radius $a\cos\beta$ in the plane; it starts at the lowest point.
+\begin{marktable}
+Along the line of greatest slope, up the plane, at the start: & \mk{M}{1} & \\
+$T\cos\beta-mg\sin\alpha=\dfrac{mu^2}{a\cos\beta}$. & \mk{M}{1}\mk{B}{1}\mk{A}{1} & B1 radius $a\cos\beta$. \\
+Perpendicular to the plane: $N+T\sin\beta-mg\cos\alpha=0$. & \mk{M}{1}\mk{A}{1} & \\
+It does not leave at once if $N>0$, & \mk{M}{1} & \\
+i.e.\ $mg\cos\alpha>T\sin\beta$. & \mk{A}{1} & \\
+Substituting for $T$: $g\cos\alpha>\Bigl(\dfrac{u^2}{a\cos\beta}+g\sin\alpha\Bigr)\tan\beta$ & \mk{M}{1} & \\
+i.e.\ $ag(\cos\alpha\cos\beta-\sin\alpha\sin\beta)>u^2\tan\beta$ & \mk{M}{1} & \\
+i.e.\ $ag\cos(\alpha+\beta)>u^2\tan\beta$. & \mk{A}{1} & AG. \\
+A full circle needs the string still taut at the highest point. & \mk{E}{1} & \\
+Height gained is $2a\cos\beta\sin\alpha$: $\;\tfrac12mu^2=\tfrac12mv^2+2mga\cos\beta\sin\alpha$, & \mk{M}{1}\mk{A}{1} & \\
+At the top, down the slope: $T'\cos\beta+mg\sin\alpha=\dfrac{mv^2}{a\cos\beta}$. & \mk{B}{1} & \\
+$T'>0$ requires $\dfrac{v^2}{a\cos\beta}>g\sin\alpha$, & \mk{M}{1} & \\
+i.e.\ $u^2>5ag\cos\beta\sin\alpha$. & \mk{A}{1} & \\
+Combine with $u^2\tan\beta<ag\cos(\alpha+\beta)$: & \mk{M}{1} & \\
+$5\sin\alpha\sin\beta<\cos\alpha\cos\beta-\sin\alpha\sin\beta$, & \mk{M}{1} & \\
+so $6\tan\alpha\tan\beta<1$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The tension $T$ is largest at the lowest point, so $N>0$ there ensures $N>0$ all round.
+\item Project note: allowing $T'=0$ and $N=0$ gives only $6\tan\alpha\tan\beta\le1$, with equality in the limiting case where both happen.
+The paper asks for the strict form, which follows from the strict conditions used; do not penalise a correct $\le$ argument that
+notes the limiting case.
+\end{examnotes}
+\verified{$N$ and $T$ from a full force resolution; the tension at the top from energy; the elimination of $u$ giving $6\tan\alpha\tan\beta<1$, tested numerically.}
+
+%% =====================================================================
+\question{11}{A car working at constant power}
+\provenance{official}{\MS, Paper III Q11 (PDF pp.~65--66). Working written out here.}
+\qsummary{A car's engine works at rate $P$; acceleration is zero at speed $4U$. Find the distance from speed $U$ to $2U$ when resistance is
+(i) proportional to speed, (ii) proportional to speed squared, with $\lambda=P/(16mU^3)$; (iii) decide which distance is larger using given bounds for $\ln24$, $\ln5$.}
+
+\begin{marktable}
+\mpart{(i)}
+$R=kv$ with $\dfrac P{4U}=4kU$, so $k=\dfrac P{16U^2}$. & \mk{B}{1} & \\
+$mv\dfrac{\dd v}{\dd x}=\dfrac Pv-kv$ & \mk{M}{1} & \\
+$\displaystyle\int\frac{mv^2}{P-kv^2}\,\dd v=\int\dd x$ & \mk{M}{1} & \\
+$\dfrac{16U^2v^2}{16U^2-v^2}=16U^2\Bigl(\dfrac{2U}{4U-v}+\dfrac{2U}{4U+v}-1\Bigr)$ & \mk{M}{1}\mk{A}{1} & \\
+$X_1=\dfrac{16mU^2}P\Bigl[-2U\ln(4U-v)+2U\ln(4U+v)-v\Bigr]_U^{2U}$ & \mk{M}{1}\mk{A}{1} & \\
+$=\dfrac{16mU^3}P\Bigl(2\ln\dfrac{6\times3}{2\times5}-1\Bigr)$, & \mk{M}{1} & \\
+so $\lambda X_1=2\ln\tfrac95-1$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$R=\mu v^2$ with $\mu=\dfrac P{64U^3}$. & \mk{B}{1} & \\
+$\displaystyle\int\frac{mv^2}{P-\mu v^3}\,\dd v=\int\dd x$ & \mk{M}{1} & \\
+$X_2=\Bigl[-\dfrac m{3\mu}\ln(P-\mu v^3)\Bigr]_U^{2U}$ & \mk{M}{1}\mk{A}{1} & \\
+$=-\dfrac{64mU^3}{3P}\bigl(\ln\tfrac78-\ln\tfrac{63}{64}\bigr)$ & \mk{M}{1} & \\
+$\lambda X_2=\tfrac43\ln\tfrac98$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+$\lambda(X_1-X_2)=2\ln\tfrac95-1-\tfrac43\ln\tfrac98$ (expand into $\ln2,\ln3,\ln5$) & \mk{M}{1} & \\
+$=\tfrac43\ln24-2\ln5-1$ & \mk{A}{1} & \\
+$>\tfrac43(3.17)-2(1.61)-1$ & \mk{M}{1} & Correct bound for each log. \\
+$=\tfrac13(12.68-9.66-3)=\tfrac13(0.02)>0$, & \mk{A}{1} & \\
+so $X_1>X_2$. & \mk{A}{1} & \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item In (iii) the lower bound of $\ln24$ and the upper bound of $\ln5$ must be used; the margin is small, so the wrong bounds prove nothing.
+\end{examnotes}
+\verified{$X_1$, $X_2$ by numerical quadrature; $\lambda X_1\approx0.1756$, $\lambda X_2\approx0.1570$; the bounding argument.}
+
+%% =====================================================================
+\question{12}{Using Chebyshev's inequality}
+\provenance{official}{\MS, Paper III Q12 (PDF p.~67). Working written out here.}
+\qsummary{(i) A coin with $\Prob(\text{head})=0.2$ is tossed $100n$ times ($n>1$); show the probability of between $16n$ and $24n$ heads is at
+least $1-\frac1n$. (ii) Show $\sum_{k=0}^{2n}n^k/k!\ge(1-\frac1n)\ee^n$.}
+
+\begin{marktable}
+\mpart{(i)}
+$N$ heads: $N\sim\mathrm B(100n,0.2)$. & \mk{B}{1} & \\
+$\mu=20n$ & \mk{M}{1}\mk{A}{1} & \\
+$\sigma^2=100n\times0.2\times0.8=16n$ & \mk{M}{1}\mk{A}{1} & \\
+$\Prob(16n\le N\le24n)=\Prob(|N-20n|\le4n)$ & \mk{M}{1} & \\
+$=\Prob(|N-\mu|\le\sqrt n\,\sigma)$ & \mk{M}{1}\mk{A}{1} & $k=\sqrt n$. \\
+$\ge1-\dfrac1{(\sqrt n)^2}$, so $\alpha\ge1-\dfrac1n$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+Let $X\sim\mathrm{Po}(n)$. & \mk{B}{1} & \\
+$\mu=n$ & \mk{B}{1} & \\
+$\sigma^2=n$ & \mk{B}{1} & \\
+Chebyshev with $k=\sqrt n$: & \mk{M}{1} & \\
+$\Prob(|X-n|>n)\le\dfrac1n$. & \mk{A}{1} & \\
+As $X\ge0$, $\Prob(|X-n|>n)=\Prob(X>2n)$ & \mk{M}{1} & \\
+$=1-\Prob(X\le2n)$ & \mk{A}{1} & \\
+$=1-\ee^{-n}\Bigl(1+n+\dfrac{n^2}{2!}+\dots+\dfrac{n^{2n}}{(2n)!}\Bigr)$. & \mk{A}{1} & \\
+So $1-\ee^{-n}\displaystyle\sum_{k=0}^{2n}\frac{n^k}{k!}\le\frac1n$ & \mk{M}{1}\mk{A}{1} & \\
+and $1+n+\dfrac{n^2}{2!}+\dots+\dfrac{n^{2n}}{(2n)!}\ge\Bigl(1-\dfrac1n\Bigr)\ee^n$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item The variable in (ii) must be chosen and stated; Chebyshev applied to an unnamed distribution earns nothing for the set-up.
+\end{examnotes}
+\verified{the binomial probability exactly for $n\le60$ and the Poisson inequality for $n\le200$.}
+
+%% =====================================================================
+\question{13}{Kurtosis}
+\provenance{official}{\MS, Paper III Q13 (PDF pp.~68--70). Working written out here.}
+\qsummary{Kurtosis is $\kappa=\E[(X-\mu)^4]/\sigma^4-3$. Show it is unchanged by a shift. (i) Show by integration that a zero-mean Normal has
+$\kappa=0$. (ii) Expand $\E(T^4)$ for a sum of i.i.d.\ zero-mean variables. (iii) Show a sum of $n$ i.i.d.\ variables of kurtosis $\kappa$ has kurtosis $\kappa/n$.}
+
+\begin{marktable}
+With $Y=X-a$: $\mu_Y=\mu-a$, & \mk{B}{1} & \\
+$\E[(Y-\mu_Y)^4]=\E[(X-\mu)^4]$ & \mk{B}{1} & \\
+and $\sigma_Y^2=\E[(X-\mu)^2]=\sigma^2$, & \mk{B}{1} & \\
+so $Y$ and $X$ have the same kurtosis. & \mk{B}{1} & AG. \\
+\mpart{(i)}
+$X\sim\mathrm N(0,\sigma^2)$: $\;\E(X^4)=\displaystyle\int_{-\infty}^\infty x^3\cdot x\,\frac{\ee^{-x^2/2\sigma^2}}{\sigma\sqrt{2\pi}}\,\dd x$ & \mk{M}{1}\mk{A}{1} & Split ready for parts. \\
+$=\Bigl[x^3\cdot\dfrac{-\sigma^2\ee^{-x^2/2\sigma^2}}{\sigma\sqrt{2\pi}}\Bigr]_{-\infty}^\infty+3\sigma^2\displaystyle\int_{-\infty}^\infty x^2\,\frac{\ee^{-x^2/2\sigma^2}}{\sigma\sqrt{2\pi}}\,\dd x$ & \mk{M}{1}\mk{A}{1} & \\
+$=0+3\sigma^2\cdot\sigma^2=3\sigma^4$, so $\kappa=3-3=0$. & \mk{A}{1} & AG. \\
+\mpart{(ii)}
+$T^4=\sum Y_r^4+4\sum Y_r^3Y_s+6\sum Y_r^2Y_s^2+12\sum Y_r^2Y_sY_t+24\sum Y_rY_sY_tY_u$ (distinct indices, each product counted once per power pattern) & \mk{M}{1}\mk{A}{1} & All five types. \\
+By independence each expectation factorises, and any term with a single $Y$ to the first power vanishes as $\E(Y)=0$, & \mk{M}{1} & \\
+leaving $\E(T^4)=\displaystyle\sum_{r=1}^n\E(Y_r^4)+6\sum_{r=1}^{n-1}\sum_{s=r+1}^n\E(Y_r^2)\E(Y_s^2)$. & \mk{A}{1} & AG. \\
+\mpart{(iii)}
+Let $Y_i=X_i-\mu$; by the first result it has kurtosis $\kappa$, & \mk{M}{1} & \\
+so $\E(Y_i^4)=(3+\kappa)\sigma^4$. & \mk{A}{1} & \\
+$\sum X_i$ has mean $n\mu$ and variance $n\sigma^2$. & \mk{B}{1} & \\
+Its kurtosis is $\dfrac{\E\bigl[(\sum X_i-n\mu)^4\bigr]}{(n\sigma^2)^2}-3=\dfrac{\E(T^4)}{n^2\sigma^4}-3$ & \mk{M}{1} & \\
+$=\dfrac{n(3+\kappa)\sigma^4+6\cdot\frac12n(n-1)\sigma^4}{n^2\sigma^4}-3$ & \mk{M}{1}\mk{A}{1} & Part (ii) used. \\
+$=\dfrac{3+\kappa+3(n-1)-3n}n=\dfrac\kappa n$. & \mk{A}{1} & AG. \\
+\end{marktable}
+\qtotal
+\begin{examnotes}
+\item $\kappa$ here is ``excess kurtosis''; a candidate who drops the $-3$ cannot reach $\kappa/n$.
+\end{examnotes}
+\verified{$\E(X^4)=3\sigma^4$ by integration; the fourth-moment expansion and $\kappa/n$ by exact enumeration with small discrete distributions.}
+
+\end{document}
